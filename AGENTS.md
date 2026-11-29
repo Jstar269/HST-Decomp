@@ -29,9 +29,15 @@ the brief and this file disagree, the stricter rule applies.
 - **Tools.** A change to anything the toolchain lock hashes (comparison code, compiler profiles, `include/`) is
   finished only when `hstpromote.py migrate-toolchain` has reverified every accepted proof and written the lock; if
   any proof fails, the change is wrong, not the proof. Add synthetic, game-free tests.
-- **Accepted ledger and publishing** are maintainer work: `tools/hstpromote.py` is the only writer of
-  `data/accepted-ledger.jsonl`, `data/accepted-journal.jsonl` and the two lock files; the public tree is built by
-  the maintainers' release tooling. Agents never push, publish or rewrite history.
+- **Accepted ledger and the public tree** are maintainer work: `tools/hstpromote.py` is the only writer of
+  `data/accepted-ledger.jsonl`, `data/accepted-journal.jsonl` and the two lock files. The public tree is built from
+  the maintainers' tree by their release tooling (`tools/hstrelease.py`).
+- **Publishing.** Only the maintainers' publish step pushes to the public repository, after every check it runs has
+  passed; the maintainer's own agents run it without asking for a publish after a verified harvest or of a change to
+  instruction and documentation files, and may push branches to the maintainers' private backup remote without
+  asking. Lane agents never push, and a contributor's agent pushes only to its own fork for a pull request.
+  Nobody force-pushes, rewrites published history, tags or releases. Besides the publish, the maintainers' pre-push
+  hook lets a maintainer's agent push a `docs/*` topic branch, under the same name, for a pull request.
 
 ## Matching rules
 
@@ -41,8 +47,8 @@ the brief and this file disagree, the stricter rule applies.
 - **Typed struct members, never fixed-offset pointer casts.** Every new match reaches a field through a member of a
   declared struct or class, never through a pointer plus a constant offset cast to another type, or it is not
   accepted. A source accepted before 2026-11-23 with such a cast stays counted in the byte-match figure (that
-  figure is never lowered) but is not clean: the separate clean figure (to come with the tools) leaves it out, and a
-  standing lane retypes these sources.
+  figure is never lowered) but is not clean: the separate clean figure leaves it out (no tool here computes that
+  figure yet), and these sources are queued for retyping.
 - **One home per type.** A type that several sources use is declared in one header under `include/hst/` and nowhere
   else: edit the header that owns it; never declare it again in a source or in a second header. A cleanup pass
   merges the duplicates that exist.
@@ -62,14 +68,14 @@ the brief and this file disagree, the stricter rule applies.
   `.word`/`.byte`/`.incbin`, no code-emitting pragmas, no data steered into `.text`, no `extra=` header or `--flags`
   result in `src/`. `tools/hstgate.py` refuses such a source (`EXACT_FAILS_GATE`). Allowed `asm`, reported as
   idioms: a `register T x asm("$N")` binding, an empty `asm("" ::: "memory")` barrier, and **inline VFPU asm
-  where the original SDK or game code used it** (owner decision 2026-10-27, the LittleBigPlanet rule): the header
-  says `asm=vfpu`, a line starting `Original inline VFPU asm:` gives the reason, and every instruction in the
-  asm is a VFPU instruction (no other instruction, label or VFPU branch; the allowed operand forms and `.set` mode
-  switches, both approved by the owner 2026-10-27, are in CONTRIBUTING.md "Ground rules"). Write everything else in
-  C; one non-VFPU instruction makes it `asm-emit` again.
+  where the original SDK or game code used it** (the same rule as the LittleBigPlanet decomp): the header says
+  `asm=vfpu`, a line starting `Original inline VFPU asm:` gives the reason, and every instruction in the asm is a
+  VFPU instruction (no other instruction, label or VFPU branch; the allowed operand forms and `.set` mode switches
+  are in CONTRIBUTING.md "Ground rules"). Write everything else in C; one non-VFPU instruction makes it `asm-emit`
+  again.
 - **Compiler profiles.** MWCC build 219 and the Sony gcc131/gcc171 kits are the defaults; `cc=gcc402x-*` (GCC 4.0.2 +
-  pspdev patch + Allegrex tuning, owner decision 2026-10-27) is secondary, only for functions the defaults cannot
-  reproduce.
+  pspdev patch + Allegrex tuning) is secondary, only for functions the defaults cannot reproduce; `cc=gcc404x-*` is
+  only for the Sony SDK objects docs/GUIDE.md "Source conventions" names.
 - **No steering tricks presented as code.** A construct there only to steer the compiler (a duplicated condition,
   a dummy local or parameter, `volatile`, a self-assignment, a gratuitous cast, a `goto`) is allowed only as the
   only exact form found, marked `MATCH-PENDING matching idiom: <what>` in the note line; it counts in the byte-match
@@ -86,8 +92,8 @@ the brief and this file disagree, the stricter rule applies.
 - **No game material.** Never commit or send retail modules, decrypted assets, disassembly dumps of whole modules,
   keys, saves or private captures. Never upload retail bytes, disassembly or pseudocode to a public or community
   hosted tool (decomp.me, paste sites, public trackers); the model providers the owner already uses for matching
-  lanes may receive the function-level disassembly and pseudocode a lane needs (owner decision 2026-11-10). This
-  permits no other hosted tool. Keep machine-specific paths in the gitignored `hst-config.json`.
+  lanes may receive the function-level disassembly and pseudocode a lane needs. This permits no other hosted tool.
+  Keep machine-specific paths in the gitignored `hst-config.json`.
 - **Shared resources.** Use `--parallel 4` at most for `hstmatch.py`; do not run the tools that write into `src/`
   (`hstgen`, `hstclone`, `hsttmpl`, `hstperm`, `hstnewlib`) or build batches (`hstqueue`) unless the maintainer asked;
   do not search recursively outside `src/`, `wip/`, `docs/`, `symbols/`, `include/` and your own `try/` directory.
