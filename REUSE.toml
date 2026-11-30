@@ -131,6 +131,7 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat"
 
 [[annotations]]
 path = [
+  "src/eboot/strcasecmp_000146ec.c",
   "src/sharing_main/strcasecmp_000146ec.c",
 ]
 precedence = "override"
@@ -300,6 +301,7 @@ path = [
   "src/sharing_main/_iprintf_r_00012a90.c",
   "src/sharing_main/_siprintf_r_00014348.c",
   "src/sharing_main/_vsiprintf_r_0001ad18.c",
+  "src/sharing_main/fiprintf_0000f3b4.c",
   "src/sharing_main/lflush_00013d88.c",
   "src/sharing_main/std_0000f13c.c",
 ]
@@ -345,6 +347,8 @@ SPDX-License-Identifier = "LicenseRef-Newlib-UCB-BSD-3-Clause AND LicenseRef-New
 
 [[annotations]]
 path = [
+  "src/eboot/_strtoul_r_00016498.c",
+  "src/eboot/_strtoull_r_00016694.c",
   "src/sharing_main/_strtoul_r_00016498.c",
   "src/sharing_main/_strtoull_r_00016694.c",
 ]
@@ -357,6 +361,8 @@ SPDX-License-Identifier = "LicenseRef-Newlib-UCB-BSD-4-Clause AND LicenseRef-New
 
 [[annotations]]
 path = [
+  "src/eboot/_strtol_r_00015fb4.c",
+  "src/eboot/_strtoll_r_000161c8.c",
   "src/sharing_main/_strtol_r_00015fb4.c",
   "src/sharing_main/_strtoll_r_000161c8.c",
 ]
