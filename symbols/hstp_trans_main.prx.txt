@@ -431,3 +431,5 @@ FUN_0002245c = 0x0002245c;   # hstclone twin11100306-hstp_trans_main.prx
 FUN_00022478 = 0x00022478;   # hstclone twin11100306-hstp_trans_main.prx
 FUN_00073690 = 0x00073690;   # hstclone twin11100306-hstp_trans_main.prx
 FUN_0001c73c = 0x0001c73c;   # hstclone c211507
+DAT_003e1a00 = 0x003e1a00;   # hstclone c071107
+FUN_0001c5f4 = 0x0001c5f4;   # hstclone c071107

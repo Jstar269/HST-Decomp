@@ -82,6 +82,29 @@ class ProvenanceNoteTests(unittest.TestCase):
         self.assertEqual(L.provenance_note(self.HEADER + "int x;\n" + self.HAND + "\n"), (None, ""))   # code first
         self.assertEqual(L.provenance_note(self.HEADER.strip()), (None, ""))
 
+    def test_a_comment_that_only_mentions_a_kind_is_not_a_note(self) -> None:
+        for comment in ("/* Template instance of src/eboot/a.cpp (a Hand-written reconstruction), written by a script */",
+                        "/* Not a Hand-written reconstruction: origin unknown */",
+                        "/* Restructured from a Mechanical translation of Ghidra pseudocode (hstgen.py tag a1) */",
+                        "/* Adapted from the Clone of src/eboot/a.c (hstclone.py tag t1) */",
+                        "/* Based on the Library source: newlib 1.14.0 libc_stdlib/abort.c function abort */"):
+            self.assertEqual(L.provenance_note(self.HEADER + comment + "\nint x;\n")[0], None, comment)
+
+    def test_the_documented_notes_keep_their_kinds(self) -> None:
+        notes = {
+            "hand": self.HAND,
+            "corrected": "/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: a loop; exact match verified. */",
+            "generated": "/* Mechanical translation of Ghidra pseudocode (hstgen.py tag a1); exact match verified. */",
+            "clone": "/* Clone of src/eboot/a.c (hstclone.py tag t1): addresses substituted. */",
+            "library": "/* Library source: newlib 1.14.0 libc_stdlib/abort.c function abort, preprocessed. */",
+            # hsttmpl.py's destructor templates name the tool after a semicolon, on the note's second line
+            "template": "/* Polymorphic class owning a polymorphic object at +0x8: delete it and\n   clear the pointer; "
+                        "the base destructor (0x100) is out of line (template instance, hsttmpl.py tag t1).\n"
+                        "   Names provisional. */",
+        }
+        for kind, note in notes.items():
+            self.assertEqual(L.provenance_note(self.HEADER + note + "\nint x;\n"), (kind, note))
+
 
 class MainLintTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -158,6 +181,28 @@ class MainLintTests(unittest.TestCase):
             report = json.loads(out_json.read_text(encoding="utf-8"))
             self.assertIn("src/mod/bad_header.c", report["files"]["header"])
             self.assertIn("src/mod/bad_lang.c", report["files"]["lang"])
+
+    def test_a_header_that_does_not_parse_is_a_finding_not_a_crash(self) -> None:
+        # no end=, and a note of a known kind: the report lists the file under `header` instead of stopping
+        self.create_source("mod/no_end.c",
+            "/* HSTMATCH module=A.BIN start=0x0 symbol=FUN_00010003 lang=c99 */\n"
+            "/* Hand-written reconstruction */\n"
+            "extern int FUN_00010004(int);\n"
+            "int FUN_00010003(void) { return 0; }\n"
+        )
+        self.create_source("mod/no_header.c",
+            "/* Hand-written reconstruction */\n"
+            "int FUN_00010005(void) { return 0; }\n"
+        )
+        out_json = self.try_dir / "report.json"
+        with patch.object(L.M, "ROOT", self.root), \
+             patch.object(sys, "argv", ["hstlint.py", "--json", str(out_json)]), \
+             patch("sys.stdout", io.StringIO()):
+            code = L.main()
+        self.assertEqual(code, 0)
+        report = json.loads(out_json.read_text(encoding="utf-8"))
+        self.assertEqual(report["sources"], 2)
+        self.assertEqual(sorted(report["files"]["header"]), ["src/mod/no_end.c", "src/mod/no_header.c"])
 
     def test_main_detects_conflicting_prototypes(self) -> None:
         self.create_source("mod/f1.c",

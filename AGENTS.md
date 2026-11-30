@@ -29,15 +29,18 @@ the brief and this file disagree, the stricter rule applies.
 - **Tools.** A change to anything the toolchain lock hashes (comparison code, compiler profiles, `include/`) is
   finished only when `hstpromote.py migrate-toolchain` has reverified every accepted proof and written the lock; if
   any proof fails, the change is wrong, not the proof. Add synthetic, game-free tests.
-- **Accepted ledger and the public tree** are maintainer work: `tools/hstpromote.py` is the only writer of
-  `data/accepted-ledger.jsonl`, `data/accepted-journal.jsonl` and the two lock files. The public tree is built from
-  the maintainers' tree by their release tooling (`tools/hstrelease.py`).
+- **Accepted ledger and the public tree** are work for the maintainer and the maintainer's own agents:
+  `tools/hstpromote.py` is the only writer of `data/accepted-ledger.jsonl`, `data/accepted-journal.jsonl` and the
+  two lock files. The public tree is built from the maintainers' tree by their release tooling
+  (`tools/hstrelease.py`).
 - **Publishing.** Only the maintainers' publish step pushes to the public repository, after every check it runs has
-  passed; the maintainer's own agents run it without asking for a publish after a verified harvest or of a change to
-  instruction and documentation files, and may push branches to the maintainers' private backup remote without
-  asking. Lane agents never push, and a contributor's agent pushes only to its own fork for a pull request.
-  Nobody force-pushes, rewrites published history, tags or releases. Besides the publish, the maintainers' pre-push
-  hook lets a maintainer's agent push a `docs/*` topic branch, under the same name, for a pull request.
+  passed. The maintainer's own agents may, without asking, land a pull request in the maintainers' tree once they
+  have re-verified it, run `hstpromote.py migrate-toolchain`, run the publish step for any verified update (a
+  harvest, a toolchain migration, a tool change, instruction or documentation files) and push branches to the
+  maintainers' private backup remote. Lane agents never push, and a contributor's agent pushes only to its own fork
+  for a pull request. Nobody force-pushes, rewrites published history, tags or releases. Besides the publish, the
+  maintainers' pre-push hook lets a maintainer's agent push a `docs/*` topic branch, under the same name, for a pull
+  request.
 
 ## Matching rules
 
@@ -72,7 +75,8 @@ the brief and this file disagree, the stricter rule applies.
   `asm=vfpu`, a line starting `Original inline VFPU asm:` gives the reason, and every instruction in the asm is a
   VFPU instruction (no other instruction, label or VFPU branch; the allowed operand forms and `.set` mode switches
   are in CONTRIBUTING.md "Ground rules"). Write everything else in C; one non-VFPU instruction makes it `asm-emit`
-  again.
+  again. The whole rule, including hand-written assembly where the original itself was assembly, is
+  docs/COMPLETION.md "From source, with the original toolchain".
 - **Compiler profiles.** MWCC build 219 and the Sony gcc131/gcc171 kits are the defaults; `cc=gcc402x-*` (GCC 4.0.2 +
   pspdev patch + Allegrex tuning) is secondary, only for functions the defaults cannot reproduce; `cc=gcc404x-*` is
   only for the Sony SDK objects docs/GUIDE.md "Source conventions" names.

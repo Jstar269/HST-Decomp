@@ -12,9 +12,9 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 13,530 sources (measured 2026-11-10), 7,254 are address-substituted **clones** of another matched source
-  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,872 are such
-  translations corrected by hand, 3,120 are hand-written, 136 are instances of container templates, and 85 are newlib
+- Of the 13,651 sources (measured 2026-11-30), 7,300 are address-substituted **clones** of another matched source
+  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,874 are such
+  translations corrected by hand, 3,193 are hand-written, 136 are instances of container templates, and 85 are newlib
   library functions translated from newlib sources (37 more are clones of them, counted among the clones), and 10 have
   no known note kind.
 - 126 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; all others are game code
@@ -130,6 +130,22 @@ match) and `EXACT_FAILS_GATE` (the bytes match but the source fails the fake-mat
 instructions (other than VFPU-only inline asm under the `asm=vfpu` rule), `.word`/`.byte`/`.incbin`, code-emitting pragmas, or `extra=` in `src/`; it never counts either), and `UNPLACED_FUNCTION` (a `helpers=` source defines a function its header does not place). `--json out.json` writes the results (with `words_differ` per source). A source whose target depends on a `static` helper defined earlier in the same file lists it in the header, `helpers=NAME@0xSTART-0xEND[,...]`: mwccpsp emits every function in its own `.text` section, so each function is linked and compared at its own retail address, and the file is EXACT only when all of them match ([CONTRIBUTING.md](../CONTRIBUTING.md#same-file-static-helpers), "Same-file static helpers"); the source claims only the target's range. Build products go to `build/<module>/<dir>__<stem>__<digest>/` (the digest is a short hash of the source's path, so equally named sources in different trees never share them); a full rebuild
 shares `build/` with any concurrent run, so run one at a time.
 
+### Verify a pushed pull-request commit
+
+With the compilers, the campaign directory and `hst-config.json` set up, check out the pull request's head commit and
+run `python tools/hstmatchgate.py <full head SHA>`. The gate refuses a different HEAD and any staged, unstaged or
+untracked change; gitignored local files (`hst-config.json`, `build/`, and `try/` with the whole-module build reports
+that the progress figures read) may stay. Leave the checkout alone until the run finishes, and start no other
+`hstmatch.py` run meanwhile.
+
+The command prints the SHA and the path of a log in the checkout's Git directory, then returns while a detached run
+continues (closing the terminal does not stop it). The run checks the checkout again after the last tool. Both trees
+run `hstmatch.py --all --parallel 4`. The public tree then runs `hstprogress.py --check-readme` (the README table,
+`docs/objdiff-report.json` and the generated figure blocks against the tree); the maintainers' tree, which has the
+accepted ledger, runs `hstproof.py check` and `hstcov.py --proofs`. The log has one `PASS` or `FAIL` line per tool and
+ends with `DONE PASS <sha>` or `DONE FAIL <sha>`; a log without that last line is incomplete. Keep the log private if
+it names local paths.
+
 ## Whole-module build
 
 `hstmatch.py` proves one function at a time. `python tools/hstbuild.py <module>` (a module name, or `all`) is the step
@@ -171,7 +187,47 @@ address.
 Each run writes `try/build/<module>-report.json`: per section whether the link equals retail, per relocation table
 whether the generated table equals retail, the container parts, the sources reproduced in place (their bytes, with
 their relocation-table entries, are tier 2 for `hstprogress.py`), the sources that are EXACT alone but differ in the full
-link, the sources left out and why.
+link, the sources left out and why. The exit status is 0 only when the link succeeds and the whole image equals the retail
+module (with `--shift`, also when the shifted build passes); otherwise it is 1, as for `lbpbuild.py` in lbp-psp-decomp.
+
+## Behavioural check of a near miss
+
+A near miss is MISMATCH to `hstmatch.py` whether it computes the same results as retail or not.
+`python tools/hstcheck.py wip/<file>.c` tells the two apart: after `hstmatch.py` has linked the file, it runs the
+retail function and the linked candidate from the same starting states and compares what each computes. It needs the
+campaign directory (`campaign_root`) for the retail module; the candidate side is the file's own build products.
+lbp-psp-decomp's `tools/lbpcheck.py` is the same tool, with the same states and output.
+
+- **States.** 200 random states by default (`--states N`, `--seed S`; state i of a seed is the same everywhere): every
+  register, HI/LO, every FPU register and a 64 KiB scratch region and 64 KiB stack hold edge values (0, 1, -1,
+  0x80000000, 0x7fffffff and other boundaries), pointers into the scratch region and special floats (+-0, +-1, +-inf,
+  NaN, the largest and smallest normal single). The module's load segments are mapped too, so globals read their
+  retail initial values. On the owner's machine, `--captured PATH` adds states captured from a real run: JSON objects
+  `{"format": "psp-check-state.v1", "gpr": {"a0": "0x..."}, "fpr": {"f12": "0x..."}, "hi", "lo", "fcr31",
+  "memory": [{"address": "0x...", "hex": "..."}]}` (registers by name, missing ones are 0; the memory blocks are the
+  only memory besides the module). A capture holds game memory: keep it under `try/` or outside the checkout.
+- **Running.** Each side runs until control leaves its bytes: a return, its first call, import or tail jump, or a
+  syscall. The tool then compares how control left and where to, the registers, and every byte either side wrote, and
+  names the first difference. By default it compares what a caller or callee can see: at a return the return value
+  (`--returns int|int64|float|void`, default `int`), s0-s7, gp, sp, fp, ra and f20-f31; at a call the argument
+  registers a0-a3, t0-t3, f12-f19 and the saved ones. Temporaries, HI/LO and the function's own stack frame are not
+  compared there, because register allocation and frame layout change them without changing behaviour; `--strict`
+  compares all of them.
+- **Verdicts.** `SAME_RESULTS` ("behaves like the original on N states") is a separate tier, never counted as matched:
+  only EXACT counts, and no proof, ledger or progress figure reads it. `DIFFERENT` names the first state and the first
+  differing exit, register or address. `NOT_CHECKED` gives the reason. A state the retail side cannot finish (it
+  leaves the modelled memory, runs out of steps or meets an instruction the interpreter does not model) is not
+  checked and is counted by reason; one the candidate cannot finish where retail did is a difference.
+- **Interpreter.** `tools/hstinterp.py`, project-authored from the MIPS32 ISA and the Allegrex extensions (no other
+  interpreter's code), refuses by name what it does not model: the VFPU, COP0 and system instructions, division by
+  zero, rounding modes other than nearest, FPU traps. Its FPU is IEEE single with round to nearest, denormals kept and
+  every NaN result 0x7fc00000. `--interp nakagawa` runs both sides in Nakagawa Recomp's reference interpreter instead,
+  as a separate program: build `run_elf` there (`make run_elf`) and set `HSTCHECK_RUN_ELF` to it. That interpreter
+  models only RAM at 0x08000000-0x0bffffff, so the HST modules (loaded at 0) are `NOT_CHECKED` there; the unit tests
+  use it to cross-check the two interpreters on synthetic code when it is available.
+  Nakagawa Recomp is a separate project under GPL-3.0-or-later. None of its code is in this repository and no tool
+  here imports it: `--interp nakagawa` only starts a `run_elf` that you build from your own Nakagawa checkout and
+  reads its output, and the option is off unless you ask for it. That program stays under its own licence.
 
 ## Repository layout
 
@@ -233,7 +289,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`tools/hstsdkunits.py`: runs of non-game functions that contain an `ins $zero` function; the list is in the
   toolchain lock). Game code keeps mwccpsp.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-11-10, the public sources use `mwcc219` (13,404 sources), `gcc171-O2` (104 sources), `gcc171x-O2` (20
+  Measured 2026-11-30, the public sources use `mwcc219` (13,525 sources), `gcc171-O2` (104 sources), `gcc171x-O2` (20
   sources) and `gcc171x-O1` (2 sources).
   <!-- hstprogress:end -->
 - `rodata=0xADDR`, `data=`, `sdata=`, `bss=`, `sbss=`: where the object's sections go when the function refers to
@@ -268,6 +324,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | Tool | Purpose |
 |---|---|
 | `hstmatch.py` | The matcher: compile, link at the retail address, compare bytes exactly. |
+| `hstmatchgate.py` | `<full SHA>`: refuses unless the checkout is clean and HEAD is that commit, then runs the whole match and progress check detached and logs PASS or FAIL per tool and a final `DONE PASS <sha>` or `DONE FAIL <sha>`. See [Verify a pushed pull-request commit](#verify-a-pushed-pull-request-commit). |
 | `hstxverify.py` | Parse ELF artifacts with a second implementation, enforce reviewed function spans, and optionally rebuild with the pinned compiler and linker. |
 | `hstbuild.py` | The whole-module build: compiles the sources as `hstmatch.py` does, scaffolds every byte no source covers from the retail module, links in retail order and compares section by section and as a whole image (`docs/COMPLETION.md`, tier 2). See [Whole-module build](#whole-module-build). |
 | `hstdiff.py` | After a matcher run, print our disassembly next to retail's. |
@@ -276,7 +333,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstconfig.py` | Load, list and check `hst-config.json`; the other tools read their paths through it. |
 | `hstcov.py` | Exact-match coverage per module against the campaign ledger. |
 | `hstobjdiff.py` | Generate an [objdiff](https://github.com/encounter/objdiff) project (`objdiff.json`, objects under `build/objdiff/`) for per-function diffs against retail and a progress report; `check` verifies it against `hstmatch.py` and `hstcov.py` (see `docs/OBJDIFF.md`). |
-| `hstgate.py` | The fake-match gate (`docs/COMPLETION.md`, gate 2): refuses a source with `asm`/`__asm__` that emits instructions, assembler data directives, `#pragma asm`, hand-steered `.text` data or a non-header `#include`; a `register T x asm("$N")` binding, an empty barrier and VFPU-only inline asm under the project rule (header `asm=vfpu`, an `Original inline VFPU asm:` reason line, VFPU instructions only; owner decision 2026-10-27) are allowed and tagged as idioms. `hstmatch.py`, `hstlint.py` and the maintainer's `hstlane.py harvest` (not in the public tree) all call it. |
+| `hstgate.py` | The fake-match gate (`docs/COMPLETION.md`, gate 2): refuses a source with `asm`/`__asm__` that emits instructions, assembler data directives, `#pragma asm`, hand-steered `.text` data or a non-header `#include`. It reads the source as the compiler does: line splices (backslash-newline) are applied first, and a backslash followed only by spaces or tabs before the line end is refused (`loose-line-splice`), because compilers disagree on whether it splices; a `##` paste in a `#define` whose two sides could spell `asm`, `_asm`, `__asm` or `__asm__` is refused (`asm-paste`); and every header the source includes from the repository is checked too, its refusals reported on the source's `#include` line. A `register T x asm("$N")` binding, an empty barrier and VFPU-only inline asm under the project rule (header `asm=vfpu`, an `Original inline VFPU asm:` reason line, VFPU instructions only; owner decision 2026-10-27) are allowed and tagged as idioms. `hstmatch.py`, `hstlint.py` and the maintainer's `hstlane.py harvest` (not in the public tree) all call it. |
 | `hstlint.py` | Quality report over `src/` (note kinds, matching idioms, conflicting declarations). |
 | `hstread.py` | Readability work: `rank` (least readable sources and address pages), `tidy` (Ghidra typedef block to `hst/types.h`), `twins` and `harvest` (port a readability edit to the source's twins; copy a lane's edits back). |
 | `hstgen.py` | Translate Ghidra pseudocode into candidate C/C++ variants and install the exact ones. |
@@ -290,6 +347,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstnewlib.py` | Turn `hstlib.py` hits into exact library sources (preprocessed with `-nostdinc`: newlib's headers plus `include/`, no compiler header text); `--regenerate` rebuilds installed library sources and their clones from the release, file and function their notes record. |
 | `hstqueue.py` | Build work batches for matching agents: near misses first (ranked by code bytes per word left), then functions an earlier lane never reached, then fresh ones; never a matched or blocked function. Near-miss items carry their lever, and `--lever` offers only near misses with given levers. |
 | `hstnearmiss.py` | Re-measure the near misses in `wip/` and give each a word class (which words are wrong) and a lever: the kind of work it needs, decided from its calls, then its control flow, then whether only relocated fields differ (`body`, `structure`, `referent`, `permute`, `types`, `frame`, `expression`), with the `MWCC-DIGEST.md` sections to read. Writes `try/nearmiss-report.json` and `.md`; `hstnearperm.py` seeds only the levers a permuter can fix. |
+| `hstcheck.py` | Behavioural check of a near miss: runs the retail function and the candidate `hstmatch.py` linked from the same random (and, with `--captured`, captured) states in `hstinterp.py` and reports `SAME_RESULTS` ("behaves like the original on N states", never counted as matched), `DIFFERENT` with the first differing register or address, or `NOT_CHECKED` with the reason. See [Behavioural check of a near miss](#behavioural-check-of-a-near-miss). |
 | `hstattempts.py` | Attempt ledger (`try/attempts.json`): one status per function (`exact`, `near`, `skip`, `untouched`, `blocked`) from the batches, the lanes' progress files, `src/`, `wip/` and `data/blocked_functions.json`; `blocked` validates the blocked list. |
 | `hstfamily.py` | Compiler-family predictor (Metrowerks game code versus Sony psp-gcc SDK code) for functions that have no source yet; `evaluate` reports its cross-validated accuracy, `predict` writes `try/family-predictions.json`, which `hstqueue.py --public-first` uses. |
 | `hstreview.py` | Local web app (127.0.0.1) for the owner's human review of matched sources. |

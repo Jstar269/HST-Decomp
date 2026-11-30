@@ -2,8 +2,8 @@
  "core": {
   "comparison_code": {
    "data/sdk-gcc4-units.json": "3baf0a8d5dc2f2c696a04531a246cd83c3fce1793d8014949eea35c20309f9c1",
-   "tools/hstconfig.py": "626e2fe529c14ad9493b3f7a7c3e7935b0d72372bf5d314d0853ea1de9728823",
-   "tools/hstgate.py": "a7016d411f5b830eb21d4d4489544a701b4562b7e9c555c167c7fc3a81683483",
+   "tools/hstconfig.py": "5349668ed2e632f90a0c973aec1baa586fb5678134e5b3ba8afc0308f4262c5a",
+   "tools/hstgate.py": "97a27dd546f7abe7071e8728123cb95fdfcac874bc8e7daad3baf00830167978",
    "tools/hstmatch.py": "77ecc60a98e750b2597093ce0bdf9f4eb367980d1067ac7f10fb19d283f2fe46",
    "tools/hstpromote.py": "31f480fd6deb067473a31532a72848e64786c46e8b39d9899ca61ef9678daebc",
    "tools/hstproof.py": "3fbfae15a064668c6a2412e7698bb2b1a6ed92c627f1d42c45981355985762f1"
@@ -1131,7 +1131,7 @@
    },
    "psp-gcc-4.0.2x": {
     "files": {
-     "psp-gcc-4.0.2x/bin/psp-ar": "6452af2eea333b8c65e1adb92964fc8f97863ab003fa13f9d12bff5345cd7dbe",
+     "psp-gcc-4.0.2x/bin/psp-ar": "b915d4505160f07a77be56ae2a8d50b9df4a4a8b2875c81fc00ec79470054eac",
      "psp-gcc-4.0.2x/bin/psp-as": "3fcf0037111bc2ac9fbda0cb916b194bcbb66a3fd334fcc1d870c951fd4b3fc6",
      "psp-gcc-4.0.2x/bin/psp-c++": "69d9d27b28ba81d515de1dd006ac84ae9459a854a8c12ab0147548c85095983e",
      "psp-gcc-4.0.2x/bin/psp-g++": "69d9d27b28ba81d515de1dd006ac84ae9459a854a8c12ab0147548c85095983e",
@@ -1140,11 +1140,11 @@
      "psp-gcc-4.0.2x/bin/psp-gccbug": "439e7ad99effa71ab927076eb2b929354fca44cc352f05f82b07eb4b23a2c3ba",
      "psp-gcc-4.0.2x/bin/psp-gcov": "f0fd1b850b06922813582acff9ce7c8de264c538534126dae795a05d0c3edfe4",
      "psp-gcc-4.0.2x/bin/psp-ld": "d119ef5866b70ce46293b4ee7bb5ac356d44f93d802ca25580d3ad682b95937b",
-     "psp-gcc-4.0.2x/bin/psp-nm": "3708df3d7ce16e2c1dcdcd722784ae382d4d582276a71ab7bbe2d542f5621202",
+     "psp-gcc-4.0.2x/bin/psp-nm": "2d9ac0fb1f41351fcb82b6b50ed16fd1ff96cc75fca505f89691eafec3548784",
      "psp-gcc-4.0.2x/bin/psp-objcopy": "86698de1a59d2298c3fdbcef007762f0157ccfdafa2ffc58d3310718572996fd",
      "psp-gcc-4.0.2x/bin/psp-objdump": "bb9cfc15da96a8a2dfd4b6c0903e6b15bc746320f6bf4c7694489470f1bd161b",
-     "psp-gcc-4.0.2x/bin/psp-ranlib": "60254978b8ee2c1b21b41d16a18a621dbbcc72e43eb2fa9f916818256c77e9ee",
-     "psp-gcc-4.0.2x/bin/psp-strip": "0d980587ada7ab12193f39271f060d5663aa2f289b0e80d2a0274ce7306e4e42",
+     "psp-gcc-4.0.2x/bin/psp-ranlib": "0593498945113466892cff38f6a2b5b63357579202cc1ddcc3d230f5872200a8",
+     "psp-gcc-4.0.2x/bin/psp-strip": "aca52b90d6de6a8798cb1a1e5bca9b09d0f49746400597d5936dca4bb5aa7e84",
      "psp-gcc-4.0.2x/libexec/gcc/psp/4.0.2/cc1": "927a916866d79fc01cc9559359a769cc759545c51732509fc356fbce3a208529",
      "psp-gcc-4.0.2x/libexec/gcc/psp/4.0.2/cc1plus": "5faed0bfffa5653891546b9fee6a7973f04da89c6a2ff92abbc2fa01dec6335f",
      "psp-gcc-4.0.2x/libexec/gcc/psp/4.0.2/collect2": "6b12b5f5000df4c0bbe788711bdf502a6865f92fbdab2f39e7bc3ac439cee0c3",
@@ -1162,11 +1162,11 @@
     },
     "missing": [],
     "present": true,
-    "sha256": "f9e6891a244014fe6a7f52d10dc09bd3cf29e1d906fef4a0cd6a5a3cc2177423"
+    "sha256": "36465b18729f01a50ea1fafff6ab8718f9e8e28ea40049f83fe19c5dabc2a583"
    },
    "psp-gcc-4.0.4x": {
     "files": {
-     "psp-gcc-4.0.4x/bin/psp-ar": "6452af2eea333b8c65e1adb92964fc8f97863ab003fa13f9d12bff5345cd7dbe",
+     "psp-gcc-4.0.4x/bin/psp-ar": "b915d4505160f07a77be56ae2a8d50b9df4a4a8b2875c81fc00ec79470054eac",
      "psp-gcc-4.0.4x/bin/psp-as": "3fcf0037111bc2ac9fbda0cb916b194bcbb66a3fd334fcc1d870c951fd4b3fc6",
      "psp-gcc-4.0.4x/bin/psp-c++": "cb7e832823e96fd92a95b10acebe1d6de1472e179e06f08c5edb4de31f756164",
      "psp-gcc-4.0.4x/bin/psp-g++": "cb7e832823e96fd92a95b10acebe1d6de1472e179e06f08c5edb4de31f756164",
@@ -1175,11 +1175,11 @@
      "psp-gcc-4.0.4x/bin/psp-gccbug": "515777249031f0cd8fc40ac568a85846b2d40996fd6c9a7504d36e177fa4c8fa",
      "psp-gcc-4.0.4x/bin/psp-gcov": "11469a8b98e7ced77859c950947a370865115205b8d3f723961f2cb563022c01",
      "psp-gcc-4.0.4x/bin/psp-ld": "d119ef5866b70ce46293b4ee7bb5ac356d44f93d802ca25580d3ad682b95937b",
-     "psp-gcc-4.0.4x/bin/psp-nm": "3708df3d7ce16e2c1dcdcd722784ae382d4d582276a71ab7bbe2d542f5621202",
+     "psp-gcc-4.0.4x/bin/psp-nm": "2d9ac0fb1f41351fcb82b6b50ed16fd1ff96cc75fca505f89691eafec3548784",
      "psp-gcc-4.0.4x/bin/psp-objcopy": "86698de1a59d2298c3fdbcef007762f0157ccfdafa2ffc58d3310718572996fd",
      "psp-gcc-4.0.4x/bin/psp-objdump": "bb9cfc15da96a8a2dfd4b6c0903e6b15bc746320f6bf4c7694489470f1bd161b",
-     "psp-gcc-4.0.4x/bin/psp-ranlib": "60254978b8ee2c1b21b41d16a18a621dbbcc72e43eb2fa9f916818256c77e9ee",
-     "psp-gcc-4.0.4x/bin/psp-strip": "0d980587ada7ab12193f39271f060d5663aa2f289b0e80d2a0274ce7306e4e42",
+     "psp-gcc-4.0.4x/bin/psp-ranlib": "0593498945113466892cff38f6a2b5b63357579202cc1ddcc3d230f5872200a8",
+     "psp-gcc-4.0.4x/bin/psp-strip": "aca52b90d6de6a8798cb1a1e5bca9b09d0f49746400597d5936dca4bb5aa7e84",
      "psp-gcc-4.0.4x/libexec/gcc/psp/4.0.4/cc1": "c1e0e28bc0479600df5a98ea11af6cb0b04720e0a18b3e5579eaf4839a7e3769",
      "psp-gcc-4.0.4x/libexec/gcc/psp/4.0.4/cc1plus": "165786919b1a23af1a0d7d0e5055c848118f30ca22277c9737a5ce4b67f67d98",
      "psp-gcc-4.0.4x/libexec/gcc/psp/4.0.4/collect2": "4ba666d02f4bd8dbbc32eee935f09f60e2e13b4236ad93cbd4cf3a296dbbc992"
@@ -1196,7 +1196,7 @@
     },
     "missing": [],
     "present": true,
-    "sha256": "636c26774002677e9f41cbb66b41323de2be7f6b6914745c835d4a779daa812d"
+    "sha256": "ec284ed4ad8ae4962c02c0ffef27f2693aa7657206bcd55ad807c780a7ae3b1a"
    },
    "pspgcc-specs": {
     "files": {},
@@ -1207,7 +1207,7 @@
    }
   }
  },
- "core_digest": "7d7d22eedbcc2537a4a3dd916e056a5931c6cfaf597ddf9b4384d6a1bb665de4",
+ "core_digest": "a3d5e6f24a43ab1b7e14ebb96c88040b00e9bdb717114e200b12a0e2fbafcfee",
  "history": [
   {
    "digest": "9493e6106636aff84e57adce4cf0c985983ac492b1ed6d40292a0f87ce79ae7e",
@@ -1747,6 +1747,23 @@
    "scope": "full",
    "to": "7d7d22eedbcc2537a4a3dd916e056a5931c6cfaf597ddf9b4384d6a1bb665de4",
    "utc": "2026-11-22T04:01:23Z"
+  },
+  {
+   "changes": [
+    "tools/hstconfig.py changed",
+    "tools/hstgate.py changed",
+    "psp-gcc-4.0.2x: psp-gcc-4.0.2x/bin/psp-ar, psp-gcc-4.0.2x/bin/psp-nm, psp-gcc-4.0.2x/bin/psp-ranlib, psp-gcc-4.0.2x/bin/psp-strip",
+    "psp-gcc-4.0.4x: psp-gcc-4.0.4x/bin/psp-ar, psp-gcc-4.0.4x/bin/psp-nm, psp-gcc-4.0.4x/bin/psp-ranlib, psp-gcc-4.0.4x/bin/psp-strip"
+   ],
+   "event": "migrate-toolchain",
+   "from": "7d7d22eedbcc2537a4a3dd916e056a5931c6cfaf597ddf9b4384d6a1bb665de4",
+   "journal_seq": 295,
+   "reason": "HST-Decomp #80 and #86: hstgate.py refuses asm, .text data and includes hidden by C spellings (loose-line-splice, asm-paste, included headers); hstconfig.py has optional keys, expands %VAR% in check and reports a missing wsl.exe as a ConfigError. Also the WSL host binutils update 2.42-4ubuntu2.10 to 2.42-4ubuntu2.11 (2026-11-28) behind the psp-ar, psp-nm, psp-ranlib and psp-strip links of the psp-gcc-4.0.2x and 4.0.4x kits",
+   "reverified": 15839,
+   "run": "20261130T023954Z-1a5dda",
+   "scope": "full",
+   "to": "a3d5e6f24a43ab1b7e14ebb96c88040b00e9bdb717114e200b12a0e2fbafcfee",
+   "utc": "2026-11-30T06:11:21Z"
   }
  ],
  "schema": "hst-decomp.toolchain-manifest.v1",

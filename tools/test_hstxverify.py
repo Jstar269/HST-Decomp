@@ -381,6 +381,24 @@ class ELFParserTests(unittest.TestCase):
             self.assertIn("-B $HOME/hst-gcc/psp-gcc-1.7.1/lib/gcc-lib/psp/", gcc)
             self.assertIn("-c -O2 -G0 -fno-merge-constants -x c++", gcc)
 
+    @unittest.skipIf(os.name == "nt", "runs the compile command with the host's sh")
+    def test_a_source_file_name_runs_no_command(self):
+        """--all rebuilds every source under src/, whose names a pull request chooses: a name such as
+        `abort_$(cd;touch${IFS}x).c` (every character legal on Windows) must stay a name in the GCC compile job."""
+        import subprocess
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as home:
+            root = Path(temp)
+            source = root / "abort_$(cd;touch${IFS}injected).c"
+            source.write_text("void abort(void) {}\n", encoding="utf-8")
+            with mock.patch.object(verifier, "wsl_path", lambda p: str(Path(p).resolve())):
+                command = verifier.compile_command(
+                    source, root / "object.o", root / "compile.log", {"profile": "gcc171-O2", "lang": "c99"},
+                    "/nonexistent", root / "include", "/nonexistent")
+            subprocess.run(["sh", "-c", command], env={**os.environ, "HOME": home}, capture_output=True)
+            self.assertEqual(os.listdir(home), [])
+
     def test_target_symbol_selects_its_section_when_text_names_repeat(self):
         with tempfile.TemporaryDirectory() as temp:
             try:

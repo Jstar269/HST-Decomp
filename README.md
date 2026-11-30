@@ -41,12 +41,12 @@ their owners, are shown only to identify the game, and are not covered by this p
 
 | | Progress | What it counts |
 |---|---|---|
-| **Code matched** (T1) | **41.4%** | 2,385,864 of the 5,763,080 code bytes of the game's functions come from C or C++ that compiles, function by function, to the game's exact bytes. |
-| **Functions matched** (T1) | **68.9%** | 13,533 of the 19,634 game functions. |
-| **Publishable code matched** (T1) | **43.5%** | 2,385,864 of the 5,490,004 code bytes this repository can carry: the game's functions without the Sony SDK and middleware code known so far (that code comes from the player's own copy). |
+| **Code matched** (T1) | **42.1%** | 2,424,100 of the 5,763,080 code bytes of the game's functions come from C or C++ that compiles, function by function, to the game's exact bytes. |
+| **Functions matched** (T1) | **69.5%** | 13,654 of the 19,634 game functions. |
+| **Publishable code matched** (T1) | **44.2%** | 2,424,100 of the 5,489,812 code bytes this repository can carry: the game's functions without the Sony SDK and middleware code known so far (that code comes from the player's own copy). |
 | **Built from source** (T2) | **30.9%** | The share of the game's program files that the whole build reproduces, byte for byte, from this source. |
 
-Code and functions matched are the figures the trackers ([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show. The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-11-10 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-11-02.
+Code and functions matched are the figures the trackers ([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show. The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-11-30 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-11-02.
 
 <!-- hstprogress:end -->
 
@@ -82,14 +82,14 @@ output of the game to web tools such as decomp.me, pastebins or public issues.
 
 <!-- hstprogress:begin readme-progress -->
 
-**13,530 exact sources** (13,533 functions) and 1,306 near misses, measured 2026-11-10 with `python tools/hstcov.py`
+**13,651 exact sources** (13,654 functions) and 1,318 near misses, measured 2026-11-30 with `python tools/hstcov.py`
 and counted in code bytes:
 
 | Module | Matched / functions | Matched / code bytes | Share of bytes |
 |---|---|---|---|
-| `EBOOT.BIN` | 6,834 / 9,804 | 1,238,864 / 2,849,076 | 43.483 % |
-| `hstp_trans_main.prx` (Sharing Version) | 6,699 / 9,830 | 1,147,000 / 2,914,004 | 39.362 % |
-| **Both** | 13,533 / 19,634 | 2,385,864 / 5,763,080 | 41.399 % |
+| `EBOOT.BIN` | 6,909 / 9,804 | 1,261,556 / 2,849,076 | 44.279 % |
+| `hstp_trans_main.prx` (Sharing Version) | 6,745 / 9,830 | 1,162,544 / 2,914,004 | 39.895 % |
+| **Both** | 13,654 / 19,634 | 2,424,100 / 5,763,080 | 42.063 % |
 
 <!-- hstprogress:end -->
 

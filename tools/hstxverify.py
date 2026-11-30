@@ -723,7 +723,7 @@ def compile_command(
     source_wsl = wsl_path(source)
     return (
         f"t=$(mktemp -d /tmp/hstxverify-gcc.XXXXXX) && "
-        f'cp {shlex.quote(source_wsl)} "$t/{source.name}" && cd "$t" && '
+        f'cp {shlex.quote(source_wsl)} "$t/" && cd "$t" && '
         f"if {selected['driver']} {b_prefix}-c {selected['flags']} -x {language} "
         f"-o obj.o {shlex.quote(source.name)} > log 2>&1; then rc=0; else rc=$?; fi; "
         f"cp log {shlex.quote(wsl_path(log))}; "

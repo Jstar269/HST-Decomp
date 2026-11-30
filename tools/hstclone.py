@@ -10,11 +10,13 @@ mapping from the two retail byte streams. It then rewrites the exemplar's addres
 (FUN_/DAT_/LAB_/PTR_/jtbl_), with data references allowed a constant symbol+offset shift. Every
 occurrence of the exemplar's own address (function and class names) is retargeted, and the
 header's start, end and symbol are set to the clone's. Only candidates that hstmatch.py reports
-EXACT are written to src/, with a provenance note naming the exemplar.
+EXACT are written to src/, with a provenance note naming the exemplar. A starter function that an open good first
+issue holds (data/starter-issues.json) is never a clone target: its contributor matches it.
 """
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import re
 import subprocess
@@ -33,6 +35,20 @@ NOTE = re.compile(r"^/\*\s*(Mechanical translation|Clone of).*?\*/\n", re.M)
 MAX_DATA_SHIFT = 0x10000
 # I-type opcodes that write rt: ALU immediates and integer loads (lui is handled separately)
 GPR_WRITE_RT = set(range(0x08, 0x0F)) | set(range(0x20, 0x27))
+# I-type opcodes whose rs is a GPR operand and whose immediate completes it (a lui's low half): ALU immediates, integer
+# and FPU loads/stores, cache, ll/sc and the VFPU loads/stores (lv.s lvl/lvr.q lv.q sv.s svl/svr.q sv.q). In the other
+# opcodes from 8 up the rs field is no base register (COP1/COP2/VFPU sub-ops and formats, SPECIAL2/SPECIAL3) or the
+# immediate is no low half (branch-likely offsets).
+LO_HALF_OPS = set(range(0x08, 0x0F)) | set(range(0x20, 0x30)) | {0x30, 0x31, 0x32, 0x35, 0x36, 0x38, 0x39, 0x3A, 0x3D, 0x3E}
+
+
+def tag_arg(value: str) -> str:
+    """--tag of the tools that write into src/ (hstclone, hstgen, hsttmpl): letters, digits, `_`, `.` and `-` only. The
+    tag goes into each written source's provenance note, and tools/hstlint.py (NOTE_KINDS) reads no other tag; it
+    also names the run's directory under try/."""
+    if not re.fullmatch(r"[\w.-]+", value) or value.strip(".") == "":
+        raise argparse.ArgumentTypeError(f"{value!r}: use letters, digits, '_', '.' and '-' only")
+    return value
 
 
 def words(data: bytes) -> list[int]:
@@ -53,7 +69,7 @@ def analyse(ws: list[int]) -> tuple[tuple[int, ...], list[tuple[str, int, int]]]
             hi[rt] = (w & 0xFFFF) << 16
             refs.append(("hi", i, (w & 0xFFFF) << 16))
             continue
-        elif op >= 8 and rs in hi:
+        elif op in LO_HALF_OPS and rs in hi:
             sig.append(w & 0xFFFF0000)
             imm = w & 0xFFFF
             if op not in (0x0C, 0x0D, 0x0E) and imm & 0x8000:  # andi/ori/xori zero-extend
@@ -62,10 +78,12 @@ def analyse(ws: list[int]) -> tuple[tuple[int, ...], list[tuple[str, int, int]]]
         else:
             sig.append(w)
         # a register written here no longer holds a lui high half
-        if op in (0x00, 0x1C, 0x1F):
+        if op in (0x00, 0x1C) or (op == 0x1F and (w & 0x3F) == 0x20):  # seb/seh/wsbh/bitrev write rd
             hi.pop((w >> 11) & 31, None)
-        elif op in GPR_WRITE_RT or (op == 0x11 and rs == 0):
+        elif op in GPR_WRITE_RT or op in (0x1F, 0x30, 0x38) or (op == 0x11 and rs in (0, 2)):  # ext/ins, ll/sc, mfc1/cfc1
             hi.pop(rt, None)
+        elif op == 3:                                   # jal links into ra
+            hi.pop(31, None)
     return tuple(sig), refs
 
 
@@ -204,6 +222,30 @@ def retarget(text: str, e_start: int, t_start: int, t_end: int, calls: dict[int,
     return head + "\n" + rest
 
 
+def covered_starts(module: str, starts) -> set[int]:
+    """The function starts among `starts` that a source in src/ already covers in `module`: its own start, a function
+    inside a source that spans several functions, or a function a source places with helpers=."""
+    spans = []
+    for q in (M.ROOT / "src").rglob("*"):
+        if q.suffix in (".c", ".cpp"):
+            h = M.parse_header(q)
+            if h["module"] == module:
+                spans.append((h["start"], max(h["end"], h["start"] + 1)))
+                spans += [(lo, hi) for _name, lo, hi in h.get("helpers") or []]
+    spans.sort()
+    los = [lo for lo, _hi in spans]
+    reach, top = [], 0
+    for _lo, hi in spans:
+        top = max(top, hi)
+        reach.append(top)
+    out = set()
+    for t in starts:
+        i = bisect.bisect_right(los, t) - 1
+        if i >= 0 and reach[i] > t:
+            out.add(t)
+    return out
+
+
 def load_functions(ledger: dict, name: str) -> dict[int, tuple[int, tuple]]:
     module = next(m for m in ledger["modules"] if m["name"] == name)
     data, seg = M.module_bytes({}, name)
@@ -218,7 +260,7 @@ def load_functions(ledger: dict, name: str) -> dict[int, tuple[int, tuple]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tag", required=True)
+    ap.add_argument("--tag", required=True, type=tag_arg)
     ap.add_argument("--module", default="EBOOT.BIN", help="module whose functions are the clone targets")
     ap.add_argument("--from-module", help="module whose exact sources are the exemplars (default: --module)")
     ap.add_argument("--parallel", type=int, default=12)
@@ -240,6 +282,9 @@ def main() -> int:
             sources[h["module"]][h["start"]] = p
     exemplars: dict[int, Path] = sources[source_module]
     matched_targets = set(sources[args.module])
+    import hstattempts as A   # here, not at the top: hstattempts' users import this module too
+    # an open good first issue holds these for new contributors (data/starter-issues.json): never a clone target
+    held = {s for (m, s) in A.load_starters(M.ROOT / A.STARTER_RELPATH) if m == args.module}
     if args.public_only:
         import hstorigin
         import hstpublish
@@ -269,7 +314,7 @@ def main() -> int:
         if not same_module:
             text = text.replace(f"module={source_module}", f"module={args.module}", 1)
         for t_start in by_sig[sig]:
-            if t_start in matched_targets or (same_module and t_start == e_start):
+            if t_start in matched_targets or t_start in held or (same_module and t_start == e_start):
                 continue
             t_end, (_sig, t_refs) = functions[t_start]
             maps = mapping(e_refs, t_refs)
@@ -313,11 +358,9 @@ def main() -> int:
             status[str((M.ROOT / row["source"]).resolve())] = row["status"]
     dest_dir = M.ROOT / "src" / SRC_DIRS[args.module]
     dest_dir.mkdir(parents=True, exist_ok=True)
-    ranges = [(int(h["start"]), int(h["end"])) for h in (M.parse_header(q) for q in (M.ROOT / "src").rglob("*")
-              if q.suffix in (".c", ".cpp")) if h["module"] == args.module]
-    covered = {h_start for h_start, _ in ranges}
-    # a run source (one file over several functions) covers every target inside its range, not only its start
-    covered |= {t for t in candidates if any(lo <= t < hi for lo, hi in ranges if hi - lo > 0)}
+    # a run source (one file over several functions) covers every target inside its range, not only its start, and
+    # a source's helpers= placements cover those functions too
+    covered = covered_starts(args.module, candidates)
     accepted = 0
     accepted_bytes = 0
     committed: dict[str, int] = {}
