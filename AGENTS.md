@@ -92,7 +92,10 @@ the brief and this file disagree, the stricter rule applies.
   lines of `symbols/` (append only), and never hand-edit the ledger, journal or lock files.
 - **Never lower a figure.** A change that would drop accepted bytes or lower a progress figure is refused, not
   worked around; `hstpromote.py` refuses a promotion that loses coverage, and only an explicit `retract` with a
-  reason removes accepted bytes.
+  reason removes accepted bytes. The one way to publish a lower figure is a recorded correction: when a reviewed
+  pull request fixes how a figure is computed and the maintainer has approved the lower figure, that one publish
+  runs `hstrelease.py --correction PR --reason TEXT --lower FILE:KEY`, which lowers only the named figures and
+  records the pull request, the reason and each old and new value in the release commits.
 - **No game material.** Never commit or send retail modules, decrypted assets, disassembly dumps of whole modules,
   keys, saves or private captures. Never upload retail bytes, disassembly or pseudocode to a public or community
   hosted tool (decomp.me, paste sites, public trackers); the model providers the owner already uses for matching

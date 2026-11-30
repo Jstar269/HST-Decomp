@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Synthetic tests for the publish tool's never-lower guard and licence-compliance gate (hstrelease.py) and the
-generated figure blocks (hstprogress.py). No game bytes: every figure and document here is made up."""
+"""Synthetic tests for the publish tool's never-lower guard, its recorded corrections and licence-compliance gate
+(hstrelease.py) and the generated figure blocks (hstprogress.py). No game bytes: every figure and document here is
+made up."""
 from __future__ import annotations
 
 import contextlib
@@ -179,6 +180,198 @@ class GuardTests(unittest.TestCase):
                                   "docs/objdiff-report.json": None}, published()), [])
 
 
+def all_code(progress: float, t1: float = 17.1) -> dict[str, str]:
+    """published() with an all-code milestone at `progress` and the tier-1 badge at `t1`."""
+    doc = milestones()
+    doc["milestones"].append({"id": "all-code", "title": "All code", "progress": progress, "detail": "x",
+                              "reached": None, "regressed": False})
+    return dict(published(), **{"progress.json": badge(0.0, t1), "docs/milestones.json": json.dumps(doc)})
+
+
+ALL_CODE = "docs/milestones.json:all-code.progress"
+
+
+def correction(*lower: str, pr: str = "92", reason: str = "Sony-module bytes enter the denominator") -> R.Correction:
+    return R.parse_correction(pr, reason, list(lower))
+
+
+class CorrectionTests(unittest.TestCase):
+    """A recorded correction (#92: the all-code milestone was published too high, 42.25% corrected to 41.36%) lowers
+    exactly the figures it names, for one publish, and is recorded; the default still refuses every drop."""
+
+    def test_the_default_still_refuses_a_lower_figure(self) -> None:
+        drops = R.guard(all_code(42.249397), all_code(41.355254))
+        self.assertEqual(drops, ["docs/milestones.json all-code.progress: 42.2494 published, now 41.3553"])
+        refused, corrected, lower = R.review(all_code(42.249397), all_code(41.355254))
+        self.assertEqual((refused, corrected), (drops, []))
+        self.assertEqual([d.figure for d in lower], [ALL_CODE])
+
+    def test_a_named_figure_may_go_down(self) -> None:
+        refused, corrected, _ = R.review(all_code(42.249397), all_code(41.355254), correction(ALL_CODE))
+        self.assertEqual(refused, [])
+        self.assertEqual([(d.figure, d.was, d.now) for d in corrected], [(ALL_CODE, 42.249397, 41.355254)])
+
+    def test_every_other_drop_still_refuses(self) -> None:
+        refused, corrected, _ = R.review(all_code(42.2, t1=17.1), all_code(41.3, t1=17.0), correction(ALL_CODE))
+        self.assertEqual(refused, ["progress.json t1_percent: 17.1 published, now 17"])
+        self.assertEqual([d.figure for d in corrected], [ALL_CODE])
+
+    def test_a_named_figure_that_does_not_go_down_refuses(self) -> None:
+        # a correction left on the command line cannot be reused once the lower figure is published
+        for cand in (all_code(41.3), all_code(42.0)):
+            with self.subTest(cand=json.loads(cand["docs/milestones.json"])["milestones"][-1]["progress"]):
+                refused, corrected, _ = R.review(all_code(41.3), cand, correction(ALL_CODE))
+                self.assertEqual(corrected, [])
+                self.assertEqual(len(refused), 1)
+                self.assertIn(f"--lower {ALL_CODE}", refused[0])
+        refused, _, _ = R.review(all_code(42.2), all_code(41.3), correction(ALL_CODE, "progress.json:t1_percent"))
+        self.assertEqual(len(refused), 1)
+        self.assertIn("--lower progress.json:t1_percent", refused[0])
+
+    def test_null_missing_and_moved_functions_are_never_corrected(self) -> None:
+        doc = json.loads(all_code(42.2)["docs/milestones.json"])
+        doc["milestones"][-1]["progress"] = None
+        refused, corrected, _ = R.review(all_code(42.2), dict(all_code(42.2), **{
+            "docs/milestones.json": json.dumps(doc)}), correction(ALL_CODE))
+        self.assertIn("docs/milestones.json all-code.progress: 42.2 published, now null", refused)
+        self.assertEqual(corrected, [])
+        del doc["milestones"][-1]
+        refused, _, _ = R.review(all_code(42.2), dict(all_code(42.2), **{"docs/milestones.json": json.dumps(doc)}),
+                                 correction(ALL_CODE))
+        self.assertIn("docs/milestones.json all-code.progress: 42.2 published, now missing", refused)
+        old, new = structural()
+        report_doc = json.loads(new["docs/objdiff-report.json"])
+        del unit(report_doc, "src/m/f_10.c")["functions"][0]
+        refused, _, _ = R.review(old, dict(new, **{"docs/objdiff-report.json": json.dumps(report_doc)}),
+                                 correction("docs/objdiff-report.json:src/m/f_10.c.matched_code"))
+        self.assertTrue(any("FUN_10" in d and "disappeared" in d for d in refused), refused)
+
+    def test_the_command_line_must_name_the_pr_a_reason_and_the_figures(self) -> None:
+        self.assertIsNone(R.parse_correction(None, None, None))
+        c = R.parse_correction("#92", "  the all-code   denominator left out Sony-module bytes ", [ALL_CODE, ALL_CODE])
+        self.assertEqual(c, R.Correction(92, "the all-code denominator left out Sony-module bytes", (ALL_CODE,)))
+        bad = {"a reason without --correction": (None, "x", []),
+               "a figure without --correction": (None, None, [ALL_CODE]),
+               "no reason": ("92", None, [ALL_CODE]),
+               "a blank reason": ("92", "  ", [ALL_CODE]),
+               "a reason on two lines": ("92", "one\nCo-Authored-By: x", [ALL_CODE]),
+               "no figure": ("92", "x", []),
+               "a pull request that is not a number": ("main", "x", [ALL_CODE]),
+               "pull request 0": ("0", "x", [ALL_CODE]),
+               "an unknown figure file": ("92", "x", ["docs/other.json:all-code.progress"]),
+               "no key": ("92", "x", ["progress.json"])}
+        for name, argv in bad.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                R.parse_correction(*argv)
+
+    def test_trailers_join_the_message_trailer_block(self) -> None:
+        lines = ["Figure-Correction: #92", "Correction-Reason: x"]
+        self.assertEqual(R.with_trailers("Publish HST #96", lines),
+                         "Publish HST #96\n\nFigure-Correction: #92\nCorrection-Reason: x\n")
+        self.assertEqual(R.with_trailers("Publish\n\nBody text.\n\nCo-Authored-By: A <a@example.invalid>\n", lines),
+                         "Publish\n\nBody text.\n\nCo-Authored-By: A <a@example.invalid>\n"
+                         "Figure-Correction: #92\nCorrection-Reason: x\n")
+        self.assertEqual(R.with_trailers("Publish\n\nBody: one\nnot a trailer\n", lines),
+                         "Publish\n\nBody: one\nnot a trailer\n\nFigure-Correction: #92\nCorrection-Reason: x\n")
+        c = correction(ALL_CODE)
+        _, corrected, _ = R.review(all_code(42.249397), all_code(41.355254), c)
+        self.assertEqual(R.correction_trailers(c, corrected), [
+            "Figure-Correction: #92", "Correction-Reason: Sony-module bytes enter the denominator",
+            f"Lowered-Figure: {ALL_CODE} 42.249397 -> 41.355254"])
+        self.assertTrue(all(R.TRAILER.match(ln) for ln in R.correction_trailers(c, corrected)))
+
+    def run_main(self, argv: list[str], lowers: bool) -> tuple[int, dict[str, object], str]:
+        """hstrelease.main() as an --apply with every step stubbed; the message each committing step received."""
+        seen: dict[str, object] = {}
+
+        def guard(public: Path, clean: Path, corr: R.Correction | None = None) -> list[R.Drop]:
+            """Step 3 on synthetic figures: the all-code milestone goes from 42.249397 to 41.355254 when `lowers`."""
+            seen["correction"] = corr
+            refused, corrected, _ = R.review(all_code(42.249397), all_code(41.355254 if lowers else 42.249397), corr)
+            if refused:
+                raise R.Refused("\n".join(refused))
+            return corrected
+
+        stubs = {"git": lambda cwd, *a, check=True: "public\n",
+                 "public_worktree": lambda repo: Path("pub"),
+                 "push_preparation": lambda repo, m, apply: seen.__setitem__("full", m) or "0" * 40,
+                 "clean_worktree": lambda repo, base, tmp, date: Path("clean"),
+                 "reuse_check": lambda tree, what: None,
+                 "never_lower": guard,
+                 "commit_regenerated": lambda clean: ["docs/milestones.json"],
+                 "sync": lambda public, clean, tmp, m, apply: seen.__setitem__("public", m) or (Path("synced"), []),
+                 "match": lambda tree, sources, parallel: None,
+                 "commit_figures": lambda repo, clean, base, date, m, paths: seen.__setitem__("figures", m)}
+        err = io.StringIO()
+        with contextlib.ExitStack() as stack:
+            for name, stub in stubs.items():
+                stack.enter_context(mock.patch.object(R, name, stub))
+            stack.enter_context(mock.patch.object(sys, "argv", ["hstrelease.py", "--apply", "-m", "Publish", *argv]))
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            stack.enter_context(contextlib.redirect_stderr(err))
+            try:
+                rc = R.main()
+            except SystemExit as e:
+                rc = e.code
+        return rc, seen, err.getvalue()
+
+    def test_main_is_off_by_default(self) -> None:
+        self.assertEqual(self.run_main([], lowers=False)[:2], (0, {"full": "Publish", "correction": None,
+                                                                   "public": "Publish", "figures": "Publish"}))
+        rc, seen, _ = self.run_main([], lowers=True)
+        self.assertEqual(rc, 1)
+        self.assertNotIn("public", seen)
+
+    def test_main_records_the_correction_in_every_release_commit(self) -> None:
+        rc, seen, err = self.run_main(["--correction", "92", "--reason", "Sony-module bytes enter the denominator",
+                                       "--lower", ALL_CODE], lowers=True)
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(seen["full"], "Publish\n\nFigure-Correction: #92\n"
+                                       "Correction-Reason: Sony-module bytes enter the denominator\n")
+        recorded = seen["full"] + f"Lowered-Figure: {ALL_CODE} 42.249397 -> 41.355254\n"
+        self.assertEqual(seen["public"], recorded)
+        self.assertEqual(seen["figures"], recorded)
+
+    def test_main_refuses_an_incomplete_or_stale_correction(self) -> None:
+        rc, seen, err = self.run_main(["--correction", "92", "--lower", ALL_CODE], lowers=True)
+        self.assertEqual((rc, seen), (2, {}))
+        self.assertIn("--reason", err)
+        rc, seen, _ = self.run_main(["--correction", "92", "--reason", "x", "--lower", ALL_CODE], lowers=False)
+        self.assertEqual(rc, 1)
+        self.assertNotIn("public", seen)
+
+
+class NeverLowerTests(unittest.TestCase):
+    """Step 3 against a real public worktree: the refusal names the --lower arguments, and only a correction
+    passes."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.public, self.clean = base / "public", base / "clean"
+        R.git(base, "init", "-q", "-b", "public", str(self.public))
+        for key, value in (("user.name", "Test"), ("user.email", "test@example.invalid"), ("commit.gpgsign", "false")):
+            R.git(self.public, "config", key, value)
+        for root, figs in ((self.public, all_code(42.249397)), (self.clean, all_code(41.355254))):
+            for rel, text in figs.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(text, encoding="utf-8")
+        R.git(self.public, "add", "-A")
+        R.git(self.public, "commit", "-q", "-m", "published")
+
+    def test_refusal_then_correction(self) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(R.Refused) as refused:
+            R.never_lower(self.public, self.clean)
+        self.assertIn("all-code.progress: 42.2494 published, now 41.3553", str(refused.exception))
+        self.assertIn(f"--correction PR --reason TEXT --lower {ALL_CODE}", str(refused.exception))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            corrected = R.never_lower(self.public, self.clean, correction(ALL_CODE))
+        self.assertEqual([d.figure for d in corrected], [ALL_CODE])
+        self.assertIn("recorded correction #92 lowers 1 figure(s)", out.getvalue())
+
+
 def fake_reuse(root: Path, body: str) -> Path:
     """A tree whose tools/hstreuse.py is the given stand-in script (no game bytes, no real check)."""
     (root / "tools").mkdir(parents=True, exist_ok=True)
@@ -236,7 +429,7 @@ class ReuseGateTests(unittest.TestCase):
                  "public_worktree": lambda repo: Path("pub"),
                  "push_preparation": lambda repo, m, apply: calls.append("prep") or "0" * 40,
                  "clean_worktree": lambda repo, base, tmp, date: calls.append("clean") or Path("clean"),
-                 "never_lower": lambda public, clean: calls.append("guard"),
+                 "never_lower": lambda public, clean, correction=None: calls.append("guard") or [],
                  "sync": lambda public, clean, tmp, m, apply: calls.append("sync") or (Path("synced"), []),
                  "match": lambda tree, sources, parallel: calls.append("match"),
                  "push": lambda public: calls.append("push"),

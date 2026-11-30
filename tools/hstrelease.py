@@ -4,6 +4,7 @@
     python tools/hstrelease.py                     dry run (the default): nothing is committed, synced or pushed
     python tools/hstrelease.py --apply -m MSG      commit on full, sync the public worktree and commit it there
     python tools/hstrelease.py --push -m MSG       --apply, then push `public` as the remote's main and verify it
+    ... --correction PR --reason TEXT --lower FILE:KEY   a recorded correction (step 3): only for a reviewed fix
 
 Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1, on a problem):
 
@@ -19,6 +20,12 @@ Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1
     refuses), so nothing is synced or committed on the public branch from a commit that is not.
  3. Never-lower guard: every figure of progress.json, docs/milestones.json and docs/objdiff-report.json is compared
     with the last published one (HEAD of the public worktree); a figure that goes down or becomes null refuses.
+    The one exception is a recorded correction, off by default and good for one publish: --correction PR
+    --reason TEXT --lower FILE:KEY (repeat --lower for each figure) lets exactly the named figures go down, to a
+    number, because the reviewed pull request PR corrects how they were computed. A named figure that does not go
+    down refuses, and every other drop still refuses. The PR, the reason and each lowered figure (published and new
+    value) are recorded as trailers (Figure-Correction, Correction-Reason, Lowered-Figure) of the commit on full,
+    the public commit and the figures commit.
  4. --apply/--push: the figure files step 2 rewrote are committed in the clean (detached, never pushed) worktree,
     because the sync refuses uncommitted changes to tracked files; any other modified tracked file refuses. Then
     `hstpublic.py sync` from the clean worktree into the public worktree (the dry run mirrors into a detached
@@ -45,6 +52,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURE_FILES = ("progress.json", "docs/milestones.json", "docs/objdiff-report.json")
@@ -197,7 +205,20 @@ def moved(name: str, old_doc, new_doc) -> list[str]:
     return out
 
 
-def lowered(name: str, old_doc, new_doc) -> list[str]:
+class Drop(NamedTuple):
+    """One figure that is lower in the candidate than published; `now` is None when it became null or missing."""
+    file: str
+    key: str
+    was: float
+    now: float | None
+    text: str
+
+    @property
+    def figure(self) -> str:
+        return f"{self.file}:{self.key}"
+
+
+def drops(name: str, old_doc, new_doc) -> list[Drop]:
     """Every figure of `name` that is lower in `new_doc` than in `old_doc`, null, or gone."""
     old, new = figures(name, old_doc), figures(name, new_doc)
     out = []
@@ -206,18 +227,65 @@ def lowered(name: str, old_doc, new_doc) -> list[str]:
             continue
         now = new.get(key)
         if key not in new:
-            out.append(f"{name} {key}: {was:g} published, now missing")
+            out.append(Drop(name, key, was, None, f"{name} {key}: {was:g} published, now missing"))
         elif now is None:
-            out.append(f"{name} {key}: {was:g} published, now null")
+            out.append(Drop(name, key, was, None, f"{name} {key}: {was:g} published, now null"))
         elif now < was - 1e-9:
-            out.append(f"{name} {key}: {was:g} published, now {now:g}")
+            out.append(Drop(name, key, was, now, f"{name} {key}: {was:g} published, now {now:g}"))
     return out
 
 
-def guard(published: dict[str, str | None], candidate: dict[str, str]) -> list[str]:
-    """Drops of every FIGURE_FILES figure from the published text to the candidate text ({path: text}; a path that
-    was never published has no baseline)."""
-    out = []
+def lowered(name: str, old_doc, new_doc) -> list[str]:
+    """Every figure of `name` that is lower in `new_doc` than in `old_doc`, null, or gone."""
+    return [d.text for d in drops(name, old_doc, new_doc)]
+
+
+class Correction(NamedTuple):
+    """A recorded correction (--correction PR --reason TEXT --lower FILE:KEY ...): for this one publish, the named
+    figures may go down to a lower number. Nothing else is waived: every other drop, a figure that becomes null or
+    missing, and every moved() problem still refuse, and a named figure that does not go down refuses too, so a
+    correction cannot be left on a command line and reused for a later publish."""
+    pr: int
+    reason: str
+    figures: tuple[str, ...]
+
+
+def parse_correction(pr: str | None, reason: str | None, lower: list[str] | None) -> Correction | None:
+    """The correction the command line asks for, or None (the default); ValueError for an incomplete one."""
+    lower = lower or []
+    if pr is None:
+        if reason is not None or lower:
+            raise ValueError("--reason and --lower are only accepted with --correction PR")
+        return None
+    m = re.fullmatch(r"#?([1-9]\d*)", pr.strip())
+    if not m:
+        raise ValueError(f"--correction takes the number of the pull request that makes the correction, not {pr!r}")
+    text = " ".join((reason or "").split())
+    if not text or "\n" in (reason or ""):
+        raise ValueError("--correction needs --reason: one line saying why the published figure was wrong")
+    if not lower:
+        raise ValueError("--correction needs one --lower FILE:KEY for each figure it lowers (a dry run without "
+                         "--correction prints them)")
+    named = []
+    for item in lower:
+        file, sep, key = item.partition(":")
+        if not sep or file not in FIGURE_FILES or not key:
+            raise ValueError(f"--lower {item!r} is not FILE:KEY with FILE one of {', '.join(FIGURE_FILES)}")
+        if item not in named:
+            named.append(item)
+    return Correction(int(m.group(1)), text, tuple(named))
+
+
+def review(published: dict[str, str | None], candidate: dict[str, str],
+           correction: Correction | None = None) -> tuple[list[str], list[Drop], list[Drop]]:
+    """(refusals, corrected drops, refused drops to a number) of every FIGURE_FILES figure from the published text to
+    the candidate text ({path: text}; a path that was never published has no baseline). Without a correction every
+    drop refuses; with one, a drop of a figure it names to a lower number is corrected instead, and each named figure
+    that does not go down refuses."""
+    allowed = set(correction.figures) if correction else set()
+    out: list[str] = []
+    corrected: list[Drop] = []
+    lower: list[Drop] = []
     for name in FIGURE_FILES:
         if published.get(name) is None:
             continue
@@ -225,8 +293,43 @@ def guard(published: dict[str, str | None], candidate: dict[str, str]) -> list[s
             out.append(f"{name}: published, now missing")
             continue
         old_doc, new_doc = json.loads(published[name]), json.loads(candidate[name])
-        out += lowered(name, old_doc, new_doc) + moved(name, old_doc, new_doc)
-    return out
+        for d in drops(name, old_doc, new_doc):
+            if d.figure in allowed and d.now is not None:
+                corrected.append(d)
+            else:
+                out.append(d.text)
+                if d.now is not None:
+                    lower.append(d)
+        out += moved(name, old_doc, new_doc)
+    if correction:
+        done = {d.figure for d in corrected}
+        out += [f"--lower {f}: this publish does not lower that figure to a number (stale or mistyped correction)"
+                for f in correction.figures if f not in done]
+    return out, corrected, lower
+
+
+def guard(published: dict[str, str | None], candidate: dict[str, str]) -> list[str]:
+    """Drops of every FIGURE_FILES figure from the published text to the candidate text ({path: text}; a path that
+    was never published has no baseline)."""
+    return review(published, candidate)[0]
+
+
+def correction_trailers(correction: Correction, corrected: list[Drop] | None = None) -> list[str]:
+    """The git trailers that record a correction in the release commits: the pull request, the reason and, once
+    step 3 has measured them, each lowered figure with its published and new value."""
+    lines = [f"Figure-Correction: #{correction.pr}", f"Correction-Reason: {correction.reason}"]
+    lines += [f"Lowered-Figure: {d.figure} {d.was:.12g} -> {d.now:.12g}" for d in corrected or []]
+    return lines
+
+
+def with_trailers(message: str, lines: list[str]) -> str:
+    """`message` with `lines` added to its trailer block (its last paragraph when every line of it is a trailer,
+    else a new last paragraph), so git and step 5 read them as trailers."""
+    body = message.rstrip("\n")
+    last = body.rsplit("\n\n", 1)[-1]
+    if "\n\n" in body and all(TRAILER.match(ln) for ln in last.splitlines()):
+        return body + "\n" + "\n".join(lines) + "\n"
+    return body + "\n\n" + "\n".join(lines) + "\n"
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -344,8 +447,8 @@ def reuse_check(tree: Path, what: str) -> None:
     print(f"licence compliance: {what} is COMPLIANT")
 
 
-def never_lower(public: Path, clean: Path) -> None:
-    """Step 3."""
+def never_lower(public: Path, clean: Path, correction: Correction | None = None) -> list[Drop]:
+    """Step 3; the drops a recorded correction allows (none without one)."""
     published = {}
     for name in FIGURE_FILES:
         r = subprocess.run(["git", "show", f"HEAD:{name}"], cwd=public, capture_output=True, text=True,
@@ -355,13 +458,25 @@ def never_lower(public: Path, clean: Path) -> None:
     for name in FIGURE_FILES:
         if published[name] is None:
             print(f"  {name}: never published, no baseline")
-    drops = guard(published, candidate)
-    if drops:
-        raise Refused("a published figure would go down (never lower a published figure):\n  " + "\n  ".join(drops)
+    refused, corrected, lower = review(published, candidate, correction)
+    if refused:
+        hint = ""
+        if lower:
+            hint = ("\nOnly when a reviewed pull request corrects how a figure was computed, a recorded correction "
+                    "lets it go down: --correction PR --reason TEXT " + " ".join(f"--lower {d.figure}" for d in lower))
+        raise Refused("a published figure would go down (never lower a published figure):\n  " + "\n  ".join(refused)
                       + "\nCheck the git-ignored inputs (try/build/*report.json, try/port*-report.json) and the "
-                        "sources before publishing.")
-    print(f"no figure of {', '.join(FIGURE_FILES)} is lower than the published one "
-          f"({git(public, 'rev-parse', '--short', 'HEAD').strip()})")
+                        "sources before publishing." + hint)
+    head = git(public, 'rev-parse', '--short', 'HEAD').strip()
+    if corrected:
+        print(f"recorded correction #{correction.pr} lowers {len(corrected)} figure(s) below the published ones "
+              f"({head}): {correction.reason}")
+        for d in corrected:
+            print(f"  {d.text}")
+        print(f"every other figure of {', '.join(FIGURE_FILES)} is at least the published one")
+        return corrected
+    print(f"no figure of {', '.join(FIGURE_FILES)} is lower than the published one ({head})")
+    return []
 
 
 def published_base(public: Path, fallback: str) -> str:
@@ -486,10 +601,26 @@ def main() -> int:
     ap.add_argument("--date", default=datetime.date.today().isoformat(), help="date of the figures (default today)")
     ap.add_argument("--parallel", type=int, default=12, help="hstmatch.py concurrency")
     ap.add_argument("--keep", action="store_true", help="keep the temporary worktrees for inspection")
+    fix = ap.add_argument_group("recorded correction (off by default; one publish only)",
+                                "Lets this publish lower the named figures because the reviewed pull request PR "
+                                "corrects how they were computed. The PR, the reason and each lowered figure are "
+                                "recorded as trailers of the release commits. Every other drop still refuses.")
+    fix.add_argument("--correction", metavar="PR", help="number of the pull request that makes the correction")
+    fix.add_argument("--reason", help="one line: why the published figure was wrong")
+    fix.add_argument("--lower", action="append", metavar="FILE:KEY",
+                     help="a figure the correction lowers, as the never-lower refusal prints it "
+                          "(docs/milestones.json:all-code.progress); repeat for each")
     args = ap.parse_args()
     apply = args.apply or args.push
     if apply and not args.message:
         ap.error("--apply and --push need -m MESSAGE")
+    try:
+        correction = parse_correction(args.correction, args.reason, args.lower)
+    except ValueError as e:
+        ap.error(str(e))
+    message = args.message
+    if correction and message:
+        message = with_trailers(message, correction_trailers(correction))
     repo = ROOT
     tmp = Path(tempfile.mkdtemp(prefix="hstrelease-"))
     public = None
@@ -503,21 +634,27 @@ def main() -> int:
         print(f"public worktree {public} at {git(public, 'log', '-1', '--oneline').strip()}")
         step(1, "push preparation and commit on full")
         prepared = apply
-        base = push_preparation(repo, args.message, apply)
+        base = push_preparation(repo, message, apply)
         print(f"commit to publish: {git(repo, 'log', '-1', '--oneline', base).strip()}")
         step(2, "clean worktree, git-ignored inputs, hstprogress.py --write and --check-readme, hstreuse.py check")
         clean = clean_worktree(repo, base, tmp, args.date)
         reuse_check(clean, "the clean worktree")
         step(3, "never-lower guard against the published figures")
-        never_lower(public, clean)
+        corrected = never_lower(public, clean, correction)
+        if corrected:
+            if args.message:
+                message = with_trailers(args.message, correction_trailers(correction, corrected))
+            else:
+                print("dry run: --apply/--push would record in the release commits:\n  "
+                      + "\n  ".join(correction_trailers(correction, corrected)))
         step(4, "sync the public tree, check its licence compliance and match its new sources")
         figures = commit_regenerated(clean) if apply else []
-        tree, sources = sync(public, clean, tmp, args.message, apply)
+        tree, sources = sync(public, clean, tmp, message, apply)
         reuse_check(tree, "the synced public tree")
         match(tree, sources, args.parallel)
         if apply:
             step(5, "commit the refreshed figures on full")
-            commit_figures(repo, clean, base, args.date, args.message, figures)
+            commit_figures(repo, clean, base, args.date, message, figures)
         if args.push:
             step(6, "push and verify the remote")
             push(public)
