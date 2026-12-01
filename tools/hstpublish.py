@@ -85,18 +85,27 @@ PRIVATE_PATH = re.compile(
 PRIVATE_TOKEN = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----|\bgh[pousr]_[A-Za-z0-9]{20}|\bgithub_pat_\w{20}|"
                            r"\bsk-(?:[A-Za-z0-9]{20}|(?:proj|svcacct|admin)-[A-Za-z0-9_-]{20})|"
                            r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
+# The names of the maintainer's repositories that are not public, in any letter case (the pattern runs on the
+# lower-cased text; each name is spelt apart here so that this published file names none):
+# - any repository of the owner whose name ends in `-private`, with the owner (`<owner>/<name>`, so also as a
+#   github.com URL): this covers a future private repository without a new line;
+# - the bare names, without the owner, of the private repositories this tool could name: the decomp ones (a project
+#   name, then `-decomp-`, then `private`: HST and LBP) and Nakagawa's (`-recomp-history-`, then `private`). A bare
+#   rule for every `...-private` word would also refuse ordinary text ("semi-private"), so bare names are listed.
+PRIVATE_NAME = re.compile(r"\bjstar269/[\w.-]*-privat[e]\b|decomp-privat[e]\b|recomp-history-privat[e]\b")
 _TOKEN_PREFIXES = ("PRIVATE KEY", "ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "sk-", "AKIA", "ASIA")
 _ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")  # keeps offsets
 
 
 def private_content(files) -> list[str]:
-    """`<path>:<line>` for each (path, bytes) that holds a PRIVATE_PATH or PRIVATE_TOKEN (the first hit per file);
-    the matched text is not repeated, so a token is not printed again."""
+    """`<path>:<line>` for each (path, bytes) that holds a PRIVATE_PATH, PRIVATE_TOKEN or PRIVATE_NAME (the first hit
+    per file); the matched text is not repeated, so a token is not printed again."""
     hits = []
     for path, data in files:
         text = data.decode("utf-8", "replace")
+        lower = text.translate(_ASCII_LOWER)
         token = PRIVATE_TOKEN.search(text) if any(k in text for k in _TOKEN_PREFIXES) else None
-        found = [m.start() for m in (PRIVATE_PATH.search(text.translate(_ASCII_LOWER)), token) if m]
+        found = [m.start() for m in (PRIVATE_PATH.search(lower), PRIVATE_NAME.search(lower), token) if m]
         if found:
             hits.append(f"{path}:{text.count(chr(10), 0, min(found)) + 1}")
     return hits

@@ -2,6 +2,7 @@
 """Tests for the contribution checks (hstprcheck.py), on a throwaway git repository."""
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -281,6 +282,44 @@ class PrCheckTests(unittest.TestCase):
         self.assertFalse(R("a `C:/work/x` and `C:/work/y`", "a `<private tree>` and `C:/work/y`"))  # a path is left
         self.assertFalse(R("a lesson", "a different lesson"))
         self.assertEqual(P.unredacted(["a C:/work/x b", "c"], ["a <private tree> b"]), ["c"])
+
+    def test_a_contribution_never_records_a_figure_correction(self) -> None:
+        # data/figure-corrections.json is the one way a published figure goes down (tools/hstrelease.py step 3); only
+        # the maintainer appends an entry, so a pull request cannot lower a figure for itself
+        def record(*prs: int) -> str:
+            return json.dumps({"schema": "hst-decomp.figure-corrections.v1", "corrections": [
+                {"pr": pr, "repository": "public", "reason": "measurement corrected", "approved_by": "the maintainer",
+                 "approved_on": "2000-01-02", "figures": [{"file": "docs/milestones.json",
+                                                            "figure": f"m{pr}.progress", "old": 2.0, "new": 1.0}]}
+                for pr in prs]}, indent=1)
+
+        self.assertEqual(P.CORRECTIONS, "data/figure-corrections.json")
+        self.write(P.CORRECTIONS, record())                       # added with no entry, as by the guard's own PR
+        self.commit("empty record")
+        self.assertEqual(self.refusals(), [])
+        self.write(P.CORRECTIONS, record(7))                      # an entry added in the same pull request
+        self.commit("entry")
+        self.assertEqual([r.split()[0] for r in self.refusals()], ["figures"])
+        self.git("checkout", "-q", "base")                        # the maintainer recorded #7 on the base
+        self.write(P.CORRECTIONS, record(7))
+        self.commit("maintainer's correction")
+        self.git("checkout", "-q", "-B", "topic", "base")
+        self.write(P.CORRECTIONS, json.dumps(json.loads(record(7))))      # reformatted, same entries
+        self.commit("reformat")
+        self.assertEqual(self.refusals(), [])
+        for name, text in (("appended", record(7, 8)), ("removed", record()),
+                           ("edited", record(7).replace("the maintainer", "someone")),
+                           ("unreadable", "{"), ("duplicate key", record(7).replace('"pr": 7', '"pr": 7, "pr": 7'))):
+            with self.subTest(name):
+                self.git("checkout", "-q", "-B", "topic", "base")
+                self.write(P.CORRECTIONS, text)
+                self.commit(name)
+                refused = self.refusals()
+                self.assertEqual([r.split()[0] for r in refused], ["figures"], refused)
+        self.git("checkout", "-q", "-B", "topic", "base")
+        self.git("rm", "-q", P.CORRECTIONS)
+        self.commit("delete")
+        self.assertEqual([r.split()[0] for r in self.refusals()], ["figures"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,6 +60,20 @@ The other tiers measure different work:
 
 The daily figures are in [`progress.csv`](progress.csv). The milestone data is in [`milestones.json`](milestones.json).
 
+## Corrections
+
+A published figure goes down only to correct a measurement error, and only when the maintainer has approved it: an
+entry in [`figure-corrections.json`](../data/figure-corrections.json) names the pull request, the reason, and each
+figure with its published and its corrected value. The publish step publishes a lower figure only when the new entries
+match exactly the figures that go down, and refuses every other drop ([`COMPLETION.md`](COMPLETION.md#corrections)).
+Every correction is listed here.
+
+<!-- hstprogress:begin progress-corrections -->
+
+No correction has been recorded.
+
+<!-- hstprogress:end -->
+
 ## For trackers
 
 [`objdiff-report.json`](objdiff-report.json) is the same figure in objdiff's report format. A daily workflow

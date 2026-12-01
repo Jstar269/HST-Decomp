@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Synthetic tests for the publish tool's never-lower guard and licence-compliance gate (hstrelease.py) and the
-generated figure blocks (hstprogress.py). No game bytes: every figure and document here is made up."""
+"""Synthetic tests for the publish tool's never-lower guard, its recorded corrections and its licence-compliance gate
+(hstrelease.py) and the generated figure blocks (hstprogress.py). No game bytes: every figure and document here is
+made up."""
 from __future__ import annotations
 
 import contextlib
 import copy
+import datetime
 import io
 import json
 import sys
@@ -178,6 +180,462 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(R.guard({"progress.json": None, "docs/milestones.json": None,
                                   "docs/objdiff-report.json": None}, published()), [])
 
+    def test_a_figure_that_is_not_a_finite_number_refuses(self) -> None:
+        # NaN compares lower than nothing and infinity is higher than everything, so neither reads as a drop
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value):
+                cand = dict(published(), **{"docs/milestones.json": json.dumps(milestones(value))})
+                self.assertEqual(R.guard(published(), cand),
+                                 [f"docs/milestones.json psp-rebuild.progress: now {value!r}, not a finite number "
+                                  "(never a correction)"])
+                # also a figure that was never published, and one from a text value
+                doc = objdiff()
+                doc["measures"]["new_measure"] = value
+                doc["units"][0]["measures"]["matched_code"] = str(value)
+                problems = R.guard(published(), dict(published(), **{"docs/objdiff-report.json": json.dumps(doc)}))
+                self.assertIn(f"docs/objdiff-report.json new_measure: now {value!r}, not a finite number (never a "
+                              "correction)", problems)
+                self.assertIn(f"docs/objdiff-report.json A.BIN.matched_code: now {value!r}, not a finite number "
+                              "(never a correction)", problems)
+        self.assertEqual(R.guard({"docs/milestones.json": None}, {"docs/milestones.json": json.dumps(
+            milestones(float("nan")))}), ["docs/milestones.json psp-rebuild.progress: now nan, not a finite number "
+                                          "(never a correction)"])
+
+
+MS = "docs/milestones.json"
+OBJ = "docs/objdiff-report.json"
+FIX = "data/figure-corrections.json"            # hstrelease.CORRECTIONS, spelt out so the record's place is tested too
+SCHEMA = "hst-decomp.figure-corrections.v1"
+
+
+def entry(*figs: tuple[str, str, float, float | None], pr: int = 7, **over) -> dict:
+    """One correction entry lowering `figs` ((file, figure, old, new), ...)."""
+    e = {"pr": pr, "repository": "public",
+         "reason": "measurement corrected: the denominator left out bytes the definition counts",
+         "approved_by": "the maintainer", "approved_on": "2000-01-02",
+         "figures": [{"file": f, "figure": k, "old": old, "new": new} for f, k, old, new in figs]}
+    e.update(over)
+    return e
+
+
+def corrections(*entries: dict) -> str:
+    return json.dumps({"schema": SCHEMA, "corrections": list(entries)})
+
+
+def note_of(record: str | None) -> str:
+    """A docs/PROGRESS.md whose corrections block lists the entries of `record` (a data/figure-corrections.json text;
+    none when it is absent or malformed), as hstprogress.py --write renders it."""
+    try:
+        entries = R.parse_corrections(record)
+    except ValueError:
+        entries = []
+    return ("# P\n\n<!-- hstprogress:begin progress-corrections -->\n\n" + P.render_corrections(entries)
+            + "\n\n<!-- hstprogress:end -->\n")
+
+
+def note(root: Path) -> str:
+    """note_of() the record in the tree `root`."""
+    path = root / FIX
+    return note_of(path.read_text(encoding="utf-8") if path.exists() else None)
+
+
+class CorrectionTests(unittest.TestCase):
+    """A published figure goes down only through a recorded correction (data/figure-corrections.json): a new entry
+    whose figures are exactly the figures that drop, with their published and corrected values (HST-Decomp #92
+    corrects the all-code milestone's denominator and lowers it)."""
+
+    ALL_CODE = (MS, "psp-rebuild.progress", 22.1, 21.5)
+
+    def lowered(self, rebuild: float = 21.5, portable: float = 14.8, **extra) -> dict[str, str]:
+        return dict(published(), **{MS: json.dumps(milestones(rebuild, portable))}, **extra)
+
+    def test_an_unrecorded_drop_is_refused(self) -> None:
+        for name, fixes in (("no record", None), ("an empty record", corrections())):
+            with self.subTest(name):
+                cand = self.lowered()
+                if fixes is not None:
+                    cand[FIX] = fixes
+                self.assertEqual(R.guard(published(), cand), [f"{MS} psp-rebuild.progress: 22.1 published, now 21.5"])
+        problems, unrecorded, applied = R.check(published(), dict(self.lowered(), **{FIX: corrections()}))
+        self.assertEqual(unrecorded, [{"file": MS, "figure": "psp-rebuild.progress", "old": 22.1, "new": 21.5}])
+        self.assertEqual(applied, [])
+
+    def test_a_recorded_drop_of_exactly_that_figure_is_accepted(self) -> None:
+        fix = entry(self.ALL_CODE)
+        self.assertEqual(R.guard(published(), self.lowered(**{FIX: corrections(fix)})), [])
+        self.assertEqual(R.check(published(), self.lowered(**{FIX: corrections(fix)})), ([], [], [fix]))
+
+    def test_a_recorded_drop_plus_an_unrecorded_one_is_refused(self) -> None:
+        cand = self.lowered(portable=14.0, **{FIX: corrections(entry(self.ALL_CODE))})
+        self.assertEqual(R.guard(published(), cand), [f"{MS} portable-source.progress: 14.8 published, now 14"])
+        problems, unrecorded, applied = R.check(published(), cand)
+        self.assertEqual([u["figure"] for u in unrecorded], ["portable-source.progress"])
+        self.assertEqual(applied, [])
+        # a drop in another figure file is no different
+        cand = dict(cand, **{MS: json.dumps(milestones(21.5)), OBJ: json.dumps(objdiff(399))})
+        self.assertEqual(sorted(R.guard(published(), cand)),
+                         [f"{OBJ} A.BIN.fuzzy_match_percent: 10 published, now 9.975",
+                          f"{OBJ} A.BIN.matched_code: 400 published, now 399",
+                          f"{OBJ} fuzzy_match_percent: 10 published, now 9.975",
+                          f"{OBJ} matched_code: 400 published, now 399"])
+
+    def test_recorded_values_must_be_the_published_and_the_measured_ones(self) -> None:
+        # exact: a harvest can move a figure by much less than 1e-3, so a value 1e-6 off is a stale entry too
+        for name, fig in (("a stale published value", (MS, "psp-rebuild.progress", 23.0, 21.5)),
+                          ("another corrected value", (MS, "psp-rebuild.progress", 22.1, 21.0)),
+                          ("null for a figure that has a value", (MS, "psp-rebuild.progress", 22.1, None)),
+                          ("a published value 1e-6 higher", (MS, "psp-rebuild.progress", 22.1 + 1e-6, 21.5)),
+                          ("a published value 1e-6 lower", (MS, "psp-rebuild.progress", 22.1 - 1e-6, 21.5)),
+                          ("a corrected value 1e-6 higher", (MS, "psp-rebuild.progress", 22.1, 21.5 + 1e-6)),
+                          ("a corrected value 1e-6 lower", (MS, "psp-rebuild.progress", 22.1, 21.5 - 1e-6))):
+            with self.subTest(name):
+                problems = R.guard(published(), self.lowered(**{FIX: corrections(entry(fig))}))
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn("psp-rebuild.progress: 22.1 published, now 21.5; the correction of #7 records",
+                              problems[0])
+        # what JSON and float arithmetic leave of the same value is still that value
+        fix = entry((MS, "psp-rebuild.progress", 22.1 + 1e-12, 21.5 - 1e-12))
+        self.assertEqual(R.guard(published(), self.lowered(**{FIX: corrections(fix)})), [])
+
+    def test_a_recorded_figure_that_does_not_go_down_is_refused(self) -> None:
+        extra = (MS, "portable-source.progress", 14.8, 14.0)
+        for name, cand in (("a figure that stays", self.lowered()),
+                           ("no drop at all", published()),
+                           ("a figure that rises", self.lowered(portable=15.0))):
+            with self.subTest(name):
+                fixes = corrections(entry(self.ALL_CODE, extra))
+                problems = R.guard(published(), dict(cand, **{FIX: fixes}))
+                self.assertTrue(any("portable-source.progress going from 14.8 to 14.0, but that figure does not go "
+                                    "down" in p for p in problems), problems)
+
+    def test_a_published_correction_never_covers_a_later_drop(self) -> None:
+        fix = entry(self.ALL_CODE)
+        base = self.lowered(**{FIX: corrections(fix)})      # what the corrected publish left published
+        again = dict(base, **{MS: json.dumps(milestones(21.5, 14.0))})
+        self.assertEqual(R.guard(base, again), [f"{MS} portable-source.progress: 14.8 published, now 14"])
+        # the same figure dropping again from the same published value needs a new entry too
+        same = (MS, "psp-rebuild.progress", 22.1, 21.5)
+        self.assertEqual(R.guard(dict(published(), **{FIX: corrections(entry(same))}),
+                                 dict(self.lowered(), **{FIX: corrections(entry(same))})),
+                         [f"{MS} psp-rebuild.progress: 22.1 published, now 21.5"])
+        # a new entry appended after the published one is honoured, and the published one is left alone
+        later = entry((MS, "portable-source.progress", 14.8, 14.0), pr=8)
+        self.assertEqual(R.check(base, dict(again, **{FIX: corrections(fix, later)})), ([], [], [later]))
+
+    def test_published_corrections_are_append_only(self) -> None:
+        fix = entry(self.ALL_CODE)
+        base = self.lowered(**{FIX: corrections(fix)})
+        rebuild = (MS, "psp-rebuild.progress")
+        edits = {"another reason": entry(self.ALL_CODE, reason="something else"),
+                 "another repository": entry(self.ALL_CODE, repository="maintainers"),
+                 "another pull request": entry(self.ALL_CODE, pr=8),
+                 "another approver": entry(self.ALL_CODE, approved_by="someone else"),
+                 "another approval date": entry(self.ALL_CODE, approved_on="2000-01-03"),
+                 "another published value": entry((*rebuild, 22.2, 21.5)),
+                 "another corrected value": entry((*rebuild, 22.1, 21.4)),
+                 "a corrected value 1e-6 off": entry((*rebuild, 22.1, 21.5 + 1e-6)),
+                 "null for the corrected value": entry((*rebuild, 22.1, None)),
+                 "another figure": entry((MS, "portable-source.progress", 22.1, 21.5)),
+                 "another figure file": entry((OBJ, "psp-rebuild.progress", 22.1, 21.5)),
+                 "a figure added": entry(self.ALL_CODE, (MS, "portable-source.progress", 14.8, 14.0))}
+        cases = {"removed": corrections(), "file deleted": None,
+                 "reordered": corrections(entry((MS, "x.progress", 2.0, 1.0), pr=8), fix),
+                 **{f"changed: {k}": corrections(e) for k, e in edits.items()},
+                 "changed, with a new entry after it": corrections(edits["another approver"],
+                                                                   entry((MS, "x.progress", 2.0, 1.0), pr=8))}
+        for name, fixes in cases.items():
+            with self.subTest(name):
+                cand = dict(base)
+                if fixes is None:
+                    del cand[FIX]
+                else:
+                    cand[FIX] = fixes
+                problems = R.guard(base, cand)
+                self.assertTrue(any("a published correction was changed or removed" in p for p in problems), problems)
+        # the same entries written another way are the same record
+        same = json.dumps({"corrections": [dict(reversed(list(fix.items())))], "schema": SCHEMA}, indent=2)
+        self.assertEqual(R.guard(base, dict(base, **{FIX: same})), [])
+
+    def test_two_entries_naming_one_figure_are_refused(self) -> None:
+        fixes = corrections(entry(self.ALL_CODE), entry(self.ALL_CODE, pr=8))
+        problems = R.guard(published(), self.lowered(**{FIX: fixes}))
+        self.assertTrue(any("named by the corrections of #7 and #8" in p for p in problems), problems)
+
+    def test_a_figure_that_becomes_null_or_disappears_can_be_recorded(self) -> None:
+        doc = objdiff()
+        doc["measures"]["matched_code"] = None
+        del doc["units"][0]["measures"]["matched_functions"]
+        fix = entry((OBJ, "matched_code", 400, None), (OBJ, "A.BIN.matched_functions", 10, None))
+        cand = dict(published(), **{OBJ: json.dumps(doc), FIX: corrections(fix)})
+        self.assertEqual(R.check(published(), cand), ([], [], [fix]))
+
+    def test_a_function_leaving_the_report_is_never_a_correction(self) -> None:
+        old, new = structural()
+        doc = json.loads(new["docs/objdiff-report.json"])
+        unit(doc, "src/m/f_10.c")["functions"][0]["fuzzy_match_percent"] = 99.0
+        fixes = corrections(entry((OBJ, "src/m/f_10.c.fuzzy_match_percent", 100.0, 99.0)))
+        problems = R.guard(old, dict(new, **{OBJ: json.dumps(doc), FIX: fixes}))
+        self.assertTrue(any("FUN_10" in p and "not matched" in p for p in problems), problems)
+
+    def test_malformed_entries_are_refused(self) -> None:
+        good = entry(self.ALL_CODE)
+        fig = good["figures"][0]
+        cases = {
+            "no approval": {k: v for k, v in good.items() if k != "approved_by"},
+            "an empty reason": dict(good, reason="  "),
+            "an empty approver": dict(good, approved_by=""),
+            "an undated approval": dict(good, approved_on="soon"),
+            "an impossible date": dict(good, approved_on="2000-02-30"),
+            # Python 3.11+ date.fromisoformat reads these; the YYYY-MM-DD form is the rule
+            "a date without dashes": dict(good, approved_on="20000102"),
+            "a date in week form": dict(good, approved_on="2000-W01-1"),
+            "a one-digit month": dict(good, approved_on="2000-1-02"),
+            "a date with a time": dict(good, approved_on="2000-01-02T00:00:00"),
+            "a date with a space": dict(good, approved_on=" 2000-01-02"),
+            "a date that is a number": dict(good, approved_on=20000102),
+            "an approval after today": dict(good, approved_on="2999-12-31"),
+            "no pull request": dict(good, pr=None),
+            "a pull request that is a flag": dict(good, pr=True),
+            "pull request 0": dict(good, pr=0),
+            "a negative pull request": dict(good, pr=-1),
+            "a pull request that is text": dict(good, pr="92"),
+            "a pull request that is a fraction": dict(good, pr=1.5),
+            "a misspelt key": dict({k: v for k, v in good.items() if k != "approved_by"}, aproved_by="x"),
+            "an extra key": dict(good, bypass=True),
+            "no repository": {k: v for k, v in good.items() if k != "repository"},
+            "an unknown repository": dict(good, repository="private"),
+            "a repository in another case": dict(good, repository="Public"),
+            "a repository name for a repository": dict(good, repository="hst-decomp"),
+            "an empty repository": dict(good, repository=""),
+            "a null repository": dict(good, repository=None),
+            "a private repository's name in the reason": dict(good, reason="fixed in HST-Decomp-" + "private #5"),
+            "a local path in the approver": dict(good, approved_by="C:" + "\\nk\\private"),
+            "another private repository in the approver": dict(good, approved_by="Jstar269/Nakagawa-Recomp-History-"
+                                                                                 + "Private #12"),
+            "markup in the reason": dict(good, reason="fixed <!-- hstprogress:end --> here"),
+            "a line break in the reason": dict(good, reason="fixed\nhere"),
+            "markup in the approver": dict(good, approved_by="<b>the maintainer</b>"),
+            "no figures": dict(good, figures=[]),
+            "a figure that is not an object": dict(good, figures=[["x"]]),
+            "an extra key in a figure": dict(good, figures=[dict(fig, bypass=True)]),
+            "a missing key in a figure": dict(good, figures=[{k: v for k, v in fig.items() if k != "new"}]),
+            "an empty figure key": dict(good, figures=[dict(fig, figure="")]),
+            "a figure that does not go down": dict(good, figures=[dict(fig, new=22.1)]),
+            "a figure that goes up": dict(good, figures=[dict(fig, new=30.0)]),
+            "a file that is not a figure file": dict(good, figures=[dict(fig, file="README.md")]),
+            "a figure without a value": dict(good, figures=[dict(fig, old=None)]),
+            "a value that is text": dict(good, figures=[dict(fig, new="21.5")]),
+            # true and false would match the milestones' reached and not_regressed figures (1.0 and 0.0)
+            "a flag as the published value": dict(good, figures=[dict(fig, old=True, new=0.0)]),
+            "a flag as the corrected value": dict(good, figures=[dict(fig, new=False)]),
+            "NaN as the corrected value": dict(good, figures=[dict(fig, new=float("nan"))]),
+            "infinity as the published value": dict(good, figures=[dict(fig, old=float("inf"))]),
+            "minus infinity as the corrected value": dict(good, figures=[dict(fig, new=float("-inf"))]),
+            "a figure listed twice": dict(good, figures=[fig, fig]),
+        }
+        for name, bad in cases.items():
+            with self.subTest(name):
+                with self.assertRaises(ValueError):
+                    R.parse_corrections(corrections(bad))
+                problems = R.guard(published(), self.lowered(**{FIX: corrections(bad)}))
+                self.assertTrue(problems[0].startswith(f"{FIX}: correction 1"), problems)
+                self.assertIn(f"{MS} psp-rebuild.progress: 22.1 published, now 21.5", problems)
+        for name, doc in (("no schema", json.dumps({"corrections": []})),
+                          ("another schema", json.dumps({"schema": "x", "corrections": []})),
+                          ("no list", json.dumps({"schema": SCHEMA, "corrections": {}})),
+                          ("not JSON", "{")):
+            with self.subTest(name), self.assertRaises(ValueError):
+                R.parse_corrections(doc)
+        self.assertEqual(R.parse_corrections(None), [])
+        self.assertEqual(R.parse_corrections(corrections(good)), [good])
+
+    def test_a_key_given_twice_is_refused(self) -> None:
+        # json keeps the last value silently, so the file a reader sees would not be the one the guard checks
+        text = corrections(entry(self.ALL_CODE))
+        for name, twice in (("approver", text.replace('"approved_by": "the maintainer"',
+                                                       '"approved_by": "", "approved_by": "the maintainer"')),
+                            ("figure value", text.replace('"new": 21.5', '"new": 22.0, "new": 21.5')),
+                            ("schema", text.replace(f'"schema": "{SCHEMA}"',
+                                                    f'"schema": "x", "schema": "{SCHEMA}"'))):
+            with self.subTest(name):
+                self.assertNotEqual(twice, text)
+                with self.assertRaisesRegex(ValueError, "given twice"):
+                    R.parse_corrections(twice)
+                problems = R.guard(published(), self.lowered(**{FIX: twice}))
+                self.assertTrue(problems[0].startswith(f"{FIX}: the key"), problems)
+
+    def test_an_approval_is_dated_on_or_before_the_publish(self) -> None:
+        fixes = corrections(entry(self.ALL_CODE))                   # approved 2000-01-02
+        self.assertRaisesRegex(ValueError, "after 2000-01-01", R.parse_corrections, fixes, datetime.date(2000, 1, 1))
+        self.assertEqual(len(R.parse_corrections(fixes, datetime.date(2000, 1, 2))), 1)
+        problems, _, applied = R.check(published(), self.lowered(**{FIX: fixes}), datetime.date(2000, 1, 1))
+        self.assertTrue(problems[0].startswith(f"{FIX}: correction 1 (#7): `approved_on` 2000-01-02 is after"),
+                        problems)
+        self.assertEqual(applied, [])
+        self.assertEqual(R.check(published(), self.lowered(**{FIX: fixes}), datetime.date(2000, 1, 2))[0], [])
+
+    def test_a_malformed_published_record_is_refused(self) -> None:
+        # never read as empty: that would let a candidate rewrite the published entries, or re-apply one
+        fix = entry(self.ALL_CODE)
+        for name, bad in (("not JSON", "{"), ("another schema", json.dumps({"schema": "x", "corrections": []})),
+                          ("a malformed entry", corrections(dict(fix, approved_by="")))):
+            for cand_name, cand in (("no drop", dict(published(), **{FIX: corrections()})),
+                                    ("a drop with its entry", self.lowered(**{FIX: corrections(fix)}))):
+                with self.subTest(f"{name}, {cand_name}"):
+                    problems, unrecorded, applied = R.check(dict(published(), **{FIX: bad}), cand)
+                    self.assertTrue(problems and problems[0].startswith(f"{FIX} as published: "), problems)
+                    self.assertEqual(applied, [])
+
+    def test_the_committed_record_is_valid(self) -> None:
+        self.assertEqual((R.CORRECTIONS, R.CORRECTIONS_SCHEMA), (FIX, SCHEMA))
+        R.parse_corrections((R.ROOT / FIX).read_text(encoding="utf-8"))
+
+
+class NeverLowerStepTests(unittest.TestCase):
+    """Step 3 reads the published figures and corrections from the public HEAD and the candidate ones from the clean
+    worktree, and its refusal names the entry a correction would need."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.public, self.clean = base / "public", base / "clean"
+        R.git(base, "init", "-q", "-b", "public", str(self.public))
+        for key, value in (("user.name", "Test"), ("user.email", "test@example.invalid"), ("commit.gpgsign", "false")):
+            R.git(self.public, "config", key, value)
+        self.write(self.public, published())
+        R.git(self.public, "add", "-A")
+        R.git(self.public, "commit", "-q", "-m", "published")
+
+    @staticmethod
+    def write(root: Path, files: dict[str, str | None]) -> None:
+        for rel, text in files.items():
+            if text is None:
+                (root / rel).unlink(missing_ok=True)
+                continue
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_text(text, encoding="utf-8")
+
+    def commit_public(self, files: dict[str, str]) -> None:
+        self.write(self.public, files)
+        R.git(self.public, "add", "-A")
+        R.git(self.public, "commit", "-q", "-m", "published")
+
+    def step(self, files: dict[str, str | None], date: str | None = None) -> tuple[str | None, str]:
+        """Step 3 on the clean worktree with `files` written (None deletes). Unless `files` sets it, docs/PROGRESS.md
+        lists the record the clean worktree then has, as step 2's hstprogress.py --write leaves it."""
+        self.write(self.clean, files)
+        if R.NOTE not in files:
+            self.write(self.clean, {R.NOTE: note(self.clean)})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try:
+                R.never_lower(self.public, self.clean, date)
+            except R.Refused as e:
+                return str(e), out.getvalue()
+        return None, out.getvalue()
+
+    def test_every_correction_problem_refuses_the_step_with_or_without_a_drop(self) -> None:
+        # step 3 refuses on every problem, not only on a drop no entry records (finding 1 of the PR #1 review)
+        old, new = structural()
+        self.commit_public(old)
+        moved = json.loads(new[OBJ])
+        unit(moved, "src/m/f_10.c")["functions"][0]["fuzzy_match_percent"] = 99.0
+        cases = {
+            "a function leaving the report, no figure drop": ({**new, OBJ: json.dumps(moved)}, "FUN_10"),
+            "a figure file removed": ({**new, MS: None}, f"{MS}: published, now missing"),
+            "a malformed record": ({**new, FIX: "{"}, f"{FIX}: "),
+            "a stale entry, no figure drop": ({**new, FIX: corrections(entry((MS, "psp-rebuild.progress", 22.1,
+                                                                              21.5)))}, "does not go down"),
+        }
+        for name, (files, expect) in cases.items():
+            with self.subTest(name):
+                refused, _ = self.step({**files, FIX: files.get(FIX)})
+                self.assertIsNotNone(refused, name)
+                self.assertIn(expect, refused)
+                self.assertNotIn("exactly these figures", refused)       # nothing here is an unrecorded drop
+        refused, _ = self.step(dict(new, **{FIX: None}))
+        self.assertIsNone(refused)                                      # the same candidate without the problem
+
+    def test_wrong_recorded_values_refuse_the_step(self) -> None:
+        for name, fig in (("a stale published value", (MS, "psp-rebuild.progress", 23.0, 21.5)),
+                          ("another corrected value", (MS, "psp-rebuild.progress", 22.1, 21.0)),
+                          ("a corrected value 1e-6 off", (MS, "psp-rebuild.progress", 22.1, 21.5 + 1e-6))):
+            with self.subTest(name):
+                refused, out = self.step(dict(published(), **{MS: json.dumps(milestones(21.5)),
+                                                              FIX: corrections(entry(fig))}))
+                self.assertIn("the correction of #7 records", refused or "")
+                self.assertNotIn("recorded correction of #7", out)
+
+    def test_an_edited_published_entry_refuses_the_step(self) -> None:
+        fix = entry(CorrectionTests.ALL_CODE)
+        self.commit_public({MS: json.dumps(milestones(21.5)), FIX: corrections(fix)})
+        for name, edited in (("approver", dict(fix, approved_by="someone else")), ("pull request", dict(fix, pr=8)),
+                             ("published value", entry((MS, "psp-rebuild.progress", 22.2, 21.5))),
+                             ("removed", None)):
+            with self.subTest(name):
+                refused, _ = self.step(dict(published(), **{MS: json.dumps(milestones(21.5)),
+                                                            FIX: corrections(edited) if edited else corrections()}))
+                self.assertIn("a published correction was changed or removed", refused or "")
+        refused, _ = self.step({FIX: corrections(fix)})
+        self.assertIsNone(refused)
+
+    def test_the_note_must_list_exactly_the_recorded_corrections(self) -> None:
+        # step 2 writes and checks the note; step 3 checks it again, so a lower figure is never published beside a
+        # page that says no correction was recorded (finding 2 of the PR #1 review)
+        fix = entry(CorrectionTests.ALL_CODE)
+        drop = dict(published(), **{MS: json.dumps(milestones(21.5)), FIX: corrections(fix)})
+        stale = "# P\n\n<!-- hstprogress:begin progress-corrections -->\n\nNo correction has been recorded.\n\n" \
+                "<!-- hstprogress:end -->\n"
+        other = entry((MS, "portable-source.progress", 14.8, 14.0), pr=8)
+        cases = {"the note of an empty record": (stale, "does not list exactly the corrections"),
+                 "another entry's note": (note_of(corrections(other)), "does not list exactly the corrections"),
+                 "one entry too many": (note_of(corrections(fix, other)), "does not list exactly the corrections"),
+                 "no block": ("# P\n\nNo correction has been recorded.\n",
+                              "no hstprogress block progress-corrections"),
+                 "no page": (None, f"{R.NOTE}: missing")}
+        for name, (page, expect) in cases.items():
+            with self.subTest(name):
+                refused, out = self.step(dict(drop, **{R.NOTE: page}))
+                self.assertIn(expect, refused or "")
+                self.assertNotIn("recorded correction of #7", out)
+        refused, _ = self.step(dict(drop, **{R.NOTE: note_of(corrections(fix))}))
+        self.assertIsNone(refused)
+        # without a drop the note must still be the record's
+        refused, _ = self.step(dict(published(), **{FIX: corrections(), R.NOTE: note_of(corrections(fix))}))
+        self.assertIn("does not list exactly the corrections", refused or "")
+
+    def test_an_approval_after_the_publish_date_refuses_the_step(self) -> None:
+        files = dict(published(), **{MS: json.dumps(milestones(21.5)),
+                                     FIX: corrections(entry(CorrectionTests.ALL_CODE))})
+        refused, _ = self.step(files, "2000-01-01")
+        self.assertIn("`approved_on` 2000-01-02 is after 2000-01-01", refused or "")
+        self.assertEqual(self.step(files, "2000-01-02")[0], None)
+        self.assertEqual(self.step(files)[0], None)                     # today
+
+    def test_an_unrecorded_drop_refuses_and_names_the_entry_it_would_need(self) -> None:
+        refused, _ = self.step(dict(published(), **{MS: json.dumps(milestones(21.5))}))
+        self.assertIsNotNone(refused)
+        self.assertIn(f"{MS} psp-rebuild.progress: 22.1 published, now 21.5", refused)
+        need = json.loads(refused[refused.index("["):])
+        self.assertEqual(need, [{"file": MS, "figure": "psp-rebuild.progress", "old": 22.1, "new": 21.5}])
+
+    def test_a_correction_committed_in_the_candidate_publishes_the_drop(self) -> None:
+        fix = entry(CorrectionTests.ALL_CODE)
+        refused, out = self.step(dict(published(), **{MS: json.dumps(milestones(21.5)),
+                                                      FIX: corrections(fix)}))
+        self.assertIsNone(refused)
+        self.assertIn("recorded correction of #7 (approved 2000-01-02 by the maintainer): "
+                      f"{MS} psp-rebuild.progress 22.1 to 21.5", out)
+        # once published, the entry is part of the baseline and covers nothing more
+        self.write(self.public, {MS: json.dumps(milestones(21.5)), FIX: corrections(fix)})
+        R.git(self.public, "add", "-A")
+        R.git(self.public, "commit", "-q", "-m", "corrected")
+        refused, _ = self.step({MS: json.dumps(milestones(21.0))})
+        self.assertIn(f"{MS} psp-rebuild.progress: 21.5 published, now 21", refused or "")
+        refused, _ = self.step({MS: json.dumps(milestones(21.5))})
+        self.assertIsNone(refused)
+
 
 def fake_reuse(root: Path, body: str) -> Path:
     """A tree whose tools/hstreuse.py is the given stand-in script (no game bytes, no real check)."""
@@ -236,7 +694,7 @@ class ReuseGateTests(unittest.TestCase):
                  "public_worktree": lambda repo: Path("pub"),
                  "push_preparation": lambda repo, m, apply: calls.append("prep") or "0" * 40,
                  "clean_worktree": lambda repo, base, tmp, date: calls.append("clean") or Path("clean"),
-                 "never_lower": lambda public, clean: calls.append("guard"),
+                 "never_lower": lambda public, clean, date: calls.append("guard"),
                  "sync": lambda public, clean, tmp, m, apply: calls.append("sync") or (Path("synced"), []),
                  "match": lambda tree, sources, parallel: calls.append("match"),
                  "push": lambda public: calls.append("push"),
@@ -290,7 +748,8 @@ DOCS = {
                      "  <!-- hstprogress:end -->\n- Last item.\n- `cc=` item.\n"
                      "  <!-- hstprogress:begin guide-profiles -->\n  old\n  <!-- hstprogress:end -->\n- After.\n",
     "docs/PROGRESS.md": "# P\n\n<!-- hstprogress:begin progress-figures -->\n\nold\n\n<!-- hstprogress:end -->\n\n"
-                        "## Next\n"}
+                        "## Next\n\n<!-- hstprogress:begin progress-corrections -->\n\nold\n\n"
+                        "<!-- hstprogress:end -->\n"}
 
 
 class BlockTests(unittest.TestCase):
@@ -371,6 +830,71 @@ class BlockTests(unittest.TestCase):
         self.assertEqual(P.blocks_in(guide)["guide-source-kinds"], b["guide-source-kinds"])
         self.assertEqual(P.blocks_in(readme)["readme-progress"], b["readme-progress"])
 
+    def test_the_progress_page_lists_every_recorded_correction(self) -> None:
+        self.assertEqual(self.render()["progress-corrections"], "No correction has been recorded.")
+        fixes = [entry((MS, "all-code.progress", 42.95304199322121, 41.9), pr=92,
+                       reason="Measurement corrected: the all-code milestone left all Sony-module bytes out of its "
+                              "denominator."),
+                 entry((OBJ, "matched_code", 2385864, None), (OBJ, "A.BIN.fuzzy_match_percent", 10.0, 9.5), pr=95)]
+        text = P.render_blocks(fig(), ladder(), KINDS, "2000-02-03", fixes)["progress-corrections"]
+        self.assertTrue(all(len(line) <= 118 for line in text.splitlines()), text)
+        items = text.replace("\n  ", " ").split("\n")
+        self.assertEqual(items, [
+            "- [#92](https://github.com/Jstar269/hst-decomp/pull/92), approved by the maintainer on 2000-01-02: "
+            "Measurement corrected: the all-code milestone left all Sony-module bytes out of its denominator. Lowered: "
+            "`docs/milestones.json` `all-code.progress` from 42.953 to 41.9.",
+            "- [#95](https://github.com/Jstar269/hst-decomp/pull/95), approved by the maintainer on 2000-01-02: "
+            "measurement corrected: the denominator left out bytes the definition counts. Lowered: "
+            "`docs/objdiff-report.json` `matched_code` from 2,385,864 to no value; `docs/objdiff-report.json` "
+            "`A.BIN.fuzzy_match_percent` from 10 to 9.5."])
+
+    def test_a_public_pull_request_is_linked_and_a_maintainers_one_never(self) -> None:
+        # `pr` alone was ambiguous: a correction approved on a maintainers' pull request must not credit the public
+        # pull request with the same number (second review of #1, finding 1)
+        public = entry((MS, "a.progress", 2.0, 1.0), pr=92)
+        private = entry((MS, "b.progress", 2.0, 1.0), pr=5, repository="maintainers")
+        items = P.render_corrections([public, private]).replace("\n  ", " ").split("\n")
+        self.assertTrue(items[0].startswith("- [#92](https://github.com/Jstar269/hst-decomp/pull/92), approved by "),
+                        items[0])
+        self.assertTrue(items[1].startswith("- Pull request 5 of the maintainers' repository (not public), approved "
+                                            "by the maintainer on 2000-01-02: "), items[1])
+        for text in ("](", "http", "github", "#5", "/pull/"):
+            self.assertNotIn(text, items[1])
+        self.assertEqual(R.parse_corrections(corrections(public, private)), [public, private])
+
+    def test_a_small_drop_never_reads_as_two_equal_values(self) -> None:
+        # 6 significant digits unless the two values would print the same; then as many as tell them apart
+        text = P.render_corrections([entry((MS, "all-code.progress", 26.16012, 26.16009)),
+                                     entry((OBJ, "matched_code", 400, 399.9999999), (OBJ, "x", 2.5, None), pr=8)])
+        text = text.replace("\n  ", " ")
+        self.assertIn("`all-code.progress` from 26.16012 to 26.16009.", text)
+        self.assertIn("`matched_code` from 400 to 399.9999999;", text)
+        self.assertIn("`x` from 2.5 to no value.", text)
+
+    def test_the_corrections_block_is_written_and_checked_from_the_record(self) -> None:
+        fixes = [entry((MS, "all-code.progress", 42.9, 41.9), pr=92)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel, text in DOCS.items():
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(text, encoding="utf-8")
+            self.assertEqual(P.corrections(root), [])                              # no record: nothing to list
+            (root / FIX).parent.mkdir(parents=True, exist_ok=True)
+            (root / FIX).write_text(corrections(*fixes), encoding="utf-8")
+            self.assertEqual(P.corrections(root), fixes)
+            P.write_blocks(P.render_blocks(fig(), ladder(), KINDS, "2000-02-03", P.corrections(root)), root)
+            page = (root / "docs/PROGRESS.md").read_text(encoding="utf-8")
+            self.assertIn("<!-- hstprogress:begin progress-corrections -->\n\n- [#92](https://github.com/Jstar269/"
+                          "hst-decomp/pull/92), approved by", page)
+            self.assertTrue(page.endswith("from 42.9 to 41.9.\n\n<!-- hstprogress:end -->\n"), page)
+            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d, fixes), root), [])
+            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d), root),
+                             ["docs/PROGRESS.md: block progress-corrections differs from the figures measured now"])
+            (root / FIX).write_text(corrections(dict(fixes[0], approved_by="")), encoding="utf-8")
+            with self.assertRaises(SystemExit) as stop:
+                P.corrections(root)
+            self.assertIn("approved_by", str(stop.exception))
+
     def test_text_outside_blocks_and_unknown_blocks_are_untouched(self) -> None:
         text = "a <!-- hstprogress:begin other -->keep<!-- hstprogress:end --> b"
         self.assertEqual(P.rewrite_blocks(text, self.render())[0], text)
@@ -382,7 +906,7 @@ class BlockTests(unittest.TestCase):
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
                 (root / rel).write_text(text, encoding="utf-8")
             render = lambda d: P.render_blocks(fig(), ladder(), KINDS, d)          # noqa: E731
-            self.assertEqual(len(P.compare_blocks(render, root)), 9)    # every block but the date, which is checked as itself
+            self.assertEqual(len(P.compare_blocks(render, root)), 10)   # every block but the date, which is checked as itself
             self.assertEqual(sorted(P.write_blocks(render("2000-02-03"), root)),
                              ["README.md", "docs/COMPLETION.md", "docs/GUIDE.md", "docs/PROGRESS.md"])
             self.assertEqual(P.compare_blocks(render, root), [])
@@ -399,6 +923,101 @@ class BlockTests(unittest.TestCase):
                                                           "docs/GUIDE.md: no hstprogress block guide-profiles"])
             with self.assertRaises(SystemExit):
                 P.write_blocks(render("2000-02-03"), root)
+
+
+class ProgressMainTests(unittest.TestCase):
+    """Release step 2 runs `hstprogress.py --write` and `--check-readme`: both render the corrections block from the
+    record (finding 2 of the PR #1 review: with the record ignored, the block said "No correction has been recorded."
+    beside the lower figure)."""
+
+    FIXES = [entry((MS, "all-code.progress", 42.9, 41.9), pr=92)]
+
+    def blocks(self, *argv: str) -> dict[str, dict[str, str]]:
+        """{"check": the blocks --check-readme compares, "write": the blocks --write writes} of one hstprogress.main()
+        run, every measurement and output stubbed with the synthetic figures above."""
+        import hstreport
+        import hstviz
+        seen: dict[str, dict[str, str]] = {}
+        public6 = dict(fig(), source_rows={})
+        steps = ladder()                        # before tier_ladder is stubbed: ladder() calls it
+
+        def compare(render, root=None) -> list[str]:
+            seen["check"] = render("2000-02-03")
+            return []
+
+        def write(blocks, root=None) -> list[str]:
+            seen["write"] = blocks
+            return []
+
+        stubs = [(P, "ledger", lambda: {"modules": [{"name": "EBOOT.BIN"}]}),
+                 (P.hstorigin, "classify", lambda root: ({}, [])),
+                 (P, "measure", lambda *a, **k: public6),
+                 (P, "scope", lambda led=None: {"scope_bytes": 10000}),
+                 (P, "build_reports", lambda *a, **k: {}),
+                 (P, "tier_ladder", lambda *a, **k: steps),
+                 (P, "print_figures", lambda *a: None),
+                 (P, "source_kinds", lambda classes, root=None: KINDS),
+                 (P, "corrections", lambda root=None: self.FIXES),
+                 (P, "compare_readme", lambda f: []),
+                 (P, "compare_blocks", compare),
+                 (P, "write_blocks", write),
+                 (P, "csv_rows", lambda: []),
+                 (P, "today_row", lambda *a: {}),
+                 (P, "write_csv", lambda rows: None),
+                 (P, "JSON_PATH", mock.Mock()),
+                 (P, "badge", lambda lad: {}),
+                 (hstviz, "write", lambda: []),
+                 (hstreport, "inputs_from", lambda *a: ()),
+                 (hstreport, "differences", lambda *a: []),
+                 (hstreport, "write", lambda *a: P.ROOT / OBJ)]
+        with contextlib.ExitStack() as stack:
+            for owner, name, stub in stubs:
+                stack.enter_context(mock.patch.object(owner, name, stub))
+            stack.enter_context(mock.patch.object(sys, "argv", ["hstprogress.py", *argv]))
+            stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            self.assertEqual(P.main(), 0)
+        return seen
+
+    def test_write_and_check_render_the_record(self) -> None:
+        want = P.render_corrections(self.FIXES)
+        self.assertTrue(want.startswith("- [#92]"), want)
+        self.assertEqual(self.blocks("--check-readme")["check"]["progress-corrections"], want)
+        self.assertEqual(self.blocks("--write", "--date", "2000-02-03")["write"]["progress-corrections"], want)
+
+
+class CleanWorktreeTests(unittest.TestCase):
+    """Step 2 rewrites the figures and generated blocks (--write) and then checks them (--check-readme); a difference
+    refuses before step 3."""
+
+    def run_step(self, failing: str | None = None) -> tuple[list[list[str]], str | None]:
+        calls: list[list[str]] = []
+
+        def run(cmd: list[str], cwd: Path) -> tuple[int, str]:
+            calls.append(cmd[1:])
+            return (1 if failing in cmd else 0), ""
+
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d) / "repo"
+            for rel in ("hst-config.json", "try/build/eboot-report.json", "try/port-report.json",
+                        "try/port-private-report.json"):
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                (repo / rel).write_text("{}\n", encoding="utf-8")
+            with mock.patch.object(R, "git", lambda *a, **k: ""), mock.patch.object(R, "run", run), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    R.clean_worktree(repo, "0" * 40, Path(d) / "tmp", "2000-02-03")
+                except R.Refused as e:
+                    return calls, str(e)
+        return calls, None
+
+    def test_the_figures_are_written_then_checked(self) -> None:
+        write = ["tools/hstprogress.py", "--write", "--date", "2000-02-03"]
+        check = ["tools/hstprogress.py", "--check-readme"]
+        self.assertEqual(self.run_step(), ([write, check], None))
+        calls, refused = self.run_step("--check-readme")
+        self.assertEqual(calls, [write, check])
+        self.assertIn("--check-readme found a difference", refused or "")
+        self.assertEqual(self.run_step("--write")[0], [write])
 
 
 FAKE_SYNC = """import shutil, subprocess, sys

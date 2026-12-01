@@ -34,7 +34,8 @@ TIERS (each a share of `scope_bytes`):
 GENERATED FIGURE BLOCKS. The published figures in README.md (the progress table and the line above it),
 docs/COMPLETION.md (the measured date and the T1-T4 figures), docs/GUIDE.md (the source-kind breakdown, from the
 note line of every public source and its origin class, and the compiler profiles the sources' headers select) and
-docs/PROGRESS.md (the full figure table) sit between `<!-- hstprogress:begin NAME -->` and
+docs/PROGRESS.md (the full figure table, and every figure correction recorded in data/figure-corrections.json, the
+only way tools/hstrelease.py publishes a lower figure) sit between `<!-- hstprogress:begin NAME -->` and
 `<!-- hstprogress:end -->`; --write rewrites them and --check-readme checks every one. Do not edit them by hand.
 
 docs/progress.csv keeps one row per day and source. The first rows were seeded from the figures the README showed
@@ -335,9 +336,48 @@ BLOCK_FILES = {"README.md": ("readme-glance", "readme-progress"),
                "docs/COMPLETION.md": ("completion-date", "completion-t1", "completion-t2", "completion-t3",
                                       "completion-t4"),
                "docs/GUIDE.md": ("guide-source-kinds", "guide-profiles"),
-               "docs/PROGRESS.md": ("progress-figures",)}
+               "docs/PROGRESS.md": ("progress-figures", "progress-corrections")}
 HEADER_CC = re.compile(r"\bcc=(\S+)")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+PULL = "https://github.com/Jstar269/hst-decomp/pull/"
+
+
+def corrections(root: Path = ROOT) -> list[dict]:
+    """The recorded figure corrections (data/figure-corrections.json, read and checked by hstrelease.parse_corrections);
+    a malformed file stops the tool."""
+    import hstrelease
+    path = root / hstrelease.CORRECTIONS
+    try:
+        return hstrelease.parse_corrections(path.read_text(encoding="utf-8") if path.exists() else None)
+    except ValueError as e:
+        raise SystemExit(f"{hstrelease.CORRECTIONS}: {e}") from None
+
+
+def render_corrections(entries) -> str:
+    """The docs/PROGRESS.md list of every recorded correction, in the order recorded: a pull request of the public
+    repository is linked, one of the maintainers' repository (not public) is named without a link."""
+    if not entries:
+        return "No correction has been recorded."
+
+    def value(v, digits: int) -> str:
+        return "no value" if v is None else f"{int(v):,}" if float(v).is_integer() else f"{v:.{digits}g}"
+
+    def values(old, new) -> str:
+        """`from OLD to NEW` with 6 significant digits, or as many more as it takes for a real drop never to read
+        as two equal values (17 tell any two different doubles apart)."""
+        for digits in range(6, 18):
+            shown = value(old, digits), value(new, digits)
+            if shown[0] != shown[1]:
+                break
+        return f"from {shown[0]} to {shown[1]}"
+    items = []
+    for e in entries:
+        lowered = "; ".join(f"`{f['file']}` `{f['figure']}` {values(f['old'], f['new'])}" for f in e["figures"])
+        who = (f"[#{e['pr']}]({PULL}{e['pr']})" if e["repository"] == "public" else
+               f"Pull request {e['pr']} of the maintainers' repository (not public)")      # never a link
+        items.append(wrap(f"{who}, approved by {e['approved_by']} on {e['approved_on']}: "
+                          f"{e['reason'].strip().rstrip('.')}. Lowered: {lowered}."))
+    return "\n".join(items)
 
 
 def source_kinds(classes: dict[str, str], root: Path = ROOT) -> dict:
@@ -370,8 +410,8 @@ def wrap(text: str, first: str = "- ", rest: str = "  ", width: int = 118) -> st
     return "\n".join(textwrap.wrap(text, width, initial_indent=first, subsequent_indent=rest, break_on_hyphens=False))
 
 
-def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str) -> dict[str, str]:
-    """{block name: text} for every block of BLOCK_FILES."""
+def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> dict[str, str]:
+    """{block name: text} for every block of BLOCK_FILES; `fixes`: the recorded figure corrections (corrections())."""
     t = fig["total"]
     names = {"EBOOT.BIN": "`EBOOT.BIN`", "hstp_trans_main.prx": "`hstp_trans_main.prx` (Sharing Version)"}
     rows = [f"| {names.get(n, f'`{n}`')} | {r['matched_functions']:,} / {r['functions']:,} | "
@@ -460,7 +500,7 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str) -> dict[str, 
     return {"readme-glance": glance, "readme-progress": readme, "completion-date": date,
             "completion-t1": tier(1), "completion-t2": tier(2), "completion-t3": tier(3),
             "completion-t4": tier(4) + ")", "guide-source-kinds": breakdown + "\n" + compilers,
-            "guide-profiles": profiles, "progress-figures": figures}
+            "guide-profiles": profiles, "progress-figures": figures, "progress-corrections": render_corrections(fixes)}
 
 
 def blocks_in(text: str) -> dict[str, str]:
@@ -579,6 +619,7 @@ def main() -> int:
                                      "the sources present in src/ (presence; --proofs counts the accepted ledger)"))
     print_figures(fig, sc, ladder, reports)
     kinds = functools.cache(lambda: source_kinds(classes))      # read every source once, and only when needed
+    fixes = corrections() if args.check_readme or args.write else []
     status = 0
     if args.check_readme:
         diffs = compare_readme(fig)
@@ -590,7 +631,7 @@ def main() -> int:
         print("objdiff report (docs/objdiff-report.json): " + ("agrees" if not report_diffs else "DIFFERS"))
         for d in report_diffs:
             print("  " + d)
-        block_diffs = compare_blocks(lambda d: render_blocks(fig, ladder, kinds(), d))
+        block_diffs = compare_blocks(lambda d: render_blocks(fig, ladder, kinds(), d, fixes))
         print(f"generated figure blocks ({', '.join(BLOCK_FILES)}): "
               + ("agree" if not block_diffs else "DIFFER (python tools/hstprogress.py --write rewrites them)"))
         for d in block_diffs:
@@ -613,7 +654,7 @@ def main() -> int:
         drawn = [p.relative_to(ROOT).as_posix() for p in hstviz.write()]
         import hstreport  # the objdiff report recomp.fyi reads, from the same figures
         report = hstreport.write(*hstreport.inputs_from(fig, sc, led, classes)).relative_to(ROOT).as_posix()
-        docs = write_blocks(render_blocks(fig, ladder, kinds(), args.date))
+        docs = write_blocks(render_blocks(fig, ladder, kinds(), args.date, fixes))
         print(f"wrote {JSON_PATH.name}, {CSV_PATH.relative_to(ROOT).as_posix()} ({len(rows)} rows), {', '.join(drawn)}, {report}"
               + (f"; figure blocks in {', '.join(docs)}" if docs else "; figure blocks unchanged"))
     return status

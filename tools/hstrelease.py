@@ -18,7 +18,17 @@ Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1
     compliance: `hstreuse.py check` there must be COMPLIANT (any PROBLEM line, a non-zero exit or a missing verdict
     refuses), so nothing is synced or committed on the public branch from a commit that is not.
  3. Never-lower guard: every figure of progress.json, docs/milestones.json and docs/objdiff-report.json is compared
-    with the last published one (HEAD of the public worktree); a figure that goes down or becomes null refuses.
+    with the last published one (HEAD of the public worktree); a figure that goes down or becomes null refuses, unless
+    a recorded correction covers it. A correction is an entry of data/figure-corrections.json (CORRECTIONS) that the
+    published copy of that file does not have yet: it names the pull request (of the public repository or of the
+    maintainers'), the reason, who approved it and when,
+    and each figure it lowers with its published and its corrected value. The new entries must match exactly the
+    figures that go down, with those values: a drop no new entry records refuses, and so does a recorded figure
+    that does not go down to that value or an approval dated after the publish date (--date) or today. The
+    published entries are append-only, and a function that leaves the objdiff report (moved()) or a figure that is
+    not a finite number is never a correction. There is no option that skips this step. docs/PROGRESS.md lists
+    every correction (hstprogress.py renders it in step 2), and this step refuses unless its block
+    progress-corrections lists exactly the recorded corrections, so the note is published with the lower figure.
  4. --apply/--push: the figure files step 2 rewrote are committed in the clean (detached, never pushed) worktree,
     because the sync refuses uncommitted changes to tracked files; any other modified tracked file refuses. Then
     `hstpublic.py sync` from the clean worktree into the public worktree (the dry run mirrors into a detached
@@ -38,6 +48,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import math
 import os
 import re
 import shutil
@@ -197,8 +208,12 @@ def moved(name: str, old_doc, new_doc) -> list[str]:
     return out
 
 
-def lowered(name: str, old_doc, new_doc) -> list[str]:
-    """Every figure of `name` that is lower in `new_doc` than in `old_doc`, null, or gone."""
+EPS = 1e-9          # two figure values closer than this are equal
+
+
+def drops(name: str, old_doc, new_doc) -> list[tuple[str, float, float | None, str]]:
+    """(figure key, published value, candidate value, description) of every figure of `name` that is lower in
+    `new_doc` than in `old_doc`, null, or gone (the candidate value is None for both)."""
     old, new = figures(name, old_doc), figures(name, new_doc)
     out = []
     for key, was in old.items():
@@ -206,27 +221,229 @@ def lowered(name: str, old_doc, new_doc) -> list[str]:
             continue
         now = new.get(key)
         if key not in new:
-            out.append(f"{name} {key}: {was:g} published, now missing")
+            out.append((key, was, None, f"{name} {key}: {was:g} published, now missing"))
         elif now is None:
-            out.append(f"{name} {key}: {was:g} published, now null")
-        elif now < was - 1e-9:
-            out.append(f"{name} {key}: {was:g} published, now {now:g}")
+            out.append((key, was, None, f"{name} {key}: {was:g} published, now null"))
+        elif now < was - EPS:
+            out.append((key, was, now, f"{name} {key}: {was:g} published, now {now:g}"))
     return out
 
 
-def guard(published: dict[str, str | None], candidate: dict[str, str]) -> list[str]:
-    """Drops of every FIGURE_FILES figure from the published text to the candidate text ({path: text}; a path that
-    was never published has no baseline)."""
-    out = []
+def lowered(name: str, old_doc, new_doc) -> list[str]:
+    """Every figure of `name` that is lower in `new_doc` than in `old_doc`, null, or gone."""
+    return [d[3] for d in drops(name, old_doc, new_doc)]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# recorded corrections: the one way a published figure goes down (docs/COMPLETION.md, "Corrections")
+
+CORRECTIONS = "data/figure-corrections.json"
+CORRECTIONS_SCHEMA = "hst-decomp.figure-corrections.v1"
+# `repository` says where pull request `pr` is: "public" (the public repository, hst-decomp; the note links it) or
+# "maintainers" (the maintainers' repository, which is not public; the note names it without a link)
+ENTRY_KEYS = ("pr", "repository", "reason", "approved_by", "approved_on", "figures")
+REPOSITORIES = ("public", "maintainers")
+FIGURE_KEYS = ("file", "figure", "old", "new")
+
+
+def _number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _unique_keys(pairs: list[tuple[str, object]]) -> dict:
+    """json object_pairs_hook: a key given twice is refused (json keeps the last one silently, so the file a reader
+    sees would not be the one the guard checks)."""
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"the key {key!r} is given twice in one object")
+        out[key] = value
+    return out
+
+
+# markup and line breaks in an entry's texts: they go into docs/PROGRESS.md as they are, inside a generated block
+MARKUP = re.compile(r"[<>\x00-\x1f\x7f]")
+
+
+def _private(text: str) -> bool:
+    """True when `text` holds what the publish scan refuses (hstpublish.private_content)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import hstpublish
+    return bool(hstpublish.private_content([("text", text.encode("utf-8"))]))
+
+
+def parse_corrections(text: str | None, latest: datetime.date | None = None) -> list[dict]:
+    """The entries of a data/figure-corrections.json text, in order (none when there is no such file). A malformed
+    document or entry raises ValueError: every entry names the pull request (its number `pr`, and `repository`: one of
+    REPOSITORIES), the reason, who approved it
+    and the date (YYYY-MM-DD, not after `latest`, which is today when not given), and one or more figures, each with
+    the FIGURE_FILES file, the figure key the guard prints, the published value (`old`) and the corrected value (`new`:
+    lower, or null for a figure that is null or gone); the values are finite numbers. Nothing else is accepted, so a
+    misspelt key cannot drop a field silently, and no key may be given twice. The texts hold no `<`, `>` or control
+    character (they are published in docs/PROGRESS.md as they are)."""
+    if text is None:
+        return []
+    doc = json.loads(text, object_pairs_hook=_unique_keys)
+    if not isinstance(doc, dict) or doc.get("schema") != CORRECTIONS_SCHEMA or not isinstance(doc.get("corrections"),
+                                                                                              list):
+        raise ValueError(f"not a {CORRECTIONS_SCHEMA} document with a `corrections` list")
+    latest = latest or datetime.date.today()
+    entries = doc["corrections"]
+    for n, e in enumerate(entries, 1):
+        where = f"correction {n}"
+        if not isinstance(e, dict) or set(e) != set(ENTRY_KEYS):
+            have = sorted(e) if isinstance(e, dict) else type(e).__name__
+            raise ValueError(f"{where} must have exactly the keys {', '.join(ENTRY_KEYS)} (has {have})")
+        where = f"correction {n} (#{e['pr']})"
+        if not isinstance(e["pr"], int) or isinstance(e["pr"], bool) or e["pr"] < 1:
+            raise ValueError(f"{where}: `pr` must be the number of the pull request")
+        if e["repository"] not in REPOSITORIES:
+            raise ValueError(f"{where}: `repository` must be \"public\" (a pull request of the public repository) or "
+                             "\"maintainers\" (one of the maintainers' repository, which is not public)")
+        for key in ("reason", "approved_by"):
+            if not isinstance(e[key], str) or not e[key].strip():
+                raise ValueError(f"{where}: `{key}` must be a non-empty text")
+            if MARKUP.search(e[key]):
+                raise ValueError(f"{where}: `{key}` must be plain text on one line (no <, > or control character)")
+            if _private(e[key]):
+                raise ValueError(f"{where}: `{key}` holds private content (hstpublish.private_content: a local path, "
+                                 "a token, a private repository's name); it is published as written")
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e["approved_on"])):
+                raise ValueError
+            approved = datetime.date.fromisoformat(e["approved_on"])
+        except ValueError:
+            raise ValueError(f"{where}: `approved_on` must be the approval's date, YYYY-MM-DD") from None
+        if approved > latest:
+            raise ValueError(f"{where}: `approved_on` {e['approved_on']} is after {latest.isoformat()} (an approval "
+                             "is dated on or before the publish)")
+        if not isinstance(e["figures"], list) or not e["figures"]:
+            raise ValueError(f"{where}: `figures` must list the figures it lowers")
+        seen = set()
+        for f in e["figures"]:
+            if not isinstance(f, dict) or set(f) != set(FIGURE_KEYS):
+                raise ValueError(f"{where}: every figure must have exactly the keys {', '.join(FIGURE_KEYS)}")
+            if f["file"] not in FIGURE_FILES:
+                raise ValueError(f"{where}: {f['file']!r} is not a figure file ({', '.join(FIGURE_FILES)})")
+            if not isinstance(f["figure"], str) or not f["figure"]:
+                raise ValueError(f"{where}: `figure` must be the figure's key")
+            if not _number(f["old"]) or not (f["new"] is None or _number(f["new"])):
+                raise ValueError(f"{where}: {f['file']} {f['figure']}: `old` must be a finite number, `new` a finite "
+                                 "number or null")
+            if f["new"] is not None and not f["new"] < f["old"] - EPS:
+                raise ValueError(f"{where}: {f['file']} {f['figure']}: {f['new']!r} is not lower than {f['old']!r} "
+                                 "(a correction records a figure that goes down)")
+            if (f["file"], f["figure"]) in seen:
+                raise ValueError(f"{where}: {f['file']} {f['figure']} is listed twice")
+            seen.add((f["file"], f["figure"]))
+    return entries
+
+
+def _same(recorded: float | None, measured: float | None) -> bool:
+    if recorded is None or measured is None:
+        return recorded is None and measured is None
+    return abs(recorded - measured) <= EPS
+
+
+def not_finite(name: str, doc) -> list[str]:
+    """Every figure of `name` in `doc` that is NaN or infinite: never a figure, and never a correction (NaN compares
+    lower than nothing, so drops() alone would let it through)."""
+    return [f"{name} {key}: now {value!r}, not a finite number (never a correction)"
+            for key, value in figures(name, doc).items() if value is not None and not math.isfinite(value)]
+
+
+def check(published: dict[str, str | None], candidate: dict[str, str],
+          latest: datetime.date | None = None) -> tuple[list[str], list[dict], list[dict]]:
+    """The never-lower guard. `published` and `candidate` are {path: text} of FIGURE_FILES and CORRECTIONS (a path
+    that was never published has no baseline; a candidate path that is absent does not exist); `latest` is the last
+    approval date a candidate correction may carry (parse_corrections; today when not given). Returns
+    (problems: every drop no new correction records, and every correction problem; refuse when not empty,
+    unrecorded: {file, figure, old, new} of each figure drop that no new correction names,
+    applied: the new correction entries, all of whose figures go down exactly as recorded)."""
+    problems: list[str] = []
+    found: dict[tuple[str, str], tuple[float, float | None, str]] = {}
     for name in FIGURE_FILES:
+        if name in candidate:
+            problems += not_finite(name, json.loads(candidate[name]))
         if published.get(name) is None:
             continue
         if name not in candidate:
-            out.append(f"{name}: published, now missing")
+            problems.append(f"{name}: published, now missing")
             continue
         old_doc, new_doc = json.loads(published[name]), json.loads(candidate[name])
-        out += lowered(name, old_doc, new_doc) + moved(name, old_doc, new_doc)
-    return out
+        for key, was, now, text in drops(name, old_doc, new_doc):
+            if now is None or math.isfinite(now):      # a value that is not finite is refused above
+                found[(name, key)] = (was, now, text)
+        problems += moved(name, old_doc, new_doc)      # a function leaving the report is never a correction
+    try:
+        before = parse_corrections(published.get(CORRECTIONS))
+    except ValueError as e:
+        return (problems + [f"{CORRECTIONS} as published: {e} (the published record is never replaced)"]
+                + [text for _, _, text in found.values()], [], [])
+    try:
+        after = parse_corrections(candidate.get(CORRECTIONS), latest)
+    except ValueError as e:
+        return problems + [f"{CORRECTIONS}: {e}"] + [text for _, _, text in found.values()], [], []
+    if after[:len(before)] != before:
+        problems.append(f"{CORRECTIONS}: a published correction was changed or removed (the published entries stay "
+                        "as they are, in order; a new correction is appended)")
+        return problems + [text for _, _, text in found.values()], [], []
+    new = after[len(before):]
+    named: dict[tuple[str, str], tuple[dict, dict]] = {}
+    for e in new:
+        for f in e["figures"]:
+            k = (f["file"], f["figure"])
+            if k in named:
+                problems.append(f"{CORRECTIONS}: {k[0]} {k[1]} is named by the corrections of #{named[k][0]['pr']} "
+                                f"and #{e['pr']}")
+            named[k] = (e, f)
+    unrecorded = []
+    for k, (was, now, text) in found.items():
+        hit = named.pop(k, None)
+        if hit is None:
+            problems.append(text)
+            unrecorded.append({"file": k[0], "figure": k[1], "old": was, "new": now})
+            continue
+        e, f = hit
+        if not (_same(f["old"], was) and _same(f["new"], now)):
+            problems.append(f"{text}; the correction of #{e['pr']} records {f['old']!r} to {f['new']!r}, not "
+                            f"{was!r} to {now!r}")
+    for (name, key), (e, f) in named.items():
+        problems.append(f"{CORRECTIONS}: the correction of #{e['pr']} records {name} {key} going from {f['old']!r} to "
+                        f"{f['new']!r}, but that figure does not go down in this publish (a correction must match "
+                        "exactly the figures that go down)")
+    return problems, unrecorded, (new if not problems else [])
+
+
+def guard(published: dict[str, str | None], candidate: dict[str, str]) -> list[str]:
+    """Every reason to refuse the publish: drops of FIGURE_FILES figures from the published text to the candidate text
+    that no new recorded correction covers, and correction problems (check())."""
+    return check(published, candidate)[0]
+
+
+NOTE, NOTE_BLOCK = "docs/PROGRESS.md", "progress-corrections"     # where every recorded correction is listed
+
+
+def note_problems(candidate: dict[str, str]) -> list[str]:
+    """Why the candidate docs/PROGRESS.md (candidate[NOTE]) does not list exactly the candidate's recorded corrections
+    ([] when its block progress-corrections is what hstprogress.render_corrections makes of the record). Step 2's
+    `hstprogress.py --write` renders that block and `--check-readme` checks it; step 3 checks the result itself, so a
+    lower figure is never published beside a note that does not record it."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import hstprogress
+    try:
+        entries = parse_corrections(candidate.get(CORRECTIONS))
+    except ValueError:
+        return []                                       # check() refuses a malformed record
+    if NOTE not in candidate:
+        return [f"{NOTE}: missing (it lists every recorded correction)"]
+    have = hstprogress.blocks_in(candidate[NOTE]).get(NOTE_BLOCK)
+    if have is None:
+        return [f"{NOTE}: no hstprogress block {NOTE_BLOCK} (it lists every recorded correction)"]
+    if have != hstprogress.render_corrections(entries):
+        return [f"{NOTE}: block {NOTE_BLOCK} does not list exactly the corrections recorded in {CORRECTIONS} "
+                "(python tools/hstprogress.py --write renders it from the record)"]
+    return []
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -344,24 +561,39 @@ def reuse_check(tree: Path, what: str) -> None:
     print(f"licence compliance: {what} is COMPLIANT")
 
 
-def never_lower(public: Path, clean: Path) -> None:
-    """Step 3."""
+def never_lower(public: Path, clean: Path, date: str | None = None) -> None:
+    """Step 3. `date`: the publish date (--date); a new correction approved after it, or after today, refuses."""
     published = {}
-    for name in FIGURE_FILES:
+    for name in (*FIGURE_FILES, CORRECTIONS):
         r = subprocess.run(["git", "show", f"HEAD:{name}"], cwd=public, capture_output=True, text=True,
                            encoding="utf-8")
         published[name] = r.stdout if r.returncode == 0 else None
-    candidate = {name: (clean / name).read_text(encoding="utf-8") for name in FIGURE_FILES if (clean / name).exists()}
+    candidate = {name: (clean / name).read_text(encoding="utf-8") for name in (*FIGURE_FILES, CORRECTIONS, NOTE)
+                 if (clean / name).exists()}
     for name in FIGURE_FILES:
         if published[name] is None:
             print(f"  {name}: never published, no baseline")
-    drops = guard(published, candidate)
-    if drops:
-        raise Refused("a published figure would go down (never lower a published figure):\n  " + "\n  ".join(drops)
-                      + "\nCheck the git-ignored inputs (try/build/*report.json, try/port*-report.json) and the "
-                        "sources before publishing.")
+    latest = min(datetime.date.fromisoformat(date), datetime.date.today()) if date else None
+    problems, unrecorded, applied = check(published, candidate, latest)
+    problems += note_problems(candidate)
+    if problems:
+        msg = ("a published figure would go down, or its correction is not in order (never lower a published "
+               "figure):\n  " + "\n  ".join(problems)
+               + "\nCheck the git-ignored inputs (try/build/*report.json, try/port*-report.json) and the sources "
+                 "before publishing.")
+        if unrecorded:
+            msg += ("\nOnly if the lower figures correct a measurement error: the maintainer approves the correction "
+                    f"and it is committed on full as a new entry of {CORRECTIONS} (docs/COMPLETION.md, "
+                    "\"Corrections\") with pr, repository, reason, approved_by, approved_on and exactly these "
+                    "figures:\n"
+                    + json.dumps(unrecorded, indent=1))
+        raise Refused(msg)
+    for e in applied:
+        print(f"recorded correction of #{e['pr']} (approved {e['approved_on']} by {e['approved_by']}): "
+              + "; ".join(f"{f['file']} {f['figure']} {f['old']!r} to {f['new']!r}" for f in e["figures"]))
     print(f"no figure of {', '.join(FIGURE_FILES)} is lower than the published one "
-          f"({git(public, 'rev-parse', '--short', 'HEAD').strip()})")
+          f"({git(public, 'rev-parse', '--short', 'HEAD').strip()})"
+          + (f" except the {sum(len(e['figures']) for e in applied)} recorded in {CORRECTIONS}" if applied else ""))
 
 
 def published_base(public: Path, fallback: str) -> str:
@@ -508,8 +740,8 @@ def main() -> int:
         step(2, "clean worktree, git-ignored inputs, hstprogress.py --write and --check-readme, hstreuse.py check")
         clean = clean_worktree(repo, base, tmp, args.date)
         reuse_check(clean, "the clean worktree")
-        step(3, "never-lower guard against the published figures")
-        never_lower(public, clean)
+        step(3, "never-lower guard against the published figures and the recorded corrections")
+        never_lower(public, clean, args.date)
         step(4, "sync the public tree, check its licence compliance and match its new sources")
         figures = commit_regenerated(clean) if apply else []
         tree, sources = sync(public, clean, tmp, args.message, apply)

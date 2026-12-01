@@ -116,6 +116,29 @@ class HomeDirectoryFormTests(unittest.TestCase):
                 self.assertEqual(P.private_content([("f.md", text.encode())]), [])
 
 
+class PrivateNameTests(unittest.TestCase):
+    """The maintainers' repositories are not public: their names are never published (fixtures assembled at run time,
+    so this published file names none)."""
+
+    def test_a_private_repository_name_is_refused_in_any_case(self) -> None:
+        private = "-" + "private"
+        names = ("HST-Decomp" + private, "LBP-PSP-Decomp" + private, "nakagawa-recomp-history" + private)
+        for name in names:
+            for text in (name, name.lower(), name.upper(), f"Jstar269/{name}", f"jstar269/{name.upper()}.git",
+                         f"see https://github.com/Jstar269/{name}/pull/5", f"(github.com/JSTAR269/{name})"):
+                with self.subTest(text=text):
+                    self.assertEqual(P.private_content([("f.md", f"x\n{text}\n".encode())]), ["f.md:2"])
+        for text in ("https://github.com/Jstar269/some-future-tool" + private, "Jstar269/x" + private):   # any
+            with self.subTest(text=text):
+                self.assertEqual(P.private_content([("f.md", text.encode())]), ["f.md:1"])
+        for text in ("hst-decomp", "https://github.com/Jstar269/hst-decomp/pull/92",
+                     "github.com/Jstar269/nakagawa-recomp",
+                     "the decomp is private work", "decomp-" + "privately", "a semi" + private + " note",
+                     "keep it private", "someone/else" + private):
+            with self.subTest(text=text):
+                self.assertEqual(P.private_content([("f.md", text.encode())]), [])
+
+
 class LetterCaseTests(unittest.TestCase):
     def test_prcheck_refuses_home_directories_in_any_letter_case(self) -> None:
         # Windows paths are case-insensitive, and os.path.normcase and many tools write them lower-cased

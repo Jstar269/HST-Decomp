@@ -35,6 +35,10 @@ adds or changes:
   gate            a source the fake-match gate refuses (tools/hstgate.py: asm that emits instructions, data
                   directives, code-emitting pragmas, extra= under src/, cc=gcc404x-* outside the SDK units), with the
                   SDK units of the base (data/sdk-gcc4-units.json), so a pull request cannot widen them for itself
+  figures         a figure correction added, changed or removed in data/figure-corrections.json, or that file deleted
+                  or made unreadable: the record is the one way a published figure goes down, and only the maintainer
+                  appends an entry, when landing a correction they approved (docs/COMPLETION.md, "Corrections"). A
+                  change that keeps the same entries (the file added with none, or reformatted) passes
 
 It needs no game, compiler or configuration, so it runs in CI on every pull request and before you open one. It is a
 first filter: the maintainer still reviews every change and re-verifies every source with tools/hstmatch.py before
@@ -69,6 +73,9 @@ LOCAL_PATH = re.compile(r"[A-Za-z]:[\\/]+\w|/mnt/[a-z]/\w|/home/\w")
 # line, so it is several MiB. It has its own limit, and it must still add up: its units, to the module figures.
 OBJDIFF_REPORT = "docs/objdiff-report.json"
 REPORT_MAX_BYTES = 32 << 20
+# The record of figure corrections (tools/hstrelease.py CORRECTIONS): only the maintainer adds to it
+# (correction_change).
+CORRECTIONS = "data/figure-corrections.json"
 BINARY_SUFFIXES = {".o", ".obj", ".elf", ".bin", ".prx", ".pbp", ".iso", ".cso", ".exe", ".dll", ".so", ".a", ".zip",
                    ".7z", ".gz", ".tar", ".gzf", ".rep", ".img", ".dat", ".sfo", ".at3", ".pmf"}
 NEVER = (re.compile(r"^(build|try|keys)/"), re.compile(r"^ghidra/(projects|out|cache|settings)/"),
@@ -212,6 +219,25 @@ def report_problems(data: bytes) -> list[str]:
         return [f"not an objdiff report tools/hstreport.py writes ({type(exc).__name__})"]
 
 
+def correction_change(repo: Path, base: str, data: bytes) -> str | None:
+    """Why the pull request's data/figure-corrections.json (`data`) is not the merge base's record (None when it holds
+    the same entries: unchanged, reformatted, or a new file with none). A contribution never records a correction: the
+    maintainer appends the entry when landing one they approved, so a pull request cannot lower a figure for
+    itself."""
+    import hstrelease
+    merge_base = git(repo, "merge-base", base, "HEAD").strip()
+    shown = subprocess.run(["git", "show", f"{merge_base}:{CORRECTIONS}"], cwd=repo, capture_output=True)
+    try:
+        before = hstrelease.parse_corrections(shown.stdout.decode("utf-8") if shown.returncode == 0 else None)
+        after = hstrelease.parse_corrections(data.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        return f"not a valid record of figure corrections ({exc})"
+    if after != before:
+        return ("a figure correction is added, changed or removed: only the maintainer records one, when landing a "
+                "correction they approved (docs/COMPLETION.md, \"Corrections\")")
+    return None
+
+
 def base_sdk_units(repo: Path, base: str, into: Path) -> Path:
     """A root that holds the merge base's data/sdk-gcc4-units.json (or none, when the base has none), for the gate's
     gcc404x-outside-sdk rule: a pull request that widens the SDK units must not pass its own sources with them."""
@@ -253,6 +279,9 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             refusals.append(f"{'symbols' if path.startswith('symbols/') else 'log':<8} {path}: "
                             + ("deleted or renamed" if status == "D" else "replaced by another kind of file")
                             + " (append only)")
+        elif path == CORRECTIONS:
+            refusals.append(f"figures  {path}: deleted or replaced (only the maintainer changes the record of figure "
+                            "corrections)")
     for status, path in changed_files(repo, base):
         file = repo / path
         try:
@@ -268,6 +297,10 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             refusals.append(f"place    {path}: this path is never versioned")
             continue
         data = file.read_bytes() if file.is_file() else b""
+        if path == CORRECTIONS:
+            problem = correction_change(repo, base, data)
+            if problem:
+                refusals.append(f"figures  {path}: {problem}")
         if path in APPEND_ONLY_LOGS and status == "M":
             if unredacted(removed_lines(repo, base, path), added_lines(repo, base, path)):
                 refusals.append(f"log      {path}: existing lines changed or deleted (append only)")

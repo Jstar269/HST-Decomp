@@ -281,7 +281,8 @@ python tools/hstprcheck.py --base origin/main                  # what CI checks 
 
 `hstprcheck.py` needs no game or compiler: it refuses binary files, game data, never-versioned paths (`build/`, `try/`,
 `hst-config.json`, SDK fingerprint catalogues), personal paths and tokens, disassembly-like listings, changed lines in
-`symbols/`, sources without a valid header or note, and anything the fake-match gate refuses. When a change adds files,
+`symbols/`, sources without a valid header or note, anything the fake-match gate refuses, and a change to the entries
+of `data/figure-corrections.json` (only the maintainer records a figure correction). When a change adds files,
 `python tools/hstreuse.py check` confirms that every tracked file is covered by the licence map (`REUSE.toml`); new
 library sources need `python tools/hstreuse.py newlib --write` first. `ORIGINS.json` is a snapshot made by
 `python tools/hstorigin.py`; refresh it before a release (`hstpublish.py` classifies afresh).

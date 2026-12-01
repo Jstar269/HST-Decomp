@@ -65,7 +65,8 @@ the definition from the start, and the scope never shrinks.
 ## Tiers (how progress is reported)
 
 The headline figure is **strict**: bytes passing all seven gates over all in-scope bytes. Because the gates and the
-scope are fixed, it can only rise. The tiers below explain where the remaining work is; each is a share of the same
+scope are fixed, it can only rise; a published figure goes down only through a recorded correction of a measurement
+error ([Corrections](#corrections)). The tiers below explain where the remaining work is; each is a share of the same
 denominator.
 
 | Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-11-30<!-- hstprogress:end --> (public sources) |
@@ -112,6 +113,31 @@ facts; game-derived code never moves into Nakagawa Recomp.
 Public figures follow the public tree: Sony code kept out of this repository is not counted in the public milestones'
 denominators (it stays in the strict scope), and a public PSP rebuild may take that code from the owner's own
 executable. The work order puts the files that belong in this repository first.
+
+## Corrections
+
+The definition above is never changed to lower a figure, but a tool can measure it wrongly, for example by leaving out
+of a denominator bytes that this page counts. The honest figure is then lower than the published one. It is published
+only as a recorded correction:
+
+- the maintainer approves the correction (usually on the pull request that fixes the measurement);
+- the maintainer appends an entry to [`data/figure-corrections.json`](../data/figure-corrections.json) when landing
+  the correction, with the number of the pull request that corrects the measurement (`pr`) and where it is
+  (`repository`: `public` for the public repository, hst-decomp, and the note links it; `maintainers` for the
+  maintainers' repository, which is not public, and the note names it without a link), the `reason` (plain text), who
+  approved it (`approved_by`) and when (`approved_on`, YYYY-MM-DD, not after the publish), and every figure it
+  lowers: the figure file, the figure's key as the publish step names it, the published value (`old`) and the
+  corrected value (`new`, or null for a figure that no longer has a value). A contributor's pull request never
+  changes the record: `tools/hstprcheck.py` refuses an entry added, changed or removed;
+- the publish step (`tools/hstrelease.py`, step 3) compares every figure with the published one. The entries that are
+  not published yet must match exactly the figures that go down, with those values; any other drop, and any recorded
+  figure that does not go down to its recorded value, refuses the publish. Published entries are never changed or
+  removed, and no option skips the check;
+- [`PROGRESS.md`](PROGRESS.md#corrections) lists every correction, and the publish step refuses unless it lists
+  exactly the recorded ones, so the note is published with the lower figure.
+
+A function that disappears from the objdiff report is never a correction, nor is a figure that is not a finite number.
+Neither is a drop caused by missing inputs or lost sources: those are fixed, not recorded.
 
 ## What 100% cannot mean
 
