@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import struct
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,49 @@ def figures() -> dict:
     return {"total": {"functions": 100, "matched_functions": 10, "code_bytes": 4000, "matched_code_bytes": 400,
                       "percent_code_bytes": 10.0, "blocked_functions": 2, "blocked_code_bytes": 64},
             "near_misses": 3, "sources": 10}
+
+
+def elf(sections: tuple = (), loads: tuple = ()) -> bytes:
+    """A minimal ELF32 little-endian image: program headers `loads` ((p_flags, p_filesz, p_memsz) of PT_LOAD
+    segments) and section headers `sections` ((sh_type, sh_flags, sh_size)); no section bodies are needed."""
+    ph = b"".join(struct.pack("<8I", 1, 0, 0, 0, filesz, memsz, flags, 4) for flags, filesz, memsz in loads)
+    sh = b"".join(struct.pack("<10I", 0, typ, flags, 0, 0, size, 0, 0, 4, 0) for typ, flags, size in sections)
+    shoff = 0x34 + len(ph) if sections else 0
+    return (b"\x7fELF" + bytes([1, 1, 1]) + bytes(9)
+            + struct.pack("<HHIIIIIHHHHHH", 2, 8, 1, 0, 0x34, shoff, 0, 0x34, 32, len(loads), 40, len(sections), 0)
+            + ph + sh)
+
+
+PROGBITS, NOBITS, REL = 1, 8, 0x700000A0
+X, A, W = 0x4, 0x2, 0x1
+
+
+class DataBytesTests(unittest.TestCase):
+    """data_bytes: a module's data as objdiff's report counts it (total_data: data and bss sections), never the
+    relocation tables, headers or code that `image - code` also holds."""
+
+    def test_allocated_sections_that_are_not_code_including_bss(self) -> None:
+        image = elf(sections=((PROGBITS, A | X, 0x100), (PROGBITS, A, 0x40), (PROGBITS, A | W, 0x20),
+                              (NOBITS, A | W, 0x30), (REL, 0, 0x50), (3, 0, 0x11)),
+                    loads=((A | W | 1, 0x160, 0x190),))
+        self.assertEqual(P.data_bytes(image), 0x40 + 0x20 + 0x30)       # the bss section, not the tail again
+
+    def test_bss_without_a_section_is_the_load_segments_zero_filled_tail(self) -> None:
+        """The game modules' `.bss` header has size 0, and the load segment's memory size beyond its file size holds
+        the bss the PSP loader zero-fills; with no bss header at all it is the same."""
+        for bss in ((NOBITS, A | W, 0),), ():
+            image = elf(sections=((PROGBITS, A | X, 0x100), (PROGBITS, A | W, 0x20), (REL, 0, 0x50), *bss),
+                        loads=((7, 0x120, 0x150),))
+            self.assertEqual(P.data_bytes(image), 0x20 + 0x30, bss)
+
+    def test_an_image_without_section_headers_counts_its_data_segments(self) -> None:
+        image = elf(loads=((5, 0x100, 0x100), (6, 0x8, 0x20)))
+        self.assertEqual(P.data_bytes(image), 0x20)
+        self.assertEqual(P.data_bytes(elf(loads=((5, 0x100, 0x110),))), 0x10)
+
+    def test_not_an_elf_image(self) -> None:
+        with self.assertRaises(ValueError):
+            P.data_bytes(b"\0PSP" + bytes(0x60))
 
 
 class PublishableScopeTests(unittest.TestCase):
@@ -122,6 +166,30 @@ class OutputTests(unittest.TestCase):
                     percent_publishable=100.0)
         full = P.render_blocks({**fig, "total": done}, ladder, kinds, "2000-01-01")["readme-glance"]
         self.assertIn("| **Code matched** (T1) | **100.0%**", full)
+
+    def test_the_glance_shows_only_figures_comparable_with_other_projects(self) -> None:
+        """The README's summary headlines the code and functions matched over every function of the game's program
+        files, Sony SDK code included (what objdiff reports and other decompilations headline). The publishable-scope
+        share, which leaves Sony SDK code out of the total, is not in it; docs/PROGRESS.md keeps it, labelled as not
+        comparable, and the tier-2 row says it is the project's own measure."""
+        fig = {"modules": {"EBOOT.BIN": {"functions": 100, "matched_functions": 10, "code_bytes": 4000,
+                                         "matched_code_bytes": 400}},
+               "total": dict(figures()["total"], publishable_functions=80, publishable_code_bytes=3000,
+                             percent_publishable=13.333),
+               "near_misses": 3, "sources": 10}
+        ladder = P.tier_ladder(8000, 400, {}, None)
+        kinds = {"sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
+                 "profiles": {"mwcc219": 1}}
+        blocks = P.render_blocks(fig, ladder, kinds, "2000-01-01")
+        glance = blocks["readme-glance"]
+        self.assertNotIn("Publishable", glance)
+        self.assertNotIn("13.3%", glance)
+        self.assertIn("| **Code matched** (T1) | **10.0%** | 400 of the 4,000 code bytes", glance)
+        self.assertIn("Sony SDK code included", glance)
+        self.assertIn("not comparable with other projects' figures", glance.split("**Built from source**")[1])
+        row = next(r for r in blocks["progress-figures"].splitlines() if "publishable scope" in r)
+        self.assertIn("not comparable", row)
+        self.assertIn("13.333%", row)
 
     def test_visuals_are_well_formed_and_account_for_every_byte(self) -> None:
         import hstviz as V

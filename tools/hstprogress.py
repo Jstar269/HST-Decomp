@@ -51,6 +51,7 @@ import functools
 import hashlib
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -94,9 +95,36 @@ def ledger() -> dict:
     return json.loads((M.CAMPAIGN / "ledger" / "campaign.json").read_text(encoding="utf-8-sig"))
 
 
+SHF_ALLOC, SHF_EXECINSTR, SHT_NOBITS, PT_LOAD, PF_X = 0x2, 0x4, 8, 1, 0x1
+
+
+def data_bytes(image: bytes) -> int:
+    """The data of a decrypted module image as objdiff counts it (its report's total_data: the sizes of the data and
+    bss sections, so the figure is comparable with other decompilations' reports): every allocated section that is
+    not executable (initialised, read-only and small data, the module info, the import and export tables, zero-
+    initialised data), plus the zero-filled tail of the load segments (memory size beyond file size) when no
+    zero-initialised section describes it, as in the game modules, whose `.bss` section header has size 0 while the
+    load segment's memory size holds the bss. Relocation tables,
+    headers and the executable sections are not data. An image without section headers (some Sony modules) counts
+    its non-executable load segments' memory size and the zero-filled tail of the executable ones (read-only data
+    inside an executable segment cannot be told apart there, so such a figure is a lower bound)."""
+    if image[:4] != b"\x7fELF" or len(image) < 0x34:
+        raise ValueError("not an ELF32 image")
+    phoff, shoff = struct.unpack_from("<II", image, 0x1C)
+    phentsize, phnum, shentsize, shnum = struct.unpack_from("<HHHH", image, 0x2A)
+    loads = [p for p in (struct.unpack_from("<8I", image, phoff + i * phentsize) for i in range(phnum))
+             if p[0] == PT_LOAD]
+    tail = sum(p[5] - p[4] for p in loads if p[5] > p[4])          # (p_memsz - p_filesz) of each load segment
+    if shoff and shnum:
+        sections = [struct.unpack_from("<10I", image, shoff + i * shentsize) for i in range(shnum)]
+        data = [s for s in sections if s[2] & SHF_ALLOC and not s[2] & SHF_EXECINSTR]
+        return sum(s[5] for s in data) + (0 if any(s[1] == SHT_NOBITS and s[5] for s in data) else tail)
+    return sum(p[5] for p in loads if not p[6] & PF_X) + sum(p[5] - p[4] for p in loads if p[6] & PF_X and p[5] > p[4])
+
+
 def scope(led: dict | None = None) -> dict:
     """Denominators of the six ledger modules: decrypted image bytes (the strict scope), file-backed load-segment bytes,
-    reviewed-function code bytes."""
+    reviewed-function code bytes, and data bytes as objdiff counts them (data_bytes)."""
     led = led or ledger()
     cache: dict = {}
     out = {"modules": {}, "scope_bytes": 0, "segment_bytes": 0, "function_bytes": 0}
@@ -105,7 +133,7 @@ def scope(led: dict | None = None) -> dict:
         row = {"image_bytes": len(data),
                "segment_bytes": sum(s["file_end"] - s["file_offset"] for s in m["load_segments"]),
                "function_bytes": sum(f["end"] - f["start"] for f in m["functions"]),
-               "functions": len(m["functions"])}
+               "functions": len(m["functions"]), "data_bytes": data_bytes(data)}
         out["modules"][m["name"]] = row
         out["scope_bytes"] += row["image_bytes"]
         out["segment_bytes"] += row["segment_bytes"]
@@ -429,33 +457,35 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         f"| **Both** | {t['matched_functions']:,} / {t['functions']:,} | {t['matched_code_bytes']:,} / {t['code_bytes']:,} | "
         f"{t['percent_code_bytes']:.3f} % |"])
     # The plain-language summary at the top of the README, laid out as lbp-psp-decomp's (tools/lbppublish.py): the
-    # two tier-1 figures the trackers show (code and functions matched), how much of the game the whole build
-    # reproduces (tier 2, dated by its build), then the project's own stricter figure.
+    # two tier-1 figures the trackers show (code and functions matched, the comparable ones: exact matches over every
+    # function of the game's program files, Sony SDK code included), how much of the disc's program files the whole
+    # build reproduces (tier 2, the project's own measure, dated by its build), then the project's stricter figure.
+    # The publishable-scope share leaves Sony SDK code out of the total, so it is not comparable with other projects'
+    # figures: docs/PROGRESS.md shows it, labelled so, and the glance does not.
     built = ladder.get("t2_built")
     glance = "\n".join([
         "| | Progress | What it counts |",
         "|---|---|---|",
         f"| **Code matched** (T1) | **{shown(t['percent_code_bytes'], t['matched_code_bytes'] >= t['code_bytes'])}%** | "
-        f"{t['matched_code_bytes']:,} of the "
-        f"{t['code_bytes']:,} code bytes of the game's functions come from C or C++ that compiles, function by "
-        "function, to the game's exact bytes. |",
+        f"{t['matched_code_bytes']:,} of the {t['code_bytes']:,} code bytes of the game's two program files "
+        "(`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source "
+        "compiles, function by function, to the game's exact bytes. |",
         f"| **Functions matched** (T1) | "
         f"**{shown(100 * t['matched_functions'] / t['functions'], t['matched_functions'] >= t['functions'])}%** | "
-        f"{t['matched_functions']:,} of the {t['functions']:,} game functions. |",
-        f"| **Publishable code matched** (T1) | "
-        f"**{shown(t['percent_publishable'], t['matched_code_bytes'] >= t['publishable_code_bytes'])}%** | "
-        f"{t['matched_code_bytes']:,} of "
-        f"the {t['publishable_code_bytes']:,} code bytes this repository can carry: the game's functions without the "
-        "Sony SDK and middleware code known so far (that code comes from the player's own copy). |",
+        f"{t['matched_functions']:,} of the {t['functions']:,} functions of the same two files. |",
         f"| **Built from source** (T2) | **{shown(ladder['t2_percent'], ladder['t2_bytes'] >= ladder['scope_bytes'])}%** | "
-        "The share of the game's program files "
-        "that the whole build reproduces, byte for byte, from this source. |",
+        "The share of every byte of the six program files on the disc (code, data and relocation tables) that the "
+        "whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable "
+        "with other projects' figures. |",
         "",
         "Code and functions matched are the figures the trackers "
-        "([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show. The "
-        "project's own finish line is stricter: the whole build must also work when moved to another address, and "
-        f"every source must be reviewed by a person. That figure is {ladder['strict_percent']:.1f}%. Measured {date} "
-        "from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger"
+        "([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show, and "
+        "the ones to compare with other matching decompilations: objdiff's matched code and functions, exact matches "
+        "only, over every function of the game's program files, including the Sony SDK code this repository does not "
+        "publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish "
+        "line is stricter: the whole build must also work when moved to another address, and every source must be "
+        f"reviewed by a person. That figure is {ladder['strict_percent']:.1f}%. Measured {date} from the maintainer's "
+        "private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger"
         + (f"; built from source by the whole-module build of {built}." if built and built != date else ".")])
     k, c = kinds["kinds"], kinds["classes"]
     unknown = f", and {k['unknown']:,} have no known note kind" if k.get("unknown") else ""
@@ -491,7 +521,8 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         f"| Code matched, both game modules | {t['matched_code_bytes']:,} B ({t['matched_functions']:,} functions) | "
         f"{t['code_bytes']:,} B ({t['functions']:,} functions) | {t['percent_code_bytes']:.3f}% |",
         *module_rows,
-        f"| Code matched, publishable scope (known Sony SDK and SGX code left out) | {t['matched_code_bytes']:,} B "
+        f"| Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not comparable with "
+        f"other projects' figures) | {t['matched_code_bytes']:,} B "
         f"({t['matched_functions']:,} functions) | {t['publishable_code_bytes']:,} B ({t['publishable_functions']:,} "
         f"functions) | {t['percent_publishable']:.3f}% |",
         *(f"| Tier {n}: {label} | {ladder[f't{n}_bytes']:,} B | {scope} | {ladder[f't{n}_percent']:.3f}% |"

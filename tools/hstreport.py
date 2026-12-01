@@ -37,10 +37,13 @@ code bytes and function counts add up to the module figures (`unit_problems` che
 WHAT THE NUMBERS MEAN (honest by construction).
   total_code / matched_code      the reviewed functions' code bytes of the module / the bytes of the functions with an
                                  exact source (tools/hstprogress.py `measure`, the README's figure)
-  fuzzy_match_percent            equal to matched_code_percent: partial matches ("near misses") are not counted
-  total_data / matched_data      total_data is every byte of the decrypted module image outside the reviewed functions,
-                                 reported per module only; matched_data is 0: data is not reproduced yet, so a report
-                                 never reads as complete
+  fuzzy_match_percent            equal to matched_code_percent: partial matches ("near misses") are not counted, so
+                                 this is a lower bound of objdiff's own fuzzy figure
+  total_data / matched_data      total_data is the module's data as objdiff counts it (tools/hstprogress.py
+                                 `data_bytes`: the allocated sections that are not executable, zero-initialised data
+                                 included; not the relocation tables or headers), reported per module only;
+                                 matched_data is 0: data is not counted as matched yet, so a report never reads as
+                                 complete
   complete_*, metadata.complete  the recovered translation units whose every function is matched (code, count);
                                  complete_data stays 0
 The report carries what the public tree already publishes: function addresses and sizes (the reviewed lists), source
@@ -206,9 +209,9 @@ def build_report(fig: dict, sc: dict, led: dict | None = None, sdk: dict[str, li
             "complete_units": 0}
     funcs = {m["name"]: m["functions"] for m in (led or {}).get("modules", [])}
     for name, r in rows.items():
-        data = sc["modules"][name]["image_bytes"] - r["code_bytes"]
-        if data < 0:
+        if sc["modules"][name]["image_bytes"] < r["code_bytes"]:
             raise ValueError(f"{name}: the reviewed functions ({r['code_bytes']} B) exceed the image")
+        data = sc["modules"][name]["data_bytes"]      # objdiff's total_data (hstprogress.data_bytes), not image - code
         if led is None:
             mod_units = [{"name": name, "measures": measures(r["code_bytes"], r["matched_code_bytes"], data,
                                                             r["functions"], r["matched_functions"], 1),

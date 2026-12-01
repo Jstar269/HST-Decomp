@@ -1,4 +1,20 @@
 {
  "schema": "hst-decomp.figure-corrections.v1",
- "corrections": []
+ "corrections": [
+  {
+   "pr": 5,
+   "repository": "maintainers",
+   "reason": "measurement corrected: the objdiff report's total_data counted the whole image outside the functions (relocation tables and headers included, bss left out); it now counts the data and bss sections, as objdiff does",
+   "approved_by": "the maintainer",
+   "approved_on": "2026-12-01",
+   "figures": [
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "total_data",
+     "old": 3368688,
+     "new": 1843328
+    }
+   ]
+  }
+ ]
 }

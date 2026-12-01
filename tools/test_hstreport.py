@@ -22,7 +22,9 @@ def fig() -> dict:
 
 
 def scope() -> dict:
-    return {"modules": {"A.BIN": {"image_bytes": 1500}, "B.prx": {"image_bytes": 900}}}
+    """image_bytes: the decrypted image; data_bytes: its data as objdiff counts it (hstprogress.data_bytes), which is
+    not image_bytes - code_bytes (relocation tables and headers are neither code nor data)."""
+    return {"modules": {"A.BIN": {"image_bytes": 1500, "data_bytes": 120}, "B.prx": {"image_bytes": 900, "data_bytes": 70}}}
 
 
 # A ledger and sources for the per-unit report. A.BIN: x.c owns one function, y.c spans two, one function has no
@@ -44,7 +46,8 @@ def unit_inputs() -> tuple[dict, dict, dict]:
                       "matched_code_bytes": sum(e - s for s, e in hit)}
     led = {"modules": [{"name": n, "functions": [{"start": s, "end": e} for s, e in fs]} for n, fs in FUNCS.items()]}
     f = {"modules": mods, "total": {}, "source_rows": rows}
-    return f, {"modules": {"A.BIN": {"image_bytes": 0x100}, "B.prx": {"image_bytes": 0x80}}}, led
+    return f, {"modules": {"A.BIN": {"image_bytes": 0x100, "data_bytes": 0x40},
+                           "B.prx": {"image_bytes": 0x80, "data_bytes": 0x10}}}, led
 
 
 def unit_report() -> dict:
@@ -88,7 +91,7 @@ class ReportTests(unittest.TestCase):
 
     def test_data_is_never_claimed(self) -> None:
         rep = R.build_report(fig(), scope())
-        self.assertEqual(int(rep["measures"]["total_data"]), (1500 - 1000) + (900 - 600))
+        self.assertEqual(int(rep["measures"]["total_data"]), 120 + 70)
         full = {k: dict(v, matched_functions=v["functions"], matched_code_bytes=v["code_bytes"]) for k, v in MODULES.items()}
         done = R.build_report({"modules": full, "total": {}}, scope())["measures"]
         self.assertEqual(done["matched_code_percent"], 100.0)           # all code matched ...
@@ -98,7 +101,22 @@ class ReportTests(unittest.TestCase):
 
     def test_functions_larger_than_the_image_are_refused(self) -> None:
         with self.assertRaises(ValueError):
-            R.build_report(fig(), {"modules": {"A.BIN": {"image_bytes": 10}, "B.prx": {"image_bytes": 900}}})
+            R.build_report(fig(), {"modules": {"A.BIN": {"image_bytes": 10, "data_bytes": 0},
+                                               "B.prx": {"image_bytes": 900, "data_bytes": 70}}})
+
+    def test_total_data_is_objdiffs_data_not_the_rest_of_the_image(self) -> None:
+        """total_data is what objdiff counts as data (the data and bss sections), so a tracker's data figure is
+        comparable with other projects'; the image's relocation tables and headers (image - code - data) are not
+        data. Per module and in the total."""
+        rep = R.build_report(fig(), scope())
+        self.assertEqual({c["id"]: int(c["measures"]["total_data"]) for c in rep["categories"]},
+                         {"A.BIN": 120, "B.prx": 70})
+        self.assertNotEqual(int(rep["measures"]["total_data"]), (1500 - 1000) + (900 - 600))
+        self.assertEqual(R.unit_problems(rep), [])
+        f, sc, led = unit_inputs()
+        per_unit = R.build_report(f, sc, led, SDK, SYMBOLS)
+        self.assertEqual(int(per_unit["measures"]["total_data"]), 0x40 + 0x10)
+        self.assertEqual(R.unit_problems(per_unit), [])
 
     def test_module_report_has_no_private_path_strings(self) -> None:
         text = R.render(R.build_report(fig(), scope()))

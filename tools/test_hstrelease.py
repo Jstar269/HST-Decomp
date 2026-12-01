@@ -766,8 +766,9 @@ class BlockTests(unittest.TestCase):
                          ("2000-02-03", "4.500% (450 B", "12.340% (1,234 B", "0.000% (0 B)"))
         glance = b["readme-glance"]
         self.assertIn("| **Code matched** (T1) | **9.0%** | 450 of the 5,000 code bytes", glance)
-        self.assertIn("| **Functions matched** (T1) | **10.0%** | 15 of the 150 game functions. |", glance)
-        self.assertIn("| **Publishable code matched** (T1) | **12.5%** | 450 of the 3,600 code bytes", glance)
+        self.assertIn("| **Functions matched** (T1) | **10.0%** | 15 of the 150 functions of the same two files. |",
+                      glance)
+        self.assertNotIn("Publishable", glance)          # not comparable: docs/PROGRESS.md shows it, labelled
         self.assertIn("| **Built from source** (T2) | **12.3%** |", glance)
         self.assertTrue(glance.endswith("That figure is 0.0%. Measured 2000-02-03 from the maintainer's private ledger of accepted proofs by "
                                        "`tools/hstprogress.py`, which needs that ledger."))
@@ -790,8 +791,9 @@ class BlockTests(unittest.TestCase):
         self.assertTrue(figures.startswith("Measured 2000-02-03 from the public sources: 14 exact sources and 3 near"))
         self.assertIn("| Code matched, both game modules | 450 B (15 functions) | 5,000 B (150 functions) | 9.000% |",
                       figures)
-        self.assertIn("| Code matched, publishable scope (known Sony SDK and SGX code left out) | "
-                      "450 B (15 functions) | 3,600 B (120 functions) | 12.500% |", figures)
+        self.assertIn("| Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not "
+                      "comparable with other projects' figures) | 450 B (15 functions) | 3,600 B (120 functions) | "
+                      "12.500% |", figures)
         self.assertIn("| `EBOOT.BIN` code | 400 B (10 functions) | 4,000 B (100 functions) | 10.000% |", figures)
         self.assertIn("| Tier 2: whole-module build | 1,234 B | the six modules in scope, 10,000 B | 12.340% |", figures)
         self.assertTrue(figures.endswith("| Tier 4: strict (reviewed) | 0 B | the six modules in scope, 10,000 B | 0.000% |"))
