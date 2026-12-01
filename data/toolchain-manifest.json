@@ -4,7 +4,7 @@
    "data/sdk-gcc4-units.json": "3baf0a8d5dc2f2c696a04531a246cd83c3fce1793d8014949eea35c20309f9c1",
    "tools/hstconfig.py": "5349668ed2e632f90a0c973aec1baa586fb5678134e5b3ba8afc0308f4262c5a",
    "tools/hstgate.py": "97a27dd546f7abe7071e8728123cb95fdfcac874bc8e7daad3baf00830167978",
-   "tools/hstmatch.py": "77ecc60a98e750b2597093ce0bdf9f4eb367980d1067ac7f10fb19d283f2fe46",
+   "tools/hstmatch.py": "0e2db9f76cb66c37ba82f62f00d02b3fefbf774cc542a0f551833fa986f5752a",
    "tools/hstpromote.py": "31f480fd6deb067473a31532a72848e64786c46e8b39d9899ca61ef9678daebc",
    "tools/hstproof.py": "3fbfae15a064668c6a2412e7698bb2b1a6ed92c627f1d42c45981355985762f1"
   },
@@ -1207,7 +1207,7 @@
    }
   }
  },
- "core_digest": "a3d5e6f24a43ab1b7e14ebb96c88040b00e9bdb717114e200b12a0e2fbafcfee",
+ "core_digest": "1b4f6add7c31edb84f4889a91d87d952b81ef5a60c09c883ae4e304a4ba80bdd",
  "history": [
   {
    "digest": "9493e6106636aff84e57adce4cf0c985983ac492b1ed6d40292a0f87ce79ae7e",
@@ -1764,6 +1764,20 @@
    "scope": "full",
    "to": "a3d5e6f24a43ab1b7e14ebb96c88040b00e9bdb717114e200b12a0e2fbafcfee",
    "utc": "2026-11-30T06:11:21Z"
+  },
+  {
+   "changes": [
+    "tools/hstmatch.py changed"
+   ],
+   "event": "migrate-toolchain",
+   "from": "a3d5e6f24a43ab1b7e14ebb96c88040b00e9bdb717114e200b12a0e2fbafcfee",
+   "journal_seq": 300,
+   "reason": "HST-Decomp #124: tools/hstmatch.py holds the build-directory locks one batch of 500 sources at a time instead of every source's lock for the whole run (too many open files on Windows past 8,192 sources); status lines, totals and --json are written once after the last batch; the comparison is unchanged",
+   "reverified": 15886,
+   "run": "20261201T030604Z-8a38f2",
+   "scope": "full",
+   "to": "1b4f6add7c31edb84f4889a91d87d952b81ef5a60c09c883ae4e304a4ba80bdd",
+   "utc": "2026-12-01T08:46:14Z"
   }
  ],
  "schema": "hst-decomp.toolchain-manifest.v1",

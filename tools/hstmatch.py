@@ -485,8 +485,9 @@ WSL_FAILURE = re.compile(r"Wsl/[A-Za-z]+/(?:[A-Za-z]+/)?0x[0-9A-Fa-f]+|The Windo
 
 
 class ToolFailure(RuntimeError):
-    """The machinery under the matcher failed (wsl.exe did not answer): no source was measured. This is not a
-    result about any source, so it is never turned into a per-source status."""
+    """The machinery under the matcher failed (wsl.exe did not answer): the run stops and reports no result, not even
+    for the batches it finished. This is not a result about any source, so it is never turned into a per-source
+    status."""
 
 
 # Time limit of one compile job or one link line (the campaign driver, toolchain/drivers/mwcc_wibo_link.py, bounds each
@@ -520,10 +521,10 @@ def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int
                                       timeout=None if timeout is None else timeout + WSL_RETURN_GRACE_SECONDS)
             except subprocess.TimeoutExpired:
                 raise ToolFailure(f"the {name} step did not finish within {timeout}s and wsl.exe did not return: "
-                                  "no source of this run was measured") from None
+                                  "no result of this run is reported") from None
             if timeout is not None and done.returncode == 124 and time.monotonic() - started >= timeout:
                 raise ToolFailure(f"the {name} step did not finish within {timeout}s (a hung compiler, linker or WSL "
-                                  "instance): it was stopped, and no source of this run was measured")
+                                  "instance): it was stopped, and no result of this run is reported")
             # wsl.exe's own errors (service timeout, instance terminated) are UTF-16 text on its output; the compiler's
             # diagnostics go to the per-source logs, so what comes back here is wsl.exe's (and objcopy's, link step)
             err = done.stdout or b""
@@ -571,13 +572,21 @@ def _try_lock(fh) -> bool:
         return False
 
 
+# Sources per locked batch. Each build directory lock is an open file, so a run that held every source's lock at once
+# stopped with "Too many open files" past the descriptor limit (8,192 per process on Windows, often a soft limit of
+# 1,024 on Linux) once `--all` covered about 15,900 sources (HST-Decomp #124). A run works through its sources in
+# batches of this size and holds only the current batch's locks. tools/hstpromote.py's calls of 300 are one batch.
+LOCK_BATCH = 500
+
+
 @contextlib.contextmanager
 def build_dir_locks(lock_dir: Path, keys: list[str]):
-    """Hold an exclusive lock on every build directory key this run writes, for the whole run. A build directory
-    (build/<module>/<key>/) is wiped when a run starts and read when it ends, so two overlapping runs on the same
-    source used to delete each other's obj.o and logs mid-compile (one of them then failed with no status line). The
-    second run now waits for the first one to finish. The locks are OS file locks: they vanish with the process, so a
-    killed run leaves nothing stale. They are taken in sorted order, so two runs over overlapping sets cannot
+    """Hold an exclusive lock on every build directory key of one batch, for the batch's whole build. A build
+    directory (build/<module>/<key>/) is wiped when its batch starts and read when it ends, so two overlapping runs on
+    the same source used to delete each other's obj.o and logs mid-compile (one of them then failed with no status
+    line). The second run now waits for the first one to finish that source's batch. The locks are OS file locks:
+    they vanish with the process, so a killed run leaves nothing stale. They are taken in sorted order, and a run
+    releases one batch's locks before it takes the next batch's, so two runs over overlapping sets cannot
     deadlock."""
     held = []
     try:
@@ -628,16 +637,25 @@ def main() -> int:
         out = build_root / h["module"] / build_key(p)
         keys.append(f"{h['module']}/{build_key(p)}")
         jobs.append((p, h, out))
-    # one run at a time per build directory: the wipe below and everything after it happen under the lock
-    with build_dir_locks(build_root / ".locks", keys):
-        for p, h, out in jobs:
-            out.mkdir(parents=True, exist_ok=True)
-            for f in out.glob("*"):
-                f.unlink()
-        return build_and_compare(args, flags, jobs)
+    # one run at a time per build directory: the wipe below and everything after it happen under the lock, which is
+    # held for one batch of LOCK_BATCH sources at a time (an empty run is one empty batch, as before)
+    summary: list[dict] = []
+    caches: dict = {}
+    for i in range(0, max(len(jobs), 1), LOCK_BATCH):
+        batch = jobs[i:i + LOCK_BATCH]
+        with build_dir_locks(build_root / ".locks", keys[i:i + LOCK_BATCH]):
+            for p, h, out in batch:
+                out.mkdir(parents=True, exist_ok=True)
+                for f in out.glob("*"):
+                    f.unlink()
+            summary += build_and_compare(args, flags, batch, caches)
+    return report(args, flags, summary)
 
 
-def build_and_compare(args, flags: str, jobs: list) -> int:
+def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) -> list[dict]:
+    """Compile, link and compare one batch of sources; one summary row per source, in the order of `jobs`. `caches`
+    keeps the symbol maps and retail modules read for one batch for the run's next ones."""
+    caches = {} if caches is None else caches
     # 1. compile (parallel)
     cmds = []
     native = None
@@ -673,8 +691,8 @@ def build_and_compare(args, flags: str, jobs: list) -> int:
     finally:
         jobfile.unlink(missing_ok=True)
     # 2. link each object at its retail address with only the symbols it needs
-    symcache: dict[str, dict[str, int]] = {}
-    committed_cache: dict[str, dict[str, int]] = {}   # symbols/<module>.txt alone (no --symbols-extra)
+    symcache: dict[str, dict[str, int]] = caches.setdefault("symbols", {})
+    committed_cache: dict[str, dict[str, int]] = caches.setdefault("committed", {})   # symbols/<module>.txt alone (no --symbols-extra)
     used_extra: dict = {}     # source -> names its link took from --symbols-extra (not committed symbols)
     link = []
     results = {}
@@ -759,7 +777,7 @@ def build_and_compare(args, flags: str, jobs: list) -> int:
     if link:
         run_wsl(link, "link", timeout=step_timeout(len(link)))
     # 3. compare
-    cache: dict = {}
+    cache: dict = caches.setdefault("modules", {})
     summary = []
     for p, h, out in jobs:
         rel = p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
@@ -824,8 +842,15 @@ def build_and_compare(args, flags: str, jobs: list) -> int:
             detail = f"with uncommitted --symbols-extra entries: {' '.join(extra_syms)}"
         summary.append({"source": rel, "module": h["module"], "start": f"0x{h['start']:08x}", "status": status, "detail": detail,
                         "words_differ": words, "extra_symbols": extra_syms})
-        if not args.quiet or status != "EXACT":
-            print(f"{status:18s} {h['module']} 0x{h['start']:08x} {rel} {detail}")
+    return summary
+
+
+def report(args, flags: str, summary: list[dict]) -> int:
+    """Print the status lines and the totals of the whole run (after its last batch, so a run that stops on a tool
+    failure prints no partial result) and write --json."""
+    for s in summary:
+        if not args.quiet or s["status"] != "EXACT":
+            print(f"{s['status']:18s} {s['module']} {s['start']} {s['source']} {s['detail']}")
     exact = sum(1 for s in summary if s["status"] == "EXACT")
     with_extra = sum(1 for s in summary if s["status"] == "EXACT" and s["extra_symbols"])
     print(f"EXACT {exact}/{len(summary)}" + (f" (EXACT_EXTRA_FLAGS {sum(1 for s in summary if s['status'] == 'EXACT_EXTRA_FLAGS')} under --flags {flags})" if args.flags is not None else "")

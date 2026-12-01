@@ -8,6 +8,9 @@ first run died with no status line.
 """
 from __future__ import annotations
 
+import contextlib
+import errno
+import io
 import json
 import os
 import subprocess
@@ -100,6 +103,103 @@ class OverlappingRuns(unittest.TestCase):
                 row = json.loads((tmp / f"{tag}.json").read_text(encoding="utf-8"))[0]
                 self.assertEqual(row["status"], "COMPILE_FAILED")
                 self.assertIn(f"error from {tag.upper()}", row["detail"])
+
+
+FREE_DESCRIPTORS = 600     # descriptors left free while the run below is measured
+SOURCES = 700              # more sources than that: one lock file held open per source cannot fit
+
+
+@contextlib.contextmanager
+def few_free_descriptors(free: int):
+    """Leave only `free` file descriptors to the process: every other one is taken by a duplicate held open until the
+    block ends. On Windows the C runtime's table is fixed (8,192 per process); on POSIX the soft RLIMIT_NOFILE is set to
+    at most 4,096 first, so that filling it stays cheap."""
+    limits = None
+    if os.name != "nt":
+        import resource
+        limits = resource.getrlimit(resource.RLIMIT_NOFILE)
+        cap = 4096 if limits[1] == resource.RLIM_INFINITY else min(limits[1], 4096)
+        resource.setrlimit(resource.RLIMIT_NOFILE, (cap, limits[1]))
+    base = os.open(os.devnull, os.O_RDONLY)
+    held: list[int] = []
+    try:
+        try:
+            while True:
+                held.append(os.dup(base))
+        except OSError as e:
+            if e.errno != errno.EMFILE:
+                raise
+        if len(held) < free:
+            raise unittest.SkipTest(f"only {len(held)} descriptors are available, fewer than {free}")
+        for _ in range(free):
+            os.close(held.pop())
+        yield
+    finally:
+        for fd in held:
+            os.close(fd)
+        os.close(base)
+        if limits is not None:
+            resource.setrlimit(resource.RLIMIT_NOFILE, limits)
+
+
+class OpenFileLimit(unittest.TestCase):
+    """HST-Decomp #124: `hstmatch.py --all` over the whole tree (about 15,900 sources) stopped with "Too many open files"
+    on Windows, because the run opened every source's build-directory lock file and held all of them until it ended."""
+
+    def test_a_run_over_more_sources_than_free_descriptors_holds_one_batch_of_locks_at_a_time(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            build_root = tmp / "build"
+            sources = []
+            for i in range(SOURCES):
+                src = tmp / "src" / f"FUN_{i:05d}.c"
+                src.parent.mkdir(parents=True, exist_ok=True)
+                src.write_text(HEADER, encoding="utf-8")
+                sources.append(src)
+            locks = build_root / ".locks" / "EBOOT.BIN"
+            batches: list[tuple[int, set[str]]] = []
+
+            def held_locks() -> set[str]:
+                held = set()
+                for path in sorted(locks.glob("*.lock")):
+                    with open(path, "a+b") as fh:       # a lock another handle holds is refused to this one
+                        if not M._try_lock(fh):
+                            held.add(path.stem)
+                return held
+
+            real_build = M.build_and_compare
+
+            def watched_build(args, flags, jobs, *rest):
+                batches.append((len(jobs), held_locks()))
+                return real_build(args, flags, jobs, *rest)
+
+            with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native"}), \
+                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl"), \
+                 patch.object(M, "build_and_compare", side_effect=watched_build), \
+                 patch.object(sys, "argv", ["hstmatch.py", "--quiet", "--json", str(tmp / "r.json"),
+                                            *map(str, sources)]), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                with few_free_descriptors(FREE_DESCRIPTORS):
+                    M.main()
+                keys = [M.build_key(s) for s in sources]
+            rows = json.loads((tmp / "r.json").read_text(encoding="utf-8"))
+            self.assertEqual([r["source"] for r in rows], [f"src/FUN_{i:05d}.c" for i in range(SOURCES)],
+                             "one row per source, in the order given")
+            self.assertEqual({r["status"] for r in rows}, {"COMPILE_FAILED"})
+            self.assertGreater(len(batches), 1)
+            done: set[str] = set()
+            for n, held in batches:
+                self.assertLessEqual(n, M.LOCK_BATCH)
+                self.assertEqual(len(held), n, "a batch holds exactly its own sources' locks while it builds")
+                self.assertFalse(held & done, "an earlier batch's locks must be released before the next is taken")
+                done |= held
+            self.assertEqual(done, set(keys), "every source was built under its own lock")
+            self.assertEqual(held_locks(), set(), "no lock outlives the run")
+
+    def test_the_batch_fits_a_1024_descriptor_limit_with_room_for_the_run_s_other_files(self) -> None:
+        # 1,024 is a common soft limit on Linux; Windows allows 8,192
+        self.assertLessEqual(M.LOCK_BATCH + 64, FREE_DESCRIPTORS)
+        self.assertLessEqual(M.LOCK_BATCH, 512)
 
 
 class MachineFailures(unittest.TestCase):
