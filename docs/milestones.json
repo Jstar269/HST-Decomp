@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.milestone-record.v1",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "milestones": [
   {
    "id": "inventory",
@@ -13,40 +13,40 @@
   {
    "id": "game-code",
    "title": "Game code matched",
-   "progress": 42.95304199322121,
-   "detail": "2,426,584 of 5,649,388 code bytes (113,692 B of Sony code kept out of this repository are not counted)",
+   "progress": 43.001045302340415,
+   "detail": "2,427,108 of 5,644,300 code bytes (118,780 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 42.04436848477792,
-   "detail": "2,426,584 of 5,771,484 code bytes (118,204 B of Sony code kept out of this repository are not counted)",
+   "progress": 42.09055361442398,
+   "detail": "2,427,108 of 5,766,396 code bytes (123,292 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-rebuild",
    "title": "PSP rebuild",
-   "progress": 35.38240307577803,
-   "detail": "3,190,812 of 9,018,076 image bytes from source in the whole-module build",
+   "progress": 35.40237710290971,
+   "detail": "3,190,812 of 9,012,988 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-moddable",
    "title": "Moddable PSP rebuild",
-   "progress": 35.35578986027618,
-   "detail": "3,188,412 of 9,018,076 image bytes from source in the relocated build",
+   "progress": 35.37574886375084,
+   "detail": "3,188,412 of 9,012,988 image bytes from source in the relocated build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "full-rebuild",
    "title": "Every module rebuilt",
-   "progress": 35.38240307577803,
-   "detail": "3,190,812 of 9,018,076 image bytes from source in the whole-module build",
+   "progress": 35.40237710290971,
+   "detail": "3,190,812 of 9,012,988 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },

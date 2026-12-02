@@ -75,6 +75,74 @@ class PrCheckTests(unittest.TestCase):
         kinds = sorted(r.split()[0] for r in self.refusals())
         self.assertEqual(kinds, ["catalogue", "catalogue", "place"])
 
+    def test_paths_the_ignore_rules_keep_out(self) -> None:
+        # as lbp-psp-decomp's lbpprcheck: a file added by force past the base's .gitignore (maintainer-only notes, the
+        # owner's review decisions, an objdiff project that names retail-derived objects) is refused like NEVER
+        self.write(".gitignore", "/docs/history/\n/HANDOFF-*.md\n/reviews/\n/objdiff.json\n__pycache__/\n")
+        self.commit("rules")
+        self.git("branch", "-f", "base")
+        self.write("docs/history/2026-11-01.md", "notes\n")
+        self.write("HANDOFF-2026-11-01.md", "notes\n")
+        self.write("reviews/decisions.json", "{}\n")
+        self.write("objdiff.json", "{}\n")
+        self.write("tools/__pycache__/x.txt", "x\n")
+        self.write(".gitignore", "")                              # the base's rules count, not the branch's
+        self.git("add", "-A", "-f")
+        self.git("commit", "-q", "-m", "forced")
+        got = sorted(r.split()[1] for r in self.refusals() if r.startswith("place"))
+        self.assertEqual(got, ["HANDOFF-2026-11-01.md:", "docs/history/2026-11-01.md:", "objdiff.json:",
+                               "reviews/decisions.json:", "tools/__pycache__/x.txt:"])
+        self.assertEqual(len(self.refusals()), 5)
+
+    def test_a_path_the_ignore_rules_allow_passes(self) -> None:
+        self.write(".gitignore", "/docs/history/\n/HANDOFF-*.md\n")
+        self.commit("rules")
+        self.git("branch", "-f", "base")
+        self.write("docs/notes/history.md", "x\n")
+        self.write("docs/history.md", "x\n")
+        self.write("docs/HANDOFF-old.md", "x\n")                # /HANDOFF-*.md is anchored at the root
+        self.commit("ok")
+        self.assertEqual(self.refusals(), [])
+
+    def test_a_nested_ignore_file_of_the_base_counts(self) -> None:
+        self.write("docs/.gitignore", "/drafts/\n")
+        self.commit("rules")
+        self.git("branch", "-f", "base")
+        self.write("docs/drafts/plan.md", "notes\n")
+        self.git("add", "-A", "-f")
+        self.git("commit", "-q", "-m", "forced")
+        self.assertEqual([r.split()[:2] for r in self.refusals()], [["place", "docs/drafts/plan.md:"]])
+
+    def test_this_machines_own_excludes_do_not_count(self) -> None:
+        # only the base's .gitignore files decide: a global or local exclude file of the machine running the check
+        # (a contributor's, or the CI runner's) neither refuses nor allows a path
+        machine = tempfile.TemporaryDirectory()
+        self.addCleanup(machine.cleanup)
+        excludes = Path(machine.name, "excludes")
+        excludes.write_text("docs/\n", encoding="utf-8")
+        config = Path(machine.name, "gitconfig")
+        config.write_text(f"[core]\n\texcludesFile = {excludes.resolve().as_posix()}\n", encoding="utf-8")
+        old = os.environ.get("GIT_CONFIG_GLOBAL")
+        os.environ["GIT_CONFIG_GLOBAL"] = str(config.resolve())
+        self.addCleanup(lambda: os.environ.pop("GIT_CONFIG_GLOBAL") if old is None
+                        else os.environ.__setitem__("GIT_CONFIG_GLOBAL", old))
+        self.write(".gitignore", "/HANDOFF-*.md\n")                # the base has rules, so they are read
+        self.commit("rules")
+        self.git("branch", "-f", "base")
+        self.write("docs/notes.md", "x\n")
+        self.git("add", "-A", "-f")
+        self.git("commit", "-q", "-m", "notes")
+        self.assertEqual(self.refusals(), [])
+
+    @unittest.skipIf(os.name == "nt", "names Windows cannot create")
+    def test_a_source_whose_name_holds_a_newline_is_still_a_source(self) -> None:
+        # `.` stops at a newline without re.S, so `src/eboot/x<LF>y.c` skipped the header, note and gate checks
+        self.write("src/eboot/x\ny.c", HEADER + NOTE + 'void FUN_00010000(void) { asm("addiu $sp,$sp,-16"); }\n')
+        self.write("wip/a\nb.c", "int f(void) { return 0; }\n")
+        self.commit("names")
+        got = sorted(r.split()[0] for r in self.refusals())
+        self.assertEqual(got, ["gate", "header"])
+
     def test_private_paths_secrets_and_dumps(self) -> None:
         self.write("docs/a.md", "see C:" + "\\Users\\someone\\game\n")   # split: this file is checked too
         self.write("docs/b.md", "token ghp_" + "a" * 30 + "\n")
@@ -342,3 +410,53 @@ class PrCheckTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "contribution-checks.yml"
+
+
+def step_script(name: str) -> str:
+    """The `run: |` block of the contribution-checks step called `name`."""
+    lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+    start = lines.index(f"      - name: {name}")
+    out, inside = [], False
+    for line in lines[start + 1:]:
+        if line.startswith("      - name:"):
+            break
+        if inside:
+            if line.strip() and not line.startswith(" " * 10):
+                break
+            out.append(line[10:])
+        elif line.strip() == "run: |":
+            inside = True
+    return "\n".join(out) + "\n"
+
+
+class WorkflowTests(unittest.TestCase):
+    """The workflow that runs this check (.github/workflows/contribution-checks.yml)."""
+
+    @unittest.skipIf(os.name == "nt", "the step runs in bash on Linux")
+    def test_the_base_branchs_tools_check_out_without_credentials(self) -> None:
+        # the checkout step fetches every branch (fetch-depth: 0) and then drops its credentials
+        # (persist-credentials: false), so on a private repository a second fetch cannot authenticate; here the
+        # origin is unreachable, as it is to that second fetch
+        script = step_script("Check out the base branch's tools")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+            run = lambda *a, **k: subprocess.run(a, check=True, capture_output=True, env=env, **k)  # noqa: E731
+            run("git", "init", "-q", "-b", "full", str(root / "origin"))
+            (root / "origin" / "tools").mkdir()
+            (root / "origin" / "tools" / "hstprcheck.py").write_text("# the base's checker\n", encoding="utf-8")
+            run("git", "-C", str(root / "origin"), "add", "-A")
+            run("git", "-C", str(root / "origin"), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                "commit", "-q", "-m", "base")
+            # as actions/checkout does it: a new repository that fetches every branch into origin/*, no local branch
+            run("git", "init", "-q", "-b", "pull", str(root / "pr"))
+            run("git", "-C", str(root / "pr"), "remote", "add", "origin", str(root / "origin"))
+            run("git", "-C", str(root / "pr"), "fetch", "-q", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
+            run("git", "-C", str(root / "pr"), "remote", "set-url", "origin", str(root / "unreachable"))
+            r = subprocess.run(["bash", "-e", "-c", script], cwd=root / "pr", capture_output=True, text=True,
+                               env=dict(env, BASE_REF="full", RUNNER_TEMP=str(root / "runner")))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((root / "runner" / "base" / "tools" / "hstprcheck.py").is_file())

@@ -9,7 +9,9 @@ adds or changes:
   binary          a binary file (git sees it as binary, or it holds a NUL byte), or a name the ignore rules keep
                   out for that reason (retail modules, objects, images of discs, archives, compilers, key files)
   place           a path that is never versioned: build/, try/, keys/, Ghidra projects and caches, hst-config.json,
-                  an SDK fingerprint catalogue (sdk-fingerprints-*.json, tools/hstfingerprint.py)
+                  an SDK fingerprint catalogue (sdk-fingerprints-*.json, tools/hstfingerprint.py); and any path the base
+                  branch's .gitignore rules keep out (added by force: maintainer-only notes, review decisions, ...; as
+                  lbp-psp-decomp's tools/lbpprcheck.py)
   catalogue       a JSON file that holds such a catalogue under another name: fingerprints derive from retail code
   size            a changed file over 1 MiB (sources are a few kilobytes; nothing a contribution needs is that big);
                   for the append-only compiler log (docs/MWCC-NOTES.md) the limit applies to what is appended, and the
@@ -152,6 +154,30 @@ def removed_files(repo: Path, base: str) -> list[tuple[str, str]]:
     return list(zip(fields[0::2], fields[1::2]))
 
 
+def ignored_paths(repo: Path, base: str, paths: list[str]) -> set[str]:
+    """The paths that the base branch's ignore rules (its .gitignore files) keep out: they were added by force. The
+    base's rules, not the branch's, so a pull request cannot drop a rule for the files it adds; checked in an empty
+    repository, so no local or global exclude file of this machine counts (as lbp-psp-decomp's lbpprcheck.py)."""
+    tree = subprocess.run(["git", "ls-tree", "-r", "-z", "--name-only", base], cwd=repo, check=True,
+                          capture_output=True).stdout.split(b"\0")
+    rules = [n for n in tree if n == b".gitignore" or n.endswith(b"/.gitignore")]
+    if not rules or not paths:
+        return set()
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["git", "init", "-q", tmp], check=True, capture_output=True)
+        for name in rules:
+            blob = subprocess.run(["git", "cat-file", "blob", f"{base}:{name.decode('utf-8', 'surrogateescape')}"],
+                                  cwd=repo, check=True, capture_output=True).stdout
+            dest = Path(tmp, name.decode("utf-8", "surrogateescape"))
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(blob)
+        (Path(tmp) / ".git" / "info" / "exclude").write_bytes(b"")
+        out = subprocess.run(["git", "-c", f"core.excludesFile={Path(tmp, '.git', 'info', 'exclude')}",
+                              "check-ignore", "--no-index", "-z", "--stdin"], cwd=tmp, capture_output=True,
+                             input="\0".join(paths).encode("utf-8", "surrogateescape")).stdout
+    return {f.decode("utf-8", "surrogateescape") for f in out.split(b"\0") if f}
+
+
 def append_only(path: str) -> bool:
     return path.startswith("symbols/") or path in APPEND_ONLY_LOGS
 
@@ -285,7 +311,9 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
         elif path == CORRECTIONS:
             refusals.append(f"figures  {path}: deleted or replaced (only the maintainer changes the record of figure "
                             "corrections)")
-    for status, path in changed_files(repo, base):
+    changed = changed_files(repo, base)
+    ignored = ignored_paths(repo, base, [path for _, path in changed])
+    for status, path in changed:
         file = repo / path
         try:
             path.encode("utf-8")
@@ -298,6 +326,9 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             continue
         if any(p.search(path) for p in NEVER):
             refusals.append(f"place    {path}: this path is never versioned")
+            continue
+        if path in ignored:
+            refusals.append(f"place    {path}: the ignore rules (.gitignore) keep this path out; it was added by force")
             continue
         data = file.read_bytes() if file.is_file() else b""
         if path == CORRECTIONS:
@@ -343,7 +374,7 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             problems = symbol_problems(data.decode("utf-8", "replace"))
             if problems:
                 refusals.append(f"symbols  {path}: the map no longer loads: {problems[0]}")
-        if re.match(r"^(src|wip)/.*\.(c|cpp)$", path):
+        if re.match(r"(?s)^(src|wip)/.*\.(c|cpp)$", path):     # (?s): a newline in a name does not end `.*`
             text = data.decode("utf-8", "replace")
             lines = text.split("\n")
             if not HEADER.match(lines[0]):

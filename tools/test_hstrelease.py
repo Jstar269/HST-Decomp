@@ -202,6 +202,61 @@ class GuardTests(unittest.TestCase):
                                           "(never a correction)"])
 
 
+    # as lbp-psp-decomp's tools/lbppublic.py: an item or a key given twice would let its later copy hide a drop in the
+    # first, and a module's own measures (the report's categories) are figures as the totals are
+
+    def test_a_milestone_unit_or_category_listed_twice_refuses(self) -> None:
+        old = objdiff()
+        old["categories"] = [{"id": "A.BIN", "measures": dict(old["measures"])}]
+        pub = dict(published(), **{"docs/objdiff-report.json": json.dumps(old)})
+        twice_unit = copy.deepcopy(old)
+        twice_unit["units"].insert(0, copy.deepcopy(twice_unit["units"][0]))
+        twice_unit["units"][0]["measures"]["matched_code"] = "0"
+        twice_cat = copy.deepcopy(old)
+        twice_cat["categories"].insert(0, {"id": "A.BIN", "measures": dict(old["measures"], matched_code="0")})
+        ms = milestones()
+        ms["milestones"].insert(0, dict(ms["milestones"][0], progress=1.0))
+        for name, doc, what in (("docs/objdiff-report.json", twice_unit, "unit"),
+                                ("docs/objdiff-report.json", twice_cat, "category"),
+                                ("docs/milestones.json", ms, "milestone")):
+            with self.subTest(what):
+                problems = R.guard(pub, dict(pub, **{name: json.dumps(doc)}))
+                self.assertEqual(len(problems), 1, problems)
+                self.assertTrue(problems[0].startswith(f"{name}: a {what} is listed twice"), problems)
+
+    def test_a_key_given_twice_in_a_figure_file_refuses(self) -> None:
+        text = json.dumps(objdiff()).replace('"matched_code": "400"', '"matched_code": "0", "matched_code": "400"', 1)
+        self.assertEqual(json.loads(text), objdiff())             # json keeps the last value: no drop is seen
+        problems = R.guard(published(), dict(published(), **{"docs/objdiff-report.json": text}))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertTrue(problems[0].startswith("docs/objdiff-report.json: the key 'matched_code' is given twice"),
+                        problems)
+        # and the published copy, so a later copy there cannot hide which value was published
+        problems = R.guard(dict(published(), **{"docs/objdiff-report.json": text}), published())
+        self.assertTrue(problems and "twice" in problems[0], problems)
+
+    def test_a_modules_own_figure_that_drops_refuses(self) -> None:
+        # one module down, another up by as much: the totals do not move, the module's figures do
+        def doc(a: int, b: int) -> dict:
+            d = objdiff(a + b)
+            d["categories"] = [{"id": "A.BIN", "measures": {"matched_code": str(a), "total_units": 3}},
+                               {"id": "B.PRX", "measures": {"matched_code": str(b), "total_units": 2}}]
+            return d
+        pub = dict(published(), **{"docs/objdiff-report.json": json.dumps(doc(300, 100))})
+        cand = dict(pub, **{"docs/objdiff-report.json": json.dumps(doc(250, 150))})
+        self.assertEqual(R.guard(pub, cand),
+                         ["docs/objdiff-report.json category:A.BIN.matched_code: 300 published, now 250"])
+        fewer_units = json.loads(pub["docs/objdiff-report.json"])
+        fewer_units["categories"][0]["measures"]["total_units"] = 1     # a layout count, not a figure
+        self.assertEqual(R.guard(pub, dict(pub, **{"docs/objdiff-report.json": json.dumps(fewer_units)})), [])
+        smaller = json.loads(pub["docs/objdiff-report.json"])
+        smaller["categories"][1]["measures"]["total_code"] = "100"   # a module's code total is a figure too
+        pub = dict(pub, **{"docs/objdiff-report.json": json.dumps(smaller)})
+        smaller["categories"][1]["measures"]["total_code"] = "90"
+        self.assertEqual(R.guard(pub, dict(pub, **{"docs/objdiff-report.json": json.dumps(smaller)})),
+                         ["docs/objdiff-report.json category:B.PRX.total_code: 100 published, now 90"])
+
+
 MS = "docs/milestones.json"
 OBJ = "docs/objdiff-report.json"
 FIX = "data/figure-corrections.json"            # hstrelease.CORRECTIONS, spelt out so the record's place is tested too

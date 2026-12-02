@@ -115,7 +115,15 @@ def step(n: int, title: str) -> None:
 def figures(name: str, doc) -> dict[str, float | None]:
     """{figure key: value} of one figure file. Counts that may fall as work is done (the open candidate spans and
     the missing imports in the milestones' detail text) are not figures; a milestone's reached date and regressed
-    flag are (a date that disappears or a flag that turns on is a drop)."""
+    flag are (a date that disappears or a flag that turns on is a drop). A milestone, category or unit listed twice
+    raises ValueError: its later copy would hide a drop in the first (as lbp-psp-decomp's tools/lbppublic.py)."""
+    for what, items, key in (("milestone", doc.get("milestones", []) if name == "docs/milestones.json" else [], "id"),
+                             ("category", doc.get("categories", []) if name == "docs/objdiff-report.json" else [],
+                              "id"),
+                             ("unit", doc.get("units", []) if name == "docs/objdiff-report.json" else [], "name")):
+        ids = [i.get(key) for i in items]
+        if len(set(ids)) != len(ids):
+            raise ValueError(f"a {what} is listed twice ({sorted({i for i in ids if ids.count(i) > 1})})")
     out: dict[str, float | None] = {}
     if name == "progress.json":
         m = re.fullmatch(r"([\d.]+)% \(tier 1: ([\d.]+)%\)", str(doc.get("message", "")))
@@ -130,13 +138,17 @@ def figures(name: str, doc) -> dict[str, float | None]:
         # The layout of the units is not a figure: a function that becomes matched leaves its not-yet-recovered unit
         # (the unit vanishes, `total_units` falls), and an SDK-class match leaves a recovered file's unit for the
         # unlisted SDK unit (that unit's total_* fall). moved() checks instead that every such function is still
-        # accounted for. The aggregate measures and every unit's match measures stay figures.
+        # accounted for. The aggregate measures, each module's (category's) measures but total_units, and every
+        # unit's match measures stay figures: a module's figures are published per module, and one module can fall
+        # while another rises by as much, which the totals do not show.
         def measures(prefix: str, m: dict, unit: bool) -> None:
             for k, v in m.items():
                 if (unit and k.startswith("total_")) or (not unit and k == "total_units"):
                     continue
                 out[f"{prefix}{k}"] = None if v is None else float(v)
         measures("", doc.get("measures", {}), False)
+        for cat in doc.get("categories", []):
+            measures(f"category:{cat['id']}.", cat.get("measures", {}), False)
         for unit in doc.get("units", []):
             measures(f"{unit['name']}.", unit.get("measures", {}), True)
     return out
@@ -345,6 +357,12 @@ def _same(recorded: float | None, measured: float | None) -> bool:
     return abs(recorded - measured) <= EPS
 
 
+def load_figures(text: str):
+    """A figure file's document; a key given twice in one JSON object raises ValueError (json keeps the last one,
+    which would hide the first value from the guard; as lbp-psp-decomp's tools/lbppublic.py)."""
+    return json.loads(text, object_pairs_hook=_unique_keys)
+
+
 def not_finite(name: str, doc) -> list[str]:
     """Every figure of `name` in `doc` that is NaN or infinite: never a figure, and never a correction (NaN compares
     lower than nothing, so drops() alone would let it through)."""
@@ -363,18 +381,23 @@ def check(published: dict[str, str | None], candidate: dict[str, str],
     problems: list[str] = []
     found: dict[tuple[str, str], tuple[float, float | None, str]] = {}
     for name in FIGURE_FILES:
-        if name in candidate:
-            problems += not_finite(name, json.loads(candidate[name]))
-        if published.get(name) is None:
+        try:
+            if name in candidate:
+                problems += not_finite(name, load_figures(candidate[name]))
+            if published.get(name) is None:
+                continue
+            if name not in candidate:
+                problems.append(f"{name}: published, now missing")
+                continue
+            old_doc, new_doc = load_figures(published[name]), load_figures(candidate[name])
+            lower, gone = drops(name, old_doc, new_doc), moved(name, old_doc, new_doc)
+        except ValueError as e:
+            problems.append(f"{name}: {e}")            # never a correction: the file is fixed, not recorded
             continue
-        if name not in candidate:
-            problems.append(f"{name}: published, now missing")
-            continue
-        old_doc, new_doc = json.loads(published[name]), json.loads(candidate[name])
-        for key, was, now, text in drops(name, old_doc, new_doc):
+        for key, was, now, text in lower:
             if now is None or math.isfinite(now):      # a value that is not finite is refused above
                 found[(name, key)] = (was, now, text)
-        problems += moved(name, old_doc, new_doc)      # a function leaving the report is never a correction
+        problems += gone                               # a function leaving the report is never a correction
     try:
         before = parse_corrections(published.get(CORRECTIONS))
     except ValueError as e:

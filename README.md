@@ -41,11 +41,11 @@ their owners, are shown only to identify the game, and are not covered by this p
 
 | | Progress | What it counts |
 |---|---|---|
-| **Code matched** (T1) | **42.1%** | 2,426,584 of the 5,763,080 code bytes of the game's two program files (`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source compiles, function by function, to the game's exact bytes. |
-| **Functions matched** (T1) | **69.6%** | 13,660 of the 19,634 functions of the same two files. |
+| **Code matched** (T1) | **42.1%** | 2,427,108 of the 5,763,080 code bytes of the game's two program files (`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source compiles, function by function, to the game's exact bytes. |
+| **Functions matched** (T1) | **69.8%** | 13,703 of the 19,634 functions of the same two files. |
 | **Built from source** (T2) | **34.4%** | The share of every byte of the six program files on the disc (code, data and relocation tables) that the whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable with other projects' figures. |
 
-Code and functions matched are the figures the trackers ([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show, and the ones to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-01 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-11-30.
+Code and functions matched are the figures the trackers ([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show, and the ones to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-02 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-11-30.
 
 <!-- hstprogress:end -->
 
@@ -81,14 +81,14 @@ output of the game to web tools such as decomp.me, pastebins or public issues.
 
 <!-- hstprogress:begin readme-progress -->
 
-**13,657 exact sources** (13,660 functions) and 1,318 near misses, measured 2026-12-01 with `python tools/hstcov.py`
+**13,700 exact sources** (13,703 functions) and 1,318 near misses, measured 2026-12-02 with `python tools/hstcov.py`
 and counted in code bytes:
 
 | Module | Matched / functions | Matched / code bytes | Share of bytes |
 |---|---|---|---|
-| `EBOOT.BIN` | 6,914 / 9,804 | 1,263,988 / 2,849,076 | 44.365 % |
-| `hstp_trans_main.prx` (Sharing Version) | 6,746 / 9,830 | 1,162,596 / 2,914,004 | 39.897 % |
-| **Both** | 13,660 / 19,634 | 2,426,584 / 5,763,080 | 42.106 % |
+| `EBOOT.BIN` | 6,936 / 9,804 | 1,264,260 / 2,849,076 | 44.374 % |
+| `hstp_trans_main.prx` (Sharing Version) | 6,767 / 9,830 | 1,162,848 / 2,914,004 | 39.906 % |
+| **Both** | 13,703 / 19,634 | 2,427,108 / 5,763,080 | 42.115 % |
 
 <!-- hstprogress:end -->
 
