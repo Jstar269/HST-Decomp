@@ -198,7 +198,8 @@ The owner reviews every source at the end, so aim for the code the developers wr
 - Among exact variants, keep the most natural one: real control flow (loops, early returns, `switch`), `bool` and
   enums where obvious.
 - **Typed structs are required for new work.** Reach a field through a struct or class member, never through
-  `*(int *)(p + 0x14)`: a new match that uses a fixed-offset cast is not accepted. Name a field by what it holds
+  `*(int *)(p + 0x14)`: a new match that uses a fixed-offset cast is not accepted (`hstprcheck.py` refuses it;
+  `tools/hstclean.py` says exactly what counts as one). Name a field by what it holds
   when the code shows it, otherwise by its offset (`unk14`). Sources accepted before 2026-11-23 with such casts stay
   in the byte-match figure but are not clean; a standing lane retypes them.
 - **One home per type.** A type that several sources use lives in one header, `include/hst/<topic>.h`. Edit the

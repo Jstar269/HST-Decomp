@@ -76,6 +76,21 @@ denominator.
 | T3 | T2, and the shifted build passes (gate 5) | <!-- hstprogress:begin completion-t3 -->34.373% (3,188,412 B<!-- hstprogress:end -->; shifted static checks and numeric-address scans passed for counted sources; shifted runtime not run) |
 | T4 = strict | T3, and the source is reviewed (gate 7) | <!-- hstprogress:begin completion-t4 -->0.000% (0 B)<!-- hstprogress:end --> |
 
+**Byte-match and clean figures** (owner decision 2026-11-23). The byte-match figure is tier 1's code figure over the
+functions of the two game modules (the README's "Code matched"): every exact source counts and it never drops. The
+clean figure has the same denominator and counts a function's code bytes only when a clean source covers it:
+<!-- hstprogress:begin completion-clean -->33.829% (1,949,608 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
+reaches a field through a fixed-offset pointer cast or when its note comments (the comments between the header and
+the code) mark a steering trick (`MATCH-PENDING matching idiom: <what>`, or `matching idiom:` in a note written before
+2026-11-23). `tools/hstclean.py` defines both precisely. A fixed-offset cast is a cast to a pointer type applied
+directly to a parenthesised sum whose terms include at least one integer literal and at least one other term
+(`*(int *)(p + 0x14)`, `(S **)((int)self + 8)`, `(int *)(base + 0x10 + i * 4)`); `(int *)p + 4`, `(int *)(p + i * 4)`
+and a sum of literals only are not. Sources accepted before 2026-11-23 with such casts stay in the byte-match figure
+and are queued for retyping. A source added on or after that date with one is refused: `tools/hstprcheck.py`
+`offset-cast` refuses every such source a pull request adds, and `tools/hstlint.py` `offset-cast-new` every such source
+of the tree except a clone (`tools/hstclone.py`) of a source accepted before that date, which repeats that source's
+code and is retyped with it.
+
 Current figures are drawn in [`progress.svg`](progress.svg) and [`progress-map.svg`](progress-map.svg) and computed by
 `python tools/hstprogress.py` (the denominator is every byte of the six decrypted module images).
 

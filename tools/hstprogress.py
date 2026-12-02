@@ -31,6 +31,11 @@ TIERS (each a share of `scope_bytes`):
   T3  T2 and the shifted build passes (gate 5): t3_source_bytes of build reports whose shifted build passed.
   T4  = STRICT headline: T3 and the source is human reviewed (gate 7): 0 until T3 exists. Nothing is estimated.
 
+CLEAN FIGURE (owner decision 2026-11-23). Beside the T1 code figure (the byte-match figure, which never drops): the code
+bytes of the same functions counted only when a CLEAN source covers them (tools/hstclean.py: no fixed-offset pointer
+cast, no `MATCH-PENDING matching idiom:` or pre-2026-11-23 `matching idiom:` in the note comments). Same denominator as
+the byte-match figure, so clean <= byte-match; the gap is the retyping lane's queue.
+
 GENERATED FIGURE BLOCKS. The published figures in README.md (the progress table and the line above it),
 docs/COMPLETION.md (the measured date and the T1-T4 figures), docs/GUIDE.md (the source-kind breakdown, from the
 note line of every public source and its origin class, and the compiler profiles the sources' headers select) and
@@ -57,6 +62,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstattempts as A
+import hstclean
 import hstmatch as M
 import hstorigin
 import hstpublish
@@ -67,7 +73,8 @@ JSON_PATH = ROOT / "progress.json"
 BUILD_DIR = ROOT / "try" / "build"
 COLUMNS = ["date", "source", "matched_functions", "total_functions", "matched_code_bytes", "total_code_bytes",
            "percent_code_bytes", "near_misses", "blocked_functions", "blocked_code_bytes",
-           "scope_bytes", "t1_public_bytes", "t1_public_percent", "t2_bytes", "t3_bytes", "t4_bytes", "strict_percent"]
+           "scope_bytes", "t1_public_bytes", "t1_public_percent", "t2_bytes", "t3_bytes", "t4_bytes", "strict_percent",
+           "clean_code_bytes", "clean_percent"]
 AWAITING = re.compile(r"await human review", re.I)
 
 
@@ -197,21 +204,25 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
                                                         "module": p["module"]}
                    for p in hstproof.accepted_proofs(root=root)
                    if p["module"] in modules and p["source"] in classes and not keep(classes[p["source"]])}
+    clean = {k: v for k, v in src.items() if hstclean.is_clean(root / v["path"])}
     blocked = A.load_blocked(root / "data" / "blocked_functions.json")
     per_module = {}
     total = {"functions": 0, "matched_functions": 0, "code_bytes": 0, "matched_code_bytes": 0,
-             "blocked_functions": 0, "blocked_code_bytes": 0, "publishable_functions": 0, "publishable_code_bytes": 0}
+             "blocked_functions": 0, "blocked_code_bytes": 0, "publishable_functions": 0, "publishable_code_bytes": 0,
+             "clean_functions": 0, "clean_code_bytes": 0}
     for m in led["modules"]:
         if m["name"] not in modules:
             continue
         starts, maxend = A.exact_spans(src, m["name"])
         exact_starts = {s for (mod, s) in src if mod == m["name"]}
+        clean_spans = A.exact_spans(clean, m["name"])
+        clean_starts = {s for (mod, s) in clean if mod == m["name"]}
         priv_spans = A.exact_spans(private, m["name"])
         priv_starts = {s for (mod, s) in private if mod == m["name"]}
         sgx = hstorigin.SGX_BLOCKS.get(m["name"])
         row = {"functions": 0, "matched_functions": 0, "code_bytes": 0, "matched_code_bytes": 0,
                "blocked_functions": 0, "blocked_code_bytes": 0, "blocked_matched": 0,
-               "publishable_functions": 0, "publishable_code_bytes": 0}
+               "publishable_functions": 0, "publishable_code_bytes": 0, "clean_functions": 0, "clean_code_bytes": 0}
         for f in m["functions"]:
             size = f["end"] - f["start"]
             hit = f["start"] in exact_starts or A.covered_by_span(starts, maxend, f["start"], f["end"])
@@ -223,6 +234,9 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
             if hit:
                 row["matched_functions"] += 1
                 row["matched_code_bytes"] += size
+                if f["start"] in clean_starts or A.covered_by_span(*clean_spans, f["start"], f["end"]):
+                    row["clean_functions"] += 1
+                    row["clean_code_bytes"] += size
             if (m["name"], f["start"]) in blocked:
                 if hit:
                     row["blocked_matched"] += 1     # a blocked entry that has a source: the list is stale
@@ -233,6 +247,7 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
         for k in total:
             total[k] += row[k]
     total["percent_code_bytes"] = share(total["matched_code_bytes"], total["code_bytes"])
+    total["percent_clean"] = share(total["clean_code_bytes"], total["code_bytes"])
     total["percent_publishable"] = share(total["matched_code_bytes"], total["publishable_code_bytes"])
     return {"modules": per_module, "total": total, "sources": len(src), "near_misses": wip_public,
             "provenance_notes_awaiting_review": awaiting, "human_reviewed": reviewed_count(src, root),
@@ -326,7 +341,8 @@ def today_row(fig: dict, ladder: dict, date: str) -> dict:
             "blocked_code_bytes": t["blocked_code_bytes"], "scope_bytes": ladder["scope_bytes"],
             "t1_public_bytes": ladder["t1_bytes"], "t1_public_percent": f"{ladder['t1_percent']:.3f}",
             "t2_bytes": ladder["t2_bytes"], "t3_bytes": ladder["t3_bytes"], "t4_bytes": ladder["t4_bytes"],
-            "strict_percent": f"{ladder['strict_percent']:.3f}"}
+            "strict_percent": f"{ladder['strict_percent']:.3f}", "clean_code_bytes": t["clean_code_bytes"],
+            "clean_percent": f"{t['percent_clean']:.3f}"}
 
 
 def badge(ladder: dict) -> dict:
@@ -362,7 +378,7 @@ def compare_readme(fig: dict) -> list[str]:
 BLOCK = re.compile(r"<!-- hstprogress:begin ([\w-]+) -->(.*?)<!-- hstprogress:end -->", re.S)
 BLOCK_FILES = {"README.md": ("readme-glance", "readme-progress"),
                "docs/COMPLETION.md": ("completion-date", "completion-t1", "completion-t2", "completion-t3",
-                                      "completion-t4"),
+                                      "completion-t4", "completion-clean"),
                "docs/GUIDE.md": ("guide-source-kinds", "guide-profiles"),
                "docs/PROGRESS.md": ("progress-figures", "progress-corrections")}
 HEADER_CC = re.compile(r"\bcc=(\S+)")
@@ -521,6 +537,9 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         f"| Code matched, both game modules | {t['matched_code_bytes']:,} B ({t['matched_functions']:,} functions) | "
         f"{t['code_bytes']:,} B ({t['functions']:,} functions) | {t['percent_code_bytes']:.3f}% |",
         *module_rows,
+        f"| Clean code matched, both game modules (no fixed-offset casts, no MATCH-PENDING) | "
+        f"{t['clean_code_bytes']:,} B ({t['clean_functions']:,} functions) | {t['code_bytes']:,} B "
+        f"({t['functions']:,} functions) | {t['percent_clean']:.3f}% |",
         f"| Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not comparable with "
         f"other projects' figures) | {t['matched_code_bytes']:,} B "
         f"({t['matched_functions']:,} functions) | {t['publishable_code_bytes']:,} B ({t['publishable_functions']:,} "
@@ -530,7 +549,7 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
                            (4, "strict (reviewed)")))])
     return {"readme-glance": glance, "readme-progress": readme, "completion-date": date,
             "completion-t1": tier(1), "completion-t2": tier(2), "completion-t3": tier(3),
-            "completion-t4": tier(4) + ")", "guide-source-kinds": breakdown + "\n" + compilers,
+            "completion-t4": tier(4) + ")", "completion-clean": f"{t['percent_clean']:.3f}% ({t['clean_code_bytes']:,} of {t['code_bytes']:,} B", "guide-source-kinds": breakdown + "\n" + compilers,
             "guide-profiles": profiles, "progress-figures": figures, "progress-corrections": render_corrections(fixes)}
 
 
@@ -612,6 +631,9 @@ def print_figures(fig: dict, sc: dict, ladder: dict, reports: dict) -> None:
     print(f"  {'Publishable scope':22} {t['matched_functions']:6,} / {t['publishable_functions']:<6,} fns  "
           f"{t['matched_code_bytes']:9,} / {t['publishable_code_bytes']:<9,} B  {t['percent_publishable']:7.3f} %   "
           "(owner 2026-11-10: known Sony SDK and SGX code left out; strict figure unchanged)")
+    print(f"  {'Clean (2026-11-23)':22} {t['clean_functions']:6,} / {t['functions']:<6,} fns  "
+          f"{t['clean_code_bytes']:9,} / {t['code_bytes']:<9,} B  {t['percent_clean']:7.3f} %   "
+          "(no fixed-offset casts, no MATCH-PENDING; tools/hstclean.py)")
     print(f"  public sources {fig['sources']:,}; near misses {fig['near_misses']}; notes awaiting review "
           f"{fig['provenance_notes_awaiting_review']:,}; human reviewed "
           f"{'not available (no reviews/decisions.jsonl)' if fig['human_reviewed'] is None else fig['human_reviewed']}")

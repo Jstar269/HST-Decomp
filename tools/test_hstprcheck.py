@@ -192,6 +192,25 @@ class PrCheckTests(unittest.TestCase):
         got = sorted(r.split()[0] + " " + r.split()[1] for r in self.refusals())
         self.assertEqual(got, ["gate src/eboot/asm.c:", "header src/eboot/no_header.c:", "header src/eboot/no_note.c:"])
 
+    def test_a_source_the_pull_request_adds_reaches_fields_through_typed_members(self) -> None:
+        cast = HEADER + NOTE + "int FUN_00010000(char *p) { return *(int *)(p + 0x14); }\n"
+        typed = HEADER + NOTE + "struct S { char pad[0x14]; int n; };\nint FUN_00010000(struct S *p) { return p->n; }\n"
+        self.git("checkout", "-q", "base")
+        self.write("src/eboot/old.c", cast.replace("return", "return *(int *)(p + 8) +"))   # accepted before
+        self.commit("older source")
+        self.git("checkout", "-q", "topic")
+        self.git("merge", "-q", "base")
+        self.write("src/eboot/typed.c", typed)
+        self.write("src/eboot/old.c", cast)                # an older source partly retyped: one cast left
+        self.write("wip/near_00010000.c", cast)            # a near miss is not a match
+        self.commit("ok")
+        self.assertEqual(self.refusals(), [])
+        self.write("src/eboot/cast.c", cast)
+        self.commit("new source with a fixed-offset cast")
+        got = self.refusals()
+        self.assertEqual([r.split()[0] + " " + r.split()[1] for r in got], ["offset-cast src/eboot/cast.c:"])
+        self.assertIn("(int *)(p + 0x14)", got[0])
+
     def test_the_sdk_units_are_the_bases_not_the_pull_requests(self) -> None:
         units = lambda *ranges: ('{"modules": {"EBOOT.BIN": [' + ", ".join(
             f'{{"start": "0x{lo:08x}", "end": "0x{hi:08x}"}}' for lo, hi in ranges) + "]}}\n")

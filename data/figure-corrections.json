@@ -15,6 +15,21 @@
      "new": 1843328
     }
    ]
+  },
+  {
+   "pr": 92,
+   "repository": "public",
+   "reason": "measurement corrected: the all-code denominator left out the Sony-module and SGX bytes; it now counts them the way docs/COMPLETION.md says",
+   "approved_by": "the maintainer",
+   "approved_on": "2026-11-30",
+   "figures": [
+    {
+     "file": "docs/milestones.json",
+     "figure": "all-code.progress",
+     "old": 42.95304199322121,
+     "new": 42.04436848477792
+    }
+   ]
   }
  ]
 }

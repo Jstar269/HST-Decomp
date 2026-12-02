@@ -12,6 +12,11 @@ Checks:
   selfassign  `x = x;`
   goto        `goto` statements
   idiom-noted note line declares a "matching idiom"
+  offset-cast a fixed-offset pointer cast (tools/hstclean.py offset_casts): reported for every source; such a source
+              is not clean (it stays in the byte-match figure, not in the clean figure)
+  offset-cast-new  an offset-cast source that is new (added on or after 2026-11-23, tools/hstclean.py new_sources;
+              a clone only when its exemplar is new too, hstclean.refused_offset_casts): refused (exit 1); every new
+              match reaches fields through typed members
   gate        the fake-match gate of tools/hstgate.py (asm that emits instructions, .word/.byte/.incbin, code-emitting
               pragmas, extra= headers); gate-idiom lists the sources with an allowed register asm binding
   protos      functions/globals declared with different types in different sources (whole-tree
@@ -102,6 +107,7 @@ def norm(s: str) -> str:
 
 
 def main() -> int:
+    import hstclean   # here, not at the top: tools that import NOTE_KINDS or provenance_note (hstlane.py) need only those
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path, default=M.ROOT / "try" / "lint-report.json")
     ap.add_argument("--show", help="print the files flagged with this check")
@@ -110,6 +116,7 @@ def main() -> int:
     kinds = defaultdict(int)
     gate_kinds = defaultdict(int)
     decls = defaultdict(lambda: defaultdict(list))
+    new = hstclean.new_sources(M.ROOT) or set()
     for p in sorted((M.ROOT / "src").rglob("*")):
         if p.suffix not in (".c", ".cpp"):
             continue
@@ -141,6 +148,10 @@ def main() -> int:
         kinds[kind or "unknown"] += 1
         if "matching idiom" in note:
             flags["idiom-noted"].append(rel)
+        if hstclean.offset_casts(text):
+            flags["offset-cast"].append(rel)
+            if hstclean.refused_offset_casts(rel, text, new, M.ROOT):
+                flags["offset-cast-new"].append(rel)
         body = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
         if DUPCOND.search(body):
             flags["dupcond"].append(rel)
@@ -173,7 +184,10 @@ def main() -> int:
             print(f)
     if flags.get("gate"):
         print(f"GATE: {len(flags['gate'])} source(s) fail the fake-match gate (python tools/hstgate.py --all)")
-    return 1 if flags.get("gate") else 0
+    if flags.get("offset-cast-new"):
+        print(f"OFFSET CASTS: {len(flags['offset-cast-new'])} new source(s) reach a field through a fixed-offset cast; "
+              "use typed members (--show offset-cast-new)")
+    return 1 if flags.get("gate") or flags.get("offset-cast-new") else 0
 
 
 if __name__ == "__main__":

@@ -723,7 +723,8 @@ def fig() -> dict:
     row = lambda f, m, b, mb: {"functions": f, "matched_functions": m, "code_bytes": b, "matched_code_bytes": mb}  # noqa: E731
     return {"modules": {"EBOOT.BIN": row(100, 10, 4000, 400), "hstp_trans_main.prx": row(50, 5, 1000, 50)},
             "total": dict(row(150, 15, 5000, 450), percent_code_bytes=9.0, publishable_functions=120,
-                          publishable_code_bytes=3600, percent_publishable=12.5), "sources": 14, "near_misses": 3}
+                          publishable_code_bytes=3600, percent_publishable=12.5, clean_functions=12,
+                          clean_code_bytes=300, percent_clean=6.0), "sources": 14, "near_misses": 3}
 
 
 def ladder() -> dict:
@@ -743,7 +744,8 @@ DOCS = {
                           "| T1 | x | <!-- hstprogress:begin completion-t1 -->1% (1 B<!-- hstprogress:end -->; code) |\n"
                           "| T2 | x | <!-- hstprogress:begin completion-t2 -->2% (2 B<!-- hstprogress:end -->; all) |\n"
                           "| T3 | x | <!-- hstprogress:begin completion-t3 -->3% (3 B<!-- hstprogress:end -->; s) |\n"
-                          "| T4 | x | <!-- hstprogress:begin completion-t4 -->0%<!-- hstprogress:end --> |\n",
+                          "| T4 | x | <!-- hstprogress:begin completion-t4 -->0%<!-- hstprogress:end --> |\n\n"
+                          "Clean: <!-- hstprogress:begin completion-clean -->0% (0 of 0 B<!-- hstprogress:end -->).\n",
     "docs/GUIDE.md": "- First item.\n  <!-- hstprogress:begin guide-source-kinds -->\n- old one\n- old two\n"
                      "  <!-- hstprogress:end -->\n- Last item.\n- `cc=` item.\n"
                      "  <!-- hstprogress:begin guide-profiles -->\n  old\n  <!-- hstprogress:end -->\n- After.\n",
@@ -768,6 +770,7 @@ class BlockTests(unittest.TestCase):
         self.assertIn("| **Code matched** (T1) | **9.0%** | 450 of the 5,000 code bytes", glance)
         self.assertIn("| **Functions matched** (T1) | **10.0%** | 15 of the 150 functions of the same two files. |",
                       glance)
+        self.assertEqual(b["completion-clean"], "6.000% (300 of 5,000 B")
         self.assertNotIn("Publishable", glance)          # not comparable: docs/PROGRESS.md shows it, labelled
         self.assertIn("| **Built from source** (T2) | **12.3%** |", glance)
         self.assertTrue(glance.endswith("That figure is 0.0%. Measured 2000-02-03 from the maintainer's private ledger of accepted proofs by "
@@ -791,6 +794,8 @@ class BlockTests(unittest.TestCase):
         self.assertTrue(figures.startswith("Measured 2000-02-03 from the public sources: 14 exact sources and 3 near"))
         self.assertIn("| Code matched, both game modules | 450 B (15 functions) | 5,000 B (150 functions) | 9.000% |",
                       figures)
+        self.assertIn("| Clean code matched, both game modules (no fixed-offset casts, no MATCH-PENDING) | "
+                      "300 B (12 functions) | 5,000 B (150 functions) | 6.000% |", figures)
         self.assertIn("| Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not "
                       "comparable with other projects' figures) | 450 B (15 functions) | 3,600 B (120 functions) | "
                       "12.500% |", figures)
@@ -908,7 +913,7 @@ class BlockTests(unittest.TestCase):
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
                 (root / rel).write_text(text, encoding="utf-8")
             render = lambda d: P.render_blocks(fig(), ladder(), KINDS, d)          # noqa: E731
-            self.assertEqual(len(P.compare_blocks(render, root)), 10)   # every block but the date, which is checked as itself
+            self.assertEqual(len(P.compare_blocks(render, root)), 11)   # every block but the date, which is checked as itself
             self.assertEqual(sorted(P.write_blocks(render("2000-02-03"), root)),
                              ["README.md", "docs/COMPLETION.md", "docs/GUIDE.md", "docs/PROGRESS.md"])
             self.assertEqual(P.compare_blocks(render, root), [])

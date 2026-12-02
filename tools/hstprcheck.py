@@ -35,6 +35,8 @@ adds or changes:
   gate            a source the fake-match gate refuses (tools/hstgate.py: asm that emits instructions, data
                   directives, code-emitting pragmas, extra= under src/, cc=gcc404x-* outside the SDK units), with the
                   SDK units of the base (data/sdk-gcc4-units.json), so a pull request cannot widen them for itself
+  offset-cast     a source the branch adds to src/ that reaches a field through a fixed-offset pointer cast
+                  (tools/hstclean.py offset_casts; owner decision 2026-11-23: new matches use typed members)
   figures         a figure correction added, changed or removed in data/figure-corrections.json, or that file deleted
                   or made unreadable: the record is the one way a published figure goes down, and only the maintainer
                   appends an entry, when landing a correction they approved (docs/COMPLETION.md, "Corrections"). A
@@ -54,6 +56,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hstclean
 import hstgate
 import hstlint
 
@@ -349,6 +352,10 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
                 refusals.append(f"header   {path}: a second {MATCH} header after line 1")
             elif path.startswith("src/") and hstlint.provenance_note(text)[0] is None:
                 refusals.append(f"header   {path}: no provenance note CONTRIBUTING.md lists right after the header")
+            casts = hstclean.offset_casts(text) if status == "A" and path.startswith("src/") else []
+            if casts:
+                refusals.append(f"offset-cast {path}: a new source with a fixed-offset pointer cast ({casts[0]}); "
+                                "use typed struct members")
             found = hstgate.refusals(gate_findings(file, repo, units_root))
             if found:
                 refusals.append(f"gate     {path}: " + "; ".join(str(f) for f in found)[:200])

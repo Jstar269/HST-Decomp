@@ -21,8 +21,8 @@
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 42.95304199322121,
-   "detail": "2,426,584 of 5,649,388 code bytes (240,300 B of Sony code kept out of this repository are not counted)",
+   "progress": 42.04436848477792,
+   "detail": "2,426,584 of 5,771,484 code bytes (118,204 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },

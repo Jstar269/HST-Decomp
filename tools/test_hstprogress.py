@@ -175,7 +175,8 @@ class OutputTests(unittest.TestCase):
         fig = {"modules": {"EBOOT.BIN": {"functions": 100, "matched_functions": 10, "code_bytes": 4000,
                                          "matched_code_bytes": 400}},
                "total": dict(figures()["total"], publishable_functions=80, publishable_code_bytes=3000,
-                             percent_publishable=13.333),
+                             percent_publishable=13.333, clean_functions=5, clean_code_bytes=200,
+                             percent_clean=2.5),
                "near_misses": 3, "sources": 10}
         ladder = P.tier_ladder(8000, 400, {}, None)
         kinds = {"sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
@@ -184,6 +185,7 @@ class OutputTests(unittest.TestCase):
         glance = blocks["readme-glance"]
         self.assertNotIn("Publishable", glance)
         self.assertNotIn("13.3%", glance)
+        self.assertNotIn("Clean code matched", glance)   # the project's own measure, like the publishable share
         self.assertIn("| **Code matched** (T1) | **10.0%** | 400 of the 4,000 code bytes", glance)
         self.assertIn("Sony SDK code included", glance)
         self.assertIn("not comparable with other projects' figures", glance.split("**Built from source**")[1])

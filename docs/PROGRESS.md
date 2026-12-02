@@ -14,6 +14,7 @@ Measured 2026-12-01 from the public sources: 13,657 exact sources and 1,318 near
 | Code matched, both game modules | 2,426,584 B (13,660 functions) | 5,763,080 B (19,634 functions) | 42.106% |
 | `EBOOT.BIN` code | 1,263,988 B (6,914 functions) | 2,849,076 B (9,804 functions) | 44.365% |
 | `hstp_trans_main.prx` (Sharing Version) code | 1,162,596 B (6,746 functions) | 2,914,004 B (9,830 functions) | 39.897% |
+| Clean code matched, both game modules (no fixed-offset casts, no MATCH-PENDING) | 1,949,608 B (11,452 functions) | 5,763,080 B (19,634 functions) | 33.829% |
 | Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not comparable with other projects' figures) | 2,426,584 B (13,660 functions) | 5,492,296 B (17,075 functions) | 44.182% |
 | Tier 1: function matches | 2,426,584 B | the six modules in scope, 9,275,840 B | 26.160% |
 | Tier 2: whole-module build | 3,190,812 B | the six modules in scope, 9,275,840 B | 34.399% |
@@ -106,6 +107,9 @@ Every correction is listed here.
   corrected: the objdiff report's total_data counted the whole image outside the functions (relocation tables and
   headers included, bss left out); it now counts the data and bss sections, as objdiff does. Lowered:
   `docs/objdiff-report.json` `total_data` from 3,368,688 to 1,843,328.
+- [#92](https://github.com/Jstar269/hst-decomp/pull/92), approved by the maintainer on 2026-11-30: measurement
+  corrected: the all-code denominator left out the Sony-module and SGX bytes; it now counts them the way
+  docs/COMPLETION.md says. Lowered: `docs/milestones.json` `all-code.progress` from 42.953 to 42.0444.
 
 <!-- hstprogress:end -->
 
