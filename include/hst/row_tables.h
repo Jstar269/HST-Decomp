@@ -8,7 +8,8 @@ typedef struct RowEntry {     /* size 0x22c */
 
 typedef struct RowTable {     /* size 0x18 */
     RowEntry *rows;           /* 0x00 */
-    char pad04[0x14];
+    unsigned count;           /* 0x04 */
+    char pad08[0x10];
 } RowTable;
 
 typedef struct RowTables {

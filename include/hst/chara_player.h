@@ -11,7 +11,14 @@ enum {
 typedef struct MotionEffect {
   char pad00[0xf0];
   int motion;           /* 0xf0 */
+  char padf4[0x10];
+  float frame104;       /* 0x104 */
 } MotionEffect;
+
+typedef struct PlayerRangeParam {
+  char pad00[0x24];
+  float range24;        /* 0x24 */
+} PlayerRangeParam;
 
 typedef struct MotionModel {
   char pad00[0x58];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a6f8 end=0x0010a7cc symbol=FUN_0010a6f8 lang=c99 data=0x002d8ee4 */
 /* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d8ee4-0x002d8f1a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-#include "hst/utility_params.h"
+#include "hst/utility_dialog_objs.h"
 
 extern void *FUN_00011090(void *, void *, int);
 extern void *FUN_000114c0(void *, int, int);
@@ -8,8 +8,6 @@ extern int FUN_0010a4a8(char *, int);
 extern void FUN_00199280(void *);
 extern int FUN_002b7c48(void *);
 
-/* Net-configuration block together with the ad-hoc parameter it points at. */
-struct NetconfObj { NetconfAdhocParam adhoc; NetconfParams cfg; };
 
 /* Start the net-configuration dialog for the given action, optionally with an ad-hoc parameter copied from src. */
 int FUN_0010a6f8(struct NetconfObj *o, int action, void *src)

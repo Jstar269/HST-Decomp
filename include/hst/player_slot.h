@@ -19,14 +19,25 @@ typedef struct PlayerExt {
 } PlayerExt;
 
 typedef struct PlayerObj {
-  char pad0[0x5bc];
+  char pad0[0x144];
+  int unk144;                       /* 0x144 */
+  char pad148[0x5a0 - 0x148];
+  Float4 pos;                       /* 0x5a0 */
+  char pad5b0[0x5bc - 0x5b0];
   PlayerExt *unk5bc;                /* 0x5bc */
 } PlayerObj;
+
+typedef struct PlayerTableMode {
+  char pad0[0x230];
+  int unk230;                       /* 0x230 */
+} PlayerTableMode;
 
 /* The scene object seen through its player array. */
 typedef struct PlayerTable {
   char pad0[0x70];
   PlayerObj *players[PLAYER_SLOT_MAX];   /* 0x70 */
+  char pad80[0x88 - 0x80];
+  PlayerTableMode *mode;            /* 0x88 */
 } PlayerTable;
 
 /* Reference to one player slot plus an embedded transform source. */

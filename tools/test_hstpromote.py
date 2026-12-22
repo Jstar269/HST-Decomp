@@ -290,6 +290,426 @@ class Controls(GateCase):
         self.assertNotEqual(self.sb.gate("retract", "EBOOT.BIN", "0x0021ab8c", "--reason", " ").returncode, 0)
 
 
+# Loaded as sitecustomize by the promoter and the matcher it starts: only a "wsl.exe" call goes to FAKE_WSL instead.
+WSL_HOOK = r"""
+import os, subprocess, sys, time
+if os.environ.get("FAKE_WSL_PLAN"):
+    class Popen(subprocess.Popen):
+        def __init__(self, args, *a, **k):
+            if isinstance(args, list) and args[:1] == ["wsl.exe"]:
+                args = [sys.executable, "-I", os.environ["FAKE_WSL"], *args[1:]]
+            super().__init__(args, *a, **k)
+    subprocess.Popen = Popen
+    time.sleep = lambda _s, _sleep=time.sleep: _sleep(min(_s, 0.01))
+"""
+# Stands in for wsl.exe: logs the call, then runs the real one or does what the plan says. The plan's `step` matches the
+# start of a script's name (compile, link, own, toolchain) or `probe`; its first calls act by `modes`, one each:
+#   timeout   the service does not answer, nothing runs
+#   partial   everything runs, one of the objects goes missing, then the call fails
+#   log       everything runs, the objects go missing and the rest stays, then the call fails
+#   late      everything runs, then the call fails
+#   crash     nothing runs, but a compile log of the step before names a crash (its object is there)
+#   linkerror the same with an error in a link log
+#   wait      the call fails and its jobs run while the caller waits (before the small call answers)
+#   repeat    the call fails and its jobs run only after the repeat has finished
+#   after     the call fails and the test itself runs its jobs when the promoter has ended
+#   crashed   everything runs, the first job's compiler crashed without an object; the call succeeds
+#   crashleft everything runs, the first job's compiler crashed after it wrote its object; the call succeeds
+#   unstaged  the first job of the batch reports that it could not copy its source; the call succeeds
+#   status0 to status3  the batch runs, then the first exit status is gone, unreadable, empty or 1; the call succeeds
+#   srcswap   a source changes while the script runs (between the hash and the copy) and changes back after it
+#   incswap   the same with a header of include/
+#   misread   the toolchain hashing runs, the hash of the first psp-ld comes back wrong; the call succeeds
+#   misreads  the same, wrong in a different way each time
+FAKE_WSL = r"""
+import json, os, pathlib, re, subprocess, sys
+plan = json.loads(os.environ["FAKE_WSL_PLAN"])
+calls = pathlib.Path(os.environ["FAKE_WSL_CALLS"])
+pending = calls.with_name("pending.json")
+args = sys.argv[1:]
+name = "probe" if "-c" in args else args[-1].rsplit("/", 1)[-1]
+with calls.open("a") as fh:
+    fh.write(name + "\n")
+hit = bool(re.match(plan["step"], name))
+steps = [n for n in calls.read_text().split() if re.match(plan["step"], n)]
+fail = hit and len(steps) <= len(plan["modes"])
+mode = plan["modes"][min(len(steps), len(plan["modes"])) - 1] if hit and plan["modes"] else ""
+root = os.environ.get("HSTMATCH_BUILD_ROOT")
+CRASH = "terminate called after throwing an instance of 'x'\nAborted (core dumped)\n"
+
+def real():
+    # a failure of the real wsl.exe is noted: the test's counts then mean nothing (WslOutages.calls)
+    r = subprocess.run(["wsl.exe", *args], capture_output=True)
+    sys.stdout.buffer.write(r.stdout)
+    sys.stderr.buffer.write(r.stderr)
+    if r.returncode in (-1, 0xFFFFFFFF) or b"Cannot allocate memory" in r.stderr:
+        with calls.open("a") as fh:
+            fh.write("REAL-FAILURE:" + name + "\n")
+    return r.returncode
+
+def go_on():
+    # the jobs of the dropped call run now: the own compile's script, or a compile log in the matcher's directories
+    job = json.loads(pending.read_text())
+    pending.unlink()
+    if job["root"]:
+        next(pathlib.Path(job["root"]).glob("*/*__*")).joinpath("compile.log").write_text("late")
+    else:
+        subprocess.run(["wsl.exe", *job["args"]])
+
+if name == "probe" and pending.exists() and json.loads(pending.read_text())["mode"] == "wait":
+    go_on()
+if not fail:
+    code = real()
+    if hit and pending.exists() and json.loads(pending.read_text())["mode"] == "repeat":
+        go_on()
+    sys.exit(code)
+if mode.startswith("misread"):
+    r = subprocess.run(["wsl.exe", *args], capture_output=True)
+    digit = b"%x" % (len(steps) if mode == "misreads" else 0)
+    sys.stdout.buffer.write(re.sub(rb"(?m)^(F \S+ )[0-9a-f]{8}(\w+  .*psp-ld)$", rb"\g<1>" + digit * 8 + rb"\g<2>", r.stdout, count=1))
+    sys.exit(r.returncode)
+if mode in ("srcswap", "incswap"):
+    p = pathlib.Path("src/eboot/FUN_00000008.c" if mode == "srcswap" else "include/hst/types.h")
+    was = p.read_bytes()
+    p.write_bytes(was + b"\n")
+    code = real()
+    p.write_bytes(was)
+    sys.exit(code)
+code = real() if mode in ("partial", "log", "late", "unstaged", "crashed", "crashleft") or mode.startswith("status") else 0
+if name.startswith("own"):
+    run = pathlib.Path(args[-1].replace("/mnt/" + args[-1][5], args[-1][5] + ":", 1)).parent
+    objects = sorted(run.glob(name[:-3] + "/*/obj.o"))
+else:
+    objects = sorted(pathlib.Path(root).glob("*/*/obj.o")) if root and name != "probe" else []
+if mode.startswith("status"):
+    s = objects[0].with_name("compile.status")
+    assert s.read_text() == "0\n"
+    s.unlink()
+    if mode != "status0":
+        s.write_text({"status1": "zero\n", "status2": "", "status3": "1\n"}[mode], newline="")
+    sys.exit(code)
+if mode in ("crash", "linkerror"):
+    log, text = {"crash": ("compile.log", CRASH), "linkerror": ("link.log", "undefined reference")}[mode]
+    objects[0].with_name(log).write_text(text)
+for o in {"partial": objects[:1], "log": objects, "unstaged": objects[:1], "crashed": objects[:1], "crashleft": objects[:1]}.get(mode, []):
+    if mode != "crashleft":
+        o.unlink()
+    status = o.with_name("compile.status")
+    if mode == "unstaged":
+        status.unlink()
+        o.with_name("compile.log").write_text("compile job: the source could not be copied into WSL (left /tmp/hstproof.none)\n")
+    if mode in ("crashed", "crashleft"):
+        o.with_name("compile.log").write_text(CRASH)
+        if status.exists():
+            status.write_text("134\n", newline="")
+if mode in ("unstaged", "crashed", "crashleft"):
+    sys.exit(code)
+if mode in ("wait", "repeat", "after"):
+    pending.write_text(json.dumps({"mode": mode, "args": args, "root": None if name.startswith("own") else root}))
+sys.stdout.buffer.write("A connection attempt failed.\r\nError code: Wsl/Service/WSAETIMEDOUT\r\n".encode("utf-16-le"))
+sys.stdout.flush()
+os._exit(-1)
+"""
+TIMEOUT = "Wsl/Service/WSAETIMEDOUT"
+
+
+class WslOutages(GateCase):
+    """The repeats of hstpromote.py (its docstring, REPEATS) through the real promoter, matcher and compilers."""
+
+    def outage(self, step: str, modes: str = "", *rels: str, command: tuple = ()) -> subprocess.CompletedProcess:
+        """Promote `rels` while the first calls of `step` act by `modes` (names separated by spaces)."""
+        rels = rels or (NEW, NEW_BIG)
+        for r in rels:
+            if not (self.dir / r).exists():
+                self.sb.write(r, real_source(r).read_text(encoding="utf-8"))
+        hook = self.dir / "try" / "hook"
+        hook.mkdir(exist_ok=True)
+        (hook / "sitecustomize.py").write_text(WSL_HOOK, encoding="utf-8")
+        (hook / "fake_wsl.py").write_text(FAKE_WSL, encoding="utf-8")
+        self.log, self.pending = hook / "calls.txt", hook / "pending.json"
+        self.log.unlink(missing_ok=True)
+        self.pending.unlink(missing_ok=True)
+        return self.sb.gate(*(command or ("promote", *rels)), env={
+            "PYTHONPATH": str(hook), "FAKE_WSL": str(hook / "fake_wsl.py"), "FAKE_WSL_CALLS": str(self.log),
+            "FAKE_WSL_PLAN": json.dumps({"step": step, "modes": modes.split()})})
+
+    def calls(self, step: str) -> int:
+        lines = self.log.read_text().split()
+        self.assertEqual([n for n in lines if n.startswith("REAL-FAILURE")], [],
+                         "the real wsl.exe failed during this test; its counts mean nothing")
+        return sum(n.startswith(step) for n in lines)
+
+    def proof(self, rel: str) -> dict:
+        return next(p for p in self.sb.proofs() if p["source"] == rel)
+
+    def retries(self, rel: str) -> list[tuple]:
+        return [(x["step"], x["attempt"], x["error"]) for x in self.proof(rel).get("wsl_retries", [])]
+
+    def crashes(self) -> dict[str, list[str]]:
+        return {r: [x["stage"] for x in self.proof(r)["crash_retries"]] for r in (NEW, NEW_BIG) if "crash_retries" in self.proof(r)}
+
+    def assertPromoted(self, r: subprocess.CompletedProcess) -> None:
+        self.calls("")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue({NEW, NEW_BIG} <= {p["source"] for p in self.sb.proofs()})
+        self.assertEqual(self.sb.check("--base", "HEAD").returncode, 0)
+
+    def fresh(self) -> None:
+        self.sb.git("checkout", "-q", "--", "data")
+
+    def test_no_outage_records_nothing(self) -> None:
+        self.assertPromoted(self.outage("link"))
+        self.assertEqual((self.calls("link"), self.calls("probe"), self.retries(NEW), self.crashes()), (1, 0, [], {}))
+
+    def test_link_step_fails_once(self) -> None:
+        self.assertPromoted(self.outage("link", "timeout"))
+        self.assertEqual((self.calls("link"), self.calls("probe")), (2, 1))
+        for rel in (NEW, NEW_BIG):
+            self.assertEqual(self.retries(rel), [("matcher 1/1", 1, TIMEOUT)])
+
+    def test_compile_step_fails_twice(self) -> None:
+        self.assertPromoted(self.outage("compile", "timeout timeout"))
+        self.assertEqual((self.calls("compile"), self.calls("probe")), (3, 2))
+        self.assertEqual([a for _s, a, _e in self.retries(NEW)], [1, 2])
+
+    def test_three_failures_are_refused(self) -> None:
+        r = self.outage("link", "timeout timeout timeout")
+        self.assertEqual((self.calls("link"), self.calls("probe")), (3, 2))
+        self.assertCandidateRefused(r, NEW, "produced no result")
+        self.assertCandidateRefused(r, NEW_BIG, "produced no result")
+
+    def test_a_partial_result_is_refused_and_not_repeated(self) -> None:
+        for mode in ("partial", "log"):
+            with self.subTest(mode=mode):
+                r = self.outage("compile", mode)
+                self.assertEqual((self.calls("compile"), self.calls("probe")), (1, 0))
+                self.assertCandidateRefused(r, NEW, "produced no result")
+                self.assertCandidateRefused(r, NEW_BIG, "produced no result")
+
+    def test_a_mismatch_is_never_repeated(self) -> None:
+        for modes in ("", "timeout"):       # alone, and after an outage: the repeat's mismatch is final
+            with self.subTest(modes=modes):
+                self.sb.write(NEW, real_source(NEW).read_text(encoding="utf-8"))
+                self.sb.edit(NEW, "{", "{ extern int DAT_0030fac8; DAT_0030fac8 = 1;")
+                r = self.outage("link", modes)
+                n = len(modes.split())
+                self.assertEqual((self.calls("link"), self.calls("probe")), (1 + n, n))
+                self.assertCandidateRefused(r, NEW, "MISMATCH")
+                self.fresh()
+
+    def test_a_compiler_error_is_never_repeated(self) -> None:
+        self.sb.write(NEW, real_source(NEW).read_text(encoding="utf-8") + "\n#error stop\n")
+        r = self.outage("link")
+        self.assertEqual((self.calls("compile"), self.calls("probe")), (1, 0))
+        self.assertCandidateRefused(r, NEW, "COMPILE_FAILED")
+
+    def test_a_crash_or_a_link_error_before_the_outage_is_a_result(self) -> None:
+        for mode in ("crash", "linkerror"):
+            with self.subTest(mode=mode):
+                r = self.outage("link", mode)
+                self.assertEqual((self.calls("compile"), self.calls("link"), self.calls("probe")), (1, 1, 0))
+                self.assertCandidateRefused(r, NEW, "produced no result")
+                self.assertCandidateRefused(r, NEW_BIG, "produced no result")
+
+    def test_a_matcher_call_that_goes_on_is_refused(self) -> None:
+        for mode, runs, needle in (("wait", 1, "produced no result"), ("repeat", 2, "went on in WSL")):
+            with self.subTest(mode=mode):
+                r = self.outage("compile", mode)
+                self.assertEqual((self.calls("compile"), self.calls("probe")), (runs, 1))
+                self.assertCandidateRefused(r, NEW, needle)
+                self.assertCandidateRefused(r, NEW_BIG, needle)
+
+    def test_an_own_compile_that_goes_on_is_refused(self) -> None:
+        self.assertRefused(self.outage("own", "wait"), "the dropped attempt went on")
+        self.assertEqual((self.calls("own"), self.calls("probe")), (1, 1))
+        r = self.outage("own", "repeat")
+        self.assertEqual((self.calls("own"), self.calls("probe")), (2, 1))
+        self.assertCandidateRefused(r, NEW, "went on in WSL")
+
+    def test_a_job_that_ends_after_the_final_look_changes_nothing(self) -> None:
+        for keep in (("--keep-run",), ()):
+            with self.subTest(keep=keep):
+                self.fresh()
+                runs = set((self.dir / "build" / "proof").iterdir())
+                self.assertPromoted(self.outage("own", "after", command=("promote", *keep, NEW, NEW_BIG)))
+                state, proof = self.sb.state(), self.proof(NEW)
+                subprocess.run(["wsl.exe", *json.loads(self.pending.read_text())["args"]], capture_output=True, check=False)
+                run = [d for d in (self.dir / "build" / "proof").iterdir() if d.is_dir() and d not in runs]
+                if keep:        # its object lands in the dropped attempt's own directory, not in the repeat's
+                    self.assertEqual({p.parents[1].name for p in run[0].glob("own*/*/obj.o")}, {"own", "own-repeat1"})
+                else:           # the run is over and its directory is gone: the late job has nowhere to write
+                    self.assertEqual(run, [])
+                self.assertEqual((self.sb.state(), self.proof(NEW)), (state, proof))
+                self.assertEqual(self.sb.check("--base", "HEAD").returncode, 0)
+                self.assertEqual(self.retries(NEW), [("own compile", 1, TIMEOUT)])
+
+    def test_own_compile_fails_once(self) -> None:
+        self.assertPromoted(self.outage("own", "timeout"))
+        self.assertEqual((self.calls("own"), self.calls("probe")), (2, 1))
+        self.assertEqual(self.retries(NEW), [("own compile", 1, TIMEOUT)])
+
+    def test_the_small_call_fails_once(self) -> None:
+        self.assertPromoted(self.outage("own|probe", "timeout timeout"))        # the batch, then the first small call
+        self.assertEqual((self.calls("own"), self.calls("probe")), (2, 2))
+        self.assertEqual(self.retries(NEW), [("own compile", 2, TIMEOUT)])
+
+    def test_own_compile_fails_three_times(self) -> None:
+        self.assertRefused(self.outage("own", "timeout timeout timeout"), "own compile")
+        self.assertEqual((self.calls("own"), self.calls("probe")), (3, 2))
+
+    def test_own_compile_that_left_something_is_not_repeated(self) -> None:
+        for mode in ("late", "log"):
+            with self.subTest(mode=mode):
+                self.assertRefused(self.outage("own", mode), "own compile")
+                self.assertEqual((self.calls("own"), self.calls("probe")), (1, 0))
+
+    def test_an_own_exit_status_that_is_not_0_is_refused(self) -> None:
+        for mode, needle in (("status0", "no readable exit status"), ("status1", "no readable exit status"),
+                             ("status2", "no readable exit status"), ("status3", "exited with 1 although")):
+            with self.subTest(mode=mode):
+                r = self.outage("own", mode)
+                self.assertCandidateRefused(r, NEW, needle)
+                self.assertEqual(self.calls("own"), 1)
+                self.fresh()
+
+    def test_a_source_that_was_not_copied_is_repeated_alone(self) -> None:
+        r = self.outage("own", "unstaged unstaged")
+        self.assertPromoted(r)
+        self.assertEqual((self.calls("own"), self.calls("probe")), (3, 2))
+        self.assertEqual(self.retries(NEW), [("own compile, source not copied", n, "copy failed") for n in (1, 2)])
+        self.assertEqual(self.retries(NEW_BIG), [])
+        self.assertIn("temporary folders left in WSL: /tmp/hstproof.none, /tmp/hstproof.none", r.stdout)
+
+    def test_no_repeat_while_the_small_call_fails(self) -> None:
+        r = self.outage("compile|probe", "timeout " * 9)
+        self.assertEqual((self.calls("compile"), self.calls("probe")), (1, 2))
+        self.assertCandidateRefused(r, NEW, "produced no result")
+
+    def test_a_crash_is_retried_in_both_steps(self) -> None:
+        for step, stage in (("compile", "matcher"), ("own", "own-compile")):
+            for mode in ("crashed", "crashleft"):
+                with self.subTest(step=step, mode=mode):
+                    self.fresh()
+                    self.assertPromoted(self.outage(step, mode))
+                    self.assertEqual((self.calls(step), self.calls("probe")), (2, 0))
+                    self.assertEqual((self.crashes(), self.retries(NEW)), ({NEW: [stage]}, []))
+                    left = self.proof(NEW)["crash_retries"][0]["object_sha256"]
+                    self.assertEqual(left, self.proof(NEW)["object_sha256"] if mode == "crashleft" else None)
+
+    def test_a_second_crash_after_the_object_is_refused(self) -> None:
+        for step, needle in (("compile", "the matcher's compiler crashed"), ("own", "exited with 134 although")):
+            with self.subTest(step=step):
+                self.fresh()
+                r = self.outage(step, "crashleft crashleft")
+                self.assertCandidateRefused(r, NEW, needle)
+                self.assertEqual((self.calls(step), self.calls("probe")), (2, 0))
+
+    def test_an_outage_during_a_crash_retry(self) -> None:
+        for step, stage, where in (("compile", "matcher", "matcher 1/1, crash retry"),
+                                   ("own", "own-compile", "own compile, crash retry")):
+            with self.subTest(step=step):
+                self.fresh()
+                self.assertPromoted(self.outage(step, "crashed timeout timeout"))
+                self.assertEqual((self.calls(step), self.calls("probe")), (4, 2))
+                self.assertEqual(self.crashes(), {NEW: [stage]})
+                self.assertEqual(self.retries(NEW), [(where, n, TIMEOUT) for n in (1, 2)])
+                self.assertEqual(self.retries(NEW_BIG), [])         # the crash retry covers the crashed source only
+
+    def test_an_outage_then_a_crash_then_an_outage(self) -> None:
+        self.assertPromoted(self.outage("compile", "timeout crashed timeout"))
+        self.assertEqual(self.crashes(), {NEW: ["matcher"]})
+        self.assertEqual(self.retries(NEW), [("matcher 1/1", 1, TIMEOUT), ("matcher 1/1, crash retry", 1, TIMEOUT)])
+
+    def test_the_limits_hold_in_combination(self) -> None:
+        r = self.outage("compile", "crashed timeout timeout timeout")
+        self.assertEqual((self.calls("compile"), self.calls("probe")), (4, 2))
+        self.assertCandidateRefused(r, NEW, "produced no result")
+        self.fresh()
+        r = self.outage("compile|own", "crashed crashed")            # the retry crashes as well
+        self.assertCandidateRefused(r, NEW, "COMPILE_CRASHED")
+        self.assertEqual(self.calls("compile"), 2)
+
+    def test_a_wrong_reading_of_the_toolchain_is_made_again_and_recorded(self) -> None:
+        for modes in ("misread", "misreads misreads", "timeout"):
+            with self.subTest(modes=modes):
+                self.fresh()
+                times = len(modes.split())
+                self.assertPromoted(self.outage("toolchain", modes))
+                self.assertEqual(self.calls("toolchain"), times + 1)
+                readings = self.proof(NEW)["toolchain_readings"]
+                self.assertEqual([x["reading"] for x in readings], list(range(1, times + 2)))
+                self.assertEqual(readings[-1], {"reading": times + 1, "toolchain": self.proof(NEW)["toolchain"]})
+                self.assertRegex(json.dumps(readings[0]), "psp-ld" if modes != "timeout" else '"error": "wsl"')
+                self.assertNotIn("toolchain_readings", self.proof(MAT4))       # proved in an earlier run
+                event = json.loads((self.dir / "data" / "accepted-journal.jsonl").read_text().splitlines()[-1])
+                self.assertEqual(event["toolchain_readings"], readings)
+
+    def test_a_toolchain_difference_in_two_readings_is_refused(self) -> None:
+        self.assertRefused(self.outage("toolchain", "misread misread"), "toolchain-drift", "psp-ld")
+        self.assertRefused(self.outage("toolchain", "misreads misreads misreads"), "toolchain-drift", "no two readings", "psp-ld")
+
+    def test_a_wrong_reading_does_not_enter_the_lock(self) -> None:
+        lock = self.dir / "data" / "toolchain-manifest.json"
+        before = lock.read_bytes()
+        (self.dir / "include" / "hstpromote_test.h").write_text("/* new */\n", encoding="utf-8")
+        migrate = ("migrate-toolchain", "--reason", "test")
+        self.assertRefused(self.outage("toolchain", "misreads misreads", command=migrate), "toolchain-drift", "no two readings")
+        self.assertEqual(lock.read_bytes(), before)
+        r = self.outage("toolchain", "misreads", command=migrate)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(self.sb.check().returncode, 0)               # the lock is the toolchain as it is
+
+
+class NativeCopies(GateCase):
+    """The compilers read checked copies on WSL's own disk (hstmatch.py, stage_include and stage_source)."""
+
+    outage, calls = WslOutages.outage, WslOutages.calls
+
+    def test_a_source_that_changes_before_it_is_copied_is_refused(self) -> None:
+        for step in ("compile", "own"):
+            with self.subTest(step=step):
+                self.sb.git("checkout", "-q", "--", "data")
+                r = self.outage(step, "srcswap")
+                self.assertCandidateRefused(r, NEW, "the copy in WSL is not the recorded source")
+                self.assertIn(NEW_BIG, {p["source"] for p in self.sb.proofs()})      # the other source is not touched
+                self.assertEqual((self.calls(step), self.calls("probe")), (1, 0))
+                self.assertEqual(self.sb.check("--base", "HEAD").returncode, 0)
+
+    def test_a_header_that_changes_before_it_is_copied_refuses_the_run(self) -> None:
+        for step in ("compile", "own"):
+            with self.subTest(step=step):
+                self.assertRefused(self.outage(step, "incswap"), "stage: .*include/ in WSL is not the recorded")
+                self.assertEqual((self.calls(step), self.calls("probe")), (1, 0))
+
+    def test_the_matcher_compiles_only_what_expect_records(self) -> None:
+        inc = {p.relative_to(self.dir).as_posix(): P.file_sha256(p) for p in (self.dir / "include").rglob("*") if p.is_file()}
+        sources = {rel: P.file_sha256(self.dir / rel) for rel in (MAT4, GCC)}
+        some = next(iter(inc))
+
+        def match(sources: dict, include: dict) -> tuple[int, dict[str, str], str]:
+            (self.dir / "try" / "e.json").write_text(json.dumps({"sources": sources, "include": include}), encoding="utf-8")
+            out = self.dir / "try" / "rows.json"
+            out.unlink(missing_ok=True)
+            r = self.sb.run("hstmatch.py", "--quiet", "--expect", "try/e.json", "--json", str(out), MAT4, GCC)
+            rows = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
+            return r.returncode, {x["source"].replace("\\", "/"): x["status"] + " " + x["detail"] for x in rows}, r.stdout + r.stderr
+        rc, rows, _out = match(sources, inc)
+        self.assertEqual((rc, {v.split()[0] for v in rows.values()}), (0, {"EXACT"}))
+        for bad, good in ((MAT4, GCC), (GCC, MAT4)):
+            rc, rows, _out = match({**sources, bad: "0" * 64}, inc)
+            self.assertRegex(rows[bad], "^COMPILE_FAILED .*not the recorded source")
+            self.assertRegex(rows[good], "^EXACT")
+        for what, include in (("changed", {**inc, some: "0" * 64}), ("missing", {**inc, "include/none.h": "0" * 64}),
+                              ("extra", {k: v for k, v in inc.items() if k != some})):
+            with self.subTest(what):
+                rc, rows, out = match(sources, include)
+                self.assertEqual((rc, rows), (3, {}))
+                self.assertRegex(out, "TOOL_FAILED: include/ in WSL is not the recorded tree")
+        rc, rows, out = match({MAT4: sources[MAT4]}, inc)
+        self.assertNotEqual(rc, 0)
+        self.assertRegex(out, "--expect records no hash for it")
+
+
 class Wiring(GateCase):
     """The calls the push procedure (tools/hstpushprep.sh) and the lane harvest (tools/hstlane.py) make."""
 

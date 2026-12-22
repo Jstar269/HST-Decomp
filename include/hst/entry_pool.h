@@ -7,9 +7,20 @@
 #define ENTRY_POOL_SLOTS 0x80   /* entries in the pool */
 
 typedef struct PoolEntry {
-    u32 unk00[12];    /* 0x00, cleared on creation */
+    float unk00;
+    float unk04;
+    float unk08;
+    float unk0c;
+    int unk10;
+    float unk14;
+    float unk18;
+    float unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    float unk2c;
     int key;          /* 0x30, compared by the lookup */
-    u32 unk34;        /* 0x34, cleared on creation */
+    int unk34;        /* 0x34, cleared on creation */
     u32 unk38;        /* 0x38, cleared on creation */
     u32 unk3c;        /* 0x3c, set to 1 on creation */
 } PoolEntry;

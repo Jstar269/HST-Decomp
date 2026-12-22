@@ -1,4 +1,4 @@
-/* HSTMATCH module=EBOOT.BIN start=0x000bc800 end=0x000bc99c symbol=FUN_000bc800 lang=c99 */
+/* HSTMATCH module=EBOOT.BIN start=0x000bc800 end=0x000bc99c symbol=FUN_000bc800 lang=c99 helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
 /* NEAR MISS 102/103 words, 47 differing: retail keeps the used-count in a1 (ours a3), the name copy loads
    with lb (ours lbu), and the send result is copied to a1 before `bgez` (ours tests v0). Body layout, stack
    frame, header/entry structs and the do/while pair copy all match. */
@@ -6,7 +6,7 @@ extern char DAT_002d53a4[];
 extern char DAT_002d53c4[];
 
 extern void FUN_00011090(void *, const void *, int);
-extern void FUN_000ba3ac(void *, ...);
+static void FUN_000ba3ac(...) {}
 extern int FUN_000bdb14(void *, int, void *, unsigned short, void *, int, int, int);
 
 typedef struct Name {
@@ -107,3 +107,9 @@ void FUN_000bc800(Obj *self)
 // sy4 update: (unsigned)self->f10 cast + `void *msg, ...` stub prototype + `void *` 5th param (as in send_cmd_msg_000bcc88.c) -> 16 words differ, all of: the swc1/sw order of the hdr stores
 // (retail swc1 68, swc1 72, sw a1,76), loop-control temps in v1 instead of v0 in both pair loops, and `move a1,v0` before `bgez a1` (r coalesced into a1).
 // improved by lane sy4 (unreviewed): 47 -> 16 differing words
+// 2026-12-05: placing the earlier same-file variadic stub removes the loop and
+// error-result register differences, leaving only x/count header-store order (2 words).
+// Swapping the x/y assignments or an inline header setter worsens it to 5 words;
+// moving the count assignment before the float stores leaves the two-word residue.
+// This draft still needs typed member accesses before it is installable.
+// improved by lane terraflex-20261205 (unreviewed): 16 -> 2 differing words

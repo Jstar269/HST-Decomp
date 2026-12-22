@@ -252,6 +252,23 @@ class PrCheckTests(unittest.TestCase):
         self.commit("append")
         self.assertEqual(self.refusals(), [])
 
+    def test_header_values_that_reach_a_shell_are_refused(self) -> None:
+        """A header hstmatch.py refuses (its values reach the maintainer's WSL command line or a build path) fails the
+        check in src/ and in wip/, so CI does not pass a pull request that carries one; plain values still pass."""
+        body = "int FUN_00010000(void) { return 0; }\n"
+        bad = {"wip/lang_00010000.c": 'lang="c99; touch /tmp/x; true"',
+               "wip/extra_00010000.c": 'lang=c99 extra="-O2; touch /tmp/x; true"',
+               "wip/subst_00010000.c": 'lang=c99 extra="-O2 $(touch${IFS}/tmp/x)"',
+               "src/eboot/lang_00010000.c": 'lang="c++ `touch /tmp/x`"'}
+        for rel, keys in bad.items():
+            self.write(rel, HEADER.replace("lang=c99", keys) + (NOTE if rel.startswith("src/") else "") + body)
+        self.write("wip/escape_00010000.c", HEADER.replace("module=EBOOT.BIN", "module=../../../tmp/out") + body)
+        self.write("wip/plain_00010000.c", HEADER.replace("lang=c99", 'lang=c++ extra="-fno-common -O2"') + body)
+        self.commit("headers")
+        got = sorted(r.split()[0] + " " + r.split()[1] for r in self.refusals())
+        self.assertEqual(got, sorted(f"header {rel}:" for rel in [*bad, "wip/escape_00010000.c"]))
+        self.assertFalse([r for r in self.refusals() if str(self.repo) in r])    # repository-relative messages only
+
     def test_header_note_and_gate(self) -> None:
         self.write("src/eboot/no_header.c", "int f(void) { return 0; }\n")
         self.write("src/eboot/no_note.c", HEADER + "/* written somehow */\nint FUN_00010000(void) { return 0; }\n")
@@ -408,8 +425,68 @@ class PrCheckTests(unittest.TestCase):
         self.commit("delete")
         self.assertEqual([r.split()[0] for r in self.refusals()], ["figures"])
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_a_contribution_never_lowers_a_published_figure(self) -> None:
+        # the never-lower guard of tools/hstrelease.py step 3, for a pull request merged on GitHub: a branch that
+        # changes a figure file is compared with the base branch as it is now (what the merge would replace), and a
+        # contribution never records a correction, so every drop is refused
+        import test_hstrelease as T
+        self.git("checkout", "-q", "base")
+        for rel, text in T.published().items():
+            self.write(rel, text)
+        self.commit("published figures")
+        self.git("checkout", "-q", "-B", "topic", "base")
+        self.write(T.MS, json.dumps(T.milestones(21.5)))
+        self.commit("lower")
+        refused = self.refusals()
+        self.assertEqual([r.split()[0] for r in refused], ["figures"], refused)
+        self.assertIn(f"{T.MS} psp-rebuild.progress: 22.1 published, now 21.5", refused[0])
+        for name, change in (("raised", lambda: self.write(T.MS, json.dumps(T.milestones(23.0)))),
+                             ("deleted", lambda: self.git("rm", "-q", T.OBJ)),
+                             ("unreadable", lambda: self.write(T.MS, "{"))):
+            with self.subTest(name):
+                self.git("checkout", "-q", "-B", "topic", "base")
+                change()
+                self.commit(name)
+                kinds = [r.split()[0] for r in self.refusals()]
+                self.assertEqual(kinds, [] if name == "raised" else ["figures"])
+        # a branch that records its own correction is refused for the record and for the drop it would cover
+        self.git("checkout", "-q", "-B", "topic", "base")
+        self.write(T.MS, json.dumps(T.milestones(21.5)))
+        self.write(P.CORRECTIONS, T.corrections(T.entry(T.CorrectionTests.ALL_CODE)))
+        self.commit("lower with a correction")
+        refused = self.refusals()
+        self.assertEqual([r.split()[0] for r in refused], ["figures", "figures"], refused)
+        self.assertIn(f"{T.MS} psp-rebuild.progress: 22.1 published, now 21.5", refused[0])
+        # the base rose after the branch started: the merge would replace the base's figures with the branch's
+        start = self.repo_head("base")
+        self.git("checkout", "-q", "base")
+        self.write(T.MS, json.dumps(T.milestones(25.0)))
+        self.commit("published higher")
+        self.git("checkout", "-q", "-B", "topic", start)
+        self.write(T.MS, json.dumps(T.milestones(24.0)))
+        self.commit("between")
+        refused = self.refusals()
+        self.assertEqual([r.split()[0] for r in refused], ["figures"], refused)
+        self.assertIn(f"{T.MS} psp-rebuild.progress: 25 published, now 24", refused[0])
+        # a branch that changes no figure file keeps the base's figures, however old its start
+        self.git("checkout", "-q", "-B", "topic", start)
+        self.write("docs/notes.md", "notes\n")
+        self.commit("docs")
+        self.assertEqual(self.refusals(), [])
+        # the base has since published a correction: a branch started before it, without the record, that raises a
+        # figure is judged with the base's record, not refused for a removed one
+        self.git("checkout", "-q", "base")
+        self.write(P.CORRECTIONS, T.corrections(T.entry(T.CorrectionTests.ALL_CODE)))
+        self.commit("published correction")
+        self.git("checkout", "-q", "-B", "topic", start)
+        self.write(T.MS, json.dumps(T.milestones(26.0)))
+        self.commit("raised from an old start")
+        self.assertEqual(self.refusals(), [])
+
+    def repo_head(self, rev: str) -> str:
+        return subprocess.run(["git", "rev-parse", rev], cwd=self.repo, check=True, capture_output=True,
+                              text=True).stdout.strip()
+
 
 
 WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "contribution-checks.yml"
@@ -460,3 +537,7 @@ class WorkflowTests(unittest.TestCase):
                                env=dict(env, BASE_REF="full", RUNNER_TEMP=str(root / "runner")))
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue((root / "runner" / "base" / "tools" / "hstprcheck.py").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

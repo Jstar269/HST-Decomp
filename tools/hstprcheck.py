@@ -30,7 +30,9 @@ adds or changes:
                   addresses, or an address name (FUN_/DAT_/LAB_/PTR_/jtbl_xxxxxxxx) bound to another address
                   (tools/hstmatch.py load_symbols)
   header          a source in src/ or wip/ whose first line is not an HSTMATCH header with module, start, end and
-                  symbol, or that repeats the header further down; a source in src/ without one of the provenance
+                  symbol, or that repeats the header further down, or whose header tools/hstmatch.py parse_header
+                  refuses (a `lang=`, `extra=` or `module=` value that is not plain, which could otherwise reach the
+                  maintainer's WSL shell or a path outside build/); a source in src/ without one of the provenance
                   notes CONTRIBUTING.md lists right after the header (tools/hstlint.py provenance_note: one-line
                   annotations such as a docs/DATA-TABLES.md pointer may come first). A near miss in wip/ needs the
                   header only (CONTRIBUTING.md, "Near misses")
@@ -42,7 +44,10 @@ adds or changes:
   figures         a figure correction added, changed or removed in data/figure-corrections.json, or that file deleted
                   or made unreadable: the record is the one way a published figure goes down, and only the maintainer
                   appends an entry, when landing a correction they approved (docs/COMPLETION.md, "Corrections"). A
-                  change that keeps the same entries (the file added with none, or reformatted) passes
+                  change that keeps the same entries (the file added with none, or reformatted) passes. And a figure
+                  of a figure file the branch changes or deletes (progress.json, docs/milestones.json,
+                  docs/objdiff-report.json) that is lower than the base branch's, null, gone or unreadable: the
+                  never-lower guard of tools/hstrelease.py step 3, which a merged pull request never passes through
 
 It needs no game, compiler or configuration, so it runs in CI on every pull request and before you open one. It is a
 first filter: the maintainer still reviews every change and re-verifies every source with tools/hstmatch.py before
@@ -267,6 +272,31 @@ def correction_change(repo: Path, base: str, data: bytes) -> str | None:
     return None
 
 
+def figure_drops(repo: Path, base: str, paths: set[str]) -> list[str]:
+    """The never-lower guard of tools/hstrelease.py step 3 (check()) for a pull request merged on GitHub, which never
+    passes through the publish step: when the branch adds, changes or deletes a figure file (`paths` holds every path
+    it touches; hstrelease.FIGURE_FILES), each figure of the branch's copies is compared with the base branch as it is
+    now (`base`, not the merge base: a merge replaces the base's current figures with the branch's). The record of
+    corrections is the base's on both sides, because a contribution never records one (correction_change), so every
+    drop is refused."""
+    import hstrelease
+    if not paths & set(hstrelease.FIGURE_FILES):
+        return []
+
+    def texts(rev: str) -> dict[str, str | None]:
+        out = {}
+        for name in (*hstrelease.FIGURE_FILES, CORRECTIONS):
+            shown = subprocess.run(["git", "show", f"{rev}:{name}"], cwd=repo, capture_output=True)
+            out[name] = shown.stdout.decode("utf-8", "replace") if shown.returncode == 0 else None
+        return out
+
+    published, branch = texts(base), texts("HEAD")
+    candidate = {name: text for name, text in branch.items() if text is not None and name != CORRECTIONS}
+    if published[CORRECTIONS] is not None:
+        candidate[CORRECTIONS] = published[CORRECTIONS]
+    return hstrelease.check(published, candidate)[0]
+
+
 def base_sdk_units(repo: Path, base: str, into: Path) -> Path:
     """A root that holds the merge base's data/sdk-gcc4-units.json (or none, when the base has none), for the gate's
     gcc404x-outside-sdk rule: a pull request that widens the SDK units must not pass its own sources with them."""
@@ -295,6 +325,19 @@ def gate_findings(file: Path, repo: Path, units_root: Path) -> list:
     return sorted(found, key=lambda f: (f.line, f.kind))
 
 
+def header_problem(file: Path) -> str | None:
+    """Why tools/hstmatch.py would refuse this source's header, or None. The maintainer re-verifies every source with
+    hstmatch.py, which puts `lang=`, `extra=` and `module=` on a WSL command line or in a build path; its parse_header
+    refuses any value that is not plain (a shell command, a path outside build/). The same check here means a pull
+    request carrying such a header fails CI instead of passing it."""
+    import hstmatch
+    try:
+        hstmatch.parse_header(file)
+    except ValueError as e:
+        return str(e).removeprefix(f"{file}: ")
+    return None
+
+
 def check(repo: Path, base: str) -> list[str]:
     with tempfile.TemporaryDirectory(prefix="hstprcheck-") as tmp:
         return _check(repo, base, base_sdk_units(repo, base, Path(tmp)))
@@ -312,6 +355,8 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             refusals.append(f"figures  {path}: deleted or replaced (only the maintainer changes the record of figure "
                             "corrections)")
     changed = changed_files(repo, base)
+    for problem in figure_drops(repo, base, {path for _, path in changed + removed_files(repo, base)}):
+        refusals.append(f"figures  {problem} (a published figure never goes down in a contribution)")
     ignored = ignored_paths(repo, base, [path for _, path in changed])
     for status, path in changed:
         file = repo / path
@@ -381,6 +426,8 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
                 refusals.append(f"header   {path}: line 1 is not a {MATCH} header with module, start, end, symbol")
             elif any(ln.lstrip().startswith(f"/* {MATCH} ") for ln in lines[1:]):
                 refusals.append(f"header   {path}: a second {MATCH} header after line 1")
+            elif (problem := header_problem(file)) is not None:
+                refusals.append(f"header   {path}: {problem}")
             elif path.startswith("src/") and hstlint.provenance_note(text)[0] is None:
                 refusals.append(f"header   {path}: no provenance note CONTRIBUTING.md lists right after the header")
             casts = hstclean.offset_casts(text) if status == "A" and path.startswith("src/") else []

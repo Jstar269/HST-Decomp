@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import struct
+import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -409,6 +413,155 @@ class DiffDescriptionTests(unittest.TestCase):
         desc = P.describe_toolchain_diff(old_tc, new_tc)
         self.assertIn("profiles: mwcc219", desc)
         self.assertIn("h1.h changed", desc)
+
+    def test_a_lost_file_is_named_as_gone(self) -> None:
+        def core(**files: str) -> dict:
+            return {"programs": {"kit": {"files": files, "present": True, "sha256": P.digest(files)}}}
+        self.assertEqual(P.describe_toolchain_diff(core(ld="1", cc1="2", nm="3"), core(ld="9", nm="3", ar="4")),
+                         ["kit: ar (new), cc1 (gone), ld"])
+
+
+def ordinary_wsl_user() -> bool:
+    if shutil.which("wsl.exe") is None:
+        return False
+    return subprocess.run(["wsl.exe", "-e", "sh", "-c", "[ $(id -u) != 0 ]"], capture_output=True).returncode == 0
+
+
+# replaces one program of the hash script by a fake first on its PATH; `$REAL` is the real one
+FAKE_PROGRAM = """#!/bin/sh
+REAL=$(command -v -p {name})
+{body}
+"""
+
+
+class ToolchainHashing(unittest.TestCase):
+    """wsl_groups and host_files: an absent entry is recorded, one that cannot be read stops the reading by name. Needs
+    WSL (files of its own in /tmp)."""
+
+    def hash(self, prepare: str = "", spec: tuple = ("bin", "lib"), fake: tuple[str, str] | None = None) -> dict:
+        if not ordinary_wsl_user():
+            self.skipTest("needs WSL with an ordinary user (root reads every file)")
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            t = P.run_wsl_script("mktemp -d /tmp/hsthash-test.XXXXXX", work, "folder").strip()
+            self.addCleanup(subprocess.run, ["wsl.exe", "-e", "sh", "-c", f"cd {t} && chmod -R u+rwx . && rm -f fake/* */bin/* "
+                                             f"*/lib/*; rmdir */bin */lib *; rmdir {t}"], capture_output=True, check=False)
+            P.run_wsl_script(f"mkdir -p {t}/fake {t}/kit/bin {t}/kit/lib; cd {t}/kit; echo a > bin/ld; echo b > bin/as; "
+                             f"echo c > lib/specs; ln -s ld bin/ar; {prepare}", work, "prepare")
+            script = P.HASH_SCRIPT
+            if fake:
+                name, body = fake
+                (work / name).write_text(FAKE_PROGRAM.format(name=name, body=body), encoding="utf-8", newline="\n")
+                P.run_wsl_script(f"cp '{P.to_wsl(work / name)}' {t}/fake/ && chmod +x {t}/fake/{name}", work, "fake")
+                script = f"PATH={t}/fake:$PATH\n" + script
+            with patch.object(P, "HASH_SCRIPT", script):
+                groups, self.env = P.wsl_groups([("kit", f"{t}/kit", list(spec))], {"HOME": "$HOME", "kits": t}, work)
+            return groups["kit"]
+
+    def assertStops(self, needle: str, prepare: str = "", spec: tuple = ("bin", "lib"), **kwargs) -> None:
+        with self.assertRaises(P.ProofError) as cm:
+            self.hash(prepare, spec, **kwargs)
+        self.assertRegex(str(cm.exception), rf"(?s)cannot read .*{needle}")
+
+    def test_every_file_and_link_is_hashed(self) -> None:
+        kit = self.hash()
+        self.assertEqual(kit["files"], {"bin/ld": P.sha256(b"a\n"), "bin/ar": P.sha256(b"a\n"), "bin/as": P.sha256(b"b\n"),
+                                        "lib/specs": P.sha256(b"c\n")})
+        self.assertEqual((kit["links"], kit["missing"], kit["present"]), ({"bin/ar": "ld"}, [], True))
+        self.assertFalse([x for x in self.env if x.startswith("LC_ALL=")])      # the script adds nothing to it
+
+    def test_a_link_into_a_configured_root_names_the_root(self) -> None:
+        self.assertEqual(self.hash("ln -s $PWD/lib/specs bin/specs")["links"]["bin/specs"], "<kits>/kit/lib/specs")
+
+    def test_an_absent_entry_or_group_is_recorded(self) -> None:
+        self.assertEqual(self.hash(spec=("bin/ld", "psp/lib"))["missing"], ["psp/lib"])
+        self.assertEqual(self.hash("cd ..; mv kit other")["present"], False)
+
+    def test_an_unreadable_file_stops_the_reading(self) -> None:
+        self.assertStops("bin/as.*Permission denied", "chmod 000 bin/as")
+
+    def test_an_unreadable_directory_stops_the_reading(self) -> None:
+        self.assertStops("lib.*Permission denied", "chmod 000 lib")
+
+    def test_an_entry_that_cannot_be_looked_up_is_not_absent(self) -> None:
+        self.assertStops("bin/ld.*Permission denied", "chmod 000 bin", ("bin/ld",))
+        self.assertStops("kit.*Permission denied", "chmod 000 ..")
+
+    def test_a_link_to_nothing_stops_the_reading(self) -> None:
+        self.assertStops("bin/ar", "mv bin/ld bin/other")
+
+    def test_a_first_find_that_fails_stops_the_reading(self) -> None:
+        # it lists what it can, so the hashes of those files would agree with their own count
+        body = 'case "$*" in *-print0*) "$REAL" "$@" -name "a*"; echo "find: lost the disk" >&2; exit 1 ;; esac\nexec "$REAL" "$@"'
+        self.assertStops("kit/bin .*lost the disk", fake=("find", body))
+
+    def test_a_missing_hash_stops_the_reading(self) -> None:
+        # every program succeeds, one line is missing: only the count shows it
+        self.assertStops("every file of .*kit/bin", fake=("sha256sum", '"$REAL" "$@" | sed 1d'))
+
+    def test_the_script_leaves_nothing_in_tmp(self) -> None:
+        count = "ls -d /tmp/hsthash.?????? 2>/dev/null | wc -l"
+        with tempfile.TemporaryDirectory() as tmp:
+            before = P.run_wsl_script(count, Path(tmp), "count")
+            self.hash()
+            self.assertStops("bin/as", "chmod 000 bin/as")
+            self.assertEqual(P.run_wsl_script(count, Path(tmp), "count"), before)
+
+    def test_a_cut_off_output_is_refused(self) -> None:
+        whole = "F kit 00  ld\nR HOME /x\nE-BEGIN\nHOME=/x\nE-END\n"
+        for out in (whole.replace("E-END\n", ""), "F kit 00  ld\n", "", "sh: something\n" + whole,
+                    whole.replace("R HOME /x\n", "")):
+            with self.subTest(out=out), patch.object(P, "run_wsl_script", return_value=out), \
+                    self.assertRaises(P.ProofError) as cm:
+                P.wsl_groups([("kit", "/kit", ["."])], {"HOME": "$HOME"}, Path())
+            self.assertEqual(cm.exception.code, "toolchain-read")
+        with patch.object(P, "run_wsl_script", return_value=whole):
+            self.assertEqual(P.wsl_groups([("kit", "/kit", ["."])], {"HOME": "$HOME"}, Path())[0]["kit"]["files"], {"ld": "00"})
+
+    def test_an_unreadable_file_on_the_host_stops_the_reading(self) -> None:
+        def deny(real, name: str):
+            def f(p, *a, **k):
+                if Path(p).name == name:
+                    raise PermissionError(13, "Permission denied", str(p))
+                return real(p, *a, **k)
+            return f
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "include"
+            (base / "hst").mkdir(parents=True)
+            for n in ("a.h", "hst/b.h"):
+                (base / n).write_bytes(b"x")
+            self.assertEqual([p.name for p, _sha in P.host_files(base)], ["a.h", "b.h"])
+            self.assertFalse(P.is_there(Path(tmp) / "none"))
+            for owner, name, denied, call in ((Path, "read_bytes", "b.h", P.host_files), (os, "scandir", "hst", P.host_files),
+                                              (os, "lstat", "include", P.is_there)):
+                with self.subTest(call=name), patch.object(owner, name, deny(getattr(owner, name), denied)), \
+                        self.assertRaises(P.ProofError) as cm:
+                    call(base)
+                self.assertRegex(str(cm.exception), f"cannot read .*{denied}: Permission denied")
+
+
+class TimeLimitTests(unittest.TestCase):
+    def test_a_call_that_does_not_return_is_stopped_with_its_children(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mark = Path(tmp) / "alive"
+            child = f"import time\nwhile True:\n open({str(mark)!r}, 'a').write('x'); time.sleep(0.05)"
+            parent = f"import subprocess, sys; subprocess.run([sys.executable, '-c', {child!r}])"
+            with self.assertRaises(P.ProofError) as cm:
+                P.run_limited([sys.executable, "-c", parent], "the call", 3)
+            self.assertEqual(cm.exception.code, "wsl-timeout")
+            self.assertRegex(str(cm.exception), "the call did not return within 3s; stopped, and not repeated")
+            time.sleep(0.5)
+            size = mark.stat().st_size
+            self.assertGreater(size, 0)
+            time.sleep(0.5)
+            self.assertEqual(mark.stat().st_size, size)
+
+    def test_a_reading_that_does_not_return_is_not_made_again(self) -> None:
+        with patch.object(P, "live_toolchain", side_effect=P.ProofError("wsl-timeout", "x")) as live:
+            with self.assertRaises(P.ProofError):
+                P.read_toolchain(Path(), {})
+        self.assertEqual(live.call_count, 1)
 
 
 class SymbolAndClosureTests(unittest.TestCase):

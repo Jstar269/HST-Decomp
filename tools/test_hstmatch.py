@@ -60,6 +60,12 @@ def tiny_object(funcs: list[tuple[str, bytes]], extra_in_first: str | None = Non
     return ehdr + body + b"".join(struct.pack("<10I", *s) for s in sections)
 
 
+def include_tree(root: Path) -> None:
+    """A tree has an include/ directory: the compile step copies it into WSL and checks the copy."""
+    (root / "include").mkdir(exist_ok=True)
+    (root / "include" / "t.h").write_text("/* t */\n", encoding="utf-8")
+
+
 class BuildKey(unittest.TestCase):
     """Regression: build products were keyed `<folder>__<stem>`, so try/gen-a1/v0/FUN_x.c and try/gen-a2/v0/FUN_x.c
     shared one directory and each could read the other's text.bin."""
@@ -188,6 +194,7 @@ class CompilePhaseFailure(unittest.TestCase):
             tmp = Path(d)
             src = tmp / "src" / "test.c"
             src.parent.mkdir(parents=True)
+            include_tree(tmp)
             src.write_text("/* HSTMATCH module=EBOOT.BIN start=0x00100000 end=0x00100010 symbol=FUN_00100000 lang=c99 */\nvoid FUN_00100000(void) { syntax_error }\n", encoding="utf-8")
 
             build_root = tmp / "build"
@@ -216,6 +223,7 @@ class CompilePhaseFailure(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
             src = tmp / "test.c"
+            include_tree(tmp)
             src.write_text("/* HSTMATCH module=EBOOT.BIN start=0x00100000 end=0x00100010 symbol=FUN_00100000 lang=c99 */\nint x;\n", encoding="utf-8")
 
             build_root = tmp / "build"                                          # also ROOT/build: ROOT is tmp
@@ -249,6 +257,7 @@ def run_matcher(tmp: Path, obj: bytes, argv_extra: tuple[str, ...] = (), build_n
     .text is CODE at the retail address, and the retail bytes are CODE. Returns (exit code, JSON rows, run_wsl calls)."""
     src = tmp / "src" / "FUN_00100000.c"
     src.parent.mkdir(parents=True, exist_ok=True)
+    include_tree(tmp)
     src.write_text(TARGET_HEADER + "void FUN_00100000(void) {}\n", encoding="utf-8")
     if symbols_txt is not None:
         (tmp / "symbols").mkdir(exist_ok=True)
@@ -407,7 +416,7 @@ class Parallelism(unittest.TestCase):
     def test_default_stays_within_the_cap(self) -> None:
         with tempfile.TemporaryDirectory() as d:
             _rc, _rows, calls = run_matcher(Path(d), tiny_object([("FUN_00100000", CODE)]))
-            self.assertIn("xargs -0 -P 4 ", calls[0][1][0])
+            self.assertIn("xargs -0 -P 4 ", "\n".join(calls[0][1]))
 
     @unittest.skipUnless((M.ROOT / "tools" / "hstlane.py").is_file(), "private lane driver is not in the public export")
     def test_lane_calls_stay_within_the_cap(self) -> None:

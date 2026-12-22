@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.milestone-record.v1",
- "generated": "2026-12-02",
+ "generated": "2026-12-22",
  "milestones": [
   {
    "id": "inventory",
@@ -13,16 +13,16 @@
   {
    "id": "game-code",
    "title": "Game code matched",
-   "progress": 43.001045302340415,
-   "detail": "2,427,108 of 5,644,300 code bytes (118,780 B of Sony code kept out of this repository are not counted)",
+   "progress": 47.41441808550219,
+   "detail": "2,676,212 of 5,644,300 code bytes (118,780 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 42.09055361442398,
-   "detail": "2,427,108 of 5,766,396 code bytes (123,292 B of Sony code kept out of this repository are not counted)",
+   "progress": 46.4104789195886,
+   "detail": "2,676,212 of 5,766,396 code bytes (123,292 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
@@ -62,7 +62,7 @@
    "id": "platform-layer",
    "title": "Platform layer",
    "progress": 3.4615384615384617,
-   "detail": "9 of 260 imported system functions complete in Nakagawa; 248 partial or unreviewed, 2 refused or fake, 1 missing",
+   "detail": "9 of 260 imported system functions complete in Nakagawa; 249 partial or unreviewed, 1 refused or fake, 1 missing",
    "reached": null,
    "regressed": false
   },

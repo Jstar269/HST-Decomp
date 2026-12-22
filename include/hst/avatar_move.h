@@ -9,7 +9,9 @@
 #define AVATAR_SECONDARY_OFFSET 0xe0
 
 typedef struct AvatarMove {
-  char pad000[0x1a0];
+  char pad000[0x100];
+  Float4 unk100;      /* 0x100 direction used in the heading comparison */
+  char pad110[0x90];
   Float4 velocity;    /* 0x1a0 gets the gravity step added, then is clamped */
   Float4 pos;         /* 0x1b0 */
   Float4 prev_pos;    /* 0x1c0 */

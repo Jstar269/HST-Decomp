@@ -547,20 +547,21 @@ class CorrectionTests(unittest.TestCase):
 
 
 class NeverLowerStepTests(unittest.TestCase):
-    """Step 3 reads the published figures and corrections from the public HEAD and the candidate ones from the clean
-    worktree, and its refusal names the entry a correction would need."""
+    """Step 3 reads the published figures and corrections from the public remote's main, fetched when it runs (never
+    from the local public branch), and the candidate ones from the clean worktree, and its refusal names the entry a
+    correction would need."""
 
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         base = Path(self.tmp.name)
-        self.public, self.clean = base / "public", base / "clean"
+        self.public, self.clean, self.origin = base / "public", base / "clean", base / "origin.git"
+        R.git(base, "init", "-q", "--bare", str(self.origin))
         R.git(base, "init", "-q", "-b", "public", str(self.public))
         for key, value in (("user.name", "Test"), ("user.email", "test@example.invalid"), ("commit.gpgsign", "false")):
             R.git(self.public, "config", key, value)
-        self.write(self.public, published())
-        R.git(self.public, "add", "-A")
-        R.git(self.public, "commit", "-q", "-m", "published")
+        R.git(self.public, "remote", "add", "origin", str(self.origin))
+        self.commit_public(published())
 
     @staticmethod
     def write(root: Path, files: dict[str, str | None]) -> None:
@@ -571,12 +572,16 @@ class NeverLowerStepTests(unittest.TestCase):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_text(text, encoding="utf-8")
 
-    def commit_public(self, files: dict[str, str]) -> None:
+    def commit_public(self, files: dict[str, str], push: bool = True) -> None:
+        """Commit `files` on the local public branch and, unless `push` is false, publish it as the remote's main."""
         self.write(self.public, files)
         R.git(self.public, "add", "-A")
         R.git(self.public, "commit", "-q", "-m", "published")
+        if push:
+            R.git(self.public, "push", "-q", "origin", "public:main")
 
-    def step(self, files: dict[str, str | None], date: str | None = None) -> tuple[str | None, str]:
+    def step(self, files: dict[str, str | None], date: str | None = None,
+             first_publish: bool = False) -> tuple[str | None, str]:
         """Step 3 on the clean worktree with `files` written (None deletes). Unless `files` sets it, docs/PROGRESS.md
         lists the record the clean worktree then has, as step 2's hstprogress.py --write leaves it."""
         self.write(self.clean, files)
@@ -585,7 +590,7 @@ class NeverLowerStepTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             try:
-                R.never_lower(self.public, self.clean, date)
+                R.never_lower(self.public, self.clean, date, first_publish)
             except R.Refused as e:
                 return str(e), out.getvalue()
         return None, out.getvalue()
@@ -683,13 +688,51 @@ class NeverLowerStepTests(unittest.TestCase):
         self.assertIn("recorded correction of #7 (approved 2000-01-02 by the maintainer): "
                       f"{MS} psp-rebuild.progress 22.1 to 21.5", out)
         # once published, the entry is part of the baseline and covers nothing more
-        self.write(self.public, {MS: json.dumps(milestones(21.5)), FIX: corrections(fix)})
-        R.git(self.public, "add", "-A")
-        R.git(self.public, "commit", "-q", "-m", "corrected")
+        self.commit_public({MS: json.dumps(milestones(21.5)), FIX: corrections(fix)})
         refused, _ = self.step({MS: json.dumps(milestones(21.0))})
         self.assertIn(f"{MS} psp-rebuild.progress: 21.5 published, now 21", refused or "")
         refused, _ = self.step({MS: json.dumps(milestones(21.5))})
         self.assertIsNone(refused)
+
+    # the baseline is what the public repository serves, not the local public branch: that branch may hold a commit
+    # that was never pushed, or lag behind the remote
+    def test_a_local_public_commit_that_lowers_a_figure_is_not_the_baseline(self) -> None:
+        self.commit_public({MS: json.dumps(milestones(21.5))}, push=False)     # lowered by hand, never pushed
+        refused, _ = self.step(dict(published(), **{MS: json.dumps(milestones(21.5))}))
+        self.assertIn(f"{MS} psp-rebuild.progress: 22.1 published, now 21.5", refused or "")
+
+    def test_a_local_public_branch_behind_the_remote_is_not_the_baseline(self) -> None:
+        self.commit_public({MS: json.dumps(milestones(23.0))})                 # published from elsewhere ...
+        R.git(self.public, "reset", "-q", "--hard", "HEAD~1")                   # ... the local branch is behind
+        R.git(self.public, "update-ref", "refs/remotes/origin/main", "HEAD")    # and so is its last fetch
+        refused, out = self.step(dict(published(), **{MS: json.dumps(milestones(22.5))}))
+        self.assertIn(f"{MS} psp-rebuild.progress: 23 published, now 22.5", refused or "")
+        refused, out = self.step(dict(published(), **{MS: json.dumps(milestones(23.0))}))
+        self.assertIsNone(refused)
+        self.assertIn(R.git(self.origin, "rev-parse", "--short=12", "main").strip(), out)
+
+    def test_an_unreachable_public_remote_refuses(self) -> None:
+        R.git(self.public, "remote", "set-url", "origin", str(self.origin.with_name("gone.git")))
+        refused, _ = self.step(published())
+        self.assertIn("cannot read the public repository's main", refused or "")
+
+    def test_a_public_remote_without_main_refuses_unless_this_is_the_first_publish(self) -> None:
+        # the public main is never deleted: a remote without one is not the public repository
+        R.git(self.origin, "branch", "-m", "main", "other")
+        files = dict(published(), **{MS: json.dumps(milestones(1.0))})
+        refused, _ = self.step(files)
+        self.assertIn("has no main", refused or "")
+        refused, out = self.step(files, first_publish=True)
+        self.assertIsNone(refused)
+        self.assertIn(f"{MS}: never published, no baseline", out)
+
+    def test_an_unreadable_published_commit_refuses(self) -> None:
+        # never read as "no such file", which would mean no baseline
+        with self.assertRaisesRegex(R.Refused, "cannot read"):
+            R.texts_at(self.public, "1" * 40, (MS,))
+        self.assertEqual(R.texts_at(self.public, "HEAD", ("no/such.json",)), {"no/such.json": None})
+        with self.assertRaisesRegex(R.Refused, "is not a file"):
+            R.texts_at(self.public, "HEAD", ("docs",))
 
 
 def fake_reuse(root: Path, body: str) -> Path:
@@ -749,7 +792,7 @@ class ReuseGateTests(unittest.TestCase):
                  "public_worktree": lambda repo: Path("pub"),
                  "push_preparation": lambda repo, m, apply: calls.append("prep") or "0" * 40,
                  "clean_worktree": lambda repo, base, tmp, date: calls.append("clean") or Path("clean"),
-                 "never_lower": lambda public, clean, date: calls.append("guard"),
+                 "never_lower": lambda public, clean, date, first_publish: calls.append("guard"),
                  "sync": lambda public, clean, tmp, m, apply: calls.append("sync") or (Path("synced"), []),
                  "match": lambda tree, sources, parallel: calls.append("match"),
                  "push": lambda public: calls.append("push"),

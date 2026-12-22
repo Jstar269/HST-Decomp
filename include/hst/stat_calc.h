@@ -42,6 +42,7 @@ typedef struct StatRecTable {
     int count;       /* 0x04 */
     int pad08;       /* 0x08 */
     short *index;    /* 0x0c */
+    unsigned int indexSize; /* 0x10 */
 } StatRecTable;
 
 typedef struct LimitTable {

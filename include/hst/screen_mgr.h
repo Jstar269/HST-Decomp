@@ -11,6 +11,7 @@ typedef struct ScreenPage {
 typedef struct PageList {
   char pad0[0x10];
   ScreenPage **pages;           /* 0x10 pages[0] is the page on top */
+  int count;                    /* 0x14 */
 } PageList;
 
 /* Progress bar widget: value range at 0x1c/0x20. */

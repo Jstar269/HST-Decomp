@@ -59,6 +59,8 @@ EXCLUDED_CLASSES = ("sony-prx", "sony-middleware-sgx", "gcc-unattributed")
 PRIVATE_PATHS = ("docs/research/", "docs/LANE-TASK.md", "docs/AGENT-BRIEF.md", "tools/hstauto.sh", "tools/hstsupervise.sh",
                  "tools/hstlane.py", "tools/hstrestart.sh", "tools/hstpushprep.sh",
                  "tools/hstexec.py", "tools/test_hstexec.py", "tools/test_hstlane.py",
+                 # the maintainers' pre-push hook (it names the private backup remote); tools/hstpublic.py install-hook
+                 "tools/hooks/",
                  # the accepted ledger names every proven source, the Sony SDK ones included (tools/hstproof.py)
                  "data/accepted-ledger.jsonl", "data/accepted-journal.jsonl")
 # ---------------------------------------------------------------------------------------------------------------

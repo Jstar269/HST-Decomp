@@ -503,10 +503,11 @@ def step_timeout(jobs: int, parallel: int = 1) -> int:
     return STEP_TIMEOUT_SECONDS * (-(-max(jobs, 1) // max(parallel, 1)) + 1)
 
 
-def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int | None = None) -> None:
+def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int | None = None) -> int:
     # Per-process script names, so independent runs (on different sources) can overlap. `native` is exported
     # as $N for the MWCC command lines. `timeout` (seconds) bounds the step: the Linux side runs it under coreutils
     # `timeout`, which kills the step's whole process group, and wsl.exe must return within a grace period after it.
+    # Returns the script's exit status; a wsl.exe failure raises ToolFailure.
     script = ROOT / "build" / f"{name}.{os.getpid()}.sh"
     prologue = ["#!/bin/sh"] + (["export N=" + native] if native else [])
     script.parent.mkdir(parents=True, exist_ok=True)
@@ -532,7 +533,7 @@ def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int
             if text.strip():
                 sys.stderr.write(text if text.endswith("\n") else text + "\n")
             if not (done.returncode in (-1, 0xFFFFFFFF) or WSL_FAILURE.search(text)):
-                break
+                return done.returncode
             # Only a failure to CONNECT to the WSL service (the script never started: nothing ran, nothing to hide)
             # is waited out, aloud and a few times; any other wsl.exe failure, or the last attempt, stops the run.
             if WSL_NOT_ANSWERING in text and attempt + 1 < WSL_CONNECT_ATTEMPTS:
@@ -544,6 +545,62 @@ def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int
             raise ToolFailure(f"wsl.exe failed during the {name} step (exit {done.returncode}): {text.strip()[:300]}")
     finally:
         script.unlink(missing_ok=True)
+    raise ToolFailure(f"wsl.exe failed during the {name} step")      # not reached: the last attempt raises above
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Every compile reads copies on WSL's own disk. In place, wibo looks each file up in a directory of thousands of sources
+# through the /mnt/c mount: 2 s for a compile that takes 0.02 s (2026-12-22), and an out-of-memory crash under load.
+# A copy is compared with a recorded SHA-256 on the Linux side before any compiler runs: the include/ tree once per batch
+# (the whole file list and every hash, stage_include), each source in its own job (stage_source). The expected hashes
+# are those the caller gives with --expect (tools/hstpromote.py: the ones the proof and the toolchain lock record), else
+# the ones of the files as Windows reads them.
+STAGE_FAILED = 96                       # exit status of a batch whose copy of include/ is not the recorded tree
+NO_TEMP = "compile job: mktemp failed"  # the whole compile.log of a job that never reached a compiler
+NOT_COPIED = "compile job: the source could not be copied into WSL"
+NOT_RECORDED = "compile job: the copy in WSL is not the recorded source"
+STAGE_NAME = re.compile(r"[\w./+-]+")
+
+
+def include_hashes(root: Path) -> dict[str, str]:
+    """{path from the repository root: SHA-256} of every file below include/; an unreadable one raises."""
+    def fail(error: OSError) -> None:
+        raise error
+    return {(Path(d) / n).relative_to(root).as_posix(): hashlib.sha256((Path(d) / n).read_bytes()).hexdigest()
+            for d, _dirs, files in os.walk(root / "include", onerror=fail) for n in files}
+
+
+def stage_include(run: list[str], root: Path, include: dict[str, str], manifest: Path) -> list[str]:
+    """The lines of a batch script: copy include/ to $HSTINC, refuse the batch (STAGE_FAILED) unless its files are exactly
+    those of `include` with those hashes, then run the lines `run` and keep the exit status of the last one."""
+    names = {n.removeprefix("include/"): sha for n, sha in include.items()}
+    bad = [n for n in include if not n.startswith("include/") or not STAGE_NAME.fullmatch(n)]
+    if bad or not include:
+        raise ToolFailure(f"include/ cannot be staged: {bad[:3] or 'no file is recorded'}")
+    manifest.write_text("".join(f"{names[n]}  ./{n}\n" for n in sorted(names)), encoding="ascii", newline="\n")
+    m = shlex.quote(to_wsl(manifest))
+    return ["HSTINC=$(mktemp -d /tmp/hstinc.XXXXXX) || { echo 'include/ was not copied into WSL: mktemp failed'; "
+            f"exit {STAGE_FAILED}; }}",
+            f'stop() {{ echo "include/ in WSL is not the recorded one: $1 (left $HSTINC)"; exit {STAGE_FAILED}; }}',
+            f"cp -r {shlex.quote(to_wsl(root / 'include'))}/. \"$HSTINC/\" || stop 'the copy failed'",
+            f"[ \"$(cd \"$HSTINC\" && find . ! -type d | LC_ALL=C sort)\" = \"$(cut -c67- {m})\" ] || "
+            "stop 'a file is missing or extra'",
+            f"(cd \"$HSTINC\" && sha256sum --strict --status -c {m}) || stop 'a file differs'",
+            "export HSTINC", *run, "s=$?",
+            # only the listed files, by name, then the empty directories
+            f"(cd \"$HSTINC\" && cut -c67- {m} | tr '\\n' '\\0' | xargs -0 rm -f --)",
+            'find "$HSTINC" -depth -type d -exec rmdir {} \\;', "exit $s"]
+
+
+def stage_source(src: Path, sha: str, log: str, tag: str) -> str:
+    """The start of a compile job: copy `src` alone into a directory $t of its own and stop unless the copy has the hash
+    `sha`. `log` is the job's compile.log, quoted; it then holds one of the messages above and nothing else is left."""
+    if not STAGE_NAME.fullmatch(src.name):
+        raise ToolFailure(f"{src.name}: not a name that can be staged")
+    return (f"t=$(mktemp -d /tmp/{tag}.XXXXXX) || {{ echo '{NO_TEMP}' > {log}; exit 1; }}; "
+            f"cp {shlex.quote(to_wsl(src))} $t/ || {{ echo \"{NOT_COPIED} (left $t)\" > {log}; exit 1; }}; "
+            f"(cd $t && echo '{sha}  {src.name}' | sha256sum --strict --status -c) || "
+            f"{{ echo \"{NOT_RECORDED} (left $t)\" > {log}; exit 1; }}; ")
 
 
 def read_log(path: Path, step: str) -> str:
@@ -618,7 +675,10 @@ def main() -> int:
     ap.add_argument("--flags", help="experimental: override the profile flags (results are not profile matches)")
     ap.add_argument("--symbols-extra", type=Path, action="append", default=[],
                     help="extra 'name = 0xaddr;' entries for this run (results are not committed symbols)")
+    ap.add_argument("--expect", type=Path, help="JSON {sources: {path: sha256}, include: {path: sha256}}: compile only "
+                                                "copies with these hashes (default: the files as they are now)")
     args = ap.parse_args()
+    args.expected = json.loads(args.expect.read_text(encoding="utf-8")) if args.expect else None
     if args.parallel < 1:
         ap.error("--parallel must be at least 1")
     EXTRA_SYMBOLS.extend(args.symbols_extra)
@@ -652,6 +712,16 @@ def main() -> int:
     return report(args, flags, summary)
 
 
+def expected_sha(expected: dict | None, p: Path) -> str:
+    """The SHA-256 a staged copy of `p` must have: the caller's record (--expect), else the file as it is now."""
+    if expected is None:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+    name = p.resolve().relative_to(ROOT.resolve()).as_posix()
+    if name not in expected["sources"]:
+        raise SystemExit(f"{name}: --expect records no hash for it")
+    return expected["sources"][name]
+
+
 def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) -> list[dict]:
     """Compile, link and compare one batch of sources; one summary row per source, in the order of `jobs`. `caches`
     keeps the symbol maps and retail modules read for one batch for the run's next ones."""
@@ -671,25 +741,29 @@ def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) 
             gflags = args.flags if args.flags is not None else g["flags"]
             lang = "-x c++" if h["lang"] == "c++" else "-x c"
             bprefix = f"-B {g['B']} " if g["B"] else ""
-            # the i386 compiler cannot stat files on /mnt/c (64-bit inode numbers: EOVERFLOW), so it
-            # compiles a copy in a native temporary directory
-            cmds.append(f"t=$(mktemp -d /tmp/hstgcc.XXXXXX) && cp {shlex.quote(to_wsl(p))} $t/ && cd $t && "
-                        f"{g['driver']} {bprefix}-c {gflags} {lang} {extra} -o obj.o {shlex.quote(p.name)} "
-                        f"> log 2>&1; cp log {log}; [ -f obj.o ] && cp obj.o {obj}; cd / && rm -rf $t")
-            continue
-        if cc != "mwcc219":
+            compiler = f"{g['driver']} {bprefix}-c {gflags} {lang}"
+        elif cc != "mwcc219":
             raise SystemExit(f"{p}: unknown compiler profile cc={cc}")
-        native = native_dir()
-        cmds.append(f"cd {shlex.quote(to_wsl(p.parent))} && MWCIncludes={shlex.quote(to_wsl(ROOT / 'include'))} "
-                    f"$N/wibo $N/builds/{PROFILE['build']}/mwccpsp.exe {flags} -lang {shlex.quote(h['lang'])} {extra} "
-                    f"-o {obj} {shlex.quote(p.name)} > {log} 2>&1")
+        else:
+            native = native_dir()
+            compiler = (f"MWCIncludes=$HSTINC $N/wibo $N/builds/{PROFILE['build']}/mwccpsp.exe {flags} "
+                        f"-lang {shlex.quote(h['lang'])}")
+        cmds.append(f"{stage_source(p, expected_sha(getattr(args, 'expected', None), p), log, 'hstmatch')}cd $t && "
+                        f"{compiler} {extra} -o obj.o {shlex.quote(p.name)} "
+                        f"> log 2>&1; cp log {log}; [ -f obj.o ] && cp obj.o {obj}; cd / && rm -rf $t")
     jobfile = ROOT / "build" / f"compile.{os.getpid()}.jobs"
+    manifest = jobfile.with_suffix(".include")
     jobfile.write_text("\n".join(cmds) + "\n", encoding="utf-8", newline="\n")
     try:
-        run_wsl([f"tr '\\n' '\\0' < {shlex.quote(to_wsl(jobfile))} | xargs -0 -P {args.parallel} -n 1 sh -c"], "compile", native,
-                timeout=step_timeout(len(cmds), args.parallel))
+        run = [f"tr '\\n' '\\0' < {shlex.quote(to_wsl(jobfile))} | xargs -0 -P {args.parallel} -n 1 sh -c"]
+        if native:      # GCC sources have no include path: none of ours reaches them
+            expected = getattr(args, "expected", None)
+            run = stage_include(run, ROOT, expected["include"] if expected else include_hashes(ROOT), manifest)
+        if run_wsl(run, "compile", native, timeout=step_timeout(len(cmds), args.parallel)) == STAGE_FAILED:
+            raise ToolFailure("include/ in WSL is not the recorded tree (see above): nothing was compiled")
     finally:
         jobfile.unlink(missing_ok=True)
+        manifest.unlink(missing_ok=True)
     # 2. link each object at its retail address with only the symbols it needs
     symcache: dict[str, dict[str, int]] = caches.setdefault("symbols", {})
     committed_cache: dict[str, dict[str, int]] = caches.setdefault("committed", {})   # symbols/<module>.txt alone (no --symbols-extra)

@@ -10,6 +10,7 @@ struct Widget {
 struct Vec {
     int *data;
     unsigned int size;
+    int &operator[](unsigned int i) { return data[i]; }
 };
 
 struct Holder1 {
@@ -21,6 +22,11 @@ struct Holder2 {
     char pad[0x360];
     int *data;
 };
+
+static inline int get_value(int **data, unsigned int index)
+{
+    return (*data)[index];
+}
 
 #pragma opt_strength_reduction off
 extern "C" {
@@ -43,8 +49,9 @@ void FUN_001ac970(int *param_1)
   int off;
   int *p;
   int *piVar4;
-  int *q;
+  int *color_slot;
   int k;
+  int *widget_cursor;
   int *wb;
 
   FUN_0010b6d4(param_1[0x245], 0, 5);
@@ -56,30 +63,30 @@ void FUN_001ac970(int *param_1)
     off = 0;
     p = param_1;
     do {
-      if ((*vB)[i] != 6) {
+      if (get_value(vB, i) != 6) {
         piVar4 = (int *)((char *)param_1 + (off + 0x78)) + 9;
-        q = p + 9;
-        if (vA->data[i] != 0) {
+        color_slot = p + 9;
+        if ((*vA)[i] != 0) {
           FUN_000ffb3c(*piVar4, 1);
-          *(int *)*q = 0x80808080;
+          *(int *)*color_slot = 0x80808080;
         }
         else {
           FUN_000ffb3c(*piVar4, 0);
-          *(int *)*q = q[4];
+          *(int *)*color_slot = color_slot[4];
         }
-        if ((*vB)[i] == 5) {
+        if (get_value(vB, i) == 5) {
           k = 7;
-          q = param_1 + 0x15;
+          widget_cursor = param_1 + 0x15;
           do {
-            wb = (int *)((char *)q + 2156);
-            if (vA->data[i] != 0) {
+            wb = (int *)((char *)widget_cursor + 2156);
+            if ((*vA)[i] != 0) {
               ((Widget *)wb[1])->Set(param_1[0x246]);
             }
             else {
               ((Widget *)wb[1])->Set(param_1[0x247]);
             }
             k++;
-            q += 3;
+            widget_cursor += 3;
           } while (k <= 12);
         }
       }
@@ -103,3 +110,8 @@ void FUN_001ac970(int *param_1)
 // address `(char*)q + 2156` read once per inner pass. Ruled out for the s1/s2 swap: 8 declaration orders of the pointer locals, an explicit `ofs = i*4`
 // local in 6 positions (vA/ofs swap instead), removing the q local (86 differ), merging q with the inner-loop pointer.
 // near miss from lane sx1 (unreviewed)
+// 2026-12-05: splitting q into distinct color_slot and widget_cursor locals gives 123/123, 7 differ.
+// Declaring k before widget_cursor in this candidate is byte-exact, but it still contains raw offset
+// casts and cannot be installed. Typed holder/record reconstruction remains 120/123, 104 differ.
+// Also ruled out: Vec::operator[] and an inline get_value accessor do not affect the baseline.
+// improved by lane terraflex-20261205 (unreviewed): 12 -> 0 differing words

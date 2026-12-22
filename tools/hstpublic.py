@@ -3,6 +3,8 @@
 
     python tools/hstpublic.py sync --worktree <public worktree> -m <commit message>
     python tools/hstpublic.py check <commit>          # used by the pre-push hook
+    python tools/hstpublic.py check-figures <commit> --replaces <sha> --remote <url>   # the hook, for a push to main
+    python tools/hstpublic.py install-hook            # install tools/hooks/pre-push
 
 The maintainer's own repository has two branches. The local-only `full` branch tracks everything, including the
 Sony SDK reconstructions that tools/hstpublish.py leaves out (EXCLUDED_CLASSES). The `public` branch, checked out
@@ -19,13 +21,22 @@ tree, so they would be published without a commit).
 list, or lists with an excluded class, a commit that holds a maintainer-only file (tools/hstpublish.py PRIVATE_PATHS:
 the accepted ledger, the lane brief and scripts; `sync` stages the whole worktree, untracked files included), and a
 commit any of whose files, or whose message, holds private content (tools/hstpublish.py PRIVATE_PATH and
-PRIVATE_TOKEN). The pre-push hook runs it on every pushed commit and refuses
-any ref other than `public`.
+PRIVATE_TOKEN). The pre-push hook runs it on every pushed commit and refuses any ref other than `public`.
+
+`check-figures <commit> --replaces <sha> --remote <url>` is the never-lower guard of tools/hstrelease.py step 3 for a
+push that moves the public main to <commit>, against the main it replaces (<sha>, as the remote advertised it to the
+hook; all zeros refuses unless HST_FIRST_PUBLISH=1), so a hand `sync` and push, or a fast-forward to a commit another
+branch of the remote holds, is held to the same figures as tools/hstrelease.py. The pre-push hook runs it once per push
+to main.
+
+`install-hook` installs the versioned hook (tools/hooks/pre-push, maintainer-only) in the shared .git/hooks.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -105,6 +116,71 @@ def commit_blobs(commit: str):
     yield "commit message", git(ROOT, "log", "-1", "--format=%B", commit, text=False)
 
 
+ZERO = "0" * 40
+
+
+def check_figures(commit: str, replaces: str, remote: str, first_publish: bool = False) -> list[str]:
+    """The never-lower guard of tools/hstrelease.py step 3 (check() and note_problems()) for a push that moves the
+    public repository's main to `commit`: every reason to refuse ([] when none). The pre-push hook runs it once per
+    push to main, on the pushed tip itself, because what main serves afterwards is that tip, whatever commits other
+    branches of the remote already hold. The baseline is `replaces`, the main the push replaces as the remote pushed to
+    (`remote`, a name or URL) advertised it to the hook; its commit is fetched from that remote when it is not here.
+    A main that does not exist there (`replaces` all zeros) refuses unless `first_publish`; then nothing is published
+    and every figure passes."""
+    import hstrelease
+    if replaces == ZERO:
+        if not first_publish:
+            return [f"{remote} has no main: it is not the public repository (whose main is never deleted); for the "
+                    "first publish set HST_FIRST_PUBLISH=1"]
+        base = None
+    else:
+        have = subprocess.run(["git", "cat-file", "-e", f"{replaces}^{{commit}}"], cwd=ROOT, capture_output=True)
+        if have.returncode:
+            env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+            got = subprocess.run(["git", "fetch", "-q", "--no-tags", remote, "refs/heads/main"], cwd=ROOT,
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+            have = subprocess.run(["git", "cat-file", "-e", f"{replaces}^{{commit}}"], cwd=ROOT, capture_output=True)
+            if have.returncode:
+                return [f"cannot read the main {replaces[:12]} of {remote} that the push replaces (the baseline of "
+                        f"the never-lower guard): {got.stderr.strip() or 'not fetched'}"]
+        base = replaces
+    guarded = (*hstrelease.FIGURE_FILES, hstrelease.CORRECTIONS, hstrelease.NOTE)
+    try:
+        published = hstrelease.texts_at(ROOT, base, (*hstrelease.FIGURE_FILES, hstrelease.CORRECTIONS))
+        candidate = {k: v for k, v in hstrelease.texts_at(ROOT, commit, guarded).items() if v is not None}
+    except hstrelease.Refused as e:
+        return [str(e)]
+    problems = hstrelease.check(published, candidate)[0] + hstrelease.note_problems(candidate)
+    where = f"{remote} main {base[:12]}" if base else "nothing published yet"
+    return [f"never-lower guard (against {where}): {p}" for p in problems]
+
+
+HOOK = Path(__file__).resolve().parent / "hooks" / "pre-push"
+
+
+def install_hook() -> int:
+    """Copy the versioned pre-push hook (tools/hooks/pre-push) into this repository's shared hooks directory, keeping a
+    different hook that is there as pre-push.bak-<date>[-n]."""
+    hooks = Path(git(ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()) / "hooks"
+    hooks.mkdir(exist_ok=True)
+    dest, want = hooks / "pre-push", HOOK.read_bytes()
+    if dest.exists() and dest.read_bytes() == want:
+        print(f"{dest} is already the versioned hook")
+        return 0
+    if dest.exists():
+        stem, n = f"pre-push.bak-{datetime.date.today():%Y%m%d}", 1
+        backup = hooks / stem
+        while backup.exists():
+            n += 1
+            backup = hooks / f"{stem}-{n}"
+        shutil.copy2(dest, backup)
+        print(f"kept the hook that was installed as {backup}")
+    dest.write_bytes(want)
+    dest.chmod(0o755)
+    print(f"installed {HOOK} as {dest}")
+    return 0
+
+
 def check_tree(worktree: Path | None, commit: str | None) -> int:
     """0 when every source in the tree is listed in its ORIGINS.json with a publishable class and no file (nor the
     commit's message) holds private content (hstpublish.private_content: a local path, a home directory, a token)."""
@@ -141,9 +217,23 @@ def main() -> int:
     s.add_argument("-m", "--message", required=True)
     c = sub.add_parser("check")
     c.add_argument("commit")
+    f = sub.add_parser("check-figures", help="the never-lower guard for a push of COMMIT to the public main")
+    f.add_argument("commit")
+    f.add_argument("--replaces", required=True, help="the main the push replaces (all zeros: none)")
+    f.add_argument("--remote", required=True, help="the remote pushed to (a name or URL)")
+    sub.add_parser("install-hook", help="install tools/hooks/pre-push in this repository's hooks directory")
     args = ap.parse_args()
     if args.cmd == "sync":
         return sync(args.worktree.resolve(), args.message)
+    if args.cmd == "install-hook":
+        return install_hook()
+    if args.cmd == "check-figures":
+        bad = check_figures(args.commit, args.replaces, args.remote, os.environ.get("HST_FIRST_PUBLISH") == "1")
+        for b in bad[:20]:
+            print(f"REFUSED {b}", file=sys.stderr)
+        if bad:
+            print(f"REFUSED: {len(bad)} figure problem(s)", file=sys.stderr)
+        return 1 if bad else 0
     return check_tree(None, args.commit)
 
 

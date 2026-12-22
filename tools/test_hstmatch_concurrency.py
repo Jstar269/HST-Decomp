@@ -27,6 +27,12 @@ import hstmatch as M  # noqa: E402
 HEADER = "/* HSTMATCH module=EBOOT.BIN start=0x00100000 end=0x00100010 symbol=FUN_00100000 lang=c99 */\nint x;\n"
 
 
+def include_tree(root: Path) -> None:
+    """A tree has an include/ directory: the compile step copies it into WSL and checks the copy."""
+    (root / "include").mkdir(exist_ok=True)
+    (root / "include" / "t.h").write_text("/* t */\n", encoding="utf-8")
+
+
 class BuildDirLocks(unittest.TestCase):
     def test_a_second_process_cannot_take_a_held_key_and_gets_it_after_the_release(self) -> None:
         with tempfile.TemporaryDirectory() as d:
@@ -56,6 +62,7 @@ class OverlappingRuns(unittest.TestCase):
             tmp = Path(d)
             src = tmp / "src" / "t.c"
             src.parent.mkdir(parents=True)
+            include_tree(tmp)
             src.write_text(HEADER, encoding="utf-8")
             build_root = tmp / "build"
 
@@ -154,6 +161,7 @@ class OpenFileLimit(unittest.TestCase):
             for i in range(SOURCES):
                 src = tmp / "src" / f"FUN_{i:05d}.c"
                 src.parent.mkdir(parents=True, exist_ok=True)
+                include_tree(tmp)
                 src.write_text(HEADER, encoding="utf-8")
                 sources.append(src)
             locks = build_root / ".locks" / "EBOOT.BIN"
@@ -207,6 +215,7 @@ class MachineFailures(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
             src = tmp / "t.c"
+            include_tree(tmp)
             src.write_text(HEADER, encoding="utf-8")
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(tmp / "build"), "HST_MWCC_NATIVE": "/fake/native"}), \
                  patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", side_effect=fake_run_wsl), \

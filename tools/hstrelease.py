@@ -18,7 +18,9 @@ Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1
     compliance: `hstreuse.py check` there must be COMPLIANT (any PROBLEM line, a non-zero exit or a missing verdict
     refuses), so nothing is synced or committed on the public branch from a commit that is not.
  3. Never-lower guard: every figure of progress.json, docs/milestones.json and docs/objdiff-report.json is compared
-    with the last published one (HEAD of the public worktree); a figure that goes down or becomes null refuses, unless
+    with the last published one (the public repository's main, fetched from origin when the step runs; never the
+    public worktree's HEAD, which may hold an unpushed commit or lag behind, and a remote that cannot be read
+    refuses); a figure that goes down or becomes null refuses, unless
     a recorded correction covers it. A correction is an entry of data/figure-corrections.json (CORRECTIONS) that the
     published copy of that file does not have yet: it names the pull request (of the public repository or of the
     maintainers'), the reason, who approved it and when,
@@ -584,13 +586,72 @@ def reuse_check(tree: Path, what: str) -> None:
     print(f"licence compliance: {what} is COMPLIANT")
 
 
-def never_lower(public: Path, clean: Path, date: str | None = None) -> None:
-    """Step 3. `date`: the publish date (--date); a new correction approved after it, or after today, refuses."""
-    published = {}
-    for name in (*FIGURE_FILES, CORRECTIONS):
-        r = subprocess.run(["git", "show", f"HEAD:{name}"], cwd=public, capture_output=True, text=True,
+PUBLIC_REMOTE = "origin"       # the public repository (step 6 pushes `public` to its main)
+
+
+def remote_main(repo: Path, remote: str = PUBLIC_REMOTE, first_publish: bool = False) -> str | None:
+    """The commit the public repository's main is now, fetched from `remote` into refs/remotes/<remote>/main: the
+    baseline of the never-lower guard. Never the local public branch (it may hold a commit that was never pushed, or
+    lag behind the remote) and never a remote-tracking ref an earlier fetch left (the remote may have moved since: a
+    pull request merged there, a push from another clone). A remote that cannot be read refuses: the guard never runs
+    without its baseline. A remote with no main refuses too (the public main exists and cannot be deleted, so a missing
+    one means `remote` is not the public repository), unless `first_publish` says this is the first publish; then the
+    result is None (nothing published)."""
+    ref = f"refs/remotes/{remote}/main"
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")       # a remote that asks for a password is unreadable here
+    r = subprocess.run(["git", "ls-remote", remote, "refs/heads/main"], cwd=repo, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", env=env)
+    if r.returncode:
+        raise Refused(f"cannot read the public repository's main from the remote {remote!r} (the never-lower guard "
+                      f"compares with it):\n{r.stderr.strip()}")
+    if not r.stdout.strip():
+        if first_publish:
+            return None
+        raise Refused(f"the remote {remote!r} has no main: it is not the public repository (whose main is never "
+                      "deleted), or this is the first publish (--first-publish)")
+    r = subprocess.run(["git", "fetch", "-q", "--no-tags", remote, f"+refs/heads/main:{ref}"], cwd=repo,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    if r.returncode:
+        raise Refused(f"cannot read the public repository's main from the remote {remote!r} (the never-lower guard "
+                      f"compares with it):\n{r.stderr.strip()}")
+    return git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}").strip()
+
+
+def texts_at(repo: Path, commit: str | None, names) -> dict[str, str | None]:
+    """{name: the file's text in `commit`, None when the commit has no such path (or there is no commit)}. Fails
+    closed: an unreadable commit or object, or a path that is not a file there (a directory, a submodule), raises
+    Refused, never None, since None on the published side means no baseline."""
+    out: dict[str, str | None] = {}
+    for name in names:
+        if not commit:
+            out[name] = None
+            continue
+        r = subprocess.run(["git", "ls-tree", "-z", commit, "--", name], cwd=repo, capture_output=True)
+        if r.returncode:
+            raise Refused(f"cannot read {name} in {commit}:\n{r.stderr.decode('utf-8', 'replace').strip()}")
+        entries = [e for e in r.stdout.split(b"\0") if e]
+        if not entries:
+            out[name] = None
+            continue
+        meta, path = entries[0].split(b"\t", 1)
+        mode, kind, sha = meta.decode().split()
+        if kind != "blob" or len(entries) != 1 or path.decode("utf-8", "replace") != name:
+            raise Refused(f"{name} in {commit} is not a file ({mode} {kind})")
+        r = subprocess.run(["git", "cat-file", "blob", sha], cwd=repo, capture_output=True, text=True,
                            encoding="utf-8")
-        published[name] = r.stdout if r.returncode == 0 else None
+        if r.returncode:
+            raise Refused(f"cannot read {name} in {commit}:\n{r.stderr.strip()}")
+        out[name] = r.stdout
+    return out
+
+
+def never_lower(public: Path, clean: Path, date: str | None = None, first_publish: bool = False) -> None:
+    """Step 3. `date`: the publish date (--date); a new correction approved after it, or after today, refuses. The
+    published figures and corrections are those of the public repository's main as the remote serves it now
+    (remote_main), not those of the public worktree's HEAD; `first_publish` (--first-publish) lets a remote with no
+    main stand for nothing published."""
+    base = remote_main(public, first_publish=first_publish)
+    published = texts_at(public, base, (*FIGURE_FILES, CORRECTIONS))
     candidate = {name: (clean / name).read_text(encoding="utf-8") for name in (*FIGURE_FILES, CORRECTIONS, NOTE)
                  if (clean / name).exists()}
     for name in FIGURE_FILES:
@@ -615,7 +676,7 @@ def never_lower(public: Path, clean: Path, date: str | None = None) -> None:
         print(f"recorded correction of #{e['pr']} (approved {e['approved_on']} by {e['approved_by']}): "
               + "; ".join(f"{f['file']} {f['figure']} {f['old']!r} to {f['new']!r}" for f in e["figures"]))
     print(f"no figure of {', '.join(FIGURE_FILES)} is lower than the published one "
-          f"({git(public, 'rev-parse', '--short', 'HEAD').strip()})"
+          f"({PUBLIC_REMOTE} main {base[:12] if base else 'not published yet'})"
           + (f" except the {sum(len(e['figures']) for e in applied)} recorded in {CORRECTIONS}" if applied else ""))
 
 
@@ -739,6 +800,8 @@ def main() -> int:
     ap.add_argument("-m", "--message", help="commit message for full and the public branch (needed with --apply/--push)")
     ap.add_argument("--public", type=Path, help="the public worktree (default: the worktree with `public` checked out)")
     ap.add_argument("--date", default=datetime.date.today().isoformat(), help="date of the figures (default today)")
+    ap.add_argument("--first-publish", action="store_true",
+                    help="step 3: the public remote has no main yet (refused otherwise: nothing to compare with)")
     ap.add_argument("--parallel", type=int, default=12, help="hstmatch.py concurrency")
     ap.add_argument("--keep", action="store_true", help="keep the temporary worktrees for inspection")
     args = ap.parse_args()
@@ -764,7 +827,7 @@ def main() -> int:
         clean = clean_worktree(repo, base, tmp, args.date)
         reuse_check(clean, "the clean worktree")
         step(3, "never-lower guard against the published figures and the recorded corrections")
-        never_lower(public, clean, args.date)
+        never_lower(public, clean, args.date, args.first_publish)
         step(4, "sync the public tree, check its licence compliance and match its new sources")
         figures = commit_regenerated(clean) if apply else []
         tree, sources = sync(public, clean, tmp, args.message, apply)

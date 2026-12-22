@@ -437,3 +437,6 @@ __as__10S_002831c0FRC10S_002831c0 = 0x002831c0;   # src/eboot/player_sync_002838
 __vt__10C_0024b5a0 = 0x00309910;   # src/eboot/gimmick_ctor_0024b5a0.cpp (agent) [lane w4f2] [lane w4f2]
 __ct__10B_00056b98Fv = 0x00056b98;   # src/eboot/gimmick_ctor_0024b5a0.cpp (agent) [lane w4f2] [lane w4f2]
 __vt__10C_0021bb04 = 0x00309784;   # src/eboot/lobby_pane_ctor_0021bb04.cpp (agent) [lane w4f2] [lane w4f2]
+__vt__16ChildEventRecord = 0x003073cc;   # src/eboot/add_child_000bc13c.cpp (agent)
+__ct__Q23std12out_of_rangeFPCc = 0x00003c1c;
+__dt__Q23std12out_of_rangeFv = 0x00003bc0;

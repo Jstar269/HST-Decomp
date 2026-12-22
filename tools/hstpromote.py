@@ -18,6 +18,11 @@ of an earlier build can be read):
   1. pre-checks: a regular .c/.cpp file under src/; a header the matcher parses; no `extra=`; a compiler profile the
      toolchain lock records; a module the target lock records; a range that starts on a function start and ends on a
      function end of the locked inventory (no partial-function claim); the hstgate check passes.
+     What is compiled is what is proved: in steps 2 and 3 every compiler reads copies on WSL's own disk, and a copy is
+     compared on the Linux side, before the compiler runs, with the SHA-256 the proof records (the source) or the
+     toolchain lock records (the whole file list of include/, once per batch). The two steps make their own copies.
+     A source copy that differs refuses the source, a copy of include/ that differs or is not complete the whole run.
+     A source that would read a header outside include/ is refused: only include/ is copied.
   2. tools/hstmatch.py on the candidates (HSTMATCH_BUILD_ROOT=<run>/match; its EXACT semantics are unchanged).
   3. this tool's own compile of every candidate, from the profile the toolchain lock records: the object must be
      byte-identical to the matcher's (both compilers are deterministic), so the matcher cannot substitute an object.
@@ -35,6 +40,31 @@ of an earlier build can be read):
      one-function source, so each byte still has one owner.
   5. the source is unchanged since the run started.
 A source that passes all of it gets a proof; any failure is a refusal that names the reason.
+
+REPEATS inside one run, all recorded in the proofs. Nothing else is ever repeated: not a mismatch, a compiler or link
+error (with or without an object), or a call that did not return in time (the run then ends with a refusal).
+  * A COMPILER CRASH (its log shows a signal or out of memory; in step 3 its exit status is not 0 as well): the source is
+    compiled once more, at most CRASH_RETRIES = 1 time per source and run, steps 2 and 3 together. A crash says nothing
+    about the match, whether or not the compiler had written an object: such an object is never compared or used. The
+    proof records the crash and the object's hash (`crash_retries`). A source whose last attempt crashed is refused.
+  * A WSL OUTAGE: wsl.exe itself failed before the call could say anything about a source. The call is repeated, at most
+    WSL_RETRIES = 2 times (`wsl_retries`). That is:
+      - a matcher call: hstmatch.py wrote no result file and stopped with its TOOL_FAILED status because wsl.exe failed,
+        and by every source's own files (matcher_state) its compiles had either not started, or had all left an object
+        with no error or crash in any log and nothing in any link log;
+      - this tool's own compile batch: wsl.exe failed and no job left anything (a job's first act is to write "started"
+        into its status file, and the compiler runs only after that write succeeded);
+      - one source of that batch whose job could not copy the source into WSL: its log is exactly the job's own message,
+        and there is nothing else. The temporary folder such a job leaves in WSL is listed, not deleted.
+    Before each repeat: a wait, a small wsl.exe call that succeeds, and a second look at the dropped attempt.
+The two may meet: the call of a crash retry may be repeated after an outage. A crash seen in a dropped attempt is a
+result, so that attempt is not repeated. Every repeat, of either kind, has a directory of its own, so nothing of an
+earlier attempt can be read as its result, and the dropped attempts are looked at once more when the run ends: if one
+left anything since, its sources are refused. When the repeats are used up the sources are refused.
+The toolchain is hashed through WSL as well (hstproof.read_toolchain): a reading that is not the locked core is made
+again, and a difference is believed only when two readings in a row agree on it; it is then drift, and refused outside a
+migration. When a reading was wrong, all of them are recorded in `toolchain_readings` of the proofs of the run and of
+its journal event.
 
 PROMOTE. Preflight (any failure refuses everything): the target lock matches the live target, the toolchain lock the
 live toolchain, the ledger and journal load and validate, every proof is bound to the locked digests. Candidates:
@@ -72,11 +102,13 @@ import bisect
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -88,7 +120,28 @@ import hstproof as P  # noqa: E402
 from hstproof import ProofError, hx, unhx  # noqa: E402
 
 ROOT = P.ROOT
+CRASHED = "COMPILE_CRASHED"   # hstmatch.py: the compiler died (signal, out of memory) and wrote no object
+OWN_STATUS = "compile.status"   # the exit status of one job of the promoter's own compile
 CHUNK = 300             # sources per hstmatch.py call (keeps the command line short)
+CRASH_RETRIES = 1       # per source and run (module docstring, REPEATS)
+WSL_RETRIES = 2         # per call
+WSL_RETRY_WAITS = (15, 60)     # seconds before each repeat
+WSL_CALL_FAILED = (-1, 0xFFFFFFFF)                      # wsl.exe's own exit status when it could not run the command
+WSL_ERROR = re.compile(r"Wsl/[A-Za-z]+(?:/[A-Za-z0-9_]+)+|The Windows Subsystem for Linux instance has terminated")
+WSL_PROBE_LIMIT = 60                                    # seconds for the small call before a repeat
+MATCHER_TOOL_FAILED = 3        # tools/hstmatch.py: no source was measured
+MATCHER_WSL_LINE = re.compile(r"^TOOL_FAILED: wsl\.exe failed during the (\w+) step", re.M)
+MATCHER_TIMEOUT_LINE = re.compile(r"^TOOL_FAILED: (the \w+ step did not finish within .*)", re.M)
+MATCHER_LIMIT = (1200, 12)     # seconds for one hstmatch.py call: at least, and per source (measured: 0.6 to 1.8)
+XARGS_JOB_FAILED = 123         # xargs ran every job and one of them failed; make_proof judges each source
+OWN_STALL = 900                # seconds without a finished job after which the own compile is taken to hang
+OWN_POLL = 5
+MATCHER_STAGE_LINE = re.compile(r"^TOOL_FAILED: (include/ .*)", re.M)
+NOT_STAGED = re.compile(rf"{M.NO_TEMP}|{M.NOT_COPIED} \(left /tmp/hstproof\.\w+\)")   # a job that may be repeated
+JOB_MESSAGE = re.compile(r"compile job: .*?(?:\(left (/tmp/hstproof\.\w+)\))?\s*")   # any job that reached no compiler
+# words of a compile log that name an error or a crash (a successful compile leaves warnings at most)
+TROUBLE = re.compile(M.COMPILER_CRASH.pattern + r"|\b(?:error|errors|fatal|killed|aborted|terminated|undefined)\b"
+                     r"|out of memory|cannot allocate|compile job:", re.I)
 PLACED = ("rodata", "data", "sdata")
 PLACEHOLDER = "/* not referenced by the compared function */"
 
@@ -133,6 +186,11 @@ class PromoteLock:
         shutil.rmtree(self.path, ignore_errors=True)
 
 
+def with_readings(event: dict, readings: list[dict]) -> dict:
+    """A journal event with the toolchain readings, when one of them was wrong."""
+    return {**event, "toolchain_readings": readings} if readings else event
+
+
 class Context:
     """The locks, verified against the live target and toolchain, and the ledger, validated and bound."""
 
@@ -144,14 +202,17 @@ class Context:
         self.target = P.load_target_manifest(self.target_path)
         self.live_target = P.verify_target(self.target, P.live_target(root))
         self.tool = P.load_toolchain_manifest(self.toolchain_path)
+        self.readings: list[dict] = []       # all of them, when one was wrong (hstproof.read_toolchain)
         if check_toolchain:
-            P.verify_toolchain(self.tool, P.live_toolchain(root))
+            live, self.readings = P.read_toolchain(root, self.tool["core"])
+            P.verify_toolchain(self.tool, live)
         self.ledger = P.load_ledger(self.ledger_path, self.journal_path, required=need_ledger)
         if self.ledger is not None:
             P.check_binding(self.ledger, self.tool["core_digest"], self.target["target_digest"])
         self.inventories = {m["name"]: P.inventory(m["name"], self.target) for m in self.target["modules"]}
 
     def write(self, proofs: list[dict], event: dict) -> dict:
+        event = with_readings(event, self.readings)
         return P.write_ledger(proofs, event, self.tool["core_digest"], self.target["target_digest"], self.ledger_path,
                               self.journal_path, self.root)
 
@@ -171,14 +232,48 @@ def candidates_for(rels, tree: dict[str, Path]) -> list[Candidate]:
     return [Candidate(tree[r], r) for r in sorted(rels) if r in tree]
 
 
+def wsl_text(r: subprocess.CompletedProcess) -> str:
+    """What a wsl.exe call printed. wsl.exe's own errors are UTF-16 text on standard output, a script's are UTF-8."""
+    parts = []
+    for raw in (r.stderr or b"", r.stdout or b""):
+        parts.append(raw.decode("utf-16-le" if b"\0" in raw[:8] else "utf-8", errors="replace").strip())
+    return "\n".join(x for x in parts if x)
+
+
+def wsl_error(r: subprocess.CompletedProcess) -> str:
+    m = WSL_ERROR.search(wsl_text(r))
+    return m.group(0) if m else f"wsl.exe exit {r.returncode}"
+
+
+def untouched(dirs: list[Path]) -> bool:
+    """No job of a batch left anything in its directory."""
+    return not any(any(d.iterdir()) for d in dirs)
+
+
+def not_staged(d: Path) -> re.Match | None:
+    """The job of `d` ended before it reached the compiler, because its source could not be copied into WSL."""
+    log = d / "compile.log"
+    if [p.name for p in d.iterdir()] != [log.name]:
+        return None
+    return NOT_STAGED.fullmatch(log.read_text(encoding="utf-8", errors="replace").strip())
+
+
 class Run:
     def __init__(self, root: Path, profiles: dict, toolchain_digest: str, target: dict, inventories: dict,
-                 parallel: int, keep: bool = False):
+                 parallel: int, keep: bool = False, readings: list[dict] | None = None, *, include: dict[str, str]):
+        self.include = include      # the toolchain core's include/ (path -> SHA-256): the only headers a compiler may read
         self.root, self.profiles, self.toolchain_digest = root, profiles, toolchain_digest
         self.target, self.inventories, self.parallel, self.keep = target, inventories, parallel, keep
         self.id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + os.urandom(3).hex()
         self.dir = root / "build" / "proof" / self.id
         self.dir.mkdir(parents=True)          # FileExistsError if it existed: a run directory is never reused
+        self.readings = readings or []
+        self.crash_retries: dict[str, list[dict]] = {}  # source -> the compiler crash that was retried
+        self.wsl_retries: dict[str, list[dict]] = {}    # source -> the repeats after an outage that covered it
+        self.match_root: dict[str, Path] = {}           # source -> the build root of the matcher call that counts
+        # the dropped attempts: (step, sources, a check that nothing more came of the attempt)
+        self.dropped: list[tuple[str, list[Candidate], Callable[[], bool]]] = []
+        self.left_in_wsl: list[str] = []                # temporary folders of jobs that could not copy their source
         self.started = time.time()
         self.modules = {m["name"] for m in target["modules"]}
 
@@ -224,43 +319,247 @@ class Run:
         c.header = h
 
     def build_dir(self, c: Candidate) -> Path:
-        return self.dir / "match" / c.header["module"] / M.build_key(c.path)
+        return self.match_root.get(c.rel, self.dir / "match") / c.header["module"] / M.build_key(c.path)
+
+    # -- repeats (module docstring, REPEATS)
+    def record_crash(self, c: Candidate, stage: str, log: str, obj: Path) -> None:
+        """Remember a compiler crash that is about to be retried; the proof records it. Only the words that identify
+        the crash and the hashes of the log and of an object it left are kept, so no local path reaches the ledger."""
+        m = M.COMPILER_CRASH.search(log)
+        self.crash_retries.setdefault(c.rel, []).append(
+            {"stage": stage, "status": CRASHED, "reason": m.group(0) if m else "", "log_sha256": P.sha256(log.encode("utf-8")),
+             "object_sha256": P.file_sha256(obj) if obj.is_file() else None})
+        say(f"  compiler crash, retried once ({stage}): {c.rel}")
+
+    def may_retry_crash(self, c: Candidate) -> bool:
+        return len(self.crash_retries.get(c.rel, [])) < CRASH_RETRIES
+
+    def wsl_answers_again(self, step: str, attempt: int, error: str) -> bool:
+        """Before repeat `attempt` (1 to WSL_RETRIES) of `step`: wait, then make one small wsl.exe call."""
+        wait = WSL_RETRY_WAITS[attempt - 1]
+        say(f"  {step}: {error}, no result; repeat {attempt}/{WSL_RETRIES} in {wait}s")
+        time.sleep(wait)
+        r = P.run_limited(["wsl.exe", "-e", "sh", "-c", "echo ready"], "the small wsl.exe call before a repeat",
+                          WSL_PROBE_LIMIT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if r.returncode != 0 or r.stdout.strip() != b"ready":
+            say(f"  {step}: wsl.exe still does not answer ({wsl_error(r)})")
+            return False
+        return True
+
+    def record_repeat(self, step: str, attempt: int, error: str, log: str, cands: list[Candidate],
+                      unchanged: Callable[[], bool]) -> bool:
+        """Record a repeat for the sources it covers; False when the dropped attempt has left something meanwhile. Only
+        the words that name the failure and the log's hash are kept, so that no local path reaches the ledger."""
+        if not unchanged():
+            say(f"  {step}: the dropped attempt went on and left a result; not repeated")
+            return False
+        self.dropped.append((step, cands, unchanged))
+        for c in cands:
+            self.wsl_retries.setdefault(c.rel, []).append(
+                {"step": step, "attempt": attempt, "error": error, "log_sha256": P.sha256(log.encode("utf-8"))})
+        return True
 
     # -- 2. the matcher
     def run_matcher(self, cands: list[Candidate]) -> dict[str, dict]:
-        env = dict(os.environ)
-        env["HSTMATCH_BUILD_ROOT"] = str(self.dir / "match")
+        """The matcher's row of every candidate, with the single retry of a crash and the repeats after an outage."""
         rows: dict[str, dict] = {}
         chunks = [cands[i:i + CHUNK] for i in range(0, len(cands), CHUNK)]
         for k, chunk in enumerate(chunks):
-            out, log = self.dir / f"match-{k:03d}.json", self.dir / f"match-{k:03d}.log"
-            cmd = [sys.executable, str(self.root / "tools" / "hstmatch.py"), "--quiet", "--parallel", str(self.parallel),
-                   "--json", str(out)] + [str(c.path) for c in chunk]
-            with log.open("wb") as fh:
-                subprocess.run(cmd, cwd=self.root, env=env, stdout=fh, stderr=subprocess.STDOUT, check=False)
-            if out.exists():
-                for row in json.loads(out.read_text(encoding="utf-8")):
-                    rows[row["source"]] = row
+            step = f"matcher {k + 1}/{len(chunks)}"
+            rows.update(self.match_call(f"match-{k:03d}", "match", step, chunk))
+            crashed = [c for c in chunk if c.rel in rows and self.may_retry_crash(c)
+                       and (rows[c.rel].get("status") == CRASHED or self.crash_in(self.build_dir(c)))]
+            if crashed:
+                for c in crashed:       # whatever the row says: the object of a crashed compiler is not a result
+                    log = self.compile_log(self.build_dir(c)) or str(rows[c.rel].get("detail", ""))
+                    self.record_crash(c, "matcher", log, self.build_dir(c) / "obj.o")
+                    del rows[c.rel]
+                rows.update(self.match_call(f"match-{k:03d}-retry", "match-retry", f"{step}, crash retry", crashed))
             if len(chunks) > 1:
                 say(f"  matcher {k + 1}/{len(chunks)} ({sum(1 for r in rows.values() if r['status'] == 'EXACT')} EXACT so far)")
         return rows
 
+    def match_call(self, name: str, base: str, step: str, cands: list[Candidate]) -> dict[str, dict]:
+        """One hstmatch.py call for `cands` (at most CHUNK, so one of its own batches), repeated after an outage. {} when
+        it gave no result."""
+        error = state = text = ""
+        root = self.dir / base
+        for attempt in range(WSL_RETRIES + 1):
+            suffix = f"-repeat{attempt}" if attempt else ""
+            if attempt:
+                if not self.wsl_answers_again(step, attempt, error):
+                    continue
+                if not self.record_repeat(step, attempt, error, text, cands,
+                                          lambda r=root, s=state: self.matcher_state(cands, r) == s):
+                    return {}
+                root = self.dir / f"{base}{suffix}"
+            self.match_root.update({c.rel: root for c in cands})
+            out, log = self.dir / f"{name}{suffix}.json", self.dir / f"{name}{suffix}.log"
+            code = self.run_hstmatch(step, cands, root, out, log)
+            if out.exists():
+                return {row["source"]: row for row in json.loads(out.read_text(encoding="utf-8"))}
+            text = log.read_text(encoding="utf-8", errors="replace")
+            late = MATCHER_TIMEOUT_LINE.search(text)
+            if late:
+                raise ProofError("wsl-timeout", f"{step}: {late.group(1).strip()}; not repeated")
+            stage = MATCHER_STAGE_LINE.search(text)
+            if stage:
+                raise ProofError("stage", f"{step}: {stage.group(1).strip()}")
+            state = self.matcher_state(cands, root)
+            if code != MATCHER_TOOL_FAILED or not MATCHER_WSL_LINE.search(text) or state == "result":
+                return {}
+            m = WSL_ERROR.search(text)
+            error = m.group(0) if m else "wsl.exe failed"
+        return {}
+
+    def run_hstmatch(self, step: str, cands: list[Candidate], root: Path, out: Path, log: Path) -> int:
+        expect = out.with_suffix(".expect")
+        expect.write_text(json.dumps({"sources": {c.rel: c.sha for c in cands}, "include": self.include}), encoding="utf-8")
+        cmd = [sys.executable, str(self.root / "tools" / "hstmatch.py"), "--quiet", "--parallel", str(self.parallel),
+               "--expect", str(expect), "--json", str(out)] + [str(c.path) for c in cands]
+        with log.open("wb") as fh:
+            return P.run_limited(cmd, step, max(MATCHER_LIMIT[0], MATCHER_LIMIT[1] * len(cands)), cwd=self.root,
+                                 env={**os.environ, "HSTMATCH_BUILD_ROOT": str(root)}, stdout=fh,
+                                 stderr=subprocess.STDOUT).returncode
+
+    def matcher_state(self, cands: list[Candidate], root: Path) -> str:
+        """How far a matcher call without a result file got, by each source's own files below its build root `root`:
+        "not started" (no compile left anything), "compiled" (every source has an object, no log names an error or a
+        crash, no link log says anything) or "result" (anything else)."""
+        started = 0
+        for c in cands:
+            d = root / c.header["module"] / M.build_key(c.path)
+            obj, log, link = d / "obj.o", d / "compile.log", d / "link.log"
+            if link.exists() and link.stat().st_size:
+                return "result"
+            if log.exists() and TROUBLE.search(log.read_text(encoding="utf-8", errors="replace")):
+                return "result"
+            if log.exists() and not obj.exists():
+                return "result"
+            started += obj.exists()
+        return "not started" if not started else "compiled" if started == len(cands) else "result"
+
     # -- 3. the promoter's own compile
     def run_own_compile(self, cands: list[Candidate]) -> dict[str, Path]:
+        """The object of every source. The compiler's exit status is left next to it (OWN_STATUS, judged by
+        make_proof)."""
+        out: dict[str, Path] = {}
+        jobs = list(enumerate(cands))
+        if jobs:
+            self.own_step("own", "own compile", jobs, out)
+            again = [(i, c) for i, c in jobs if self.own_crash(c, out[c.rel])]
+            if again:
+                for _i, c in again:
+                    self.record_crash(c, "own-compile", self.compile_log(out[c.rel].parent), out[c.rel])
+                self.own_step("own-retry", "own compile, crash retry", again, out)
+        return out
+
+    @staticmethod
+    def compile_log(d: Path) -> str:
+        log = d / "compile.log"
+        return log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
+
+    def crash_in(self, d: Path) -> bool:
+        return M.COMPILER_CRASH.search(self.compile_log(d)) is not None
+
+    def own_crash(self, c: Candidate, obj: Path) -> bool:
+        """The compiler crashed (a status other than 0, and the signs of a crash in its log), with or without an object,
+        and this source's crash retry is not used up."""
+        return bool(self.own_exit(obj)) and self.crash_in(obj.parent) and self.may_retry_crash(c)
+
+    def own_step(self, base: str, step: str, jobs: list[tuple[int, Candidate]], out: dict[str, Path]) -> None:
+        """Compile the jobs and point `out` at their objects; then repeat, alone, the jobs that could not copy their
+        source into WSL. No compiler was reached in them; make_proof refuses the ones that still have no object."""
+        self.own_batch_with_repeats(base, step, jobs, out)
+        step += ", source not copied"
+        for attempt in range(1, WSL_RETRIES + 1):
+            again = [(i, c) for i, c in jobs if not_staged(out[c.rel].parent)]
+            if not again:
+                return
+            dirs = [out[c.rel].parent for _i, c in again]
+            if not self.wsl_answers_again(step, attempt, "copy failed"):
+                continue
+            if not self.record_repeat(step, attempt, "copy failed", "\n".join(self.compile_log(d) for d in dirs),
+                                      [c for _i, c in again], lambda ds=dirs: all(not_staged(d) for d in ds)):
+                return
+            self.own_batch_with_repeats(f"{base}-copy{attempt}", step, again, out)
+
+    def own_batch_with_repeats(self, base: str, step: str, jobs: list[tuple[int, Candidate]], out: dict[str, Path]) -> None:
+        """Run the jobs as one WSL batch and point `out` at their objects; repeat a batch that WSL dropped untouched."""
+        cands = [c for _i, c in jobs]
+        error = text = ""
+        dirs: list[Path] = []
+        for attempt in range(WSL_RETRIES + 1):
+            suffix = f"-repeat{attempt}" if attempt else ""
+            if attempt:
+                if not self.wsl_answers_again(step, attempt, error):
+                    continue
+                if not self.record_repeat(step, attempt, error, text, cands, lambda ds=dirs: untouched(ds)):
+                    raise ProofError("wsl", f"{step}: {error}, and the dropped attempt went on")
+            dirs = [self.dir / (base + suffix) / f"{i:05d}" for i, _c in jobs]
+            for d in dirs:
+                d.mkdir(parents=True)
+            r = self.run_own_batch(base + suffix, self.own_jobs(cands, dirs), dirs)
+            if r.returncode in (0, XARGS_JOB_FAILED):
+                out.update({c.rel: d / "obj.o" for c, d in zip(cands, dirs)})
+                self.left_in_wsl += [m.group(1) for d in dirs if self.own_exit(d / "obj.o") is None
+                                     and (m := JOB_MESSAGE.fullmatch(self.compile_log(d))) and m.group(1)]
+                return
+            text, error = wsl_text(r), wsl_error(r)
+            if r.returncode == M.STAGE_FAILED:
+                raise ProofError("stage", f"{step}: {text[-400:]}")
+            if not (r.returncode in WSL_CALL_FAILED or WSL_ERROR.search(text)) or not untouched(dirs):
+                break
+        raise ProofError("wsl", f"{step}: the script failed ({r.returncode}): {text[-400:]}")
+
+    def run_own_batch(self, name: str, cmds: list[str], dirs: list[Path]) -> subprocess.CompletedProcess:
+        """Run compile jobs in parallel. xargs exits 123 when a job failed, after running every one of them: that is
+        accepted by the caller, because every job leaves its own exit status, which make_proof judges. Its other codes
+        (124 to 127) mean that jobs may not have run. A batch in which no job ends for OWN_STALL seconds is stopped and
+        refused: a compiler hangs, or wsl.exe does not return."""
+        jobs, script = self.dir / f"{name}.jobs", self.dir / f"{name}.sh"
+        jobs.write_text("\n".join(cmds) + "\n", encoding="utf-8", newline="\n")
+        quoted = "'" + P.to_wsl(jobs).replace("'", "'\\''") + "'"
+        run = [f"tr '\\n' '\\0' < {quoted} | xargs -0 -P {self.parallel} -n 1 sh -c"]
+        if any("$HSTINC" in cmd for cmd in cmds):       # MWCC sources; GCC has no include path of ours
+            run = M.stage_include(run, self.root, self.include, self.dir / f"{name}.include")
+        script.write_text("\n".join(["#!/bin/sh", *run]) + "\n", encoding="utf-8", newline="\n")
+        streams = [self.dir / f"{name}.out", self.dir / f"{name}.err"]
+        cmd = ["wsl.exe", "-e", "sh", P.to_wsl(script)]
+        with streams[0].open("wb") as so, streams[1].open("wb") as se:
+            p = subprocess.Popen(cmd, stdout=so, stderr=se)
+            ended, last = 0, time.monotonic()
+            while True:
+                try:
+                    p.wait(timeout=OWN_POLL)
+                    break
+                except subprocess.TimeoutExpired:
+                    before = ended
+                    while ended < len(dirs) and (self.own_exit(dirs[ended] / "obj.o") is not None
+                                                 or JOB_MESSAGE.fullmatch(self.compile_log(dirs[ended]))):
+                        ended += 1
+                    if ended > before:
+                        last = time.monotonic()
+                    elif time.monotonic() - last > OWN_STALL:
+                        P.stop_tree(p)
+                        raise ProofError("wsl-timeout", f"own compile: job {ended + 1} of {len(dirs)} did not end within "
+                                                        f"{OWN_STALL}s of the one before it; stopped, and not repeated") from None
+        return subprocess.CompletedProcess(cmd, p.returncode, streams[0].read_bytes(), streams[1].read_bytes())
+
+    def own_jobs(self, cands: list[Candidate], dirs: list[Path]) -> list[str]:
+        """The shell job of every source: copy it alone into a directory of its own and check the copy (hstmatch.py
+        stage_source), write "started" into the status file next to the object, compile. The compiler runs only when both
+        succeeded, and its exit status then takes the place of "started"."""
         native, home = M.native_dir(), M.gcc_home()
         q = lambda s: "'" + s.replace("'", "'\\''") + "'"   # noqa: E731
-        cmds, out = [], {}
-        include = q(P.to_wsl(self.root / "include"))
-        for i, c in enumerate(cands):
-            d = self.dir / "own" / f"{i:05d}"
-            d.mkdir(parents=True)
-            obj, log = d / "obj.o", d / "compile.log"
-            out[c.rel] = obj
+        cmds = []
+        for c, d in zip(cands, dirs):
+            obj, log, status = d / "obj.o", d / "compile.log", q(P.to_wsl(d / OWN_STATUS))
+            begin, keep = f"echo started > {status}", f"echo $s > {status}"
             prof = self.profiles[c.header.get("cc", P.DEFAULT_CC)]
             if prof["compiler"] == "mwcc":
-                cmds.append(f"cd {q(P.to_wsl(c.path.parent))} && MWCIncludes={include} {native}/wibo "
-                            f"{native}/builds/{prof['build']}/mwccpsp.exe {prof['flags']} {prof['lang_option']} "
-                            f"{c.header['lang']} -o {q(P.to_wsl(obj))} {q(c.path.name)} > {q(P.to_wsl(log))} 2>&1")
+                compiler = (f"MWCIncludes=$HSTINC {native}/wibo {native}/builds/{prof['build']}/mwccpsp.exe {prof['flags']} "
+                            f"{prof['lang_option']} {c.header['lang']}")
             elif prof["compiler"] == "psp-gcc":
                 lang = "-x c++" if c.header["lang"] == "c++" else "-x c"
                 kit = home
@@ -269,17 +568,34 @@ class Run:
                         raise ProofError("profile", f"kit {prof['kit']!r} of the toolchain lock is not configured")
                     kit = M.gcc4_home()
                 bopt = f"-B {kit}/{prof['B']} " if prof.get("B") else ""
-                cmds.append(f"t=$(mktemp -d /tmp/hstproof.XXXXXX) && cp {q(P.to_wsl(c.path))} $t/ && cd $t && "
-                            f"{kit}/{prof['driver']} {bopt}-c {prof['flags']} {lang} -o obj.o {q(c.path.name)} > log 2>&1; "
-                            f"cp log {q(P.to_wsl(log))}; [ -f obj.o ] && cp obj.o {q(P.to_wsl(obj))}; cd / && rm -rf $t")
+                compiler = f"{kit}/{prof['driver']} {bopt}-c {prof['flags']} {lang}"
             else:
                 raise ProofError("profile", f"unknown compiler kind {prof['compiler']!r} in the toolchain lock")
-        if cmds:
-            jobs = self.dir / "own.jobs"
-            jobs.write_text("\n".join(cmds) + "\n", encoding="utf-8", newline="\n")
-            P.run_wsl_script(f"tr '\\n' '\\0' < {q(P.to_wsl(jobs))} | xargs -0 -P {self.parallel} -n 1 sh -c",
-                             self.dir, "own-compile")
-        return out
+            cmds.append(f"{M.stage_source(c.path, c.sha, q(P.to_wsl(log)), 'hstproof')}{begin} && cd $t && {compiler} "
+                            f"-o obj.o {q(c.path.name)} > log 2>&1; s=$?; {keep}; "
+                            f"cp log {q(P.to_wsl(log))}; [ -f obj.o ] && cp obj.o {q(P.to_wsl(obj))}; cd / && rm -rf $t")
+        return cmds
+
+    @staticmethod
+    def own_exit(obj: Path) -> int | None:
+        """The exit status its compile job wrote next to `obj`; None when the file is missing or unreadable."""
+        try:
+            text = obj.with_name(OWN_STATUS).read_text(encoding="ascii")
+        except (OSError, ValueError):
+            return None
+        return int(text) if re.fullmatch(r"[0-9]{1,3}\n", text) else None
+
+    def check_headers(self, c: Candidate, closure: dict) -> None:
+        """The headers the proof is about to record are the ones the compilers read: files of the staged include/ tree,
+        with its hashes. A header beside the source (or anywhere else) was not there for them."""
+        for name, sha in closure["headers"]:
+            if self.include.get(name) != sha:
+                raise ProofError("header", f"{name} " + ("changed during the run" if name in self.include
+                                                         else "is not in include/, the only headers a compile reads"))
+        beside = [p.name for p in c.path.parent.iterdir() if p.suffix.lower() in P.HEADER_SUFFIXES] \
+            if "include_tree_sha256" in closure else []
+        if beside:
+            raise ProofError("header", f"its includes cannot be determined and there are headers beside it: {beside[:3]}")
 
     # -- 4. independent checks of the artifacts
     def compare(self, c: Candidate, obj: bytes, linked: bytes, syms_ld: str, symmap: dict) -> tuple[dict, list]:
@@ -468,6 +784,8 @@ class Run:
         if row.get("module") != h["module"] or row.get("start") != hx(h["start"]):
             raise ProofError("matcher", "the matcher's result names another function")
         art = self.build_dir(c)
+        if self.crash_in(art):
+            raise ProofError("matcher", "the matcher's compiler crashed after it wrote the object, which is not used")
         blobs = {}
         for name in ("obj.o", "linked.elf", "syms.ld"):
             f = art / name
@@ -480,11 +798,16 @@ class Run:
             log = own_obj.with_name("compile.log")
             tail = log.read_text(errors="replace")[-300:] if log.exists() else ""
             raise ProofError("own-compile", f"the recorded profile produced no object: {tail.strip()}")
+        code = self.own_exit(own_obj)
+        if code != 0:
+            raise ProofError("own-compile", "the compile job left no readable exit status" if code is None
+                             else f"the compiler exited with {code} although it wrote an object")
         if P.sha256(blobs["obj.o"]) != P.file_sha256(own_obj):
             raise ProofError("object", "the matcher's object differs from the one the recorded profile produces")
         symmap = symmaps.setdefault(h["module"], P.symbol_map(h["module"], self.root))
         compared, symbols = self.compare(c, blobs["obj.o"], blobs["linked.elf"], blobs["syms.ld"].decode("utf-8"), symmap)
         closure = P.include_closure(c.path, self.root)
+        self.check_headers(c, closure)
         deps = P.deps_record(c.sha, closure, symbols)
         findings = hstgate.check_file(c.path, self.root)
         if hstgate.refusals(findings):
@@ -498,6 +821,12 @@ class Run:
                  "object_sha256": P.sha256(blobs["obj.o"]), "status": "EXACT",
                  "gate": {"result": "pass", "idioms": sorted({f.kind for f in findings if f.severity == hstgate.IDIOM})},
                  "run": self.id, "verified_utc": P.utc_now()}
+        if c.rel in self.crash_retries:     # the digest covers it like every other key
+            proof["crash_retries"] = self.crash_retries[c.rel]
+        if c.rel in self.wsl_retries:
+            proof["wsl_retries"] = self.wsl_retries[c.rel]
+        if self.readings:
+            proof["toolchain_readings"] = self.readings
         proof["proof_sha256"] = P.proof_digest(proof)
         return proof
 
@@ -526,6 +855,13 @@ class Run:
                 proofs[c.rel] = self.make_proof(c, rows.get(c.rel), own[c.rel], symmaps)
             except ProofError as e:
                 refused[c.rel] = str(e)
+        for step, covered, unchanged in self.dropped:
+            if not unchanged():
+                for c in covered:
+                    proofs.pop(c.rel, None)
+                    refused[c.rel] = f"wsl: {step}: a dropped attempt went on in WSL and left a result"
+        if self.left_in_wsl:
+            say("  temporary folders left in WSL: " + ", ".join(self.left_in_wsl))
         return proofs, refused
 
     def finish(self, success: bool) -> None:
@@ -535,9 +871,10 @@ class Run:
             say(f"run directory kept: {self.dir}")
 
 
-def new_run(ctx: Context, args, profiles: dict | None = None, toolchain_digest: str | None = None) -> Run:
-    return Run(ctx.root, profiles or ctx.tool["core"]["profiles"], toolchain_digest or ctx.tool["core_digest"],
-               ctx.target, ctx.inventories, args.parallel, args.keep_run)
+def new_run(ctx: Context, args, core: dict | None = None, toolchain_digest: str | None = None) -> Run:
+    core = core or ctx.tool["core"]
+    return Run(ctx.root, core["profiles"], toolchain_digest or ctx.tool["core_digest"], ctx.target, ctx.inventories,
+               args.parallel, args.keep_run, ctx.readings, include=core["include"])
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -883,7 +1220,7 @@ def cmd_migrate(args) -> int:
             ctx = Context(root, check_toolchain=False)   # bound to the lock; the live toolchain is what changed
         except ProofError as e:
             return refuse(args, str(e))
-        live = P.live_toolchain(root)
+        live, ctx.readings = P.read_toolchain(root, ctx.tool["core"])
         new_digest = P.digest(live)
         if new_digest == ctx.tool["core_digest"]:
             say("toolchain unchanged: nothing to migrate")
@@ -910,7 +1247,7 @@ def cmd_migrate(args) -> int:
         else:
             todo = [p for p in led.proofs if "include_tree_sha256" in p["deps"]
                     or any(h in changed_headers for h, _sha in p["deps"]["headers"])]
-        run = new_run(ctx, args, live["profiles"], new_digest)
+        run = new_run(ctx, args, live, new_digest)
         tree = P.tree_sources(root)
         new, refused = run.verify(candidates_for({p["source"] for p in todo}, tree)) if todo else ({}, {})
         failures = {}
@@ -941,9 +1278,10 @@ def cmd_migrate(args) -> int:
                 say(f"  FAILS under the new toolchain: {r}: {w}")
             run.finish(False)
             return refuse(args, f"{len(failures)} accepted proof(s) do not hold under the new toolchain")
-        ev = P.write_ledger(out, {"event": "migrate-toolchain", "reason": args.reason, "run": run.id,
-                                  "from": ctx.tool["core_digest"], "to": new_digest, "changes": changes, "scope": scope,
-                                  "reverified": len(todo), "rebound": len(out) - len(todo)},
+        event = {"event": "migrate-toolchain", "reason": args.reason, "run": run.id, "from": ctx.tool["core_digest"],
+                 "to": new_digest, "changes": changes, "scope": scope, "reverified": len(todo),
+                 "rebound": len(out) - len(todo)}
+        ev = P.write_ledger(out, with_readings(event, ctx.readings),
                             new_digest, ctx.target["target_digest"], ctx.ledger_path, ctx.journal_path, root)
         doc = dict(ctx.tool)
         doc["core"], doc["core_digest"] = live, new_digest
@@ -966,7 +1304,8 @@ def cmd_retarget(args) -> int:
         try:
             old = P.load_target_manifest(data / P.TARGET_PATH.name)
             tool = P.load_toolchain_manifest(data / P.TOOLCHAIN_PATH.name)
-            P.verify_toolchain(tool, P.live_toolchain(root))
+            live_tool, readings = P.read_toolchain(root, tool["core"])
+            P.verify_toolchain(tool, live_tool)
             led = P.load_ledger(data / P.LEDGER_PATH.name, data / P.JOURNAL_PATH.name)
             P.check_binding(led, tool["core_digest"], old["target_digest"])
             live = P.live_target(root)
@@ -1008,8 +1347,9 @@ def cmd_retarget(args) -> int:
             for r, w in sorted(failures.items())[:60]:
                 say(f"  does not hold for the new target: {r}: {w}")
             return refuse(args, f"{len(failures)} accepted proof(s) do not hold for the new target")
-        ev = P.write_ledger(rebound, {"event": "retarget", "reason": args.reason, "from": old["target_digest"],
-                                      "to": new_digest, "changes": changes},
+        event = {"event": "retarget", "reason": args.reason, "from": old["target_digest"], "to": new_digest,
+                 "changes": changes}
+        ev = P.write_ledger(rebound, with_readings(event, readings),
                             tool["core_digest"], new_digest, data / P.LEDGER_PATH.name, data / P.JOURNAL_PATH.name, root)
         new_manifest["history"] = old.get("history", []) + [{"utc": P.utc_now(), "event": "retarget", "reason": args.reason,
                                                              "from": old["target_digest"], "to": new_digest,
@@ -1090,6 +1430,8 @@ def main() -> int:
         return commands[args.command](args)
     except ProofError as e:
         return refuse(args, str(e))
+    except M.ToolFailure as error:      # hstmatch.py's staging helpers: a name or an include/ record that cannot be staged
+        return refuse(args, f"stage: {error}")
 
 
 if __name__ == "__main__":

@@ -95,6 +95,7 @@ COMPILER_ENV = re.compile(r"^(GCC_\w+|COMPILER_PATH|LIBRARY_PATH|CPATH|C_INCLUDE
                           r"OBJC_INCLUDE_PATH|DEPENDENCIES_OUTPUT|SUNPRO_DEPENDENCIES|MWC\w*|SCE\w*|PSP\w*|WIBO\w*|"
                           r"LD_\w+|TMPDIR|LANG|LC_\w+)=", re.M)
 
+WSL_SCRIPT_LIMIT = 600     # seconds for one run_wsl_script call (the toolchain hashing takes a few)
 PROOF_KEYS = ("schema", "module", "start", "end", "symbol", "source", "source_sha256", "cc", "lang", "deps",
               "deps_sha256", "toolchain", "target", "compared", "object_sha256", "status", "gate", "run",
               "verified_utc", "proof_sha256")
@@ -156,13 +157,34 @@ def to_wsl(path: Path) -> str:
     return f"/mnt/{p[0].lower()}{p[2:]}"
 
 
+def stop_tree(p: subprocess.Popen) -> None:
+    """End a process this program started, and its children (killing only a Python child leaves its wsl.exe)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True, check=False)
+    p.kill()
+    p.wait()
+
+
+def run_limited(cmd: list[str], what: str, limit: float, **kwargs) -> subprocess.CompletedProcess:
+    """subprocess.run for a call that uses WSL: one that has not returned after `limit` seconds is stopped with its
+    children and refused (code wsl-timeout, never repeated: its jobs may still run in WSL)."""
+    p = subprocess.Popen(cmd, **kwargs)
+    try:
+        out, err = p.communicate(timeout=limit)
+    except subprocess.TimeoutExpired:
+        stop_tree(p)
+        raise ProofError("wsl-timeout", f"{what} did not return within {limit:.0f}s; stopped, and not repeated") from None
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
 def run_wsl_script(text: str, workdir: Path, name: str) -> str:
     """Run a POSIX sh script inside WSL (like hstmatch does) and return its standard output."""
     workdir.mkdir(parents=True, exist_ok=True)
     script = workdir / f"{name}.{os.getpid()}.sh"
     script.write_text("#!/bin/sh\n" + text + "\n", encoding="utf-8", newline="\n")
     try:
-        r = subprocess.run(["wsl.exe", "-e", "sh", to_wsl(script)], capture_output=True, check=False)
+        r = run_limited(["wsl.exe", "-e", "sh", to_wsl(script)], f"wsl.exe ({name})", WSL_SCRIPT_LIMIT,
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     finally:
         script.unlink(missing_ok=True)
     if r.returncode != 0:
@@ -553,19 +575,32 @@ def live_profiles() -> dict:
     return profiles
 
 
+# Hashes every file of each group. An entry (or a base directory) that is certainly not there is recorded as absent (M, X):
+# the lock holds such absences. Anything else that cannot be listed or read stops the script with its name (exit 98),
+# because a file left out here would look the same in every reading. It exports nothing: the environment is recorded
+# after it.
 HASH_SCRIPT = r"""
 set -u
+T=$(mktemp -d /tmp/hsthash.XXXXXX) || { echo "cannot make a temporary directory" >&2; exit 98; }
+trap 'rm -f "$T/ls" "$T/err" "$T/list" "$T/sorted" "$T/sums"; rmdir "$T"' EXIT
+stop() { echo "cannot read $*" >&2; exit 98; }
+absent() {
+  if LC_ALL=C ls -d -- "$1" > "$T/ls" 2> "$T/err"; then return 1; fi
+  if grep -q "No such file or directory" "$T/err"; then return 0; fi
+  stop "$2 ($(cat "$T/err"))"
+}
 hashset() {
   g=$1; base=$2; shift 2
-  if [ ! -d "$base" ]; then echo "X $g"; return 0; fi
-  cd "$base" || { echo "X $g"; return 0; }
+  if absent "$base" "$base"; then echo "X $g"; return 0; fi
+  cd "$base" || stop "$base"
   for s in "$@"; do
-    if [ -e "$s" ] || [ -L "$s" ]; then
-      find "$s" \( -type f -o -type l \) -print0 | sort -z | xargs -0 -r sha256sum | sed "s|^|F $g |"
-      find "$s" -type l -printf "L $g %p %l\n"
-    else
-      echo "M $g $s"
-    fi
+    if absent "$s" "$base/$s"; then echo "M $g $s"; continue; fi
+    find "$s" \( -type f -o -type l \) -print0 > "$T/list" 2> "$T/err" || stop "$base/$s ($(cat "$T/err"))"
+    sort -z "$T/list" > "$T/sorted" || stop "$base/$s (sort)"
+    xargs -0 -r sha256sum < "$T/sorted" > "$T/sums" 2> "$T/err" || stop "$base/$s ($(cat "$T/err"))"
+    [ "$(tr -cd "\\0" < "$T/list" | wc -c)" = "$(wc -l < "$T/sums")" ] || stop "every file of $base/$s"
+    sed "s|^|F $g |" "$T/sums"
+    find "$s" -type l -printf "L $g %p %l\n" 2> "$T/err" || stop "$base/$s ($(cat "$T/err"))"
   done
 }
 """
@@ -585,6 +620,74 @@ def link_target(target: str, roots: dict[str, str]) -> str:
     return f"<{best}>" + target[len(roots[best].rstrip("/")):]
 
 
+def is_there(p: Path) -> bool:
+    """Whether `p` exists; ProofError when that cannot be known (Path.exists and is_file answer False then)."""
+    try:
+        os.lstat(p)
+    except FileNotFoundError:
+        return False
+    except OSError as e:
+        raise ProofError("toolchain-read", f"cannot read {p}: {e.strerror}") from None
+    return True
+
+
+def host_files(base: Path) -> list[tuple[Path, str]]:
+    """(path, SHA-256) of every file below `base`. A directory that cannot be listed or a file that cannot be read is a
+    ProofError with its name, never left out."""
+    out: list[tuple[Path, str]] = []
+
+    def fail(e: OSError) -> None:
+        raise ProofError("toolchain-read", f"cannot read {e.filename}: {e.strerror}")
+
+    for d, _dirs, files in os.walk(base, onerror=fail):
+        for n in files:
+            try:
+                out.append((Path(d, n), file_sha256(Path(d, n))))
+            except OSError as e:
+                fail(OSError(e.errno, e.strerror, str(Path(d, n))))
+    return sorted(out)
+
+
+def wsl_groups(spec: list[tuple[str, str, list[str]]], roots: dict[str, str],
+               workdir: Path) -> tuple[dict[str, dict], list[str]]:
+    """Every group (name, base directory, entries) of `spec` hashed in WSL, and the lines of the WSL environment. `roots`
+    are the configured roots; link targets are recorded relative to them (link_target), as the shell expands them."""
+    script = HASH_SCRIPT + "\n".join([f'hashset {name} "{base}" ' + " ".join(items) for name, base, items in spec]
+                                     + [f'printf "R {name} %s\\n" "{value}"' for name, value in roots.items()]
+                                     + ['echo "E-BEGIN"', "env | sort", 'echo "E-END"'])
+    lines = run_wsl_script(script, workdir, "toolchain-hash").splitlines()
+    if lines[-1:] != ["E-END"] or "E-BEGIN" not in lines:
+        raise ProofError("toolchain-read", "the output of the toolchain hashing is not complete")
+    groups: dict[str, dict] = {name: {"present": True, "files": {}, "links": {}, "missing": []} for name, _b, _i in spec}
+    expanded: dict[str, str] = {}
+    links: list[tuple[dict, str, str]] = []
+    env_from = lines.index("E-BEGIN")
+    for line in lines[:env_from]:
+        kind, _, rest = line.partition(" ")
+        name, _, rest = rest.partition(" ")
+        if kind == "R" and name in roots:
+            expanded[name] = rest
+            continue
+        rec = groups.get(name)
+        if rec is None or kind not in ("X", "M", "F", "L"):
+            raise ProofError("toolchain-read", f"unexpected line from the toolchain hashing: {line[:80]}")
+        if kind == "X":
+            rec["present"] = False
+        elif kind == "M":
+            rec["missing"].append(rest)
+        elif kind == "F":
+            h, _, p = rest.partition("  ")
+            rec["files"][p.removeprefix("./")] = h.lstrip("\\")
+        else:
+            p, _, target = rest.partition(" ")
+            links.append((rec, p.removeprefix("./"), target))
+    if set(expanded) != set(roots):
+        raise ProofError("toolchain-read", "the output of the toolchain hashing is not complete")
+    for rec, p, target in links:
+        rec["links"][p] = link_target(target, expanded)
+    return groups, lines[env_from + 1:-1]
+
+
 def live_toolchain(root: Path = ROOT, workdir: Path | None = None) -> dict:
     """The toolchain core as it is now, hashed at the configured locations (hst-config.json / HST_* variables)."""
     native, home, pspdev = M.native_dir(), M.gcc_home(), M.pspdev_bin()
@@ -593,59 +696,17 @@ def live_toolchain(root: Path = ROOT, workdir: Path | None = None) -> dict:
         raise ProofError("toolchain", "the gcc4_home setting is not configured (the gcc402x-*/gcc404x-* kits are part "
                                       "of the lock)")
     build = M.PROFILE["build"]
-    script = HASH_SCRIPT + "\n".join([
-        f'hashset mwcc "{native}" wibo builds/{build}',
-        f'hashset psp-gcc-1.3.1 "{home}/psp-gcc-1.3.1" .',
-        f'hashset psp-gcc-1.7.1 "{home}/psp-gcc-1.7.1" .',
-        f'hashset psp-gcc-4.0.2x "{gcc4}" psp-gcc-4.0.2x sony-as',
-        f'hashset psp-gcc-4.0.4x "{gcc4}" psp-gcc-4.0.4x',
-        f'hashset binutils "{pspdev}" psp-ld psp-objcopy psp-objdump',
-        f'hashset binutils-ldscripts "{pspdev}/.." psp/lib/ldscripts',
-        f'hashset pspgcc-specs "{PSPGCC_SPECS_DIR}" .',
-        # the configured roots as the shell expands them, for link_target
-        f'printf "R pspdev_bin %s\\n" "{pspdev}"', f'printf "R gcc4_home %s\\n" "{gcc4}"',
-        f'printf "R gcc_home %s\\n" "{home}"', f'printf "R mwcc_native %s\\n" "{native}"',
-        'printf "R HOME %s\\n" "$HOME"',
-        'echo "E-BEGIN"', "env | sort", 'echo "E-END"'])
-    out = run_wsl_script(script, workdir or root / "build" / "proof", "toolchain-hash")
-    groups: dict[str, dict] = {g: {"present": True, "files": {}, "links": {}, "missing": []}
-                               for g in ("mwcc", "psp-gcc-1.3.1", "psp-gcc-1.7.1", "psp-gcc-4.0.2x", "psp-gcc-4.0.4x",
-                                         "binutils",
-                                         "binutils-ldscripts",
-                                         "pspgcc-specs")}
-    env_lines: list[str] = []
-    roots: dict[str, str] = {}
-    links: list[tuple[str, str, str]] = []
-    in_env = False
-    for line in out.splitlines():
-        if line == "E-BEGIN":
-            in_env = True
-            continue
-        if line == "E-END":
-            in_env = False
-            continue
-        if in_env:
-            env_lines.append(line)
-            continue
-        kind, _, rest = line.partition(" ")
-        g, _, rest = rest.partition(" ")
-        if kind == "R":
-            roots[g] = rest
-            continue
-        if g not in groups:
-            continue
-        if kind == "X":
-            groups[g]["present"] = False
-        elif kind == "M":
-            groups[g]["missing"].append(rest)
-        elif kind == "F":
-            h, _, p = rest.partition("  ")
-            groups[g]["files"][p.removeprefix("./")] = h.lstrip("\\")
-        elif kind == "L":
-            p, _, target = rest.partition(" ")
-            links.append((g, p.removeprefix("./"), target))
-    for g, p, target in links:
-        groups[g]["links"][p] = link_target(target, roots)
+    groups, env_lines = wsl_groups([
+        ("mwcc", native, ["wibo", f"builds/{build}"]),
+        ("psp-gcc-1.3.1", f"{home}/psp-gcc-1.3.1", ["."]),
+        ("psp-gcc-1.7.1", f"{home}/psp-gcc-1.7.1", ["."]),
+        ("psp-gcc-4.0.2x", gcc4, ["psp-gcc-4.0.2x", "sony-as"]),
+        ("psp-gcc-4.0.4x", gcc4, ["psp-gcc-4.0.4x"]),
+        ("binutils", pspdev, ["psp-ld", "psp-objcopy", "psp-objdump"]),
+        ("binutils-ldscripts", f"{pspdev}/..", ["psp/lib/ldscripts"]),
+        ("pspgcc-specs", PSPGCC_SPECS_DIR, ["."])],
+        {"pspdev_bin": pspdev, "gcc4_home": gcc4, "gcc_home": home, "mwcc_native": native, "HOME": "$HOME"},
+        workdir or root / "build" / "proof")
     env = {}
     for line in env_lines:
         if COMPILER_ENV.match(line):
@@ -662,11 +723,11 @@ def live_toolchain(root: Path = ROOT, workdir: Path | None = None) -> dict:
     for g, files in must.items():
         if not groups[g]["present"] or any(f not in groups[g]["files"] for f in files):
             raise ProofError("toolchain-drift", f"toolchain component {g} is missing at its configured location")
-    include = {rel(p, root): file_sha256(p) for p in sorted((root / "include").rglob("*")) if p.is_file()}
+    include = {rel(p, root): sha for p, sha in host_files(root / "include")}
     code = {}
     for name in COMPARISON_CODE:
         p = root / name
-        code[name] = file_sha256(p) if p.exists() else None
+        code[name] = file_sha256(p) if is_there(p) else None
     return {"programs": groups, "environment": env, "profiles": live_profiles(), "include": include,
             "comparison_code": code}
 
@@ -701,11 +762,52 @@ def describe_toolchain_diff(old: dict, new: dict) -> list[str]:
             continue
         fa, fb = a.get("files") or {}, b.get("files") or {}
         changed = sorted(f for f in set(fa) | set(fb) if fa.get(f) != fb.get(f))
+        changed = [f if f in fa and f in fb else f"{f} (gone)" if f in fa else f"{f} (new)" for f in changed]
         what = ", ".join(changed[:6]) + (f" and {len(changed) - 6} more" if len(changed) > 6 else "")
         if a.get("present") != b.get("present"):
             what = "present" if b.get("present") else "absent"
         out.append(f"{g}: {what or 'links/layout'}")
     return out
+
+
+TOOLCHAIN_READINGS = 3
+
+
+def read_toolchain(root: Path, locked: dict) -> tuple[dict, list[dict]]:
+    """(live_toolchain, every reading made when one of them was wrong, else []). A read over /mnt/c can go wrong under
+    load, and one wrong hash must neither refuse a promotion nor enter the lock. This decides only which reading to
+    believe: one that is the locked core, or one that is the same as the reading before it. It accepts no toolchain: a
+    believed reading that is not the locked core is a real difference, which verify_toolchain refuses and which only a
+    migration may adopt, after re-proving. At most TOOLCHAIN_READINGS are made; if no two in a row agree, it refuses.
+    Each reading is listed by its number with its digest, or the error that ended it, and with the components in which
+    it differs from the believed one. A reading that did not return in time is not made again."""
+    readings: list[dict] = []
+    cores: list[dict | None] = []
+    for n in range(1, TOOLCHAIN_READINGS + 1):
+        try:
+            now = live_toolchain(root)
+        except ProofError as e:
+            if n == TOOLCHAIN_READINGS or e.code == "wsl-timeout":
+                raise
+            print(f"toolchain: reading {n} failed ({e}); reading it again", file=sys.stderr)
+            readings.append({"reading": n, "error": e.code})
+            cores.append(None)
+            continue
+        readings.append({"reading": n, "toolchain": digest(now)})
+        cores.append(now)
+        agrees = n > 1 and readings[-2].get("toolchain") == digest(now)
+        if not agrees and digest(now) != digest(locked):
+            continue
+        wrong = False
+        for r, core in zip(readings, cores):
+            if core is not None and digest(core) != digest(now):
+                r["components"] = describe_toolchain_diff(now, core)
+                print(f"toolchain: reading {r['reading']} was wrong: {'; '.join(r['components'])}", file=sys.stderr)
+            wrong = wrong or r.get("toolchain") != digest(now)
+        return now, readings if wrong else []
+    seen = [c for c in cores if c is not None]
+    raise ProofError("toolchain-drift", "no two readings of the toolchain agree: "
+                     + "; ".join(describe_toolchain_diff(seen[0], seen[-1]) if len(seen) > 1 else ["readings failed"]))
 
 
 def verify_toolchain(manifest: dict, live: dict | None = None) -> dict:
@@ -1209,7 +1311,7 @@ def full_check(root: Path = ROOT, base: str | None = None, staged: bool = False,
         if quick:
             warnings.append("toolchain not hashed (--quick)")
         else:
-            verify_toolchain(tool, live_toolchain(root))
+            verify_toolchain(tool, read_toolchain(root, tool["core"])[0])
     except ProofError as e:
         return [str(e)], warnings
     try:

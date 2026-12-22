@@ -3,6 +3,7 @@
 /* Bit-vector storage reserve: allocate ((n - 1) / 32 + 1) words, report allocation failure on newlib stderr
    and abort, move the words in use (size counts bits) into the new block, free the old one. Names provisional. */
 #include "hst/vec_reserve.h"
+#include "hst/bitvec.h"
 
 extern "C" {
 void FUN_0005f300(void *stream, const char *format, ...);
@@ -10,12 +11,6 @@ void FUN_00000a00(void *p);                                 /* operator delete *
 void *FUN_000111c0(void *dst, const void *src, unsigned n); /* memmove */
 extern char DAT_002bc5e0[]; /* "Memory allocation failure" */
 }
-
-struct BitVec {
-    unsigned *data;
-    unsigned size; /* bits */
-    unsigned cap;  /* words */
-};
 
 extern "C" void FUN_0005f230(BitVec *v, unsigned n)
 {

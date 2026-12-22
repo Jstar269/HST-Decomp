@@ -5,27 +5,29 @@ void *FUN_00000a90(unsigned int size);
 }
 
 struct Alloc {};
+struct Tag {};
 struct Container;
 
 extern "C" {
 unsigned int FUN_0005d0e4(Container *param_1, int **param_2);
-void FUN_0005da00(void *vec, const unsigned int *item, Alloc a);
+struct Vector;
+void FUN_0005da00(Vector *vec, const unsigned int *item, Tag a);
 }
 
 struct Vector {
     unsigned int *data;
     unsigned int size;
     unsigned int cap;
-    void push_back(const unsigned int &x)
-    {
-        if (size < cap) {
-            ++size;
-            data[size - 1] = x;
-        } else {
-            FUN_0005da00(this, &x, Alloc());
-        }
-    }
 };
+
+static inline void PushBack(Vector *v, const unsigned int &x, Tag)
+{
+    if (v->size < v->cap) {
+        v->size++;
+        v->data[v->size - 1] = x;
+    } else
+        FUN_0005da00(v, &x, Tag());
+}
 
 struct Container {
     unsigned char flag;
@@ -38,11 +40,10 @@ struct Container {
     int *f20;
 };
 
-extern "C" void FUN_0005cfb4(Container *param_1, int *param_2)
+extern "C" void FUN_0005cfb4(Container *param_1, int *local_10)
 {
     unsigned int local_4;
-    int *local_10 = param_2;
-
+    
     param_1->flag = 0;
     param_1->f4 = FUN_0005d0e4(param_1, &local_10);
 
@@ -51,7 +52,7 @@ extern "C" void FUN_0005cfb4(Container *param_1, int *param_2)
 
     for (int i = 0; i < count; i++) {
         local_4 = FUN_0005d0e4(param_1, &local_10);
-        param_1->vec.push_back(local_4);
+        PushBack(&param_1->vec, local_4, Tag());
         param_1->f20[i] = -1;
     }
 
@@ -78,3 +79,11 @@ extern "C" void FUN_0005cfb4(Container *param_1, int *param_2)
 // declaring local_10 first (41 words) or dropping local_4 is worse/it is used); (b) ~34 words of loop register
 // naming (ours a0/v1 vs retail v1/v0, `li a1,-1` vs `li a0,-1`).
 // near miss from lane rt1 (unreviewed)
+// NEAR (hstmatch 76/76 words, 34 differ): the frame now matches retail (cursor `local_10` is the PARAMETER itself, homed
+// at 32(sp), so the two Tag slots of the inline PushBack sit between it and local_4 at 44(sp); a declared local `local_10`
+// lands at 40(sp)). Every remaining word is register naming: retail uses v1/v0/a0 for the push_back and loop temporaries
+// and v0 first in the tail, ours uses a0/v1/a1 and v1 first (ours seems to treat v0 as busy across the whole function).
+// Ruled out (~24 compiles): member push_back, no Tag param (loses the frame gap), forwarded Tag param, Tag with a char
+// member (55 differ), local_4 declared in the loop, result bound directly to the const& (same), size++/++size/
+// n=size+1/pointer-first element address/reversed condition/early return spellings of the push_back, void* first param.
+// improved by lane hst-camera-near (unreviewed): 39 -> 34 differing words

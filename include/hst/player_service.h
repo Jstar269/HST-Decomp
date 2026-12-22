@@ -10,8 +10,18 @@ typedef struct ServiceSock {
     char pad18[4];
 } ServiceSock;
 
+/* The argument block of the call that logs "ERROR: scePsmfPlayerCreate()" (0x0028f5e4): the locked volatile
+   memory, its size and a thread priority. */
+typedef struct PsmfCreateData {
+    void *buffer;
+    unsigned size;
+    int priority;
+} PsmfCreateData;
+
 typedef struct PlayerService {
-    char pad00[0x28];
+    char pad00[4];
+    PsmfCreateData create;  /* 0x04 */
+    char pad10[0x18];
     unsigned char ready;    /* 0x28: set once the service is running */
     unsigned char unk29;    /* 0x29 */
     unsigned char unk2a;    /* 0x2a */
@@ -25,12 +35,15 @@ typedef struct PlayerService {
     int req_cmd;            /* 0x8c: start of the 0x48-byte request block */
     int req_arg;            /* 0x90 */
     unsigned char req_flag; /* 0x94 */
-    char pad95[0xdc - 0x95];
+    char pad95[0xd4 - 0x95];
+    void *unkd4[2];          /* 0xd4: two buffers of unkdc bytes each */
     int unkdc;              /* 0xdc */
     int unke0;              /* 0xe0 */
-    int unke4;              /* 0xe4 */
+    void *unke4;            /* 0xe4 */
     int unke8;              /* 0xe8 */
-    char padec[0x1f0 - 0xec];
+    char padec[0x1ec - 0xec];
+    unsigned char loadModules;
+    char pad1ed[3];
 } PlayerService;
 
 typedef struct ServiceHolder {

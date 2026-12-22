@@ -1,10 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005f6f0 end=0x0005f7d0 symbol=FUN_0005f6f0 lang=c++ rodata=0x002b9230 */
 /* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-struct BitIt {
-    unsigned *p;
-    unsigned mask;
-    BitIt(const BitIt &o) : p(o.p), mask(o.mask) {}
-};
+#include "hst/bitvec.h"
+
 
 static inline unsigned CountLeadingZeros(unsigned x)
 {

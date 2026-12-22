@@ -15,7 +15,8 @@ typedef struct QuadVert {
 typedef struct QuadBatch {
     char pad[0x54];
     int idx;           /* 0x54 */
-    char pad58[0xc];
+    int cap;           /* 0x58 */
+    char pad5c[8];
     QuadVert *buf[2];  /* 0x64 */
 } QuadBatch;
 

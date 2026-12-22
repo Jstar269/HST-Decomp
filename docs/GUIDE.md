@@ -12,9 +12,9 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 13,700 sources (measured 2026-12-02), 7,321 are address-substituted **clones** of another matched source
-  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,874 are such
-  translations corrected by hand, 3,221 are hand-written, 136 are instances of container templates, and 85 are newlib
+- Of the 14,151 sources (measured 2026-12-22), 7,404 are address-substituted **clones** of another matched source
+  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,875 are such
+  translations corrected by hand, 3,588 are hand-written, 136 are instances of container templates, and 85 are newlib
   library functions translated from newlib sources (37 more are clones of them, counted among the clones), and 10 have
   no known note kind.
 - 132 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; all others are game code
@@ -213,11 +213,29 @@ lbp-psp-decomp's `tools/lbpcheck.py` is the same tool, with the same states and 
   registers a0-a3, t0-t3, f12-f19 and the saved ones. Temporaries, HI/LO and the function's own stack frame are not
   compared there, because register allocation and frame layout change them without changing behaviour; `--strict`
   compares all of them.
+- **Following calls.** Stopping at the first call leaves blind spots: a non-leaf function is compared only up to that
+  call, and a local whose address it passes (a struct filled in for the callee) is in the uncompared frame, so a wrong
+  value there is not seen. `--follow-calls` runs calls and tail jumps into the module's own code (its `.text`
+  sections; import stubs, data and unmapped addresses still end the run) on both sides, so the callee's result shows
+  the difference, and compares where control finally leaves: the return, or the first import, syscall or call out of
+  module code at any depth. More states may then stop on something the interpreter does not model (VFPU code in a
+  callee, the step budget); they are counted as not checked. A module without section headers is run without
+  following, and the report says so.
+- **When it cannot decide.** A candidate runs at the original's address, so when the two bodies differ in length, some
+  addresses are its own code on one side and the next function, or the rest of the original, on the other. A run that
+  uses such an address (a jump, a load or a store) is counted as `cannot decide`. So is a load of placed data (a
+  string, a jump table) where the original has other bytes, and a stored pointer to a local when the frame layouts
+  differ. One such state is enough: the verdict is then `NOT_CHECKED` or, when another state shows a difference,
+  `DIFFERENT`, never one of the two `SAME` verdicts. A candidate that runs off its end where the original does not is
+  `DIFFERENT`.
 - **Verdicts.** `SAME_RESULTS` ("behaves like the original on N states") is a separate tier, never counted as matched:
-  only EXACT counts, and no proof, ledger or progress figure reads it. `DIFFERENT` names the first state and the first
-  differing exit, register or address. `NOT_CHECKED` gives the reason. A state the retail side cannot finish (it
-  leaves the modelled memory, runs out of steps or meets an instruction the interpreter does not model) is not
-  checked and is counted by reason; one the candidate cannot finish where retail did is a difference.
+  only EXACT counts, and no proof, ledger or progress figure reads it. `SAME_TO_CALL` is weaker: at least one state
+  ended at a call (an import, or any call without `--follow-calls`), so it is the same only up to that call. The report
+  names the call; code after it and locals passed to it are not compared. When one side calls an import directly and
+  the other through a function of its own, the verdict is `DIFFERENT`. `DIFFERENT` names the first state and the first
+  differing exit, register or address. `NOT_CHECKED` gives the reason. A state the retail side cannot finish (it leaves
+  the modelled memory, runs out of steps or meets an instruction the interpreter does not model) is not checked and is
+  counted by reason; one the candidate cannot finish where retail did is a difference.
 - **Interpreter.** `tools/hstinterp.py`, project-authored from the MIPS32 ISA and the Allegrex extensions (no other
   interpreter's code), refuses by name what it does not model: the VFPU, COP0 and system instructions, division by
   zero, rounding modes other than nearest, FPU traps. Its FPU is IEEE single with round to nearest, denormals kept and
@@ -289,7 +307,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`tools/hstsdkunits.py`: runs of non-game functions that contain an `ins $zero` function; the list is in the
   toolchain lock). Game code keeps mwccpsp.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-02, the public sources use `mwcc219` (13,568 sources), `gcc171-O2` (110 sources), `gcc171x-O2` (20
+  Measured 2026-12-22, the public sources use `mwcc219` (14,019 sources), `gcc171-O2` (110 sources), `gcc171x-O2` (20
   sources) and `gcc171x-O1` (2 sources).
   <!-- hstprogress:end -->
 - `rodata=0xADDR`, `data=`, `sdata=`, `bss=`, `sbss=`: where the object's sections go when the function refers to
@@ -349,7 +367,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstnewlib.py` | Turn `hstlib.py` hits into exact library sources (preprocessed with `-nostdinc`: newlib's headers plus `include/`, no compiler header text); `--regenerate` rebuilds installed library sources and their clones from the release, file and function their notes record. |
 | `hstqueue.py` | Build work batches for matching agents: near misses first (ranked by code bytes per word left), then functions an earlier lane never reached, then fresh ones; never a matched or blocked function. Near-miss items carry their lever, and `--lever` offers only near misses with given levers. |
 | `hstnearmiss.py` | Re-measure the near misses in `wip/` and give each a word class (which words are wrong) and a lever: the kind of work it needs, decided from its calls, then its control flow, then whether only relocated fields differ (`body`, `structure`, `referent`, `permute`, `types`, `frame`, `expression`), with the `MWCC-DIGEST.md` sections to read. Writes `try/nearmiss-report.json` and `.md`; `hstnearperm.py` seeds only the levers a permuter can fix. |
-| `hstcheck.py` | Behavioural check of a near miss: runs the retail function and the candidate `hstmatch.py` linked from the same random (and, with `--captured`, captured) states in `hstinterp.py` and reports `SAME_RESULTS` ("behaves like the original on N states", never counted as matched), `DIFFERENT` with the first differing register or address, or `NOT_CHECKED` with the reason. See [Behavioural check of a near miss](#behavioural-check-of-a-near-miss). |
+| `hstcheck.py` | Behavioural check of a near miss: runs the retail function and the candidate `hstmatch.py` linked from the same random (and, with `--captured`, captured) states in `hstinterp.py` and reports `SAME_RESULTS` ("behaves like the original on N states", never counted as matched), `SAME_TO_CALL` (the same up to a call it names), `DIFFERENT` with the first differing register or address, or `NOT_CHECKED` with the reason. See [Behavioural check of a near miss](#behavioural-check-of-a-near-miss). |
 | `hstattempts.py` | Attempt ledger (`try/attempts.json`): one status per function (`exact`, `near`, `skip`, `untouched`, `blocked`) from the batches, the lanes' progress files, `src/`, `wip/` and `data/blocked_functions.json`; `blocked` validates the blocked list. |
 | `hstfamily.py` | Compiler-family predictor (Metrowerks game code versus Sony psp-gcc SDK code) for functions that have no source yet; `evaluate` reports its cross-validated accuracy, `predict` writes `try/family-predictions.json`, which `hstqueue.py --public-first` uses. |
 | `hstreview.py` | Local web app (127.0.0.1) for the owner's human review of matched sources. |
@@ -357,7 +375,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstorigin.py` | Classify every source by origin (`game`, `newlib`, `mw-runtime`, `sony-prx`, `sony-middleware-sgx`, `gcc-unattributed`) and write `ORIGINS.json`; prints counts and bytes per class. |
 | `hstbootstrap.py` | `--out DIR --eboot FILE --sharing FILE`: check your decrypted executables against `data/modules.json` and write the campaign directory (ledger and input selection) the other tools read. |
 | `hstpublish.py` | `--out DIR`: copy the would-be public tree, without the Sony SDK classes and without anything gitignored, and print what was left out. Never touches a git remote. |
-| `hstpublic.py` | Maintainers: `sync` mirrors the `hstpublish.py` tree into the public-branch worktree and commits it; `check COMMIT` (run by the pre-push hook) refuses a commit that contains a non-publishable source. |
+| `hstpublic.py` | Maintainers: `sync` mirrors the `hstpublish.py` tree into the public-branch worktree and commits it; `check COMMIT` (run by the pre-push hook) refuses a commit that contains a non-publishable source; `check-figures` (run by the hook for a push to main) refuses a pushed tip whose figures are lower than the main it replaces; `install-hook` installs the versioned hook. |
 | `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block. |
 | `hstrelease.py` | Maintainers: the whole publish in one command. Dry run by default; `--apply -m MSG` runs push preparation and commits on `full`, refreshes the figures in a clean worktree (with the git-ignored build and port reports copied in), refuses if any published figure would go down, unless a recorded correction (`data/figure-corrections.json`, [docs/COMPLETION.md "Corrections"](COMPLETION.md#corrections)) covers exactly that drop and `docs/PROGRESS.md` lists it, syncs the public worktree and re-matches its new sources; `--push` also pushes and verifies the remote. |
 | `hsttu.py` | Recovers the game's translation units (its original source files) into `data/translation-units.json`: a function that loads a file-name string (the Sharing module is a debug build whose assertions name their file), its EBOOT.BIN twin (unique signatures in the same order in both modules), the functions between two of the same unit (link order), and the functions of a C++ class whose other known functions are in one unit (its exclusive virtuals and the constructors and destructors that store its vtable; never across another unit). SDK library functions never join a unit; a unit split by another refuses the write. `--check` compares the committed file. Needs your decrypted modules. |
@@ -474,7 +492,8 @@ they are excluded from public releases; in a public build those functions come f
 boundary lists in `ghidra/` are not filtered.)
 
 `PRIVATE_PATHS`, next to `EXCLUDED_CLASSES`, lists the maintainer-only files that are never published: working research notes,
-and the scripts that run external agent lanes.
+the scripts that run external agent lanes, and the maintainers' pre-push hook (`tools/hooks/pre-push`, installed
+with `python tools/hstpublic.py install-hook`).
 
 ## The private campaign pipeline
 
