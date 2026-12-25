@@ -19,6 +19,6 @@ extern "C" void FUN_000c29bc(float value1, float value2, BodyObj *self, const Fl
     self->unk134 = *valueArg;
     self->vec30 = first;
     self->vec10 = self->vec30;
-    FUN_00022548(&self->vec40, self->block90, &second);
+    FUN_00022548(&self->vec40, &self->block90, &second);
     self->unk128 = 0;
 }

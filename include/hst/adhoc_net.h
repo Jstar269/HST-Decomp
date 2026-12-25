@@ -7,7 +7,9 @@ enum {
   UTILITY_MODULE_NET_COMMON = 0x100,        /* module ids for the utility loader */
   UTILITY_MODULE_NET_ADHOC = 0x101,
   ADHOC_NET_SIZE = 0x288,                   /* allocation size of one service object */
-  ADHOC_MAX_PAYLOAD = 0x5a4                 /* default buffer size, also the payload size handed to the matching start call */
+  ADHOC_MAX_PAYLOAD = 0x5a4                 /* 1,444 bytes, the PSP's largest PDP datagram: default size of the working
+                                               buffers and of the PDP socket's buffer (not the length of the option data
+                                               given to the matching start call) */
 };
 
 typedef struct AdhocObj AdhocObj; /* virtual object released through its destructor */

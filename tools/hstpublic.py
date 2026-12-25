@@ -25,7 +25,8 @@ PRIVATE_TOKEN). The pre-push hook runs it on every pushed commit and refuses any
 
 `check-figures <commit> --replaces <sha> --remote <url>` is the never-lower guard of tools/hstrelease.py step 3 for a
 push that moves the public main to <commit>, against the main it replaces (<sha>, as the remote advertised it to the
-hook; all zeros refuses unless HST_FIRST_PUBLISH=1), so a hand `sync` and push, or a fast-forward to a commit another
+hook; all zeros refuses unless HST_FIRST_PUBLISH=1 is set for that one push, never in a shell profile: exported, it lets
+a push to any repository without a main through), so a hand `sync` and push, or a fast-forward to a commit another
 branch of the remote holds, is held to the same figures as tools/hstrelease.py. The pre-push hook runs it once per push
 to main.
 
@@ -131,7 +132,7 @@ def check_figures(commit: str, replaces: str, remote: str, first_publish: bool =
     if replaces == ZERO:
         if not first_publish:
             return [f"{remote} has no main: it is not the public repository (whose main is never deleted); for the "
-                    "first publish set HST_FIRST_PUBLISH=1"]
+                    "first publish set HST_FIRST_PUBLISH=1 for that one command only, never exported in a shell profile"]
         base = None
     else:
         have = subprocess.run(["git", "cat-file", "-e", f"{replaces}^{{commit}}"], cwd=ROOT, capture_output=True)
@@ -158,12 +159,28 @@ def check_figures(commit: str, replaces: str, remote: str, first_publish: bool =
 HOOK = Path(__file__).resolve().parent / "hooks" / "pre-push"
 
 
+def configured_hooks_path() -> str:
+    """The core.hooksPath setting git uses here, from any configuration file ("" when none sets it)."""
+    r = subprocess.run(["git", "config", "--get", "core.hooksPath"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    return r.stdout.strip()
+
+
 def install_hook() -> int:
     """Copy the versioned pre-push hook (tools/hooks/pre-push) into this repository's shared hooks directory, keeping a
-    different hook that is there as pre-push.bak-<date>[-n]."""
+    different hook that is there as pre-push.bak-<date>[-n]. A pre-push that is a symbolic link is replaced: writing
+    through it would change a file somewhere else. Refuses while core.hooksPath is set, because git then never runs the
+    hook installed here."""
+    elsewhere = configured_hooks_path()
+    if elsewhere:
+        print(f"REFUSED: core.hooksPath is set to {elsewhere}, so git runs the hooks there and would never run the one "
+              "installed here; nothing was installed", file=sys.stderr)
+        return 1
     hooks = Path(git(ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()) / "hooks"
     hooks.mkdir(exist_ok=True)
     dest, want = hooks / "pre-push", HOOK.read_bytes()
+    if dest.is_symlink():
+        print(f"replaced the symbolic link {dest} (it pointed to {os.readlink(dest)}, which is left as it is)")
+        dest.unlink()
     if dest.exists() and dest.read_bytes() == want:
         print(f"{dest} is already the versioned hook")
         return 0

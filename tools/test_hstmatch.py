@@ -208,7 +208,7 @@ class CompilePhaseFailure(unittest.TestCase):
 
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native"}), \
                  patch.object(M, "ROOT", tmp), \
-                 patch.object(M, "run_wsl", side_effect=fake_run_wsl), \
+                 patch.object(M, "run_wsl", side_effect=lambda *a, **kw: fake_run_wsl(*a, **kw) or 0), \
                  patch.object(sys, "argv", ["hstmatch.py", "--quiet", str(src), "--json", str(json_out)]):
                 ret = M.main()
 
@@ -238,7 +238,7 @@ class CompilePhaseFailure(unittest.TestCase):
 
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native"}), \
                  patch.object(M, "ROOT", tmp), \
-                 patch.object(M, "run_wsl", side_effect=fake_run_wsl), \
+                 patch.object(M, "run_wsl", side_effect=lambda *a, **kw: fake_run_wsl(*a, **kw) or 0), \
                  patch.object(sys, "argv", ["hstmatch.py", "--quiet", str(src)]):
                 with self.assertRaises(RuntimeError):
                     M.main()
@@ -278,7 +278,7 @@ def run_matcher(tmp: Path, obj: bytes, argv_extra: tuple[str, ...] = (), build_n
 
     env = {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native", "HST_PSPDEV_BIN": "/fake/pspdev"}
     with patch.dict(os.environ, env), patch.object(M, "ROOT", tmp), patch.object(M, "EXTRA_SYMBOLS", []), \
-            patch.object(M, "run_wsl", side_effect=fake_run_wsl), \
+            patch.object(M, "run_wsl", side_effect=lambda *a, **kw: fake_run_wsl(*a, **kw) or 0), \
             patch.object(M, "module_bytes", return_value=(CODE, {"file_offset": 0, "start": 0x100000})), \
             patch.object(sys, "argv", ["hstmatch.py", "--quiet", str(src), "--json", str(tmp / "r.json"), *argv_extra]):
         rc = M.main()

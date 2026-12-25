@@ -80,6 +80,10 @@ SUN_NOTICE = ("/*\n * ====================================================\n"
 STRCPY = ("/* HSTMATCH module=EBOOT.BIN start=0x000149a8 end=0x00014a58 symbol=strcpy lang=c99 cc=gcc171-O2 */\n"
           "/* Library source: newlib 1.14.0 libc_string/strcpy.c function strcpy, preprocessed (comments kept). */\n"
           "char *strcpy(char *d, const char *s);\n")
+STRCMP = ("/* HSTMATCH module=EBOOT.BIN start=0x00014934 end=0x000149a8 symbol=strcmp lang=c99 cc=gcc171-O2 */\n"
+          "/* Library source: newlib 1.14.0 libc_machine_mips/strcmp.c function strcmp, preprocessed (comments kept). */\n"
+          "/*\n * Copyright (c) 2001 Red Hat, Inc.\n *\n * The authors hereby grant permission to use, copy, modify, "
+          "distribute,\n * and license this software. */\nint strcmp(const char *a, const char *b);\n")
 BASE_TOML = """version = 1
 
 [[annotations]]
@@ -156,6 +160,26 @@ class CheckCommandTests(unittest.TestCase):
         rc, out = self.check()
         self.assertEqual(rc, 1, out)
         self.assertIn("src/eboot/FUN_00100000.c", out)
+
+    def test_the_red_hat_notice_of_2001_and_a_two_part_directory(self) -> None:
+        self.add("src/eboot/strcmp_00014934.c", STRCMP)
+        entry = R.Entry(self.root / "src/eboot/strcmp_00014934.c")
+        self.assertEqual(entry.upstream, "libc/machine/mips/strcmp.c")
+        self.assertEqual(entry.expression, "LicenseRef-Newlib-Red-Hat-2001")
+        self.assertEqual(entry.copyrights, ["Copyright (c) 2001 Red Hat, Inc."])
+
+    def test_gnu_text_needs_a_gpl_annotation(self) -> None:
+        self.add("src/eboot/__adddf3_0002166c.c", GAME + "/* Copyright (C) 1994 Free Software Foundation, Inc. */\n"
+                 "double f(double a) { return a; }\n")
+        rc, out = self.check()
+        self.assertEqual(rc, 1, out)
+        self.assertIn("carries a third-party notice (GNU/FSF)", out)
+        (self.root / "LICENSES" / "GPL-3.0-or-later.txt").write_text("GPL\n", encoding="utf-8")
+        with (self.root / "REUSE.toml").open("a", encoding="utf-8") as f:
+            f.write('\n[[annotations]]\npath = "src/eboot/__adddf3_0002166c.c"\nprecedence = "override"\n'
+                    'SPDX-FileCopyrightText = "x"\nSPDX-License-Identifier = "GPL-3.0-or-later"\n')
+        rc, out = self.check(regenerate=False)
+        self.assertEqual(rc, 0, out)
 
     def test_a_later_annotation_cannot_replace_the_generated_newlib_licence(self) -> None:
         self.add("src/eboot/strcpy_000149a8.c", STRCPY)

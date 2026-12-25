@@ -36,8 +36,8 @@ void FUN_0028dc78(BlendObj *o, int idx)
     if (v == 0) {
         o->elapsed = -1.0f;
         o->duration = 0.0f;
-        o->unk48 = &DAT_003f3b14[o->tableIndex];
-        FUN_0028d698(o, 0, o->unk48);
+        o->keys[0] = &DAT_003f3b14[o->tableIndex];
+        FUN_0028d698(o, 0, o->keys[0]);
         return;
     }
     base = FUN_0028f054(DAT_003f3b10, DAT_003f3b14[o->tableIndex].unk28);
@@ -54,7 +54,7 @@ void FUN_0028dc78(BlendObj *o, int idx)
     if (rem > 0) {
         PoolEntry *to = &DAT_003f3b14[next];
         PoolEntry *from = &DAT_003f3b14[o->tableIndex];
-        o->unk48 = 0;
+        o->keys[0] = 0;
         FUN_0028d698(o, 1, from);
         FUN_0028d698(o, 2, to);
         o->elapsed = 0.0f;

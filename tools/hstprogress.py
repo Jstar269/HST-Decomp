@@ -66,6 +66,8 @@ import hstclean
 import hstmatch as M
 import hstorigin
 import hstpublish
+import hstreuse
+from hstbadge import GREY, Pill, draw
 
 ROOT = M.ROOT
 CSV_PATH = ROOT / "docs" / "progress.csv"
@@ -353,6 +355,58 @@ def badge(ladder: dict) -> dict:
                        f"{shown(ladder['t1_percent'], ladder['t1_bytes'] >= ladder['scope_bytes'])}%)", "color": color}
 
 
+# The README's first row. Our own drawings (hstbadge.py): the figures of the table below it, the licences of the licence
+# map (hstreuse.py, which also checks that file) and the platform. Two badges come from outside on purpose: GitHub's own
+# state of the CodeQL workflow on main, and the REUSE service's verdict, whose worth is that someone else gives it.
+BADGE_FILE, PLATFORM_FILE = "docs/progress-badge.svg", "docs/platform-badge.svg"
+REPO = "https://github.com/Jstar269/hst-decomp"
+
+
+def headline(total: dict) -> list[tuple[str, str]]:
+    """(name, percentage) of the README's two headline figures: its glance table, its badge and the badge's text
+    alternative all show these."""
+    t = total
+    return [("Code matched", shown(t["percent_code_bytes"], t["matched_code_bytes"] >= t["code_bytes"]) + "%"),
+            ("Functions matched", shown(100 * t["matched_functions"] / t["functions"], t["matched_functions"] >= t["functions"]) + "%")]
+
+
+def badge_alt(figures: list[tuple[str, str]]) -> str:
+    (code, code_share), (functions, functions_share) = figures
+    return f"{code}: {code_share}, {functions.lower()}: {functions_share}"
+
+
+def badge_svgs(figures: list[tuple[str, str]]) -> dict[str, str]:
+    """{path: text} of the drawings this tool writes; `figures` as headline() gives them."""
+    pills = [Pill(label, value, float(value.rstrip("%"))) for label, (_name, value) in zip(("code matched", "functions"), figures)]
+    return {BADGE_FILE: draw(pills, badge_alt(figures)),
+            PLATFORM_FILE: draw([Pill("PSP", "UCUS98701", color=GREY)], "Platform: PSP, UCUS98701")}
+
+
+def badge_row(figures: list[tuple[str, str]], licences: list[str]) -> str:
+    """The generated README row: every badge with its text alternative and its link."""
+    return "\n".join([
+        f"[![{badge_alt(figures)}]({BADGE_FILE})](docs/PROGRESS.md)",
+        f"[![CodeQL on main]({REPO}/actions/workflows/codeql.yml/badge.svg?branch=main)]"
+        f"({REPO}/actions/workflows/codeql.yml?query=branch%3Amain)",
+        "[![REUSE status](https://api.reuse.software/badge/github.com/Jstar269/hst-decomp)]"
+        "(https://api.reuse.software/info/github.com/Jstar269/hst-decomp)",
+        f"[![{hstreuse.licence_alt(licences)}]({hstreuse.LICENCE_BADGE})](#license)",
+        f"[![Platform: PSP, UCUS98701]({PLATFORM_FILE})](#hst-decomp)"])
+
+
+def write_badges(fig: dict, licences: list[str], root: Path = ROOT) -> list[str]:
+    files = {**badge_svgs(headline(fig["total"])), hstreuse.LICENCE_BADGE: hstreuse.licence_badge(licences)}
+    for rel, text in files.items():
+        (root / rel).write_text(text, encoding="utf-8", newline="\n")
+    return list(files)
+
+
+def compare_badges(fig: dict, licences: list[str], root: Path = ROOT) -> list[str]:
+    files = {**badge_svgs(headline(fig["total"])), hstreuse.LICENCE_BADGE: hstreuse.licence_badge(licences)}
+    return [f"{rel} is missing" if not (root / rel).is_file() else f"{rel} differs from the figures and licences of this tree"
+            for rel, text in files.items() if not (root / rel).is_file() or (root / rel).read_text(encoding="utf-8") != text]
+
+
 def compare_readme(fig: dict) -> list[str]:
     """Differences between the public code figure and the README's progress table ('' list when they agree)."""
     text = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -376,7 +430,7 @@ def compare_readme(fig: dict) -> list[str]:
 # block already shows, so a block is not stale only because a day has passed).
 
 BLOCK = re.compile(r"<!-- hstprogress:begin ([\w-]+) -->(.*?)<!-- hstprogress:end -->", re.S)
-BLOCK_FILES = {"README.md": ("readme-glance", "readme-progress"),
+BLOCK_FILES = {"README.md": ("readme-badge", "readme-glance", "readme-progress"),
                "docs/COMPLETION.md": ("completion-date", "completion-t1", "completion-t2", "completion-t3",
                                       "completion-t4", "completion-clean"),
                "docs/GUIDE.md": ("guide-source-kinds", "guide-profiles"),
@@ -445,7 +499,7 @@ def source_kinds(classes: dict[str, str], root: Path = ROOT) -> dict:
         profiles[profile] = profiles.get(profile, 0) + 1
         if kind == "clone" and cls == "newlib":
             newlib_clones += 1
-    return {"sources": sum(kinds.values()), "kinds": kinds, "classes": by_class, "newlib_clones": newlib_clones,
+    return {"licences": hstreuse.tree_licences(), "sources": sum(kinds.values()), "kinds": kinds, "classes": by_class, "newlib_clones": newlib_clones,
             "profiles": profiles}
 
 
@@ -473,30 +527,29 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         f"| **Both** | {t['matched_functions']:,} / {t['functions']:,} | {t['matched_code_bytes']:,} / {t['code_bytes']:,} | "
         f"{t['percent_code_bytes']:.3f} % |"])
     # The plain-language summary at the top of the README, laid out as lbp-psp-decomp's (tools/lbppublish.py): the
-    # two tier-1 figures the trackers show (code and functions matched, the comparable ones: exact matches over every
+    # two tier-1 figures (code and functions matched, the comparable ones: exact matches over every
     # function of the game's program files, Sony SDK code included), how much of the disc's program files the whole
     # build reproduces (tier 2, the project's own measure, dated by its build), then the project's stricter figure.
     # The publishable-scope share leaves Sony SDK code out of the total, so it is not comparable with other projects'
     # figures: docs/PROGRESS.md shows it, labelled so, and the glance does not.
     built = ladder.get("t2_built")
+    (code_name, code_share), (functions_name, functions_share) = headline(t)
     glance = "\n".join([
         "| | Progress | What it counts |",
         "|---|---|---|",
-        f"| **Code matched** (T1) | **{shown(t['percent_code_bytes'], t['matched_code_bytes'] >= t['code_bytes'])}%** | "
+        f"| **{code_name}** (T1) | **{code_share}** | "
         f"{t['matched_code_bytes']:,} of the {t['code_bytes']:,} code bytes of the game's two program files "
         "(`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source "
         "compiles, function by function, to the game's exact bytes. |",
-        f"| **Functions matched** (T1) | "
-        f"**{shown(100 * t['matched_functions'] / t['functions'], t['matched_functions'] >= t['functions'])}%** | "
+        f"| **{functions_name}** (T1) | **{functions_share}** | "
         f"{t['matched_functions']:,} of the {t['functions']:,} functions of the same two files. |",
         f"| **Built from source** (T2) | **{shown(ladder['t2_percent'], ladder['t2_bytes'] >= ladder['scope_bytes'])}%** | "
         "The share of every byte of the six program files on the disc (code, data and relocation tables) that the "
         "whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable "
         "with other projects' figures. |",
         "",
-        "Code and functions matched are the figures the trackers "
-        "([bytematch.dev](https://bytematch.dev/Jstar269/hst-decomp), [recomp.fyi](https://recomp.fyi)) show, and "
-        "the ones to compare with other matching decompilations: objdiff's matched code and functions, exact matches "
+        "Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched "
+        "code and functions, exact matches "
         "only, over every function of the game's program files, including the Sony SDK code this repository does not "
         "publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish "
         "line is stricter: the whole build must also work when moved to another address, and every source must be "
@@ -547,7 +600,7 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         *(f"| Tier {n}: {label} | {ladder[f't{n}_bytes']:,} B | {scope} | {ladder[f't{n}_percent']:.3f}% |"
           for n, label in ((1, "function matches"), (2, "whole-module build"), (3, "shifted build"),
                            (4, "strict (reviewed)")))])
-    return {"readme-glance": glance, "readme-progress": readme, "completion-date": date,
+    return {"readme-badge": badge_row(headline(t), kinds["licences"]), "readme-glance": glance, "readme-progress": readme, "completion-date": date,
             "completion-t1": tier(1), "completion-t2": tier(2), "completion-t3": tier(3),
             "completion-t4": tier(4) + ")", "completion-clean": f"{t['percent_clean']:.3f}% ({t['clean_code_bytes']:,} of {t['code_bytes']:,} B", "guide-source-kinds": breakdown + "\n" + compilers,
             "guide-profiles": profiles, "progress-figures": figures, "progress-corrections": render_corrections(fixes)}
@@ -689,7 +742,11 @@ def main() -> int:
               + ("agree" if not block_diffs else "DIFFER (python tools/hstprogress.py --write rewrites them)"))
         for d in block_diffs:
             print("  " + d)
-        status = 1 if diffs or report_diffs or block_diffs else 0
+        badge_diffs = compare_badges(fig, kinds()["licences"])
+        print("README badges (docs/*-badge.svg): " + ("agree" if not badge_diffs else "DIFFER"))
+        for d in badge_diffs:
+            print("  " + d)
+        status = 1 if diffs or report_diffs or block_diffs or badge_diffs else 0
     if args.private:
         full = measure(all_modules, include_excluded=True, classes=classes, led=led, from_proofs=args.proofs)
         t = full["total"]
@@ -707,6 +764,7 @@ def main() -> int:
         drawn = [p.relative_to(ROOT).as_posix() for p in hstviz.write()]
         import hstreport  # the objdiff report recomp.fyi reads, from the same figures
         report = hstreport.write(*hstreport.inputs_from(fig, sc, led, classes)).relative_to(ROOT).as_posix()
+        drawn += write_badges(fig, kinds()["licences"])
         docs = write_blocks(render_blocks(fig, ladder, kinds(), args.date, fixes))
         print(f"wrote {JSON_PATH.name}, {CSV_PATH.relative_to(ROOT).as_posix()} ({len(rows)} rows), {', '.join(drawn)}, {report}"
               + (f"; figure blocks in {', '.join(docs)}" if docs else "; figure blocks unchanged"))

@@ -258,6 +258,39 @@ def load_functions(ledger: dict, name: str) -> dict[int, tuple[int, tuple]]:
     return out
 
 
+BAD_HEADER = "BAD_HEADER"       # a candidate whose own header hstmatch.py refuses to read
+MATCH_BATCH = 200
+
+
+def match_candidates(files: list[Path], gen: Path, symbols: Path, parallel: int) -> dict[str, str]:
+    """{resolved path: hstmatch.py's status} of every candidate. The retargeted header of a candidate can be one that
+    hstmatch.py refuses (a helpers= range mapped onto the function itself): it reads all headers before it compiles
+    anything, so one such file would end the whole call. Those are left out here, by name. A call that writes no result
+    stops the run with that program's last lines."""
+    status, good = {}, []
+    for p in files:
+        try:
+            M.parse_header(p)
+        except ValueError as error:
+            status[str(p.resolve())] = BAD_HEADER
+            print(f"left out: {str(error).splitlines()[0]}", file=sys.stderr)
+        else:
+            good.append(p)
+    for k in range(0, len(good), MATCH_BATCH):
+        part = gen / f"summary-{k // MATCH_BATCH}.json"
+        part.unlink(missing_ok=True)            # an earlier run with the same --tag: its verdicts are not this run's
+        run = subprocess.run([sys.executable, str(Path(M.__file__)), "--quiet", "--parallel", str(parallel), "--symbols-extra",
+                              str(symbols), "--json", str(part), *map(str, good[k:k + MATCH_BATCH])],
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+        if not part.is_file():
+            tail = run.stdout.decode("utf-8", errors="replace").strip().splitlines()[-6:]
+            raise SystemExit(f"hstmatch.py wrote no result for candidates {k + 1} to {k + len(good[k:k + MATCH_BATCH])} "
+                             f"(exit {run.returncode}); nothing was written to src/:\n  " + "\n  ".join(tail))
+        for row in json.loads(part.read_text(encoding="utf-8")):
+            status[str((M.ROOT / row["source"]).resolve())] = row["status"]
+    return status
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tag", required=True, type=tag_arg)
@@ -348,14 +381,7 @@ def main() -> int:
     extra_path = gen / "symbols-extra.txt"
     extra_path.write_text("".join(f"{name} = 0x{address:08x};\n" for name, address in sorted(extra.items())),
                           encoding="utf-8", newline="\n")
-    status = {}
-    cmd = [sys.executable, str(Path(M.__file__)), "--quiet", "--parallel", str(args.parallel),
-           "--symbols-extra", str(extra_path), "--json"]
-    for k in range(0, len(files), 200):
-        part = gen / f"summary-{k // 200}.json"
-        subprocess.run(cmd + [str(part)] + [str(p) for p in files[k:k + 200]], stdout=subprocess.DEVNULL)
-        for row in json.loads(part.read_text(encoding="utf-8")):
-            status[str((M.ROOT / row["source"]).resolve())] = row["status"]
+    status = match_candidates(files, gen, extra_path, args.parallel)
     dest_dir = M.ROOT / "src" / SRC_DIRS[args.module]
     dest_dir.mkdir(parents=True, exist_ok=True)
     # a run source (one file over several functions) covers every target inside its range, not only its start, and

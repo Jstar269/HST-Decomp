@@ -19,6 +19,22 @@ SONY_B = {"131": "", "171": f"-B {H}/psp-gcc-1.7.1/lib/gcc-lib/psp/3.3.3+allegre
 DROP = re.compile(r"^\s*(\.ident|\.file|#|$)")
 
 
+LABEL = re.compile(r"\$L[A-Za-z]*[0-9]+")
+
+
+def insns(p: Path) -> list[str]:
+    """The instruction lines: no comments (a 64-bit host prints constants wider there), labels numbered in the order
+    of their first use (the two compilers create different numbers of labels that are never printed)."""
+    seen: dict[str, str] = {}
+    out = []
+    for l in p.read_text(errors="replace").splitlines():
+        if DROP.match(l):
+            continue
+        l = l.split("\t#")[0].rstrip()
+        out.append(LABEL.sub(lambda m: seen.setdefault(m[0], f"$L{len(seen)}"), l))
+    return out
+
+
 def to_wsl(p: Path) -> str:
     s = str(p.resolve()).replace("\\", "/")
     return f"/mnt/{s[0].lower()}{s[2:]}"
@@ -37,7 +53,7 @@ def header(text: str) -> dict:
 
 
 def sources(only, files):
-    paths = [Path(f) for f in files] if files else sorted(p for p in (ROOT / "src").rglob("*")
+    paths = [Path(f).resolve() for f in files] if files else sorted(p for p in (ROOT / "src").rglob("*")
                                                               if p.suffix in (".c", ".cpp"))
     for p in paths:
         h = header(p.read_text(encoding="utf-8", errors="replace"))
@@ -53,20 +69,22 @@ def main():
     ap.add_argument("--variant", required=True)
     ap.add_argument("--base", default="")
     ap.add_argument("--ext-flag", default="-mext", help="candidate flag for the x profiles")
+    ap.add_argument("--both", default="", help="flags added for both compilers, e.g. --both=-mext")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--files", nargs="*")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--out")
     ap.add_argument("--show", type=int, default=0)
     a = ap.parse_args()
-    cand = f"$HOME/hst-gcc33/{a.variant}/bin/psp-gcc"
+    home = "lbp-gcc4" if a.variant.startswith("psp-gcc-") else "hst-gcc33"
+    cand = f"$HOME/{home}/{a.variant}/bin/psp-gcc"
     items = list(sources(a.only, a.files))
     work = Path(tempfile.mkdtemp(prefix="g33cmp.", dir=ROOT / "build"))
     cmds = []
     for i, (p, h, v, x, o) in enumerate(items):
         lang = "-x c++" if p.suffix == ".cpp" else "-x c"
         extra = h.get("extra", "")
-        fl = f"-{o} -G0 -fno-merge-constants"
+        fl = f"-{o} -G0 -fno-merge-constants {a.both}"
         w = to_wsl(work)
         name = shlex.quote(p.name)
         cmds.append(
@@ -92,8 +110,8 @@ def main():
             if a.show and shown < a.show and (work / f"{i}.c.log").exists():
                 print("FAIL", rel, (work / f"{i}.c.log").read_text(errors="replace")[:600]); shown += 1
             continue
-        ls = [l.rstrip() for l in s.read_text(errors="replace").splitlines() if not DROP.match(l)]
-        lc = [l.rstrip() for l in c.read_text(errors="replace").splitlines() if not DROP.match(l)]
+        ls = insns(s)
+        lc = insns(c)
         if ls == lc:
             res["same"].append(rel); t[0] += 1
         else:
@@ -107,7 +125,7 @@ def main():
         print(f"{k:14} same {tally[k][0]:5}  diff {tally[k][1]:5}  fail {tally[k][2]:5}")
     print(f"total same {len(res['same'])} diff {len(res['diff'])} fail {len(res['fail'])} of {len(items)}")
     if a.out:
-        Path(a.out).write_text(json.dumps({"variant": a.variant, "base": a.base, "tally": tally, **res}, indent=1))
+        Path(a.out).write_text(json.dumps({"variant": a.variant, "base": a.base, "both": a.both, "tally": tally, **res}, indent=1))
     for f in work.iterdir():
         f.unlink()
     work.rmdir()

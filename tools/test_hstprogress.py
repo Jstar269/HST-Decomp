@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import struct
 import sys
 import tempfile
@@ -152,7 +153,7 @@ class OutputTests(unittest.TestCase):
         self.assertEqual((t["code_bytes"] - t["matched_code_bytes"], t["functions"] - t["matched_functions"]), (32, 1))
         ladder = P.tier_ladder(t["code_bytes"], t["matched_code_bytes"],
                                {"A": {"module": "A", "t2_source_bytes": {"src/a.c": t["code_bytes"] - 1}}}, None)
-        kinds = {"sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
+        kinds = {"licences": ["CC0-1.0"], "sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
                  "profiles": {"mwcc219": 1}}
         blocks = P.render_blocks(fig, ladder, kinds, "2000-01-01")
         self.assertNotIn("100.0%", blocks["readme-glance"])
@@ -179,7 +180,7 @@ class OutputTests(unittest.TestCase):
                              percent_clean=2.5),
                "near_misses": 3, "sources": 10}
         ladder = P.tier_ladder(8000, 400, {}, None)
-        kinds = {"sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
+        kinds = {"licences": ["CC0-1.0"], "sources": 1, "kinds": {"hand": 1}, "classes": {"game": 1}, "newlib_clones": 0,
                  "profiles": {"mwcc219": 1}}
         blocks = P.render_blocks(fig, ladder, kinds, "2000-01-01")
         glance = blocks["readme-glance"]
@@ -192,6 +193,41 @@ class OutputTests(unittest.TestCase):
         row = next(r for r in blocks["progress-figures"].splitlines() if "publishable scope" in r)
         self.assertIn("not comparable", row)
         self.assertIn("13.333%", row)
+
+    def test_the_progress_badge_draws_the_headline_figures(self) -> None:
+        figs = P.headline(figures()["total"])
+        root = ET.fromstring(P.badge_svgs(figs)[P.BADGE_FILE])
+        self.assertEqual((root.get("role"), root.get("aria-label"), root.find("{*}title").text), ("img", *[P.badge_alt(figs)] * 2))
+        self.assertEqual([t.text for t in root.findall("{*}text")], ["code matched", figs[0][1], "functions", figs[1][1]])
+        lines = [float(r.get("width")) for r in root.findall("{*}rect") if r.get("y") == "17"]      # track, filled, twice
+        for (_name, value), track, filled in zip(figs, lines[::2], lines[1::2]):
+            self.assertAlmostEqual(filled / track, float(value.rstrip("%")) / 100, places=2)
+
+    def test_a_badge_that_differs_is_found(self) -> None:
+        fig, names = figures(), ["CC0-1.0", "MIT"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            self.assertEqual(len(P.compare_badges(fig, names, root)), 3)
+            files = P.write_badges(fig, names, root)
+            self.assertEqual((len(files), P.compare_badges(fig, names, root)), (3, []))
+            self.assertRegex(P.compare_badges(fig, ["MIT"], root)[0], "license-badge.svg differs")
+            for rel in files:
+                text = (root / rel).read_text(encoding="utf-8")
+                (root / rel).write_text(text.replace("<title>", "<title>x"), encoding="utf-8", newline="\n")
+                self.assertRegex(P.compare_badges(fig, names, root)[0], f"{Path(rel).name} differs")
+                (root / rel).write_text(text, encoding="utf-8", newline="\n")
+
+    def test_the_readme_row_shows_the_figures_and_licences_of_this_tree(self) -> None:
+        """On the files as they are, without the ledger, so every pull request's checks run it."""
+        readme = (P.ROOT / "README.md").read_text(encoding="utf-8")
+        table = re.findall(r"^\| \*\*(Code matched|Functions matched)\*\* \(T1\) \| \*\*([\d.]+%)\*\* \|", readme, re.M)
+        self.assertEqual([name for name, _v in table], ["Code matched", "Functions matched"])
+        names = P.hstreuse.tree_licences()
+        self.assertEqual(P.blocks_in(readme)["readme-badge"], P.badge_row(table, names))
+        for rel, text in {**P.badge_svgs(table), P.hstreuse.LICENCE_BADGE: P.hstreuse.licence_badge(names)}.items():
+            self.assertEqual((P.ROOT / rel).read_text(encoding="utf-8"), text, rel)
+        self.assertNotRegex(readme, r"!\[[^\]]*\]\(https://(bytematch\.dev|img\.shields\.io)")
 
     def test_visuals_are_well_formed_and_account_for_every_byte(self) -> None:
         import hstviz as V

@@ -9,6 +9,8 @@ struct PosLayer {
   char pad04[0x5c];
   float x;                             /* 0x60 */
   float y;                             /* 0x64 */
+  char pad68[0x10];
+  float alpha;                         /* 0x78 0..1 */
 };
 #else
 typedef struct PosLayer {
@@ -16,6 +18,8 @@ typedef struct PosLayer {
   char pad04[0x5c];
   float x;                             /* 0x60 */
   float y;                             /* 0x64 */
+  char pad68[0x10];
+  float alpha;                         /* 0x78 0..1 */
 } PosLayer;
 #endif
 

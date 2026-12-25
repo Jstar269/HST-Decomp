@@ -10,6 +10,8 @@ it and both interpreters must agree; otherwise those tests are skipped.
 from __future__ import annotations
 
 import atexit
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -19,6 +21,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstcheck as C  # noqa: E402
@@ -190,6 +193,34 @@ class ExitTest(unittest.TestCase):
         self.assertEqual(rep.verdict, "NOT_CHECKED")
         self.assertIn("division by zero", rep.text)
 
+    def test_a_division_by_zero_on_one_side_only_is_a_difference(self):
+        divides = code(div("a0", "a1"), jr("ra"), addiu("v0", "zero", 1))
+        guarded = code(NOP, jr("ra"), addiu("v0", "zero", 1))
+        for name, original, candidate in (("candidate", guarded, divides), ("original", divides, guarded)):
+            with self.subTest(name):
+                rep = check(original, candidate, states=[self.state(a0=7, a1=2), self.state(a0=7, a1=0)])
+                self.assertEqual((rep.verdict, rep.same, rep.different), ("DIFFERENT", 1, 1))
+                self.assertIn(f"only the {name} divides by zero", rep.text)
+        rep = check(divides, divides, states=[self.state(a0=7, a1=2), self.state(a0=7, a1=0)])
+        self.assertEqual((rep.verdict, rep.same, sum(rep.not_checked.values())), ("SAME_RESULTS", 1, 1))
+        # the original divides by zero and the candidate cannot be judged: still not checked, not a difference
+        rep = check(divides, code(VFPU_VADD, jr("ra"), NOP), states=[self.state(a0=7, a1=0)])
+        self.assertEqual(rep.verdict, "NOT_CHECKED")
+
+    def test_a_float_result_that_differs_is_named_when_it_is_not_compared(self):
+        def returns_float(bits: int) -> bytes:
+            return code(lui("t0", bits >> 16), mtc1("t0", 0), jr("ra"), addiu("v0", "zero", 0))
+        one, two = returns_float(0x3F800000), returns_float(0x40000000)
+        for returns in ("int", "int64"):
+            rep = check(one, two, returns=returns, states=states(5)) if returns == "int" else \
+                check(code(addiu("v1", "zero", 0)) + one, code(addiu("v1", "zero", 0)) + two, returns=returns, states=states(5))
+            self.assertEqual((rep.verdict, rep.float_differs), ("SAME_RESULTS", 5))
+            self.assertIn(f"$f0 differs on 5 of the same states and was NOT compared (--returns {returns})", rep.text)
+            self.assertEqual(rep.as_json()["float_result_differs"], 5)
+        self.assertEqual(check(one, two, returns="float", states=states(5)).verdict, "DIFFERENT")
+        self.assertNotIn("$f0", check(one, one, states=states(5)).text)             # nothing to say when it is the same
+        self.assertNotIn("$f0", check(one, two, returns="void", states=states(5)).text)    # asked not to look at a result
+
     def test_candidate_fault_where_the_original_finished_is_a_difference(self):
         rep = check(code(jr("ra"), NOP), code(lw("v0", "zero", 0), jr("ra"), NOP), states=[self.state()])
         self.assertEqual(rep.verdict, "DIFFERENT")
@@ -291,6 +322,53 @@ class CapturedStateTest(unittest.TestCase):
             p.write_text(json.dumps({"format": "something-else"}))
             with self.assertRaises(C.NotChecked):
                 C.captured_states(p)
+
+
+class FrameAndReplacedDataTest(unittest.TestCase):
+    """Two ways a candidate that changes the game's memory could pass as the same (both also fixed in lbpcheck.py)."""
+
+    def test_a_store_far_below_the_stack_pointer_is_not_the_functions_frame(self):
+        # in a real run another object can lie there; only the stack either side really used is left out
+        nothing = code(jr("ra"), addiu("v0", "zero", 1), NOP)
+        stray = code(sw("a0", "sp", -0x7000), jr("ra"), addiu("v0", "zero", 1))
+        rep = check(nothing, stray)
+        self.assertEqual(rep.verdict, "DIFFERENT", rep.text)
+        self.assertIn("only the candidate wrote it", rep.text)
+        # nor does a deeper frame on the other side hide it
+        deep = code(addiu("sp", "sp", -128), NOP, jr("ra"), addiu("sp", "sp", 128))
+        stray = code(sw("a0", "sp", -0x40), NOP, jr("ra"), NOP)
+        for original, candidate, who in ((deep, stray, "candidate"), (stray, deep, "original")):
+            self.assertIn(f"only the {who} wrote it", check(original, candidate).text)
+        framed = code(addiu("sp", "sp", -16), sw("a0", "sp", 4), jr("ra"), addiu("sp", "sp", 16))
+        other = code(addiu("sp", "sp", -16), sw("a0", "sp", 8), jr("ra"), addiu("sp", "sp", 16))
+        self.assertEqual(check(framed, other).verdict, "SAME_RESULTS")
+
+    def test_a_store_over_replaced_data_is_compared_with_what_the_game_had(self):
+        # the game has 9 there and the candidate's own data 7: a candidate that stores 7 changes the game's memory
+        original = code(NOP, NOP, jr("ra"), NOP)
+        store = code(lui("t0", HIGH), addiu("t1", "zero", 7), jr("ra"), sw("t1", "t0", DATA & 0xFFFF))
+        for in_file, captured in ((9, None), (0, 9)):               # from the module's file, and from a captured block
+            with self.subTest(in_file=in_file):
+                fn = C.Function("f", BASE, original, store, [(BASE, original.ljust(0x1C0, b"\0") + code(in_file))],
+                                [(DATA, code(7))])
+                st = states(1)[0]
+                if captured is not None:
+                    st.blocks.append((DATA, code(captured)))
+                rep = C.check(fn, [st], C.run_builtin, returns="void")
+                self.assertEqual(rep.verdict, "DIFFERENT", rep.text)
+                self.assertIn("original 0x09, candidate 0x07 (only the candidate wrote it)", rep.text)
+
+    def test_both_interpreters_report_how_deep_the_stack_went(self):
+        words = (addiu("sp", "sp", -32), jr("ra"), addiu("sp", "sp", 32))
+        st = states(1)[0]
+        sp = st.cpu.gpr[29]
+        fn = C.Function("f", BASE, code(*words), code(*words))
+        self.assertEqual(C.run_builtin(fn, st, False, 100).low_sp, sp - 32)
+        trace = [f"{n} pc=0x{BASE + 4 * n:08x} op=0x{w:08x}" + extra for n, (w, extra) in enumerate(zip(
+            words, (f" r29=0x{sp - 32:08x}", "", f" r29=0x{sp:08x}")))]
+        mem, end = C.side_memory(fn, st, False)
+        out = C.Nakagawa.outcome(BASE, end, st.cpu, mem, trace, "returned", I.RETURN_SENTINEL, 0)
+        self.assertEqual((out.kind, out.low_sp), ("return", sp - 32))
 
 
 class IncompleteStateTest(unittest.TestCase):
@@ -458,11 +536,15 @@ def relocatable(text_size: int, symbol: str) -> bytes:
 class SourceModeTest(unittest.TestCase):
     """A source checked end to end against a synthetic campaign and synthetic build products (no game data)."""
 
-    def side(self, candidate: bytes) -> C.Report:
+    def side(self, candidate: bytes, helper: bytes | None = None, stale: bool = False) -> C.Report | list[C.Report]:
+        """The report of a candidate; with `helper`, the reports of a helpers= source that places ORIGINAL twice (its
+        target and, right after it, `twin`)."""
         import hstmatch as M
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
-            module = ORIGINAL + bytes(64)
+            module = ORIGINAL + (ORIGINAL if helper else b"") + bytes(64)
+            end = BASE + len(ORIGINAL)
+            placed = f" helpers=twin@0x{end:08x}-0x{end + len(ORIGINAL):08x}" if helper else ""
             (t / "mod.bin").write_bytes(module)
             (t / "campaign" / "ledger").mkdir(parents=True)
             (t / "campaign" / "inputs").mkdir()
@@ -474,25 +556,45 @@ class SourceModeTest(unittest.TestCase):
             src = t / "wip" / "near_08900000.c"
             src.parent.mkdir()
             src.write_text(f"/* HSTMATCH module=EBOOT.BIN start=0x{BASE:08x} end=0x{BASE + len(ORIGINAL):08x} "
-                           f"symbol=near_08900000 lang=c99 */\n")
+                           f"symbol=near_08900000 lang=c99{placed} */\n")
             out = t / "build" / "EBOOT.BIN" / M.build_key(src)
             out.mkdir(parents=True)
             (out / "text.bin").write_bytes(candidate)
             (out / "obj.o").write_bytes(relocatable(len(candidate), "near_08900000"))
+            if helper:
+                (out / "helper-twin.bin").write_bytes(helper)
+                (out / "linked.elf").write_bytes(b"")
+                for i, name in enumerate(("linked.elf", "text.bin", "helper-twin.bin")):
+                    os.utime(out / name, (1000 + i, 1000 + i) if not (stale and i == 2) else (999, 999))
             saved = {k: os.environ.get(k) for k in ("HST_CAMPAIGN_ROOT", C.BUILD_ROOT_ENV)}
             os.environ["HST_CAMPAIGN_ROOT"] = str(t / "campaign")
             os.environ[C.BUILD_ROOT_ENV] = str(t / "build")
             try:
-                fn = C.source_function(src)
+                fns = C.source_functions(src)
             finally:
                 for k, v in saved.items():
                     if v is None:
                         os.environ.pop(k, None)
                     else:
                         os.environ[k] = v
-        self.assertEqual(fn.original, ORIGINAL)
-        self.assertEqual(fn.segments, [(BASE, module + bytes(0x200 - len(module)))])
-        return C.check(fn, states(), C.run_builtin)
+        for fn in fns:
+            self.assertEqual(fn.original, ORIGINAL)
+            self.assertEqual(fn.segments, [(BASE, module + bytes(0x200 - len(module)))])
+        self.assertEqual([fn.start for fn in fns], [BASE, end] if helper else [BASE])
+        reports = [C.check(fn, states(), C.run_builtin) for fn in fns]
+        return reports if helper else reports[0]
+
+    def test_every_function_of_a_helpers_source_is_checked(self):
+        for target, helper, want in ((REALLOCATED, REALLOCATED, ["SAME_RESULTS", "SAME_RESULTS"]),
+                                     (REALLOCATED, WRONG_IMMEDIATE, ["SAME_RESULTS", "DIFFERENT"]),
+                                     (WRONG_IMMEDIATE, REALLOCATED, ["DIFFERENT", "SAME_RESULTS"])):
+            reports = self.side(target, helper)
+            self.assertEqual([r.verdict for r in reports], want)
+            self.assertTrue(reports[1].label.endswith("near_08900000.c helper twin"), reports[1].label)
+
+    def test_a_helper_body_older_than_the_linked_program_is_not_used(self):
+        with self.assertRaisesRegex(C.NotChecked, "no build products"):
+            self.side(REALLOCATED, REALLOCATED, stale=True)
 
     def test_source_same_results(self):
         self.assertEqual(self.side(REALLOCATED).verdict, "SAME_RESULTS")
@@ -501,6 +603,84 @@ class SourceModeTest(unittest.TestCase):
         rep = self.side(WRONG_IMMEDIATE)
         self.assertEqual(rep.verdict, "DIFFERENT")
         self.assertIn("first difference v0", rep.text)
+
+
+LOADED = 0x08804000                                        # where the synthetic run had its module (mapped at 0 here)
+
+
+def nksnap(entry: int, gpr: dict[str, int], blocks: list[tuple[int, bytes]], condition: int = 0) -> bytes:
+    raw = bytearray(1000)
+    for name, v in gpr.items():
+        struct.pack_into("<I", raw, 4 * R[name], v)
+    struct.pack_into("<3I", raw, 140 + 4 * 12, 0x3F800000, 0, 0)
+    struct.pack_into("<2I", raw, 268, 0, condition)
+    return (b"NKSNAP01" + struct.pack("<2I", 3, 1000) + bytes(raw) + struct.pack("<2I", entry, len(blocks))
+            + b"".join(struct.pack("<2I", a, len(d)) + d for a, d in blocks))
+
+
+class SnapshotTest(unittest.TestCase):
+    """nksnap v1 files (synthetic ones: no game memory)."""
+
+    def read(self, data: bytes) -> list[C.Snapshot]:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "one.nksnap").write_bytes(data)
+            return C.read_snapshots(Path(tmp))
+
+    def test_pointers_into_the_loaded_module_are_moved(self):
+        # v0 = **a0: a0 is a stack slot that holds the address of a word of the module's data
+        def load_twice(t: str) -> bytes:
+            return code(lw(t, "a0", 0), lw("v0", t, 0), jr("ra"), NOP)
+        original, candidate = load_twice("t0"), load_twice("t1")
+        segments = [(0, original.ljust(0x100, b"\0"))]
+        fn = C.Function("f", 0, original, candidate, segments, code=[(0, 0x20)])
+        stack = 0x09FF0000
+        image = b"\xff" * 0x20 + bytes(0xE0 - 0x10) + code(0x1234, 5, 6, 7)      # its code as the run had it, then data
+        snap, = self.read(nksnap(LOADED, {"a0": stack, "sp": stack + 0x40, "ra": LOADED + 8, "s0": LOADED + 0xF0, "s1": 77},
+                                 [(LOADED, image), (stack, code(LOADED + 0xF0) + bytes(0x100))], condition=1))
+        self.assertEqual(snap.entry, LOADED)
+        st = snap.start_state(fn, LOADED)
+        self.assertEqual([st.cpu.gpr[R[n]] for n in ("s0", "s1", "ra", "a0")], [0xF0, 77, I.RETURN_SENTINEL, stack])
+        self.assertEqual((st.sp, st.cpu.fpr[12], st.cpu.fcr31), (stack + 0x40, 0x3F800000, 1 << 23))
+        out = C.run_builtin(fn, st, False, 100)
+        self.assertEqual((out.kind, out.state.gpr[R["v0"]]), ("return", 0x1234), out.detail)
+        self.assertEqual(C.check(fn, [st], C.run_builtin).verdict, "SAME_RESULTS")
+
+    def test_memory_where_the_module_is_mapped_is_refused(self):
+        fn = C.Function("f", 0, ORIGINAL, ORIGINAL, [(0, ORIGINAL.ljust(0x20000, b"\0"))])
+        snap, = self.read(nksnap(LOADED, {}, [(0x00010000, bytes(16))]))                # the scratchpad
+        with self.assertRaisesRegex(C.NotChecked, "0x00010000 lies where the module is mapped"):
+            snap.start_state(fn, LOADED)
+
+    def test_one_unusable_snapshot_does_not_hide_a_difference(self):
+        one, two = (code(jr("ra"), addiu("v0", "zero", n)) for n in (1, 2))
+        fits = nksnap(LOADED, {"sp": 0x09FF0000}, [(0x09FE0000, bytes(16))])
+        scratchpad = nksnap(LOADED, {"sp": 0x09FF0000}, [(0x00010000, bytes(16))])      # where this module is mapped
+        for candidate, random_states, files, exit_status, counts in (
+                (two, 3, {"bad": scratchpad}, 1, ("DIFFERENT", 4, 0, 3, 1)),
+                (two, 0, {"a-bad": scratchpad, "b-good": fits}, 1, ("DIFFERENT", 2, 0, 1, 1)),
+                (one, 3, {"bad": scratchpad}, 0, ("SAME_RESULTS", 4, 3, 0, 1)),
+                (two, 0, {"bad": scratchpad}, 2, ("NOT_CHECKED", 1, 0, 0, 1))):
+            with self.subTest(counts=counts), tempfile.TemporaryDirectory() as tmp:
+                for name, data in files.items():
+                    (Path(tmp) / f"{name}.nksnap").write_bytes(data)
+                fn = C.Function("f", 0, one, candidate, [(0, one.ljust(0x20000, b"\0"))])
+                with mock.patch.object(C, "source_functions", return_value=[fn]), \
+                        contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                    status = C.main(["f.c", "--states", str(random_states), "--snapshot", tmp, "--load-address", hex(LOADED),
+                                     "--json", str(Path(tmp) / "r.json")])
+                r, = json.loads((Path(tmp) / "r.json").read_text(encoding="utf-8"))
+                self.assertEqual(status, exit_status, out.getvalue())
+                self.assertEqual((r["verdict"], r["states"], r["same"], r["different"], sum(r["not_checked"].values())), counts)
+                self.assertIn("0x00010000 lies where the module is mapped", out.getvalue())
+
+    def test_other_files_are_refused_by_name(self):
+        good = nksnap(LOADED, {}, [(0x08900000, bytes(16))])
+        for name, data, why in (("magic", b"X" + good[1:], "not an nksnap v1 file"),
+                                ("version", good[:8] + struct.pack("<I", 4) + good[12:], "a CpuState this tool"),
+                                ("short", good[:-1], "the snapshot is cut short"), ("header", good[:10], "a CpuState this tool"),
+                                ("long", good + b"\0", "1 bytes after the last block")):
+            with self.subTest(name), self.assertRaisesRegex(C.NotChecked, f"one.nksnap: {why}"):
+                self.read(data)
 
 
 CALLEE = BASE + 0x100                                      # module code: returns *a0
@@ -880,6 +1060,18 @@ class LayoutTest(unittest.TestCase):
                 self.assertTrue(rep.first_difference["difference"].startswith("v0: "), rep.line())
 
 
+class NakagawaTraceTest(unittest.TestCase):
+    def test_a_division_by_zero_ends_the_run_in_a_trace_too(self):
+        # run_elf does not stop there: a trace that goes on (synthetic, in its line format) is cut at the division
+        mem, st = I.Memory(), I.CpuState()
+        st.gpr[R["a0"]] = 7
+        for divisor, kind in ((0, "unsupported"), (2, "return")):
+            st.gpr[R["a1"]] = divisor
+            lines = [f"0 pc=0x{BASE:08x} op=0x{div('a0', 'a1'):08x} hi=0x7 lo=0x3"]
+            out = C.Nakagawa.outcome(BASE, BASE + 12, st, mem, lines, "returned", 0, 0)
+            self.assertEqual((out.kind, C.divided_by_zero(out)), (kind, divisor == 0), out.detail)
+
+
 @unittest.skipUnless(RUN_ELF, "Nakagawa's run_elf is not available (set HSTCHECK_RUN_ELF or HSTCHECK_NAKAGAWA_SRC)")
 class NakagawaTest(unittest.TestCase):
     """Both interpreters run the same synthetic functions from the same states and must agree."""
@@ -919,6 +1111,20 @@ class NakagawaTest(unittest.TestCase):
                     self.assertEqual((a.state.hi, a.state.lo), (b.state.hi, b.state.lo))
                     self.assertEqual(a.state.fpr, b.state.fpr)
                     self.assertEqual(a.after, b.after)
+
+    def test_a_division_by_zero_on_one_side_only(self):
+        divides = code(div("a0", "a1"), jr("ra"), addiu("v0", "zero", 1))
+        guarded = code(NOP, jr("ra"), addiu("v0", "zero", 1))
+        def sts():
+            s = states(1)[0]
+            s.cpu.gpr[R["a0"]], s.cpu.gpr[R["a1"]] = 7, 0
+            return [s]
+        for name, original, candidate in (("candidate", guarded, divides), ("original", divides, guarded)):
+            with self.subTest(name):
+                rep = check(original, candidate, runner=self.nk, states=sts())
+                self.assertEqual(rep.verdict, "DIFFERENT", rep.line())
+                self.assertIn(f"only the {name} divides by zero", rep.text)
+        self.assertEqual(check(divides, divides, runner=self.nk, states=sts()).verdict, "NOT_CHECKED")
 
     def test_every_layout_case(self):
         LayoutTest.check_all(self, self.nk, 16)

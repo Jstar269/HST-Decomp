@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstprcheck as P
@@ -424,6 +425,15 @@ class PrCheckTests(unittest.TestCase):
         self.git("rm", "-q", P.CORRECTIONS)
         self.commit("delete")
         self.assertEqual([r.split()[0] for r in self.refusals()], ["figures"])
+
+    def test_figures_git_cannot_read_are_refused_not_taken_as_missing(self) -> None:
+        import test_hstrelease as T
+        self.git("checkout", "-q", "-B", "topic", "base")
+        self.write(T.MS, json.dumps(T.milestones(23.0)))
+        self.commit("figures")
+        self.assertRegex(P.figure_drops(self.repo, "1" * 40, {T.MS})[0], "the figures cannot be compared: cannot read")
+        with mock.patch.object(P, "git", return_value="1" * 40):            # a merge base that is not here
+            self.assertRegex(P.correction_change(self.repo, "base", b"[]"), "corrections cannot be compared: cannot read")
 
     def test_a_contribution_never_lowers_a_published_figure(self) -> None:
         # the never-lower guard of tools/hstrelease.py step 3, for a pull request merged on GitHub: a branch that

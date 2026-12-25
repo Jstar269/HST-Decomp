@@ -1,0 +1,46 @@
+/* HSTMATCH module=EBOOT.BIN start=0x000f175c end=0x000f1820 symbol=FUN_000f175c lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+#include "hst/fade_pane.h"
+
+enum { HOLD_UPDATES = 20 };
+
+struct HudValuePane {
+    char pad0[0x54];
+    FadeNode *side[2];
+    char pad5c[0xac - 0x5c];
+    int count;
+    float alpha;
+
+    float GetAlpha() const { return alpha; }
+};
+
+extern "C" float fabsf(float);
+extern "C" void FUN_00103480(HudValuePane *);
+extern "C" void FUN_00103128(HudValuePane *);
+
+static inline float approach(float current, float target, float scale, float limit)
+{
+    float diff = target - current;
+    if (fabsf(diff) >= limit)
+        current = current + scale * diff;
+    else
+        current = target;
+    return current;
+}
+
+/* Both sides share a fade. Keep updating on the tick that takes the value to zero. */
+extern "C" void FUN_000f175c(HudValuePane *obj)
+{
+    float oldAlpha = obj->GetAlpha();
+    if (obj->count >= HOLD_UPDATES) {
+        obj->alpha = approach(oldAlpha, 0.0f, 0.3f, 0.01f);
+    }
+    float newAlpha = obj->GetAlpha();
+    obj->side[0]->alpha = newAlpha;
+    obj->side[1]->alpha = newAlpha;
+    if (oldAlpha > 0.0f || obj->GetAlpha() > 0.0f) {
+        FUN_00103480(obj);
+    }
+    FUN_00103128(obj);
+    obj->count++;
+}

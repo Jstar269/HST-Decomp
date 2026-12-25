@@ -72,9 +72,20 @@ HEADER = re.compile(r"/\*\s*HSTMATCH\s+(.*?)\*/", re.S)
 # re-verified with it).
 # gcc131-O0 / gcc171-O0: unoptimized Sony SDK objects (`move s8,sp` frame pointer, every local homed in the frame,
 # `j` between blocks); no -mext variant, because no known -O0 object uses ext/ins.
+# gcc171n-O2 / gcc333xn-O2: the sound library, built with -fno-strict-aliasing; tools/hstgate.py refuses them outside
+# that library's ranges in data/sdk-gcc4-units.json.
+GCC_LIBRARY_PROFILES = {"gcc171l-O2": " -gstabs -fno-builtin", "gcc171n-O2": " -fno-strict-aliasing"}
+GCC333_LIBRARY_PROFILES = {"gcc333xl-O2": " -gstabs -fno-builtin", "gcc333xb-O2": " -fno-builtin",
+                           "gcc333xa-O2": " -fno-builtin -falign-loops=64",
+                           "gcc333xn-O2": " -fno-strict-aliasing"}
 GCC_PROFILE_NAMES = (frozenset(f"gcc{v}{x}-{o}" for v in ("131", "171") for o in ("O1", "O2", "O3", "Os")
                                for x in ("", "x"))  # gcc171x-*: Allegrex ext/ins enabled
                      | frozenset(f"gcc{v}-O0" for v in ("131", "171"))
+                     # gcc171l-O2: how Sony built the C library of the 1.7.1 kit that the game links.
+                     # -gstabs: a label at every source line, which keeps the assembler from filling a branch slot
+                     # across a line; -fno-builtin: libc and libm call their own functions.
+                     # LIBRARY code only (newlib sources): evidence in docs/GUIDE.md "Compiler profiles".
+                     | frozenset(GCC_LIBRARY_PROFILES)
                      # gcc402x-*: SECONDARY profile (owner decision 2026-10-27): open-source GCC 4.0.2 + the pspdev
                      # Allegrex patch (2007 revision, -mpreferred-stack-boundary) + lbp-decomp's measured Allegrex
                      # tuning, built from GNU sources (provenance: the private compiler kit's PROVENANCE.json,
@@ -87,8 +98,18 @@ GCC_PROFILE_NAMES = (frozenset(f"gcc{v}{x}-{o}" for v in ("131", "171") for o in
                      # FPU transfer), the kit lbp-decomp adopted (its toolchain/gcc4/PROVENANCE.json, build
                      # "psp-gcc-4.0.4x"); the only profile that emits retail's `ins rt,$zero,pos,size`. tools/hstgate.py
                      # refuses it outside the Sony SDK units of data/sdk-gcc4-units.json (game code keeps mwccpsp).
-                     | frozenset(f"gcc404x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")))
-GCC4_PROFILE_KIT = "gcc4_home"    # profile records of the gcc402x-* profiles name their kit directory
+                     | frozenset(f"gcc404x-{o}" for o in ("O0", "O1", "O2", "O3", "Os"))
+                     # gcc404d-*: SDK-ONLY as well (2026-12-25): psp-gcc-4.0.4d, lbp-decomp's later build of the same
+                     # GCC 4.0.4 (16 measured changes instead of 4). A profile of its own: gcc404x proofs stay as they are.
+                     | frozenset(f"gcc404d-{o}" for o in ("O0", "O1", "O2", "O3", "Os"))
+                     # gcc333x-*: SDK-ONLY (owner decision 2026-12-25): psp-gcc-3.3.3x, GNU GCC 3.3.3 + this project's
+                     # Allegrex patch (toolchain/gcc33/). Without -mins-clear it writes the assembly of Sony's 1.7.1
+                     # kit; -mins-clear adds the bit clear of the later Sony GCC 3.3 build, `ins rt,$zero,pos,size`.
+                     # gcc333xl-O2 / gcc333xb-O2: the C library (newlib sources only), with and without line labels.
+                     # gcc333xa-O2: the files of the C library built with -falign-loops=64 (exit, __getreent).
+                     | frozenset(f"gcc333x-{o}" for o in ("O0", "O1", "O2", "O3", "Os"))
+                     | frozenset(GCC333_LIBRARY_PROFILES))
+GCC4_PROFILE_KIT = "gcc4_home"    # profile records of the open-source GCC profiles name their kit directory
 _gcc_profiles: dict | None = None
 
 
@@ -110,7 +131,7 @@ def gcc_home() -> str:
 
 
 def gcc4_home() -> str | None:
-    """The gcc4_home setting, or None when it is not configured (only cc=gcc402x-*/gcc404x-* sources need it)."""
+    """The gcc4_home setting, or None when it is not configured (only gcc402x/gcc404x/gcc404d/gcc333x sources need it)."""
     return CFG.get("gcc4_home") and CFG.wsl_path("gcc4_home")
 
 
@@ -124,6 +145,8 @@ def gcc_profiles() -> dict:
                          for v in b for o in ("O1", "O2", "O3", "Os") for x, xf in (("", ""), ("x", " -mext"))}
         _gcc_profiles.update({f"gcc{v}-O0": {"driver": driver, "B": b[v], "flags": "-O0 -G0 -fno-merge-constants"}
                               for v in b})
+        _gcc_profiles.update({name: {"driver": driver, "B": b["171"], "flags": f"-O2 -G0 -fno-merge-constants{more}"}
+                              for name, more in GCC_LIBRARY_PROFILES.items()})
         g4 = gcc4_home()
         _gcc_profiles.update({f"gcc402x-{o}": {"driver": f"{g4}/psp-gcc-4.0.2x/bin/psp-gcc" if g4 else None,
                                                "B": None, "kit": GCC4_PROFILE_KIT,
@@ -133,6 +156,16 @@ def gcc_profiles() -> dict:
                                                "B": None, "kit": GCC4_PROFILE_KIT,
                                                "flags": f"-{o} -G0 -fno-merge-constants -mpreferred-stack-boundary=4"}
                               for o in ("O0", "O1", "O2", "O3", "Os")})
+        _gcc_profiles.update({f"gcc404d-{o}": {"driver": f"{g4}/psp-gcc-4.0.4d/bin/psp-gcc" if g4 else None,
+                                               "B": None, "kit": GCC4_PROFILE_KIT,
+                                               "flags": f"-{o} -G0 -fno-merge-constants -mpreferred-stack-boundary=4"}
+                              for o in ("O0", "O1", "O2", "O3", "Os")})
+        g333 = {f"gcc333x-{o}": f"-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
+        _gcc_profiles.update({name: {"driver": f"{g4}/psp-gcc-3.3.3x/bin/psp-gcc" if g4 else None,
+                                     "B": None, "kit": GCC4_PROFILE_KIT,
+                                     "flags": f"{o} -G0 -fno-merge-constants -mext -mins-clear"
+                                              f"{GCC333_LIBRARY_PROFILES.get(name, '')}"}
+                              for name, o in (g333 | dict.fromkeys(GCC333_LIBRARY_PROFILES, "-O2")).items()})
         assert set(_gcc_profiles) == GCC_PROFILE_NAMES
     return _gcc_profiles
 
@@ -556,6 +589,9 @@ def run_wsl(lines: list[str], name: str, native: str | None = None, timeout: int
 # are those the caller gives with --expect (tools/hstpromote.py: the ones the proof and the toolchain lock record), else
 # the ones of the files as Windows reads them.
 STAGE_FAILED = 96                       # exit status of a batch whose copy of include/ is not the recorded tree
+INCLUDE_NOT_COPIED = 95                 # and of one that could not make the copy: no compile has started
+BATCH_ENDED = (0, 123)                  # xargs ran every job (123: some failed; each source's own files are judged)
+INCLUDE_LOST = "include/ was not copied into WSL"
 NO_TEMP = "compile job: mktemp failed"  # the whole compile.log of a job that never reached a compiler
 NOT_COPIED = "compile job: the source could not be copied into WSL"
 NOT_RECORDED = "compile job: the copy in WSL is not the recorded source"
@@ -571,22 +607,24 @@ def include_hashes(root: Path) -> dict[str, str]:
 
 
 def stage_include(run: list[str], root: Path, include: dict[str, str], manifest: Path) -> list[str]:
-    """The lines of a batch script: copy include/ to $HSTINC, refuse the batch (STAGE_FAILED) unless its files are exactly
-    those of `include` with those hashes, then run the lines `run` and keep the exit status of the last one."""
+    """The lines of a batch script: copy include/ to $HSTINC (INCLUDE_NOT_COPIED when that fails), refuse the batch
+    (STAGE_FAILED) unless its files are exactly those of `include` with those hashes, run the lines `run` and keep the exit
+    status of the last one, then compare the copy once more: it must still be that tree after the last compile."""
     names = {n.removeprefix("include/"): sha for n, sha in include.items()}
     bad = [n for n in include if not n.startswith("include/") or not STAGE_NAME.fullmatch(n)]
     if bad or not include:
         raise ToolFailure(f"include/ cannot be staged: {bad[:3] or 'no file is recorded'}")
     manifest.write_text("".join(f"{names[n]}  ./{n}\n" for n in sorted(names)), encoding="ascii", newline="\n")
     m = shlex.quote(to_wsl(manifest))
-    return ["HSTINC=$(mktemp -d /tmp/hstinc.XXXXXX) || { echo 'include/ was not copied into WSL: mktemp failed'; "
-            f"exit {STAGE_FAILED}; }}",
+    return [f"HSTINC=$(mktemp -d /tmp/hstinc.XXXXXX) || {{ echo '{INCLUDE_LOST}: mktemp failed'; exit {INCLUDE_NOT_COPIED}; }}",
             f'stop() {{ echo "include/ in WSL is not the recorded one: $1 (left $HSTINC)"; exit {STAGE_FAILED}; }}',
-            f"cp -r {shlex.quote(to_wsl(root / 'include'))}/. \"$HSTINC/\" || stop 'the copy failed'",
+            f"cp -r {shlex.quote(to_wsl(root / 'include'))}/. \"$HSTINC/\" || "
+            f"{{ echo \"{INCLUDE_LOST}: cp failed (left $HSTINC)\"; exit {INCLUDE_NOT_COPIED}; }}",
+            "same() {",
             f"[ \"$(cd \"$HSTINC\" && find . ! -type d | LC_ALL=C sort)\" = \"$(cut -c67- {m})\" ] || "
-            "stop 'a file is missing or extra'",
-            f"(cd \"$HSTINC\" && sha256sum --strict --status -c {m}) || stop 'a file differs'",
-            "export HSTINC", *run, "s=$?",
+            "stop \"a file is missing or extra$1\"",
+            f"(cd \"$HSTINC\" && sha256sum --strict --status -c {m}) || stop \"a file differs$1\"", "}",
+            "same ''", "export HSTINC", *run, "s=$?", "same ' after the last compile'",
             # only the listed files, by name, then the empty directories
             f"(cd \"$HSTINC\" && cut -c67- {m} | tr '\\n' '\\0' | xargs -0 rm -f --)",
             'find "$HSTINC" -depth -type d -exec rmdir {} \\;', "exit $s"]
@@ -759,8 +797,13 @@ def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) 
         if native:      # GCC sources have no include path: none of ours reaches them
             expected = getattr(args, "expected", None)
             run = stage_include(run, ROOT, expected["include"] if expected else include_hashes(ROOT), manifest)
-        if run_wsl(run, "compile", native, timeout=step_timeout(len(cmds), args.parallel)) == STAGE_FAILED:
-            raise ToolFailure("include/ in WSL is not the recorded tree (see above): nothing was compiled")
+        code = run_wsl(run, "compile", native, timeout=step_timeout(len(cmds), args.parallel))
+        if code == INCLUDE_NOT_COPIED:
+            raise ToolFailure(f"{INCLUDE_LOST} (see above): nothing was compiled")
+        if code == STAGE_FAILED:
+            raise ToolFailure("include/ in WSL is not the recorded tree (see above): no result of this run is reported")
+        if code not in BATCH_ENDED:     # a killed shell: jobs may be missing, and include/ was not compared again
+            raise ToolFailure(f"the compile batch did not run to its end (exit {code}): no result of this run is reported")
     finally:
         jobfile.unlink(missing_ok=True)
         manifest.unlink(missing_ok=True)

@@ -35,7 +35,9 @@ source is copied into it.
   - only for the few `cc=gcc402x-*` sources: the open-source GCC 4.0.2 PSP build that
     [lbp-psp-decomp](https://github.com/Jstar269/lbp-psp-decomp) builds from GNU and pspdev sources
     (`toolchain/gcc4/` there); the same kit's GCC 4.0.4 build `psp-gcc-4.0.4x` for the `cc=gcc404x-*` sources
-    (Sony SDK code only).
+    and `psp-gcc-4.0.4d` for the `cc=gcc404d-*` sources (Sony SDK code only);
+  - only for the `cc=gcc333x*-*` sources (Sony SDK code only): the GCC 3.3.3 PSP build of
+    [`toolchain/gcc33/`](toolchain/gcc33/README.md), made from the GNU source.
 
   [Setup](docs/GUIDE.md#setup) gives the directory layout the tools expect and the `hst-config.json` keys
   (`mwcc_native`, `gcc_home`, `gcc4_home`, `pspdev_bin`, `campaign_root`).
@@ -168,9 +170,12 @@ grep -l "start=0x<addr>" src/*/* wip/*
 
 `module`, `start`, `end` and `symbol` are required (`symbol` must be the name your source defines for the function).
 `lang` is `c99` or `c++`. Optional: `cc=<profile>` (absent means MWCC build 219; GCC sources say `cc=gcc171-O2`,
-`cc=gcc171-Os` or, for unoptimized SDK code, `cc=gcc171-O0`; `cc=gcc402x-O2`/`-Os`/... is a secondary profile for
-functions a later Sony compiler built, used only when no gcc131/gcc171 profile matches; `cc=gcc404x-*` is for the
-Sony SDK functions that use `ins rt,$zero` and is refused outside the SDK units of `data/sdk-gcc4-units.json`), the
+`cc=gcc171-Os` or, for unoptimized SDK code, `cc=gcc171-O0`; `cc=gcc171l-O2` is for newlib sources only
+(docs/GUIDE.md); `cc=gcc402x-O2`/`-Os`/... is a secondary profile for
+functions a later Sony compiler built, used only when no gcc131/gcc171 profile matches; `cc=gcc404x-*`,
+`cc=gcc404d-*` and `cc=gcc333x-*` are for the Sony SDK functions a later Sony compiler built (`ins rt,$zero`), with
+`cc=gcc333xl-O2`/`cc=gcc333xb-O2`/`cc=gcc333xa-O2` for newlib sources, and are refused outside the SDK units of
+`data/sdk-gcc4-units.json`), the
 section placement keys
 above, `asm=vfpu` (inline
 VFPU asm, see the ground rules; the source then carries a line `/* Original inline VFPU asm: <reason> */` after the
@@ -185,7 +190,8 @@ source that started from a generated candidate names the generator tag.
   `/* Ghidra pseudocode (hstgen.py tag <tag>) corrected by hand: <what you changed>; exact match verified; names and types await human review. */`
 - The tools write the other kinds themselves: `Mechanical translation of Ghidra pseudocode (hstgen.py tag X)`,
   `Clone of src/... (hstclone.py tag X)`, `... (template instance, hsttmpl.py tag X)` and
-  `Library source: newlib <release> <dir>/<file>.c function <name>, ...`.
+  `Library source: newlib <release> <dir>/<file>.c function <name>, ...`. Text of GCC's runtime library says
+  `Library source: GCC <release> gcc/config/<file>.c function <name>, ...` and needs a GPL annotation in `REUSE.toml`.
 
 A one-line pointer comment, such as a `docs/DATA-TABLES.md` reference, may sit between the header and the note;
 nothing else may. `python tools/hstlint.py` and `python tools/hstprcheck.py` reject a source without a known note kind

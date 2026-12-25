@@ -12,7 +12,7 @@ typedef struct OverlayObj {
     int unk0c;                   /* 0x0c */
     int unk10;                   /* 0x10 */
     int unk14;                   /* 0x14 */
-    char pad18[4];
+    int unk18;                   /* 0x18 frames left in state 9 */
     unsigned char unk1c;         /* 0x1c */
     unsigned char unk1d;         /* 0x1d */
     unsigned char unk1e;         /* 0x1e */

@@ -11,6 +11,10 @@ Checks:
   volatile    `volatile` qualifier
   selfassign  `x = x;`
   goto        `goto` statements
+  crash-word  a word tools/hstmatch.py reads as a compiler crash (COMPILER_CRASH: "Aborted", "Killed", ...) in the code or
+              the name of a source or header: refused (exit 1), because a harmless warning that quotes it would make the
+              promoter refuse a good source every time. Inside a string literal, which may be the game's own text, it is
+              only reported (crash-word-string)
   idiom-noted note line declares a "matching idiom"
   offset-cast a fixed-offset pointer cast (tools/hstclean.py offset_casts): reported for every source; such a source
               is not clean (it stays in the byte-match figure, not in the clean figure)
@@ -40,7 +44,7 @@ import hstmatch as M
 NOTE_KINDS = (("clone", re.compile(r"Clone of src/\S+ \(hstclone\.py tag [\w./-]+\)")),
               ("corrected", re.compile(r"Ghidra pseudocode \(hstgen\.py tag [^)]+\) corrected by hand")),
               ("generated", re.compile(r"Mechanical translation of Ghidra pseudocode \(hstgen\.py tag [\w./-]+\)")),
-              ("library", re.compile(r"Library source: newlib ")),
+              ("library", re.compile(r"Library source: (?:newlib|GCC \d+\.\d+\.\d+) ")),
               ("template", re.compile(r"[^.;]*\(template instance, hsttmpl\.py tag [\w./-]+\)")),
               ("hand", re.compile(r"Hand-written reconstruction\b")))
 # One-line comments that may sit between the header and the note: the docs/DATA-TABLES.md pointers added to the
@@ -106,6 +110,18 @@ def norm(s: str) -> str:
     return s
 
 
+COMMENT_OR_STRING = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])+\'', re.S)
+
+
+def crash_word(name: str, text: str) -> str | None:
+    """The check that a word read as a compiler crash falls under, or None: "crash-word" in the file's name or its code,
+    "crash-word-string" in a string literal only. Comments are left out."""
+    if M.COMPILER_CRASH.search(name + "\n" + COMMENT_OR_STRING.sub(" ", text)):
+        return "crash-word"
+    strings = "\n".join(m for m in COMMENT_OR_STRING.findall(text) if m.startswith('"'))
+    return "crash-word-string" if M.COMPILER_CRASH.search(strings) else None
+
+
 def main() -> int:
     import hstclean   # here, not at the top: tools that import NOTE_KINDS or provenance_note (hstlane.py) need only those
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -152,6 +168,8 @@ def main() -> int:
             flags["offset-cast"].append(rel)
             if hstclean.refused_offset_casts(rel, text, new, M.ROOT):
                 flags["offset-cast-new"].append(rel)
+        if word := crash_word(p.name, text):
+            flags[word].append(rel)
         body = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
         if DUPCOND.search(body):
             flags["dupcond"].append(rel)
@@ -169,6 +187,9 @@ def main() -> int:
             if ret.strip() in ("return", "else", "goto"):
                 continue
             decls[(module, name)][norm(f"{ret}{tail}")].append(rel)
+    for p in sorted((M.ROOT / "include").rglob("*")):
+        if p.is_file() and (word := crash_word(p.name, p.read_text(encoding="utf-8", errors="replace"))):
+            flags[word].append(p.relative_to(M.ROOT).as_posix())
     conflicts = {f"{mod}:{name}": {sig: files for sig, files in sigs.items()}
                  for (mod, name), sigs in decls.items() if len(sigs) > 1}
     report = {"sources": sum(kinds.values()), "note_kinds": dict(kinds), "gate_findings": dict(gate_kinds),
@@ -187,7 +208,10 @@ def main() -> int:
     if flags.get("offset-cast-new"):
         print(f"OFFSET CASTS: {len(flags['offset-cast-new'])} new source(s) reach a field through a fixed-offset cast; "
               "use typed members (--show offset-cast-new)")
-    return 1 if flags.get("gate") or flags.get("offset-cast-new") else 0
+    if flags.get("crash-word"):
+        print(f"CRASH WORDS: {len(flags['crash-word'])} file(s) hold a word that is read as a compiler crash when a warning "
+              "quotes it; rename it (--show crash-word)")
+    return 1 if flags.get("gate") or flags.get("offset-cast-new") or flags.get("crash-word") else 0
 
 
 if __name__ == "__main__":

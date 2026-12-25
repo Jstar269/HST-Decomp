@@ -38,6 +38,7 @@ typedef struct ModelItem {
   unsigned char unk170;      /* 0x170 */
   char pad171[0x1b4 - 0x171];
   unsigned id;               /* 0x1b4 key into the entry table */
+  char pad1b8[0x1c0 - 0x1b8];
 } ModelItem;
 
 struct ModelMesh;
@@ -54,5 +55,15 @@ typedef struct CharModel {
   char flags;                /* 0x74 */
   unsigned char unk75;       /* 0x75 */
 } CharModel;
+
+/* Entry-table record: signed 4-bit fields. */
+typedef struct ItemEntry {
+    char pad0[0x62];
+    signed char ownFace : 4;
+    signed char hi62 : 4;
+    char pad63;
+    signed char lo64 : 4;
+    signed char hasMotion : 4;
+} ItemEntry;
 
 #endif

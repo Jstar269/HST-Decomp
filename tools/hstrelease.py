@@ -541,7 +541,7 @@ def clean_worktree(repo: Path, commit: str, tmp: Path, date: str) -> Path:
 # what `hstprogress.py --write` rewrites in step 2: the figure files (progress.json, the CSV, the drawings,
 # docs/milestones.json, the objdiff report) and the files with generated figure blocks (hstprogress.BLOCK_FILES)
 FIGURE_OUTPUT = re.compile(r"^(progress\.json|docs/progress[\w-]*\.(svg|csv)|docs/milestones\.json|"
-                           r"docs/objdiff-report\.json)$")
+                           r"docs/(license|platform)-badge\.svg|docs/objdiff-report\.json)$")
 
 
 def figure_outputs() -> set[str]:

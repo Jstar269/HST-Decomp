@@ -667,6 +667,10 @@ def gcc_profiles(home: str, gcc4_home: str | None = None) -> dict[str, dict[str,
             "prefix": prefix,
             "flags": "-O0 -G0 -fno-merge-constants",
         }
+    profiles["gcc171l-O2"] = {"driver": driver, "prefix": prefix171,   # Sony's C library (newlib sources)
+                              "flags": "-O2 -G0 -fno-merge-constants -gstabs -fno-builtin"}
+    profiles["gcc171n-O2"] = {"driver": driver, "prefix": prefix171,   # the sound library
+                              "flags": "-O2 -G0 -fno-merge-constants -fno-strict-aliasing"}
     if gcc4_home:  # secondary profile (owner decision 2026-10-27): GCC 4.0.2 + pspdev patch + Allegrex tuning
         g4 = shell_config_path(gcc4_home)
         for optimization in ("O0",) + GCC_OPTIMIZATIONS:
@@ -680,6 +684,26 @@ def gcc_profiles(home: str, gcc4_home: str | None = None) -> dict[str, dict[str,
                 "driver": f"{g4}/psp-gcc-4.0.4x/bin/psp-gcc",
                 "prefix": "",
                 "flags": f"-{optimization} -G0 -fno-merge-constants -mpreferred-stack-boundary=4",
+            }
+            # SDK-only (2026-12-25): psp-gcc-4.0.4d, lbp-decomp's later build of the same compiler
+            profiles[f"gcc404d-{optimization}"] = {
+                "driver": f"{g4}/psp-gcc-4.0.4d/bin/psp-gcc",
+                "prefix": "",
+                "flags": f"-{optimization} -G0 -fno-merge-constants -mpreferred-stack-boundary=4",
+            }
+            # SDK-only (owner decision 2026-12-25): GNU GCC 3.3.3 + toolchain/gcc33/patches
+            profiles[f"gcc333x-{optimization}"] = {
+                "driver": f"{g4}/psp-gcc-3.3.3x/bin/psp-gcc",
+                "prefix": "",
+                "flags": f"-{optimization} -G0 -fno-merge-constants -mext -mins-clear",
+            }
+        for letter, library in (("l", " -gstabs -fno-builtin"), ("b", " -fno-builtin"),   # newlib sources
+                                ("a", " -fno-builtin -falign-loops=64"),                 # exit and __getreent
+                                ("n", " -fno-strict-aliasing")):                         # the sound library
+            profiles[f"gcc333x{letter}-O2"] = {
+                "driver": f"{g4}/psp-gcc-3.3.3x/bin/psp-gcc",
+                "prefix": "",
+                "flags": "-O2 -G0 -fno-merge-constants -mext -mins-clear" + library,
             }
     return profiles
 

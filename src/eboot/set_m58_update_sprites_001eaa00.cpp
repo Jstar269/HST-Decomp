@@ -1,42 +1,22 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eaa00 end=0x001eaad0 symbol=FUN_001eaa00 lang=c++ */
 /* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
-struct Sprite {
-    char pad[0x60];
-    float f60;
-    float f64;
-};
+#include "hst/overlay_parts.h"
 
-struct Rules {
-    char pad[0x45];
-    unsigned char doubles;
-};
+extern MatchRules *DAT_00338b44;
+extern "C" void FUN_00102c54(OverlayMark *);
+extern "C" void FUN_00103480(OverlayMarks *);
 
-struct Panel {
-    char pad[0x54];
-    int m54;
-    int m58;
-    Sprite *w[8];
-};
-
-struct Holder {
-    Panel *p;
-};
-
-extern Rules *DAT_00338b44;
-extern "C" void FUN_00102c54(Sprite *);
-extern "C" void FUN_00103480(Panel *);
-
-extern "C" void FUN_001eaa00(Holder *h, int v) {
-    bool changed = h->p->m58 != v;
-    h->p->m58 = v;
+extern "C" void FUN_001eaa00(OverlayMarksRef *h, int v) {
+    bool changed = h->p->y != v;
+    h->p->y = v;
     if (changed) {
-        Panel *p = h->p;
+        OverlayMarks *p = h->p;
         for (unsigned i = 0; i < 8; i++) {
-            p->w[i]->f60 = (float)p->m54;
-            p->w[i]->f64 = (float)p->m58;
+            p->mark[i]->x = (float)p->x;
+            p->mark[i]->y = (float)p->y;
             if (i == 2 && (DAT_00338b44->doubles != 0) ^ 1)
-                p->w[i]->f64 = p->w[i]->f64 - 14.0f;
-            FUN_00102c54(p->w[i]);
+                p->mark[i]->y = p->mark[i]->y - 14.0f;
+            FUN_00102c54(p->mark[i]);
         }
         FUN_00103480(p);
     }

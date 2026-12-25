@@ -51,7 +51,8 @@ class CheckTreeTests(unittest.TestCase):
     def test_maintainer_only_files_are_refused(self) -> None:
         # `sync` stages the whole public worktree (`git add -A`), so an untracked maintainer-only file there (the
         # accepted ledger, a lane brief) would be committed; the check is the last gate before the commit and the push
-        for rel in ("data/accepted-ledger.jsonl", "docs/LANE-TASK.md", "docs/research/notes.md", "tools/hstlane.py"):
+        for rel in ("data/accepted-ledger.jsonl", "docs/LANE-TASK.md", "docs/research/notes.md", "tools/hstlane.py",
+                    "tools/hooks/pre-push"):
             with self.subTest(rel=rel):
                 self.write(rel, "maintainer only\n")
                 self.assertEqual(self.check(), (1, 1))
@@ -62,6 +63,8 @@ class CheckTreeTests(unittest.TestCase):
 TOOLS = Path(__file__).resolve().parent
 
 
+@unittest.skipUnless((TOOLS / "hooks" / "pre-push").is_file(),
+                     "tools/hooks/pre-push is the maintainers' own hook and is never published, so this tree has none to test")
 class FigureGuardTests(unittest.TestCase):
     """The never-lower guard of tools/hstrelease.py step 3 at the push: the versioned pre-push hook
     (tools/hooks/pre-push, installed here with `hstpublic.py install-hook`) runs `hstpublic.py check-figures` on the
@@ -224,6 +227,36 @@ class FigureGuardTests(unittest.TestCase):
             self.assertEqual(P.install_hook(), 0)
         self.assertEqual((hooks / "pre-push").read_bytes(), P.HOOK.read_bytes())
         self.assertEqual([b.read_text(encoding="utf-8") for b in hooks.glob("pre-push.bak-*")], ["#!/bin/sh\nexit 0\n"])
+
+    def test_install_hook_refuses_when_git_looks_for_hooks_elsewhere(self) -> None:
+        dest = self.repo / ".git" / "hooks" / "pre-push"
+        before = dest.read_bytes() if dest.exists() else None
+        with mock.patch.object(P, "ROOT", self.repo):
+            self.assertEqual(P.configured_hooks_path(), "")
+        with mock.patch.object(P, "ROOT", self.repo), mock.patch.object(P, "configured_hooks_path", return_value="team/hooks"), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(P.install_hook(), 1)
+        self.assertRegex(err.getvalue(), "REFUSED: .* is set to team/hooks")
+        self.assertEqual(dest.read_bytes() if dest.exists() else None, before)
+
+    def test_install_hook_replaces_a_link_and_leaves_its_target(self) -> None:
+        hooks = self.repo / ".git" / "hooks"
+        for there in (True, False):                     # a link to a file, and one that points to nothing
+            with self.subTest(target_exists=there):
+                target = self.base / f"shared-{there}"
+                if there:
+                    target.write_text("someone else's hook\n", encoding="utf-8")
+                (hooks / "pre-push").unlink(missing_ok=True)
+                try:
+                    os.symlink(target, hooks / "pre-push")
+                except OSError as error:
+                    self.skipTest(f"no symbolic links here: {error}")
+                with mock.patch.object(P, "ROOT", self.repo), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(P.install_hook(), 0)
+                self.assertFalse((hooks / "pre-push").is_symlink())
+                self.assertEqual((hooks / "pre-push").read_bytes(), P.HOOK.read_bytes())
+                self.assertEqual(target.read_text(encoding="utf-8") if there else target.exists(),
+                                 "someone else's hook\n" if there else False)
 
 
 if __name__ == "__main__":

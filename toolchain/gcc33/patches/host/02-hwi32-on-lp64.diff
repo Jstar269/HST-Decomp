@@ -1,0 +1,205 @@
+--- a/gcc/real.h
++++ b/gcc/real.h
+@@ -57,7 +57,9 @@
+    consecutive "w" slots.  Moreover, we've got to compute the number of "w"
+    slots at preprocessor time, which means we can't use sizeof.  Guess.  */
+ 
+-#define REAL_VALUE_TYPE_SIZE (SIGNIFICAND_BITS + 32)
++/* The exponent word takes a whole long, padding included, on a host whose
++   long is wider than 32 bits.  */
++#define REAL_VALUE_TYPE_SIZE (SIGNIFICAND_BITS + HOST_BITS_PER_LONG)
+ #define REAL_WIDTH \
+   (REAL_VALUE_TYPE_SIZE/HOST_BITS_PER_WIDE_INT \
+    + (REAL_VALUE_TYPE_SIZE%HOST_BITS_PER_WIDE_INT ? 1 : 0)) /* round up */
+@@ -91,7 +93,11 @@
+ #     if REAL_WIDTH == 6
+ #      define CONST_DOUBLE_FORMAT "wwwwww"
+ #     else
+-       #error "REAL_WIDTH > 6 not supported"
++#      if REAL_WIDTH == 8	/* 32-bit HOST_WIDE_INT, 64-bit long */
++#       define CONST_DOUBLE_FORMAT "wwwwwwww"
++#      else
++	#error "REAL_WIDTH not supported"
++#      endif
+ #     endif
+ #    endif
+ #   endif
+--- a/gcc/real.c
++++ b/gcc/real.c
+@@ -1320,6 +1320,8 @@
+ 	  i = i << (HOST_BITS_PER_LONG - 1) << 1;
+ 	  i |= r->sig[SIGSZ-2];
+ 	}
++      else if (2*HOST_BITS_PER_WIDE_INT == HOST_BITS_PER_LONG)
++	i = r->sig[SIGSZ-1] >> (HOST_BITS_PER_WIDE_INT - 1) >> 1;
+       else
+ 	abort ();
+ 
+@@ -1388,6 +1390,11 @@
+ 	  low = low << (HOST_BITS_PER_LONG - 1) << 1;
+ 	  low |= t.sig[SIGSZ-4];
+ 	}
++      else if (2*HOST_BITS_PER_WIDE_INT == HOST_BITS_PER_LONG)
++	{
++	  high = t.sig[SIGSZ-1] >> (HOST_BITS_PER_WIDE_INT - 1) >> 1;
++	  low = t.sig[SIGSZ-1];
++	}
+       else
+ 	abort ();
+ 
+@@ -2036,6 +2043,13 @@
+ 	  if (SIGSZ > 4)
+ 	    memset (r->sig, 0, sizeof(long)*(SIGSZ-4));
+ 	}
++      else if (HOST_BITS_PER_LONG == HOST_BITS_PER_WIDE_INT*2)
++	{
++	  r->sig[SIGSZ-1] = (((unsigned long) (unsigned HOST_WIDE_INT) high
++			      << (HOST_BITS_PER_WIDE_INT - 1) << 1)
++			     | low);
++	  memset (r->sig, 0, sizeof(long)*(SIGSZ-1));
++	}
+       else
+ 	abort ();
+ 
+--- a/gcc/emit-rtl.c
++++ b/gcc/emit-rtl.c
+@@ -2556,7 +2556,9 @@
+ 
+ 	case '0':
+ 	  /* Copy this through the wide int field; that's safest.  */
+-	  X0WINT (copy, i) = X0WINT (orig, i);
++	  /* The whole slot: it can hold a pointer, which is wider than
++	     HOST_WIDE_INT on an LP64 host.  */
++	  RTL_CHECK1 (copy, i, '0') = RTL_CHECK1 (orig, i, '0');
+ 	  break;
+ 
+ 	default:
+--- a/gcc/integrate.c
++++ b/gcc/integrate.c
+@@ -2372,7 +2372,9 @@
+ 	{
+ 	case '0':
+ 	  /* Copy this through the wide int field; that's safest.  */
+-	  X0WINT (copy, i) = X0WINT (orig, i);
++	  /* The whole slot: it can hold a pointer, which is wider than
++	     HOST_WIDE_INT on an LP64 host.  */
++	  RTL_CHECK1 (copy, i, '0') = RTL_CHECK1 (orig, i, '0');
+ 	  break;
+ 
+ 	case 'e':
+--- a/gcc/cse.c
++++ b/gcc/cse.c
+@@ -2704,7 +2704,10 @@
+ 	  break;
+ 
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 
+--- a/gcc/cselib.c
++++ b/gcc/cselib.c
+@@ -472,7 +472,10 @@
+       switch (fmt[i])
+ 	{
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 
+--- a/gcc/gcse.c
++++ b/gcc/gcse.c
+@@ -1623,8 +1623,17 @@
+ 	 the integers representing the constant.  */
+       hash += (unsigned int) code + (unsigned int) GET_MODE (x);
+       if (GET_MODE (x) != VOIDmode)
+-	for (i = 2; i < GET_RTX_LENGTH (CONST_DOUBLE); i++)
+-	  hash += (unsigned int) XWINT (x, i);
++	{
++	  /* The sum of the 32-bit words of the significand, as on a 32-bit
++	     host.  */
++	  const REAL_VALUE_TYPE *r = CONST_DOUBLE_REAL_VALUE (x);
++
++	  for (i = 0; i < SIGSZ; i++)
++	    hash += ((unsigned int) r->sig[i]
++		     + (unsigned int) (r->sig[i] >> (HOST_BITS_PER_LONG - 32)
++				       & (HOST_BITS_PER_LONG > 32
++					  ? 0xffffffff : 0)));
++	}
+       else
+ 	hash += ((unsigned int) CONST_DOUBLE_LOW (x)
+ 		 + (unsigned int) CONST_DOUBLE_HIGH (x));
+@@ -1917,7 +1926,10 @@
+ 	  break;
+ 
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	break;
+ 
+--- a/gcc/jump.c
++++ b/gcc/jump.c
+@@ -2391,7 +2391,10 @@
+       switch (fmt[i])
+ 	{
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 
+--- a/gcc/loop.c
++++ b/gcc/loop.c
+@@ -1701,7 +1701,10 @@
+       switch (fmt[i])
+ 	{
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 
+@@ -3677,7 +3680,10 @@
+       switch (fmt[i])
+ 	{
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 
+--- a/gcc/reload.c
++++ b/gcc/reload.c
+@@ -2246,7 +2246,10 @@
+       switch (fmt[i])
+ 	{
+ 	case 'w':
+-	  if (XWINT (x, i) != XWINT (y, i))
++	  /* Identical CONST_DOUBLEs are shared, and on an LP64 host
++	     XWINT does not show every word of a real value.  */
++	  if (GET_CODE (x) == CONST_DOUBLE
++	      ? x != y : XWINT (x, i) != XWINT (y, i))
+ 	    return 0;
+ 	  break;
+ 

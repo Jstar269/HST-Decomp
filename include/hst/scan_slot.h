@@ -3,11 +3,25 @@
 #define HST_SCAN_SLOT_H
 
 typedef struct ScanSlot {
-  char pad00[0x40];
-  int count;         /* 0x40 entry is usable when positive */
-  char pad44[0x50 - 0x44];
-  signed char type;  /* 0x50 searched for 3, or 2 when the host flag is set */
-  char pad51[0x58 - 0x51];
+  float f00[4];             /* 0x00 position and focus values of the camera data base, columns 1 to 4 */
+  float f10[3];              /* 0x10 */
+  float f1c;                 /* 0x1c */
+  float f20[5];              /* 0x20 last five columns */
+  int f34;                   /* 0x34 */
+  unsigned int arg[2];       /* 0x38 number that belongs to each condition */
+  int count;                 /* 0x40 entry is usable when positive; rows that share the id are counted on the first */
+  short id;                  /* 0x44 */
+  short next[2];             /* 0x46 */
+  signed char target[3];     /* 0x4a */
+  unsigned char mode4d;      /* 0x4d */
+  signed char interp;        /* 0x4e */
+  unsigned char mode4f;      /* 0x4f */
+  signed char type;          /* 0x50 searched for 3, or 2 when the host flag is set */
+  signed char condition[2];  /* 0x51 */
+  signed char b53;           /* 0x53 */
+  signed char b54;           /* 0x54 */
+  signed char b55;           /* 0x55 */
+  signed char target56[2];   /* 0x56 */
 } ScanSlot;
 
 typedef struct ScanHost {

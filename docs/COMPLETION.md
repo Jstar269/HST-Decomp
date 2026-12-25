@@ -25,9 +25,11 @@ the definition from the start, and the scope never shrinks.
 2. **From source, with the original toolchain.** The byte comes from C or C++ compiled with the recorded profile
    (`mwccpsp` 3.0.1 build 219, or the identified Sony `psp-gcc` kit; for code a later Sony compiler built, the
    secondary `gcc402x` profile adopted by the owner on 2026-10-27, an open-source GCC 4.0.2 build with the pspdev
-   Allegrex patch and measured Allegrex tuning whose provenance the toolchain lock records; and, for Sony SDK code
-   only, the `gcc404x` profile adopted by the owner on 2026-11-09, lbp-psp-decomp's GCC 4.0.4 build with the same
-   kind of measured Allegrex changes including ins-from-zero, which the gate refuses outside the listed SDK units)
+   Allegrex patch and measured Allegrex tuning whose provenance the toolchain lock records; and, for SDK and library
+   code only, the `gcc404x` profile adopted by the owner on 2026-11-09, lbp-psp-decomp's GCC 4.0.4 build with the same
+   kind of measured Allegrex changes including ins-from-zero, which the gate refuses outside the listed SDK units; under
+   the same gate rule `gcc404d`, the later build of that compiler, and `gcc333x`, this repository's GCC 3.3.3 build
+   with a measured Allegrex patch, owner decision 2026-12-25)
    and recorded per-file settings, or from
    hand-written assembly only where the original was assembly. Never: retail bytes included as binary, machine code
    pasted into a source (`asm` statements that emit instructions, `.word`/`.byte` emission), object or byte patching,
@@ -69,17 +71,17 @@ scope are fixed, it can only rise; a published figure goes down only through a r
 error ([Corrections](#corrections)). The tiers below explain where the remaining work is; each is a share of the same
 denominator.
 
-| Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-12-22<!-- hstprogress:end --> (public sources) |
+| Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-12-25<!-- hstprogress:end --> (public sources) |
 | --- | --- | --- |
-| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->28.851% (2,676,212 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
-| T2 | it is reproduced by the whole-module build from source (gates 1-4, 6) | <!-- hstprogress:begin completion-t2 -->34.399% (3,190,812 B<!-- hstprogress:end -->; code, data and relocation-table bytes the whole-module build produces from source, so it can exceed T1; retail-derived scaffolding is never counted; current public build reports, both game-module images identical and all generated relocation tables equal) |
-| T3 | T2, and the shifted build passes (gate 5) | <!-- hstprogress:begin completion-t3 -->34.373% (3,188,412 B<!-- hstprogress:end -->; shifted static checks and numeric-address scans passed for counted sources; shifted runtime not run) |
+| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->33.151% (3,075,036 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
+| T2 | it is reproduced by the whole-module build from source (gates 1-4, 6) | <!-- hstprogress:begin completion-t2 -->43.961% (4,077,715 B<!-- hstprogress:end -->; code, data and relocation-table bytes the whole-module build produces from source, so it can exceed T1; retail-derived scaffolding is never counted; current public build reports, both game-module images identical and all generated relocation tables equal) |
+| T3 | T2, and the shifted build passes (gate 5) | <!-- hstprogress:begin completion-t3 -->43.931% (4,074,995 B<!-- hstprogress:end -->; shifted static checks and numeric-address scans passed for counted sources; shifted runtime not run) |
 | T4 = strict | T3, and the source is reviewed (gate 7) | <!-- hstprogress:begin completion-t4 -->0.000% (0 B)<!-- hstprogress:end --> |
 
 **Byte-match and clean figures** (owner decision 2026-11-23). The byte-match figure is tier 1's code figure over the
 functions of the two game modules (the README's "Code matched"): every exact source counts and it never drops. The
 clean figure has the same denominator and counts a function's code bytes only when a clean source covers it:
-<!-- hstprogress:begin completion-clean -->37.994% (2,189,612 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
+<!-- hstprogress:begin completion-clean -->44.673% (2,574,516 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
 reaches a field through a fixed-offset pointer cast or when its note comments (the comments between the header and
 the code) mark a steering trick (`MATCH-PENDING matching idiom: <what>`, or `matching idiom:` in a note written before
 2026-11-23). `tools/hstclean.py` defines both precisely. A fixed-offset cast is a cast to a pointer type applied

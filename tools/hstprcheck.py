@@ -37,7 +37,7 @@ adds or changes:
                   annotations such as a docs/DATA-TABLES.md pointer may come first). A near miss in wip/ needs the
                   header only (CONTRIBUTING.md, "Near misses")
   gate            a source the fake-match gate refuses (tools/hstgate.py: asm that emits instructions, data
-                  directives, code-emitting pragmas, extra= under src/, cc=gcc404x-* outside the SDK units), with the
+                  directives, code-emitting pragmas, extra= under src/, an SDK-only GCC profile outside the SDK units), with the
                   SDK units of the base (data/sdk-gcc4-units.json), so a pull request cannot widen them for itself
   offset-cast     a source the branch adds to src/ that reaches a field through a fixed-offset pointer cast
                   (tools/hstclean.py offset_casts; owner decision 2026-11-23: new matches use typed members)
@@ -260,10 +260,11 @@ def correction_change(repo: Path, base: str, data: bytes) -> str | None:
     itself."""
     import hstrelease
     merge_base = git(repo, "merge-base", base, "HEAD").strip()
-    shown = subprocess.run(["git", "show", f"{merge_base}:{CORRECTIONS}"], cwd=repo, capture_output=True)
     try:
-        before = hstrelease.parse_corrections(shown.stdout.decode("utf-8") if shown.returncode == 0 else None)
+        before = hstrelease.parse_corrections(hstrelease.texts_at(repo, merge_base, (CORRECTIONS,))[CORRECTIONS])
         after = hstrelease.parse_corrections(data.decode("utf-8"))
+    except hstrelease.Refused as error:
+        return f"the recorded corrections cannot be compared: {error}"
     except (ValueError, UnicodeDecodeError) as exc:
         return f"not a valid record of figure corrections ({exc})"
     if after != before:
@@ -282,15 +283,11 @@ def figure_drops(repo: Path, base: str, paths: set[str]) -> list[str]:
     import hstrelease
     if not paths & set(hstrelease.FIGURE_FILES):
         return []
-
-    def texts(rev: str) -> dict[str, str | None]:
-        out = {}
-        for name in (*hstrelease.FIGURE_FILES, CORRECTIONS):
-            shown = subprocess.run(["git", "show", f"{rev}:{name}"], cwd=repo, capture_output=True)
-            out[name] = shown.stdout.decode("utf-8", "replace") if shown.returncode == 0 else None
-        return out
-
-    published, branch = texts(base), texts("HEAD")
+    names = (*hstrelease.FIGURE_FILES, CORRECTIONS)
+    try:        # texts_at() fails closed: a git error is never read as a file that is not there
+        published, branch = hstrelease.texts_at(repo, base, names), hstrelease.texts_at(repo, "HEAD", names)
+    except hstrelease.Refused as error:
+        return [f"the figures cannot be compared: {error}"]
     candidate = {name: text for name, text in branch.items() if text is not None and name != CORRECTIONS}
     if published[CORRECTIONS] is not None:
         candidate[CORRECTIONS] = published[CORRECTIONS]
@@ -299,7 +296,7 @@ def figure_drops(repo: Path, base: str, paths: set[str]) -> list[str]:
 
 def base_sdk_units(repo: Path, base: str, into: Path) -> Path:
     """A root that holds the merge base's data/sdk-gcc4-units.json (or none, when the base has none), for the gate's
-    gcc404x-outside-sdk rule: a pull request that widens the SDK units must not pass its own sources with them."""
+    <profile>-outside-sdk rule: a pull request that widens the SDK units must not pass its own sources with them."""
     rel = hstgate.SDK_UNITS_FILE.as_posix()
     merge_base = git(repo, "merge-base", base, "HEAD").strip()
     shown = subprocess.run(["git", "show", f"{merge_base}:{rel}"], cwd=repo, capture_output=True)

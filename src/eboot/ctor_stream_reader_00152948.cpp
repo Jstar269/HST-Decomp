@@ -1,18 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152948 end=0x00152a58 symbol=FUN_00152948 lang=c++ */
 /* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: typed struct instead of pointer arithmetic, the mode is an unsigned int (masked ushort result) tested by `switch (m) { case 2: ...; case 0: ... }` (case 2 body first), goto removed; readability pass; exact match verified; names and types await human review. */
 #include "hst/stream_cursor.h"
+#include "hst/stream_record.h"
 
-/* Record read from a stream: five header values, then two flag bytes derived from the mode value. */
-struct StreamRecord {
-    const void *vtable; /* 0x00 */
-    unsigned char unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    int unk14;          /* signed value read from the stream, made positive; 0 and 1 are swapped */
-    unsigned int unk18;
-    unsigned char unk1c, unk1d; /* flags set from the mode value */
-};
 extern "C" {
 extern char DAT_0030840c;
 extern char DAT_00308bb0;

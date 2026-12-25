@@ -168,6 +168,28 @@ class NewSourceTests(unittest.TestCase):
             self.assertEqual(L.main(), 0)
 
 
+class CrashWordTests(unittest.TestCase):
+    def test_words_the_matcher_reads_as_a_crash(self) -> None:
+        for name, text, want in (("a.c", "int Aborted;\n", "crash-word"), ("Killed.c", "int a;\n", "crash-word"),
+                                 ("a.h", "char aborted;\n", None), ("a.c", "/* Out of memory */ int a; // Bus error\n", None),
+                                 ("a.c", 'char *s = "http://x Aborted";\n', "crash-word-string"),
+                                 ("a.c", 'char *s = "\\"/*"; int Killed; /* " */\n', "crash-word"),
+                                 ("a.c", "char c = '\"'; int Killed; char d = '\"';\n", "crash-word")):
+            with self.subTest(name=name, text=text):
+                self.assertEqual(L.crash_word(name, text), want)
+
+    def test_hstlint_refuses_them_in_sources_and_headers(self) -> None:
+        for rel, code, kind, status in (("src/eboot/a.c", "int Aborted;\n", "crash-word", 1), ("include/hst/a.h", "int Aborted;\n", "crash-word", 1),
+                                        ("include/hst/a.h", '#define TEXT "Aborted"\n', "crash-word-string", 0)):
+            with self.subTest(rel, kind=kind), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / rel).parent.mkdir(parents=True)
+                (Path(tmp) / rel).write_text(code, encoding="utf-8")
+                with patch.object(L.M, "ROOT", Path(tmp)), patch("sys.stdout", io.StringIO()), \
+                        patch.object(sys, "argv", ["hstlint.py", "--json", str(Path(tmp) / "lint.json")]):
+                    self.assertEqual(L.main(), status)
+                self.assertEqual(json.loads((Path(tmp) / "lint.json").read_text(encoding="utf-8"))["files"][kind], [rel])
+
+
 class CleanFigureTests(unittest.TestCase):
     def test_the_clean_figure_counts_only_clean_sources_and_the_byte_figure_all(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -193,7 +215,7 @@ class CleanFigureTests(unittest.TestCase):
             row = P.today_row(fig, P.tier_ladder(1000, 64, {}, None), "2026-11-23")
             self.assertEqual((row["clean_code_bytes"], row["clean_percent"]), (16, "20.000"))
             blocks = P.render_blocks(fig, P.tier_ladder(1000, 64, {}, None),
-                                     {"sources": 4, "kinds": {"hand": 4}, "classes": {"game": 4}, "newlib_clones": 0,
+                                     {"licences": ["CC0-1.0"], "sources": 4, "kinds": {"hand": 4}, "classes": {"game": 4}, "newlib_clones": 0,
                                       "profiles": {"mwcc219": 4}}, "2026-11-23")
             self.assertEqual(blocks["completion-clean"], "20.000% (16 of 80 B")
             self.assertNotIn("Clean code matched", blocks["readme-glance"])   # not comparable: only the full table

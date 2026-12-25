@@ -2,12 +2,73 @@
 """Tests for clone code propagation and retargeting (hstclone.py)."""
 from __future__ import annotations
 
+import contextlib
+import io
+import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstclone as C
+
+
+class MatchCandidatesTests(unittest.TestCase):
+    HEAD = "/* HSTMATCH module=EBOOT.BIN start=0x{0:08x} end=0x{1:08x} symbol=FUN_{0:08x} lang=c99{2} */\n"
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.gen = Path(tmp.name)
+        self.calls: list[list[str]] = []
+
+    def candidate(self, start: int, extra: str = "") -> Path:
+        p = self.gen / f"f_{start:08x}.c"
+        p.write_text(self.HEAD.format(start, start + 0x40, extra), encoding="utf-8")
+        return p
+
+    def match(self, files: list[Path], write: bool = True) -> dict[str, str]:
+        """match_candidates with a fake hstmatch.py that finds every source EXACT, or writes no result."""
+        def fake(cmd, **_kw):
+            self.calls.append([Path(a).name for a in cmd if a.endswith(".c")])
+            if write:
+                Path(cmd[cmd.index("--json") + 1]).write_text(json.dumps(
+                    [{"source": a, "status": "EXACT"} for a in cmd if a.endswith(".c")]), encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0 if write else 3, b"one\nTOOL_FAILED: wsl.exe failed\n")
+        with mock.patch.object(C.subprocess, "run", side_effect=fake), contextlib.redirect_stderr(io.StringIO()) as err:
+            try:
+                return C.match_candidates(files, self.gen, self.gen / "symbols.txt", 2)
+            finally:
+                self.err = err.getvalue()
+
+    def test_a_candidate_with_a_header_nobody_can_read_does_not_end_the_run(self) -> None:
+        good, other = self.candidate(0x1000), self.candidate(0x3000)
+        bad = self.candidate(0x2000, " helpers=FUN_00002010@0x00002010-0x00002020")      # inside the function itself
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            C.M.parse_header(bad)
+        status = self.match([good, bad, other])
+        self.assertEqual([status[str(p.resolve())] for p in (good, bad, other)], ["EXACT", C.BAD_HEADER, "EXACT"])
+        self.assertEqual(self.calls, [[good.name, other.name]])
+        self.assertRegex(self.err, "left out: .*f_00002000.c.*overlap")
+
+    def test_no_result_file_stops_with_the_matchers_last_lines(self) -> None:
+        with self.assertRaisesRegex(SystemExit, r"(?s)no result for candidates 1 to 1 \(exit 3\).*TOOL_FAILED: wsl.exe failed"):
+            self.match([self.candidate(0x1000)], write=False)
+
+    def test_the_result_of_an_earlier_run_with_the_same_tag_is_not_used(self) -> None:
+        p = self.candidate(0x1000)
+        (self.gen / "summary-0.json").write_text(json.dumps([{"source": str(p), "status": "EXACT"}]), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "no result for candidates 1 to 1"):
+            self.match([p], write=False)
+
+    def test_batches(self) -> None:
+        files = [self.candidate(0x1000 * k) for k in range(1, 6)]
+        with mock.patch.object(C, "MATCH_BATCH", 2):
+            self.assertEqual(set(self.match(files).values()), {"EXACT"})
+        self.assertEqual([len(c) for c in self.calls], [2, 2, 1])
 
 
 class WordsTests(unittest.TestCase):

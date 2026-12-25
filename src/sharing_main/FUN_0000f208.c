@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000f208 end=0x0000f2ec symbol=FUN_0000f208 lang=c99 cc=gcc171-O2 */
-/* Hand-written reconstruction: clone of the source of FUN_0000f208.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_0000f208.c: addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
 /* Library source: newlib libc stdio findfp.c function __sfp, older form (BSD-derived; Regents of the University of California, BSD licence), adapted by hand; exact match verified; names and types await human review. */
 struct __sbuf { unsigned char *_base; int _size; };
 typedef struct __sFILE {

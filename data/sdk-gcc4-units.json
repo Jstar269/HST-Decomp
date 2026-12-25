@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.sdk-gcc4-units.v1",
- "meaning": "address ranges [start, end) of Sony SDK code where cc=gcc404x-* is allowed (tools/hstgate.py)",
+ "meaning": "address ranges [start, end) of SDK and library code where the SDK-only GCC profiles are allowed (tools/hstgate.py)",
  "method": "tools/hstsdkunits.py (see its docstring)",
  "modules": {
   "EBOOT.BIN": [
@@ -120,6 +120,34 @@
      "0x000251f0",
      "0x000259ec"
     ]
+   },
+   {
+    "start": "0x00028d90",
+    "end": "0x0002b3c4",
+    "functions": 39,
+    "ins_functions": [],
+    "reason": "vector/collision library: 20 sources of 0x28d90-0x2c520 need gcc402x-O2 (no Sony kit fits) and 4 (0x28d90, 0x28f50, 0x298b4, 0x2b2f4) only gcc404d-O2 (2026-12-25); no mwccpsp source in the range"
+   },
+   {
+    "start": "0x0002b480",
+    "end": "0x0002b4bc",
+    "functions": 1,
+    "ins_functions": [],
+    "reason": "same library; 0x2b3c4 before it waits for the owner's decision"
+   },
+   {
+    "start": "0x0002b55c",
+    "end": "0x0002c520",
+    "functions": 51,
+    "ins_functions": [],
+    "reason": "same library; 0x2b4bc before it waits for the owner's decision"
+   },
+   {
+    "start": "0x0002ccdc",
+    "end": "0x0002ce70",
+    "functions": 2,
+    "ins_functions": [],
+    "reason": "same library: 0x2cdc0 needs gcc402x-O2; no mwccpsp source in the range"
    },
    {
     "start": "0x0002cff8",
@@ -537,6 +565,13 @@
     ]
    },
    {
+    "start": "0x0003eb1c",
+    "end": "0x000401ec",
+    "functions": 12,
+    "ins_functions": [],
+    "reason": "view and culling library: 0x3ee8c matches gcc402x, gcc404x and gcc404d but no Sony kit (2 words off), 0x3f0c8 only gcc404d-O2 (2026-12-25); no mwccpsp source in the range"
+   },
+   {
     "start": "0x000401ec",
     "end": "0x000423b8",
     "functions": 55,
@@ -546,6 +581,13 @@
      "0x00040c34",
      "0x00042054"
     ]
+   },
+   {
+    "start": "0x000423b8",
+    "end": "0x00042698",
+    "functions": 9,
+    "ins_functions": [],
+    "reason": "end of the GE command library of the unit before it: 0x423d0 matches only with gcc404d-O2 (2026-12-25); no mwccpsp source in the range"
    },
    {
     "start": "0x0006f748",
@@ -755,6 +797,34 @@
      "0x00025218",
      "0x00025a14"
     ]
+   },
+   {
+    "start": "0x00028db8",
+    "end": "0x0002b3ec",
+    "functions": 39,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x28d90-0x2b3c4"
+   },
+   {
+    "start": "0x0002b4a8",
+    "end": "0x0002b4e4",
+    "functions": 1,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x2b480-0x2b4bc"
+   },
+   {
+    "start": "0x0002b584",
+    "end": "0x0002c548",
+    "functions": 51,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x2b55c-0x2c520"
+   },
+   {
+    "start": "0x0002cd04",
+    "end": "0x0002ce98",
+    "functions": 2,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x2ccdc-0x2ce70"
    },
    {
     "start": "0x0002d020",
@@ -1186,6 +1256,13 @@
     ]
    },
    {
+    "start": "0x0003eb44",
+    "end": "0x000401bc",
+    "functions": 11,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x3eb1c-0x401ec; the unit of 0x401bc follows"
+   },
+   {
     "start": "0x000401bc",
     "end": "0x000423e0",
     "functions": 56,
@@ -1195,6 +1272,13 @@
      "0x00040c5c",
      "0x0004207c"
     ]
+   },
+   {
+    "start": "0x000423e0",
+    "end": "0x000426c0",
+    "functions": 9,
+    "ins_functions": [],
+    "reason": "the same library as EBOOT.BIN 0x423b8-0x42698"
    },
    {
     "start": "0x000707d0",
@@ -1292,6 +1376,26 @@
      "0x000e3880",
      "0x000e3ad4"
     ]
+   }
+  ]
+ },
+ "no_strict_aliasing": {
+  "EBOOT.BIN": [
+   {
+    "start": "0x00074840",
+    "end": "0x00086868",
+    "functions": 398,
+    "ins_functions": [],
+    "reason": "the same library as hstp_trans_main.prx 0x76000-0x88028, 0x17c0 lower"
+   }
+  ],
+  "hstp_trans_main.prx": [
+   {
+    "start": "0x00076000",
+    "end": "0x00088028",
+    "functions": 398,
+    "ins_functions": [],
+    "reason": "sound library: 0x819cc and 0x82424 match gcc171 only with -fno-strict-aliasing; no gcc171 source of the range changes with the flag (2026-12-25). It holds a few mwccpsp sources of 8 to 20 bytes, which are no proof of game code: most match gcc171 too"
    }
   ]
  }

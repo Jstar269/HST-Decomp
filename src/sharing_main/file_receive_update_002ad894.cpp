@@ -1,68 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ad894 end=0x002ae294 symbol=FUN_002ad894 lang=c++ helpers=FUN_002ad710@0x002ad710-0x002ad73c rodata=0x002dba18 */
 /* Hand-written reconstruction: clone of the source of file_receive_update_0029e550.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
 /* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_002ad710 is a same-file static placed by helpers= (its preserved v0 carries the FUN_002a8370 result past the two log calls). Matching idioms: one-case switch with default for the state==0 test; the save-size compare written need-first (NeedKB(recv) <= remain). */
-enum RecvState {
-  RECV_STATE_CONNECT,      /* waiting for the peer handshake */
-  RECV_STATE_AWAIT_ACK,
-  RECV_STATE_CHECK_SPACE,  /* compares the needed size with the free space */
-  RECV_STATE_AWAIT_START,
-  RECV_STATE_TRANSFER,     /* worker thread running */
-  RECV_STATE_SETTLE,       /* counts down `wait` */
-  RECV_STATE_FINALIZE,
-  RECV_STATE_ABORTING,
-  RECV_STATE_END           /* terminal: waits for the dialog to close */
-};
-
-enum {
-  BLOCK_SIZE = 0x8000,            /* save data is counted in whole blocks */
-  RESERVE_KB = 0x60,              /* extra space needed on top of the blocks */
-  RECV_SIZE_UNKNOWN = 0x7fffffff, /* total size not announced yet */
-  RECV_ERR_NO_SPACE = (int)0x8001001c
-};
-
-struct RefObj {
-  virtual void Release(int);
-  virtual void Slot0();
-};
-
-struct Listener {
-  virtual void V0();
-  virtual void V1();
-  virtual void V2();
-  virtual void V3();
-  virtual void V4();
-  virtual void V5();
-  virtual void V6();
-  virtual void V7();
-  virtual void V8();
-  virtual void V9();
-  virtual void V10();
-  virtual void Notify();
-};
-
-struct MacAddr {
-  char addr[6];
-  MacAddr() {}
-};
-
-struct Recv {
-  int state;               /* 0x00 */
-  RefObj *obj;             /* 0x04 */
-  int unk08, unk0c;
-  int got;                 /* 0x10 */
-  int total;               /* 0x14 */
-  int extra;               /* 0x18 */
-  int progress;            /* 0x1c */
-  int error;               /* 0x20 */
-  unsigned char failed;    /* 0x24 */
-  unsigned char finished;  /* 0x25 */
-  int thread;              /* 0x28 */
-  char message[0x180];     /* 0x2c */
-  int wait;                /* 0x1ac */
-  Listener *listener;      /* 0x1b0 */
-  char pad1b4[0x201c4 - 0x1b4];
-  char text[0x400];        /* 0x201c4 */
-};
+#include "hst/net_receive.h"
 
 struct ReceiveScreen {
   char pad[0x3c];

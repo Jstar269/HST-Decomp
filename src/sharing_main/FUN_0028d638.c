@@ -7,7 +7,7 @@ extern void FUN_0028d698(BlendObj *, int, float *);
 /* Restarts the timer with the given duration and passes the two float blocks on. */
 void FUN_0028d638(float duration, BlendObj *self, float *slotA, float *slotB)
 {
-  self->unk48 = 0;
+  self->keys[0] = 0;
   FUN_0028d698(self, 1, slotA);
   FUN_0028d698(self, 2, slotB);
   self->elapsed = 0;

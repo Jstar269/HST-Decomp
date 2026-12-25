@@ -319,6 +319,8 @@ if os.environ.get("FAKE_WSL_PLAN"):
 #   status0 to status3  the batch runs, then the first exit status is gone, unreadable, empty or 1; the call succeeds
 #   srcswap   a source changes while the script runs (between the hash and the copy) and changes back after it
 #   incswap   the same with a header of include/
+#   incfail   the copy of include/ fails, so no job runs; the call ends with the batch's own status for that
+#   incafter  everything runs, and a header of the copy changes after the last compile
 #   misread   the toolchain hashing runs, the hash of the first psp-ld comes back wrong; the call succeeds
 #   misreads  the same, wrong in a different way each time
 FAKE_WSL = r"""
@@ -375,6 +377,13 @@ if mode in ("srcswap", "incswap"):
     code = real()
     p.write_bytes(was)
     sys.exit(code)
+if mode in ("incfail", "incafter"):
+    script = pathlib.Path(re.sub("^/mnt/(.)", r"\1:", args[-1]))
+    old, new = {"incfail": ("\ncp -r ", "\nfalse "), "incafter": ("\ns=$?\n", '\ns=$?\necho >> "$HSTINC/hst/types.h"\n')}[mode]
+    text = script.read_text()
+    assert text.count(old) == 1
+    script.write_text(text.replace(old, new), newline="\n")
+    sys.exit(real())
 code = real() if mode in ("partial", "log", "late", "unstaged", "crashed", "crashleft") or mode.startswith("status") else 0
 if name.startswith("own"):
     run = pathlib.Path(args[-1].replace("/mnt/" + args[-1][5], args[-1][5] + ":", 1)).parent
@@ -397,6 +406,7 @@ for o in {"partial": objects[:1], "log": objects, "unstaged": objects[:1], "cras
     status = o.with_name("compile.status")
     if mode == "unstaged":
         status.unlink()
+        o.with_name("source.sha256").unlink()
         o.with_name("compile.log").write_text("compile job: the source could not be copied into WSL (left /tmp/hstproof.none)\n")
     if mode in ("crashed", "crashleft"):
         o.with_name("compile.log").write_text(CRASH)
@@ -679,6 +689,27 @@ class NativeCopies(GateCase):
         for step in ("compile", "own"):
             with self.subTest(step=step):
                 self.assertRefused(self.outage(step, "incswap"), "stage: .*include/ in WSL is not the recorded")
+                self.assertEqual((self.calls(step), self.calls("probe")), (1, 0))
+
+    def test_a_failed_copy_of_the_headers_is_repeated_once(self) -> None:
+        for step, where in (("compile", "matcher 1/1"), ("own", "own compile")):
+            with self.subTest(step=step):
+                self.sb.git("checkout", "-q", "--", "data")
+                r = self.outage(step, "incfail")
+                WslOutages.assertPromoted(self, r)
+                self.assertEqual((self.calls(step), self.calls("probe")), (2, 1))
+                proof = next(p for p in self.sb.proofs() if p["source"] == NEW)
+                self.assertEqual([(x["step"], x["attempt"], x["error"]) for x in proof["wsl_retries"]],
+                                 [(where, 1, "include/ not copied")])
+                self.assertRegex(r.stdout, r"temporary folders left in WSL: /tmp/hstinc\.\w+\n")
+                self.sb.git("checkout", "-q", "--", "data")
+                self.assertRefused(self.outage(step, "incfail incfail"), "stage: .*include/ was not copied into WSL")
+                self.assertEqual((self.calls(step), self.calls("probe")), (2, 1))
+
+    def test_a_header_copy_that_changes_during_the_compiles_refuses_the_run(self) -> None:
+        for step in ("compile", "own"):
+            with self.subTest(step=step):
+                self.assertRefused(self.outage(step, "incafter"), "stage: .*include/ in WSL is not the recorded")
                 self.assertEqual((self.calls(step), self.calls("probe")), (1, 0))
 
     def test_the_matcher_compiles_only_what_expect_records(self) -> None:

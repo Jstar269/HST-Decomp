@@ -7,6 +7,11 @@
 
 #define BODY_COUNTER_LIMIT 2  /* the setter bumps the counter only while it is below this */
 
+/* A 4x4 float matrix as four named rows. */
+typedef struct Float4Rows {
+  Float4 r0, r1, r2, r3;
+} Float4Rows;
+
 typedef struct BodyObj {
   void *vtbl;           /* 0x000 */
   int unk04;            /* 0x004 */
@@ -15,18 +20,18 @@ typedef struct BodyObj {
   Float4 vec20;         /* 0x020 */
   Float4 vec30;         /* 0x030 */
   Float4 vec40;         /* 0x040 */
-  float block50[16];    /* 0x050 */
-  float block90[16];    /* 0x090 */
-  float blockd0[16];    /* 0x0d0 */
-  u32 unk110;           /* 0x110 */
-  u32 unk114;           /* 0x114 */
+  Float4Rows block50;   /* 0x050 */
+  Float4Rows block90;   /* 0x090 */
+  Float4Rows blockd0;   /* 0x0d0 */
+  float unk110;         /* 0x110 */
+  float drag;           /* 0x114 */
   char pad118[4];
-  u32 unk11c;           /* 0x11c */
+  float gravity;        /* 0x11c */
   float unk120;         /* 0x120 */
   float unk124;         /* 0x124 */
   int unk128;           /* 0x128 */
-  int unk12c;           /* 0x12c */
-  char pad130[4];
+  float unk12c;         /* 0x12c */
+  float unk130;         /* 0x130 */
   int unk134;           /* 0x134 */
   char pad138[0x170 - 0x138];
   u32 unk170;           /* 0x170 */

@@ -44,6 +44,7 @@ class ExportTests(unittest.TestCase):
     def test_private_paths_stay_out(self) -> None:
         self.write("data/accepted-ledger.jsonl", '{"source": "src/x/sdk.c"}\n')
         self.write("docs/LANE-TASK.md", "lane brief\n")
+        self.write("tools/hooks/pre-push", "#!/bin/sh\n")
         self.write("README.md", "public\n")
         self.assertEqual(self.export(), 0)
         self.assertEqual(sorted(p.relative_to(self.out).as_posix() for p in self.out.rglob("*") if p.is_file()),

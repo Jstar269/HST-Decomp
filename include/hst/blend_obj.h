@@ -6,16 +6,16 @@
 
 struct BlendNode;
 struct PoolEntry;
+struct PrizeCamera;
 
 typedef struct BlendObj {
   char pad0[0x3c];
-  void *target;            /* 0x3c object that receives an update virtual call */
-  char pad40[8];
-  struct PoolEntry *unk48; /* 0x48 */
-  char pad4c[8];
+  struct PrizeCamera *cams[3]; /* 0x3c cameras: the shown one and the two that it blends between */
+  struct PoolEntry *keys[3];   /* 0x48 entry that each camera was set from */
   int tableIndex;          /* 0x54 index into a 64-byte-entry table */
   int unk58;               /* 0x58 */
-  char pad5c[0x6c - 0x5c];
+  char pad5c[0x68 - 0x5c];
+  int pointIndex;          /* 0x68 index handed to the point lookup */
   float elapsed;           /* 0x6c */
   float duration;          /* 0x70 */
   int unk74;               /* 0x74 */

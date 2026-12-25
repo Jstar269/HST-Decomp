@@ -1,9 +1,12 @@
 {
  "schema": "hst-decomp.compiler-provenance.v1",
- "recorded_utc": "2026-11-10T00:00:00Z",
- "purpose": "FSF GCC 3.3.3 built as a psp cross compiler with this project's own Allegrex patch, to reproduce the later Sony psp-gcc (3.3.3-based, emits ins rd,$zero) that built the SDK 6.02 library objects of the parked ins block. Not Sony's compiler.",
- "owner_decision": "2026-11-10, relayed by the coordinator: 'and yes to the download' (scope: gcc-3.3.3.tar.bz2 and its .sig from ftp.gnu.org only)",
- "licence": "GPL-2.0-or-later (GNU GCC 3.3.3); the project's patch is GPL-2.0-or-later as a derivative of GCC; built locally, not redistributed",
+ "recorded_utc": "2026-12-25T07:30:00Z",
+ "purpose": "GNU GCC 3.3.3 built as a psp cross compiler with this project's own Allegrex patch. It writes the assembly of Sony's psp-gcc 1.7.1 kit and, with -mins-clear, the `ins rd,$zero,pos,size` bit clear of the later Sony GCC 3.3 build that made SDK objects of the game. Not Sony's compiler.",
+ "owner_decision": [
+  "2026-11-10, relayed by the coordinator: 'and yes to the download' (scope: gcc-3.3.3.tar.bz2 and its .sig from ftp.gnu.org only)",
+  "2026-12-25, relayed by the coordinator: the owner approved the download of the source and building this compiler ('Yes, download and build'). The folder of 2026-11-10 no longer existed, so the tarball and its signature were downloaded again that day at 01:24 EST; the SHA-256 is the one recorded on 2026-11-10"
+ ],
+ "licence": "GPL-2.0-or-later (GNU GCC 3.3.3); the project's patch is GPL-2.0-or-later as a derivative of GCC. REUSE.toml lists it as GPL-3.0-or-later, which those terms allow, because this repository holds the text of version 3; built locally, not redistributed",
  "sources": {
   "gcc-3.3.3.tar.bz2": {
    "url": "https://ftp.gnu.org/gnu/gcc/gcc-3.3.3/gcc-3.3.3.tar.bz2",
@@ -20,7 +23,7 @@
    "location": "WSL $HOME/hst-gcc33/dl (its own new directory)"
   }
  },
- "status": "PARKED 2026-11-10 (owner priority: publishable code only; the target block is Sony SDK library code, not published). Not a matching profile; no proof uses it.",
+ "status": "ADOPTED 2026-12-25 as the SDK-only profiles gcc333x-*, gcc333xl-O2, gcc333xb-O2, gcc333xa-O2 and gcc333xn-O2 (tools/hstgate.py refuses them outside data/sdk-gcc4-units.json)",
  "builds": {
   "stock": {
    "what": "unpatched FSF 3.3.3 + patches/host only, --target=mipsel-elf, host x86_64 gcc 13 (build.sh stock)",
@@ -28,20 +31,99 @@
    "cc1_sha256": "91472461480ec90f82353a27d486a2351a5fd3751c6b7394771fb5511fda97c1",
    "location": "WSL $HOME/hst-gcc33/stock"
   },
-  "psp": {
-   "what": "FSF 3.3.3 + patches/host + patches/10-allegrex.diff (draft 1), --target=mipsallegrexel-psp-elf (build.sh psp)",
-   "psp-gcc_sha256": "54ae8c81724bc5746926cbbf00bd5576699925b25e47844235ecec7459e0ded5",
-   "cc1_sha256": "9fc9d612a70565c9c8b122bbaef362e06d6d59304705bf49a80b53cf90319b70",
-   "location": "WSL $HOME/hst-gcc33/psp",
-   "measured": false
+  "psp-gcc-3.3.3x": {
+   "what": "GCC 3.3.3 + patches/host + patches/10-allegrex.diff, --target=mipsallegrexel-psp-elf, C only, 32-bit HOST_WIDE_INT on an x86_64 host (build.sh psp-gcc-3.3.3x)",
+   "host": "Ubuntu (WSL) gcc 13.3.0, x86_64",
+   "psp-gcc_sha256": "8601c7d640756ca96b199d4e8c7fba4b9ea5ed3310009787b36d62a38d5fd1e7",
+   "cc1_sha256": "416af00b8655e2c385c93bac7f38a04b719de78feb8fe8beafd37f7c4ca8dee4",
+   "specs_sha256": "23dd2b6f5f4f8739617a3e76e11c2ba1f28f31c23e59c8014860012d57b4142c",
+   "location": "WSL <gcc4_home>/psp-gcc-3.3.3x (every file is hashed by data/toolchain-manifest.json)",
+   "path_note": "build and install paths are compiled into the programs, so another prefix gives other hashes; compare with cmp.py instead"
   }
  },
  "rounds": [
-  {"round": 1, "compiler": "stock", "flags": "-mips2 -mabi=eabi -msingle-float (+ each profile's -O, -G0 -fno-merge-constants; no -mext)",
+  {
+   "round": 1,
+   "compiler": "stock",
+   "flags": "-mips2 -mabi=eabi -msingle-float (+ each profile's -O, -G0 -fno-merge-constants; no -mext)",
    "reference": "Sony psp-gcc 1.3.1/1.7.1 kits on every src/ source with cc=gcc131*/gcc171* (cmp.py)",
-   "same_assembly": 1120, "different": 1052, "candidate_failed": 32, "of": 2204,
-   "per_profile": {"gcc171-O2": [1088, 901, 32], "gcc171-O3": [18, 49, 0], "gcc171-Os": [14, 24, 0], "gcc171-O0": [0, 44, 0],
-                   "gcc171-O1": [0, 4, 0], "gcc131-O2": [0, 2, 0], "gcc171x-O1": [0, 2, 0], "gcc171x-O2": [0, 26, 0]},
-   "main_difference_seen": "Sony rounds EABI frames to 16 bytes (stock 8); draft 1 of the patch gives Allegrex 16-byte stack alignment, unmeasured"}
- ]
+   "same_assembly": 1120,
+   "different": 1052,
+   "candidate_failed": 32,
+   "of": 2204,
+   "per_profile": {
+    "gcc171-O2": [
+     1088,
+     901,
+     32
+    ],
+    "gcc171-O3": [
+     18,
+     49,
+     0
+    ],
+    "gcc171-Os": [
+     14,
+     24,
+     0
+    ],
+    "gcc171-O0": [
+     0,
+     44,
+     0
+    ],
+    "gcc171-O1": [
+     0,
+     4,
+     0
+    ],
+    "gcc131-O2": [
+     0,
+     2,
+     0
+    ],
+    "gcc171x-O1": [
+     0,
+     2,
+     0
+    ],
+    "gcc171x-O2": [
+     0,
+     26,
+     0
+    ]
+   },
+   "main_difference_seen": "Sony rounds EABI frames to 16 bytes (stock 8); draft 1 of the patch gives Allegrex 16-byte stack alignment, unmeasured"
+  },
+  {
+   "round": 2,
+   "compiler": "psp-gcc-3.3.3x",
+   "flags": "each profile's own flags; repeated with -mext added on both sides",
+   "reference": "Sony psp-gcc 1.3.1/1.7.1 kits on every C source under src/ with cc=gcc131*/gcc171* (cmp.py)",
+   "same_assembly": 2272,
+   "different": 0,
+   "candidate_failed": 0,
+   "of": 2272,
+   "not_run": "6 C++ sources (no cc1plus is built)",
+   "newlib": "541 newlib 1.12.0 files that Sony's 1.7.1 compiles: identical assembly with -O2 -mext -fno-builtin (clean build), and with -O3 -mext and -O1 (incremental build of the same source)"
+  },
+  {
+   "round": 3,
+   "compiler": "psp-gcc-3.3.3x (the build recorded above; round 2 measured the one before it, cc1 3b98858e4b93...)",
+   "change": "-mins-clear only: the andsi3 expander is GCC's own again, so a mask constant gets a register and combine writes the ins; loop.c counts 128 more registers (EXTRA_NON_FIXED_REGS)",
+   "why": "_strtod_r (EBOOT.BIN 0x14dc0) and __svfscanf_r (0x19be8): 46 of 1,045 and 111 of 1,017 words differed before, 0 and 8 after. _strtod_r needs at least 18 more registers; no measured function gives an upper limit (tried up to 256)",
+   "same_assembly": 2272,
+   "different": 0,
+   "candidate_failed": 0,
+   "of": 2272,
+   "not_run": "6 C++ sources; newlib as a whole; the run with -mext on both sides",
+   "mins_clear": "135 EBOOT.BIN sources matched with a gcc333x profile: the same assembly as the build before"
+  }
+ ],
+ "patches": {
+  "host/01-obstack-lvalue-casts.diff": "82ba152317e1e25d0cf3c43d5bc6f974c4b7b932d7eb17e55c0eac557db382e2",
+  "host/02-hwi32-on-lp64.diff": "bd99749fc602a00208768df7a188323254d144078e1c8304a573c284d0831157",
+  "10-allegrex.diff": "af0f7581f4e43e872956816d2bc7bf72baca5d9c1001e2f68f828a436d4dcc97"
+ },
+ "how_the_patch_was_measured": "Written for this project; no other PSP patch was copied. Facts about the target were read from Sony's 1.7.1 cc1 (i386, not stripped): its option table, instruction templates, instruction and scheduler tables, its RTL dumps (-da) on probe sources, and the disassembly of a few functions whose behaviour differed (among them make_compound_operation in combine.c). 22 identifiers and option names of the patch were taken from that cc1 as names, because its symbols and tables show them (for example insv_allegrex_insn, extzv_allegrex_insn, abssi2_internal, ffssi2_internal, extzv_ulw, insv_usw, faddmul); they are not in GNU GCC 3.3.3. No longer text was taken. Everything else is the assembly of proven sources compared with cmp.py."
 }

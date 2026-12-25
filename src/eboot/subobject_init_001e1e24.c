@@ -2,18 +2,6 @@
 /* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ebe18-0x002ebe46) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/result_layout.h"
 
-enum { RANK_ITEMS = 9, RANK_REFS = 3 };
-
-typedef struct ResultRank {
-    char pad[0x175c];
-    void *layout;                 /* 0x175c */
-    ModeNode *panes[1];           /* 0x1760 */
-    LayoutItem items[RANK_ITEMS]; /* 0x1764 */
-    LayoutRef refs[RANK_REFS];    /* 0x1818 */
-    Animator layout_anim;         /* 0x183c */
-    Animator item_anim;           /* 0x18c8 */
-} ResultRank;
-
 extern void FUN_00104118(void *layout, char *path, int flag);
 extern void FUN_00103540(void *layout, float value);
 extern void FUN_001037c8(void *layout, int mode);

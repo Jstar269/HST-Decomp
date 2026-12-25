@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000161c8 end=0x00016498 symbol=_strtoll_r lang=c99 cc=gcc171-O2 */
-/* Hand-written reconstruction (port of src/sharing_main/_strtoll_r_000161c8.c, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; the same code as its twin, Library source: newlib 1.13.0 libc_stdlib/strtoll_r.c function _strtoll_r); exact match verified; names and types await human review. */
+/* Library source: newlib 1.13.0 libc_stdlib/strtoll_r.c function _strtoll_r; clone of src/sharing_main/_strtoll_r_000161c8.c: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; exact match verified; names and types await human review. */
 /*
   This code is based on strtoul.c which has the following copyright.
   It is used to convert a string into a signed long long.

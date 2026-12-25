@@ -55,7 +55,9 @@ error (with or without an object), or a call that did not return in time (the ru
       - this tool's own compile batch: wsl.exe failed and no job left anything (a job's first act is to write "started"
         into its status file, and the compiler runs only after that write succeeded);
       - one source of that batch whose job could not copy the source into WSL: its log is exactly the job's own message,
-        and there is nothing else. The temporary folder such a job leaves in WSL is listed, not deleted.
+        and there is nothing else. The temporary folder such a job leaves in WSL is listed, not deleted;
+      - a batch of either kind that could not copy include/ into WSL, before any of its jobs ran: once per call. A copy
+        that was made and is not the locked tree, before the first compile or after the last, is never repeated.
     Before each repeat: a wait, a small wsl.exe call that succeeds, and a second look at the dropped attempt.
 The two may meet: the call of a crash retry may be repeated after an outage. A crash seen in a dropped attempt is a
 result, so that attempt is not repeated. Every repeat, of either kind, has a directory of its own, so nothing of an
@@ -122,6 +124,7 @@ from hstproof import ProofError, hx, unhx  # noqa: E402
 ROOT = P.ROOT
 CRASHED = "COMPILE_CRASHED"   # hstmatch.py: the compiler died (signal, out of memory) and wrote no object
 OWN_STATUS = "compile.status"   # the exit status of one job of the promoter's own compile
+OWN_SOURCE = "source.sha256"    # the hash of the copy that job's compiler read, taken by the job after the compile
 CHUNK = 300             # sources per hstmatch.py call (keeps the command line short)
 CRASH_RETRIES = 1       # per source and run (module docstring, REPEATS)
 WSL_RETRIES = 2         # per call
@@ -133,6 +136,8 @@ MATCHER_TOOL_FAILED = 3        # tools/hstmatch.py: no source was measured
 MATCHER_WSL_LINE = re.compile(r"^TOOL_FAILED: wsl\.exe failed during the (\w+) step", re.M)
 MATCHER_TIMEOUT_LINE = re.compile(r"^TOOL_FAILED: (the \w+ step did not finish within .*)", re.M)
 MATCHER_LIMIT = (1200, 12)     # seconds for one hstmatch.py call: at least, and per source (measured: 0.6 to 1.8)
+INCLUDE_ERROR = "include/ not copied"
+LEFT_INCLUDE = re.compile(r"\(left (/tmp/hstinc\.\w+)\)")
 XARGS_JOB_FAILED = 123         # xargs ran every job and one of them failed; make_proof judges each source
 OWN_STALL = 900                # seconds without a finished job after which the own compile is taken to hang
 OWN_POLL = 5
@@ -273,7 +278,7 @@ class Run:
         self.match_root: dict[str, Path] = {}           # source -> the build root of the matcher call that counts
         # the dropped attempts: (step, sources, a check that nothing more came of the attempt)
         self.dropped: list[tuple[str, list[Candidate], Callable[[], bool]]] = []
-        self.left_in_wsl: list[str] = []                # temporary folders of jobs that could not copy their source
+        self.left_in_wsl: list[str] = []                # temporary folders of jobs and batches that could not make their copy
         self.started = time.time()
         self.modules = {m["name"] for m in target["modules"]}
 
@@ -383,6 +388,7 @@ class Run:
         """One hstmatch.py call for `cands` (at most CHUNK, so one of its own batches), repeated after an outage. {} when
         it gave no result."""
         error = state = text = ""
+        lost = False                    # the call was repeated because include/ was not copied
         root = self.dir / base
         for attempt in range(WSL_RETRIES + 1):
             suffix = f"-repeat{attempt}" if attempt else ""
@@ -402,10 +408,14 @@ class Run:
             late = MATCHER_TIMEOUT_LINE.search(text)
             if late:
                 raise ProofError("wsl-timeout", f"{step}: {late.group(1).strip()}; not repeated")
+            state = self.matcher_state(cands, root)
             stage = MATCHER_STAGE_LINE.search(text)
             if stage:
-                raise ProofError("stage", f"{step}: {stage.group(1).strip()}")
-            state = self.matcher_state(cands, root)
+                if not stage.group(1).startswith(M.INCLUDE_LOST) or state != "not started" or lost or attempt == WSL_RETRIES:
+                    raise ProofError("stage", f"{step}: {stage.group(1).strip()}")
+                lost, error = True, INCLUDE_ERROR
+                self.left_in_wsl += LEFT_INCLUDE.findall(text)
+                continue
             if code != MATCHER_TOOL_FAILED or not MATCHER_WSL_LINE.search(text) or state == "result":
                 return {}
             m = WSL_ERROR.search(text)
@@ -488,6 +498,7 @@ class Run:
         """Run the jobs as one WSL batch and point `out` at their objects; repeat a batch that WSL dropped untouched."""
         cands = [c for _i, c in jobs]
         error = text = ""
+        lost = False                    # the batch was repeated because include/ was not copied
         dirs: list[Path] = []
         for attempt in range(WSL_RETRIES + 1):
             suffix = f"-repeat{attempt}" if attempt else ""
@@ -506,7 +517,11 @@ class Run:
                                      and (m := JOB_MESSAGE.fullmatch(self.compile_log(d))) and m.group(1)]
                 return
             text, error = wsl_text(r), wsl_error(r)
-            if r.returncode == M.STAGE_FAILED:
+            if r.returncode == M.INCLUDE_NOT_COPIED and untouched(dirs) and not lost and attempt < WSL_RETRIES:
+                lost, error = True, INCLUDE_ERROR
+                self.left_in_wsl += LEFT_INCLUDE.findall(text)
+                continue
+            if r.returncode in (M.STAGE_FAILED, M.INCLUDE_NOT_COPIED):
                 raise ProofError("stage", f"{step}: {text[-400:]}")
             if not (r.returncode in WSL_CALL_FAILED or WSL_ERROR.search(text)) or not untouched(dirs):
                 break
@@ -549,7 +564,9 @@ class Run:
     def own_jobs(self, cands: list[Candidate], dirs: list[Path]) -> list[str]:
         """The shell job of every source: copy it alone into a directory of its own and check the copy (hstmatch.py
         stage_source), write "started" into the status file next to the object, compile. The compiler runs only when both
-        succeeded, and its exit status then takes the place of "started"."""
+        succeeded, and its exit status then takes the place of "started". Before that the job writes the hash of the file
+        the compiler was given into OWN_SOURCE, for make_proof: the matcher shares stage_source, so a fault there would
+        otherwise mislead both compiles in the same way."""
         native, home = M.native_dir(), M.gcc_home()
         q = lambda s: "'" + s.replace("'", "'\\''") + "'"   # noqa: E731
         cmds = []
@@ -572,7 +589,8 @@ class Run:
             else:
                 raise ProofError("profile", f"unknown compiler kind {prof['compiler']!r} in the toolchain lock")
             cmds.append(f"{M.stage_source(c.path, c.sha, q(P.to_wsl(log)), 'hstproof')}{begin} && cd $t && {compiler} "
-                            f"-o obj.o {q(c.path.name)} > log 2>&1; s=$?; {keep}; "
+                            f"-o obj.o {q(c.path.name)} > log 2>&1; s=$?; "
+                            f"sha256sum < {q(c.path.name)} > {q(P.to_wsl(d / OWN_SOURCE))}; {keep}; "
                             f"cp log {q(P.to_wsl(log))}; [ -f obj.o ] && cp obj.o {q(P.to_wsl(obj))}; cd / && rm -rf $t")
         return cmds
 
@@ -802,6 +820,9 @@ class Run:
         if code != 0:
             raise ProofError("own-compile", "the compile job left no readable exit status" if code is None
                              else f"the compiler exited with {code} although it wrote an object")
+        hashed = own_obj.with_name(OWN_SOURCE)
+        if not hashed.is_file() or hashed.read_text(encoding="ascii", errors="replace").split() != [c.sha, "-"]:
+            raise ProofError("own-compile", "the file its compiler read is not the recorded source")
         if P.sha256(blobs["obj.o"]) != P.file_sha256(own_obj):
             raise ProofError("object", "the matcher's object differs from the one the recorded profile produces")
         symmap = symmaps.setdefault(h["module"], P.symbol_map(h["module"], self.root))

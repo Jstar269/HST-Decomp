@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00015fb4 end=0x00016178 symbol=_strtol_r lang=c99 cc=gcc171-O2 */
-/* Hand-written reconstruction (port of src/sharing_main/_strtol_r_00015fb4.c, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; the same code as its twin, Library source: newlib 1.13.0 libc_stdlib/strtol.c function _strtol_r); exact match verified; names and types await human review. */
+/* Library source: newlib 1.13.0 libc_stdlib/strtol.c function _strtol_r; clone of src/sharing_main/_strtol_r_00015fb4.c: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; exact match verified; names and types await human review. */
 /*
 FUNCTION
    <<strtol>>---string to long

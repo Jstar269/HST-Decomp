@@ -829,14 +829,14 @@ def ladder() -> dict:
     return P.tier_ladder(10000, 450, {"A": {"module": "A", "t2_source_bytes": {"src/a.c": 1234}}}, None)
 
 
-KINDS = {"sources": 14, "kinds": {"clone": 6, "generated": 3, "corrected": 1, "hand": 2, "template": 1, "library": 1},
+KINDS = {"licences": ["CC0-1.0", "MIT"], "sources": 14, "kinds": {"clone": 6, "generated": 3, "corrected": 1, "hand": 2, "template": 1, "library": 1},
          "classes": {"game": 12, "newlib": 2}, "newlib_clones": 1,
          "profiles": {"mwcc219": 11, "gcc171-O2": 2, "gcc171-O0": 1}}
 
 DOCS = {
     "README.md": "# T\n\n<!-- hstprogress:begin readme-glance -->\n\nold\n\n<!-- hstprogress:end -->\n\n"
                  "<!-- hstprogress:begin readme-progress -->\n\nold\n\n| a |\n|---|\n| 1 |\n\n"
-                 "<!-- hstprogress:end -->\n\nAfter.\n",
+                 "<!-- hstprogress:end -->\n\nAfter.\n\n<!-- hstprogress:begin readme-badge -->\nold\n<!-- hstprogress:end -->\n",
     "docs/COMPLETION.md": "| Tier | when | Measured <!-- hstprogress:begin completion-date -->1999-01-01"
                           "<!-- hstprogress:end --> (public) |\n| --- | --- | --- |\n"
                           "| T1 | x | <!-- hstprogress:begin completion-t1 -->1% (1 B<!-- hstprogress:end -->; code) |\n"
@@ -912,9 +912,12 @@ class BlockTests(unittest.TestCase):
     def test_rewrite_keeps_the_layout_of_each_block(self) -> None:
         b = self.render()
         readme, missing = P.rewrite_blocks(DOCS["README.md"], b)
-        self.assertEqual(missing, [n for n in b if n not in ("readme-glance", "readme-progress")])
+        self.assertEqual(missing, [n for n in b if n not in ("readme-badge", "readme-glance", "readme-progress")])
         self.assertTrue(readme.startswith("# T\n\n<!-- hstprogress:begin readme-glance -->\n\n| | Progress |"))
         self.assertIn("<!-- hstprogress:begin readme-progress -->\n\n**14 exact", readme)
+        self.assertTrue(readme.endswith("](#hst-decomp)\n<!-- hstprogress:end -->\n"))
+        self.assertIn("After.\n\n<!-- hstprogress:begin readme-badge -->\n[![Code matched: 9.0%, functions matched: 10.0%]"
+                      "(docs/progress-badge.svg)](docs/PROGRESS.md)\n[![CodeQL on main](https://github.com/", readme)
         self.assertIn("9.000 % |\n\n<!-- hstprogress:end -->\n\nAfter.\n", readme)      # the table ends before the marker
         completion, _ = P.rewrite_blocks(DOCS["docs/COMPLETION.md"], b)
         self.assertIn("| T1 | x | <!-- hstprogress:begin completion-t1 -->4.500% (450 B<!-- hstprogress:end -->; code) |",
@@ -1011,7 +1014,7 @@ class BlockTests(unittest.TestCase):
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
                 (root / rel).write_text(text, encoding="utf-8")
             render = lambda d: P.render_blocks(fig(), ladder(), KINDS, d)          # noqa: E731
-            self.assertEqual(len(P.compare_blocks(render, root)), 11)   # every block but the date, which is checked as itself
+            self.assertEqual(len(P.compare_blocks(render, root)), 12)   # every block but the date, which is checked as itself
             self.assertEqual(sorted(P.write_blocks(render("2000-02-03"), root)),
                              ["README.md", "docs/COMPLETION.md", "docs/GUIDE.md", "docs/PROGRESS.md"])
             self.assertEqual(P.compare_blocks(render, root), [])
@@ -1066,6 +1069,8 @@ class ProgressMainTests(unittest.TestCase):
                  (P, "compare_readme", lambda f: []),
                  (P, "compare_blocks", compare),
                  (P, "write_blocks", write),
+                 (P, "compare_badges", lambda f, n: []),
+                 (P, "write_badges", lambda f, n: [P.BADGE_FILE]),
                  (P, "csv_rows", lambda: []),
                  (P, "today_row", lambda *a: {}),
                  (P, "write_csv", lambda rows: None),

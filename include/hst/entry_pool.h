@@ -7,14 +7,14 @@
 #define ENTRY_POOL_SLOTS 0x80   /* entries in the pool */
 
 typedef struct PoolEntry {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    int unk10;
-    float unk14;
-    float unk18;
-    float unk1c;
+    float yaw_deg;       /* 0x00 */
+    float distance;      /* 0x04 */
+    float fov;           /* 0x08 */
+    float height;        /* 0x0c */
+    int point_kind;      /* 0x10 which point the camera is placed around */
+    float target_height; /* 0x14 */
+    float shift_x;       /* 0x18 added to camera and target */
+    float shift_z;       /* 0x1c */
     int unk20;
     int unk24;
     int unk28;

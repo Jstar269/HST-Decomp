@@ -27,6 +27,12 @@ inherits the class of its exemplar, followed through chains of clones, except th
 is newlib (the note comes first), and for the SGX class, which is a class of place: a clone inside the SGX block is
 SGX, and a clone of an SGX function outside the block takes its own class.
 
+DRAFTS. A header under wip/ often names no compiler, or the wrong one, so it proves nothing about the origin. A draft
+that the rules above call `game` therefore takes the class of the accepted source (src/) of the same module that holds
+its address. When no accepted source holds it, a draft whose nearest accepted sources below and above are both
+`gcc-unattributed` is `gcc-unattributed` too. This only ever moves a draft out of `game`: a draft with another class of
+its own keeps it, whatever the accepted source says.
+
 SGX_BLOCKS. From the first function to the end of the last function of the SGX units tools/hsttu.py recovers
 (sgxbmg.c, sgxconf.c, sgxport.c, sgxpsp.c, sgxres.c, sgxseq.c, sgxsnd.c, sgxsndnote.c, sgxsys.c, sgxvo.c; their
 assertions name them): 592 functions in each module, all psp-gcc code, between the game's mwccpsp C++ units. The
@@ -46,6 +52,7 @@ import argparse
 import json
 import re
 import sys
+from bisect import bisect_right
 from collections import defaultdict
 from pathlib import Path
 
@@ -134,7 +141,32 @@ def classify(root: Path = ROOT) -> tuple[dict[str, str], list[str]]:
         else:
             warnings.append(f"{key}: exemplar {cur} is not a source here; classified from the clone's own header")
             result[key] = own_class(path, root)
+    place_drafts(files, result, root)
     return dict(sorted(result.items())), warnings
+
+
+def place_drafts(files: list[Path], classes: dict[str, str], root: Path) -> None:
+    """Give each `game` draft under wip/ the class its place in the module proves (DRAFTS in the module docstring)."""
+    accepted: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
+    drafts = []
+    for path in files:
+        key = rel(path, root)
+        header = M.parse_header(path)
+        if key.startswith("src/"):
+            accepted[header["module"]].append((header["start"], header["end"], classes[key]))
+        elif classes[key] == "game":
+            drafts.append((key, header))
+    for spans in accepted.values():
+        spans.sort()
+    for key, header in drafts:
+        spans = accepted.get(header["module"], [])
+        i = bisect_right(spans, header["start"], key=lambda span: span[0])
+        below = spans[i - 1] if i else None
+        above = spans[i] if i < len(spans) else None
+        if below and header["start"] < below[1]:
+            classes[key] = below[2]
+        elif below and above and below[2] == above[2] == "gcc-unattributed":
+            classes[key] = "gcc-unattributed"
 
 
 def summarize(classes: dict[str, str], root: Path = ROOT) -> dict[str, dict[str, int]]:

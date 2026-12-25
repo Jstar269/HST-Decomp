@@ -1,0 +1,49 @@
+/* HSTMATCH module=EBOOT.BIN start=0x001ac388 end=0x001ac970 symbol=__ct__12ResultScreenFv lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Constructor of a result screen: every item slot of the four member arrays starts out empty, then the 84-byte
+   helper object is created. */
+struct Handle {
+    void *ptr;
+    Handle() : ptr(0) {}
+};
+
+struct ItemSlot {
+    void *item;
+    int unk04;
+    int unk08;
+    int unk0c;
+    int unk10;
+    ItemSlot() : item(0), unk04(0), unk08(0), unk0c(0), unk10(0) {}
+};
+
+struct TextSlot {
+    void *text;
+    int unk04;
+    int unk08;
+    TextSlot() : text(0), unk04(0), unk08(0) {}
+};
+
+struct Helper {
+    int data[21];
+};
+
+void *operator new(unsigned int);
+extern "C" Helper *FUN_00102e38(Helper *helper);
+
+struct ResultScreen {
+    Helper *helper;         /* 0x000 */
+    Handle handles[8];      /* 0x004 */
+    ItemSlot items[106];    /* 0x024 */
+    TextSlot texts[13];     /* 0x86c */
+    TextSlot captions[1];   /* 0x908 */
+    int unk914[3];          /* 0x914 */
+    ResultScreen();
+};
+
+ResultScreen::ResultScreen()
+{
+    Helper *created = new Helper;
+    if (created != 0)
+        created = FUN_00102e38(created);
+    helper = created;
+}

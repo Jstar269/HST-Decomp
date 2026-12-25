@@ -10,22 +10,22 @@ enum {
 
 extern int DAT_00338ad0;
 
-void FUN_000c1624(PackTransform *tf);
+void FUN_000c1624(PackConfig *tf);
 void *FUN_00000a90(unsigned int size);
 void FUN_000114c0(void *dest, int val, unsigned int size);
 void FUN_000c0fb8(DataPack *self, int layout);
 
 /* Stores the mode and optional transform, then runs the per-mode set-up. */
-int FUN_000c0d14(DataPack *self, int mode, const PackTransform *tf)
+int FUN_000c0d14(DataPack *self, int mode, const PackConfig *tf)
 {
     DAT_00338ad0 = 0;
     self->mode = mode;
     if (tf != 0) {
-        self->tf.r[0] = tf->r[0];
-        self->tf.r[1] = tf->r[1];
-        self->tf.r[2] = tf->r[2];
-        self->tf.r[3] = tf->r[3];
-        self->tf.pos = tf->pos;
+        self->tf.thumbs = tf->thumbs;
+        self->tf.sizes = tf->sizes;
+        self->tf.key = tf->key;
+        self->tf.names = tf->names;
+        self->tf.detail = tf->detail;
     } else {
         FUN_000c1624(&self->tf);
     }

@@ -56,8 +56,10 @@ KEYS: dict[str, Key] = {
                     "(used for sources with cc=gcc131-* / gcc171-*)."),
     "gcc4_home": Key("wsl", "psp-gcc-4.0.2x/bin/psp-gcc",
                      "WSL directory holding the open-source GCC 4.x PSP cross compilers shared with lbp-psp-decomp "
-                     "(the private compiler kit's PROVENANCE.json): psp-gcc-4.0.2x/ and the sony-as assembler "
-                     "wrapper (used for sources with cc=gcc402x-*, a secondary profile; owner decision 2026-10-27)."),
+                     "(the private compiler kit's PROVENANCE.json): psp-gcc-4.0.2x/, psp-gcc-4.0.4x/, "
+                     "psp-gcc-4.0.4d/ and the sony-as assembler wrapper, with this repository's psp-gcc-3.3.3x/ "
+                     "(toolchain/gcc33/) next to them (used for sources with cc=gcc402x-*, a secondary profile, and "
+                     "for the SDK-only profiles gcc404x-*, gcc404d-* and gcc333x*-*; docs/GUIDE.md)."),
     "newlib_home": Key("wsl", "",
                        "WSL directory with the newlib source trees <version>/newlib-<version>/newlib and the "
                        "generated include directories inc-<version> (hstnewlib.py preprocesses library sources)."),

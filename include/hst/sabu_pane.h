@@ -16,15 +16,11 @@ typedef struct SabuPane {
   PaneItem *item[SABU_ITEM_COUNT];     /* 0x60 */
   u8 unk84;                            /* 0x84 while nonzero the layer positions are not updated */
   char pad85[3];
-  int unk88;                           /* 0x88 */
-  int unk8c;                           /* 0x8c */
-  int unk90;                           /* 0x90 2 after construction */
-  int unk94;                           /* 0x94 */
-  int unk98;                           /* 0x98 */
-  int unk9c;                           /* 0x9c */
-  u8 unka0;                            /* 0xa0 */
-  u8 unka1;                            /* 0xa1 */
-  u8 unka2;                            /* 0xa2 */
+  int counter;                         /* 0x88 updates run */
+  int unk8c;                           /* 0x8c layer that stays lit in mode 1 */
+  int mode;                            /* 0x90 0: lit by flags, 1: only layer unk8c; 2 after construction */
+  float weight[SABU_LAYER_COUNT];      /* 0x94 per-layer fade level 0..1 */
+  u8 shown[SABU_LAYER_COUNT];          /* 0xa0 per-layer wish to be lit */
   char pada3;
   int unka4;                           /* 0xa4 sign picks the side the layers are offset to */
 } SabuPane;

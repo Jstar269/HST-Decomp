@@ -90,21 +90,31 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Gay-AT-T AND LicenseRef-Newlib-Birg
 path = [
   "src/eboot/_Balloc_00011a80_00011a80.c",
   "src/eboot/__lo0bits_00011e1c.c",
+  "src/eboot/__mdiff_000123d8.c",
   "src/eboot/__s2b_00011c74.c",
   "src/eboot/__ulp_00012554.c",
   "src/eboot/_b2d_000125c4_000125c4.c",
+  "src/eboot/_lshift_00012238.c",
   "src/eboot/_mprec_log10_000128ec.c",
   "src/eboot/_multadd_00011b64_00011b64.c",
+  "src/eboot/_multiply_00011f08.c",
+  "src/eboot/_pow5mult_00012120.c",
   "src/eboot/_ratio_0001284c_0001284c.c",
+  "src/eboot/quorem_0000d854.c",
   "src/sharing_main/_Balloc_00011a80.c",
   "src/sharing_main/__mcmp_00012370.c",
+  "src/sharing_main/__mdiff_000123d8_000123d8.c",
   "src/sharing_main/_b2d_000125c4.c",
   "src/sharing_main/_lo0bits_00011e1c.c",
+  "src/sharing_main/_lshift_00012238_00012238.c",
   "src/sharing_main/_mprec_log10_000128ec.c",
   "src/sharing_main/_multadd_00011b64.c",
+  "src/sharing_main/_multiply_00011f08_00011f08.c",
+  "src/sharing_main/_pow5mult_00012120_00012120.c",
   "src/sharing_main/_ratio_0001284c.c",
   "src/sharing_main/_s2b_00011c74.c",
   "src/sharing_main/_ulp_00012554.c",
+  "src/sharing_main/quorem_0000d86c.c",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = [
@@ -131,7 +141,9 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat"
 
 [[annotations]]
 path = [
+  "src/eboot/_reclaim_reent_00013b64.c",
   "src/eboot/strcasecmp_000146ec.c",
+  "src/sharing_main/_reclaim_reent_00013b64_00013b64.c",
   "src/sharing_main/strcasecmp_000146ec.c",
 ]
 precedence = "override"
@@ -144,18 +156,22 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat AND LicenseRef-Newlib-Birgm
 [[annotations]]
 path = [
   "src/eboot/_mbtowc_r_00010ee4.c",
+  "src/eboot/_wrapup_reent_00013cd8.c",
   "src/eboot/bsearch_0000d66c.c",
   "src/eboot/memchr_00010f24.c",
   "src/eboot/memcmp_0001100c.c",
+  "src/eboot/memset_000114c0.c",
   "src/eboot/strcat_00014788_00014788.c",
   "src/eboot/strchr_00014834.c",
   "src/eboot/strcpy_000149a8.c",
   "src/eboot/strncmp_00014a58.c",
   "src/eboot/strrchr_00014cfc_00014cfc.c",
   "src/sharing_main/_mbtowc_r_00010ee4.c",
+  "src/sharing_main/_wrapup_reent_00013cd8_00013cd8.c",
   "src/sharing_main/bsearch_0000d684.c",
   "src/sharing_main/memchr_00010f24.c",
   "src/sharing_main/memcmp_0001100c.c",
+  "src/sharing_main/memset_000114c0_000114c0.c",
   "src/sharing_main/strcat_00014788.c",
   "src/sharing_main/strchr_00014834.c",
   "src/sharing_main/strcpy_000149a8.c",
@@ -171,6 +187,19 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat AND LicenseRef-Newlib-Birgm
 
 [[annotations]]
 path = [
+  "src/eboot/_signal_r_0001401c.c",
+  "src/sharing_main/_signal_r_0001401c_0001401c.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 1989-2000 On-Line Applications Research Corporation (OAR)",
+  "Copyright (c) 1993 Martin Birgmeier",
+  "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004 Red Hat Incorporated",
+]
+SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat AND LicenseRef-Newlib-OAR AND LicenseRef-Newlib-Birgmeier"
+
+[[annotations]]
+path = [
   "src/eboot/abort_0000d518.c",
   "src/sharing_main/abort_0000d530.c",
 ]
@@ -181,6 +210,20 @@ SPDX-FileCopyrightText = [
   "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004, 2005 Red Hat Incorporated",
 ]
 SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat AND LicenseRef-Newlib-OAR AND LicenseRef-Newlib-Birgmeier"
+
+[[annotations]]
+path = [
+  "src/eboot/strcmp_00014934.c",
+  "src/eboot/strncpy_00014b74.c",
+  "src/sharing_main/strcmp_00014934_00014934.c",
+  "src/sharing_main/strncpy_00014b74_00014b74.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 1993 Martin Birgmeier",
+  "Copyright (c) 2001 Red Hat, Inc.",
+]
+SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat-2001 AND LicenseRef-Newlib-Birgmeier"
 
 [[annotations]]
 path = [
@@ -223,6 +266,33 @@ SPDX-FileCopyrightText = [
   "2026 Jstar269 and contributors",
 ]
 SPDX-License-Identifier = "LicenseRef-Newlib-Sun-fdlibm AND CC0-1.0"
+
+[[annotations]]
+path = [
+  "src/eboot/__kernel_cos_00009124.c",
+  "src/eboot/__kernel_sin_0000a164.c",
+  "src/eboot/acosf_0000c5bc.c",
+  "src/eboot/expf_0000c820.c",
+  "src/eboot/fmodf_0000c9c4.c",
+  "src/eboot/log10f_0000ccc0.c",
+  "src/eboot/logf_0000cb44.c",
+  "src/eboot/pow_0000c07c.c",
+  "src/eboot/powf_0000ce3c.c",
+  "src/sharing_main/__kernel_cos_0000913c.c",
+  "src/sharing_main/__kernel_sin_0000a17c.c",
+  "src/sharing_main/acosf_0000c5d4.c",
+  "src/sharing_main/expf_0000c838.c",
+  "src/sharing_main/fmodf_0000c9dc.c",
+  "src/sharing_main/log10f_0000ccd8.c",
+  "src/sharing_main/pow_0000c094.c",
+  "src/sharing_main/powf_0000ce54.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (C) 1993 by Sun Microsystems, Inc.",
+  "Copyright (c) 1993 Martin Birgmeier",
+]
+SPDX-License-Identifier = "LicenseRef-Newlib-Sun-fdlibm AND LicenseRef-Newlib-Birgmeier"
 
 [[annotations]]
 path = [
@@ -290,18 +360,32 @@ SPDX-License-Identifier = "LicenseRef-Newlib-UCB-Advertising-Notice"
 
 [[annotations]]
 path = [
+  "src/eboot/__sccl_0001abcc.c",
+  "src/eboot/__sfvwrite_0000f954.c",
+  "src/eboot/__smakebuf_0001001c.c",
+  "src/eboot/__submore_0001695c.c",
+  "src/eboot/__swsetup_0001b464.c",
   "src/eboot/_cleanup_0000f30c_0000f30c.c",
   "src/eboot/_iprintf_r_00012a90_00012a90.c",
   "src/eboot/_siprintf_r_00014348_00014348.c",
   "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c",
   "src/eboot/fiprintf_0000f3b4.c",
+  "src/eboot/fprintf_0000f3e8.c",
+  "src/eboot/fread_0000f41c.c",
   "src/eboot/lflush_00013d88_00013d88.c",
   "src/eboot/std_0000f13c_0000f13c.c",
+  "src/sharing_main/__sccl_0001abcc_0001abcc.c",
+  "src/sharing_main/__sfvwrite_0000f954_0000f954.c",
+  "src/sharing_main/__smakebuf_0001001c_0001001c.c",
+  "src/sharing_main/__submore_0001695c_0001695c.c",
+  "src/sharing_main/__swsetup_0001b464_0001b464.c",
   "src/sharing_main/_cleanup_0000f30c.c",
   "src/sharing_main/_iprintf_r_00012a90.c",
   "src/sharing_main/_siprintf_r_00014348.c",
   "src/sharing_main/_vsiprintf_r_0001ad18.c",
   "src/sharing_main/fiprintf_0000f3b4.c",
+  "src/sharing_main/fprintf_0000f3e8_0000f3e8.c",
+  "src/sharing_main/fread_0000f41c_0000f41c.c",
   "src/sharing_main/lflush_00013d88.c",
   "src/sharing_main/std_0000f13c.c",
 ]
@@ -315,9 +399,15 @@ SPDX-License-Identifier = "LicenseRef-Newlib-UCB-Advertising-Notice AND LicenseR
 
 [[annotations]]
 path = [
+  "src/eboot/_mallinfo_r_000103d4.c",
+  "src/eboot/_malloc_stats_r_00010d34.c",
+  "src/eboot/_mallopt_r_00010c80.c",
   "src/eboot/_mbrtowc_r_00010e10.c",
   "src/eboot/_wcrtomb_r_0001ad68_0001ad68.c",
   "src/eboot/_wcsrtombs_r_0001ae24_0001ae24.c",
+  "src/sharing_main/_mallinfo_r_000103d4_000103d4.c",
+  "src/sharing_main/_malloc_stats_r_00010d34_00010d34.c",
+  "src/sharing_main/_mallopt_r_00010c80.c",
   "src/sharing_main/_mbrtowc_r_00010e10.c",
   "src/sharing_main/_wcrtomb_r_0001ad68.c",
   "src/sharing_main/_wcsrtombs_r_0001ae24.c",
@@ -419,4 +509,61 @@ SPDX-License-Identifier = "LicenseRef-Identification-Only"
 path = "toolchain/gcc33/patches/**"
 precedence = "override"
 SPDX-FileCopyrightText = ["Copyright (C) Free Software Foundation, Inc.", "2026 Jstar269 and contributors"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Text of GCC's runtime library (gcc/config/fp-bit.c and gcc/libgcc2.c). The files say "GPL version 2, or (at your option) any
+# later version" with an exception for linking; this repository holds the text of version 3. Not CC0-1.0 work.
+[[annotations]]
+path = [
+  "src/eboot/__adddf3_0002166c.c",
+  "src/eboot/__divdf3_00021ac0.c",
+  "src/eboot/__fixunsdfdi_0001f9f4.c",
+  "src/eboot/__floatdidf_0001f89c.c",
+  "src/eboot/__gedf2_00021fe0.c",
+  "src/eboot/__gtdf2_00021f58.c",
+  "src/eboot/__muldf3_00021748.c",
+  "src/eboot/__pack_d_00020fa8.c",
+  "src/eboot/fpbit_pack_f_00020d38.c",
+  "src/eboot/__subdf3_000216d4.c",
+  "src/eboot/_fpadd_parts_00021324.c",
+  "src/sharing_main/__adddf3_00021694.c",
+  "src/sharing_main/__divdf3_00021ae8.c",
+  "src/sharing_main/__fixunsdfdi_0001fa1c.c",
+  "src/sharing_main/__floatdidf_0001f8c4.c",
+  "src/sharing_main/__gtdf2_00021f80.c",
+  "src/sharing_main/__gtdf2_00022008.c",
+  "src/sharing_main/__muldf3_00021770.c",
+  "src/sharing_main/__pack_d_00020fd0.c",
+  "src/sharing_main/fpbit_pack_f_00020d60.c",
+  "src/sharing_main/__subdf3_000216fc.c",
+  "src/sharing_main/_fpadd_parts_0002134c.c",
+  "src/eboot/FUN_0001f860.c",
+  "src/sharing_main/FUN_0001f888.c",
+  "src/eboot/FUN_00020f5c.c",
+  "src/sharing_main/FUN_00020f84.c",
+  "src/eboot/FUN_00022178.c",
+  "src/sharing_main/FUN_000221a0.c",
+  "src/eboot/FUN_00022254.c",
+  "src/sharing_main/FUN_0002227c.c",
+  "src/eboot/FUN_00022328.c",
+  "src/sharing_main/FUN_00022350.c",
+  "src/eboot/FUN_0002236c.c",
+  "src/eboot/FUN_000223a0.c",
+  "src/sharing_main/FUN_000223c8.c",
+  "src/eboot/libgcc_fpcmp_parts_00021ce4.c",
+  "src/sharing_main/libgcc_fpcmp_parts_00021d0c.c",
+  "src/eboot/fixunsdfsi_0001f970.c",
+  "src/sharing_main/fixunsdfsi_0001f998.c",
+  "wip/fpbit_unpack_d_00021210.c",
+  "src/eboot/libgcc_eq_ne_d_00021e48.c",
+  "src/sharing_main/libgcc_eq_ne_d_00021e70.c",
+  "src/eboot/libgcc_eq_ne_d_00021ed0.c",
+  "src/sharing_main/libgcc_eq_ne_d_00021ef8.c",
+  "src/eboot/libgcc_eq_ne_d_00022068.c",
+  "src/sharing_main/libgcc_eq_ne_d_00022090.c",
+  "src/eboot/libgcc_eq_ne_d_000220f0.c",
+  "src/sharing_main/libgcc_eq_ne_d_00022118.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (C) 1989-2003 Free Software Foundation, Inc."
 SPDX-License-Identifier = "GPL-3.0-or-later"

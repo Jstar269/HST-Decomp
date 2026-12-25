@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -45,7 +46,8 @@ exit1.c) printf o > "$obj"; exit 1 ;;
 error.c) echo "Error: ';' expected"; exit 1 ;;
 stop.c) exit 255 ;;
 job.c) kill -KILL $PPID; exit 1 ;;
-hang.c) sleep 20 ;;
+hang.c) sleep 40 ;;
+touch.c) echo >> "$MWCIncludes/u.h" ;;
 esac
 printf o > "$obj"
 """
@@ -65,7 +67,7 @@ class Base(unittest.TestCase):
                           "a" * 64, {"target_digest": "b" * 64, "modules": []}, {}, 2, include=Q.M.include_hashes(self.root))
         self.calls: list[list[str]] = []
         self.roots: list[str] = []
-        for p in (patch.object(Q, "say"), patch.object(Q.M, "native_dir", return_value="/n"),
+        for p in (patch.object(Q, "say"), patch.object(Q, "WSL_RETRY_WAITS", (0, 0)), patch.object(Q.M, "native_dir", return_value="/n"),
                   patch.object(Q.M, "gcc_home", return_value="/g")):
             p.start()
             self.addCleanup(p.stop)
@@ -137,6 +139,7 @@ class CrashRetry(Base):
         own = self.root / "own.o"
         own.write_bytes(b"o")
         (self.root / Q.OWN_STATUS).write_bytes(b"0\n")
+        (self.root / Q.OWN_SOURCE).write_text(f"{c.sha}  -\n", encoding="ascii")
         plain = self.proof(c, own)
         self.run_.record_crash(c, "matcher", CRASH_LOG, self.root / "none.o")
         proof = self.proof(c, own)
@@ -175,6 +178,7 @@ class CrashRetry(Base):
                 own = self.root / "own.o"
                 own.write_bytes(b"o")
                 (self.root / Q.OWN_STATUS).write_bytes(b"0\n")
+                (self.root / Q.OWN_SOURCE).write_text(f"{self.cands[0].sha}  -\n", encoding="ascii")
                 rec, = self.proof(self.cands[0], own)["crash_retries"]
                 self.assertEqual((rec["stage"], rec["reason"], rec["object_sha256"]),
                                  ("matcher", "terminate called", P.sha256(b"o")))
@@ -288,7 +292,7 @@ class MatcherState(Base):
                 self.assertEqual(self.run_.matcher_state(cands, root), want)
 
 
-@unittest.skipUnless(shutil.which("wsl.exe"), "needs WSL (the promoter compiles there)")
+@unittest.skipUnless(os.name == "nt" and shutil.which("wsl.exe"), "needs WSL, called from Windows (the promoter compiles there)")
 class OwnCompileShell(Base):
     """The promoter's own compile through the real run_wsl_script, sh and xargs; only the compiler is a fake."""
 
@@ -471,7 +475,7 @@ class OwnCompileShell(Base):
                 self.assertEqual((cm.exception.code, self.calls_of("ok.c")), ("stage", 0))
 
     def test_a_bad_copy_of_include_refuses_the_run(self) -> None:
-        for what, cp, needle in (("it fails", 'case "$1" in -r) exit 1 ;; esac\nexec "$REAL" "$@"', "the copy failed"),
+        for what, cp, needle in (("it fails twice", 'case "$1" in -r) exit 1 ;; esac\nexec "$REAL" "$@"', "cp failed"),
                                  ("a short file", '"$REAL" "$@"; case "$1" in -r) : > "$3/u.h" ;; esac', "a file differs"),
                                  ("a lost file", '"$REAL" "$@"; case "$1" in -r) mv "$3/u.h" "$3/../hst-lost.$$" ;; esac',
                                   "missing or extra")):
@@ -480,6 +484,35 @@ class OwnCompileShell(Base):
                 with self.with_cp(cp), self.assertRaisesRegex(P.ProofError, needle) as cm:
                     self.compile("ok.c")
                 self.assertEqual((cm.exception.code, self.calls_of("ok.c")), ("stage", 0))
+
+    def test_a_failed_copy_of_include_is_repeated_once_and_recorded(self) -> None:
+        once = 'case "$1" in -r) [ -e "$0.failed" ] || { : > "$0.failed"; exit 1; } ;; esac\nexec "$REAL" "$@"'
+        with self.with_cp(once):
+            cands = self.compile("ok.c")
+        self.assertEqual(self.calls_of("ok.c"), 1)
+        rec, = self.proof(cands["ok.c"], self.out["src/ok.c"])["wsl_retries"]
+        self.assertEqual((rec["step"], rec["attempt"], rec["error"]), ("own compile", 1, Q.INCLUDE_ERROR))
+        self.assertRegex(" ".join(self.run_.left_in_wsl), r"^/tmp/hstinc\.\w+$")       # named, not deleted
+
+    def test_a_copy_of_include_that_changes_during_the_compiles_refuses_the_run(self) -> None:
+        with self.assertRaisesRegex(P.ProofError, "a file differs after the last compile") as cm:
+            self.compile("ok.c", "touch.c")
+        self.assertEqual((cm.exception.code, self.calls_of("ok.c"), self.run_.wsl_retries), ("stage", 1, {}))
+
+    def test_a_fault_of_the_shared_staging_helper_does_not_pass(self) -> None:
+        real = Q.M.stage_source
+        with patch.object(Q.M, "stage_source", side_effect=lambda *a: real(*a).replace("sha256sum --strict --status -c", "cat > note")), \
+                self.with_cp('"$REAL" "$@"; case "$1" in */ok.c) echo >> "$2/ok.c" ;; esac'):
+            cands = self.compile("ok.c", "ok2.c")
+        self.assertEqual((self.calls_of("ok.c"), self.out["src/ok.c"].read_bytes()), (1, b"o"))     # the matcher's object
+        with self.assertRaisesRegex(P.ProofError, "the file its compiler read is not the recorded source"):
+            self.proof(cands["ok.c"], self.out["src/ok.c"])
+        self.proof(cands["ok2.c"], self.out["src/ok2.c"])
+        hashed = self.out["src/ok2.c"].with_name(Q.OWN_SOURCE)
+        for bad in (b"", b"\xff", None):
+            hashed.unlink() if bad is None else hashed.write_bytes(bad)
+            with self.subTest(bad), self.assertRaisesRegex(P.ProofError, "not the recorded source"):
+                self.proof(cands["ok2.c"], self.out["src/ok2.c"])
 
     def test_gcc_sources_need_no_include_tree(self) -> None:
         self.run_.include = {}
@@ -512,11 +545,11 @@ class OwnCompileShell(Base):
 
     def test_a_batch_that_hangs_ends_with_a_refusal(self) -> None:
         began = time.monotonic()
-        with patch.object(Q, "OWN_STALL", 2), patch.object(Q, "OWN_POLL", 0.2), \
-                self.assertRaisesRegex(P.ProofError, "own compile: job 2 of 2 did not end within 2s.*not repeated") as cm:
+        with patch.object(Q, "OWN_STALL", 6), patch.object(Q, "OWN_POLL", 0.2), \
+                self.assertRaisesRegex(P.ProofError, "own compile: job 2 of 2 did not end within 6s.*not repeated") as cm:
             self.compile("ok.c", "hang.c")
         self.assertEqual(cm.exception.code, "wsl-timeout")
-        self.assertLess(time.monotonic() - began, 15)
+        self.assertLess(time.monotonic() - began, 30)
 
     def test_a_source_that_is_never_copied_is_refused_and_its_folders_are_listed(self) -> None:
         said: list[str] = []

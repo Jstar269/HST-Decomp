@@ -82,6 +82,39 @@ class ClassTests(unittest.TestCase):
             classes, _warnings = O.classify(root)
         self.assertEqual((classes["src/eboot/n1.c"], classes["src/eboot/n2.c"]), ("newlib", "newlib"))
 
+    def test_a_game_draft_takes_the_class_its_place_proves(self) -> None:
+        base = O.SGX_BLOCKS[EBOOT][1] + 0x1000
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, start, cc in (("a", 0, "gcc171-O3"), ("b", 0x100, "gcc171-O3"), ("c", 0x200, None),
+                                    ("d", 0x300, None)):
+                source(root, f"src/eboot/{name}.c", base + start, cc)
+            for name, start, cc in (("same_gcc", 0, None),            # the accepted source here is psp-gcc's
+                                    ("inside_gcc", 4, None),          # an address inside that function
+                                    ("between_gcc", 0x80, None),      # no accepted source, psp-gcc on both sides
+                                    ("at_the_border", 0x180, None),   # psp-gcc below, the game above
+                                    ("same_game", 0x200, None),
+                                    ("between_game", 0x280, None),
+                                    ("own_header", 0x300, "gcc171-O3"),  # never back to `game`
+                                    ("own_header_between", 0x280, "gcc171-O3"),
+                                    ("past_the_end", 0x400, None)):
+                source(root, f"wip/{name}.c", base + start, cc)
+            classes, _ = O.classify(root)
+        drafts = {k[4:-2]: v for k, v in classes.items() if k.startswith("wip/")}
+        private = {k for k, v in drafts.items() if v == "gcc-unattributed"}
+        self.assertEqual(private, {"same_gcc", "inside_gcc", "between_gcc", "own_header", "own_header_between"})
+        self.assertEqual({v for k, v in drafts.items() if k not in private}, {"game"})
+
+    def test_a_draft_of_another_module_is_not_placed_by_this_one(self) -> None:
+        start = max(end for _, end in O.SGX_BLOCKS.values()) + 0x1000
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source(root, "src/eboot/a.c", start, "gcc171-O3")
+            path = source(root, "wip/b.c", start, None)
+            path.write_text(path.read_text(encoding="utf-8").replace(EBOOT, "hstp_trans_main.prx"), encoding="utf-8")
+            classes, _ = O.classify(root)
+        self.assertEqual(classes["wip/b.c"], "game")
+
     def test_the_class_is_excluded_like_the_sdk(self) -> None:
         import hstpublish
         self.assertIn(O.SGX, O.CLASSES)

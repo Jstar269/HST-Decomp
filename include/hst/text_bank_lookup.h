@@ -6,9 +6,21 @@
 extern "C" {
 #endif
 /* Strings returned instead of text when the bank is not loaded / the group is out of range / the index is. */
+#ifdef HST_TEXT_BANK_SHARING    /* hstp_trans_main.prx keeps its own copies */
+extern char DAT_002d10d4[];
+extern char DAT_002d10d0[];
+extern char DAT_002d10cc[];
+#define TEXT_NOT_LOADED DAT_002d10d4
+#define TEXT_NO_GROUP DAT_002d10d0
+#define TEXT_NO_INDEX DAT_002d10cc
+#else
 extern char DAT_002c0e20[];
 extern char DAT_002c0e1c[];
 extern char DAT_002c0e18[];
+#define TEXT_NOT_LOADED DAT_002c0e20
+#define TEXT_NO_GROUP DAT_002c0e1c
+#define TEXT_NO_INDEX DAT_002c0e18
+#endif
 #ifdef __cplusplus
 }
 #endif
@@ -39,11 +51,11 @@ typedef struct TextBank {
 static inline const char *TextGet(TextBank *bank, int group, int index)
 {
   if (bank->loaded == 0)
-    return DAT_002c0e20;
+    return TEXT_NOT_LOADED;
   if (group < 0 || group >= bank->header->groupCount)
-    return DAT_002c0e1c;
+    return TEXT_NO_GROUP;
   if (index < 0 || index >= bank->groups[group].count)
-    return DAT_002c0e18;
+    return TEXT_NO_INDEX;
   return bank->groups[group].strings[index];
 }
 

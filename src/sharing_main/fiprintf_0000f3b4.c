@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000f3b4 end=0x0000f3e8 symbol=fiprintf lang=c99 cc=gcc171-O2 */
-/* Hand-written reconstruction (port of src/eboot/fiprintf_0000f3b4.c, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; the same code as its twin, Library source: newlib 1.14.0 libc_stdio/fiprintf.c function fiprintf); exact match verified; names and types await human review. */
+/* Library source: newlib 1.14.0 libc_stdio/fiprintf.c function fiprintf; clone of src/eboot/fiprintf_0000f3b4.c: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change; exact match verified; names and types await human review. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.

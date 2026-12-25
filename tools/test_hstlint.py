@@ -105,6 +105,11 @@ class ProvenanceNoteTests(unittest.TestCase):
         for kind, note in notes.items():
             self.assertEqual(L.provenance_note(self.HEADER + note + "\nint x;\n"), (kind, note))
 
+    def test_text_of_the_gcc_runtime_library_names_its_release_and_file(self) -> None:
+        note = "/* Library source: GCC 4.0.4 gcc/config/fp-bit.c function __adddf3 (double); exact match verified. */"
+        self.assertEqual(L.provenance_note(self.HEADER + note + "\nint x;\n"), ("library", note))
+        self.assertIsNone(L.provenance_note(self.HEADER + "/* Library source: some other text */\nint x;\n")[0])
+
 
 class MainLintTests(unittest.TestCase):
     def setUp(self) -> None:

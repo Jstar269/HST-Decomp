@@ -12,12 +12,12 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 14,151 sources (measured 2026-12-22), 7,404 are address-substituted **clones** of another matched source
+- Of the 14,653 sources (measured 2026-12-25), 7,517 are address-substituted **clones** of another matched source
   (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,875 are such
-  translations corrected by hand, 3,588 are hand-written, 136 are instances of container templates, and 85 are newlib
-  library functions translated from newlib sources (37 more are clones of them, counted among the clones), and 10 have
+  translations corrected by hand, 3,932 are hand-written, 136 are instances of container templates, and 130 are newlib
+  library functions translated from newlib sources (61 more are clones of them, counted among the clones), and 10 have
   no known note kind.
-- 132 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; all others are game code
+- 191 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; all others are game code
   compiled with Metrowerks `mwccpsp`.
   <!-- hstprogress:end -->
 - Some SDK functions use the Allegrex `ins rd,$zero,...` instruction, which neither published Sony `psp-gcc` kit
@@ -99,7 +99,7 @@ Optional: newlib source trees (library reconstruction, `hstnewlib.py`), and Ghid
    | `pspdev_bin` | WSL | PSPDEV binutils directory |
    | `mwcc_native` | WSL | wibo and `builds/<build>/mwccpsp.exe` |
    | `gcc_home` | WSL | the `psp-gcc-1.3.1` and `psp-gcc-1.7.1` kits |
-   | `gcc4_home` | WSL | lbp-psp-decomp's GCC 4.x builds. Used for per-file matches with `cc=gcc402x-*` or `cc=gcc404x-*`, and for the comparison-toolchain lock. |
+   | `gcc4_home` | WSL | lbp-psp-decomp's GCC 4.x builds. Used for per-file matches with `cc=gcc402x-*`, `cc=gcc404x-*` or `cc=gcc404d-*`; this repository's `psp-gcc-3.3.3x` (`toolchain/gcc33/build.sh`, `cc=gcc333x*-*`) installs next to them. Also used for the comparison-toolchain lock. |
    | `newlib_home` | WSL | newlib source trees (`hstnewlib.py` only) |
    | `newlib_obj_root` | host | built newlib objects (`hstlib.py index` only) |
    | `ext_root` | host | workspaces for external agent lanes (maintainers only; not needed to build or verify) |
@@ -196,7 +196,8 @@ A near miss is MISMATCH to `hstmatch.py` whether it computes the same results as
 `python tools/hstcheck.py wip/<file>.c` tells the two apart: after `hstmatch.py` has linked the file, it runs the
 retail function and the linked candidate from the same starting states and compares what each computes. It needs the
 campaign directory (`campaign_root`) for the retail module; the candidate side is the file's own build products.
-lbp-psp-decomp's `tools/lbpcheck.py` is the same tool, with the same states and output.
+lbp-psp-decomp's `tools/lbpcheck.py` is the same check, with the same random states and verdicts; it reads snapshots with
+`--captured` instead of `--snapshot`.
 
 - **States.** 200 random states by default (`--states N`, `--seed S`; state i of a seed is the same everywhere): every
   register, HI/LO, every FPU register and a 64 KiB scratch region and 64 KiB stack hold edge values (0, 1, -1,
@@ -206,6 +207,11 @@ lbp-psp-decomp's `tools/lbpcheck.py` is the same tool, with the same states and 
   `{"format": "psp-check-state.v1", "gpr": {"a0": "0x..."}, "fpr": {"f12": "0x..."}, "hi", "lo", "fcr31",
   "memory": [{"address": "0x...", "hex": "..."}]}` (registers by name, missing ones are 0; the memory blocks are the
   only memory besides the module). A capture holds game memory: keep it under `try/` or outside the checkout.
+  `--snapshot PATH --load-address 0x...` reads Nakagawa Recomp's `nksnap` v1 files (one, or a directory) and uses each for
+  the function it starts at; pointers into the module are moved from the address the run had it at. A snapshot that
+  cannot be placed is counted as not checked, and the other states still decide. Equally private.
+- **`helpers=` sources.** Every function the source places is checked, each with its own verdict line. With
+  `--follow-calls`, a call from one to another runs the retail callee on both sides.
 - **Running.** Each side runs until control leaves its bytes: a return, its first call, import or tail jump, or a
   syscall. The tool then compares how control left and where to, the registers, and every byte either side wrote, and
   names the first difference. By default it compares what a caller or callee can see: at a return the return value
@@ -235,7 +241,9 @@ lbp-psp-decomp's `tools/lbpcheck.py` is the same tool, with the same states and 
   the other through a function of its own, the verdict is `DIFFERENT`. `DIFFERENT` names the first state and the first
   differing exit, register or address. `NOT_CHECKED` gives the reason. A state the retail side cannot finish (it leaves
   the modelled memory, runs out of steps or meets an instruction the interpreter does not model) is not checked and is
-  counted by reason; one the candidate cannot finish where retail did is a difference.
+  counted by reason; one the candidate cannot finish where retail did is a difference. A division by zero on one side
+  only is a difference too, even if the quotient is never used. The return type is not known here: with the default
+  `--returns int`, `f0` is not compared, and the verdict line says so when it differs; then use `--returns float`.
 - **Interpreter.** `tools/hstinterp.py`, project-authored from the MIPS32 ISA and the Allegrex extensions (no other
   interpreter's code), refuses by name what it does not model: the VFPU, COP0 and system instructions, division by
   zero, rounding modes other than nearest, FPU traps. Its FPU is IEEE single with round to nearest, denormals kept and
@@ -288,6 +296,15 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
 - `cc=<profile>` selects the compiler: absent means `mwcc219` (mwccpsp build 219, `-c -O4,p -sdatathreshold 0`);
   `gcc131-` or `gcc171-` plus `O1`, `O2`, `O3` or `Os` select a Sony `psp-gcc` kit (`gcc171x-*` adds `-mext`);
   `gcc131-O0` and `gcc171-O0` select the unoptimized builds (Sony SDK objects with a `move s8,sp` frame pointer).
+  `gcc171l-O2` is for newlib sources only: it builds them as Sony built the C library of the 1.7.1 kit that the game
+  links. It adds `-gstabs -fno-builtin`: a label at every source line, which keeps the assembler from filling a branch
+  slot with an instruction of another line, and library functions that call each other instead of a built-in. Use it
+  only for a function whose source `gcc171-O2` does not reproduce. Evidence (2026-12-24): with these two flags unchanged
+  newlib 1.12.0 gives the retail words of `pow`, `powf`, `acosf`, `expf`, `fmodf` and `fread` in both modules.
+  `gcc171n-O2` and `gcc333xn-O2` add `-fno-strict-aliasing`. They are for the sound library only (EBOOT.BIN
+  0x74840-0x86868, Sharing module 0x76000-0x88028); the gate refuses them outside the `no_strict_aliasing` ranges of
+  `data/sdk-gcc4-units.json`. Evidence (2026-12-25): Sharing 0x819cc and 0x82424 match only with the flag, and no
+  gcc171 source of the library changes with it. newlib is built without it (`_d2b` and `__kernel_rem_pio2` change).
   `gcc402x-O0`/`O1`/`O2`/`O3`/`Os` is a SECONDARY profile (owner decision 2026-10-27): open-source GCC 4.0.2 with the
   pspdev Allegrex patch and lbp-psp-decomp's measured Allegrex tuning (`-mpreferred-stack-boundary=4`), the kit shared
   with lbp-psp-decomp under the `gcc4_home` setting (provenance: the maintainers' `compilers/lbp-gcc4/PROVENANCE.json`,
@@ -305,10 +322,27 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   `165786919b1a23af...`); the toolchain lock hashes the kit. It is not Sony's compiler, so `tools/hstgate.py` refuses
   it (`gcc404x-outside-sdk`) for a function outside the SDK units of `data/sdk-gcc4-units.json`
   (`tools/hstsdkunits.py`: runs of non-game functions that contain an `ins $zero` function; the list is in the
-  toolchain lock). Game code keeps mwccpsp.
+  toolchain lock). The list also has ranges of library code proven to be GCC 4.0 by sources that match with nothing
+  else; for the 3D library among them it is not known who wrote it. Game code keeps mwccpsp.
+  `gcc404d-O0`/`O1`/`O2`/`O3`/`Os` (2026-12-25) has the same limit (SDK and library code): `psp-gcc-4.0.4d`, lbp-psp-decomp's later build of the
+  same GCC 4.0.4 with 16 measured changes (its `toolchain/gcc4/PROVENANCE.json`, build `psp-gcc-4.0.4d`, adopted there by the owner with pull request 35 of the private LBP tree, 2026-12-25: `cc1`
+  `cf939cf602791fc4...`, `cc1plus` `c5d12b852a620cb2...`), same flags. It is a profile of its own, so no `gcc404x` proof
+  changes; try it when `gcc404x` leaves a near miss.
+  `gcc333x-O0`/`O1`/`O2`/`O3`/`Os` (owner decision 2026-12-25) is SDK-ONLY: `psp-gcc-3.3.3x`, GNU GCC 3.3.3 with this
+  repository's own Allegrex patch ([`toolchain/gcc33/`](../toolchain/gcc33/README.md): sources, patches, hashes,
+  measurements). It is not Sony's compiler, but without `-mins-clear` it writes the same assembly as Sony's 1.7.1 kit
+  for every C source matched with gcc131/gcc171 (2,272 of 2,272). The profile adds `-mext -mins-clear`; the second
+  holds the two differences to the later Sony GCC 3.3 build found so far: an `and` with a mask that clears one run of
+  bits becomes `ins rd,$zero,pos,len`, and the loop pass moves more constants out of loops. Use it for SDK functions with `ins $zero` whose other words look like gcc171x code
+  (one epilogue, a frame of the 3.3 shape); functions with duplicated epilogues or tail calls are GCC 4.0 code.
+  `gcc333xl-O2` (`-gstabs -fno-builtin`) and `gcc333xb-O2` (`-fno-builtin`) are for newlib sources only, like
+  `gcc171l-O2`: the retail C library is newlib 1.12.0; double-precision files need the first, single-precision files
+  the second (with line labels the assembler puts a `nop` after `mtc1`/`mfc1`). `gcc333xa-O2`
+  (`-fno-builtin -falign-loops=64`) is for the two C library functions that start on a 64-byte boundary and hold a run
+  of `nop` before a label on one, `exit` (0xef40) and `__getreent` (0x11600); they match only with the option.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-22, the public sources use `mwcc219` (14,019 sources), `gcc171-O2` (110 sources), `gcc171x-O2` (20
-  sources) and `gcc171x-O1` (2 sources).
+  Measured 2026-12-25, the public sources use `mwcc219` (14,462 sources), `gcc171-O2` (150 sources), `gcc171x-O2` (24
+  sources), `gcc171l-O2` (15 sources) and `gcc171x-O1` (2 sources).
   <!-- hstprogress:end -->
 - `rodata=0xADDR`, `data=`, `sdata=`, `bss=`, `sbss=`: where the object's sections go when the function refers to
   them; the matcher then also requires the placed `.rodata`/`.data`/`.sdata` bytes to equal retail.
@@ -324,6 +358,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
 | clone | `Clone of src/... (hstclone.py tag X);` | An exemplar with addresses substituted, for code that is identical apart from addresses. |
 | template | `... (template instance, hsttmpl.py tag X)` | An instance of a project-authored container template (element size and offsets read from retail). |
 | library | `Library source: newlib <release> <dir>/<file>.c function <name>, ...` | Upstream newlib source, preprocessed with its comments (licence headers) kept. |
+| library | `Library source: GCC <release> gcc/config/<file>.c function <name>, ...` | GCC runtime (libgcc) text with its GPL notice; `REUSE.toml` gives each such file the GPL. |
 
 `python tools/hstlint.py` rejects a missing or unknown note kind.
 
@@ -352,7 +387,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstcov.py` | Exact-match coverage per module against the campaign ledger. |
 | `hstobjdiff.py` | Generate an [objdiff](https://github.com/encounter/objdiff) project (`objdiff.json`, objects under `build/objdiff/`) for per-function diffs against retail and a progress report; `check` verifies it against `hstmatch.py` and `hstcov.py` (see `docs/OBJDIFF.md`). |
 | `hstgate.py` | The fake-match gate (`docs/COMPLETION.md`, gate 2): refuses a source with `asm`/`__asm__` that emits instructions, assembler data directives, `#pragma asm`, hand-steered `.text` data or a non-header `#include`. It reads the source as the compiler does: line splices (backslash-newline) are applied first, and a backslash followed only by spaces or tabs before the line end is refused (`loose-line-splice`), because compilers disagree on whether it splices; a `##` paste in a `#define` whose two sides could spell `asm`, `_asm`, `__asm` or `__asm__` is refused (`asm-paste`); and every header the source includes from the repository is checked too, its refusals reported on the source's `#include` line. A `register T x asm("$N")` binding, an empty barrier and VFPU-only inline asm under the project rule (header `asm=vfpu`, an `Original inline VFPU asm:` reason line, VFPU instructions only; owner decision 2026-10-27) are allowed and tagged as idioms. `hstmatch.py`, `hstlint.py` and the maintainer's `hstlane.py harvest` (not in the public tree) all call it. |
-| `hstlint.py` | Quality report over `src/` (note kinds, matching idioms, fixed-offset casts, conflicting declarations); exits 1 when a source fails the gate or is a new source with a fixed-offset cast (`hstclean.py`). |
+| `hstlint.py` | Quality report over `src/` (note kinds, matching idioms, fixed-offset casts, conflicting declarations); exits 1 when a source fails the gate, is a new source with a fixed-offset cast (`hstclean.py`), or holds a word that `hstmatch.py` reads as a compiler crash when a warning quotes it. |
 | `hstclean.py` | The clean-match rules (`docs/COMPLETION.md`, "Byte-match and clean figures"): which sources reach a field through a fixed-offset pointer cast or mark a steering trick in their note comments, and which sources are new since the rule; `--list offset-cast` or `--list match-pending` names them, `--new` only the new ones. `hstprogress.py` computes the clean figure from it; `hstlint.py` and `hstprcheck.py` refuse new sources with a fixed-offset cast. |
 | `hstread.py` | Readability work: `rank` (least readable sources and address pages), `tidy` (Ghidra typedef block to `hst/types.h`), `twins` and `harvest` (port a readability edit to the source's twins; copy a lane's edits back). |
 | `hstgen.py` | Translate Ghidra pseudocode into candidate C/C++ variants and install the exact ones. |
@@ -376,12 +411,12 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstbootstrap.py` | `--out DIR --eboot FILE --sharing FILE`: check your decrypted executables against `data/modules.json` and write the campaign directory (ledger and input selection) the other tools read. |
 | `hstpublish.py` | `--out DIR`: copy the would-be public tree, without the Sony SDK classes and without anything gitignored, and print what was left out. Never touches a git remote. |
 | `hstpublic.py` | Maintainers: `sync` mirrors the `hstpublish.py` tree into the public-branch worktree and commits it; `check COMMIT` (run by the pre-push hook) refuses a commit that contains a non-publishable source; `check-figures` (run by the hook for a push to main) refuses a pushed tip whose figures are lower than the main it replaces; `install-hook` installs the versioned hook. |
-| `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block. |
+| `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, the README badges (`docs/progress-badge.svg`, `docs/license-badge.svg`, `docs/platform-badge.svg`, drawn by `hstbadge.py`), `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block and badge. |
 | `hstrelease.py` | Maintainers: the whole publish in one command. Dry run by default; `--apply -m MSG` runs push preparation and commits on `full`, refreshes the figures in a clean worktree (with the git-ignored build and port reports copied in), refuses if any published figure would go down, unless a recorded correction (`data/figure-corrections.json`, [docs/COMPLETION.md "Corrections"](COMPLETION.md#corrections)) covers exactly that drop and `docs/PROGRESS.md` lists it, syncs the public worktree and re-matches its new sources; `--push` also pushes and verifies the remote. |
 | `hsttu.py` | Recovers the game's translation units (its original source files) into `data/translation-units.json`: a function that loads a file-name string (the Sharing module is a debug build whose assertions name their file), its EBOOT.BIN twin (unique signatures in the same order in both modules), the functions between two of the same unit (link order), and the functions of a C++ class whose other known functions are in one unit (its exclusive virtuals and the constructors and destructors that store its vtable; never across another unit). SDK library functions never join a unit; a unit split by another refuses the write. `--check` compares the committed file. Needs your decrypted modules. |
 | `hstreport.py` | Writes `docs/objdiff-report.json`, an objdiff progress report (`report.proto` version 2, JSON form) of the two game modules, from the same figures as the README table; `--check` compares it with the figures measured now. `.github/workflows/progress-report.yml` uploads it as the artifact `UCUS98701_report` for bytematch.dev and recomp.fyi. Units, in this order: the game's own source files recovered by `hsttu.py` (`<module>/<file>.cpp`, all their functions, complete when every one is matched); one unit per published source for its other matched functions (with `source_path`); one `<module>/not-yet-recovered/FUN_<address>` unit per remaining function; and one `<module>/sdk-library-not-published` unit per module that counts the SDK library code without listing it. Every function of `data/functions-<module>.txt` is in exactly one unit, so the units add up to the module figures. It carries what the tree already publishes (addresses, sizes, source paths, header names, the recovered file names), never game bytes or disassembly; data is reported per module, as unmatched. |
 | `hstport.py` | `python tools/hstport.py` compiles each EBOOT and Sharing source for Windows x64/x86 and Android arm64/armv7/x64 with a host ABI overlay; writes public/private byte-weighted reports under `try/`. `--targets` narrows iteration, `--parallel` sets compiler concurrency, and `--json` prints a summary. |
-| `hstreuse.py` | `check`: every tracked file is covered by exactly one effective `REUSE.toml` annotation; `newlib [--write]`: regenerate the newlib annotations and the table in `third_party/newlib/README.md`. |
+| `hstreuse.py` | `check`: every tracked file is covered by exactly one effective `REUSE.toml` annotation, and the README's licence badge names the licences of the map; `newlib [--write]`: regenerate the newlib annotations and the table in `third_party/newlib/README.md`. |
 
 Tools that install sources (`hstgen`, `hstclone`, `hsttmpl`, `hstperm`, `hstnewlib`) write into `src/`, and `hstqueue`
 prepares batches for automated agents. A tool installs a source only after the matcher reports EXACT. The maintainers
@@ -468,7 +503,9 @@ refuses one in a pull request.
 ## Origin classes and the publish filter
 
 `python tools/hstorigin.py` gives every source under `src/` and `wip/` one origin class and writes them to
-`ORIGINS.json` (path to class); a clone inherits the class of its exemplar.
+`ORIGINS.json` (path to class); a clone inherits the class of its exemplar. A draft under `wip/` that looks like `game` by its
+own header takes the class of the accepted source at its address, or `gcc-unattributed` when the accepted sources on both
+sides of it have that class; a draft with another class keeps it.
 
 | Class | Meaning |
 |---|---|

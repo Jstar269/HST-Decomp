@@ -16,9 +16,11 @@ instruction pasted as text is the thing to find):
                     __declspec(section ".text...") or #pragma section/segment naming .text
   binary-include    #include of a file that is not a header (.bin .inc .s .S .o .dat ...)
   extra-header      an `extra=` key in the HSTMATCH header of a source under src/ (experimental flags never count)
-  gcc404x-outside-sdk  a `cc=gcc404x-*` header (psp-gcc-4.0.4x, the SDK-only profile; owner decision 2026-11-09)
-                    whose function [start, end) is not inside one of the Sony SDK units of data/sdk-gcc4-units.json
-                    (tools/hstsdkunits.py): game code keeps mwccpsp
+  <profile>-outside-sdk  a header with an SDK-only profile (gcc404x, owner decision 2026-11-09; gcc404d and gcc333x
+                    with its library variants gcc333xl, gcc333xb and gcc333xa, 2026-12-25)
+                    whose function [start, end) is not inside one of the SDK and library units of data/sdk-gcc4-units.json
+                    (tools/hstsdkunits.py): game code keeps mwccpsp. gcc171n and gcc333xn (-fno-strict-aliasing) are
+                    bound to that file's "no_strict_aliasing" ranges, the sound library, in the same way
 
 Tagged but allowed:
 
@@ -126,30 +128,37 @@ STEER_PRAGMAS = {"opt_lifetimes", "opt_dead_assignments", "opt_propagation", "op
 STEER_DECLARED = re.compile(r"steer=pragma:([A-Za-z_][\w]*(?:,[A-Za-z_][\w]*)*)")
 # a new source (a lane's harvest) may carry a steering pragma only as the idiom; these warnings refuse it there
 NEW_SOURCE_REFUSALS = {"steer-pragma-undeclared", "steer-pragma-unscoped"}
-SDK_ONLY_PROFILE = "gcc404x-"      # cc= prefix allowed only inside data/sdk-gcc4-units.json
+# cc= profile families allowed only inside data/sdk-gcc4-units.json (cc=<family>-<optimization>)
+SDK_ONLY_PROFILES = {"gcc404x", "gcc404d", "gcc333x", "gcc333xl", "gcc333xb", "gcc333xa"}
+# families allowed only inside that file's "no_strict_aliasing" ranges (the sound library)
+NO_ALIASING_PROFILES = {"gcc171n", "gcc333xn"}
+# GCC families allowed at any address; a gcc family in none of the three sets is refused until it is put in one
+OPEN_PROFILES = {"gcc131", "gcc131x", "gcc171", "gcc171x", "gcc171l", "gcc402x"}
 SDK_UNITS_FILE = Path("data") / "sdk-gcc4-units.json"
 _sdk_units: dict = {}
 
 
-def sdk_units(root: Path = ROOT) -> dict[str, list[tuple[int, int]]]:
-    """{module: [(start, end), ...]} from data/sdk-gcc4-units.json under `root` (empty when the file is absent, so
-    every cc=gcc404x-* source is refused there)."""
-    key = str(root)
+def sdk_units(root: Path = ROOT, key_name: str = "modules") -> dict[str, list[tuple[int, int]]]:
+    """{module: [(start, end), ...]} from one table of data/sdk-gcc4-units.json under `root` (empty when the file is absent, so
+    every source of an SDK-only profile is refused there)."""
+    key = (str(root), key_name)
     if key not in _sdk_units:
         import json
         p = root / SDK_UNITS_FILE
-        doc = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"modules": {}}
+        doc = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
         _sdk_units[key] = {m: [(int(u["start"], 16), int(u["end"], 16)) for u in us]
-                           for m, us in doc["modules"].items()}
+                           for m, us in doc.get(key_name, {}).items()}
     return _sdk_units[key]
 
 
-def in_sdk_unit(header: dict, root: Path = ROOT) -> bool:
+def in_sdk_unit(header: dict, root: Path = ROOT, key_name: str = "modules") -> bool:
     try:
         start, end = int(header["start"], 16), int(header["end"], 16)
     except (KeyError, ValueError):
         return False
-    return any(lo <= start and end <= hi for lo, hi in sdk_units(root).get(header.get("module", ""), []))
+    # helpers= places further functions at their own addresses; hstmatch.py takes it for mwccpsp sources only
+    return not header.get("helpers") and any(
+        lo <= start < end <= hi for lo, hi in sdk_units(root, key_name).get(header.get("module", ""), []))
 
 
 @dataclass(frozen=True)
@@ -550,9 +559,13 @@ def check_text(text: str, header: dict | None = None, tree: str = "src", root: P
             findings.append(Finding("binary-include", REFUSE, ln, lines[ln - 1]))
     if tree == "src" and header is not None and "extra" in header:
         findings.append(Finding("extra-header", REFUSE, 1, f'extra="{header["extra"]}"'))
-    if header is not None and str(header.get("cc", "")).startswith(SDK_ONLY_PROFILE) and not in_sdk_unit(header, root):
-        findings.append(Finding("gcc404x-outside-sdk", REFUSE, 1, f'cc={header["cc"]} module={header.get("module")} '
+    family = str(header.get("cc", "")).partition("-")[0] if header is not None else ""
+    table = "modules" if family in SDK_ONLY_PROFILES else "no_strict_aliasing" if family in NO_ALIASING_PROFILES else ""
+    if table and not in_sdk_unit(header, root, table):
+        findings.append(Finding(f"{family}-outside-sdk", REFUSE, 1, f'cc={header["cc"]} module={header.get("module")} '
                                 f'start={header.get("start")}'))
+    if family.lower().startswith("gcc") and not table and family not in OPEN_PROFILES:
+        findings.append(Finding("unknown-gcc-profile", REFUSE, 1, f'cc={header["cc"]}'))
     return sorted(findings, key=lambda f: (f.line, f.kind))
 
 

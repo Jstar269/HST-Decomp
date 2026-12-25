@@ -22,9 +22,13 @@ import hstxverify  # noqa: E402
 HOME = "/synthetic/gcc"
 KIT171_B = "psp-gcc-1.7.1/lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/"
 UNOPTIMIZED = {"gcc131-O0", "gcc171-O0"}
+LIBRARY = {"gcc171l-O2", "gcc171n-O2"}
 G4HOME = "/synthetic/lbp-gcc4"
 GCC402X = {f"gcc402x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
 GCC404X = {f"gcc404x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
+GCC404D = {f"gcc404d-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
+GCC333X = {f"gcc333x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")} | {f"gcc333x{v}-O2" for v in "abln"}
+OPEN_SOURCE = GCC402X | GCC404X | GCC404D | GCC333X
 
 
 class GccProfileTests(unittest.TestCase):
@@ -38,7 +42,7 @@ class GccProfileTests(unittest.TestCase):
 
     def test_unoptimized_sony_gcc_profiles_are_available(self) -> None:
         profiles = hstmatch.gcc_profiles()
-        self.assertEqual({n for n in profiles if n.endswith("-O0")}, UNOPTIMIZED | {"gcc402x-O0", "gcc404x-O0"})
+        self.assertEqual({n for n in profiles if n.endswith("-O0")}, UNOPTIMIZED | {"gcc402x-O0", "gcc404x-O0", "gcc404d-O0", "gcc333x-O0"})
         self.assertLessEqual(UNOPTIMIZED, hstmatch.GCC_PROFILE_NAMES)
         for name in UNOPTIMIZED:
             self.assertEqual(profiles[name]["driver"], f"{HOME}/psp-gcc-1.3.1/bin/psp-gcc")
@@ -48,11 +52,19 @@ class GccProfileTests(unittest.TestCase):
 
     def test_optimizing_profiles_are_unchanged(self) -> None:
         profiles = hstmatch.gcc_profiles()
-        self.assertEqual(len(profiles), 28)
+        self.assertEqual(len(profiles), 44)
         self.assertEqual(profiles["gcc171-O2"]["flags"], "-O2 -G0 -fno-merge-constants")
         self.assertEqual(profiles["gcc171x-O2"]["flags"], "-O2 -G0 -fno-merge-constants -mext")
         self.assertEqual(profiles["gcc131-Os"]["flags"], "-Os -G0 -fno-merge-constants")
         self.assertNotIn("gcc171x-O0", profiles)
+
+    def test_library_profiles_are_the_171_kit_with_the_flags_of_their_library(self) -> None:
+        profiles = hstmatch.gcc_profiles()
+        self.assertLessEqual(LIBRARY, hstmatch.GCC_PROFILE_NAMES)
+        for name in LIBRARY:
+            self.assertEqual(profiles[name]["B"], f"{HOME}/{KIT171_B}")
+        self.assertEqual(profiles["gcc171l-O2"]["flags"], "-O2 -G0 -fno-merge-constants -gstabs -fno-builtin")
+        self.assertEqual(profiles["gcc171n-O2"]["flags"], "-O2 -G0 -fno-merge-constants -fno-strict-aliasing")
 
     def test_the_lock_keeps_every_locked_profile_and_adds_only_the_unoptimized_ones(self) -> None:
         """The toolchain lock records the profile table (data/toolchain-manifest.json core.profiles): every profile
@@ -62,7 +74,7 @@ class GccProfileTests(unittest.TestCase):
         locked = locked["core"]["profiles"]
         for name, rec in locked.items():
             self.assertEqual(live.get(name), rec, name)
-        self.assertLessEqual(set(live) - set(locked), UNOPTIMIZED | GCC402X | GCC404X)
+        self.assertLessEqual(set(live) - set(locked), UNOPTIMIZED | LIBRARY | OPEN_SOURCE)
         self.assertEqual(live["gcc171-O0"], {"compiler": "psp-gcc", "driver": "psp-gcc-1.3.1/bin/psp-gcc",
                                              "B": KIT171_B, "flags": "-O0 -G0 -fno-merge-constants"})
 
@@ -82,7 +94,7 @@ class GccProfileTests(unittest.TestCase):
                                               "driver": "psp-gcc-4.0.2x/bin/psp-gcc", "B": None,
                                               "flags": "-O2 -G0 -fno-merge-constants -mpreferred-stack-boundary=4"})
         # the default profiles do not change: no record of theirs names a kit
-        self.assertTrue(all("kit" not in rec for n, rec in live.items() if n not in GCC402X | GCC404X))
+        self.assertTrue(all("kit" not in rec for n, rec in live.items() if n not in OPEN_SOURCE))
 
     def test_gcc404x_is_the_sdk_only_profile_on_the_same_kit(self) -> None:
         """Owner decision 2026-11-09: gcc404x-* (psp-gcc-4.0.4x, lbp-decomp's GCC 4.0.4 kit with ins-from-zero) for
@@ -94,6 +106,33 @@ class GccProfileTests(unittest.TestCase):
             self.assertEqual(profiles[name]["driver"], f"{G4HOME}/psp-gcc-4.0.4x/bin/psp-gcc")
             self.assertEqual(profiles[name]["flags"], f"-{o} -G0 -fno-merge-constants -mpreferred-stack-boundary=4")
         self.assertEqual(hstproof.live_profiles()["gcc404x-O2"]["kit"], "gcc4_home")
+
+    def test_gcc404d_is_a_profile_of_its_own_next_to_gcc404x(self) -> None:
+        """2026-12-25: gcc404d-* (psp-gcc-4.0.4d, lbp-decomp's later build) has gcc404x's flags and its own kit
+        directory, so no gcc404x proof is compiled by another program than before."""
+        profiles = hstmatch.gcc_profiles()
+        self.assertLessEqual(GCC404D, hstmatch.GCC_PROFILE_NAMES)
+        for name in GCC404D:
+            self.assertEqual(profiles[name]["driver"], f"{G4HOME}/psp-gcc-4.0.4d/bin/psp-gcc")
+            self.assertEqual(profiles[name]["flags"], profiles[name.replace("404d", "404x")]["flags"])
+
+    def test_gcc333x_is_this_projects_gcc_333_with_its_library_variants(self) -> None:
+        """Owner decision 2026-12-25: gcc333x-* (psp-gcc-3.3.3x, toolchain/gcc33/) for Sony SDK code only."""
+        profiles = hstmatch.gcc_profiles()
+        self.assertLessEqual(GCC333X, hstmatch.GCC_PROFILE_NAMES)
+        base = "-G0 -fno-merge-constants -mext -mins-clear"
+        for name in GCC333X:
+            self.assertEqual(profiles[name]["driver"], f"{G4HOME}/psp-gcc-3.3.3x/bin/psp-gcc")
+            self.assertIsNone(profiles[name]["B"])
+            self.assertTrue(profiles[name]["flags"].startswith(f"-{name.split('-')[1]} {base}"), name)
+        self.assertEqual(profiles["gcc333x-Os"]["flags"], f"-Os {base}")
+        self.assertEqual(profiles["gcc333xl-O2"]["flags"], f"-O2 {base} -gstabs -fno-builtin")
+        self.assertEqual(profiles["gcc333xb-O2"]["flags"], f"-O2 {base} -fno-builtin")
+        self.assertEqual(profiles["gcc333xa-O2"]["flags"], f"-O2 {base} -fno-builtin -falign-loops=64")
+        self.assertEqual(profiles["gcc333xn-O2"]["flags"], f"-O2 {base} -fno-strict-aliasing")
+        self.assertEqual(hstproof.live_profiles()["gcc333x-O2"], {
+            "compiler": "psp-gcc", "kit": "gcc4_home", "driver": "psp-gcc-3.3.3x/bin/psp-gcc", "B": None,
+            "flags": f"-O2 {base}"})
 
     def test_gcc402x_without_its_setting_is_refused_only_when_used(self) -> None:
         hstmatch._gcc_profiles = None

@@ -90,7 +90,7 @@ class OverlappingRuns(unittest.TestCase):
                 M.main()        # reads sys.argv once, at its start: the test sets it before starting each thread
 
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native"}), \
-                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", side_effect=fake_run_wsl):
+                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", side_effect=lambda *a, **kw: fake_run_wsl(*a, **kw) or 0):
                 saved_argv = sys.argv
                 ta, tb = threading.Thread(target=run), threading.Thread(target=run)
                 sys.argv = argv("a")
@@ -182,7 +182,7 @@ class OpenFileLimit(unittest.TestCase):
                 return real_build(args, flags, jobs, *rest)
 
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(build_root), "HST_MWCC_NATIVE": "/fake/native"}), \
-                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl"), \
+                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", return_value=0), \
                  patch.object(M, "build_and_compare", side_effect=watched_build), \
                  patch.object(sys, "argv", ["hstmatch.py", "--quiet", "--json", str(tmp / "r.json"),
                                             *map(str, sources)]), \
@@ -218,7 +218,7 @@ class MachineFailures(unittest.TestCase):
             include_tree(tmp)
             src.write_text(HEADER, encoding="utf-8")
             with patch.dict(os.environ, {"HSTMATCH_BUILD_ROOT": str(tmp / "build"), "HST_MWCC_NATIVE": "/fake/native"}), \
-                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", side_effect=fake_run_wsl), \
+                 patch.object(M, "ROOT", tmp), patch.object(M, "run_wsl", side_effect=lambda *a, **kw: fake_run_wsl(*a, **kw) or 0), \
                  patch.object(sys, "argv", ["hstmatch.py", "--quiet", str(src), "--json", str(tmp / "r.json")]):
                 M.main()
             return json.loads((tmp / "r.json").read_text(encoding="utf-8"))
@@ -227,6 +227,20 @@ class MachineFailures(unittest.TestCase):
         rows = self.run_main(lambda lines, name, native=None, **_kw: None)
         self.assertEqual(rows[0]["status"], "COMPILE_FAILED")
         self.assertIn("no compile.log", rows[0]["detail"])
+
+    def test_a_batch_that_did_not_run_to_its_end_has_no_result(self) -> None:
+        # a killed shell leaves the objects of the jobs that ran, and include/ was not compared after them
+        for code in (1, 124, 137):
+            steps = []
+
+            def fake(lines, name, native=None, **_kw):
+                steps.append(name)
+                return code
+            with self.subTest(code), self.assertRaisesRegex(M.ToolFailure, rf"did not run to its end \(exit {code}\)"):
+                self.run_main(fake)
+            self.assertEqual(steps, ["compile"])                            # nothing is linked
+        rows = self.run_main(lambda lines, name, native=None, **_kw: 123)   # a job failed: judged by its own files
+        self.assertEqual(rows[0]["status"], "COMPILE_FAILED")
 
     def test_a_compiler_that_died_is_not_reported_as_a_compile_error(self) -> None:
         def fake(lines, name, native=None, **_kw):

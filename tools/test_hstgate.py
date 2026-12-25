@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstgate as G
+import hstmatch as M
 
 
 def kinds(text: str, header: dict | None = None, tree: str = "src") -> set[str]:
@@ -119,8 +120,9 @@ class WiringTests(unittest.TestCase):
                 if any(f.kind in G.NEW_SOURCE_REFUSALS for f in found):
                     legacy_steer.append(p.name)
         self.assertEqual(refused_files, [])
-        # the two known idiom sources are Sony SDK code, which the public tree does not carry (hstpublish.py)
-        known = ["str_copy_n_0006f644.c", "str_copy_n_00070e04.c"]
+        # the known idiom sources are Sony SDK code, which the public tree does not carry (hstpublish.py);
+        # __getreent binds the thread pointer k0 to a register variable: it is the only way to name that register in C
+        known = ["__getreent_0000fe3c.c", "__getreent_0000fe3c_0000fe3c.c", "str_copy_n_0006f644.c", "str_copy_n_00070e04.c"]
         self.assertEqual(sorted(idioms), [n for n in known if any((root / "src").rglob(n))])
         # steering pragmas accepted before the steer-pragma rule (2026-11-09), unnamed: no new one may join them
         self.assertLessEqual(set(legacy_steer), LEGACY_STEER)
@@ -172,8 +174,8 @@ class SteerPragmaTests(unittest.TestCase):
 
 
 class SdkOnlyProfileTests(unittest.TestCase):
-    """Owner decision 2026-11-09: cc=gcc404x-* (psp-gcc-4.0.4x) is for Sony SDK code only; the gate refuses it for a
-    function outside the units of data/sdk-gcc4-units.json, so game code keeps mwccpsp."""
+    """cc=gcc404x-* (owner decision 2026-11-09), gcc404d-* and gcc333x*-* (2026-12-25) are for SDK and library code only; the
+    gate refuses them for a function outside the units of data/sdk-gcc4-units.json, so game code keeps mwccpsp."""
 
     BODY = "unsigned f(unsigned *p) { return *p & 0xffffff; }\n"
 
@@ -195,9 +197,41 @@ class SdkOnlyProfileTests(unittest.TestCase):
             self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1fc0, 0x2040), root), {"gcc404x-outside-sdk"})
             self.assertEqual(self.refused(self.header("hstp_trans_main.prx", 0x1100, 0x1140), root),
                              {"gcc404x-outside-sdk"})
+            for cc in ("gcc404d-Os", "gcc333x-O2", "gcc333xl-O2", "gcc333xb-O2", "gcc333xa-O2"):
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1100, 0x1140, cc), root), set())
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2000, 0x2040, cc), root),
+                                 {cc.partition("-")[0] + "-outside-sdk"})
             # the other profiles are not restricted
             self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2000, 0x2040, "gcc402x-O2"), root), set())
             self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2000, 0x2040, "gcc171-O2"), root), set())
+
+    def test_the_no_strict_aliasing_profiles_are_bound_to_their_own_ranges(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            unit = lambda lo, hi: {"EBOOT.BIN": [{"start": f"0x{lo:08x}", "end": f"0x{hi:08x}"}]}
+            (root / "data" / "sdk-gcc4-units.json").write_text(json.dumps(
+                {"modules": unit(0x1000, 0x2000), "no_strict_aliasing": unit(0x1800, 0x1c00)}), encoding="utf-8")
+            for cc in ("gcc171n-O2", "gcc333xn-O2"):
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1800, 0x1840, cc), root), set())
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1100, 0x1140, cc), root),
+                                 {cc.partition("-")[0] + "-outside-sdk"})   # an SDK unit is not enough
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1800, 0x1840, cc), root / "none"),
+                                 {cc.partition("-")[0] + "-outside-sdk"})
+
+    def test_a_malformed_span_or_a_helper_is_outside_every_unit(self) -> None:
+        # a start in game code with an end below the unit's end, an empty span, and a helper at another address
+        for start, end in ((0x1b9020, 0x2d4a8), (0x2d498, 0x2d498)):
+            self.assertEqual(self.refused(self.header("EBOOT.BIN", start, end), G.ROOT), {"gcc404x-outside-sdk"})
+        with_helper = self.header("EBOOT.BIN", 0x2d498, 0x2d4a8) | {"helpers": "FUN_001b9020@0x001b9020-0x001b9364"}
+        self.assertEqual(self.refused(with_helper, G.ROOT), {"gcc404x-outside-sdk"})
+
+    def test_every_gcc_family_has_a_rule_and_an_unknown_one_is_refused(self) -> None:
+        families = {name.partition("-")[0] for name in M.GCC_PROFILE_NAMES}
+        rules = (G.SDK_ONLY_PROFILES, G.NO_ALIASING_PROFILES, G.OPEN_PROFILES)
+        self.assertEqual({f: sum(f in r for r in rules) for f in families}, dict.fromkeys(families, 1))
+        for cc in ("gcc404z-O2", "gcc333y-O2", "GCC404D-O2"):
+            self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2d498, 0x2d4a8, cc), G.ROOT), {"unknown-gcc-profile"})
 
     def test_without_the_unit_list_every_gcc404x_source_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -209,10 +243,10 @@ class SdkOnlyProfileTests(unittest.TestCase):
         self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1b9020, 0x1b9364), G.ROOT),        # MWCC game code
                          {"gcc404x-outside-sdk"})
 
-    def test_no_source_in_src_is_a_gcc404x_source_outside_the_units(self) -> None:
+    def test_no_source_in_src_uses_an_sdk_only_profile_outside_the_units(self) -> None:
         for p in sorted((G.ROOT / "src").rglob("*")):
             if p.suffix in (".c", ".cpp"):
-                self.assertNotIn("gcc404x-outside-sdk", {f.kind for f in G.check_file(p, G.ROOT)}, p.name)
+                self.assertFalse([f for f in G.check_file(p, G.ROOT) if f.kind.endswith("-outside-sdk")], p.name)
 
 
 class VfpuRuleTests(unittest.TestCase):

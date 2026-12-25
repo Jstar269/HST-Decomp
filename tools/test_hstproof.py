@@ -422,7 +422,8 @@ class DiffDescriptionTests(unittest.TestCase):
 
 
 def ordinary_wsl_user() -> bool:
-    if shutil.which("wsl.exe") is None:
+    # Windows only: WSL itself finds the Windows wsl.exe on its PATH, but its files have no drive path
+    if os.name != "nt" or shutil.which("wsl.exe") is None:
         return False
     return subprocess.run(["wsl.exe", "-e", "sh", "-c", "[ $(id -u) != 0 ]"], capture_output=True).returncode == 0
 
@@ -438,9 +439,12 @@ class ToolchainHashing(unittest.TestCase):
     """wsl_groups and host_files: an absent entry is recorded, one that cannot be read stops the reading by name. Needs
     WSL (files of its own in /tmp)."""
 
-    def hash(self, prepare: str = "", spec: tuple = ("bin", "lib"), fake: tuple[str, str] | None = None) -> dict:
+    def need_wsl(self) -> None:
         if not ordinary_wsl_user():
             self.skipTest("needs WSL with an ordinary user (root reads every file)")
+
+    def hash(self, prepare: str = "", spec: tuple = ("bin", "lib"), fake: tuple[str, str] | None = None) -> dict:
+        self.need_wsl()
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             t = P.run_wsl_script("mktemp -d /tmp/hsthash-test.XXXXXX", work, "folder").strip()
@@ -462,6 +466,24 @@ class ToolchainHashing(unittest.TestCase):
         with self.assertRaises(P.ProofError) as cm:
             self.hash(prepare, spec, **kwargs)
         self.assertRegex(str(cm.exception), rf"(?s)cannot read .*{needle}")
+
+    def test_an_empty_kit_folder_is_not_a_toolchain(self) -> None:
+        core = json.loads((P.ROOT / "data" / "toolchain-manifest.json").read_text(encoding="utf-8"))["core"]
+        cc1 = "lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1"
+        self.assertIn(cc1, core["programs"]["psp-gcc-1.7.1"]["files"])
+
+        def live(files: dict) -> dict:
+            groups = json.loads(json.dumps(core["programs"]))
+            groups["psp-gcc-1.7.1"]["files"] = files
+            with patch.object(P, "wsl_groups", return_value=(groups, [])), patch.object(P.M, "gcc4_home", return_value="/k"), \
+                    patch.object(P.M, "native_dir", return_value="/k"), patch.object(P.M, "gcc_home", return_value="/k"), \
+                    patch.object(P.M, "pspdev_bin", return_value="/k"), patch.object(P, "live_profiles", return_value={}):
+                return P.live_toolchain()
+        full = core["programs"]["psp-gcc-1.7.1"]["files"]
+        self.assertEqual(live(full)["programs"]["psp-gcc-1.7.1"]["files"], full)
+        for files in ({}, {k: v for k, v in full.items() if k != cc1}):
+            with self.assertRaisesRegex(P.ProofError, "toolchain component psp-gcc-1.7.1 is missing"):
+                live(files)
 
     def test_every_file_and_link_is_hashed(self) -> None:
         kit = self.hash()
@@ -500,6 +522,7 @@ class ToolchainHashing(unittest.TestCase):
         self.assertStops("every file of .*kit/bin", fake=("sha256sum", '"$REAL" "$@" | sed 1d'))
 
     def test_the_script_leaves_nothing_in_tmp(self) -> None:
+        self.need_wsl()
         count = "ls -d /tmp/hsthash.?????? 2>/dev/null | wc -l"
         with tempfile.TemporaryDirectory() as tmp:
             before = P.run_wsl_script(count, Path(tmp), "count")
@@ -542,6 +565,7 @@ class ToolchainHashing(unittest.TestCase):
 
 
 class TimeLimitTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "the promoter calls wsl.exe, and ends a call's children, only on Windows")
     def test_a_call_that_does_not_return_is_stopped_with_its_children(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             mark = Path(tmp) / "alive"

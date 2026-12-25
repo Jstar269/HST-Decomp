@@ -82,8 +82,8 @@ extern "C" void FUN_0027c018(BlendObj *self)
 
     if (FUN_0027c8a0(self) == 3) {
         FUN_0027c328(self, 0, &pose);
-        self->unk48 = 0;
-        target = (TargetObj *)self->target;
+        self->keys[0] = 0;
+        target = (TargetObj *)self->cams[0];
     } else {
         if (blend <= 1.0f) {
             FUN_0027cb40(FUN_0027c764(self));

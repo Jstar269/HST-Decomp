@@ -7,7 +7,12 @@ typedef struct CourtView {
   int *table;       /* 0x140 entries indexed by selected */
   char pad144[0xd60 - 0x144];
   int selected;     /* 0xd60 index into table, negative when nothing is selected */
-  char padd64[0x1364 - 0xd64];
+  char padd64[0x1340 - 0xd64];
+  float minX;       /* 0x1340 area of the court */
+  float maxX;       /* 0x1344 */
+  float minZ;       /* 0x1348 */
+  float maxZ;       /* 0x134c */
+  char pad1350[0x1364 - 0x1350];
   int mode;         /* 0x1364 */
 } CourtView;
 

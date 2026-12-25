@@ -39,6 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hstbadge
 import hstorigin
 
 ROOT = hstorigin.ROOT
@@ -46,6 +47,7 @@ PROJECT_COPYRIGHT = "2026 Jstar269 and contributors"
 
 # sha256 of the newlib release tarballs the sources were reconstructed from (PROVENANCE.json beside them).
 TARBALLS = {
+    "1.12.0": "93ed7c1df0f04656b119745671b08b43befdc0a420b5752ea99ff0057f0238ea",
     "1.13.0": "c8562ef73ced13940829faa5f6a8ce4fd1d44e45388b3043ce58baedf03830d9",
     "1.14.0": "7db55671132c2943dbbdadfaa954915c23dbc329168575a42bb940ef4bf50a23",
     "1.15.0": "c4496102d38c59d1a47ddd5481af35caa1f65b76e2a94d9607737e17fd9e4465",
@@ -54,21 +56,26 @@ TARBALLS = {
 # of the tarballs for "copyright", "permission to use" and "redistribution"). They fall under the default
 # copyright of newlib's COPYING.NEWLIB: Red Hat Incorporated.
 NO_OWN_NOTICE = {
+    ("1.12.0", "libc/reent/reent.c"), ("1.12.0", "libc/signal/signal.c"),
     ("1.13.0", "libc/string/strcasecmp.c"),
     ("1.14.0", "libc/search/bsearch.c"), ("1.14.0", "libc/stdlib/abort.c"), ("1.14.0", "libc/stdlib/mbrtowc.c"),
     ("1.14.0", "libc/stdlib/mbtowc_r.c"), ("1.14.0", "libc/stdlib/wcrtomb.c"), ("1.14.0", "libc/stdlib/wcsrtombs.c"),
     ("1.14.0", "libc/string/memchr.c"), ("1.14.0", "libc/string/memcmp.c"), ("1.14.0", "libc/string/strcat.c"),
     ("1.14.0", "libc/string/strchr.c"), ("1.14.0", "libc/string/strcpy.c"), ("1.14.0", "libc/string/strncmp.c"),
     ("1.14.0", "libc/string/strrchr.c"),
+    # mallocr.c says that Doug Lea released his malloc to the public domain; newlib's changes to it state no terms
+    ("1.14.0", "libc/machine/mips/memset.c"), ("1.14.0", "libc/reent/reent.c"), ("1.14.0", "libc/stdlib/mallocr.c"),
 }
 RED_HAT_DEFAULT = {   # the default copyright of COPYING.NEWLIB in each release
+    "1.12.0": "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004 Red Hat Incorporated",
     "1.13.0": "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004 Red Hat Incorporated",
     "1.14.0": "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004, 2005 Red Hat Incorporated",
 }
 # The identifiers in LICENSES/ for the newlib notices, in the order they are written in an expression.
 ID_ORDER = ["LicenseRef-Newlib-UCB-BSD-4-Clause", "LicenseRef-Newlib-UCB-BSD-3-Clause",
             "LicenseRef-Newlib-UCB-Advertising-Notice", "LicenseRef-Newlib-Gay-AT-T", "LicenseRef-Newlib-Sun-fdlibm",
-            "LicenseRef-Newlib-Red-Hat", "LicenseRef-Newlib-OAR", "LicenseRef-Newlib-Birgmeier"]
+            "LicenseRef-Newlib-Red-Hat", "LicenseRef-Newlib-Red-Hat-2001", "LicenseRef-Newlib-OAR",
+            "LicenseRef-Newlib-Birgmeier"]
 # The licence of the project's own part of a near miss in wip/ (the generic src/**, wip/** annotation of REUSE.toml).
 PROJECT_LICENCE = "CC0-1.0"
 
@@ -139,6 +146,8 @@ def families(text: str) -> dict[str, set[str]]:
             found["LicenseRef-Newlib-OAR"].add("Copyright (c) 1989-2000 On-Line Applications Research Corporation (OAR)")
         elif "David M. Gay" in flat:
             found["LicenseRef-Newlib-Gay-AT-T"].add("Copyright (c) 1991 by AT&T")
+        elif "Copyright (c) 2001 Red Hat, Inc." in flat and "The authors hereby grant permission" in flat:
+            found["LicenseRef-Newlib-Red-Hat-2001"].add("Copyright (c) 2001 Red Hat, Inc.")
         elif "Sun Microsystems" in flat:
             found["LicenseRef-Newlib-Sun-fdlibm"].add("Copyright (C) 1993 by Sun Microsystems, Inc.")
         elif "Regents of the University of California" in flat and "Copyright" in flat:
@@ -162,6 +171,7 @@ def families(text: str) -> dict[str, set[str]]:
 # project's own work, so the generic CC0-1.0 annotation must not cover it.
 OTHER_NOTICES = {"Free Software Foundation": "GNU/FSF", "GNU General Public License": "GNU GPL",
                  "Jean-loup Gailly": "zlib"}
+GNU_NOTICES = {"GNU/FSF", "GNU GPL"}
 
 
 def third_party_notices(text: str) -> list[str]:
@@ -188,7 +198,7 @@ class Entry:
         m = LIB_NOTE.search(head)
         if m:
             self.ver, self.function = m["ver"], m["fn"]
-            self.upstream = m["dir"].replace("_", "/", 1) + "/" + m["file"] + ".c"
+            self.upstream = m["dir"].replace("_", "/") + "/" + m["file"] + ".c"   # libc_machine_mips has two
         else:
             m = ADAPTED_NOTE.search(head) or IDENTIFIED_NOTE.search(self.text[:3000])
             if m is None and clone:
@@ -333,6 +343,45 @@ def license_ids(expression: str) -> set[str]:
     return {t for t in re.split(r"[\s()]+", expression) if t and t not in ("AND", "OR", "WITH")}
 
 
+LICENCE_BADGE = "docs/license-badge.svg"
+SHORT_NAMES = {"GPL-3.0-or-later": "GPL-3.0"}
+
+
+def licence_names(expressions: dict[str, int]) -> list[str]:
+    """What the README's licence badge names: every licence of the SPDX list that covers a file, most files first.
+    `expressions`: {SPDX expression: number of files}. The project's own LicenseRef texts (newlib's notices, the title
+    screen) have no short name; licence_alt() mentions them and the README's licence section lists them."""
+    files: dict[str, int] = defaultdict(int)
+    for expr, count in expressions.items():
+        for lid in license_ids(expr):
+            files[lid] += count
+    names = [SHORT_NAMES.get(lid, lid) for lid in sorted(files, key=lambda x: (-files[x], x)) if not lid.startswith("LicenseRef-")]
+    return names + (["LicenseRef"] if any(lid.startswith("LicenseRef-Newlib") for lid in files) else [])
+
+
+def licence_alt(names: list[str]) -> str:
+    listed = [n for n in names if n != "LicenseRef"]
+    return "License: " + " + ".join(listed) + ("; newlib-derived files keep their own notices" if "LicenseRef" in names else "")
+
+
+def licence_badge(names: list[str]) -> str:
+    return hstbadge.draw([hstbadge.Pill("license", " + ".join(n for n in names if n != "LicenseRef"))], licence_alt(names))
+
+
+def tree_licences() -> list[str]:
+    """licence_names() of the files git tracks here, each by its last matching annotation, as REUSE reads the map."""
+    annotations = tomllib.loads(REUSE_TOML.read_text(encoding="utf-8")).get("annotations", [])
+    maps = [([glob_regex(x) for x in ([a["path"]] if isinstance(a["path"], str) else a["path"])],
+             a["SPDX-License-Identifier"]) for a in annotations]
+    counts: dict[str, int] = defaultdict(int)
+    for path in tracked_files():
+        if not reuse_ignored(path):
+            hit = next((x for pats, x in reversed(maps) if any(r.match(path) for r in pats)), None)
+            if hit:
+                counts[hit if isinstance(hit, str) else " AND ".join(hit)] += 1
+    return licence_names(counts)
+
+
 def check_command() -> int:
     problems: list[str] = []
     config = tomllib.loads(REUSE_TOML.read_text(encoding="utf-8"))
@@ -401,12 +450,20 @@ def check_command() -> int:
                 or not path.endswith((".c", ".cpp", ".h"))):
             continue
         notices = third_party_notices((ROOT / path).read_text(encoding="utf-8", errors="replace"))
+        if notices and set(notices) <= GNU_NOTICES and any(i.startswith("GPL-") for i in license_ids(expression(n))):
+            continue   # GCC runtime text (libgcc) under an annotation that gives it the GPL
         if notices:
             problems.append(f"{path} carries a third-party notice ({', '.join(notices)}) but hstorigin does not "
                             f"classify it newlib, so REUSE.toml gives it {expression(n)}")
     by_expr: dict[str, int] = defaultdict(int)
     for n in effective.values():
         by_expr[expression(n)] += 1
+    # the README's licence badge says what the map says about these files
+    main_readme = ROOT / "README.md"
+    if main_readme.exists() and LICENCE_BADGE in main_readme.read_text(encoding="utf-8"):
+        shown = ROOT / LICENCE_BADGE
+        if not shown.is_file() or shown.read_text(encoding="utf-8") != licence_badge(licence_names(by_expr)):
+            problems.append(f"{LICENCE_BADGE} does not show the licences of the map (run: hstprogress.py --write)")
     print(f"tracked files: {len(files)}; covered: {len(effective)}; skipped as REUSE does (licence files): {skipped}")
     for expr, count in sorted(by_expr.items(), key=lambda kv: -kv[1])[:12]:
         print(f"  {count:5d}  {expr}")
