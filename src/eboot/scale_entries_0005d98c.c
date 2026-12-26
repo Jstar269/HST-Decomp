@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d98c end=0x0005da00 symbol=FUN_0005d98c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Self {
   int pad;

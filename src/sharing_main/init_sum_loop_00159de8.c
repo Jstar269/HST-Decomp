@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159de8 end=0x00159eb4 symbol=FUN_00159de8 lang=c99 */
 /* Clone of src/eboot/init_sum_loop_0014df40.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: the loop end is a fresh variable (`end = pos + count`, which gives retail's `addu s2,v0,s2` operand order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: the loop end is a fresh variable (`end = pos + count`, which gives retail's `addu s2,v0,s2` operand order); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b15a0;

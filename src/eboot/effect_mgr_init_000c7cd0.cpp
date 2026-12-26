@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c7cd0 end=0x000c7ed0 symbol=FUN_000c7cd0 lang=c++ */
-/* Hand-written reconstruction: port of effect_mgr_init_000cb870.cpp from the other module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of effect_mgr_init_000cb870.cpp from the other module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 struct Tag {};
 
 struct EffectObj {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5800 end=0x001c5ae4 symbol=FUN_001c5800 lang=c99 */
 /* Clone of src/eboot/lerp_clamp_001b7b40.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: plain C (a C++ `int b = !F()` gets an extra andi); the member loads are written twice in `f74->f4 != 0 && f74->f4 != 0` (a named local folds the pair); the clamp bounds are passed by POINTER (`Clamp(t, &DAT_a, &DAT_b)`, inline, bounds dereferenced twice: repeated lui + double load); `FUN_001c01a0(&DAT, &self->f68, x, x)` takes the pointers first; `v.y > K` gives c.ngt.s; Vec4 copied field by field. */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Sub {

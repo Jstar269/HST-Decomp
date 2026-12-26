@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012e7b4 end=0x0012e898 symbol=FUN_0012e7b4 lang=c++ */
 /* Clone of src/sharing_main/build_basis_00139d0c.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: typed Vec4/struct views, difference vector built by an inline Sub returning by value (scheduled copy), the fourth row copied field by field; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: typed Vec4/struct views, difference vector built by an inline Sub returning by value (scheduled copy), the fourth row copied field by field; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

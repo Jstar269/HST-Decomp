@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021a2c0 end=0x0021a978 symbol=FUN_0021a2c0 lang=c++ data=0x00397a98 */
 /* Clone of src/eboot/FUN_0020b7a0.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00397a98-0x00397ab1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Cfg {

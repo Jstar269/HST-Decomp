@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d6320 end=0x001d6600 symbol=FUN_001d6320 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Leave a map: free its objects, characters and script buffers, and put every table back to its empty size. */
 #pragma inline_depth(8)
 struct Tag {};

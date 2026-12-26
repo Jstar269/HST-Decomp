@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027f9b0 end=0x0027fa8c symbol=FUN_0027f9b0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 #define ITEM_SIZE 0x28 /* bytes per stored item */
 

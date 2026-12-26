@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00154dc8 end=0x00154e30 symbol=FUN_00154dc8 lang=c99 data=0x002dca08 */
-/* Ghidra pseudocode (hstgen.py tag q1) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dca08-0x002dca22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag q1) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dca08-0x002dca22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct MoveCameraCmd {

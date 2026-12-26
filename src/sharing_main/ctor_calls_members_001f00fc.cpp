@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f00fc end=0x001f01d4 symbol=FUN_001f00fc lang=c++ */
 /* Clone of src/eboot/ctor_calls_members_001e1ed8.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" char DAT_00393d54;
 extern "C" char DAT_00393b28;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e930 end=0x0025fa68 symbol=FUN_0025e930 lang=c++ data=0x003a4a24 helpers=FUN_0025e904@0x0025e904-0x0025e930 */
-/* Hand-written reconstruction: port of exhibition_pick_0024e6cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
+/* Reconstruction by an AI agent: port of exhibition_pick_0024e6cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
 /* Picks the opponent of an exhibition match, and the partner in doubles: a random character that is free, and one of the
    records of its level, weighted by the progress so far. Then it fills the match record. */
 

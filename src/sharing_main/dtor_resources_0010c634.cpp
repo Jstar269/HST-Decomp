@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010c634 end=0x0010c73c symbol=FUN_0010c634 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by hand: base destructor inlining and double null checks; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent: base destructor inlining and double null checks; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

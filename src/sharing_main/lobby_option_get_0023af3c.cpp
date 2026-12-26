@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023af3c end=0x0023b388 symbol=FUN_0023af3c lang=c++ rodata=0x002da09c */
-/* Hand-written reconstruction: port of lobby_option_get_0022b6a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_option_get_0022b6a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/lobby_option_record.h"
 
 extern "C" LobbyOptionRecord *DAT_003ea8e8;

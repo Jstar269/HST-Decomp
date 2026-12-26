@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00285f3c end=0x002861e0 symbol=FUN_00285f3c lang=c++ */
-/* Hand-written reconstruction: port of net_error_update_0029754c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of net_error_update_0029754c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_list.h"
 #include "hst/adhoc_net.h"
 #include "hst/scene.h"

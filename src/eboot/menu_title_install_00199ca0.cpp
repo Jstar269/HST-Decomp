@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199ca0 end=0x00199e0c symbol=FUN_00199ca0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, object layout from init_matrix_from_global_00199b48.c; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, object layout from init_matrix_from_global_00199b48.c; exact match verified; names and types await human review. */
 #include "hst/vec4_math.h"
 
 struct Pane {

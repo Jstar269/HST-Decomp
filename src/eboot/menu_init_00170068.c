@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170068 end=0x00170344 symbol=FUN_00170068 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the two 4-short copies are `struct { short a,b,c,d; }` assignments (retail emits 4x lh hoisted
    then 4x sh), and the type must be declared at FILE scope so both copies share it; four separate u16 stores
    instead give lhu/sh pairs, and a `short s[4]` struct gives 2x lw/sw. */

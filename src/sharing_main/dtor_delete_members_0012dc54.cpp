@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012dc54 end=0x0012dd1c symbol=FUN_0012dc54 lang=c++ */
 /* Clone of src/eboot/dtor_delete_members_00122a80.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: loop index declared before the member pointer (s-register order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: loop index declared before the member pointer (s-register order); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

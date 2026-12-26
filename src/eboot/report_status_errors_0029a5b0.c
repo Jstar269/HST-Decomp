@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029a5b0 end=0x0029a660 symbol=FUN_0029a5b0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the global tested first is FUN_002b7d70's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the global tested first is FUN_002b7d70's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
 
 extern int DAT_002ffcc8;
 extern char DAT_002ffd3c[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00223e20 end=0x00224468 symbol=FUN_00223e20 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/dual_entry_pane.h"
 #include "hst/text_bank_lookup.h"
 struct CVec {

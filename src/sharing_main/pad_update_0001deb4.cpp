@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001deb4 end=0x0001e6b0 symbol=FUN_0001deb4 lang=c++ */
-/* Hand-written reconstruction: port of pad_update_0001e268.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pad_update_0001e268.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Read the controller: stick position, stick direction as a vector, the buttons with eight more bits for the stick
    directions, and for every button whether it went down, went up, or stayed as it was. */
 #define HST_SHARING_MAIN

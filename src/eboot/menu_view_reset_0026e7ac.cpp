@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026e7ac end=0x0026ea04 symbol=FUN_0026e7ac lang=c++ */
-/* Hand-written reconstruction from the disassembly, view part as in set_view_origin_001e9cb8.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, view part as in set_view_origin_001e9cb8.cpp; exact match verified; names and types await human review. */
 #include "hst/vec4_math.h"
 
 struct NodeHead { char pad00[0x30]; };

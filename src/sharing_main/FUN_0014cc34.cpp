@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014cc34 end=0x0014cd64 symbol=FUN_0014cc34 lang=c++ */
 /* Clone of src/eboot/FUN_001415e8.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: the open result is a callee returning unsigned char tested with an explicit != 0 (gives retail's andi 0xff and keeps the CSV-values block first); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the open result is a callee returning unsigned char tested with an explicit != 0 (gives retail's andi 0xff and keeps the CSV-values block first); exact match verified; names and types await human review. */
 struct CsvFile { int pad[4]; };
 
 extern "C" {

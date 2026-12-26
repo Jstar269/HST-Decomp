@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001affe4 end=0x001b0130 symbol=FUN_001affe4 lang=c99 data=0x002e9598 */
-/* Hand-written reconstruction from the disassembly; exact match verified (83/83 words).
+/* Reconstruction by an AI agent from the disassembly; exact match verified (83/83 words).
    Court-sound/BGM start: tears down the three sub-entries at 0x79c+0xe/0x5c/0x70, allocates
    the 0x100000-byte buffer, loads 0x002e9598 into the 0x30ebf4 sound bank, starts the three
    entries (only the first gets the optional BGM name from DAT_002c5a64 when param_3 bit 0 is

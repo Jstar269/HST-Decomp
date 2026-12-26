@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f3588 end=0x000f3750 symbol=FUN_000f3588 lang=c++ */
 /* Clone of src/eboot/draw_rect_quad_000edec0.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Color { unsigned char r, g, b, a; };
 struct Rect { unsigned color; short x0, y0, x1, y1, z; };
 

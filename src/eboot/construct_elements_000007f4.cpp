@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000007f4 end=0x000008d8 symbol=FUN_000007f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef void (*Callback)(void *, int);
 struct ArrayGuard {
     char *base;

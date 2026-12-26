@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00093b00 end=0x00093be0 symbol=FUN_00093b00 lang=c++ */
-/* Hand-written reconstruction (port of src/sharing_main/track_values_reached_00095a24.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/track_values_reached_00095a24.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/sharing_main/track_values_reached_00095a24.cpp. */
 /* True when the object's motion (+0x58) is missing, or when track idx (idx >= 0) / every track first..last
    (idx < 0) has f14 >= the float at +8 of its key (a track without a key compares against 0.0f). The tracks
    are the two 52-byte records FUN_00056d68 clears at +0xf0. The result-variable block with its own

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027cef0 end=0x0027d46c symbol=FUN_0027cef0 lang=c++ rodata=0x002daef0 */
-/* Hand-written reconstruction: port of FUN_0026bf18.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0026bf18.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 #pragma exceptions off
 

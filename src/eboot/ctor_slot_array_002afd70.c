@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002afd70 end=0x002afeac symbol=FUN_002afd70 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_array_obj.h"
 
 #define OWNED_SIZE 0x74  /* size of the heap object kept in the last member */

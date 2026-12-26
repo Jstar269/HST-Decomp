@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00276bcc end=0x00277678 symbol=FUN_00276bcc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct members, flipped mirrored float comparisons, and inline span difference `(float)(panel->posRight - panel->posLeft)`; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct members, flipped mirrored float comparisons, and inline span difference `(float)(panel->posRight - panel->posLeft)`; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_002fe3a8[];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b4214 end=0x002b4498 symbol=FUN_002b4214 lang=c++ */
-/* Hand-written reconstruction: clone of the source of notice_state_step_002a4a84.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of notice_state_step_002a4a84.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Four-state notice driver for a gameplay object.  State lives at +0x5d0 and the optional
    response value at +0x5d4; every transition ends in FUN_002b46a8(object, next_state).

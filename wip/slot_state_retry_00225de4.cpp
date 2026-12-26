@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225de4 end=0x00225f6c symbol=FUN_00225de4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NOT exact (30 of 98 words differ, register naming only; same instruction count and block layout as retail). */
+/* Reconstruction by an AI agent from the disassembly; NOT exact (30 of 98 words differ, register naming only; same instruction count and block layout as retail). */
 struct W { char pad[0x78]; float f78; };
 struct A {
     char pad[0x64];

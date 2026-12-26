@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028d264 end=0x0028d378 symbol=FUN_0028d264 lang=c99 */
-/* Hand-written reconstruction: port of record_scan_setup_0027bf24.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of record_scan_setup_0027bf24.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/table_player.h"
 
 extern TableRec *DAT_003f3b14;

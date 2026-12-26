@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d8c98 end=0x000d8d4c symbol=FUN_000d8c98 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Container append of n copies of x: if n exceeds the capacity or the free room, grow (0xd9064) and take the
    slow append path (0xd8e34); otherwise fill in place and bump the size. The greater<> functor temporary
    gives the 32-byte frame; `n > cap` (not `cap < n`) keeps the first test a plain `sltu at; bnez at`.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c16f0 end=0x000c1aa0 symbol=FUN_000c16f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (replaces the ds2 near miss, whose hand-unrolled copy and sign-bit guard are not needed: the plain element-wise copy loop makes MWCC emit its own 8x unroll, trip-count guard and 64-byte block copy); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (replaces the ds2 near miss, whose hand-unrolled copy and sign-bit guard are not needed: the plain element-wise copy loop makes MWCC emit its own 8x unroll, trip-count guard and 64-byte block copy); exact match verified; names and types await human review. */
 struct Blob {
     char v[64];
 };

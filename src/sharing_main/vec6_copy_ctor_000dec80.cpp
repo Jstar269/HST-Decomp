@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dec80 end=0x000decd4 symbol=FUN_000dec80 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Copy constructor of a vector of 6-byte elements: clear {data, size, capacity}, then append the source range through
    0xddc8c. Adapted from the matched EBOOT twin src/eboot/vec6_copy_ctor_000dacc0.cpp (callee address substituted).
    The tag argument is read from a never-written stack slot (`lb a3,28(sp)`): matching idiom: a tag type

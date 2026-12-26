@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002665dc end=0x0026665c symbol=FUN_002665dc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the loop-bound member is declared `volatile int` (a non-volatile member or an untyped base makes MWCC hoist the bound address into v1 and re-read it through that pointer); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the loop-bound member is declared `volatile int` (a non-volatile member or an untyped base makes MWCC hoist the bound address into v1 and re-read it through that pointer); names and types await human review. */
 #include "hst/mover.h"
 
 /* Returns 1 when every track of the body, first..last, has reached its limit, else 0. */

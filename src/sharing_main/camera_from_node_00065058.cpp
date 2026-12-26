@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00065058 end=0x000651e8 symbol=FUN_00065058 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vec4 has a user default and memberwise copy constructor: the node matrix copy `Mat4 local = src->node->m;` is then
    emitted as 16 interleaved lwc1/swc1 $f0 pairs like retail (a POD Mat4 is a word-copy loop, a Mat4-only copy
    constructor batches each row). FUN_0000c018 is newlib tanf: the angle is converted to degrees, then tan(angle/2). */

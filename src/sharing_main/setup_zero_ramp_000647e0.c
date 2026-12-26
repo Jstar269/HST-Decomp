@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000647e0 end=0x000648d0 symbol=FUN_000647e0 lang=c99 */
 /* Clone of src/eboot/setup_zero_ramp_0006391c.c (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Continued the setup_transform reconstruction using the shared ramp layout. */
 #include "hst/ramp_obj.h"
 

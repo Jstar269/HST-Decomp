@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00262568 end=0x00262930 symbol=FUN_00262568 lang=c++ rodata=0x002dac30 data=0x003a56dc */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the draft of lane big5-20261225; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the draft of lane big5-20261225; exact match verified; names and types await human review. */
 #include "hst/exhibition_menu.h"
 
 #define DEG_TO_RAD 0.017453292f

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4578 end=0x001d4674 symbol=FUN_001d4578 lang=c++ */
 /* Clone of src/eboot/update_ents_001c6180.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: pointer-vector loop rewritten with the It<T>/Vec<T> idiom of clear_item_flags_00102194.cpp (const begin(), non-const end(), free operator!= as !(a == b)), the && test kept as a materialised int flag, typed views of the object; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: pointer-vector loop rewritten with the It<T>/Vec<T> idiom of clear_item_flags_00102194.cpp (const begin(), non-const end(), free operator!= as !(a == b)), the && test kept as a materialised int flag, typed views of the object; exact match verified; names and types await human review. */
 struct Ent {
   virtual void v0();
   virtual void v1();

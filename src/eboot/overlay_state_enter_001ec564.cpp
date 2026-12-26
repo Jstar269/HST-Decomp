@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ec564 end=0x001ec9f8 symbol=FUN_001ec564 lang=c++ rodata=0x002c8d68 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/overlay_parts.h"
 
 #pragma inline_depth(8)

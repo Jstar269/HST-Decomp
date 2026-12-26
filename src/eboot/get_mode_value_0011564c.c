@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011564c end=0x001156ac symbol=FUN_0011564c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj_0011564c {
     char pad_00[0x68];

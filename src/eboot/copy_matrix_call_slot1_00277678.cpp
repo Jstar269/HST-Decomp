@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00277678 end=0x00277834 symbol=FUN_00277678 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: one virtual class for all thirteen slot-1 calls, the 64-byte copy as a whole-struct assignment of a Mat4 of four Vec4 rows (Vec4 with a user constructor), the null-checked +0x30 destination as `p = (Mat4 *)o->f484; if (o->f484 != 0) p = (Mat4 *)((char *)p + 0x30);`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: one virtual class for all thirteen slot-1 calls, the 64-byte copy as a whole-struct assignment of a Mat4 of four Vec4 rows (Vec4 with a user constructor), the null-checked +0x30 destination as `p = (Mat4 *)o->f484; if (o->f484 != 0) p = (Mat4 *)((char *)p + 0x30);`; exact match verified; names and types await human review. */
 struct V4_00277678 {
   float x, y, z, w;
   V4_00277678() {}

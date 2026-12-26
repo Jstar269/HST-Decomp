@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a796c end=0x002a79fc symbol=FUN_002a796c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py) corrected by hand: struct offsets +0x1668/+0x166c/+0x1670 on the receiver, signed global compare, and the global address computed before the two zero stores; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py) corrected by an AI agent: struct offsets +0x1668/+0x166c/+0x1670 on the receiver, signed global compare, and the global address computed before the two zero stores; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/mode_panel_obj.h"
 

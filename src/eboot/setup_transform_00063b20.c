@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00063b20 end=0x00063c14 symbol=FUN_00063b20 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
   The object pointer is a type-converted local (`RampObj *self = (RampObj *)selfAddr;`), which defers its
   callee-saved copy to after the parameter copies; with the parameters declared int,int,float (EABI gives the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011d678 end=0x0011d7f8 symbol=FUN_0011d678 lang=c++ helpers=FUN_00110f4c@0x00110f4c-0x00110f78 */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from an earlier draft (lane agy1224p1, after src/eboot/gauge_place_0011343c.cpp), with the sprite check in the accessor; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from an earlier draft (lane agy1224p1, after src/eboot/gauge_place_0011343c.cpp), with the sprite check in the accessor; exact match verified; names and types await human review. */
 /* Debug form of src/eboot/gauge_place_0011343c.cpp: places a gauge, draws its bar at x, y with at least the smallest
    width, moves its end sprite and starts the fill. */
 #pragma inline_depth(8)

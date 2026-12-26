@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f864 end=0x0004f984 symbol=FUN_0004f864 lang=c99 rodata=0x002cc200 helpers=FUN_0004efe0@0x0004efe0-0x0004f00c */
 /* Clone of src/eboot/log_code_name_0004f010.c (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; same-file static log stub FUN_0004efe0 placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; same-file static log stub FUN_0004efe0 placed by helpers=; exact match verified; names and types await human review. */
 extern char DAT_00376548[];
 extern char DAT_00376554[];
 extern char DAT_00376560[];

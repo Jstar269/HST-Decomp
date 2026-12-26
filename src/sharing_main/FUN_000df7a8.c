@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000df7a8 end=0x000df814 symbol=FUN_000df7a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/rule_obj.h"
 

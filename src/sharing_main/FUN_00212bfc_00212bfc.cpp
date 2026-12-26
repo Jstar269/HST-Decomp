@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00212bfc end=0x00212c68 symbol=FUN_00212bfc lang=c++ */
 /* Clone of src/eboot/FUN_00204394_00204394.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: used a typed C++ virtual method call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: used a typed C++ virtual method call; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

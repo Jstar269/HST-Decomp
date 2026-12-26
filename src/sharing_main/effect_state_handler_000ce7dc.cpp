@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ce7dc end=0x000cf1d8 symbol=FUN_000ce7dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct V { virtual ~V(); };          /* objects owned through a virtual deleting destructor (slot 0) */
 struct Eff { char _00[0xd0]; int md0; };
 

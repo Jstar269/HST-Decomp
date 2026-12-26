@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a5694 end=0x002a5918 symbol=FUN_002a5694 lang=c++ */
 /* Clone of src/eboot/vec_append_n_00294088.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 10-byte elements (five shorts): append n copies of x, written from the 20-byte sibling
    src/eboot/vec_append_n_00166244.cpp with the element type and callees substituted. max_size 0x19999999
    = 0xffffffff/10, thirds at 0x08888888/0x11111110, +3/5 then +1/2. The element is plain POD: the

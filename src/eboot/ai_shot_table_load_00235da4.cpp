@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00235da4 end=0x00235fe0 symbol=FUN_00235da4 lang=c++ data=0x002f5198 */
 /* LoadAiShotTable: data/common/parameter/AI_Shot.csv; see docs/DATA-TABLES.md Data: its string literals (7 strings, 0x002f5198-0x002f5212) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag fm7 near miss, wip/ai_shot_table_load_00235da4.cpp) corrected by hand: string symbols renamed to DAT_ names; count incremented through an int & local (gives the hoisted addiu a3,a0,4); ctx address taken through a pointer reference (matching idiom: `Loader *lp0 = &ctx; Loader *&lp = lp0;` keeps lp live in s0 so the bufB address is s0+32); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm7 near miss, wip/ai_shot_table_load_00235da4.cpp) corrected by an AI agent: string symbols renamed to DAT_ names; count incremented through an int & local (gives the hoisted addiu a3,a0,4); ctx address taken through a pointer reference (matching idiom: `Loader *lp0 = &ctx; Loader *&lp = lp0;` keeps lp live in s0 so the bufB address is s0+32); readability pass; exact match verified; names and types await human review. */
 
 extern "C" char DAT_002f4a64;
 extern "C" char DAT_003070bc;

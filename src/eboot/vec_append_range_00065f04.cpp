@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065f04 end=0x00065fa0 symbol=FUN_00065f04 lang=c++ */
 /* Clone of src/sharing_main/vec_append_range_00067358.cpp (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 struct False_00065f04 {};
 struct Elem_00065f04 { int w[3]; };

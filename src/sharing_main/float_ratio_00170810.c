@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170810 end=0x00170860 symbol=FUN_00170810 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed the object as a struct, the callee takes the second argument (a1 passes through untouched), named the doubled delta in its own local; matching idiom: with the delta inline in the expression add.s has swapped operands; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed the object as a struct, the callee takes the second argument (a1 passes through untouched), named the doubled delta in its own local; matching idiom: with the delta inline in the expression add.s has swapped operands; exact match verified; names and types await human review. */
 typedef struct Obj {
   char pad_00[0x44];
   float f44;

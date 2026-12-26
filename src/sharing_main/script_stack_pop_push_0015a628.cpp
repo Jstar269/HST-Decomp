@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015a628 end=0x0015a760 symbol=FUN_0015a628 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac */
 /* Clone of src/eboot/script_stack_pop_push_0014e698.cpp (hstclone.py tag a0db26h2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (near miss wip/script_stack_pop_push_0015a628.cpp, completed with its same-file static helper FUN_00157280 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss, completed with its same-file static helper FUN_00157280 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 struct Node { Node *prev; Node *next; int value; };
 struct List { int size_; Node *head_; };
 struct Obj { char pad[0x18]; List list; };

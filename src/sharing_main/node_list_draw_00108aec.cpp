@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108aec end=0x00108cec symbol=FUN_00108aec lang=c++ data=0x0037f99c */
-/* Hand-written reconstruction: port of node_list_draw_001031e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of node_list_draw_001031e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the nodes of a list in either direction, between the list's own begin and end calls. */
 class Node {
 public:

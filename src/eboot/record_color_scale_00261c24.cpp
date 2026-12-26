@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261c24 end=0x00261d70 symbol=FUN_00261c24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Index into a table of 0xf0-byte records: resets three sub-object colours to 0x80606060, then scales the packed RGB at +0x18 by 0.75 and re-packs it with the 0x80000000 tag. */
 
 extern "C" void FUN_000ffc70(void *p, unsigned arg);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00094690 end=0x000947d4 symbol=FUN_00094690 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
 /* Gives the yaw, pitch and roll of a view from its forward and up vectors. turned_x and turned_z are not used: the
    original calls the trigonometric functions for them and drops the results. */
 struct Vec4 {

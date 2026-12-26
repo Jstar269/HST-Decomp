@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00277f50 end=0x00278b54 symbol=FUN_00277f50 lang=c++ helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Hand-written reconstruction: port of gallery_update_00266fd4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved, as 0x002793d0 of the same retail file does there. */
+/* Reconstruction by an AI agent: port of gallery_update_00266fd4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved, as 0x002793d0 of the same retail file does there. */
 #include "hst/gallery.h"
 #include "hst/ground_dim.h"
 #include "hst/mode_screen.h"

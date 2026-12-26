@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00293b84 end=0x002946e0 symbol=FUN_00293b84 lang=c++ */
-/* Hand-written reconstruction: port of room_seat_players_00282664.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of room_seat_players_00282664.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/room_record.h"
 
 typedef unsigned char u8;

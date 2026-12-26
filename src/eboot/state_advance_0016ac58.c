@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016ac58 end=0x0016adf8 symbol=FUN_0016ac58 lang=c99 */
-/* Hand-written reconstruction from the disassembly (struct with 2-float/2-short/2-uchar sub-structs assigned whole, scalar fields copied one by one, then position += velocity * dt); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; struct with 2-float/2-short/2-uchar sub-structs assigned whole, scalar fields copied one by one, then position += velocity * dt); exact match verified; names and types await human review. */
 typedef struct P2 { float x, y; } P2;
 typedef struct H2 { short a, b; } H2;
 typedef struct B2 { unsigned char a, b; } B2;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e520 end=0x0021e90c symbol=FUN_0021e520 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane w4f1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane w4f1); exact match verified; names and types await human review. */
 /* One frame of the pop-up of a reward row: its first two sprites grow from the row's rectangle by a curve, the third one
    grows and fades out; after 12 frames the row's item and labels are shown. */
 struct Sprite {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a7684 end=0x001a8658 symbol=FUN_001a7684 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame step of a three-item choice: the chosen item grows and pulses in brightness while the two others shrink;
    after the confirmation only the chosen one flashes, and at last all three disappear. Debug-build twin of
    src/eboot/menu_choice_pulse_0019ab60.cpp: the sprite.h assertion is kept here, and the logo of the trial version

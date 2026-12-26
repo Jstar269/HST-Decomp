@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026fcec end=0x0027028c symbol=FUN_0026fcec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem {
     unsigned char f0, selected, applied, flags;
     int unk4, id, unkc, unk10, kind, group, rest[5];

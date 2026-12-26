@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002314f8 end=0x0023160c symbol=FUN_002314f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Steps 16 fading records (0x30 bytes from +0x20): count up, move by vel, fade alpha in over 15 frames and out after 30; after 45 the record is cleared and FUN_00231034(self, 1) is called. Records are indexed directly (an element-pointer local adds an addiu base register). */
 struct Rec {
     unsigned char active;

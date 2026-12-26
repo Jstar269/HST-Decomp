@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021c298 end=0x0021c3c8 symbol=FUN_0021c298 lang=c++ */
 /* Clone of src/eboot/scaled_max_sum_0020d6fc.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Self { char pad[0x8a5]; unsigned char flag; };
 struct Cfg { char pad[0x45]; unsigned char f45; };
 struct A { char pad[0x1c]; float f1c; char pad2[0x38]; float f58; float f5c; };

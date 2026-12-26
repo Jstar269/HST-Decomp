@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b1384 end=0x000b1470 symbol=FUN_000b1384 lang=c99 */
 /* Clone of src/eboot/pack_dst_flags_000ae5a0.c (hstclone.py tag s10181937g6r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Src {
     char pad0[0x41c];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f3b8 end=0x0008f568 symbol=FUN_0008f3b8 lang=c++ */
-/* Hand-written reconstruction: port of push_item_pair_0008dba8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of push_item_pair_0008dba8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct Vec4 {
   float x, y, z, w;

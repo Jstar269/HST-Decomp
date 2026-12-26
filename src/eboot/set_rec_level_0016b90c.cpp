@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b90c end=0x0016b998 symbol=FUN_0016b90c lang=c++ */
-/* Hand-written reconstruction from the disassembly (from the ds4 near miss, now with an inline Clamp(const&) and a hoisted base local); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the ds4 near miss, now with an inline Clamp(const&) and a hoisted base local); exact match verified; names and types await human review. */
 struct Rec {
   unsigned char pad00[1];
   unsigned char level;        /* 0x01 */

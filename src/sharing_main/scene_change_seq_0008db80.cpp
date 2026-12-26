@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008db80 end=0x0008e25c symbol=FUN_0008db80 lang=c++ rodata=0x002ce87c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Debug-build twin of src/eboot/scene_change_seq_0008c434.cpp: same source plus the Menu.cpp ASSERT(0) (line 1232)
    after the error print; the three FUN_001cf798 call sites are two distinct constructors here (one object is
    0x50 bytes instead of 0x40). */

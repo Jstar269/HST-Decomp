@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd8dc end=0x001cd970 symbol=FUN_001cd8dc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the function takes a trailing empty by-value tag parameter that Ghidra omits (it adds 16 bytes of frame); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the function takes a trailing empty by-value tag parameter that Ghidra omits (it adds 16 bytes of frame); readability pass; exact match verified; names and types await human review. */
 struct False {};
 extern "C" void *FUN_000111c0(void *, const void *, unsigned int);
 

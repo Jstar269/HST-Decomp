@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b5088 end=0x000b524c symbol=FUN_000b5088 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 void FUN_000043b4(void);

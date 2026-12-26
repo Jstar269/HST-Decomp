@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f67b4 end=0x000f6a70 symbol=FUN_000f67b4 lang=c++ */
-/* Hand-written reconstruction: port of pane_offsets_ease_000f10ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pane_offsets_ease_000f10ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* The three items of the pane ease to their places: shown with alpha 1, hidden with alpha 0. */
 enum { ITEM_COUNT = 3 };
 

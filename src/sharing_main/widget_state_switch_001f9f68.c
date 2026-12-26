@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f9f68 end=0x001fa060 symbol=FUN_001f9f68 lang=c99 */
 /* Clone of src/eboot/widget_state_switch_001ebc5c.c (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct { unsigned char pad0[0x24]; int a; int b; } Widget;
 typedef struct {
     unsigned char pad0[0x5c];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fd828 end=0x001fdc28 symbol=FUN_001fd828 lang=c++ */
-/* Hand-written reconstruction: port of result_scene_step_001ef424.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_scene_step_001ef424.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum {
     MODE_5 = 5,
     NO_SOUND = -1,

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00109ca8 end=0x00109d30 symbol=FUN_00109ca8 lang=c++ */
 /* Clone of src/sharing_main/upper_bound_by_key_0010fa68.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* upper_bound over a range of object pointers ordered by the float at +0x20 (largest first, comparator functor
    `Greater`); the result iterator is returned through the hidden pointer in a0 and the empty comparator is passed by
    value (retail's 32-byte frame). Matching idiom: Distance() takes its first iterator as the plain-struct

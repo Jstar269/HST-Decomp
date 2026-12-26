@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011d7e4 end=0x0011d864 symbol=FUN_0011d7e4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque {cap, size, start, data} of pointers: clear(). When a buffer exists, destroy the
    wrapped part [data, data + (start + size - cap)) and then [data + start, data + min(start + size, cap)); the
    per-element destroy is a trivial pseudo-destructor, so only the empty pointer walks remain. The first range

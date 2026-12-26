@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002256b8 end=0x0022589c symbol=FUN_002256b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* While the global mode is 0x20 or 2: let FUN_0021ae88 handle the holder at +0x28 unless its state is 11, then (flag DAT_002eff8c) run virtual slot 3 of the child objects, with state 11 / state 0 specific work first, and finally FUN_000f6c48 on +0x30 when DAT_002eff8d is set. The calls through `lw t9,0(a0); lw t9,20(t9)` are C++ virtual calls (slot 3; slot 2 for the main object). */
 struct VObj {
     virtual void v0();

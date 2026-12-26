@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002915fc end=0x002918a8 symbol=FUN_002915fc lang=c++ */
-/* Hand-written reconstruction: port of pair_pick_00280188.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pair_pick_00280188.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct False_2915fc {};
 struct Tag_2915fc {};

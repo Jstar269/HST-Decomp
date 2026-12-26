@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017cc80 end=0x0017cdfc symbol=FUN_0017cc80 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) of the debug version of src/eboot/step_choice_index_00170a08.cpp; MATCH-PENDING matching idiom: current is a long only so that it gets its own register beside index; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) of the debug version of src/eboot/step_choice_index_00170a08.cpp; MATCH-PENDING matching idiom: current is a long only so that it gets its own register beside index; exact match verified; names and types await human review. */
 
 struct Player;
 

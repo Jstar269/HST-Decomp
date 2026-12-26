@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a0140 end=0x002a0370 symbol=FUN_002a0140 lang=c++ */
-/* Hand-written reconstruction: port of writer_thread_002af484.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of writer_thread_002af484.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct WriterJob {
     char pad_00[8];
     char *data;

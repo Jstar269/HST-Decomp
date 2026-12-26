@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ff5f0 end=0x001ff668 symbol=FUN_001ff5f0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: used a switch over the mode values to retain the retail reversed test order and branch delay stores; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: used a switch over the mode values to retain the retail reversed test order and branch delay stores; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern u32 DAT_0034a0fc; /* current mode, 1..4 */
 

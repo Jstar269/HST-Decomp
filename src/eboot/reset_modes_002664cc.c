@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002664cc end=0x002665dc symbol=FUN_002664cc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mover.h"
 
 extern void FUN_00057b58(void *p, int a1, int a2, float f);

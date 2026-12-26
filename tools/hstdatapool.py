@@ -225,7 +225,7 @@ def rewrite(text: str, literals: dict[str, bytes], data_addr: int, note: str) ->
     head = HEADER_RX.search(text)
     if not head or head.start() != 0:
         return None, "no HSTMATCH header on line 1"
-    if re.search(r"\b(?:data|rodata|sdata|helpers)=", head.group(0)):
+    if re.search(r"\b(?:data|rodata|sdata|vtables|helpers)=", head.group(0)):
         return None, "the header already places data or has helpers="
     body_nc = strip_comments(text[head.end():])
     if '"' in re.sub(r"^[ \t]*#[^\n]*", "", body_nc, flags=re.M).replace('extern "C"', ""):
@@ -449,7 +449,7 @@ def rewrite_tables(text: str, tables: list[tuple[str, list[bytes]]], data_addr: 
     head = HEADER_RX.search(text)
     if not head or head.start() != 0:
         return None, "no HSTMATCH header on line 1"
-    if re.search(r"\b(?:data|rodata|sdata|helpers)=", head.group(0)):
+    if re.search(r"\b(?:data|rodata|sdata|vtables|helpers)=", head.group(0)):
         return None, "the header already places data or has helpers="
     body_nc = strip_comments(text[head.end():])
     if '"' in re.sub(r"^[ \t]*#[^\n]*", "", body_nc, flags=re.M).replace('extern "C"', ""):

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee44c end=0x000ee510 symbol=FUN_000ee44c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag exp-gen3, variant v8) corrected by hand: the hoisted index temporary inlined and the array base written first; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag exp-gen3, variant v8) corrected by an AI agent: the hoisted index temporary inlined and the array base written first; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Centre point of a rectangle, stored twice. */

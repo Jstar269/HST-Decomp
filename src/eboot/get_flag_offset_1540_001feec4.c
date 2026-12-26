@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001feec4 end=0x001fef04 symbol=FUN_001feec4 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_001feec4.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 enum {
     OFFSET_FLAG_SET = 0x1ef8,   /* offset used when the flag is set */
     OFFSET_FLAG_CLEAR = 0x1aa0  /* offset used when the flag is clear */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00060f84 end=0x00061070 symbol=FUN_00060f84 lang=c++ */
 /* Clone of src/eboot/fun_00060138.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: switched to MWCC C++ (removed cc=gcc171-Os), added #pragma opt_strength_reduction off for the indexed loop, and restored inline member destructor null check; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: switched to MWCC C++ (removed cc=gcc171-Os), added #pragma opt_strength_reduction off for the indexed loop, and restored inline member destructor null check; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b033c;

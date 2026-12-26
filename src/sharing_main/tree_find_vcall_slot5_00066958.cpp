@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066958 end=0x00066a84 symbol=FUN_00066958 lang=c++ */
-/* Hand-written reconstruction: port of tree_find_vcall_slot5_0006569c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tree_find_vcall_slot5_0006569c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Obj { virtual void vfn0(); virtual void vfn1(); virtual void vfn2(); virtual int vfn3(); };
 
 struct CsvNode {

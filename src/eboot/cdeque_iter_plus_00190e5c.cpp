@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00190e5c end=0x00190ed0 symbol=FUN_00190e5c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Out-of-line cdeque (circular buffer) iterator operator+(n) for the block map of the 4-byte-element deque
    (0x191840 inlines the same code): copy, wrap the index into [0, cap) and return by value. Iterator is
    {ptr, buffer begin, logical first, buffer end}. Names provisional. */

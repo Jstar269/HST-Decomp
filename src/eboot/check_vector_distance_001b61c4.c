@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b61c4 end=0x001b62fc symbol=FUN_001b61c4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Distance check with a random trigger: the global vector DAT_00338760 (its w component at +0xc is
    DAT_0033876c) is only used when that component is above zero, the vector difference against the
    target of FUN_00093838 is taken in the x/z plane and compared with the squared radius

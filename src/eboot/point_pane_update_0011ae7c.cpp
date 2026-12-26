@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011ae7c end=0x0011b3d0 symbol=FUN_0011ae7c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the point pane: for both sides the sign or bonus layer that belongs to the queued entry, the point text and the digits of its value, then updates the pane. */
 #include "hst/tick_obj.h"
 #include "hst/inp_panes.h"

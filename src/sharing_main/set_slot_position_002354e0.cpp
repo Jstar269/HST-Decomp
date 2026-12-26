@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002354e0 end=0x002355a4 symbol=FUN_002354e0 lang=c++ */
 /* Clone of src/eboot/set_slot_position_00225f6c.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed Mgr/Node views as C++, the four float offsets are extern const (that is what hoists their loads above the member stores), and the tail is std::max-style const& max(count, idx + 1) (stack temp at sp+28); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed Mgr/Node views as C++, the four float offsets are extern const (that is what hoists their loads above the member stores), and the tail is std::max-style const& max(count, idx + 1) (stack temp at sp+28); exact match verified; names and types await human review. */
 struct Node { char pad[0x60]; float f60; float f64; };
 struct Mgr {
   char pad[0x5c];

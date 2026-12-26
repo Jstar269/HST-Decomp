@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d340 end=0x0021d3c0 symbol=FUN_0021d340 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5/v17) corrected by hand: declared the loop index before the cursor and materialized the lookup offset before adding the base; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5/v17) corrected by an AI agent: declared the loop index before the cursor and materialized the lookup offset before adding the base; readability pass; exact match verified; names and types await human review. */
 #include "hst/parts_pane.h"
 
 /* Virtual view of a PartsLayer: slot 1 takes an int (called with 1 for every layer, then 0 for the selected one). */

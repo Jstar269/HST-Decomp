@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00273284 end=0x00276bcc symbol=FUN_00273284 lang=c++ data=0x002fe4a0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop's pages of heads, bodies and accessories: scrolls the list, moves the cursor, shows the chosen
    article on the character and turns it, and asks whether it is to be bought. */
 #include "hst/shop_page.h"

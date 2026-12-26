@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016c5e4 end=0x0016c804 symbol=FUN_0016c5e4 lang=c++ */
 /* Clone of src/eboot/FUN_00160058.cpp (hstclone.py tag s10172123g5r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: C++ Node hierarchy traversal, virtual GetTransform, animation track blending; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: C++ Node hierarchy traversal, virtual GetTransform, animation track blending; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

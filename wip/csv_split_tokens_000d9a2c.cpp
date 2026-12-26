@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9a2c end=0x000d9b1c symbol=FUN_000d9a2c lang=c++ */
-/* Hand-written reconstruction attempt (near miss; exact match not yet verified). */
+/* Reconstruction by an AI agent attempt (near miss; exact match not yet verified). */
 extern "C" char DAT_002d6acc[];
 
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287de4 end=0x00287ff0 symbol=FUN_00287de4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the byte member of Compare, which nothing sets, and MotionPos, a second pointer class for the added motion; both only give the original stack slots. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the byte member of Compare, which nothing sets, and MotionPos, a second pointer class for the added motion; both only give the original stack slots. */
 /* Selects a range of an actor's motions. The motions of the key are collected in a sorted vector; the range runs from
    the current one to the wanted one (last when negative). Without a current motion the actor's own one is added and
    merged into its place. With a delay the request is queued as command 0x2f instead. */

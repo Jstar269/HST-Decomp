@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b8cfc end=0x002b910c symbol=FUN_002b8cfc lang=c++ bss=0x003f4808 */
-/* Hand-written reconstruction: port of menu_players_reset_002a9540.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_players_reset_002a9540.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

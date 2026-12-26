@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023fe08 end=0x0023ff88 symbol=FUN_0023fe08 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane pilot-hst8-sonnet, claude-sonnet-5-5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane pilot-hst8-sonnet, claude-sonnet-5-5); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201dc8 end=0x0020212c symbol=FUN_00201dc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly and the Ghidra pseudocode; the identity matrix is copied one float at a time from DAT_002bc410 into each of the three local matrices (fresh lui per element), rotated in place and then given its translation row; the e != 0 block is written first so MWCC places it first; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode; the identity matrix is copied one float at a time from DAT_002bc410 into each of the three local matrices (fresh lui per element), rotated in place and then given its translation row; the e != 0 block is written first so MWCC places it first; exact match verified; names and types await human review. */
 struct Mat {
     float m[16];
 };

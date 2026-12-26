@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018b944 end=0x0018b9e0 symbol=FUN_0018b944 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/render_target.h"
 
 extern "C" void FUN_0001f06c(void *p);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010fb78 end=0x0010fe18 symbol=FUN_0010fb78 lang=c++ */
-/* Hand-written reconstruction: port of rotate_adaptive_00109db8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of rotate_adaptive_00109db8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: swaps two neighbouring ranges of item pointers, through a buffer when the shorter one fits into it; returns the new middle. */
 #pragma inline_depth(8)

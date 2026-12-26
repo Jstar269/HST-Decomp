@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0013293c end=0x00133da0 symbol=FUN_0013293c lang=c++ data=0x002db2f4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads a court: its row of court.csv, the light, the ground with its collision, the gallery, the gimmicks, the objects,
    the lens flare and the umpire. The advertising court (DAT_003386b8) has files of its own and no gallery or gimmicks. */
 #include "hst/court_setup.h"

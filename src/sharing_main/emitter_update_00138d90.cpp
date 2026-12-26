@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00138d90 end=0x00139064 symbol=FUN_00138d90 lang=c++ */
 /* Clone of src/eboot/emitter_update_0012d890.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

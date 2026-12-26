@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002104c4 end=0x00210598 symbol=FUN_002104c4 lang=c99 */
 /* Clone of src/eboot/sound_channel_reset_00201cf4.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: corrected parameter types and orders for FUN_000953a8 and FUN_00095714; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: corrected parameter types and orders for FUN_000953a8 and FUN_00095714; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025322c end=0x0025336c symbol=FUN_0025322c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Builds a 4x4 orthonormal frame into out from direction b: row2 = normalize(cross(b[1], b[0])),
    row0 = normalize(cross(kVec, row2)), row1 = cross(row2, row0), row3 = b[0]. Each axis' w is cleared
    before the cross that consumes it; mwcc sinks those clears into the call's delay slot. */

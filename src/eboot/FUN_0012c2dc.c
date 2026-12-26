@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012c2dc end=0x0012c364 symbol=FUN_0012c2dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/avatar_route.h"
 

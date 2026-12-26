@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002200d4 end=0x002201d4 symbol=FUN_002200d4 lang=c99 data=0x002f0b54 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f0b54-0x002f0b7c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f0b54-0x002f0b7c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern void FUN_00102e38(void *self);
 extern void FUN_00104118(void *self, const char *name, int flag);
 extern void FUN_00103540(void *self, float value);

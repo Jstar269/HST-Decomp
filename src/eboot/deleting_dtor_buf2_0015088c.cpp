@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015088c end=0x00150924 symbol=FUN_0015088c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Object with a vtable and two heap buffers released by its destructor. */
 struct BufHolder {
     void *vptr;

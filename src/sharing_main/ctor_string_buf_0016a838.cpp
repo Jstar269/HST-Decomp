@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016a838 end=0x0016a8c8 symbol=FUN_0016a838 lang=c++ */
 /* Clone of src/eboot/ctor_string_buf_0015e2ac.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Alloc {};
 struct Self_0016a838 {
     int vptr;

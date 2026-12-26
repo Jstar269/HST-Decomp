@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019c3b8 end=0x0019ca3c symbol=FUN_0019c3b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the title screen: clears the match state but keeps the last chosen course, loads the title archive of
    the language, creates the save menu once and the title resource (textures, menu, install and save screens, camera),
    chooses its first state and loads the logo model. */

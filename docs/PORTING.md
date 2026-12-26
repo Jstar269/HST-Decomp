@@ -75,30 +75,36 @@ The full measurement runs `python tools/hstport.py --parallel 4 --host-clang "C:
 
 <!-- hstport:begin measurement -->
 
-The last full run, on 2026-10-25, analyzed and measured all 12,921 sources for all five targets and took 1,064.557 seconds (17 minutes 44.557 seconds), including 238.990 seconds (3 minutes 58.990 seconds) for the AST numeric-address scan. The detector reported 10,250 findings across 2,675 published sources.
+The last full run, on 2026-12-26, analyzed and measured all 19,222 sources for all five targets and took 2,068.910 seconds (34 minutes 28.910 seconds), including 301.270 seconds (5 minutes 1.270 seconds) for the AST numeric-address scan. The detector reported 39 findings across 21 published sources.
 
 | View | Sources | Compile all 5 | Code bytes | Compiling bytes | Byte progress |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public | 11,571 | 7,076 | 5,689,628 | 993,972 | 17.470% |
-| Private | 12,921 | 7,573 | 5,763,080 | 1,035,700 | 17.971% |
+| Public | 15,968 | 11,967 | 5,391,232 | 2,834,376 | 52.574% |
+| Private | 19,222 | 13,902 | 5,763,080 | 3,113,148 | 54.019% |
 
 Per-target source counts are shown as `ok / fail`:
 
 | Target | Public | Private |
 | --- | ---: | ---: |
-| `x86_64-pc-windows-msvc` | 7,078 / 4,493 | 7,575 / 5,346 |
-| `i686-pc-windows-msvc` | 8,217 / 3,354 | 8,791 / 4,130 |
-| `aarch64-linux-android24` | 7,129 / 4,442 | 7,626 / 5,295 |
-| `armv7a-linux-androideabi24` | 8,213 / 3,358 | 8,787 / 4,134 |
-| `x86_64-linux-android24` | 7,129 / 4,442 | 7,626 / 5,295 |
+| `x86_64-pc-windows-msvc` | 11,971 / 3,997 | 13,906 / 5,316 |
+| `i686-pc-windows-msvc` | 14,418 / 1,550 | 17,345 / 1,877 |
+| `aarch64-linux-android24` | 12,145 / 3,823 | 14,082 / 5,140 |
+| `armv7a-linux-androideabi24` | 14,412 / 1,556 | 17,339 / 1,883 |
+| `x86_64-linux-android24` | 12,145 / 3,823 | 14,082 / 5,140 |
 
 <!-- hstport:end -->
+
+These figures can't be compared directly with those of 25 October 2026 (17.470 % public). Most of the rise comes from new
+matches: 4,410 public sources are new since then, and the 2,978 of them that compile for all five targets have 1,653,200 of the
+1,840,404 additional bytes. The numeric-address detector was also corrected on 26 October, because it had counted structure
+offsets as addresses; how much of the rise that explains wasn't measured. The whole is smaller too, 5,391,232 bytes after
+5,689,628, because matched sources that are held back are taken out of it, and the Windows compiler is newer.
 
 The run used LLVM for the Windows targets and Android NDK r30 for Android:
 
 | Targets | Compiler path | Version |
 | --- | --- | --- |
-| Windows x64 and x86 | `C:\Program Files\LLVM\bin\clang.exe` | `clang version 23.1.4 (https://github.com/llvm/llvm-project 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)` |
+| Windows x64 and x86 | `C:\Program Files\LLVM\bin\clang.exe` | `clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)` |
 | Android arm64, armv7, and x64 | `<ndk>\30.0.16248370\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe` | `Android (16134705, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)` |
 
 The first-failure census counts each failing source once, at its first failing target. The complete sanitized reports in
@@ -109,30 +115,30 @@ Public census top ten:
 
 | Census key | Sources | Portable remediation that preserves the PSP match |
 | --- | ---: | --- |
-| `numeric-address` | 2,451 | Replace the literal with a symbol from `symbols/<module>.txt`; the PSP build links that symbol at its recorded address and host builds receive a relocatable reference. |
-| `-Werror,-Wpointer-to-int-cast` | 727 | Convert host pointers through `uintptr_t` and keep explicitly 32-bit PSP address fields at the PSP boundary. |
-| `mwcc-pragma` | 449 | Keep the optimization directive in the MWCC PSP build profile or behind an MWCC-only guard. |
-| `-Werror,-Wreturn-type-c-linkage` | 103 | Use a C-compatible host adapter at the C-linkage boundary while leaving the PSP C++ path intact. |
-| `operator-arity` | 100 | Add a host-only standards-compliant overload adapter that delegates to the existing PSP implementation. |
-| `-Werror,-Wint-to-pointer-cast` | 90 | Use `uintptr_t` for runtime integer-to-pointer conversions; name fixed addresses through their module symbols. |
-| `duplicate-definition` | 82 | Consolidate duplicate host declarations and retain target-specific PSP definitions behind the existing compiler branch. |
-| `-Werror,-Wshorten-64-to-32` | 46 | Make narrowing explicit at the PSP 32-bit address boundary and keep full-width host pointer values. |
-| `-Werror,-Wint-to-void-pointer-cast` | 12 | Use `uintptr_t` for runtime conversions and the module symbol for fixed addresses. |
-| `-Werror,-Wvoid-pointer-to-int-cast` | 6 | Convert host pointers through `uintptr_t` and narrow only in an explicit PSP address adapter. |
+| `-Werror,-Wint-to-pointer-cast` | 1,269 | Use `uintptr_t` for runtime integer-to-pointer conversions; name fixed addresses through their module symbols. |
+| `mwcc-pragma` | 1,163 | Keep the optimization directive in the MWCC PSP build profile or behind an MWCC-only guard. |
+| `-Werror,-Wpointer-to-int-cast` | 566 | Convert host pointers through `uintptr_t` and keep explicitly 32-bit PSP address fields at the PSP boundary. |
+| `duplicate-definition` | 240 | Consolidate duplicate host declarations and retain target-specific PSP definitions behind the existing compiler branch. |
+| `operator-arity` | 212 | Add a host-only standards-compliant overload adapter that delegates to the existing PSP implementation. |
+| `-Werror,-Wreturn-type-c-linkage` | 210 | Use a C-compatible host adapter at the C-linkage boundary while leaving the PSP C++ path intact. |
+| `-Werror,-Wshorten-64-to-32` | 114 | Make narrowing explicit at the PSP 32-bit address boundary and keep full-width host pointer values. |
+| `compiler-error` | 87 | Errors without a class of their own. The ones looked at declare `(...)` with no named parameter in C: declare the real parameters. |
+| `-Werror,-Wint-to-void-pointer-cast` | 50 | Use `uintptr_t` for runtime conversions and the module symbol for fixed addresses. |
+| `-Werror,-Wvoid-pointer-to-int-cast` | 35 | Convert host pointers through `uintptr_t` and narrow only in an explicit PSP address adapter. |
 
 Private census top ten:
 
 | Census key | Sources | Portable remediation that preserves the PSP match |
 | --- | ---: | --- |
-| `numeric-address` | 3,178 | Replace the literal with a symbol from `symbols/<module>.txt`; the PSP build links that symbol at its recorded address and host builds receive a relocatable reference. |
-| `-Werror,-Wpointer-to-int-cast` | 794 | Convert host pointers through `uintptr_t` and keep explicitly 32-bit PSP address fields at the PSP boundary. |
-| `mwcc-pragma` | 449 | Keep the optimization directive in the MWCC PSP build profile or behind an MWCC-only guard. |
-| `-Werror,-Wreturn-type-c-linkage` | 103 | Use a C-compatible host adapter at the C-linkage boundary while leaving the PSP C++ path intact. |
-| `operator-arity` | 100 | Add a host-only standards-compliant overload adapter that delegates to the existing PSP implementation. |
-| `-Werror,-Wint-to-pointer-cast` | 98 | Use `uintptr_t` for runtime integer-to-pointer conversions; name fixed addresses through their module symbols. |
-| `duplicate-definition` | 82 | Consolidate duplicate host declarations and retain target-specific PSP definitions behind the existing compiler branch. |
-| `-Werror,-Wshorten-64-to-32` | 46 | Make narrowing explicit at the PSP 32-bit address boundary and keep full-width host pointer values. |
-| `-Wint-conversion` | 44 | Make integer and pointer types explicit at the host API boundary while preserving PSP declarations in the PSP build. |
-| `-Werror,-Wint-to-void-pointer-cast` | 12 | Use `uintptr_t` for runtime conversions and the module symbol for fixed addresses. |
+| `-Werror,-Wint-to-pointer-cast` | 2,095 | Use `uintptr_t` for runtime integer-to-pointer conversions; name fixed addresses through their module symbols. |
+| `mwcc-pragma` | 1,163 | Keep the optimization directive in the MWCC PSP build profile or behind an MWCC-only guard. |
+| `-Werror,-Wpointer-to-int-cast` | 680 | Convert host pointers through `uintptr_t` and keep explicitly 32-bit PSP address fields at the PSP boundary. |
+| `duplicate-definition` | 242 | Consolidate duplicate host declarations and retain target-specific PSP definitions behind the existing compiler branch. |
+| `mips-inline-asm` | 238 | Give the function a plain C body for host builds; the assembly stays for the PSP build. None of the sources counted here is public. |
+| `operator-arity` | 212 | Add a host-only standards-compliant overload adapter that delegates to the existing PSP implementation. |
+| `-Werror,-Wreturn-type-c-linkage` | 210 | Use a C-compatible host adapter at the C-linkage boundary while leaving the PSP C++ path intact. |
+| `-Werror,-Wshorten-64-to-32` | 128 | Make narrowing explicit at the PSP 32-bit address boundary and keep full-width host pointer values. |
+| `compiler-error` | 87 | Errors without a class of their own. The ones looked at declare `(...)` with no named parameter in C: declare the real parameters. |
+| `-Werror,-Wvoid-pointer-to-int-cast` | 73 | Convert host pointers through `uintptr_t` and narrow only in an explicit PSP address adapter. |
 
 The reports are ignored local artifacts and are not part of repository history.

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001720e4 end=0x00172314 symbol=vec_append_n_001720e4 lang=c++ */
 /* Clone of src/eboot/vec_append_n_00165f20.cpp (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Container append of n copies of a 2-byte element through a local split buffer with inlined fill loop and memmove. */
 #pragma inline_depth(8)
 

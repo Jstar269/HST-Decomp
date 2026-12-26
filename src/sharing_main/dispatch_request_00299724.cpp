@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299724 end=0x0029993c symbol=FUN_00299724 lang=c++ */
 /* Clone of src/eboot/dispatch_request_00287ff0.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned int uint;
 

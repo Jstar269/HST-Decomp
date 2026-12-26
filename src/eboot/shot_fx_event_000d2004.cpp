@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d2004 end=0x000d25c8 symbol=FUN_000d2004 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Match event `event` for the shot effects: the start and the end of a point remove every effect, the others only stop
    the glow or the trail. Always returns 0. */
 #include "hst/shot_fx.h"

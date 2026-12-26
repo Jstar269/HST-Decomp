@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0644 end=0x000f0754 symbol=FUN_000f0644 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by hand: materialized the inverted byte gate, typed float fields, and expressed the final virtual call; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by an AI agent: materialized the inverted byte gate, typed float fields, and expressed the final virtual call; readability pass; exact match verified; names and types await human review. */
 #include "hst/ingame_panes.h"
 
 extern u8 * DAT_00338b44;

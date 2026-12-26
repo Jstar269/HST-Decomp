@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000888dc end=0x000889ec symbol=FUN_000888dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
 /* Whether the scene may go on: nothing blocks it in its current state and its timer has run down. */
 #include "hst/scene.h"
 #include "hst/rule_obj.h"

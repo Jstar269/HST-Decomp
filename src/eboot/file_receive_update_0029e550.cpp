@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029e550 end=0x0029ef50 symbol=FUN_0029e550 lang=c++ helpers=FUN_0029e3cc@0x0029e3cc-0x0029e3f8 rodata=0x002cb9c8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_0029e3cc is a same-file static placed by helpers= (its preserved v0 carries the FUN_002990e0 result past the two log calls). Matching idioms: one-case switch with default for the state==0 test; the save-size compare written need-first (NeedKB(recv) <= remain). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_0029e3cc is a same-file static placed by helpers= (its preserved v0 carries the FUN_002990e0 result past the two log calls). Matching idioms: one-case switch with default for the state==0 test; the save-size compare written need-first (NeedKB(recv) <= remain). */
 #include "hst/net_receive.h"
 
 struct ReceiveScreen {

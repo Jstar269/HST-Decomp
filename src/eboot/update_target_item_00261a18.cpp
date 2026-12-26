@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261a18 end=0x00261bbc symbol=FUN_00261a18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/target_items.h"
 
 struct V4 {

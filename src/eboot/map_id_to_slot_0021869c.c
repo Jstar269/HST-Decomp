@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021869c end=0x00218814 symbol=FUN_0021869c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Ids 0..299 are group*ID_PAGE_SIZE+index; later bands start a new group. */
 enum { ID_PAGE_SIZE = 64, ID_BAND_1 = 300, ID_BAND_2 = 400, ID_BAND_3 = 500, ID_BAND_4 = 600 };
 

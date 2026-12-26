@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -16,9 +17,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstorigin  # noqa: E402
 import hstprcheck  # noqa: E402
 import hstpublish as P  # noqa: E402
+import hstreuse  # noqa: E402
 
 
-class ExportTests(unittest.TestCase):
+class ExportFixture(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.repo = Path(self.tmp.name) / "repo"
@@ -33,6 +35,8 @@ class ExportTests(unittest.TestCase):
         (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
         (self.repo / rel).write_text(text, encoding="utf-8")
 
+
+class ExportTests(ExportFixture):
     def export(self) -> int:
         subprocess.run(["git", "add", "-A"], cwd=self.repo, check=True)
         with mock.patch.object(P, "ROOT", self.repo), \
@@ -62,6 +66,176 @@ class ExportTests(unittest.TestCase):
         published = {p.relative_to(self.out).as_posix(): p.read_text(encoding="utf-8")
                      for p in self.out.rglob("*") if p.is_file()}
         self.assertEqual(published, {"README.md": "public\n"})
+
+
+def annotation(*paths: str, licence: str = "LicenseRef-Newlib-Red-Hat") -> str:
+    return ("\n[[annotations]]\npath = [\n" + "".join(f'  "{p}",\n' for p in paths) + "]\nprecedence = \"override\"\n"
+            f'SPDX-FileCopyrightText = [\n  "x",\n]\nSPDX-License-Identifier = "{licence}"\n')
+
+
+def table_row(path: str) -> str:
+    return f"| `{path}` | direct | 1.12.0 | `newlib/libc/x.c` | `f` | Red-Hat | `00` |\n"
+
+
+class HeldBackRowTests(ExportFixture):
+    """The generated newlib parts are exported without the rows of sources that their class holds back."""
+    HELD, HELD2, OPEN, GONE = "src/x/held.c", "src/x/held2.c", "src/x/open.c", "src/x/gone.c"
+    CLASSES = {HELD: "gcc-unattributed", HELD2: "gcc-unattributed", OPEN: "newlib"}
+
+    def toml(self, *blocks: str) -> str:
+        return (f'version = 1\n# {self.HELD} is named here too\n{hstreuse.BEGIN_TOML}; do not edit\n# About them.\n'
+                + "".join(blocks) + f'{hstreuse.END_TOML}\n\n[[annotations]]\npath = [\n  "after/**",\n]\n')
+
+    def table(self, *paths: str) -> str:
+        return (f"# newlib\n\n{hstreuse.BEGIN_MD}\n\n| Source |\n|---|\n" + "".join(table_row(p) for p in paths)
+                + f"\n{hstreuse.END_MD}\n\nThe end, `x`.\n")
+
+    def run_export(self, toml: str, table: str, missing: tuple[str, ...] = (), status: int = 0) -> tuple[str, str, str]:
+        for path in (self.HELD, self.HELD2, self.OPEN):
+            self.write(path, "int x;\n")
+        for path, text in (("REUSE.toml", toml), ("third_party/newlib/README.md", table)):
+            (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / path).write_bytes(text.encode("utf-8"))
+        self.write("ORIGINS.json", json.dumps(self.CLASSES))
+        subprocess.run(["git", "add", "-A"], cwd=self.repo, check=True)
+        for path in missing:
+            (self.repo / path).unlink()
+        fresh = {p: c for p, c in self.CLASSES.items() if p not in missing}
+        log, errors = io.StringIO(), io.StringIO()
+        with mock.patch.object(P, "ROOT", self.repo), \
+                mock.patch.object(hstorigin, "classify", lambda *a, **k: (dict(fresh), [])), \
+                mock.patch.object(sys, "argv", ["hstpublish.py", "--out", str(self.out)]), \
+                contextlib.redirect_stdout(log), contextlib.redirect_stderr(errors):
+            self.assertEqual(P.main(), status)
+        self.errors = errors.getvalue()
+        if status:
+            return "", "", log.getvalue()
+        return ((self.out / "REUSE.toml").read_bytes().decode("utf-8"),
+                (self.out / "third_party/newlib/README.md").read_bytes().decode("utf-8"), log.getvalue())
+
+    def test_held_rows_go_and_the_rest_stays_byte_for_byte(self) -> None:
+        other = annotation(self.OPEN, licence="LicenseRef-Newlib-OAR")
+        toml, table, log = self.run_export(
+            self.toml(annotation(self.HELD), annotation(self.HELD2, self.OPEN), other), self.table(self.HELD, self.HELD2, self.OPEN))
+        self.assertEqual(toml, self.toml(annotation(self.OPEN), other))
+        self.assertEqual(table, self.table(self.OPEN))
+        for path in ("REUSE.toml", "third_party/newlib/README.md"):
+            for held in (self.HELD, self.HELD2):
+                self.assertEqual(log.count(f"left out of {path}: the row of {held} (origin class gcc-unattributed)"), 1)
+        self.assertEqual(log.count("left out of"), 4)
+        self.assertFalse((self.out / self.HELD).exists())
+
+    def test_the_last_annotation_can_go(self) -> None:
+        toml, _table, _log = self.run_export(self.toml(annotation(self.OPEN), annotation(self.HELD)), self.table(self.OPEN))
+        self.assertEqual(toml, self.toml(annotation(self.OPEN)))
+
+    def test_without_a_held_row_both_files_are_copied_as_they_are(self) -> None:
+        before = self.toml(annotation(self.OPEN)), self.table(self.OPEN)
+        toml, table, log = self.run_export(*before)
+        self.assertEqual((toml, table), before)
+        self.assertNotIn("left out of", log)
+
+    def test_a_row_of_a_missing_file_stays_so_that_the_licence_check_refuses(self) -> None:
+        before = self.toml(annotation(self.GONE, self.OPEN)), self.table(self.GONE, self.OPEN)
+        toml, table, log = self.run_export(*before)
+        self.assertEqual((toml, table), before)
+        self.assertNotIn("left out of", log)
+
+    def test_a_tracked_source_that_is_missing_from_the_work_tree_stops_the_export(self) -> None:
+        for path in (self.HELD, self.OPEN):         # a held one and a public one
+            self.run_export(self.toml(annotation(self.HELD, self.OPEN)), self.table(self.HELD, self.OPEN),
+                            missing=(path,), status=1)
+            self.assertFalse(self.out.exists())
+            self.assertIn(f"missing from the work tree, {path} first", self.errors)
+
+    def held_rows_only(self) -> str:
+        return f'# Text of another\n# library.\n[[annotations]]\npath = [\n  "{self.HELD}",\n]\nprecedence = "override"\n'
+
+    def test_an_annotation_with_held_rows_only_goes_in_front_of_the_generated_part(self) -> None:
+        before, after = self.toml(annotation(self.OPEN)).split(hstreuse.BEGIN_TOML)
+        toml, _table, log = self.run_export(before + "\n" + self.held_rows_only() + "\n" + hstreuse.BEGIN_TOML + after,
+                                            self.table(self.OPEN))
+        self.assertEqual(toml, before + "\n" + hstreuse.BEGIN_TOML + after)
+        self.assertEqual(log.count(f"left out of REUSE.toml: the row of {self.HELD} "), 1)
+
+    def test_an_annotation_with_held_rows_only_goes_behind_the_generated_part(self) -> None:
+        generated = self.toml(annotation(self.OPEN))
+        toml, _table, log = self.run_export(generated + "\n" + self.held_rows_only(), self.table(self.OPEN))
+        self.assertEqual(toml, generated)
+        self.assertEqual(log.count(f"left out of REUSE.toml: the row of {self.HELD} "), 1)
+
+    def test_the_part_written_by_hand_loses_the_held_rows_too(self) -> None:
+        other = "\n# About the rest.\n[[annotations]]\npath = [\n" + '  "after/**",\n]\nprecedence = "override"\n'
+        block = lambda *paths: "\n# Text of another\n# library.\n[[annotations]]\npath = [\n" + "".join(
+            f'  "{p}",\n' for p in paths) + ']\nprecedence = "override"\nSPDX-License-Identifier = "MIT"\n'
+        generated = self.toml(annotation(self.OPEN))
+        toml, _table, log = self.run_export(generated + block(self.HELD, self.OPEN, self.HELD) + other, self.table(self.OPEN))
+        self.assertEqual(toml, generated + block(self.OPEN) + other)
+        self.assertEqual(log.count(f"left out of REUSE.toml: the row of {self.HELD} "), 1)
+
+    def test_a_held_source_in_a_form_that_is_not_a_row_stops_the_export(self) -> None:
+        for toml, table in ((self.toml(f'\n[[annotations]]\npath = "{self.HELD}"\n'), self.table()),
+                            (self.toml(), self.table().replace("| Source |", f"See `{self.HELD}`."))):
+            with self.assertRaisesRegex(SystemExit, "cannot leave out the row"):
+                self.run_export(toml, table)
+            self.assertFalse(self.out.exists())
+
+
+class RealTreeTests(unittest.TestCase):
+    """One export of this very tree. The names of the private pair are put together here, so that this file, which is
+    published, does not hold them."""
+    NAME = "FUN_" + "00011600"                          # a private source with parts of newlib, in both modules
+    # what names the function, not the file: its caller in newlib's exit.c, a test of the gate, and the generated report,
+    # which lists every function of the game that has no published source
+    MAY_NAME_IT = ("src/eboot/exit_0000ef40.c", "src/sharing_main/exit_0000ef40.c", "tools/test_hstgate.py",
+                   "docs/objdiff-report.json")
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.out, log = Path(cls.tmp.name) / "out", io.StringIO()
+        with mock.patch.object(sys, "argv", ["hstpublish.py", "--out", str(cls.out)]), contextlib.redirect_stdout(log):
+            status = P.main()
+        if status:
+            raise AssertionError("the export of this tree is refused: " + log.getvalue()[-1000:])
+        cls.log = log.getvalue()
+        cls.classes = hstreuse.tracked_classes()
+        cls.entries = hstreuse.newlib_entries(cls.classes)
+
+    def test_the_licence_files_differ_only_by_the_held_rows(self) -> None:
+        held = [e.rel for e in self.entries if self.classes[e.rel] in P.EXCLUDED_CLASSES]
+        public = [e for e in self.entries if e.rel not in held]
+        blocks = {"REUSE.toml": hstreuse.render_toml(public),
+                  "third_party/newlib/README.md": hstreuse.BEGIN_MD + "\n\n" + hstreuse.render_table(public) + "\n" + hstreuse.END_MD}
+        for path, block in blocks.items():
+            with self.subTest(path):
+                before, after = ((root / path).read_bytes().decode("utf-8") for root in (P.ROOT, self.out))
+                begin, end = P.GENERATED[path]
+                expected = hstreuse.splice(before, begin, end, block)
+                if path == "REUSE.toml":        # written by hand: only whole annotations of held sources go
+                    private = [f'"{p}"' for p, c in self.classes.items() if c in P.EXCLUDED_CLASSES]
+                    expected = "\n\n".join(part for part in expected.rstrip("\n").split("\n\n")
+                                           if not any(p in part for p in private)) + "\n"
+                self.assertEqual(after, expected)
+                for name in held:
+                    self.assertIn(f"left out of {path}: the row of {name} ", self.log)
+        rows = lambda path: self.log.count(f"left out of {path}: ")
+        self.assertEqual(rows("third_party/newlib/README.md"), len(held))
+        written = (P.ROOT / "REUSE.toml").read_text(encoding="utf-8")
+        self.assertEqual(rows("REUSE.toml"), sum(f'"{p}"' in written for p, c in self.classes.items() if c in P.EXCLUDED_CLASSES))
+        for path in sorted(p.relative_to(P.ROOT).as_posix() for d in ("LICENSES", "third_party") for p in (P.ROOT / d).rglob("*")
+                           if p.is_file() and p.name != "README.md" and (self.out / p.relative_to(P.ROOT)).exists()):
+            self.assertEqual((self.out / path).read_bytes(), (P.ROOT / path).read_bytes(), path)
+
+    def test_no_exported_file_names_the_private_pair(self) -> None:
+        paths = [f"src/{module}/{self.NAME}.c".encode() for module in ("eboot", "sharing_main")]
+        for f in sorted(p for p in self.out.rglob("*") if p.is_file()):
+            rel, data = f.relative_to(self.out).as_posix(), f.read_bytes()
+            self.assertFalse(any(p in data for p in paths), f"{rel} names a private source")
+            self.assertNotIn(self.NAME, rel)
+            if rel not in self.MAY_NAME_IT:
+                self.assertNotIn(self.NAME.encode(), data, f"{rel} names the function of a private source")
 
 
 class SecretFormatTests(unittest.TestCase):
@@ -138,6 +312,12 @@ class PrivateNameTests(unittest.TestCase):
                      "keep it private", "someone/else" + private):
             with self.subTest(text=text):
                 self.assertEqual(P.private_content([("f.md", text.encode())]), [])
+
+    def test_a_commit_of_the_private_history_is_refused(self) -> None:
+        for text in ("measured in private " + "commit 0123abcd", "Private " + "commits `0123ABCDEF` and"):
+            self.assertEqual(P.private_content([("f.md", text.encode())]), ["f.md:1"], text)
+        for text in ("a private commit is not named", "in commit 0123abcd"):
+            self.assertEqual(P.private_content([("f.md", text.encode())]), [], text)
 
 
 class LetterCaseTests(unittest.TestCase):

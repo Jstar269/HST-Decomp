@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004c078 end=0x0004c820 symbol=FUN_0004c078 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* collision.cpp (per the Sharing twin's assert strings): per-triangle contact callback. Look up the
    current entry, refresh the node world matrix when the node changes (debug build asserts the node index),
    gather the triangle (winding flipped by the sign of pos.w), transform it to world space, test it against

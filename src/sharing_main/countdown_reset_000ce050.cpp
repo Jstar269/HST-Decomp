@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ce050 end=0x000ce1cc symbol=FUN_000ce050 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Countdown field at +0x1b0; when it reaches zero and no slot in [lo, hi] (stride 0x34, float at +0x10c) is
    non-zero the object is reset through four helpers; with the counter already zero a non-zero slot triggers
    0x59e58 and returns 1. Matching idiom: the loop bound is read through the trivial getter Last() (a plain

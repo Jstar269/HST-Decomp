@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001486f8 end=0x001488bc symbol=FUN_001486f8 lang=c++ */
 /* Clone of src/eboot/vec_append_000b5088.cpp (hstclone.py tag c27): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 void FUN_000043b4(void);

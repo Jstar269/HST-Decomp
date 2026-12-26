@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd9c0 end=0x001cdaa8 symbol=FUN_001cd9c0 lang=c++ */
 /* Clone of src/sharing_main/remove_if_001dc09c.cpp (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the inlined find_if is called through a reference to `first`, and its return value is built by the out-of-line iterator copy 0x1d70c0 returned by value); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the inlined find_if is called through a reference to `first`, and its return value is built by the out-of-line iterator copy 0x1d70c0 returned by value); names and types await human review. */
 /* std::remove_if over a range of object pointers: `first = find_if(first, last, pred)` inlined (its loop calls
    the iterator operators !=, *, ++ out of line, one inline level below remove_if), then, unless first == last,
    remove_copy_if(++next, last, first, pred) (0x1dd048) with the 80-byte, 16-byte-aligned predicate functor

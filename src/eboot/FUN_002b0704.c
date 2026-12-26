@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b0704 end=0x002b07c4 symbol=FUN_002b0704 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane u5cr1-2, unreviewed) corrected by hand: Ghidra dropped FUN_0010b6d4's third argument, which is the already computed iVar5 - 1 held in a2; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane u5cr1-2, unreviewed) corrected by an AI agent: Ghidra dropped FUN_0010b6d4's third argument, which is the already computed iVar5 - 1 held in a2; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define CHANNEL_COUNT 10

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f8e28 end=0x001f9054 symbol=FUN_001f8e28 lang=c++ */
 /* Clone of src/eboot/inpane_ctor_001eab84.cpp (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: `#pragma opt_strength_reduction off` with explicit index/table/offset counters per loop; loop 3 stores through a named slot pointer `Obj **slot` and calls `(*slot)->set()`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: `#pragma opt_strength_reduction off` with explicit index/table/offset counters per loop; loop 3 stores through a named slot pointer `Obj **slot` and calls `(*slot)->set()`. */
 struct Obj {
   virtual void f0();
   virtual void f1();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a625c end=0x002a6668 symbol=FUN_002a625c lang=c++ data=0x00301040 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the rating of each match is also stored in `rate`, which nothing reads afterwards (without it one register differs); the graph's height goes through `Copy(const int &)`, which puts the 143 in .rodata as in the original; `n <= 1` for `n < 2`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the rating of each match is also stored in `rate`, which nothing reads afterwards (without it one register differs); the graph's height goes through `Copy(const int &)`, which puts the 143 in .rodata as in the original; `n <= 1` for `n < 2`. */
 #include "hst/history_page.h"
 
 enum { GRAPH_SAMPLES = 101, GRAPH_MIN_MATCHES = 10 };

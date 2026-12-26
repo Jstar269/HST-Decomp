@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dde74 end=0x001de6bc symbol=__ct__8MenuTaskFv lang=c++ */
-/* Hand-written reconstruction: port of main_menu_ctor_001cf798.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idioms: the pointers w and wheel beside this, which make MWCC keep the byte offsets and the row pointer of the table loops. */
+/* Reconstruction by an AI agent: port of main_menu_ctor_001cf798.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers w and wheel beside this, which make MWCC keep the byte offsets and the row pointer of the table loops. */
 #include "hst/wheel_slots.h"
 
 struct TaskBase;

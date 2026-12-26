@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002398dc end=0x00239a2c symbol=FUN_002398dc lang=c++ */
 /* Clone of src/eboot/tree_insert_node_00066f0c.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree insert-at: length check ("tree::insert length_error"), allocate a 20-byte node into a
    holder that references the allocator (an empty member at tree+4), copy-construct the 8-byte value,
    release, link under the parent, ++size, rebalance (0x6445c), update leftmost. Names provisional. */

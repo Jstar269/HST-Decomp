@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026ce14 end=0x0026d224 symbol=FUN_0026ce14 lang=c++ */
-/* Hand-written reconstruction, started from the near miss wip/deleting_dtor_retry_0026ce14.cpp; exact match verified; matching idioms: inline_depth(8) for the three-level list destructor, one wrapper class around every container so that its null test appears twice; names and types await human review. */
+/* Reconstruction by an AI agent, started from the near miss wip/deleting_dtor_retry_0026ce14.cpp; exact match verified; MATCH-PENDING matching idiom: inline_depth(8) for the three-level list destructor, one wrapper class around every container so that its null test appears twice; names and types await human review. */
 #pragma inline_depth(8)
 struct Item { virtual ~Item(); };
 struct Node { Node *prev; Node *next; };

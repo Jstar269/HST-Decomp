@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022101c end=0x0022115c symbol=FUN_0022101c lang=c++ */
-/* Hand-written reconstruction (port of src/sharing_main/init_clamped_entries_00230590.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/init_clamped_entries_00230590.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x22101c. Stores the start value, index n - 1 and the active flag, runs FUN_00221298, calls slot 1
    of the fifth entry with 0, sets the two index cells (both fields) from their base globals plus the index, then
    resets the five entries' floats with the const-reference clamp (retail reloads each bound) and finishes with

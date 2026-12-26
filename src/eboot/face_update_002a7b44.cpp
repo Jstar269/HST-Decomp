@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a7b44 end=0x002a7fa8 symbol=FUN_002a7b44 lang=c++ bss=0x0034b458 */
-/* Hand-written reconstruction from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
 #include "hst/face_view.h"
 
 #define DEG_TO_RAD 0.017453292f

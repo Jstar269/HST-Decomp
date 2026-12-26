@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d887c end=0x000d89c4 symbol=FUN_000d887c lang=c++ */
 /* Clone of src/eboot/detach_slots_000d4b8c.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  Twin of 0x000d4140: same body, 32-byte slots with the pointer at 0x1c (so `sll v1,i,5` / `28(s1)`).
 //  - `Slot *slots` is a POINTER member (offset 0x48), not an array.  Retail reloads it every pass

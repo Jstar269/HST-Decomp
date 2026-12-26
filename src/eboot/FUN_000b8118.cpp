@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b8118 end=0x000b8250 symbol=FUN_000b8118 lang=c++ */
-/* Hand-written reconstruction from the disassembly, byte-exact. The last word was the record-element
+/* Reconstruction by an AI agent from the disassembly, byte-exact. The last word was the record-element
    address: `((char *)self + 136) + off` (base plus constant first, integer offset added last) gives
    retail`s `addu v0,v0,s0`; both `24 * k + (int)self` and `(char *)self + off + 136` canonicalise to
    `addu v0,s0,v0`. Names and types await human review. */

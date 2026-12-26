@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ddf10 end=0x000de100 symbol=FUN_000ddf10 lang=c++ */
-/* Hand-written reconstruction from the disassembly, neighbour of FUN_000ddd64.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, neighbour of court_in_bounds_000ddd64.cpp; exact match verified; names and types await human review. */
 /* One local holds the ball radius and then the two coordinates; the results of the product are passed on field by field. */
 
 struct Vec4 {

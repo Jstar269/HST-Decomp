@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00257a18 end=0x00257c84 symbol=FUN_00257a18 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/court_state_enter_00247810.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/court_state_enter_00247810.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/posed_obj.h"
 
 typedef ObjVec4 Vec4;

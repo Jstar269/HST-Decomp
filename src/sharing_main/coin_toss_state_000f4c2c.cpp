@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f4c2c end=0x000f5040 symbol=FUN_000f4c2c lang=c++ rodata=0x002d0d88 */
-/* Hand-written reconstruction: port of coin_toss_state_000ef564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of coin_toss_state_000ef564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Enters a state of the coin toss: shows the items, draws the result, sets the speed of the spin or shows the winner. */
 #include "hst/coin_pane.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009dea8 end=0x0009e040 symbol=FUN_0009dea8 lang=c++ */
-/* Hand-written reconstruction: port of face_blend_update_0009ba58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of face_blend_update_0009ba58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

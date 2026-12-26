@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f12fc end=0x001f2088 symbol=FUN_001f12fc lang=c++ rodata=0x002d90a0 */
-/* Hand-written reconstruction: port of result_fill_001e30a8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_fill_001e30a8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_screen.h"
 #include "hst/result_stats.h"
 #include "hst/stat_record.h"

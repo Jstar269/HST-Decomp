@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ef1ac end=0x001ef2d8 symbol=FUN_001ef1ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: two-case switch on mode (cases 18 and 19), restored 3rd argument 1 to FUN_001fb928 and self argument to FUN_001f2f08, and typed DAT_003386b0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: two-case switch on mode (cases 18 and 19), restored 3rd argument 1 to FUN_001fb928 and self argument to FUN_001f2f08, and typed DAT_003386b0; readability pass; exact match verified; names and types await human review. */
 #include "hst/prize_screen.h"
 
 /* Global game object: table of four entries and a pointer to another object. */

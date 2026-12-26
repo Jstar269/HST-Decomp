@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022181c end=0x00221a98 symbol=FUN_0022181c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: typed float globals, preserved the shared input load, and matched the state/limit branch layout; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: typed float globals, preserved the shared input load, and matched the state/limit branch layout; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/lay_pane.h"
 

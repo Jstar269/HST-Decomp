@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00278b54 end=0x00278ea0 symbol=FUN_00278b54 lang=c++ */
-/* Hand-written reconstruction: port of billboard_group_update_00267bd8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of billboard_group_update_00267bd8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

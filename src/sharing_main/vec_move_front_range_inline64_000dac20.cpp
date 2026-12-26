@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dac20 end=0x000dacec symbol=FUN_000dac20 lang=c++ */
 /* Clone of src/eboot/vec_move_front_range_inline64_000d6f30.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Split buffer of 64-byte elements: backward copy of [first,last) in front of the current contents (inlined placement
    new + memberwise float copy). Names provisional. */
 struct Elem { float f[16]; };

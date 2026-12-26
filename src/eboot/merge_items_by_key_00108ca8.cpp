@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00108ca8 end=0x00108dc0 symbol=FUN_00108ca8 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/merge_ptr_ranges_00108ca8.cpp, corrected against the disassembly; the shape is the standard library's merge of two ranges; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/merge_ptr_ranges_00108ca8.cpp, corrected against the disassembly; the shape is the standard library's merge of two ranges; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 
 /* An item of the two ranges; they are merged in descending order of key. */

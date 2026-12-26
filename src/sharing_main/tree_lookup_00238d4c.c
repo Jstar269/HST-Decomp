@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00238d4c end=0x00238ddc symbol=FUN_00238d4c lang=c99 */
 /* Clone of src/eboot/tree_lookup_002297d8.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed sentinel ternaries and local array dimensions for 48-byte frame; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed sentinel ternaries and local array dimensions for 48-byte frame; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

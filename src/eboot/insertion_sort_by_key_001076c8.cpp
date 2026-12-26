@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001076c8 end=0x00107750 symbol=FUN_001076c8 lang=c++ */
 /* Clone of src/sharing_main/insertion_sort_by_key_0010d488.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Insertion sort of a range of object pointers by the float at +0x20, larger keys first (the std-style loop
    `for (k = i; first < j && comp(val, *--k); --j) *j = *k;` with a stateless comparator functor and a one-pointer
    iterator class whose operator!= is written as !(a == b)). The comparator functor is what keeps the shift load

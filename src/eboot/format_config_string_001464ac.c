@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001464ac end=0x00146500 symbol=FUN_001464ac lang=c99 data=0x002dc110 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc110-0x002dc11e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc110-0x002dc11e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 typedef struct {
     unsigned char pad0[0xd28];
     char key[0x40];

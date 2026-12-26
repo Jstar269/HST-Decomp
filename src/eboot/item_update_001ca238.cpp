@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ca238 end=0x001ca480 symbol=FUN_001ca238 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Notes: the virtual slots are placeholders (av5/av6/av7 hit vtable bytes 0x1c/0x20/0x24, rv29/rv30/rv39 hit
    0x7c/0x80/0xa4); MWCC puts declared slot i at byte offset 4*(i+2) here, so two leading entries are implied.
    Matching idiom: the four Vec4 locals have to be declared in this order for retail's stack slots. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d470 end=0x0017d590 symbol=FUN_0017d470 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `old` is used again for the model of the slot before. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `old` is used again for the model of the slot before. */
 /* Makes `slot` the current one. A slot with values of its own in the table switches to state 1 at once; any other asks for
    state 3, and when it shows the same model as the slot before it, it takes over that slot's playing time. */
 #include "hst/slot_mgr.h"

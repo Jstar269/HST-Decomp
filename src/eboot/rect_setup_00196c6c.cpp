@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00196c6c end=0x00196ef4 symbol=FUN_00196c6c lang=c++ */
-/* Hand-written reconstruction from the disassembly; readability pass (names, shared page types); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; readability pass (names, shared page types); exact match verified; names and types await human review. */
 #include "hst/rect_page.h"
 
 struct Quad { int v[4]; };

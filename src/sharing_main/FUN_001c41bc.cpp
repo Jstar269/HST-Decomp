@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c41bc end=0x001c437c symbol=FUN_001c41bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline Clamp takes the value by const reference too (a by-value argument is loaded before the first lo load), and the switch cases are written 0x2a, 0x44, 0x35 (tests are emitted in reverse source order). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline Clamp takes the value by const reference too (a by-value argument is loaded before the first lo load), and the switch cases are written 0x2a, 0x44, 0x35 (tests are emitted in reverse source order). */
 extern "C" {
 extern int DAT_003f39a8;
 extern int DAT_00391588;

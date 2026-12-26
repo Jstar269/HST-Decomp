@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ffcc0 end=0x001ffdbc symbol=FUN_001ffcc0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the global tested before FUN_000009e4 is that call's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the global tested before FUN_000009e4 is that call's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
 #include "hst/regulation_menu.h"
 
 extern "C" {

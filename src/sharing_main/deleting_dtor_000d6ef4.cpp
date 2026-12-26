@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d6ef4 end=0x000d7070 symbol=FUN_000d6ef4 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_000d3298.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // deleting_dtor from retail 0x000d6ef4 (380 bytes)
 #pragma inline_depth(8)
 

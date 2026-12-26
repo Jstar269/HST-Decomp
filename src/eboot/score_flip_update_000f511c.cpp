@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f511c end=0x000f5778 symbol=FUN_000f511c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Score pane of the match: keeps the numbers of the wide and the narrow layout in step and plays the key frames that flip both sides' numbers. */
 #define SIDE_COUNT 2
 #define FLIP_ROWS 3

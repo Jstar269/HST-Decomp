@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001325d4 end=0x0013293c symbol=FUN_001325d4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 /* Tears the court down: deletes the two globals, the owned items and the entries of every item vector. */
 struct Alloc {};
 struct Tag {};

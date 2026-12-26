@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286790 end=0x0028686c symbol=FUN_00286790 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: typed the four global values and destination fields as float; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: typed the four global values and destination fields as float; readability pass; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 
 extern float DAT_002bc430;

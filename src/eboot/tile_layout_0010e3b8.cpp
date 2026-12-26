@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010e3b8 end=0x0010e5b8 symbol=FUN_0010e3b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
 /* Builds one quad per level of the tile's texture, submits them as sprites and lays the sprites out over the
    tile's rectangle, as a nine-part frame when sliced is set. */
 enum { MAX_QUADS = 9 };

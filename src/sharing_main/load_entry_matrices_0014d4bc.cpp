@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014d4bc end=0x0014d6f0 symbol=FUN_0014d4bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads a placement file into a vector of entries: copies the path into the object, opens the file (0x4cd8c, 16-byte header whose word 3 is the record count), calls 0x152da8 on the vector (its size and an empty tag), and for each 32-byte record
    (position xyz, forward xyz, id, one unused word) starts from the constant matrix DAT_002cc260, writes the position into row 3 and the forward vector into row 2, orthonormalises the rows with the VFPU helpers
    (0x22540 normalise, 0x22520 cross product, w cleared by hand) and appends the entry (id + 64-byte aligned matrix) through the out-of-line push_back 0x14d11c. The file is freed at the end.

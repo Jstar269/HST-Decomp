@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d57a8 end=0x000d589c symbol=FUN_000d57a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn3), restructured by hand; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto (as vec_fill16_000d565c.cpp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn3), restructured by an AI agent; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto (as vec_fill16_000d565c.cpp); names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Elem8 {
     int w[8];

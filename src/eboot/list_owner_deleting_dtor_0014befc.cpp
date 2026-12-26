@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014befc end=0x0014bfe0 symbol=FUN_0014befc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed Link/Node/Obj structs, the virtual deleting-dtor call is `delete` of a polymorphic element, the dropped delete[]/delete arguments restored, the inlined list erase(first, last) call spelled out with its three locals; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed Link/Node/Obj structs, the virtual deleting-dtor call is `delete` of a polymorphic element, the dropped delete[]/delete arguments restored, the inlined list erase(first, last) call spelled out with its three locals; exact match verified; names and types await human review. */
 struct Elem { virtual ~Elem(); };
 struct Link { Link *prev; Link *next; };
 struct Node : Link { Elem *e; };

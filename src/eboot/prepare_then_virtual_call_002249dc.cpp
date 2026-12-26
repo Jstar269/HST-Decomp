@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002249dc end=0x00224a28 symbol=FUN_002249dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct VC {
   virtual void slot0();
   virtual void slot1();

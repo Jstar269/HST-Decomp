@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299114 end=0x00299264 symbol=FUN_00299114 lang=c++ data=0x003a7920 */
-/* Hand-written reconstruction from the disassembly (queued-record call shaped like the matched sibling src/sharing_main/FUN_00299264.cpp); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a7920-0x003a793b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (queued-record call shaped like the matched sibling src/sharing_main/FUN_00299264.cpp); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a7920-0x003a793b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Twin of EBOOT 0x2879e0. BGM volume request: applied at once when there is no delay and FUN_0029a85c(self) reports
    nothing pending, or when forced: mode 0 sets the volume (a negative volume restores the previous one, kept at
    +0x48) over frames/30 seconds and traces "Bgm Volume %.3f", mode 1 calls FUN_001c2914; otherwise a type-0x49

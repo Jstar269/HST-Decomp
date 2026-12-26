@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a100 end=0x0022a154 symbol=FUN_0022a100 lang=c99 rodata=0x002d9e80 */
 /* Clone of src/eboot/FUN_0021ab8c_0021ab8c.c (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by hand: indexed the table as base[index + 0x3b] to emit the retail index-first address addition; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by an AI agent: indexed the table as base[index + 0x3b] to emit the retail index-first address addition; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 u32 FUN_0022a100(int *param_1)

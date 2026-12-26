@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008b6b4 end=0x0008be64 symbol=FUN_0008b6b4 lang=c++ rodata=0x002be914 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 struct Console;
 

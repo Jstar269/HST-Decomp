@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00062160 end=0x00062270 symbol=FUN_00062160 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { float x,y,z,w; } Vec4_00062160;
 typedef struct {

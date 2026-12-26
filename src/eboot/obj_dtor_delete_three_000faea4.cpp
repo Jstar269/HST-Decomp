@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000faea4 end=0x000faf9c symbol=FUN_000faea4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the tested global DAT_0034a820 is also the argument of FUN_00291cdc (Ghidra dropped it; retail loads it into a0), which also fixes the s0/s1 assignment; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the tested global DAT_0034a820 is also the argument of FUN_00291cdc (Ghidra dropped it; retail loads it into a0), which also fixes the s0/s1 assignment; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/hud_scene.h"
 

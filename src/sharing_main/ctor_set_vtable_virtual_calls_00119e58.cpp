@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00119e58 end=0x00119f20 symbol=FUN_00119e58 lang=c++ */
 /* Clone of src/eboot/ctor_set_vtable_virtual_calls_00111044.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the three indirect calls written as C++ virtual calls (slots 6 float 10.0f, 5 int -256, 1 int 0) on a polymorphic type; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the three indirect calls written as C++ virtual calls (slots 6 float 10.0f, 5 int -256, 1 int 0) on a polymorphic type; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002d1554;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00228f68 end=0x002294b8 symbol=FUN_00228f68 lang=c++ */
-/* Hand-written reconstruction from the disassembly; Init/Step are static inline helpers expanded in place (Step's respawn calls the out-of-line copy of Init, FUN_00228dcc, directly: MWCC does not inline a call made from an inlined body); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; Init/Step are static inline helpers expanded in place (Step's respawn calls the out-of-line copy of Init, FUN_00228dcc, directly: MWCC does not inline a call made from an inlined body); exact match verified; names and types await human review. */
 #include "hst/particle_sys.h"
 
 struct Vec4 {

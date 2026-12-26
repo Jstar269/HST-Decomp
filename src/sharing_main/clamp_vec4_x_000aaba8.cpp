@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aaba8 end=0x000aacac symbol=FUN_000aaba8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: Vec4 struct copies and const-ref min/max templates; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: Vec4 struct copies and const-ref min/max templates; exact match verified; names and types await human review. */
 extern "C" {
 extern const float DAT_0037acac;
 extern const float DAT_0037acb0;

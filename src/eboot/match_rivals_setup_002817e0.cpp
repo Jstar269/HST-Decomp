@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002817e0 end=0x002821a0 symbol=FUN_002817e0 lang=c++ helpers=FUN_002803d8@0x002803d8-0x00280404 data=0x002fe950 */
-/* Hand-written reconstruction from the disassembly, record types after sync_player_profile_00195bb0.cpp and setup_record_state_002045e8.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, record types after sync_player_profile_00195bb0.cpp and setup_record_state_002045e8.cpp; exact match verified; names and types await human review. */
 /* Adhoc_matching.cpp (release build): in mode 3 pick the two rivals of the match, fill their slots from the character
    table and, when the flag at 0x3417be is set, build them as renamed copies ("Npc_998_%02d", "Npc_999_%02d"); then
    give both slots the strength that belongs to the option bits. */

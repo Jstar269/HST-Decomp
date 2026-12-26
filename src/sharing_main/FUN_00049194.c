@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00049194 end=0x00049200 symbol=FUN_00049194 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by hand: formed the relative field as this plus 0x30 minus the base pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: formed the relative field as this plus 0x30 minus the base pointer; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b0264;

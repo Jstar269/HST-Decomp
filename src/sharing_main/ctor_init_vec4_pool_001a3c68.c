@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a3c68 end=0x001a3da8 symbol=FUN_001a3c68 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed the object and pool structs, restored the dropped this/float arguments of FUN_001a3da8, assigned the first allocation in the null test, merged the duplicated this[0x23] store; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed the object and pool structs, restored the dropped this/float arguments of FUN_001a3da8, assigned the first allocation in the null test, merged the duplicated this[0x23] store; exact match verified; names and types await human review. */
 
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 

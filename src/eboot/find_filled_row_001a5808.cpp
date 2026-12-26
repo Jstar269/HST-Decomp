@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a5808 end=0x001a5a1c symbol=FUN_001a5808 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Row {
     int *elems;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231280 end=0x00231390 symbol=FUN_00231280 lang=c++ rodata=0x002c9c44 */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from wip/pane_close_step_00231280.cpp of lanes big3 and big; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the first test is a switch with the STATE_WAIT case listed before STATE_DONE (an if lets the compiler reuse its constant 1 as the result of CanSwitch). */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from an earlier draft of lanes big3 and big; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the first test is a switch with the STATE_WAIT case listed before STATE_DONE (an if lets the compiler reuse its constant 1 as the result of CanSwitch). */
 
 struct Settings {
     char pad00[0x8b];

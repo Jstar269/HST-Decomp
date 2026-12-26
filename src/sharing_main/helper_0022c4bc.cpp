@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022c4bc end=0x0022c5a0 symbol=FUN_0022c4bc lang=c++ */
 /* Clone of src/eboot/helper_0021cf48.cpp (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: typed the four-slot interface and materialized the 64-unit divisor; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: typed the four-slot interface and materialized the 64-unit divisor; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

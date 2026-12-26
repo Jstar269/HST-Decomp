@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00049e68 end=0x00049ec4 symbol=FUN_00049e68 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag g1) corrected by hand: a real virtual call on the object at offset 0 (this in a0, the callee through t9), positive test first so the -1.0f arm stays out of line; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag g1) corrected by an AI agent: a real virtual call on the object at offset 0 (this in a0, the callee through t9), positive test first so the -1.0f arm stays out of line; exact match verified; names and types await human review. */
 struct Inner
 {
     virtual void v0();

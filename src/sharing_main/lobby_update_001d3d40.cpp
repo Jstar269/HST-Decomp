@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d3d40 end=0x001d429c symbol=FUN_001d3d40 lang=c++ data=0x00392320 */
-/* Hand-written reconstruction: port of lobby_update_001c5974.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_update_001c5974.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the lobby: the menu, the player's buttons, the voice request, the objects on the stage, and the
    start of the challenge or the event that waits for the talk to end. */
 #include "hst/lobby_scene.h"

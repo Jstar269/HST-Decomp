@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e5f98 end=0x000e62f0 symbol=FUN_000e5f98 lang=c++ */
 /* Clone of src/eboot/trail_update_000e19d0.cpp (hstclone.py tag u4r1-3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern float DAT_0037d910;

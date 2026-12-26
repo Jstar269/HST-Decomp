@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001072d8 end=0x00107364 symbol=FUN_001072d8 lang=c++ helpers=FUN_0010532c@0x0010532c-0x00105358 */
-/* Hand-written reconstruction from the disassembly (helpers= places static FUN_0010532c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (helpers= places static FUN_0010532c); exact match verified; names and types await human review. */
 extern char DAT_0037f86c[];
 extern char DAT_0037f75c[];
 extern char DAT_0037f888[];

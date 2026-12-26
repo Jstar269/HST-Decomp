@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fe964 end=0x001fec54 symbol=FUN_001fe964 lang=c99 rodata=0x002d9424 */
-/* Hand-written reconstruction: clone of the source of stage_state_step_001f0560.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by hand: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of stage_state_step_001f0560.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
 typedef struct Stage {
   char pad00[0x44];
   int init;

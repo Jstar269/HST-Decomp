@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020c520 end=0x0020c7e0 symbol=FUN_0020c520 lang=c++ */
-/* Hand-written reconstruction: port of wip/regulation_update_pending_001fdd50.cpp from the other module, addresses taken from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wip/regulation_update_pending_001fdd50.cpp from the other module, addresses taken from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* State step of the regulation screen; the closing states restart the title animation. */
 extern int DAT_003daec4;
 extern void *DAT_003ea8ec;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bc2ac end=0x000bc434 symbol=FUN_000bc2ac lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/FUN_000bc2ac_near.cpp; the empty variadic log stub 0xba3ac is a same-file static helper placed by helpers=); exact match verified; matching idioms: the 6-char name is a user-ctor struct assigned whole (rolled lb/sb pair loop, node slot not reloaded) and the push is `v->data[Inc(v)] = node` with an inline Inc that does `size += 1; return size - 1;`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/FUN_000bc2ac_near.cpp; the empty variadic log stub 0xba3ac is a same-file static helper placed by helpers=); exact match verified; matching idioms: the 6-char name is a user-ctor struct assigned whole (rolled lb/sb pair loop, node slot not reloaded) and the push is `v->data[Inc(v)] = node` with an inline Inc that does `size += 1; return size - 1;`; names and types await human review. */
 
 extern const char DAT_002d5378[];
 extern const void *DAT_003073cc;

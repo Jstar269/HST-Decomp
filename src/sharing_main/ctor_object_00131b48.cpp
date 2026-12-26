@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131b48 end=0x00131e9c symbol=FUN_00131b48 lang=c++ */
 /* Clone of src/eboot/ctor_object_001268d8.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: member stores written as float/int word stores through two views of `this` (the lwc1/swc1 copies of the constant vectors and the lw/sw zero stores), the 0x22418 result is returned BY VALUE from an inline wrapper (`self->v1d0 = Sub(a, b)`: retail's batched f3,f2,f1,f0 copy and the lui hoisting follow); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: member stores written as float/int word stores through two views of `this` (the lwc1/swc1 copies of the constant vectors and the lw/sw zero stores), the 0x22418 result is returned BY VALUE from an inline wrapper (`self->v1d0 = Sub(a, b)`: retail's batched f3,f2,f1,f0 copy and the lui hoisting follow); names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Obj { char pad[0x1d0]; Vec4 v1d0; };
 static inline Vec4 Sub(float *a, float *b);

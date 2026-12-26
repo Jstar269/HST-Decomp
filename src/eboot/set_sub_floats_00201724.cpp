@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201724 end=0x00201810 symbol=FUN_00201724 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: virtual slot-1 calls (`lw t9,12(t9)`) as a polymorphic member call s1(1) on all three objects (the first call's a1 = 1 is shared with the constant stored to +0x710, Ghidra drops that argument), float stores of -240.0f/240.0f into a typed Sub60 field, DAT_0034a13c as a byte-addressed table pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: virtual slot-1 calls (`lw t9,12(t9)`) as a polymorphic member call s1(1) on all three objects (the first call's a1 = 1 is shared with the constant stored to +0x710, Ghidra drops that argument), float stores of -240.0f/240.0f into a typed Sub60 field, DAT_0034a13c as a byte-addressed table pointer; readability pass; exact match verified; names and types await human review. */
 #include "hst/menu_obj.h"
 #include "hst/game.h"
 

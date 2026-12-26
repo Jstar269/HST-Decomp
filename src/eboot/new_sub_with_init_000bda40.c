@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bda40 end=0x000bdac4 symbol=FUN_000bda40 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: new+ctor kept in one pointer (merged likely-branch store), caller takes an int and the callee a ushort so the argument is masked, last argument d != 0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: new+ctor kept in one pointer (merged likely-branch store), caller takes an int and the callee a ushort so the argument is masked, last argument d != 0; exact match verified; names and types await human review. */
 typedef struct Sub { int x; } Sub;
 typedef struct Obj { char pad[0x26c]; Sub *f26c; } Obj;
 extern void *FUN_00000bcc(unsigned);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00043580 end=0x00043c8c symbol=FUN_00043580 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Put a text into the draw queue that flush_text_queue_00043ca0.cpp empties, one entry per line. Centred text gets
    every line centred on its own (or at a mark, <9>X) and may hold control codes: <9>C0 colour, <9>Y<digit> moves
    down, <11><code> inserts a name from the game. Returns the width of the text. */

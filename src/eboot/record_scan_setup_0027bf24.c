@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027bf24 end=0x0027c008 symbol=FUN_0027bf24 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/table_player.h"
 
 extern TableRec *DAT_0034a7e4;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dafb4 end=0x001db01c symbol=FUN_001dafb4 lang=c++ */
 /* Clone of src/eboot/pointer_range_001cc880.cpp (hstclone.py tag s10171846c1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Item { char pad[64]; int field; };
 struct Iter;
 struct List {

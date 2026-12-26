@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000eef78 end=0x000ef480 symbol=__ct__10C_000eef78Fv lang=c++ data=0x002d71e8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor (a real C++ one) of the coin-toss pane: loads the layout, the two coin models and sets up the camera and its two lights. */
 #define COIN_PANE_CLASS C_000eef78      /* the class is named after its constructor's address */
 #include "hst/coin_pane.h"

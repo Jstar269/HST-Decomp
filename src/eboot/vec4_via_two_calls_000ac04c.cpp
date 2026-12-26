@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ac04c end=0x000ac0f8 symbol=FUN_000ac04c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Clears two float outputs, defaults idx to the object word at +0x140, calls 0xadb10 to fill them, then 0xad2f0 to build a Vec4 from them, copied field by field to the result. */
 struct Vec4 { float x, y, z, w; };
 struct Obj {

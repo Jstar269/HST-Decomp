@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a6c8 end=0x0029a85c symbol=FUN_0029a6c8 lang=c++ data=0x003a7a94 */
 /* Clone of src/eboot/bone_lookup_00288f2c.cpp (hstclone.py tag c23fbop): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003a7a94-0x003a7aab) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Res { char pad[8]; int h; };
 struct Owner { char pad[0x8c]; Res *f8c; };
 

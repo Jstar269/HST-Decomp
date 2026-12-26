@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ff3cc end=0x000ff3f0 symbol=FUN_000ff3cc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define KEY_MIN_SIZE 0x14       /* smallest block that holds the keyed word */

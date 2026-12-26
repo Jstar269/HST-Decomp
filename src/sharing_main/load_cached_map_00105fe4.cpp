@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105fe4 end=0x00106324 symbol=FUN_00105fe4 lang=c++ helpers=FUN_0010532c@0x0010532c-0x00105358 */
-/* Hand-written reconstruction: port of load_cached_map_001006dc.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of load_cached_map_001006dc.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct Map { void *data; unsigned size, capacity; };
 struct FileOwner { char pad[0x54]; Map *map; unsigned char owned; };
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151d68 end=0x00151ea4 symbol=FUN_00151d68 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/equip_item_is_00151d68.c, rewritten against the disassembly and the exact twin 0x00151acc; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/equip_item_is_00151d68.c, rewritten against the disassembly and the exact twin 0x00151acc; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 /* The command record as this command reads it: a result register, a part number and an item. */

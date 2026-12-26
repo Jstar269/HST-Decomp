@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e82c0 end=0x000e8458 symbol=FUN_000e82c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_000e82c0.c); exact match verified; matching idiom: the 64-byte copy into the outgoing matrix is written as sub-struct copies in the order a,b,c,d,f,e (retail loads the last three-float group before the lone int word); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_000e82c0.c); exact match verified; matching idiom: the 64-byte copy into the outgoing matrix is written as sub-struct copies in the order a,b,c,d,f,e (retail loads the last three-float group before the lone int word); names and types await human review. */
 struct V3 { float x, y, z; };
 struct M16 { float f[16]; };
 struct W3 { float x, y, z; W3() {} };

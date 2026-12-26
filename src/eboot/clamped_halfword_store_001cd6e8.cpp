@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd6e8 end=0x001cd7f8 symbol=FUN_001cd6e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/flow_state.h"
 
 /* Host object (global DAT_0034a118): a table of virtual slots; only the last one is called here. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00140d58 end=0x001414e4 symbol=FUN_00140d58 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Empties the ground of a court: deletes the models and objects of every list, the walkers with their shadows, the
    groups and the two owned objects, and clears the lists and the flags. */
 #pragma inline_depth(8)

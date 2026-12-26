@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000babb8 end=0x000bae04 symbol=FUN_000babb8 lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly (Claude Opus 5.6, lane lib); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Opus 5.6, lane lib); exact match verified; names and types await human review. */
 extern "C" {
 static void FUN_000ba3ac(...) {}
 }

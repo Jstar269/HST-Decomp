@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c8188 end=0x000c82dc symbol=FUN_000c8188 lang=c++ */
-/* Hand-written reconstruction: port of state_slot_pick_000c48ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of state_slot_pick_000c48ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_0037c478[], DAT_0037c4f8[], DAT_0037c4b8[];
 extern "C" void FUN_000c7fa4(const char *, ...);
 struct Slot {

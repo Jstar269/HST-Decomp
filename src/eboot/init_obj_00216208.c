@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00216208 end=0x0021624c symbol=FUN_00216208 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct with Point3 floats; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct with Point3 floats; readability pass; exact match verified; names and types await human review. */
 #include "hst/target_obj.h"
 
 /* Reset the object and put the target on the current position. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00000788 end=0x000007f4 symbol=FUN_00000788 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the pointer is decremented before each callback call, not after it (Ghidra printed the post-decrement form, 4 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the pointer is decremented before each callback call, not after it (Ghidra printed the post-decrement form, 4 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
 typedef int code();
 
 void FUN_00000788(int param_1,code *param_2,int param_3,int param_4)

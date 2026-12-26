@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d638 end=0x0005d818 symbol=FUN_0005d638 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NOT exact yet. */
+/* Reconstruction by an AI agent from the disassembly; NOT exact yet. */
 struct Pair {
   float *data;
   unsigned size;

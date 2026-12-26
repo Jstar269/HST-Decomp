@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006dc58 end=0x0006ddb4 symbol=FUN_0006dc58 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* a0 = the object (current buffer index at +84, a pointer table at +100), a1 = the element index (stride 28),
    a2 = four floats. Each component is converted with a float -> unsigned int cast and stored as a byte; the
    fourth component is pre-scaled by 255/128. The table pointer and the index are reloaded for every byte

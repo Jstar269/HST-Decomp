@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013a7a0 end=0x0013a948 symbol=FUN_0013a7a0 lang=c++ */
 /* Clone of src/eboot/update_camera_state_0012f248.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* State switch of the camera object (0 = query manager, 1/default = follow, 2 = from source object, 3 = blend). Matching idioms: case 1 and default share one body (case 1: default:), the manager call is the 38th declared virtual (vtable offset 156), Basis b is declared before Mat local_90 (slots 80 and 16), and the pointer base+0x30 is computed before the first call (s1 in the delay slot). */
 struct Vec4 {
   float x, y, z, w;

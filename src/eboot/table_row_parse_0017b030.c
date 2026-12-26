@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017b030 end=0x0017b260 symbol=FUN_0017b030 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: FUN_00065140 returns float (no int-to-float casts), opt_strength_reduction off, stores use (offset & ~3), locals declared outer index, offset, inner index; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: FUN_00065140 returns float (no int-to-float casts), opt_strength_reduction off, stores use (offset & ~3), locals declared outer index, offset, inner index; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

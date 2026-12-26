@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00249790 end=0x00249a24 symbol=FUN_00249790 rodata=0x002da518 lang=c++ */
 /* Clone of src/eboot/state_machine_002395f8.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern void *DAT_003daec4;

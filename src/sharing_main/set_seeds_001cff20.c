@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cff20 end=0x001cff6c symbol=FUN_001cff20 lang=c99 helpers=FUN_001c9440@0x001c9440-0x001c946c */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_001c1d0c.c: addresses substituted, the same-file static log stub FUN_001c9440 defined in front of it and placed at its own retail address by helpers=: knowing the stub, MWCC puts the last global store in the delay slot of the sibling `j` and uses retail's v1/t3/t2, an extern stub differs in 18 of 19 words); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_001c1d0c.c: addresses substituted, the same-file static log stub FUN_001c9440 defined in front of it and placed at its own retail address by helpers=: knowing the stub, MWCC puts the last global store in the delay slot of the sibling `j` and uses retail's v1/t3/t2, an extern stub differs in 18 of 19 words); exact match verified; names and types await human review. */
 /* Stores five seeds and logs them with "Seed, %d, %d, %d, %d, %d\n" in address order of the five
    globals, so the third and fourth arguments are printed swapped. */
 extern int DAT_003eaafc;

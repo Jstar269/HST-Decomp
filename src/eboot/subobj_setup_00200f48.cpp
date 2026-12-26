@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00200f48 end=0x00201114 symbol=FUN_00200f48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/quad_config.h"
 
 /* Pane record: only the two words the setup touches. */

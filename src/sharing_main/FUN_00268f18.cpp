@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00268f18 end=0x002699bc symbol=FUN_00268f18 lang=c++ */
 /* Clone of src/eboot/FUN_00258a68.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: SetPos takes its offset by const reference so the offset load stays inside the null test; the id count is an explicit goto loop with a separate unsigned counter; the entry-kind test is a switch with case 1 before 'case 3: default:'; IsNull as !(p != 0) in a bool helper, as in FUN_002699bc); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: SetPos takes its offset by const reference so the offset load stays inside the null test; the id count is an explicit goto loop with a separate unsigned counter; the entry-kind test is a switch with case 1 before 'case 3: default:'; IsNull as !(p != 0) in a bool helper, as in FUN_002699bc); names and types await human review. */
 extern char DAT_002d10cc[];
 extern char DAT_002d10d0[];
 extern char DAT_002d10d4[];

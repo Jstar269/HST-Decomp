@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f6108 end=0x001f64d4 symbol=FUN_001f6108 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from the unreviewed draft wip/hole_advance_001f6108.cpp, 39 words off); exact match verified; names and types await human review. Clamp takes the value and the lower bound by value (bounds are const globals), the typeB test is a one-case switch. */
+/* Reconstruction by an AI agent from the disassembly (started from the unreviewed draft wip/hole_advance_001f6108.cpp, 39 words off); exact match verified; names and types await human review. Clamp takes the value and the lower bound by value (bounds are const globals), the typeB test is a one-case switch. */
 struct Course {
     unsigned char holes;
     char pad[288 - 1];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a0788 end=0x001a0840 symbol=FUN_001a0788 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void *FUN_000114c0(void *, int, int);
 
 struct Entry {

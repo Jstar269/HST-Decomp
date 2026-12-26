@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024d908 end=0x0024da48 symbol=FUN_0024d908 lang=c99 data=0x002fbdf8 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002fbdf8-0x002fbe06) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py) corrected by hand: calls are `pow(double,double)` (0xc07c is newlib pow), the float sum `(i+1)+NeedX` is computed in single precision before the double conversion, and the destination walker is the same base pointer in the i==0 branch via `threshold[i]` (base + i*4 + 0x30); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002fbdf8-0x002fbe06) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py) corrected by an AI agent: calls are `pow(double,double)` (0xc07c is newlib pow), the float sum `(i+1)+NeedX` is computed in single precision before the double conversion, and the destination walker is the same base pointer in the i==0 branch via `threshold[i]` (base + i*4 + 0x30); exact match verified; names and types await human review. */
 #include "hst/aityaku_table.h"
 
 extern float FUN_000657e4(AityakuTable *table, const char *column, int row);

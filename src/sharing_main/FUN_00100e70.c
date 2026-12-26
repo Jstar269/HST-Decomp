@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100e70 end=0x00100ef4 symbol=FUN_00100e70 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Info { char pad[0xc]; int kind; } Info;
 typedef struct Mgr { char pad[0x94]; Info *info; } Mgr;
 typedef struct Target { char pad[0x4c]; int state; } Target;

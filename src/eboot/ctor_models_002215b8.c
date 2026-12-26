@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002215b8 end=0x002216c4 symbol=FUN_002215b8 lang=c99 data=0x002f0d9c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f0d9c-0x002f0dc8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f0d9c-0x002f0dc8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/lay_pane.h"
 
 extern void FUN_00102e38(void *self);

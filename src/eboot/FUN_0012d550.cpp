@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012d550 end=0x0012d75c symbol=FUN_0012d550 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 template<typename T>
 struct Vector {

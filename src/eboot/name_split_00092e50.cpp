@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00092e50 end=0x00092ff8 symbol=FUN_00092e50 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
 /* Finds the file name and the bare name of the loader's current record (built from the record, or cut out of the
    first listed name between ':' and '_') and creates the item for it. */
 #pragma inline_depth(8)

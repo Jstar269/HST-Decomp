@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a9da8 end=0x000a9ec0 symbol=FUN_000a9da8 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // Check difference between two entries against threshold bounds
 
 typedef unsigned char undefined;

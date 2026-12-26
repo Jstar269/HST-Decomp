@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010d74c end=0x0010d93c symbol=FUN_0010d74c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes ag3 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes ag3 and terraflex); exact match verified; names and types await human review. */
 /* Draws a text node: works out its position and size from the parent's scale, then hands colour, position, shadow
    and clip rectangle to the text drawer. */
 struct Vec2 {

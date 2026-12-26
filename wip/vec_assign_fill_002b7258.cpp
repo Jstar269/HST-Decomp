@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b7258 end=0x002b73e4 symbol=FUN_002b7258 lang=c++ */
-/* Hand-written reconstruction (vector<C_002b6eb0>::assign(n, x)-style, libc++-like: recommend 0x2b74b8, reallocate 0x2b759c, erase tail 0x2b7450,
+/* Reconstruction by an AI agent (vector<C_002b6eb0>::assign(n, x)-style, libc++-like: recommend 0x2b74b8, reallocate 0x2b759c, erase tail 0x2b7450,
    inline fill_n over min(n, size) and inline construct-at-end loops with placement new; 4 words too long, see notes below). */
 inline void *operator new(unsigned, void *p) { return p; }
 template <class T> inline const T &Min_002b7258(const T &a, const T &b) { return b < a ? b : a; }

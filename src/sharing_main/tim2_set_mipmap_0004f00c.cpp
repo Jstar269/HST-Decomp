@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f00c end=0x0004f17c symbol=FUN_0004f00c lang=c++ */
-/* Hand-written reconstruction from src/eboot/tim2_create_0004e780.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/tim2_create_0004e780.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Sets the texture registers of a TIM2 file's only picture for mip mapping. */
 
 struct Tim2FileHeader {

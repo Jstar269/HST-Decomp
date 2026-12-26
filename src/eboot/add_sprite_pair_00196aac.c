@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00196aac end=0x00196c6c symbol=FUN_00196aac lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sprite {
   char pad0[4];
   short x0;

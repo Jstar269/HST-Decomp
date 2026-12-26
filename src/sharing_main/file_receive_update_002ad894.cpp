@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ad894 end=0x002ae294 symbol=FUN_002ad894 lang=c++ helpers=FUN_002ad710@0x002ad710-0x002ad73c rodata=0x002dba18 */
-/* Hand-written reconstruction: clone of the source of file_receive_update_0029e550.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_002ad710 is a same-file static placed by helpers= (its preserved v0 carries the FUN_002a8370 result past the two log calls). Matching idioms: one-case switch with default for the state==0 test; the save-size compare written need-first (NeedKB(recv) <= remain). */
+/* Reconstruction by an AI agent: clone of the source of file_receive_update_0029e550.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_002ad710 is a same-file static placed by helpers= (its preserved v0 carries the FUN_002a8370 result past the two log calls). Matching idioms: one-case switch with default for the state==0 test; the save-size compare written need-first (NeedKB(recv) <= remain). */
 #include "hst/net_receive.h"
 
 struct ReceiveScreen {

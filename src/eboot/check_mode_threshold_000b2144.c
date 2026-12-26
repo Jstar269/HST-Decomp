@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b2144 end=0x000b21cc symbol=FUN_000b2144 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: shared check and failure labels preserve the mode branches and float-result join; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: shared check and failure labels preserve the mode branches and float-result join; exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 
 typedef struct GameMode {

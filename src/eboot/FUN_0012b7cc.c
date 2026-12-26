@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b7cc end=0x0012b868 symbol=FUN_0012b7cc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Inner { char pad0[0xf0]; int f0; };
 struct Outer { char pad0[0x58]; struct Inner *f58; };
 extern int DAT_0033b4b0[]; extern int DAT_0033b4b4[]; extern int DAT_0033b4b8[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002805fc end=0x002807d0 symbol=FUN_002805fc lang=c99 data=0x002fe8d4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The three arms are written positive-test-first (formatToBuf != 0, then useAlt != 0): MWCC keeps the fall-through arm
    inline and puts the taken arm out of line, which is retail's layout. Data: its string literals (1 strings, 0x002fe8d4-0x002fe8ea) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern char DAT_002c0e20;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00257684 end=0x002577a4 symbol=FUN_00257684 lang=c99 */
 /* Clone of src/eboot/FUN_0024747c.c (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V4 { float x, y, z, w; };
 extern void FUN_002577a4(char *self, int on);
 extern void FUN_00055b64(void *dst, void *src);

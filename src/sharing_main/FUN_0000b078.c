@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000b078 end=0x0000b184 symbol=FUN_0000b078 lang=c99 cc=gcc171x-O2 */
 /* Clone of src/eboot/FUN_0000b060.c (hstclone.py tag a2c3s): addresses substituted; exact match verified; names and types await human review. */
-/* Library source: newlib libm s_cos.c function cos (fdlibm-derived; Sun Microsystems, Inc. 1993, freely redistributable with this notice), adapted by hand from the newlib source; exact match verified; names and types await human review. */
+/* Library source: newlib libm s_cos.c function cos (fdlibm-derived; Sun Microsystems, Inc. 1993, freely redistributable with this notice), adapted by an AI agent from the newlib source; exact match verified; names and types await human review. */
 typedef int __int32_t; typedef unsigned int __uint32_t;
 typedef union { double value; struct { __uint32_t lsw; __uint32_t msw; } parts; } ieee_double_shape_type;
 #define GET_HIGH_WORD(i,d) do { ieee_double_shape_type gh_u; gh_u.value = (d); (i) = gh_u.parts.msw; } while (0)

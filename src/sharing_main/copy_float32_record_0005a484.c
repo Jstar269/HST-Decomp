@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005a484 end=0x0005a59c symbol=FUN_0005a484 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v1) corrected by hand: typed the 0x84-byte record as float[32] plus two chars and kept the 32 explicit element assignments (a loop or whole-struct assignment compiles to a copy loop); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v1) corrected by an AI agent: typed the 0x84-byte record as float[32] plus two chars and kept the 32 explicit element assignments (a loop or whole-struct assignment compiles to a copy loop); exact match verified; names and types await human review. */
 typedef struct S { float f[32]; char a; char b; } S;
 
 S *FUN_0005a484(S *d, const S *s)

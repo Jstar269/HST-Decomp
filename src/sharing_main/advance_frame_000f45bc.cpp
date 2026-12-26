@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f45bc end=0x000f4618 symbol=FUN_000f45bc lang=c++ */
 /* Clone of src/eboot/advance_frame_000eeef4.cpp (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: signed modulo 32 and inline setter target->Set(val); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: signed modulo 32 and inline setter target->Set(val); exact match verified; names and types await human review. */
 
 extern "C" {
     extern int DAT_0037de4c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a0b84 end=0x002a0c60 symbol=FUN_002a0b84 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: reconstructed switch statement with empty case 4 and virtual interface calls; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: reconstructed switch statement with empty case 4 and virtual interface calls; readability pass; exact match verified; names and types await human review. */
 extern "C" void FUN_00103480();
 extern "C" void FUN_00103628(void *, int);
 

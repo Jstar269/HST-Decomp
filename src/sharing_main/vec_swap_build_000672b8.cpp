@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000672b8 end=0x00067358 symbol=FUN_000672b8 lang=c++ */
 /* Clone of src/eboot/vec_swap_build_00065e64.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
   int f0;
   int f4;

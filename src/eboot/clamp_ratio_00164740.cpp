@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164740 end=0x001647ec symbol=FUN_00164740 lang=c++ */
-/* Hand-written reconstruction from the disassembly (the last row is addressed through a `StatCurveRow *` local, `StatCurveRow *lastRow = rows + n;`, which keeps retail's base-first addu where `rows[n].col04` gives index-first; matching idiom: the ratio is an in-place divide `f = t - first; f = f / (last - first);` as in the sibling src/eboot/clamp_ratio_001646a0.cpp; EBOOT twin of src/sharing_main/clamp_ratio_00170bc4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the last row is addressed through a `StatCurveRow *` local, `StatCurveRow *lastRow = rows + n;`, which keeps retail's base-first addu where `rows[n].col04` gives index-first; matching idiom: the ratio is an in-place divide `f = t - first; f = f / (last - first);` as in the sibling src/eboot/clamp_ratio_001646a0.cpp; EBOOT twin of src/sharing_main/clamp_ratio_00170bc4.cpp); exact match verified; names and types await human review. */
 #include "hst/stat_curve.h"
 
 extern StatTable *DAT_00341510; /* curve rows */

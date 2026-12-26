@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010e278 end=0x0010e4ac symbol=FUN_0010e278 lang=c++ */
 /* Clone of src/eboot/vec_append_n_001084b8.cpp (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer (template instance): grow the capacity
    (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less than needed), reserve through an
    inline chain that builds the char flag one level below reserve() (so its slot follows the growth

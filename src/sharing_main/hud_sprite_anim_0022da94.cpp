@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022da94 end=0x0022de80 symbol=FUN_0022da94 lang=c++ */
-/* Hand-written reconstruction: port of hud_sprite_anim_0021e520.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_sprite_anim_0021e520.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the pop-up of a reward row: its first two sprites grow from the row's rectangle by a curve, the third one
    grows and fades out; after 12 frames the row's item and labels are shown. */
 struct Sprite {

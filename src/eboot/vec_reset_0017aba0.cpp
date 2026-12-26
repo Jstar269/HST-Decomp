@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017aba0 end=0x0017ac68 symbol=FUN_0017aba0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Container reset to capacity n for 4-byte elements (vec_reset_001a710c with the reserve inlined): clear the
    size through an inline shrink with an empty allocator temporary, free and forget the old block, then check
    n against max_size (0xffffffff / 4), allocate through an allocator temporary, report failures on newlib

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008ad08 end=0x0008ade4 symbol=FUN_0008ad08 lang=c99 rodata=0x002ce790 */
 /* Clone of src/eboot/FUN_00089648.c (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: enumerate the full dense case range (0..24) so MWCC emits the 25-entry jump table, and place .rodata (rodata=0x2ce790) so the table address matches; write the case-4 test as nested positive conditions. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: enumerate the full dense case range (0..24) so MWCC emits the 25-entry jump table, and place .rodata (rodata=0x2ce790) so the table address matches; write the case-4 test as nested positive conditions. */
 #include "hst/types.h"
 
 extern u8 DAT_003e19f8;

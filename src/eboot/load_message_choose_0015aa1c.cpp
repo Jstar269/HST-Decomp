@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015aa1c end=0x0015b66c symbol=FUN_0015aa1c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Chooses the hint that is shown while the game loads (the texts call it "Loadmes Calc"): collects the hints whose
    conditions fit in three lists (forced, not seen yet, seen), then takes the heaviest forced one or draws one. */
 #define LookedUpdate FUN_0015d0f0

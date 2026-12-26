@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001041f4 end=0x00106634 symbol=FUN_001041f4 lang=c++ data=0x002d8c24 helpers=FUN_001006b0@0x001006b0-0x001006dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* SpriteNodeList::LoadLayout: reads a layout table (first the texture list, then the sprite nodes with one part per row), builds the widgets that the type column asks for and hangs every node under a common root node. */
 #pragma inline_depth(8)
 #define MAX_PARTS 512

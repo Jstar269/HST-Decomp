@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127d5c end=0x00127dc4 symbol=FUN_00127d5c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: flag and parameter as unsigned char (lbu/andi), float first argument 0.0f (mtc1 zero) with the pointer in a0 (prototype void(float, void *)); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: flag and parameter as unsigned char (lbu/andi), float first argument 0.0f (mtc1 zero) with the pointer in a0 (prototype void(float, void *)); readability pass; exact match verified; names and types await human review. */
 #include "hst/motion_obj.h"
 
 extern void FUN_0005f110(float, void *);

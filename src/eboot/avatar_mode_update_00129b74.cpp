@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00129b74 end=0x00129f94 symbol=FUN_00129b74 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the dot product is an inline LengthSq() (a direct FUN_000224d8 call inside the compare loads the threshold global before the call and keeps it in $f20), the walk/run rate is `rate = K / f; rate *= len;` (one expression puts the length first in mul.s), the mode cases are written 0/4/5, 11, 12 (retail tests them in reverse); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the dot product is an inline LengthSq() (a direct FUN_000224d8 call inside the compare loads the threshold global before the call and keeps it in $f20), the walk/run rate is `rate = K / f; rate *= len;` (one expression puts the length first in mul.s), the mode cases are written 0/4/5, 11, 12 (retail tests them in reverse); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

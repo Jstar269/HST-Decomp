@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f6480 end=0x000f655c symbol=FUN_000f6480 lang=c++ */
 /* Clone of src/eboot/update_slots_boxes_000f0db8.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Slot_000f6480 {
     char pad0[0x60];
     float f60;

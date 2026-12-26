@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291340 end=0x00291434 symbol=FUN_00291340 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (lane fm2 near miss wip/clear_handle_table_00291340.c) corrected by hand: stop/unload moved into an inline returning unsigned char, matching idiom: the flag is copied through a temporary (`t = ok; if (ok) t = StopUnload(*p); ok = t;`), which puts the else copy in retail's non-likely beqz slot; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (lane fm2 near miss wip/clear_handle_table_00291340.c) corrected by an AI agent: stop/unload moved into an inline returning unsigned char, matching idiom: the flag is copied through a temporary (`t = ok; if (ok) t = StopUnload(*p); ok = t;`), which puts the else copy in retail's non-likely beqz slot; readability pass; exact match verified; names and types await human review. */
 extern unsigned char DAT_0034a7f8; /* nonzero while modules are loaded */
 extern int DAT_0034a7fc;
 extern char DAT_002ff4e4[]; /* "ERROR: sceKernelStopModule(): 0x%08x\n" */

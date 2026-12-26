@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00245ed0 end=0x00246144 symbol=FUN_00245ed0 lang=c++ */
-/* Hand-written reconstruction: port of ai_shot_table_load_00235da4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_shot_table_load_00235da4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/ai_shot_table_load_00235da4.cpp. */
 
 extern "C" {
 extern char DAT_0039d364;

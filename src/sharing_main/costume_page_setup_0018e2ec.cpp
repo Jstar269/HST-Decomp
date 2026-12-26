@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018e2ec end=0x0018e8a4 symbol=FUN_0018e2ec lang=c++ */
-/* Hand-written reconstruction: port of costume_page_setup_00181bf8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of costume_page_setup_00181bf8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Sets up the costume page of the select screen for character `id`: rebuilds the costume and the face lists without
    the character's own ones, places the three rows in the page and looks which of them have choices. */
 enum {

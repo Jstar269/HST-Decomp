@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fc8bc end=0x001fcde8 symbol=FUN_001fc8bc lang=c++ */
 /* Clone of src/sharing_main/state_update_0020afdc.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* State update of an object whose state word is at +0x4c (FUN_001fc718 sets it): states 2-5 are handled
    first and return; the remaining states move the +0x3c node's index at +0x8c between the bounds
    DAT_002ef040..DAT_002ef04c. The trailing `return;` of those cases (not `break;`) is what puts MWCC's branch

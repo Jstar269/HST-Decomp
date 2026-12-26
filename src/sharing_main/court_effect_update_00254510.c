@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00254510 end=0x002546b8 symbol=FUN_00254510 lang=c99 */
-/* Hand-written reconstruction: port of court_effect_update_00244308.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_effect_update_00244308.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Court effect object: only the fields this update uses. */

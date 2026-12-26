@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000958c8 end=0x000959b4 symbol=FUN_000958c8 lang=c++ */
 /* Clone of src/eboot/get_matrix_or_identity_000938b8.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Returns a 4x4 matrix by value (hidden result pointer in a0): the model's matrix for index idx (0x55240)
    when the object at +0x58 is set, else a copy of the global identity matrix at 0x2cc260. The unscheduled
    lwc1/swc1 pairs with one lui per field come from a user-declared memberwise copy constructor. Names

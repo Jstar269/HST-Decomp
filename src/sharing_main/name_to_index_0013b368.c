@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013b368 end=0x0013b564 symbol=FUN_0013b368 lang=c99 */
 /* Clone of src/eboot/name_to_index_0012fdb0.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (replaces the fm9 nested Ghidra draft with a flat else-if chain); matching idiom: the null-name arm assigns r = 0 explicitly (a bare early return folds to move v0,zero instead of retail's move v0,s0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (replaces the fm9 nested Ghidra draft with a flat else-if chain); matching idiom: the null-name arm assigns r = 0 explicitly (a bare early return folds to move v0,zero instead of retail's move v0,s0); exact match verified; names and types await human review. */
 extern char DAT_00382168[];
 extern char DAT_00382174[];
 extern char DAT_00382180[];

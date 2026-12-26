@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008f948 end=0x0008fbc8 symbol=FUN_0008f948 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of FUN_0008fcd8 (same local config copy, written as explicit member-copy-ctor calls); here the last FUN_000c24f0 argument is (float)n / FRAME_RATE (30.0f) and the follow-up call is FUN_0008e984(self, 2). */
 
 #define FRAME_RATE 30.0f

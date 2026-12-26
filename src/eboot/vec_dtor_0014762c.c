@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014762c end=0x00147724 symbol=FUN_0014762c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: the three calls to the delete function take their arguments (element buffer field, the buffer pointer *self, and the object itself); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: the three calls to the delete function take their arguments (element buffer field, the buffer pointer *self, and the object itself); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00000a00(void *);

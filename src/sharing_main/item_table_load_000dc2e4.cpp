@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dc2e4 end=0x000dc948 symbol=FUN_000dc2e4 lang=c++ data=0x0037d564 */
-/* Hand-written reconstruction: port of item_table_load_000d84e0.cpp from the other module with its assertion; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_table_load_000d84e0.cpp from the other module with its assertion; exact match verified; names and types await human review. */
 /* Loads the five item tables of the shop: one record for each row, stored in the kind's list under the number at the end of its label. */
 #pragma exceptions off
 

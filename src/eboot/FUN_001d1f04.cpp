@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d1f04 end=0x001d1f80 symbol=FUN_001d1f04 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5), refined by hstperm.py tag p4 random mutation from try/gen-a5/v17/FUN_001d1f04.cpp; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5), refined by hstperm.py tag p4 random mutation; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/pair_items_obj.h"
 

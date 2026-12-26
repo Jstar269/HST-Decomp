@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211ee8 end=0x00212154 symbol=FUN_00211ee8 lang=c++ */
-/* Hand-written reconstruction: port of map_mark_icon_draw_00203680.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of map_mark_icon_draw_00203680.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the icon of one mark of the map, tinted, when all of it is on the drawing area. */
 #define ICON_SIZE 42
 

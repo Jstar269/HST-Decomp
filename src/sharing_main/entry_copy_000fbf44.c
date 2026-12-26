@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbf44 end=0x000fbfa8 symbol=FUN_000fbf44 lang=c99 */
 /* Clone of src/eboot/entry_copy_000f6850.c (hstclone.py tag c34): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (entry copy: position by field, rotation as a struct); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; entry copy: position by field, rotation as a struct); exact match verified; names and types await human review. */
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct {

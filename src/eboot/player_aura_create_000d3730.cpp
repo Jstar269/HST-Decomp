@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d3730 end=0x000d399c symbol=FUN_000d3730 lang=c++ rodata=0x2c0580 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Rebuilds the aura of one player: frees the old one and creates a new grey one unless the player's motion or type
    rules it out. */
 #pragma inline_depth(8)

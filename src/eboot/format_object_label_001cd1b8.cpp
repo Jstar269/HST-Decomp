@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd1b8 end=0x001cd284 symbol=FUN_001cd1b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (the Ghidra pseudocode's two-branch null test became a ternary); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the Ghidra pseudocode's two-branch null test became a ternary); exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_002eaa7c[];   /* label format string */
 extern char DAT_002ea308[];   /* fallback name when the table entry is empty */

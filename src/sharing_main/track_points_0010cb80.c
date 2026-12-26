@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010cb80 end=0x0010cc9c symbol=FUN_0010cb80 lang=c99 */
 /* Clone of src/eboot/track_points_00106dc0.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Pt { unsigned short x, y, z, w; } Pt;
 typedef struct Track {
     char pad0[8];

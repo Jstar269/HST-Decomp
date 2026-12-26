@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001826b8 end=0x00182ac8 symbol=FUN_001826b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the ability panel of the select screen for character `id` in the given outfit: the five ability gauges (plain
    value, gain at the present level, gain of the outfit, both) with their marks, and the names of the four skills. */
 enum {

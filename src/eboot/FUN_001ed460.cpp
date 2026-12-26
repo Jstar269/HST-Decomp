@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ed460 end=0x001ed4a8 symbol=FUN_001ed460 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 
 struct VC_0 { virtual ~VC_0(); };

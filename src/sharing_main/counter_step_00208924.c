@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00208924 end=0x0020899c symbol=FUN_00208924 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies a->f1040 to b, then (while a->b521 and a->b1050 are set) steps the counter b->f33fc by one, clamped
    to [DAT_00396338, DAT_0039633c] (0 and 100 in the retail .data); the counter is cleared when a->b521 is clear
    or a->b1051 is set. The same body is inlined into FUN_00208a44. Names provisional. */

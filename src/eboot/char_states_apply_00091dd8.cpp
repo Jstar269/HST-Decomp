@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091dd8 end=0x00092078 symbol=FUN_00091dd8 lang=c++ */
-/* Hand-written reconstruction from the disassembly, sibling of char_state_apply_00092078.c; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, sibling of char_state_apply_00092078.c; exact match verified; names and types await human review. */
 #include "hst/char_model.h"
 
 enum { STATE_KEEP = 0x7fff, CHANNELS = 2 };

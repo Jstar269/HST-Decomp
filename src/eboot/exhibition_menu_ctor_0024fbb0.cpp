@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024fbb0 end=0x00250314 symbol=__ct__14ExhibitionMenuFv lang=c++ data=0x002fcb10 */
-/* Hand-written reconstruction from the disassembly (fields from the other functions of the class, 0x2505a0 to 0x25141c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (fields from the other functions of the class, 0x2505a0 to 0x25141c); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 #include "hst/exhibition_menu.h"

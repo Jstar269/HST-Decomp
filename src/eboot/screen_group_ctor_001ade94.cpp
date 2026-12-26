@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ade94 end=0x001ae7e8 symbol=__ct__10C_001ade94Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the group that owns the four menu screens: creates the main screen, the list screen, the result
    screen and the small dialog. The list screen and the dialog have inline constructors. */
 struct Handle {

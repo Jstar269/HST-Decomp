@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018bd80 end=0x0018c39c symbol=FUN_0018bd80 lang=c++ */
 /* Clone of src/sharing_main/render_to_texture_00198530.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Creates a camera, draws the character, reads the framebuffer region back and copies it into the locked texture,
    setting bit 15 where the depth buffer seen through the VRAM mirror at +0x288000 is non-zero; the character
    state touched for the draw is saved first and restored after. Matching idioms: `int i;` declared before the

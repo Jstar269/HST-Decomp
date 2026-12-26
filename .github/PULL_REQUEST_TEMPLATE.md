@@ -18,7 +18,7 @@
       and its obsolete `wip/` files
 - [ ] Each new source has a true line-2 provenance note, and no other source already covers the function
 - [ ] New compiler lessons, if any, are added to `docs/MWCC-NOTES.md`
-- [ ] No game data, decrypted modules, disassembly, keys or compiler binaries are included, and nothing from the game
+- [ ] No game data, decrypted modules, disassembly listings, keys or compiler binaries are included, and nothing from the game
       was posted to a web tool
 - [ ] I wrote this change (or name its source above), may submit it under the repository's licences (CC0-1.0 for
       `src/`, `wip/` and `symbols/`, MIT for tools and documentation), and name any AI tool I used

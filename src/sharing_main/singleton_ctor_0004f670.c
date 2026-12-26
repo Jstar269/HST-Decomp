@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f670 end=0x0004f7ec symbol=FUN_0004f670 lang=c99 data=0x00376530 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00376530-0x00376546) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00376530-0x00376546) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Constructor of the singleton whose deleting dtor is src/sharing_main/deleting_dtor_0004f7ec.c: zero the
    3-word member at +0x1a0a8, stop with "already exist." when the instance flag is set, clear the tables, name
    the 576 entries ".%04d" (sprintf 0x143b0) and reset the state fields. Matching idioms: `int base = (int)self;`

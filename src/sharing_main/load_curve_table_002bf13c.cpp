@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bf13c end=0x002bf344 symbol=FUN_002bf13c lang=c++ */
 /* Clone of src/eboot/load_curve_table_002af6ec.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (reader class pattern of src/eboot/init_items_from_config_001ed27c.cpp and virtual deleting dtor); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (reader class pattern of src/eboot/init_items_from_config_001ed27c.cpp and virtual deleting dtor); exact match verified; names and types await human review. */
 extern "C" {
 extern const char DAT_003abfec[];
 extern char DAT_003ac010;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d7e70 end=0x000d7eb8 symbol=FUN_000d7e70 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: pointer arithmetic replaced by a struct with array members, signed short elements, rolled do-while loops with an unsigned counter (matching idiom: `do { } while (++i < N)` keeps the constant-trip loops rolled, a for loop is fully unrolled); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: pointer arithmetic replaced by a struct with array members, signed short elements, rolled do-while loops with an unsigned counter (matching idiom: `do { } while (++i < N)` keeps the constant-trip loops rolled, a for loop is fully unrolled); exact match verified; names and types await human review. */
 typedef struct Rec_000d7e70 {
   short h000[6];
   char pad00c[0x98];

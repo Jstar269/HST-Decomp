@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fe984 end=0x000febfc symbol=FUN_000fe984 lang=c++ */
 /* Clone of src/eboot/status_update_000f9290.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; outer switch default-first places case 8 at fallthrough; inner switch case 3..1 lowers to ascending beq chain; 3rd arg 1 to FUN_001fa7c8 hoists li a2, 1 before switch comparison; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; outer switch default-first places case 8 at fallthrough; inner switch case 3..1 lowers to ascending beq chain; 3rd arg 1 to FUN_001fa7c8 hoists li a2, 1 before switch comparison; names and types await human review. */
 
 struct Global3386b0 {
     char pad[0x3c];

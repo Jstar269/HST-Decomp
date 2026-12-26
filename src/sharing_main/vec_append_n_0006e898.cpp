@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006e898 end=0x0006ec0c symbol=FUN_0006e898 lang=c++ */
-/* Hand-written reconstruction from the disassembly (split-buffer append recipe of src/sharing_main/vec_append_n_000edd98.cpp; 40-byte element of 20 shorts whose memberwise copy ctor copies 2- and 3-short sub-structs whole); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (split-buffer append recipe of src/sharing_main/vec_append_n_000edd98.cpp; 40-byte element of 20 shorts whose memberwise copy ctor copies 2- and 3-short sub-structs whole); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
 struct Flag { char v; Flag(char x) : v(x) {} };

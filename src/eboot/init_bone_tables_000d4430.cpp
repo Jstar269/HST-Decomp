@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4430 end=0x000d4758 symbol=FUN_000d4430 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Pushes a new 72-byte object onto the pointer vector at +0x3c (inline push_back, out-of-line grow takes an empty tag), resizes the 32-byte record vector at +0x48 to 4 entries (pad-derived local record = 8 never-written bytes above it), then fills one record per player with seven bone indices (-1 when player, part or skeleton root is missing). The first loop is written as a do-while with an explicit pointer so the compiler keeps the rolled loop; names provisional. */
 /* Empty marker argument passed by value to the out-of-line helpers. */
 struct Tag {};

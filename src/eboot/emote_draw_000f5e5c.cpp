@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f5e5c end=0x000f6400 symbol=FUN_000f5e5c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the balloons over the characters' heads: a picture from the sheet (kind 16 is animated), smaller with the distance to the camera, faded in and out, with an optional digit. */
 #pragma inline_depth(8)
 

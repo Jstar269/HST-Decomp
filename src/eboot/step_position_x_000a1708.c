@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a1708 end=0x000a1a78 symbol=FUN_000a1708 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sideways step of a player: save the position, return early while any of three state flags is set; take
    the direction from the analog x axis (FUN_000a2c58 = dead-zone test + atan2f) or from two 2-bit input
    fields, pick message ids, then move x by 0.01 * DAT_0034125c * sinf(angle) mirrored by the court side,

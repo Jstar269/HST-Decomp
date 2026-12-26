@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0994 end=0x000f0b24 symbol=FUN_000f0994 lang=c99 */
-/* Hand-written reconstruction from Ghidra pseudocode: float to unsigned char alpha unpack into 4 color words; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from Ghidra pseudocode: float to unsigned char alpha unpack into 4 color words; exact match verified; names and types await human review. */
 
 typedef struct Obj {
     char pad0[0x54];

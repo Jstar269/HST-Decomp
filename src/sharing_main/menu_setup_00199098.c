@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00199098 end=0x001991d4 symbol=FUN_00199098 lang=c99 data=0x00388518 */
 /* Clone of src/eboot/menu_setup_0018c8b8.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00388518-0x0038852f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Menu {
     char pad0[0x54];
     int f54;

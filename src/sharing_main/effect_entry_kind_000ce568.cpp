@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ce568 end=0x000ce7dc symbol=FUN_000ce568 lang=c++ rodata=0x002d0630 */
-/* Hand-written reconstruction from the disassembly (Effect.cpp debug build: asserts at lines 1531 and 1586 through the empty variadic stub FUN_000cb244; jump-table bodies written in retail address order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Effect.cpp debug build: asserts at lines 1531 and 1586 through the empty variadic stub FUN_000cb244; jump-table bodies written in retail address order); exact match verified; names and types await human review. */
 extern "C" void FUN_000cb244(...);
 extern char DAT_0037c690[];
 extern char DAT_0037cd88[];

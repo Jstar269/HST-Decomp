@@ -5154,3 +5154,21 @@ Read from public pages only; nothing of ours was sent anywhere. Try these before
   first, is a copy member by member (`to.pool = ...; to.at = ...`), by `lwc1` it is a structure copy.
 - 2026-12-25 (0x1210e4, 0x121ec4 and twins 0x12c2b8, 0x12d098, EXACT after many lanes at 4 to 7 words; lane huge, from huge3's draft): retail loads a member (`position.first`) AFTER the sums that build another iterator, ours before them, and every respelling of the function that reads the member either leaves it or swaps two registers. The lever is the OTHER object: let one operand of its first sum go through `static inline T *Value(T *const &v) { return v; }`, here `Iter begin() { Iter r(Value(data_) + start_, data_, data_ + cap_, data_ + start_); return r; }` with `Iter b; b = begin();` in the caller. Value on the last argument works too, on the second or third it does nothing, and with a direct `return Iter(...)` or `Iter b = begin();` 44 words or more differ. Order before scheduling decides both the place of a load and its register: when a fix gives one and loses the other, look at what is computed in front.
 - 2026-12-25 (0x001acc30 / 0x001ba298, lane near): order of SPILL SLOTS in a loop. Reassigning a spilled local inside the loop, `x = Value(x);` with `static inline int Value(const int &v) { return v; }`, moved the induction offset to the lowest slot and that local above it (11 to 6 words); where in the loop it stood did not matter. Then the order in which the locals are DECLARED, apart from the order in which they are assigned, set the rest (6 to 0). Declaration order alone had no useful effect before. `x = x`, `x += 0`, a by-value inline or a reference parameter did nothing.
+## 2026-12-25 which mwccpsp build made the C++ runtime, and which the game
+Every build of the kit against accepted sources with the profile flags. The runtime block is 0x6e8-0x3000, 74 functions
+in each of the two game modules (148), among them operator new 0xbcc and its nothrow form 0xb30; two functions a module
+are C89 copies of their C99 sources, because the older builds have no C99.
+| build | runtime block, exact of 148 | EBOOT.BIN, exact of 7,770 | what differs |
+|---|---|---|---|
+| 121-151 | 38-82 | not run | many functions of the runtime |
+| 180 | 138 | 6,414 | 0x7f4, 0x8d8, 0x1314, 0x15ec and 0x1960 of the runtime: too old |
+| 192 | 148 | 6,874 | game code from 0x1b788 on |
+| 201 | 148 | 6,876 | game code from 0x1b788 on |
+| 205 | 148 | 7,091 | game code from 0x1b944 on: 531 mismatches, 145 sources that do not compile, 3 that do not link |
+| 210 | 144 | 7,770 | 0xb30 and 0xbcc of the runtime |
+| 219 | 144 | 7,770 | 0xb30 and 0xbcc of the runtime |
+- The runtime fits builds 192 to 205, not told apart; `mwcc205` is the newest of them. About 2,200 other forms of 0xb30
+  and 0xbcc failed with build 219. The other functions of the block are exact with build 219 too and stay on it.
+- The game's own code fits 210 and 219 and does not tell them apart, so "219" is our choice of two. (The accepted
+  sources were written against build 219, which counts in its favour when an older build differs.)
+- 0x3000-0x4500 fits every build from 192 to 219 and settles nothing, so the gate allows `mwcc205` only up to 0x3000.

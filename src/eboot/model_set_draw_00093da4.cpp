@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00093da4 end=0x000943d0 symbol=FUN_00093da4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the shadows of a model set (one long shadow between the feet, or one blob for each of seven bones, projected along the light) and then the visible models. */
 #pragma inline_depth(8)
 

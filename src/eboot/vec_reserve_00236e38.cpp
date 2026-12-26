@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00236e38 end=0x00236f44 symbol=FUN_00236e38 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipes of src/eboot/vec_reserve_member_00237138.cpp and vec_shrink_destroy_00236db4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipes of src/eboot/vec_reserve_member_00237138.cpp and vec_shrink_destroy_00236db4.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n) for the 560-byte element type: allocate a temporary vector of capacity n (0x23790c, empty tag by value),
    copy-construct the old elements into it (0x236f44), swap capacity/data/size with the temporary and let its destructor
    destroy the old elements (sub-array dtor loop as in 0x236db4) and free the old block. Names provisional. */

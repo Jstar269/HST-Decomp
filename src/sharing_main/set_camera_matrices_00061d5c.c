@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061d5c end=0x00061e34 symbol=FUN_00061d5c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed fields as float to emit lwc1/swc1 and typed fallback pointer to DAT_003da704; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed fields as float to emit lwc1/swc1 and typed fallback pointer to DAT_003da704; exact match verified; names and types await human review. */
 
 extern char *DAT_003da704;
 extern float FUN_0000c018(float angle);

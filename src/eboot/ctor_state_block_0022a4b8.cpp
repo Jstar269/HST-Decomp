@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022a4b8 end=0x0022a744 symbol=__ct__10C_0022a4b8Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a 0xb460-byte object: the embedded block at +0xa210 is constructed (FUN_0022a744), the whole object is zeroed, a few fields are set, then a fresh temporary block is assigned over it (memberwise copy; layout as in assign_001ca92c.cpp). Matching idioms: `#pragma opt_unroll_loops off` keeps the 15-element loop rolled; the block is aligned(16) (16-byte-aligned temporary at the bottom of the 4704-byte frame). */
 #pragma opt_unroll_loops off
 extern "C" void FUN_000114c0(void *, int, int);

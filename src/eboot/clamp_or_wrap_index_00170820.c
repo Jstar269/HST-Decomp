@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170820 end=0x00170874 symbol=FUN_00170820 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: struct views for the entry table, local entry pointer `e = t->ents + t->idx`, wrap flag tested `!= 0` with the wrapped value first in both branches; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: struct views for the entry table, local entry pointer `e = t->ents + t->idx`, wrap flag tested `!= 0` with the wrapped value first in both branches; exact match verified; names and types await human review. */
 typedef struct Ent_00170820 {
   int f0;
   int count;

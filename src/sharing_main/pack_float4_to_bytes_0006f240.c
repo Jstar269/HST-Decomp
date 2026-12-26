@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f240 end=0x0006f3e0 symbol=FUN_0006f240 lang=c99 */
-/* Hand-written reconstruction: port of pack_float4_to_bytes_0006dc58.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pack_float4_to_bytes_0006dc58.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned int u32;
 typedef unsigned char u8;
 

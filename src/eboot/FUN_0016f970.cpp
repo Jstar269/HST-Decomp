@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016f970 end=0x0016fab8 symbol=FUN_0016f970 lang=c++ */
 /* Clone of src/sharing_main/FUN_0017bbbc.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the lookup is a static inline Find() with an early return inside the loop (this alone gives retail's saved-register order cur=s0, this=s1, item=s2); the found item is returned through the const operator[] and the call argument is read through the const getter GetId() so MWCC reloads the data pointer / id instead of CSE-ing them; int index against the unsigned Size() keeps the loops rolled with i*4 recomputed and the count reloaded per pass. */
 struct Item {
   int id;

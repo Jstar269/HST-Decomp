@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bc7b0 end=0x001bc8f0 symbol=FUN_001bc7b0 lang=c++ */
 /* Clone of src/eboot/clamp_node_001af0d8.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 
 extern int DAT_00389a68;
 extern int DAT_00389a6c;

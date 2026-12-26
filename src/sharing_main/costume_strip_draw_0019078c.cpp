@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019078c end=0x00190fd0 symbol=FUN_0019078c lang=c++ */
-/* Hand-written reconstruction: port of costume_strip_draw_00184040.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of costume_strip_draw_00184040.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the costume strip of the character select screen for character `id`: the costume name, the ten costume
    pictures with their frames, the two scroll arrows and the row of page dots. A locked or empty character gets the
    "unknown" name and an unselected strip. */

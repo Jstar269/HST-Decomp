@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028c0f8 end=0x0028c204 symbol=FUN_0028c0f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the config constants (g->fcc + 1, g->fd0 + 1) and the end pointer are read into locals before the loop; spelled inside the loop condition they are not hoisted (73 words). The empty Tag passed by value to AtEnd gives retail's 16-byte frame slot. */
 
 struct Rec {

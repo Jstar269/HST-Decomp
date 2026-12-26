@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00280ff0 end=0x00281064 symbol=FUN_00280ff0 lang=c99 helpers=FUN_002803d8@0x002803d8-0x00280404 */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/FUN_00280ff0.c, completed with its same-file static helper FUN_002803d8 defined in front of it and placed at its own retail address by helpers=); the field store moved in front of the FUN_002b7898 call; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss wip/FUN_00280ff0.c, completed with its same-file static helper FUN_002803d8 defined in front of it and placed at its own retail address by helpers=); the field store moved in front of the FUN_002b7898 call; exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern u32 DAT_00338ac4;
 extern char DAT_002fe91c[];

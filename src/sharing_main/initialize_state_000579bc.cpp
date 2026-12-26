@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000579bc end=0x00057aac symbol=FUN_000579bc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: used a by-value empty tag for the third helper argument and a typed member address; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: used a by-value empty tag for the third helper argument and a typed member address; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct EmptyTag_000579bc {};

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110294 end=0x00110370 symbol=FUN_00110294 lang=c99 */
 /* Clone of src/eboot/init_0010a4d4.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: the function returns int (the stripped print call is declared int and its result is stored back into the checked value, which is returned: `if (r) r = print(fmt, r); return r;`), which keeps r in v0 and gives retail beqzl/move a1,v0 shape; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: the function returns int (the stripped print call is declared int and its result is stored back into the checked value, which is returned: `if (r) r = print(fmt, r); return r;`), which keeps r in v0 and gives retail beqzl/move a1,v0 shape; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_0037fba4[];

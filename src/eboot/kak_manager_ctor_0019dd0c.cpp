@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019dd0c end=0x0019ee24 symbol=__ct__10KakManagerFPC8KakMatchUciiP8CharaRecP8CharaRec lang=c++ data=0x002e1b6c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The confirmation screen of a match: works out from the running mode what the player may change, fills the slots of the
    players and their partners and sets every list row to its start. */
 #include "hst/kak_manager.h"

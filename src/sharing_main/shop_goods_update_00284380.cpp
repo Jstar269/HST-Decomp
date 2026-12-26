@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00284380 end=0x00287d7c symbol=FUN_00284380 lang=c++ data=0x003a71c8 */
-/* Hand-written reconstruction: port of shop_goods_update_00273284.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shop_goods_update_00273284.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop's pages of heads, bodies and accessories: scrolls the list, moves the cursor, shows the chosen
    article on the character and turns it, and asks whether it is to be bought. */
 #define HST_SHARING_MAIN

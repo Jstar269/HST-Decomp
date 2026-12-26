@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bc13c end=0x000bc2ac symbol=FUN_000bc13c lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly, with the same-file helper placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with the same-file helper placed by helpers=; exact match verified; names and types await human review. */
 
 #include "hst/child_event.h"
 

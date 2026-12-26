@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013830c end=0x001388e8 symbol=FUN_0013830c lang=c++ */
-/* Hand-written reconstruction: port of lobby_load_0012cea0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_load_0012cea0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Lobby::Load (lobby.cpp): picks the area and the room from the lobby table, then loads the clip boxes, lights, ground,
    collision, placement and sounds of the room and makes a gimmick for every placed motion object. */
 struct Model {

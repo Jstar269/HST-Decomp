@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101db8 end=0x00101e78 symbol=FUN_00101db8 lang=c++ data=0x002d8b10 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), mem_fun(&Elem::f_000ffbdc)) over a vector<Elem *> member at +0x10.
    PTMF {0, -1, 0x000ffbdc} at data=0x002d8b10 relocates against f_000ffbdc__13Elem_00101c18Fv. */
 

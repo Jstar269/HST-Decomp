@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b868 end=0x0012b8e8 symbol=FUN_0012b868 lang=c99 */
 /* Clone of src/sharing_main/sub_negative_check_00136cd4.c (hstclone.py tag c034920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
   char pad0[0x110];
   int f110;

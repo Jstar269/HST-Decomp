@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002536f0 end=0x0025395c symbol=FUN_002536f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the loop keeps a separate widget counter `k` (retail walks a pointer bumped by 4 with the +16 displacement left in the access); the inlined bit test takes an unused by-value empty Tag, which only reserves the hidden never-written stack slot that makes retail's frame 48 bytes (any single hidden slot gives it); `none()` is `!any()` so the empty test is the materialised `(mask != 0) ^ 1`. */
 #include "hst/text_bank_lookup.h"
 

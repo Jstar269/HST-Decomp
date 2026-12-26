@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e6600 end=0x001e6dd4 symbol=FUN_001e6600 lang=c++ rodata=0x002d6f2c helpers=FUN_001df9b4@0x001df9b4-0x001df9e0 */
-/* Hand-written reconstruction: port of wheel_gather_001d8854.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline helpers Mean and Distance put their result in a parameter, which fixes the order of the loads. */
+/* Reconstruction by an AI agent: port of wheel_gather_001d8854.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline helpers Mean and Distance put their result in a parameter, which fixes the order of the loads. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

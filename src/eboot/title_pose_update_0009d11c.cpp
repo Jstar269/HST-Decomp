@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009d11c end=0x0009da90 symbol=FUN_0009d11c lang=c++ data=0x002d45b8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Idle motions of a player who stands or sits: picks the first motion at random, waits, plays a weighted random variation, returns to the base motion, and blinks. */
 
 #define MODE_IDLE 23

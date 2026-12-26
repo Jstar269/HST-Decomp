@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b2240 end=0x001b2380 symbol=FUN_001b2240 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Positional voice update. When the handle behind handle_ref is still valid, computes a
    distance-based volume (FUN_001b247c), reports it scaled by 128 (FUN_00062a9c), stores it through the
    optional out_volume pointer, computes the signed direction angle (FUN_001b25bc) and reports that as

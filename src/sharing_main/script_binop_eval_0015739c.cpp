@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015739c end=0x001578ac symbol=FUN_0015739c rodata=0x002d1cf8 lang=c++ */
-/* Hand-written reconstruction: port of script_binop_eval_0014ba88.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of script_binop_eval_0014ba88.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern const char DAT_003834cc[], DAT_00383520[], DAT_00383534[], DAT_00383548[], DAT_0038350c[];
 extern char DAT_003b172c[];

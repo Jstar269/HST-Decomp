@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017d9b8 end=0x0017da40 symbol=FUN_0017d9b8 lang=c99 */
 /* Clone of src/eboot/fun_0017168c.c (hstclone.py tag u4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (started from hstgen.py tag a1/v0); matching idiom: reuse total for total < 5 so MWCC branches on the comparison result register; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from hstgen.py tag a1/v0); matching idiom: reuse total for total < 5 so MWCC branches on the comparison result register; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_001c0018(void *, int *);

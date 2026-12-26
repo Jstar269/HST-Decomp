@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022f7ac end=0x0022f8ac symbol=FUN_0022f7ac lang=c++ */
 /* Clone of src/eboot/apply_float_range_00220238.cpp (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: typed nested float fields and used a const-reference clamp helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: typed nested float fields and used a const-reference clamp helper; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

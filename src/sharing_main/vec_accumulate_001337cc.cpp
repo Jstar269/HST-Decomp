@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001337cc end=0x001339d4 symbol=FUN_001337cc lang=c++ */
 /* Clone of src/eboot/vec_accumulate_0012855c.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` so that the by-value Vec4 parameter copies of the inline Combine/Add are expanded (their copy ctor otherwise stays an out-of-line call), by-value inline parameters (Combine(Vec4,Vec4), Vec4::Add(Vec4)) give the retail slot layout; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` so that the by-value Vec4 parameter copies of the inline Combine/Add are expanded (their copy ctor otherwise stays an out-of-line call), by-value inline parameters (Combine(Vec4,Vec4), Vec4::Add(Vec4)) give the retail slot layout; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4 {
     float x, y, z, w;

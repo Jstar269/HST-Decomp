@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020fbf0 end=0x00210134 symbol=FUN_0020fbf0 lang=c++ rodata=0x002c961c */
-/* Hand-written reconstruction from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
 #define FLT_MAX 3.40282347e+38f
 
 struct Vec4 {

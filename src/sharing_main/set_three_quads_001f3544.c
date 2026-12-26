@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f3544 end=0x001f3688 symbol=FUN_001f3544 lang=c99 */
 /* Clone of src/eboot/set_three_quads_001e532c.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Bytes4 {
     unsigned char b0, pad1, b1, pad3, b2, pad5, b3, pad7;
 } Bytes4;

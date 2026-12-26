@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028f0bc end=0x0028f3ac symbol=FUN_0028f0bc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 enum { ROWS = 5, COLUMNS = 20, EXTRAS = 4 };
 
 struct Tag {};

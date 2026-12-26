@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d53c end=0x0014d630 symbol=FUN_0014d53c lang=c++ helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_0014c610 placed by helpers=; the factory returns the object it creates, and both loop counters are block-scoped); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_0014c610 placed by helpers=; the factory returns the object it creates, and both loop counters are block-scoped); exact match verified; names and types await human review. */
 #include "hst/script_node.h"
 
 /* Command carrying a block of ints: id, count, then the data. */

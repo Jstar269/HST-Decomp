@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025d078 end=0x0025d660 symbol=FUN_0025d078 lang=c++ */
 /* Clone of src/eboot/emit_gimmick_effects_0024ce70.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct CVec {
     float x, y, z, w;
     CVec() {}

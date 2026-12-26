@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d0cfc end=0x000d0f2c symbol=FUN_000d0cfc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx1 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx1 and terraflex); exact match verified; names and types await human review. */
 /* Constructor of the swing trail effect: empty lists, then the default tables of colours and settings. */
 struct Tag {};
 enum { ROW_COUNT = 2, INITIAL_ITEMS = 16 };

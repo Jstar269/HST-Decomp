@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000429c8 end=0x00042ab8 symbol=FUN_000429c8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by hand: modeled the state offsets and virtual cleanup slot; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: modeled the state offsets and virtual cleanup slot; exact match verified; names and types await human review. */
 
 struct Obj {
   virtual void cleanup(int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e7124 end=0x000e7198 symbol=FUN_000e7124 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Tween {
     char pad[0x2f8];
     float f2f8;

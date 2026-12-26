@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00047920 end=0x00047d58 symbol=FUN_00047920 lang=c++ */
-/* Hand-written reconstruction from the disassembly (decomp-opus lane 2026-11-04, Claude Opus 5.5); the state test is a switch with its cases in reverse order (retail's beq chain) and FUN_00047d58 takes pointer arguments; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (decomp-opus lane 2026-11-04, Claude Opus 5.5); the state test is a switch with its cases in reverse order (retail's beq chain) and FUN_00047d58 takes pointer arguments; exact match verified; names and types await human review. */
 /* 60 Hz note: once per frame. playTime (save +0x48) counts frames, clamped at 0xfffffff0. DAT_00310fe0 selects the rate passed to FUN_00062150: 30.0f when 0, 60.0f when set. DAT_0031101c counts frames while FUN_000487c8() returns 0. */
 struct Pad { int pad[0x80 / 4]; unsigned int held; };
 struct Ui {

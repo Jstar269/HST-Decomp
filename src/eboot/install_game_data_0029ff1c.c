@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029ff1c end=0x002a0058 symbol=FUN_0029ff1c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the saved status as the variadic error argument. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the saved status as the variadic error argument. */
 #include "hst/types.h"
 
 /* Install job as seen by the worker thread (the thread argument points at a pointer to it). */

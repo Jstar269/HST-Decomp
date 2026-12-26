@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fe448 end=0x000ff3cc symbol=FUN_000fe448 lang=c++ data=0x002d88c0 helpers=FUN_000fcc4c@0x000fcc4c-0x000fcc78 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* FileBundle::ReadFile: reads one file out of a bundle on the Memory Stick (index, decoding and checksum as for the game data).
    Returns its size, -1 when it does not fit or the user gave up, 0 when it is missing. */
 #include "hst/game_data.h"

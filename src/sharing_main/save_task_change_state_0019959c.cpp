@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019959c end=0x0019b92c symbol=FUN_0019959c lang=c++ rodata=0x002d2a54 helpers=FUN_00199570@0x00199570-0x0019959c,__dt__7StrPairFv@0x0019b92c-0x0019b98c */
-/* Hand-written reconstruction: port of save_task_change_state_0018cdbc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of save_task_change_state_0018cdbc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* SaveTaskBody::ChangeState (named by its message): enters a state of the save task. A state starts the save utility,
    shows a message or its question, or opens the keyboard for the user's name; the idle state takes the next request. */
 #define HST_TEXT_BANK_SHARING

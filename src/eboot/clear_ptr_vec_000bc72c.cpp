@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bc72c end=0x000bc800 symbol=FUN_000bc72c lang=c++ */
 /* Clone of src/sharing_main/clear_ptr_vec_000bfba0.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ iterator loop with !(a == b) and two-level vector destructor hierarchy calling __dt__10V_000c214cFv; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ iterator loop with !(a == b) and two-level vector destructor hierarchy calling __dt__10V_000c214cFv; exact match verified; names and types await human review. */
 struct Elem {
     int x;
 };

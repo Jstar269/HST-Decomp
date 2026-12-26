@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00285334 end=0x00285af0 symbol=FUN_00285334 lang=c++ data=0x002fe9b8 */
-/* Hand-written reconstruction from the disassembly (fields of the player from assign_002831c0.cpp and copy_entry_state_00282518.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (fields of the player from assign_002831c0.cpp and copy_entry_state_00282518.c); exact match verified; names and types await human review. */
 #include "hst/room_record.h"
 
 typedef unsigned char u8;

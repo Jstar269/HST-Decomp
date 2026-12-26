@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002956ec end=0x00295cc4 symbol=FUN_002956ec lang=c99 rodata=0x002cac60 helpers=FUN_00294684@0x00294684-0x002946b0 */
-/* Hand-written reconstruction from the disassembly (same-file static debug-print stub FUN_00294684 placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static debug-print stub FUN_00294684 placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 #include "hst/install_job.h"
 
 typedef struct TextBank TextBank;

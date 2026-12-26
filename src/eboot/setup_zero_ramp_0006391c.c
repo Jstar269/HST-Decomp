@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006391c end=0x00063a0c symbol=FUN_0006391c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Continued the setup_transform reconstruction using the shared ramp layout. */
 #include "hst/ramp_obj.h"
 

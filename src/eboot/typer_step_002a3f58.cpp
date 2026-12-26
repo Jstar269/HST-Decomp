@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a3f58 end=0x002a41ac symbol=FUN_002a3f58 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* One step of the text typer: copies 1, 2 or 3 characters (control codes and UTF-8 sequences count as one)
    with the typing sound, and signals the end of the text after four idle steps. */
 #pragma inline_depth(8)

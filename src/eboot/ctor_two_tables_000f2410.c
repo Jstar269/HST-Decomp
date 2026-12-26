@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f2410 end=0x000f2548 symbol=FUN_000f2410 lang=c99 data=0x002d79b4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d79b4-0x002d79e0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d79b4-0x002d79e0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/sabu_pane.h"
 
 extern void FUN_00102e38(SabuPane *self);

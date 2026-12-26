@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d7734 end=0x001d7a14 symbol=FUN_001d7734 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: `!((lt != 0) ^ 1)` on a precomputed int `lt = st < 3` (a plainer `if (!b && lt)` or `b || st >= 3` changes the
    first call's layout); `bool` second parameter of FUN_000ffb3c (an int parameter adds an `andi a1,v0,0xff`); the second slot
    pointer's centre is `(short)(int)((float)cy2 + 30.0f)`. Same CenterX/MidX helpers as src/eboot/recenter_rects_0026b2f0.cpp. */

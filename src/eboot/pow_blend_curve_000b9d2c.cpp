@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b9d2c end=0x000b9edc symbol=FUN_000b9d2c lang=c++ */
-/* Hand-written reconstruction from the disassembly (from the near miss wip/pow_blend_curve_000b9d2c.cpp); matching idiom: the blend point DAT_002d4a64 is a const global whose later reads go through a one-float struct view so they reload; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss wip/pow_blend_curve_000b9d2c.cpp); matching idiom: the blend point DAT_002d4a64 is a const global whose later reads go through a one-float struct view so they reload; exact match verified; names and types await human review. */
 extern "C" {
 extern const float DAT_002d4a64;
 struct BlendF { float v; };

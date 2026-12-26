@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00013b64 end=0x00013cd8 symbol=_reclaim_reent lang=c99 cc=gcc171-O2 */
-/* Library source: newlib 1.12.0 libc_reent/reent.c function _reclaim_reent, preprocessed (comments kept; __DYNAMIC_REENT__ defined), trimmed to this function (the other functions of the file stay external) and adapted by hand: the lists are freed as the retail code does it, and one more call follows the cleanup; built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
+/* Library source: newlib 1.12.0 libc_reent/reent.c function _reclaim_reent, preprocessed (comments kept; __DYNAMIC_REENT__ defined), trimmed to this function (the other functions of the file stay external) and adapted by an AI agent: the lists are freed as the retail code does it, and one more call follows the cleanup; built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
 FUNCTION
 	<<reent>>---definition of impure data.

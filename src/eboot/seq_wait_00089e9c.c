@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089e9c end=0x0008a1b0 symbol=FUN_00089e9c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; the player slot is addressed as a byte offset `(char *)o->players + (s << 2)` (retail adds the scaled index first); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; the player slot is addressed as a byte offset `(char *)o->players + (s << 2)` (retail adds the scaled index first); names and types await human review. */
 
 struct Cfg {
     char pad[0xa0];

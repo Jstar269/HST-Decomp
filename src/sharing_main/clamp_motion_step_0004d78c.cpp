@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004d78c end=0x0004da18 symbol=FUN_0004d78c lang=c++ */
 /* Clone of src/eboot/clamp_motion_step_0004d414.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     float W() const { return w; }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151b94 end=0x00151c80 symbol=FUN_00151b94 lang=c++ data=0x002dc5a8 */
-/* Hand-written reconstruction (port of src/sharing_main/FUN_0015dc74_0015dc74.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc5a8-0x002dc5be) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/sharing_main/FUN_0015dc74_0015dc74.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc5a8-0x002dc5be) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 extern unsigned char DAT_003402f0;
 extern unsigned char DAT_003083cc;

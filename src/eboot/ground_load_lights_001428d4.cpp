@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001428d4 end=0x00142f90 symbol=FUN_001428d4 lang=c++ data=0x002dbb68 */
 /* Stage_LoadLightingAndFog: courtlight/playerlight/balllight/fogsetting.csv; see docs/DATA-TABLES.md Data: its string literals (1 strings, 0x002dbb68-0x002dbb7a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Ground (ClassGround.cpp, per the Sharing twin's assert strings) light setup: set default ambient and two
    directional lights on the light manager, read them back into three light sets, override them from the
    row-indexed CSV files (each open asserted in the debug build), then load <base><dir>/pointlight.dat and

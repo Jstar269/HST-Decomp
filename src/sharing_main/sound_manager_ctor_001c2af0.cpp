@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c2af0 end=0x001c2cb8 symbol=__ct__12SoundManagerFv lang=c++ */
 /* Twin of src/eboot/sound_manager_ctor_001b4edc.cpp with the Sharing module's addresses; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the list is set up through a local pointer and the address of a record slot is taken before new */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the list is set up through a local pointer and the address of a record slot is taken before new */
 
 /* the list's inline operations are expanded into the constructor */
 #pragma inline_depth(8)

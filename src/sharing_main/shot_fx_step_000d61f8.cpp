@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d61f8 end=0x000d6b6c symbol=FUN_000d61f8 lang=c++ */
-/* Hand-written reconstruction: port of shot_fx_step_000d25c8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_fx_step_000d25c8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the shot effects: moves the trail with the ball, leaves a ring behind a ball that comes at the net fast,
    fades and removes the old rings, ends everything at the next hit and advances the extra effect. */
 #include "hst/shot_fx.h"

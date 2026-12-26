@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d45a4 end=0x000d4698 symbol=FUN_000d45a4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: rebuilt the mode ladder as a switch and typed the float cleanup argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: rebuilt the mode ladder as a switch and typed the float cleanup argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00059ca4(void *, int);

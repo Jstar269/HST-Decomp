@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00241c08 end=0x00241ca0 symbol=FUN_00241c08 lang=c99 */
 /* Clone of src/eboot/select_index_00231b08.c (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a3/v0) corrected by hand: typed the record tables as floats and used the short-circuit index guard; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3/v0) corrected by an AI agent: typed the record tables as floats and used the short-circuit index guard; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int DAT_0039bf28;

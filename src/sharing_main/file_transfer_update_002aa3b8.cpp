@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aa3b8 end=0x002aabf0 symbol=FUN_002aa3b8 lang=c++ helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction: port of file_transfer_update_0029b148.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of file_transfer_update_0029b148.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_002db65c[], DAT_002db644[], DAT_002db62c[];
 
 #include "hst/net_xfer.h"

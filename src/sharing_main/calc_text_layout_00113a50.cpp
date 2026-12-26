@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00113a50 end=0x00113c40 symbol=FUN_00113a50 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ struct layout, const-ref Clamp helper, and switch statement for alignment mode; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ struct layout, const-ref Clamp helper, and switch statement for alignment mode; exact match verified; names and types await human review. */
 struct Self_00113a50 {
     char pad00[0xf8];
     int f0f8;

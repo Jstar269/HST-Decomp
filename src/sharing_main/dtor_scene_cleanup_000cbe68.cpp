@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cbe68 end=0x000cc190 symbol=FUN_000cbe68 lang=c++ */
 /* Clone of src/eboot/dtor_scene_cleanup_000c82c8.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: FUN_00059ca4 takes -1 as its second argument (shared with the id store), FUN_0005ff00(float, obj), delete[] argument, loop index/pointer in their own block-scope variables, vector clear as shrink(n, Alloc()) via a Vec cast, opt_strength_reduction off; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: FUN_00059ca4 takes -1 as its second argument (shared with the id store), FUN_0005ff00(float, obj), delete[] argument, loop index/pointer in their own block-scope variables, vector clear as shrink(n, Alloc()) via a Vec cast, opt_strength_reduction off; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #include "hst/types.h"
 

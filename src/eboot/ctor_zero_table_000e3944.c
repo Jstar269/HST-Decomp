@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e3944 end=0x000e3a10 symbol=FUN_000e3944 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: pointer local declared and initialised before the counter (swaps the v1/a0 registers of the unrolled clear loop), typed arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: pointer local declared and initialised before the counter (swaps the v1/a0 registers of the unrolled clear loop), typed arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/rec_array_obj.h"
 

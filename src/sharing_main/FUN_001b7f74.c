@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b7f74 end=0x001b807c symbol=FUN_001b7f74 lang=c99 */
 /* Clone of src/eboot/FUN_001aa9a8.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 typedef struct { char pad[10]; unsigned char enabled; char tail[37]; } Entry;
 typedef struct { char pad[0x88]; unsigned char *checks; char gap1[0xd4]; Entry *entries; char gap2[0x140]; unsigned char clear; } Manager;
 extern void FUN_00105470(int, int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024d5b8 end=0x0024d808 symbol=FUN_0024d5b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Switch on a small code (a1) for the object at a0; always returns 0. Codes 0xe/0x16 set +0x208 = -1, force +0x3c to 1,
    copy the Vec4 at +0x210 to +0x230 and call FUN_000550c8; code 8 calls FUN_0024ba68 and bumps +0x240 (unless the global
    state at +0x3c is 7); code 0xc may set the flag byte at +0x268 (and DAT_0034a778) depending on the state word at +0x20c

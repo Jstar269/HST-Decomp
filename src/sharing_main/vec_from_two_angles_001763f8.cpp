@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001763f8 end=0x00176528 symbol=FUN_001763f8 lang=c++ */
 /* Clone of src/eboot/vec_from_two_angles_0016a234.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

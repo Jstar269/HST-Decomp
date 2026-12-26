@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065740 end=0x000657e4 symbol=FUN_00065740 lang=c++ */
-/* Hand-written reconstruction: port of csv_get_value_00066a84.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of csv_get_value_00066a84.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Node { Node *l; Node *r; unsigned parent; const char *key; int value; };
 struct Iter {

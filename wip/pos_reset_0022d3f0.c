@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d3f0 end=0x0022d49c symbol=FUN_0022d3f0 lang=c99 */
-/* Near miss, 5 words off (agent snE3-01): hand-written from the disassembly. Block layout, branch polarity, CSE'd p210 pointer, constants and both branches are exact; only the head differs: retail issues `lui; lwc1 $f3` BEFORE `sw ra,12(sp)` and `lwc1 $f2` before `swc1 $f3,96(v1)`; ours has sw ra first and swc1 before lwc1 $f2. */
+/* Near miss, 5 words off (agent snE3-01): written by an AI agent from the disassembly. Block layout, branch polarity, CSE'd p210 pointer, constants and both branches are exact; only the head differs: retail issues `lui; lwc1 $f3` BEFORE `sw ra,12(sp)` and `lwc1 $f2` before `swc1 $f3,96(v1)`; ours has sw ra first and swc1 before lwc1 $f2. */
 extern float DAT_002f34a8;
 extern float DAT_0034a354;
 extern float DAT_0034a358;

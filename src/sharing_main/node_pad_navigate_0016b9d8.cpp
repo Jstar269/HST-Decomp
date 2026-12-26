@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016b9d8 end=0x0016be80 symbol=FUN_0016b9d8 lang=c++ */
 /* Clone of src/eboot/node_pad_navigate_0015f44c.cpp (hstclone.py tag dsn67): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

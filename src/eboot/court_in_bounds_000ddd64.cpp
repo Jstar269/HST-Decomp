@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ddd64 end=0x000ddf10 symbol=FUN_000ddd64 lang=c++ */
-/* Hand-written reconstruction: port of court_in_bounds_000e1f50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_in_bounds_000e1f50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Body { char pad[0x110]; float height; };
 struct Game { char pad[0x88]; Body *body; };
 struct Vec3 { float x, y, z; };

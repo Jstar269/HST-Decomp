@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00187724 end=0x00187954 symbol=FUN_00187724 lang=c99 */
 /* Clone of src/eboot/table_row_parse_0017b030.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: FUN_000660f0 returns float (no int-to-float casts), opt_strength_reduction off, stores use (offset & ~3), locals declared outer index, offset, inner index; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: FUN_000660f0 returns float (no int-to-float casts), opt_strength_reduction off, stores use (offset & ~3), locals declared outer index, offset, inner index; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bb408 end=0x000bb540 symbol=FUN_000bb408 lang=c++ */
 /* Clone of src/eboot/FUN_000b8118.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, byte-exact. The last word was the record-element
+/* Reconstruction by an AI agent from the disassembly, byte-exact. The last word was the record-element
    address: `((char *)self + 136) + off` (base plus constant first, integer offset added last) gives
    retail`s `addu v0,v0,s0`; both `24 * k + (int)self` and `(char *)self + off + 136` canonicalise to
    `addu v0,s0,v0`. Names and types await human review. */

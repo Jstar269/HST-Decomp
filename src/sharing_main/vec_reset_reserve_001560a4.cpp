@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001560a4 end=0x00156154 symbol=FUN_001560a4 lang=c++ */
 /* Clone of src/eboot/vec_reset_reserve_0014a7bc.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Word vector re-reserve: clear the size through `int n = size; shrink(n, Alloc());` (unfolded size - size;
    the empty allocator temporary gives the 16-byte frame slot), free the old block, then the inline reserve(n)
    (length check through 0x43b4, allocate, report failure on newlib stderr and abort). The second argument

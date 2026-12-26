@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021c3c8 end=0x0021c5d4 symbol=FUN_0021c3c8 lang=c99 */
-/* Hand-written reconstruction: port of aim_shot_gate_0020d82c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of aim_shot_gate_0020d82c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/aim_shot_gate_0020d82c.c. */
 extern int FUN_0001342c(void);
 extern void FUN_00022478(float *, float *, float *);
 

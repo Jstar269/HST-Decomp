@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006b958 end=0x0006c10c symbol=FUN_0006b958 lang=c++ rodata=0x002cc5bc */
-/* Hand-written reconstruction: port of particle_quad_0006a3f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
-/* Add one particle (see particle_emitter_draw_0006b1a4.cpp) to a vertex buffer as two triangles, from vertex `first`
+/* Reconstruction by an AI agent: port of particle_quad_0006a3f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Add one particle (see an earlier draft) to a vertex buffer as two triangles, from vertex `first`
    on. The particle turns to the viewer or stands in the plane of its model; colour, rotation and size follow the
    easing functions it names. Returns the number of vertices in the buffer. */
 #pragma inline_depth(8)

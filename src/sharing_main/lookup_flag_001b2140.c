@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b2140 end=0x001b2194 symbol=FUN_001b2140 lang=c99 */
 /* Clone of src/eboot/lookup_flag_001a4b74.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Looks param_2 up in the int table at +0x360 (length +0x364) and returns whether the parallel table at
    +0x36c holds a non-zero entry for the same index; 0 when the value is not in the table.
    Matching idioms: #pragma opt_strength_reduction off keeps retail's per-iteration "sll idx,2"; the guard

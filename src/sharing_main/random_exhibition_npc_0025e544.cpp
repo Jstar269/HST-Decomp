@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e544 end=0x0025e904 symbol=FUN_0025e544 lang=c++ data=0x003a4968 */
-/* Hand-written reconstruction: port of random_exhibition_npc_0024e30c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of random_exhibition_npc_0024e30c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #define MAX_NPCS 256
 #define NPC_STATE_POOLED 0         /* state 0: goes to the fallback pool */
 #define NPC_STATE_LIMITED_MAX 10   /* states 1..10: listed when the per-state check passes */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c8c88 end=0x001c8cc8 symbol=FUN_001c8c88 lang=c99 */
 /* Clone of src/eboot/set_items_flag_001baf40.c (hstclone.py tag s10181937g9r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  - the `unsigned char c = v;` local must be declared INSIDE the `if (i < l->count)` block that guards the
 //    do-while, not before the loop.  Only then does the `andi a2,a1,0xff` narrowing conversion land in the

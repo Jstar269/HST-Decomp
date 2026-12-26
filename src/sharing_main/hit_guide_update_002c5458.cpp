@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c5458 end=0x002c5f4c symbol=FUN_002c5458 lang=c++ */
-/* Hand-written reconstruction: port of hit_guide_update_002b5780.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hit_guide_update_002b5780.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_SHARING_MAIN
 #pragma inline_depth(8)
 #include "hst/hit_guide.h"

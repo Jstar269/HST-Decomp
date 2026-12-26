@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1384 end=0x001b150c symbol=FUN_001b1384 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 #define LOAD_ENTRY_COUNT 113

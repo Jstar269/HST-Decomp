@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005829c end=0x00058384 symbol=FUN_0005829c lang=c++ */
-/* Hand-written reconstruction: clone of the source of release_slot_00057648.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of release_slot_00057648.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag c2): the seed differed only in the tail; the one change that makes it exact is the (int) on the array index of the load, which makes MWCC compute idx*4 again after the call as retail does. Exact match verified; names and types await human review. */
 struct Node {
   char pad[0xf0];

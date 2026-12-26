@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c2cb8 end=0x001c2e50 symbol=FUN_001c2cb8 lang=c++ */
 /* Clone of src/eboot/obj_dtor_lists_001b50a4.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Destructor body of a class with two list members (+0x3c, +0xf0), 18 owned slots, two delete[] arrays. Matching idiom: the nested `if (l)` x3 in ClearList reproduces the three inlined member null checks; out/first/last iterators are address-taken locals declared in that order. */
 struct Node;
 struct Iter {

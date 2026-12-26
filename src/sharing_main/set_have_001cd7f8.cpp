@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cd7f8 end=0x001cd870 symbol=FUN_001cd7f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* menuglobal.cpp (debug build, line 2005): stores the "have" state of item idx (0..639, byte table at +0xd4c,
    the inline range-checked accessor of the EBOOT indexed_slot_address_0016b390 family) after asserting
    0 <= p_have < eDAT_HAVE_NUM (7). FUN_001c9440 is the module's empty variadic assert printer. Names provisional. */

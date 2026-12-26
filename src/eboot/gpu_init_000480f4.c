@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000480f4 end=0x00048258 symbol=FUN_000480f4 lang=c99 */
-/* Hand-written reconstruction: port of gpu_init_00048250.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gpu_init_00048250.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_0000449c(), FUN_000045d8(), FUN_00004c3c(), FUN_0000503c(), FUN_000050b0(), FUN_00005104(), FUN_000051b8();
 extern void FUN_0000527c(), FUN_000052b8(), FUN_00005258(), FUN_0000521c(), FUN_000051f4(), FUN_0000515c(), FUN_00005180();
 extern void FUN_00005170(), FUN_00005190(), FUN_00004f60(int, int), FUN_00005b34(), FUN_00048258(), FUN_00061e8c();

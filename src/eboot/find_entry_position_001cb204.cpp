@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cb204 end=0x001cb334 symbol=FUN_001cb204 lang=c++ */
-/* Hand-written reconstruction: clone of the source of find_entry_position_001cb334.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of find_entry_position_001cb334.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
 /* Clone of src/sharing_main/find_entry_position_001d993c.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies the 80-byte entries of the global list (DAT_0033b574+0xc04) into a local vector (FUN_001ce440 = range init), finds the entry with the given id, stores its +0x40 vector to *pos and *pos + the +0x30 vector to *out (inline operator+ over FUN_00022418, rotated return copy), destroys the copy (FUN_001474d0 = vector dtor) and returns 1, else 0. Matching idioms: the derived iterator tag is passed as a temporary rnd_tag() (lb a3,44(sp) from a never-written slot; a named tag local sits at 48); the entry is read through a reference local `const Elem &e = *it;` (a direct `it->id == id` gives bnel s2,v0 in either operand order); the vector dtor is called explicitly with flag 0 as retail does (a local with a real dtor passes -1; 0 is what a base subobject gets); free operator!= written !(a == b). */
 struct Vec4 {
     float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023c040 end=0x0023c2ac symbol=FUN_0023c040 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x0023c040.c as a guide).
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x0023c040.c as a guide).
    NEAR MISS (lane pn4): 155/155 words, 9 differ, all in the final rect block (+0x244..+0x270). */
 struct Item {
   virtual void v0();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211520 end=0x00211c10 symbol=FUN_00211520 lang=c++ */
-/* Hand-written reconstruction: port of lensflare_streaks_draw_00202cb8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lensflare_streaks_draw_00202cb8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { FLARE_MAX = 12, STREAK_MAX = 20 };
 
 union Color {

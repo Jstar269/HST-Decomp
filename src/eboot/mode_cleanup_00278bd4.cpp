@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00278bd4 end=0x00278dc0 symbol=FUN_00278bd4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    matching idiom: the "source = self->source" copy is written in both arms of the mode==3 test (it must stay a shared
    local), the count guard is spelled "<= 3" (a "< 4" test reuses the load register and loses retail's slti $at),
    the skipped-store path uses goto tail, and the mode chain is a descending ==-chain, not a switch. */

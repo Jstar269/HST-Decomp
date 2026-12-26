@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aecf4 end=0x001aedc8 symbol=FUN_001aecf4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: fixed branch condition to use r->f4 > v->c400 for at-reg comparison, adjusted inner counter logic; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: fixed branch condition to use r->f4 > v->c400 for at-reg comparison, adjusted inner counter logic; exact match verified; names and types await human review. */
 struct Base { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); };
 struct Counter { char pad0[36]; int f24; int f28; };
 struct Holder { Base *p; char pad1[688]; Counter *f2b4; char pad2[328]; int c400; };

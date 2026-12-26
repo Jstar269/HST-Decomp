@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001abe98 end=0x001ac388 symbol=FUN_001abe98 lang=c++ rodata=0x002c5a04 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls slot 1 with 1 on all ten widgets, then with 0 on the set chosen by the game mode byte (+0x11c, read through
    the sub-object pointer at +0xf4, which retail keeps in s1) and the flag byte +0x3a1, and runs the per-slot helpers
    FUN_001abd8c / FUN_001ab530 for the same mode. Both switches list every label 0..5 (jump tables, the second's

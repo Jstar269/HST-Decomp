@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222f58 end=0x0022305c symbol=FUN_00222f58 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed subobject access in loop, block-scoped counter/pointer in clear loops; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed subobject access in loop, block-scoped counter/pointer in clear loops; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 #include "hst/prize_display.h"

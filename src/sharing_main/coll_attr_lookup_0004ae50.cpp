@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004ae50 end=0x0004af74 symbol=FUN_0004ae50 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* collision.cpp (assert strings): sample a 4-bit attribute map at normalised (x, y) and map it through the 16-entry lookup table. */
 extern const char DAT_00376028[];   /* "assertion \"%s\" failed: file \"%s\", line %d\n" */
 extern const char DAT_0037612c[];   /* "0 <= u" */

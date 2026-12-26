@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005708c end=0x00057344 symbol=FUN_0005708c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Rebuild the scale of every bone from the pose of the first frame: the lengths of the three axes of its matrix, with
    the parent's scale worked in first (used by row_scale_inverse_00058b78.cpp). */
 /* the exception tables of new[] are off, as in the retail build */

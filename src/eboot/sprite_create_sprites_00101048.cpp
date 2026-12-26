@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101048 end=0x00101194 symbol=FUN_00101048 lang=c++ */
-/* Hand-written reconstruction: port of sprite_create_sprites_00106984.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sprite_create_sprites_00106984.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* sprite.cpp: assert(!m_is_sprite_created) (line 634), reserve room for n sprites when the vector is empty, then
    create n 0x9c-byte sprites, set their owner, initialise each from ids[i] (0x106324) and push it back (the
    full case goes to the out-of-line grow 0x10cdb0). The vtable stores stand in for the inline ctor chain. */

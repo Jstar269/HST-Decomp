@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00045160 end=0x000451c8 symbol=FUN_00045160 lang=c99 */
 /* Clone of src/sharing_main/lower_bound_00045260.c (hstclone.py tag u1r5e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Entry {
     unsigned short key;

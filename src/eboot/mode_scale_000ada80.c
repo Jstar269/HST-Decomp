@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ada80 end=0x000adb10 symbol=FUN_000ada80 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj { char pad[0x580]; float a; char pad2[0x1c]; float b; };
 

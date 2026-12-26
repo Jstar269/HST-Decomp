@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d48f8 end=0x000d4b28 symbol=FUN_000d48f8 lang=c++ */
 /* Clone of src/eboot/effect_ctor_000d0cfc.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx1 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx1 and terraflex); exact match verified; names and types await human review. */
 /* Constructor of the swing trail effect: empty lists, then the default tables of colours and settings. */
 struct Tag {};
 enum { ROW_COUNT = 2, INITIAL_ITEMS = 16 };

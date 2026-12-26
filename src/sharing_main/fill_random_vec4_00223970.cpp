@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00223970 end=0x00223cd8 symbol=FUN_00223970 lang=c++ */
 /* Clone of src/eboot/fill_random_vec4_00214ae4.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed structs in C++, float compares with the variable on the left, the two side flags as unsigned char, swap variables c1/c2 copied before the four position calls (called in the order other, self, p2, p1), second table slot read as `*(Player **)((char *)pl + (u + 2) * 4)` (unfolded index), flag-set arm first, `Max(const float &, const float &)` returning by value for the double global load, `scale` / `z0` / `x0` declared in that order for the FPR numbering; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed structs in C++, float compares with the variable on the left, the two side flags as unsigned char, swap variables c1/c2 copied before the four position calls (called in the order other, self, p2, p1), second table slot read as `*(Player **)((char *)pl + (u + 2) * 4)` (unfolded index), flag-set arm first, `Max(const float &, const float &)` returning by value for the double global load, `scale` / `z0` / `x0` declared in that order for the FPR numbering; exact match verified; names and types await human review. */
 #include "hst/types.h"
 struct Player {
   char pad0[0x144];

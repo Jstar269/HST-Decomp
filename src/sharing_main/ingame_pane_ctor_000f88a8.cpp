@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f88a8 end=0x000f8c24 symbol=FUN_000f88a8 lang=c++ */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, after an exact draft cloned from src/eboot/inpane_ctor_000f31e0.cpp, rewritten with typed lists; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, after an exact draft cloned from src/eboot/inpane_ctor_000f31e0.cpp, rewritten with typed lists; exact match verified; names and types await human review. */
 
 /* The object behind a part of the layout; slot 5 of its virtual interface takes a priority. */
 struct PartWidget {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fb3dc end=0x001fb54c symbol=FUN_001fb3dc lang=c++ rodata=0x002d9218 */
 /* Clone of src/eboot/dispatch_state_001ed06c.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003e1f60;
 struct Ret {
     char pad[0x4c];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010ba20 end=0x0010bc70 symbol=FUN_0010ba20 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: the two sound-mask objects are volatile (unused second word kept in memory) and the inline helper takes a plain struct pointer. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: the two sound-mask objects are volatile (unused second word kept in memory) and the inline helper takes a plain struct pointer. */
 #include "hst/types.h"
 #include "hst/mode_list.h"
 

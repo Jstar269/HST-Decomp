@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005fcec end=0x0005fdd0 symbol=FUN_0005fcec lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d0fc8[];
 extern const char DAT_002d1000[];
 extern int FUN_00012ad0(const char *format, ...);

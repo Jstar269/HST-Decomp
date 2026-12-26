@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004cd8c end=0x0004cee8 symbol=FUN_0004cd8c lang=c++ */
-/* Clone of src/eboot/load_file_0004cad0.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Clone of src/eboot/load_file_0004cad0.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Loads a whole file into a new block. A texture file (.i3r) gets a second block when the first one crosses a 16
    MB border. Returns 0 on any error. */
 #pragma inline_depth(8)

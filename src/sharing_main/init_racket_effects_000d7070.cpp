@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d7070 end=0x000d738c symbol=FUN_000d7070 lang=c++ data=0x0037d148 */
-/* Hand-written reconstruction (port of src/eboot/init_racket_effects_000d3414.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/init_racket_effects_000d3414.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct Tag {};
 struct Obj;
 struct Slot {

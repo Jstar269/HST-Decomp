@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286db0 end=0x00286e08 symbol=FUN_00286db0 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 
 /* Virtual interface of the actor (the vtable pointer is CmdActor.vtbl). */

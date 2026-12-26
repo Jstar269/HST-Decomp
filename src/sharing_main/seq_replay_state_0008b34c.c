@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008b34c end=0x0008b55c symbol=FUN_0008b34c lang=c99 */
-/* Hand-written reconstruction: port of seq_replay_state_00089c8c.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of seq_replay_state_00089c8c.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/scene.h"
 #include "hst/court.h"
 #include "hst/pad_state.h"

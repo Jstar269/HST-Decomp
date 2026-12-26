@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00152a70 end=0x00152b5c symbol=FUN_00152a70 lang=c++ */
 /* Clone of src/eboot/FUN_00147188.cpp (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(3)
 struct Tag {};
 struct Elem { int flags; int pad[9]; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146ce0 end=0x00146d44 symbol=FUN_00146ce0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: the delete call (0xa00) takes *param_1 as argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: the delete call (0xa00) takes *param_1 as argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
 #include "hst/vec_reserve.h"
 
 extern void FUN_00000a00(void *);

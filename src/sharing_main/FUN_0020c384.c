@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020c384 end=0x0020c520 symbol=FUN_0020c384 lang=c99 */
-/* Hand-written reconstruction: clone of the source of FUN_001fdbb4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of FUN_001fdbb4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Two-bit state of four pad buttons packed in one byte. */

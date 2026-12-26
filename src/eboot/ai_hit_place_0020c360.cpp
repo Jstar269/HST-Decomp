@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020c360 end=0x0020d6fc symbol=FUN_0020c360 lang=c++ rodata=0x002c9468 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* PlayerAI: chooses the place where the computer player meets the ball. Tries a smash first, then draws one of nine ways
    to choose the place from the weights of the AI parameters until one works, and at last moves the place to the side of
    the forehand and adds a random error. */

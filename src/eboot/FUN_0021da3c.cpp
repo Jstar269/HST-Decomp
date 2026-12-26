@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021da3c end=0x0021dad4 symbol=FUN_0021da3c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/lobby_gauge.h"
 
 extern "C" {

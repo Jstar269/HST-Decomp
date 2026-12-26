@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201114 end=0x00201228 symbol=FUN_00201114 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/game.h"
 
 struct Widget_00201114 {

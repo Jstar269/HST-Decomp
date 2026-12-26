@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001f0f0 end=0x0001f1fc symbol=__dt__12Obj_0001f0f0Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct Obj_0001f0f0;
 struct ListNode_0001f0f0 {
     ListNode_0001f0f0 *prev;

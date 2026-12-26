@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044550 end=0x000447b8 symbol=FUN_00044550 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 112: ra 76, s3 72, s2 68, s1 64, s0 60, f24 52, f23 48, f22 44, f21 40, f20 36,
    six float temporaries at sp+88..108 and one outgoing float argument at sp+0. a0 = the render object (handle at
    +0x19074), a1 = the sprite record, a2 = a shape/context pointer, a3 = the passthrough value for the last call. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cf8c4 end=0x001cfa60 symbol=FUN_001cf8c4 lang=c++ */
-/* Hand-written reconstruction: port of item_slot_fill_001c16b0.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the parameter is copied to a const local; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_slot_fill_001c16b0.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the parameter is copied to a const local; names and types await human review. */
 
 #define ITEM_COUNT 15
 

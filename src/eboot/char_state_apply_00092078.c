@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00092078 end=0x00092258 symbol=FUN_00092078 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: restored the float types, split the table index into two statements and reordered the float/int call parameters; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: restored the float types, split the table index into two statements and reordered the float/int call parameters; readability pass; exact match verified; names and types await human review. */
 #include "hst/char_model.h"
 
 extern float DAT_002d2900; /* lower bound of the blend value for item 2 */

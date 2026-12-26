@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4390 end=0x001d4578 symbol=FUN_001d4390 lang=c++ */
-/* Hand-written reconstruction: port of scene_item_update_001c5fc4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scene_item_update_001c5fc4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_00391f58[], DAT_0039232c[], DAT_00391fac[];
 extern "C" void FUN_001d0468(const char *, ...);
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d8854 end=0x001d9028 symbol=FUN_001d8854 lang=c++ rodata=0x002c69e4 helpers=FUN_001d08f0@0x001d08f0-0x001d091c */
-/* Hand-written reconstruction from the disassembly (state change from wheel_menu_input_001d2138.cpp, layout from hst/wheel_slots.h); exact match verified; names and types await human review. Matching idiom: the inline helpers Mean and Distance put their result in a parameter, which fixes the order of the loads. */
+/* Reconstruction by an AI agent from the disassembly (state change from wheel_menu_input_001d2138.cpp, layout from hst/wheel_slots.h); exact match verified; names and types await human review. Matching idiom: the inline helpers Mean and Distance put their result in a parameter, which fixes the order of the loads. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

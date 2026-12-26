@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa0e4 end=0x001fa23c symbol=FUN_001fa0e4 lang=c99 */
 /* Clone of src/sharing_main/prize_submit_stats_002087cc.c (hstclone.py tag c1222b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 typedef struct PrizeStatEntry {
   int w00; /* +0x00 */

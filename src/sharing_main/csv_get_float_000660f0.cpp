@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000660f0 end=0x000661a0 symbol=FUN_000660f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp (debug build): the float value of cell (row, column). Two asserts from the retail
    strings: "row < GetNumRow()" (line 204, this function's string pool at 0x377108) and
    "column < GetNumColumn(row)" (line 210; its strings sit in the inline-function pool at 0x2cc4a0, so

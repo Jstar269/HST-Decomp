@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c8dc8 end=0x001c9220 symbol=FUN_001c8dc8 lang=c99 */
-/* Hand-written from the pseudocode; six-flag render gate, 16-word record copy, two virtual calls at slots 0x9c and 0x20. */
+/* Written by an AI agent from the pseudocode; six-flag render gate, 16-word record copy, two virtual calls at slots 0x9c and 0x20. */
 
 typedef int code();
 

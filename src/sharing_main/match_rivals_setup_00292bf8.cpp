@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00292bf8 end=0x00293668 symbol=FUN_00292bf8 lang=c++ helpers=FUN_002918a8@0x002918a8-0x002918d4 data=0x003a7844 */
-/* Hand-written reconstruction: port of match_rivals_setup_002817e0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of match_rivals_setup_002817e0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* Adhoc_matching.cpp (debug build): in mode 3 pick the two rivals of the match, fill their slots from the character
    table and, when the flag at 0x3417be is set, build them as renamed copies ("Npc_998_%02d", "Npc_999_%02d"); then
    give both slots the strength that belongs to the option bits. */

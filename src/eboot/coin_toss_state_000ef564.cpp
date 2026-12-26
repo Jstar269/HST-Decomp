@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ef564 end=0x000ef978 symbol=FUN_000ef564 lang=c++ rodata=0x002c0b18 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Enters a state of the coin toss: shows the items, draws the result, sets the speed of the spin or shows the winner. */
 #include "hst/coin_pane.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c0d20 end=0x000c0e5c symbol=FUN_000c0d20 lang=c++ */
 /* Clone of src/eboot/search_slot_by_key_000bd7a4.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the not-found result is assigned to a separate res and both paths meet at one store via goto L); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the not-found result is assigned to a separate res and both paths meet at one store via goto L); names and types await human review. */
 
 extern "C" {
 extern int DAT_0037be5c;

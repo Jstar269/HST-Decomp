@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002244bc end=0x0022452c symbol=FUN_002244bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Returns the requested mode, or 0 when mode 1 or 2 is not available: FUN_00098e54 / FUN_00098e9c are the
    "neither query 1 nor 3" / "neither query 2 nor 3" tests (src/sharing_main/neither_query_*.c). They are bool
    functions called with the object although they ignore it (`move a0,s1` before the second call); comparing the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00055768 end=0x00055798 symbol=FUN_00055768 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern float FUN_000543c4(int);
 

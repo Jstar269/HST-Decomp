@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186a2c end=0x00186d64 symbol=FUN_00186a2c lang=c99 */
 /* Clone of src/sharing_main/widget_state_switch_00193178.c (hstclone.py tag c025720): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: else-if ladder rewritten as a switch (cases written 0..4), typed Obj/RecSet/Rec/Sprite views, case 1's dropped second argument restored (1) and the state passed on to FUN_001857b0, flag bytes unsigned char with the nonzero arm first, per-loop counters declared in the for statements; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: else-if ladder rewritten as a switch (cases written 0..4), typed Obj/RecSet/Rec/Sprite views, case 1's dropped second argument restored (1) and the state passed on to FUN_001857b0, flag bytes unsigned char with the nonzero arm first, per-loop counters declared in the for statements; exact match verified; names and types await human review. */
 extern void FUN_000ffb3c(void *w, int on);
 extern void *FUN_0016bc70(void);
 extern void FUN_00184fac(void *self, int state, int arg);

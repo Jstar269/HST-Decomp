@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029f83c end=0x0029fdb0 symbol=FUN_0029f83c lang=c++ rodata=0x002db1c8 */
-/* Hand-written reconstruction: port of adhoc_menu_set_mode_0028e074.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of adhoc_menu_set_mode_0028e074.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/room_block.h"
 #include "hst/text_bank_lookup.h"

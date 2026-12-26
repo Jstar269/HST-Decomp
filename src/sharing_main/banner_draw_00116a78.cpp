@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00116a78 end=0x00116cfc symbol=FUN_00116a78 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 extern "C" {
 void FUN_00110f4c(const char *fmt, const char *expr, const char *file, int line);
 extern const char DAT_002d1384[], DAT_002d1350[], DAT_002d1344[];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020d294 end=0x0020d3d0 symbol=FUN_0020d294 lang=c99 data=0x00397128 */
-/* Hand-written reconstruction: clone of the source of table_lookup_001feac4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (79/79 words).
+/* Reconstruction by an AI agent: clone of the source of table_lookup_001feac4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (79/79 words).
    Two-level lookup: kind 2/3 -> record 0xc, kind 1 -> record 7, anything else returns the
    default string; the shared body is a static inline helper inlined twice (retail has two
    copies, and only the kind-12 copy is shared by its two case labels, which is why the

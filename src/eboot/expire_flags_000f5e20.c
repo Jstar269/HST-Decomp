@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f5e20 end=0x000f5e5c symbol=FUN_000f5e20 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct E { unsigned char flag; char pad[15]; int count; char pad2[44]; };
 struct S { char pad[160]; struct E e[16]; };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00254908 end=0x00254b58 symbol=FUN_00254908 lang=c++ */
-/* Hand-written reconstruction: port of show_icon_00264d80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of show_icon_00264d80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Name_00264d80 { char s[16]; };
 struct Sprite_00264d80 { char pad_00[0xc4]; float alpha; char pad_c8[8]; float shown; };
 struct Actor_00264d80 { char pad_00[0x1b4]; int id; };

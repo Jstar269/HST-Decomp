@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020e58c end=0x0020e710 symbol=FUN_0020e58c lang=c++ */
 /* Clone of src/eboot/ctor_menu_regulation_001ffdbc.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/regulation_menu.h"
 
 extern "C" char DAT_003971b8;

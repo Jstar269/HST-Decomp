@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001542dc end=0x0015435c symbol=FUN_001542dc lang=c99 data=0x002dc8a0 */
-/* Ghidra pseudocode (hstgen.py tag a1v0) corrected by hand: DAT_003402f0 is unsigned char (lbu), the ctx->regs load is hoisted into a local before the value test, and the value is selected with if (x != 0) val else 0 so the branch stays non-likely; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc8a0-0x002dc8b2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1v0) corrected by an AI agent: DAT_003402f0 is unsigned char (lbu), the ctx->regs load is hoisted into a local before the value test, and the value is selected with if (x != 0) val else 0 so the branch stays non-likely; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc8a0-0x002dc8b2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct GetPcNumberCmd {

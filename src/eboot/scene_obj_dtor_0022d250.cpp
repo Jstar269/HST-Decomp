@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d250 end=0x0022d3f0 symbol=FUN_0022d250 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_0030983c;
 extern int *DAT_0034b350;

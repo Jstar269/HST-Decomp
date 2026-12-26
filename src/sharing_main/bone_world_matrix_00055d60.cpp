@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00055d60 end=0x00055fd0 symbol=FUN_00055d60 lang=c++ */
-/* Hand-written reconstruction: port of bone_world_matrix_00055240.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bone_world_matrix_00055240.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Mat {
     float m[16];
     Mat() {}

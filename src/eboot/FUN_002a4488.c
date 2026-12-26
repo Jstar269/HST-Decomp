@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a4488 end=0x002a44f0 symbol=FUN_002a4488 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/state_owner.h"
 
 extern RequestFlags * DAT_003415a8;

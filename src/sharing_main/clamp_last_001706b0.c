@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001706b0 end=0x00170810 symbol=FUN_001706b0 lang=c99 */
-/* Hand-written reconstruction: port of clamp_last_00163f58.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of clamp_last_00163f58.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_calc.h"
 
 #define MOD_ID_NO_LIMIT 0x32 /* id / 10 value that returns the limit table's maximum directly */

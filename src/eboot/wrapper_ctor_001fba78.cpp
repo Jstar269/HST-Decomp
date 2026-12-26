@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fba78 end=0x001fbb5c symbol=FUN_001fba78 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct PartObj_001fba78 {
     virtual void m0();
     virtual void m1();

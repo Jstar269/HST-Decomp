@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022b498 end=0x0022bf8c symbol=FUN_0022b498 lang=c++ rodata=0x002d9f60 data=0x0039879c */
-/* Hand-written reconstruction: port of item_banner_show_0021bf24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_banner_show_0021bf24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/cell_sprite.h"
 #include "hst/lobby_gauge.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001af80c end=0x001af8d8 symbol=FUN_001af80c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: declaration order (sets the saved registers), a pointer to the iVar1+0x360 block for the loop count reads, and the entry address grouped as (iVar4 + (iVar5 + 0x7bc)) + 9; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: declaration order (sets the saved registers), a pointer to the iVar1+0x360 block for the loop count reads, and the entry address grouped as (iVar4 + (iVar5 + 0x7bc)) + 9; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 #include "hst/game_state.h"

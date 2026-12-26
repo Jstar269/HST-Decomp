@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000deaf0 end=0x000dec48 symbol=FUN_000deaf0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006cc5c.cpp; 28-byte node, out-of-line 16-byte value copy ctor, errors reported through the empty print stub 0xdd96c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006cc5c.cpp; 28-byte node, out-of-line 16-byte value copy ctor, errors reported through the empty print stub 0xdd96c); exact match verified; names and types await human review. */
 extern "C" {
 struct Reent_000deaf0 { int pad[3]; void *err; };
 Reent_000deaf0 *FUN_0000fe3c(void);

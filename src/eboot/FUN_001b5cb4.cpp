@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b5cb4 end=0x001b5ff0 symbol=FUN_001b5cb4 lang=c++ data=0x002e99b4 */
-/* Hand-written reconstruction of FUN_001b5cb4; matching idioms: switch preload id with shared-body case group (1/12/0x22), Vec4 Scale/Sub inlines with callee param order, separate float temp for the final multiply; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e99b4-0x002e99bf) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent of FUN_001b5cb4; matching idioms: switch preload id with shared-body case group (1/12/0x22), Vec4 Scale/Sub inlines with callee param order, separate float temp for the final multiply; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e99b4-0x002e99bf) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/scene.h"
 #include "hst/ball.h"
 #include "hst/court_view.h"

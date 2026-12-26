@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029bf74 end=0x0029c0e8 symbol=FUN_0029bf74 lang=c++ */
 /* Clone of src/eboot/orient_matrix_lookat_0028a780.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: lookat orient matrix computation for Obj sub-objects; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: lookat orient matrix computation for Obj sub-objects; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000defb4 end=0x000df000 symbol=FUN_000defb4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: set the result in the match branch and clear it after loop exhaustion; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: set the result in the match branch and clear it after loop exhaustion; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern char DAT_003417b8[];
 

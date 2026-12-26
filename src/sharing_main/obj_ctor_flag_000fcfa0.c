@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fcfa0 end=0x000fd044 symbol=FUN_000fcfa0 lang=c99 */
 /* Clone of src/eboot/obj_ctor_flag_000f78ac.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the if/else flag store is a single store of a bool local (r = DAT == 0x2a; if (r) r = f() != 0), callee returns int; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the if/else flag store is a single store of a bool local (r = DAT == 0x2a; if (r) r = f() != 0), callee returns int; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b0a48;

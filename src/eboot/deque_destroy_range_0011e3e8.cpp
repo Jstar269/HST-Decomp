@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011e3e8 end=0x0011e5bc symbol=FUN_0011e3e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Deque segmented range walk (destroy [first, last) for a trivially destructible 12-byte element, 42 per
    block): iterators by value, map iterator is a circular-buffer iterator {p, first, beg, last} with a
    member-wise copy constructor; per-block destroy is empty. Names provisional. */

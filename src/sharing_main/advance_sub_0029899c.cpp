@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029899c end=0x00298b14 symbol=FUN_0029899c lang=c++ */
 /* Clone of src/eboot/advance_sub_002872a0.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Node {
     int pad;

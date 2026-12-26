@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ec210 end=0x001ec2f0 symbol=FUN_001ec210 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py candidate FUN_001ec210) corrected by hand: restored the dropped fourth pointer indirection, branchless int flag, bool second parameter and inverted final ternary; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py candidate FUN_001ec210) corrected by an AI agent: restored the dropped fourth pointer indirection, branchless int flag, bool second parameter and inverted final ternary; exact match verified; names and types await human review. */
 
 struct Rect { char pad[0xe]; unsigned short flags; };
 struct RectList { char pad[0x10]; Rect **rects; };

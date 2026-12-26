@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025fa78 end=0x0025ff04 symbol=FUN_0025fa78 lang=c++ */
 /* Clone of src/eboot/build_sorted_entries_0024f724.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Collects entries into a pointer vector and reorders it by sorted (key, index) pairs; the vector is at +0, size at +4, capacity at +8 (vector at +0, size at +4, capacity at +8): matching idioms: `#pragma opt_strength_reduction off`; the entry copied into a second pointer (`Entry *m = new Entry; e = m;`) so field stores do not reload the address-taken local; first push_back through back() = at(size-1) but the later ones through data[size-1] (two inline forms); an unused empty Tag parameter on the inline push_back (frame slots); loop bound through a const getter; a separate counter k for the last loop; `shrink(n, Alloc())` before the out-of-line destructor call. */
 #pragma opt_strength_reduction off
 struct Tag {};

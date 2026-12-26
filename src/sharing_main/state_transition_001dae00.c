@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dae00 end=0x001daeb0 symbol=FUN_001dae00 lang=c99 */
 /* Clone of src/eboot/state_transition_001cc6cc.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: expressed the three cases in retail test order with a switch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: expressed the three cases in retail test order with a switch; exact match verified; names and types await human review. */
 
 extern int DAT_003f3610;
 extern void FUN_001d06dc(void *);

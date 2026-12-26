@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00096780 end=0x00096924 symbol=FUN_00096780 lang=c++ */
 /* Clone of src/eboot/matrix_from_euler_000947d4.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds a 4x4 rotation matrix from three angles: identity copied in, then rotateZ(-a[2]), rotateY(-a[1]), rotateX(a[0]) each applied in place, then the 16 floats copied out one by one. The callees are the SDK rotation stubs. */
 struct Mat {
     float m[16];

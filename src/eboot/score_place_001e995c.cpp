@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e995c end=0x001e9c00 symbol=FUN_001e995c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the number of digits is worked out from a count that is always 1, with the formula of the setup function (0x001e8bc4), and only the first of the two inner loops uses the counter of the function. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the number of digits is worked out from a count that is always 1, with the formula of the setup function (0x001e8bc4), and only the first of the two inner loops uses the counter of the function. */
 /* Moves the score digits of the match panel (single set) to their places, one frame at a time. */
 #include "hst/score_panel.h"
 

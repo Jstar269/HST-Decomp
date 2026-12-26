@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00212410 end=0x00212634 symbol=FUN_00212410 lang=c99 */
 /* Clone of src/eboot/overlay_alpha_00203ba8.c (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 #include "hst/types.h"
 
 typedef union {

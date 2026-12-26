@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c914 end=0x0014c9b8 symbol=FUN_0014c914 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: the address-taken `last` (the node-list sentinel address, local_c in Ghidra) assigned after the field copies, just before the call; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: the address-taken `last` (the node-list sentinel address, local_c in Ghidra) assigned after the field copies, just before the call; readability pass; exact match verified; names and types await human review. */
 #include "hst/module_ctx.h"
 
 extern "C" {

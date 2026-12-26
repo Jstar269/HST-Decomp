@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025139c end=0x00251fc4 symbol=FUN_0025139c lang=c++ */
-/* Hand-written reconstruction: port of route_walk_00241194.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of route_walk_00241194.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/path_walker.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bd0f0 end=0x001bd158 symbol=FUN_001bd0f0 lang=c99 */
 /* Clone of src/eboot/set_item_ids_by_flag_001afa18.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Item { char pad[0x24]; int a; int b; };
 struct Owner { char pad[0x48]; struct Item *item; };
 struct Self { int pad; struct Owner *owner; int arg; };

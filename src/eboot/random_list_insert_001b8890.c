@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8890 end=0x001b89ec symbol=FUN_001b8890 lang=c99 */
 /* Clone of src/sharing_main/random_list_insert_001c657c.c (hstclone.py tag x1237e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the two LCG draws as an inline Rand01() helper, the (obj, float) parameter order (the int parameter's `move s0,a0` precedes the jal, the float's `mov.s` fills its slot), and the stack temporaries as typed {item, returned iterator, position iterator} for the list-insert call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the two LCG draws as an inline Rand01() helper, the (obj, float) parameter order (the int parameter's `move s0,a0` precedes the jal, the float's `mov.s` fills its slot), and the stack temporaries as typed {item, returned iterator, position iterator} for the list-insert call; exact match verified; names and types await human review. */
 /* With probability `chance` (first draw below it), calls 0x1c0ce8 with id 176; then, on a second draw below 0.5, inserts the 16-byte item {0xb5, 0x1e, 0, 0} at the end of the list at +0x3c (size, then the sentinel node at +0x40) through 0x1c72f4. Twin of 0x1c66d8 (id 177, item 0xb7). */
 typedef struct Item { int a, b, c, d; } Item;
 typedef struct Node { struct Node *prev, *next; } Node;

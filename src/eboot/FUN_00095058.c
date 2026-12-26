@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00095058 end=0x000950e0 symbol=FUN_00095058 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: keep the two return blocks in the order ret1,ret0 (declare ret1 first) and end the function with an explicit `goto ret0` as the false-path fall-through; flag and the compared byte are unsigned char (andi/lbu). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: keep the two return blocks in the order ret1,ret0 (declare ret1 first) and end the function with an explicit `goto ret0` as the false-path fall-through; flag and the compared byte are unsigned char (andi/lbu). */
 
 #include "hst/keyed_state.h"
 

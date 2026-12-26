@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f4ac end=0x0025f65c symbol=FUN_0025f4ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the 2-bit mode test is written `(mode != 0) ^ 1` (retail materialises sltu/xori before the branch); the bitfield sits at bits 5:4 of the byte at +0x8b. */
 struct Info {  /* record behind Self::info */
     char pad0[0xdc];

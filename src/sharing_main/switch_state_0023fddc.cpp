@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023fddc end=0x00240060 rodata=0x002da1bc symbol=FUN_0023fddc lang=c++ */
 /* Clone of src/eboot/switch_state_0022fcdc.cpp (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct W {
     virtual void v0();
     virtual void v1(int);

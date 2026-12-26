@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b388c end=0x001b390c symbol=FUN_001b388c lang=c++ */
 /* Clone of src/eboot/vec_assign_fill_000d8d4c.cpp (hstclone.py tag c32): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* vector<int>-style assign(n, x): grow (0xd9064) and reallocate (0xd9148) when n exceeds the capacity, then fill
    n copies from the start and set the size. The empty tag passed by value to the inline fill helper gives the
    32-byte frame. Names provisional. */

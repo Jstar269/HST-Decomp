@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024bd80 end=0x0024ce70 symbol=FUN_0024bd80 lang=c++ data=0x002fbd1c */
-/* Hand-written reconstruction from the disassembly; NOT exact: 13 of 1,084 words (retail keeps state, server, game and court in t0-t2 and never uses a1-a3 before the first call); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NOT exact: 13 of 1,084 words (retail keeps state, server, game and court in t0-t2 and never uses a1-a3 before the first call); names and types await human review. */
 /* One frame of a court passer-by (runner, swallow, wolf, dolphin, jet ...): waits for a rally in which it may appear,
    then moves along its line or curve with its sound, and waits again at the end. */
 

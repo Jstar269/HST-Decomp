@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00057ff4 end=0x00058090 symbol=FUN_00057ff4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: inverted branch order to param_3 != 0 and simplified object allocation to if (p != 0) p = ctor(p); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: inverted branch order to param_3 != 0 and simplified object allocation to if (p != 0) p = ctor(p); exact match verified; names and types await human review. */
 
 extern void *FUN_00000bcc(int size);
 extern void *FUN_00056d24(void *p, int b, int c);

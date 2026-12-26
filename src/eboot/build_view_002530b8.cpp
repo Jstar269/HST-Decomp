@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002530b8 end=0x0025322c symbol=FUN_002530b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Builds a view object: 4x4 frame from src, stores its last three rows into the object at 0x1d0..0x1fc in
    reverse row order, sets up the 480x272 projection from two floats at src+0x20, then feeds the two
    billboard axes at src+0x30/src+0x40 through the mesh slots at 0,1 and finishes with the pending payload. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c3bac end=0x001c4170 symbol=FUN_001c3bac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the lobby: creates the menu, the sounds and the item names, clears the match profile, stores the last
    chosen speed in the save and puts every list and counter to its start value. */
 #include "hst/lobby_scene.h"

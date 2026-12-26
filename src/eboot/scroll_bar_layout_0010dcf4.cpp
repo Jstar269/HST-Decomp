@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010dcf4 end=0x0010e1d0 symbol=FUN_0010dcf4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds the eight sprites of a scroll bar from their records and lays them out: the first record gives the origin and
    the height, the arrows go to both ends, the rail and the knob are centred on the wider part. */
 #include "hst/scroll_bar.h"

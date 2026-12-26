@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001baf80 end=0x001bafac symbol=FUN_001baf80 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define TABLE_BASE 0x5c /* start of the byte table inside the object FUN_0019d474 returns */

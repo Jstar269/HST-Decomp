@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00217548 end=0x00217588 symbol=FUN_00217548 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p64a) corrected by hand: typed the state fields so the flag store uses direct member addressing; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p64a) corrected by an AI agent: typed the state fields so the flag store uses direct member addressing; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct State {

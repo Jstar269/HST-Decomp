@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00134c30 end=0x00134de4 symbol=FUN_00134c30 lang=c++ */
-/* Hand-written reconstruction: port of avatar_ground_step_001299c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of avatar_ground_step_001299c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_SHARING_MAIN
 #include "hst/vec4_math.h"
 

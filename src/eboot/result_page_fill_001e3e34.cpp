@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e3e34 end=0x001e4b20 symbol=FUN_001e3e34 lang=c++ */
-/* Hand-written reconstruction from the disassembly (screen layout from hst/result_screen.h); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (screen layout from hst/result_screen.h); exact match verified; names and types await human review. */
 #include "hst/result_screen.h"
 #include "hst/result_stats.h"
 #include "hst/stat_record.h"

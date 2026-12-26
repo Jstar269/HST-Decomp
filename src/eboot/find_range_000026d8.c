@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000026d8 end=0x00002774 symbol=FUN_000026d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Scans the 16-entry id table at DAT_0030a040, skipping empty entries and entries whose id range does not
    cover the requested id, and copies the matched entry's two pointers into out[3]/out[4]. An entry is a
    pair of pointers: the first points at the entry's first id, the second at a {base, size} range whose low

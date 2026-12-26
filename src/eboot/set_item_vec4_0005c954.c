@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005c954 end=0x0005c998 symbol=FUN_0005c954 lang=c99 */
 /* Clone of src/sharing_main/set_item_vec4_0005d6e0.c (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 typedef struct {
     float x;

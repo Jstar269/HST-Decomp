@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00268744 end=0x00268980 symbol=FUN_00268744 lang=c++ */
 /* Clone of src/eboot/init_player_viewports_00258294.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Profile {
     unsigned char a, b, c, d;
     signed char name[33];

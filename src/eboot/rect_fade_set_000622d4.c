@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000622d4 end=0x000623e8 symbol=FUN_000622d4 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Exact match verified 2026-10-28 (pass 18); the decisive detail is that FUN_000790d0 takes
    all four arguments, which keeps a0-a3 live and forces the index*24 temp into t0. Frame 16 (ra 12, s2 8, s1 4, s0 0). a0 = element index into a 24-byte rect table at
    DAT_00331880, a1/a2 = width/height in pixels, a3 = fade ticks (<= 0 means "snap"). Rect fields:

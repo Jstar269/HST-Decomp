@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013c318 end=0x0013c6c4 symbol=FUN_0013c318 lang=c++ rodata=0x002d18fc */
 /* Clone of src/eboot/state_enter_00130d60.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: every missing case label 0..25 is listed (empty group) so MWCC emits the 26-entry jump table (rodata=0x2d18fc), cases in retail body order (0x14 before 0xc/0x17, 0x16 before 0xe), the flag stays a bool passed to a bool parameter, FUN_000e31ec takes the global pointer Ghidra dropped; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: every missing case label 0..25 is listed (empty group) so MWCC emits the 26-entry jump table (rodata=0x2d18fc), cases in retail body order (0x14 before 0xc/0x17, 0x16 before 0xe), the flag stays a bool passed to a bool parameter, FUN_000e31ec takes the global pointer Ghidra dropped; names and types await human review. */
 struct Sub {
     char pad0[0x78];
     unsigned char f78;

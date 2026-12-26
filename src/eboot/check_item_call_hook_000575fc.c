@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000575fc end=0x00057648 symbol=FUN_000575fc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Range-checks an index against the object's item count (member +0xe4) and, when the item pointer at
    base +0xe0 + index*4 is non-null, calls FUN_000562d8(item, member +0x8c, flag). The third parameter is
    only forwarded, which is why the callee's third argument (a2) is never set up here and the "this"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c772c end=0x001c7cb4 symbol=FUN_001c772c lang=c++ data=0x002ea74c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the silent area is a local of the enum type, set before the music lookup; comparing with the constant directly loads it later. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the silent area is a local of the enum type, set before the music lookup; comparing with the constant directly loads it later. */
 /* Loads one lobby room: with a new area its texts, sounds and items first, then the room's motions, scene and script,
    and puts the player's avatar and the room's music in place. */
 enum Area { AREA_GARDEN = 7 };

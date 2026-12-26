@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbe68 end=0x000fbf44 symbol=FUN_000fbe68 lang=c++ */
 /* Clone of src/eboot/populate_item_vector_000f6774.cpp (hstclone.py tag u1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Tag {};
 

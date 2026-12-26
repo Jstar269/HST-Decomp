@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00193770 end=0x001938d8 symbol=FUN_00193770 lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip near miss loader_00193770 as hint); exact match verified; matching notes: ok is set only on the success path (a size mismatch returns 0 and still frees the buffer), and the array-new helper FUN_000008d8 takes the element ctor ADDRESS as a `void *` second parameter (`&DAT_0008d650`); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss loader_00193770 as hint); exact match verified; matching notes: ok is set only on the success path (a size mismatch returns 0 and still frees the buffer), and the array-new helper FUN_000008d8 takes the element ctor ADDRESS as a `void *` second parameter (`&DAT_0008d650`); names and types await human review. */
 extern int DAT_00341730;
 extern int DAT_002e1420;
 extern unsigned char DAT_002e1524;

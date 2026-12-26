@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024b1b8 end=0x0024b314 symbol=FUN_0024b1b8 lang=c++ */
 /* Clone of src/eboot/vec_assign_fill_0023b020.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* vector<8-byte element>::assign(n, x)-style, sibling of vec_assign_fill_00179ad8.cpp: when n exceeds the capacity
    grow (0x23b5d0) and reallocate (0x23b6b4) then append n copies; otherwise copy-assign min(n, size) elements, then
    erase the tail (0x23b5c0) or append n - size copies (placement new, null check). Matching idioms: the body lives

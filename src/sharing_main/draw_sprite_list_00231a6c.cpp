@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00231a6c end=0x00231c28 symbol=FUN_00231a6c lang=c++ */
 /* Clone of src/eboot/draw_sprite_list_002224f8.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: Tex *t declared at function scope between i and the walking pointer (saved-register order i > t > s); x0/y0 kept as ints across the first draw call; the 48-byte stride walks the pointer by a char cast because the fields reach +0x3c; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Tex *t declared at function scope between i and the walking pointer (saved-register order i > t > s); x0/y0 kept as ints across the first draw call; the 48-byte stride walks the pointer by a char cast because the fields reach +0x3c; names and types await human review. */
 struct Tag4 { unsigned char c[4]; };
 
 struct Tex {

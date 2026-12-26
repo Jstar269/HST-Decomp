@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00055a6c end=0x00055ad0 symbol=FUN_00055a6c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: modeled the indirect dispatch as a typed virtual call and retained C linkage for the delete helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: modeled the indirect dispatch as a typed virtual call and retained C linkage for the delete helper; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b02a0;

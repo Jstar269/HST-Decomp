@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024312c end=0x00243478 symbol=FUN_0024312c lang=c++ rodata=0x002da240 */
 /* Clone of src/eboot/menu_state_0023302c.cpp (hstclone.py tag c23fbop): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: flag-table address as an int offset accumulated onto the global (`off = idx; off += (int)G;`) for retail's index-first addu; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: flag-table address as an int offset accumulated onto the global (`off = idx; off += (int)G;`) for retail's index-first addu; names and types await human review. */
 struct Menu {
     virtual void m0();
     virtual void m1();

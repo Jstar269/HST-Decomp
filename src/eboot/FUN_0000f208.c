@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000f208 end=0x0000f2ec symbol=FUN_0000f208 lang=c99 cc=gcc171-O2 */
-/* Library source: newlib libc stdio findfp.c function __sfp, older form (BSD-derived; Regents of the University of California, BSD licence), adapted by hand; exact match verified; names and types await human review. */
+/* Library source: newlib libc stdio findfp.c function __sfp, older form (BSD-derived; Regents of the University of California, BSD licence), adapted by an AI agent; exact match verified; names and types await human review. */
 struct __sbuf { unsigned char *_base; int _size; };
 typedef struct __sFILE {
   unsigned char *_p; int _r; int _w; short _flags; short _file; struct __sbuf _bf; int _lbfsize;

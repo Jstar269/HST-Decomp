@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005fb08 end=0x0005fc4c symbol=FUN_0005fb08 lang=c++ */
 /* Clone of src/eboot/set_indexed_value_0005ed18.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets an element of a growable int array (the data pointer at +0xa8, the count at +0xac, the capacity
    at +0xb0) and clears the element's bit in the parallel bitmap (+0xb4, one bit per element).
    Matching idioms: the fourth argument of the grow helper is an EMPTY tag struct passed BY VALUE

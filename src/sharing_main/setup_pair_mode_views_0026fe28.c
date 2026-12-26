@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026fe28 end=0x0026feec symbol=FUN_0026fe28 lang=c99 */
 /* Clone of src/eboot/setup_pair_mode_views_0025f000.c (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a7/v21/FUN_0026fe28.c (tag: a7) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a7) */
 extern unsigned char DAT_003eaaf6;
 extern void FUN_00105470(int, int);
 

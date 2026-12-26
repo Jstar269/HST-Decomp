@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001118ac end=0x00111908 symbol=FUN_001118ac lang=c++ */
 /* Clone of src/eboot/set_range_clamp_0010b6d4.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Self_001118ac {
     char pad0[0xd0];
     int fd0;

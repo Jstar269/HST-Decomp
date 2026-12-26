@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127ac0 end=0x00127d5c symbol=FUN_00127ac0 lang=c++ */
-/* Hand-written reconstruction: clone of the source of FUN_00132d30.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of FUN_00132d30.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the byte flag at +0x338 when it changes. Cleared: a slot index at +0x334 inside [DAT_0033b564,
    DAT_0033b570] is released (-1) and 0x13671c(self, 1, 1, -1.0f) runs when the target at +0x58 sits on the
    current slot, its first index is in range with the second negative, or its second index is in range. Set: an unset slot index is

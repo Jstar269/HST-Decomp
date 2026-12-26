@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023e930 end=0x0023ea20 symbol=FUN_0023e930 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same element copy and fwd_tag as src/eboot/vec_append_range12_002463a8.cpp; split-buffer fill of n copies (fields data, size, capacity, allocator, start). */
 struct in_tag {};
 struct fwd_tag : in_tag {};

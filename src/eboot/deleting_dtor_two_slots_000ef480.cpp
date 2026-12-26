@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ef480 end=0x000ef564 symbol=FUN_000ef480 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5, variant v17c) corrected by hand: flag byte typed unsigned char, the global pointer read once into a local inside the flag block, locals declared index/walking pointer/element; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5, variant v17c) corrected by an AI agent: flag byte typed unsigned char, the global pointer read once into a local inside the flag block, locals declared index/walking pointer/element; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { SLOT_COUNT = 2 };

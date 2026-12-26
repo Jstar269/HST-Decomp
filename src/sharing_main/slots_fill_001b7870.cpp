@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b7870 end=0x001b7a1c symbol=FUN_001b7870 lang=c++ */
 /* Clone of src/eboot/slots_fill_001aa2a4.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); MATCH-PENDING matching idiom: the marks pane is reached through a separate byte offset (MarkPane).; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); MATCH-PENDING matching idiom: the marks pane is reached through a separate byte offset (MarkPane).; exact match verified; names and types await human review. */
 
 #define SLOT_COUNT 2
 #define ROW_COUNT 2

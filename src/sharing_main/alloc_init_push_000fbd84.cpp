@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbd84 end=0x000fbe24 symbol=FUN_000fbd84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates (72 bytes) and constructs an object, initialises it, and push_back()s the pointer onto the pointer vector at +4; the inline push_back stores through back() = at(size - 1) after incrementing size (index scaled before the data load), the full case calls the out-of-line grow helper with an empty tag. Names provisional. */
 struct Tag {};
 struct Obj;

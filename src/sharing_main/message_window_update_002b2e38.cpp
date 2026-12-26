@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b2e38 end=0x002b3668 symbol=FUN_002b2e38 lang=c++ */
-/* Hand-written reconstruction: port of message_window_update_002a3720.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of message_window_update_002a3720.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Node {

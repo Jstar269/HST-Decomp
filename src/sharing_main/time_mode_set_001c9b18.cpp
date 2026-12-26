@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c9b18 end=0x001c9c74 symbol=FUN_001c9b18 lang=c++ */
 /* Clone of src/eboot/time_mode_set_001bbd30.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the ds10 near miss in wip/time_mode_set_001c9b18.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the ds10 near miss); exact match verified; names and types await human review. */
 /* Matching idioms: a small `switch (mode)` with the cases written 4, 5, 0 (retail tests 0, 5, 4 with `beql`/delay-slot stores; the if/else chain gave 71 words off); the local `Date` is 16 bytes (six halfwords + a word, the layout of a PSP RTC datetime that the callee fills; month/day/hour/minute value ranges agree) so it sits at sp+16, a 10-byte struct would sit at sp+20; `> 1` gives `sltiu at`. */
 typedef unsigned char u8;
 typedef unsigned short u16;

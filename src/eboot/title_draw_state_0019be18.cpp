@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019be18 end=0x0019c340 symbol=FUN_0019be18 lang=c++ rodata=0x002c2c54 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::DrawState (name from its error text): draws the picture of the current state of the title screen:
    the logo model at its frame, the background in two textures, the panels and the menu. */
 #define TextureBegin FUN_00051490

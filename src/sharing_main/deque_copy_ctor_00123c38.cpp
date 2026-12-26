@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00123c38 end=0x00123ca8 symbol=FUN_00123c38 lang=c++ */
 /* Clone of src/eboot/deque_copy_ctor_00118a64.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 12-byte elements (42 per block): copy constructor, same shape as cdeque_copy_ctor_00118b8c.cpp.
    Base constructor 0x118ae4 takes the allocator returned by get_allocator() 0x118ce8; the elements are copied by
    init(x.begin(), x.end(), forward_iterator_tag()) 0x11c440 (deque_init_range_00127614.cpp), with the 24-byte

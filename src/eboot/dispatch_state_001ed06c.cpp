@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ed06c end=0x001ed1dc symbol=FUN_001ed06c lang=c++ rodata=0x2c8dd8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_00338c20;
 struct Ret {
     char pad[0x4c];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126050 end=0x001265a4 symbol=FUN_00126050 lang=c++ */
-/* Hand-written reconstruction: port of point_pane_update_0011ae7c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of point_pane_update_0011ae7c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the point pane: for both sides the sign or bonus layer that belongs to the queued entry, the point text and the digits of its value, then updates the pane. */
 #include "hst/tick_obj.h"
 #include "hst/inp_panes.h"

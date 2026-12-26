@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096a90 end=0x00096c2c symbol=FUN_00096a90 lang=c99 data=0x002d438c */
 /* Clone of src/sharing_main/sync_entry_gated_00098bc8.c (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d438c-0x002d43a0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed structs, gate flag as int ok = (G != 0); if (ok) ok = (b != 0) ^ 1, unsigned char flags, entry byte compared through an int local with (u8) cast; matching idiom: the result of the debug print stub FUN_00096994 is assigned back to the entry pointer (retail keeps the entry in v0 across the stub call, as MWCC does for an empty static stub defined earlier in the same file, which hstmatch cannot place); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed structs, gate flag as int ok = (G != 0); if (ok) ok = (b != 0) ^ 1, unsigned char flags, entry byte compared through an int local with (u8) cast; matching idiom: the result of the debug print stub FUN_00096994 is assigned back to the entry pointer (retail keeps the entry in v0 across the stub call, as MWCC does for an empty static stub defined earlier in the same file, which hstmatch cannot place); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct {

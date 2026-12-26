@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001023b4 end=0x00102f44 symbol=FUN_001023b4 lang=c++ rodata=0x002d1078 data=0x0037f1c8 helpers=FUN_00102388@0x00102388-0x001023b4 */
-/* Hand-written reconstruction: port of game_data_init_000fcc78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the suspend flag that a callback sets. */
+/* Reconstruction by an AI agent: port of game_data_init_000fcc78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the suspend flag that a callback sets. */
 /* GameData::Initialize: opens the installed game data, reads and decodes its index (see docs/BDL-INDEX-FORMAT) and works out
    the offset of every file. Errors show a message: fatal ones for ever, others with the choice to try again. */
 #include "hst/game_data.h"

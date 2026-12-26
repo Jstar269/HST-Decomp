@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001b928 end=0x0001badc symbol=FUN_0001b928 lang=c++ helpers=FUN_0001b6b4@0x0001b6b4-0x0001b6e0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern int DAT_00374f74;           /* what is being read: 2 for single files */

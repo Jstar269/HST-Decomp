@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022c040 end=0x0022c4bc symbol=FUN_0022c040 lang=c++ */
-/* Hand-written reconstruction: port of cell_sprite_update_0021cacc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cell_sprite_update_0021cacc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/cell_sprite.h"
 #include "hst/pad_state.h"
 

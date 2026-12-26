@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015171c end=0x001517cc symbol=FUN_0015171c lang=c99 data=0x002dc524 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc524-0x002dc53f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc524-0x002dc53f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* The context's actor: two check values and a hit flag set by the command. */
 struct Actor { char pad0[0x34]; int unk34; int unk38; char pad3c[0x20]; unsigned char hit; };
 struct Ctx { int regs; int pad[2]; struct Actor *actor; };

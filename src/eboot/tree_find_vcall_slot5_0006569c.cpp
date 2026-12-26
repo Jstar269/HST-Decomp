@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006569c end=0x00065740 symbol=FUN_0006569c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Third twin of the family (see tree_find_vcall_slot3_00065554.cpp): identical lookup and frame; calls vtable
    slot 5 and returns its int. Same steering tricks: `pa` key copy, 8-byte iterator local, positive combined
    guard with a single trailing `return 0`. */

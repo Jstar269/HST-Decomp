@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c85f0 end=0x000c8708 symbol=FUN_000c85f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Projects the live node's vector (sub+0x10) through two basis calls, then writes a scale into the target's
    field at 0xc0: the flat value when the projected w is non-positive, otherwise the base scale times
    kMax / x when x is inside the range. */

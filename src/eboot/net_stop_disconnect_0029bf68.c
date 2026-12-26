@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029bf68 end=0x0029c794 symbol=FUN_0029bf68 lang=c99 helpers=FUN_0029a584@0x0029a584-0x0029a5b0 */
-/* Hand-written reconstruction from the disassembly (SetState copied from src/eboot/bundle_read_0029ade8.c); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
+/* Reconstruction by an AI agent from the disassembly (SetState copied from src/eboot/bundle_read_0029ade8.c); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
 #include "hst/net_xfer.h"
 #include "hst/text_bank_lookup.h"
 

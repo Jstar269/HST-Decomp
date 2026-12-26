@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b800 end=0x0021badc symbol=FUN_0021b800 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the three widget slots: eases their colour/alpha channels toward targets (different targets once the counter reaches 100), writes the wobbled values to all three slots, refreshes the vector at +0x120 of the target object (38,0,0,128 scaled by 0.008), then advances or holds the counter and finishes the screen when it reaches the limit. Names provisional. */
 #include "hst/ease_screen.h"
 

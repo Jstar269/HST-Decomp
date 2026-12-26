@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dca74 end=0x000dcb28 symbol=FUN_000dca74 lang=c99 */
-/* Hand-written reconstruction: port of elem_lookup_000d8c24.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of elem_lookup_000d8c24.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 #define GROUP_REMAP_FROM 4 /* group id that is treated as group 3 */
 #define GROUP_REMAP_TO 3

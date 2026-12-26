@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2498 end=0x001c25b0 symbol=FUN_001c2498 lang=c99 rodata=0x002c6378 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 
 extern void FUN_001cd83c(void *self);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f5214 end=0x001f52f8 symbol=FUN_001f5214 lang=c99 */
 /* Clone of src/eboot/place_rect_records_001e6ffc.c (hstclone.py tag c034907): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: the nested if/else is a switch (cases 1-3 share a body), the five-argument calls are over a typed array of four 0x8c-byte records; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: the nested if/else is a switch (cases 1-3 share a body), the five-argument calls are over a typed array of four 0x8c-byte records; exact match verified; names and types await human review. */
 typedef struct Rec {
   char pad0[8];
   short x;

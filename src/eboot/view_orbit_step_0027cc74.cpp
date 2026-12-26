@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027cc74 end=0x0027d0e0 symbol=FUN_0027cc74 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/view_orbit.h"
 
 typedef PrizeVec4 Vec4;

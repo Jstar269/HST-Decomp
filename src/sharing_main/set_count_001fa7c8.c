@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fa7c8 end=0x001fa858 symbol=FUN_001fa7c8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: the EBOOT twin src/eboot/helper_001ec488.c (positive-count fast path, named address symbol) with this module's addresses and typed structs; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: the EBOOT twin src/eboot/helper_001ec488.c (positive-count fast path, named address symbol) with this module's addresses and typed structs; exact match verified; names and types await human review. */
 typedef struct Game {
     char pad[0x3c];
     int mode;

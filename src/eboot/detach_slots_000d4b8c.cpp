@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4b8c end=0x000d4cd4 symbol=FUN_000d4b8c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  Twin of 0x000d4140: same body, 32-byte slots with the pointer at 0x1c (so `sll v1,i,5` / `28(s1)`).
 //  - `Slot *slots` is a POINTER member (offset 0x48), not an array.  Retail reloads it every pass

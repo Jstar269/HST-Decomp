@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001514dc end=0x00151688 symbol=FUN_001514dc lang=c++ */
-/* Hand-written reconstruction from the disassembly, restarting from wip/npc_lookup_1514dc.cpp with the id-lookup helper of 0x001519b4 (inline helper with early returns); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, restarting from wip/npc_lookup_1514dc.cpp with the id-lookup helper of 0x001519b4 (inline helper with early returns); exact match verified; names and types await human review. */
 /* Script command, wait step: while the countdown at +0xc is positive it is decremented once per update and the command
    is not done. Then the target object (id lookup as in SetVisible 0x001519b4) is resolved; if it has kind 2 or 3,
    its Body (FUN_00288a84) holds a link record; the command is done at once when neither link id matches the command's

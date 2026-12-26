@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002af0ec end=0x002af1ac symbol=FUN_002af0ec lang=c++ */
-/* Hand-written reconstruction: port of history_count_results_002be970.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_count_results_002be970.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct HistoryEntry {
     char pad000[0x124];
     int result;

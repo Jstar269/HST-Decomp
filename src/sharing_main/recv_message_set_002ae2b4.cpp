@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ae2b4 end=0x002aea50 symbol=FUN_002ae2b4 lang=c++ */
-/* Hand-written reconstruction: port of recv_message_set_0029ef70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of recv_message_set_0029ef70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #define HST_TEXT_BANK_SHARING
 #include "hst/net_receive.h"

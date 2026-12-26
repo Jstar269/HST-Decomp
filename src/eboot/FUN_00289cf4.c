@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289cf4 end=0x00289d60 symbol=FUN_00289cf4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 extern void FUN_00000a00();
 extern void FUN_00289e84();

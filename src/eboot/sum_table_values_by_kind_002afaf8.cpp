@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002afaf8 end=0x002afb80 symbol=FUN_002afaf8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sums the float values of the 30 eight-byte table records (DAT_0034b5d4) with index <= n into out[kind], kind being
    the record's low 4-bit signed field (the upper 28 bits are the value FUN_002afa48 compares, read as `word >> 4`).
    The record lookup is a bounds-checked member getter of the table object (its `this` is loaded before the range

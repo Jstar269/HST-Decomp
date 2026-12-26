@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e9198 end=0x001e9328 symbol=FUN_001e9198 lang=c++ */
 /* Clone of src/eboot/matrix_rotation_yx_001db05c.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds a rotation matrix: identity copied in, rotateY-in-place by -a[1], then rotateX-in-place by a[0], then the 16 floats copied out one by one. Both callees are the SDK rotation stubs. */
 struct Mat {
     float m[16];

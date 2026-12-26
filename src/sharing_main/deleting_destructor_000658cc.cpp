@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000658cc end=0x0006594c symbol=FUN_000658cc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: expressed virtual slot +0x0c dispatch through V4; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: expressed virtual slot +0x0c dispatch through V4; exact match verified; names and types await human review. */
 
 extern unsigned char DAT_003b0398;
 extern "C" void FUN_00000a00(void *);

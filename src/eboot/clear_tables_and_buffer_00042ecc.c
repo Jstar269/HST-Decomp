@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00042ecc end=0x00042ff4 symbol=FUN_00042ecc lang=c99 */
 /* Clone of src/sharing_main/clear_tables_and_buffer_00042fb0.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Clears the first halfword of every entry of three tables (8-byte entries in a, 4-byte entries in b and c) and fills
    the w*h/2-byte buffer with zero. The members sit beyond 0x7fff, so every access is `lui 2; addu; lw -N`, and the
    short stores may alias the table pointers, so MWCC reloads them on every pass. The single early-return `||` guard

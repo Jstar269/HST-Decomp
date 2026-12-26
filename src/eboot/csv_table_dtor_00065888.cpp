@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065888 end=0x0006596c symbol=__dt__17CsvTable_00065888Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly (written together with the exact Sharing twin src/sharing_main/csv_table_dtor_00066cdc.cpp, EBOOT addresses); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (written together with the exact Sharing twin src/sharing_main/csv_table_dtor_00066cdc.cpp, EBOOT addresses); exact match verified; names and types await human review. */
 /* Destructor of the CSV table reader that npc_voice_load_000b3cf4.cpp and load_ai_param_table_00235ff4.cpp
    build on the stack (vtable DAT_003070bc, base vtable DAT_003070cc): MWCC deleting-destructor form (this +
    short flag, delete when flag > 0). Two tree-backed members (+0x10, +0x20, out-of-line tree dtor 0x66338) are

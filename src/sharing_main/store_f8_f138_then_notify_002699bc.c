@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002699bc end=0x00269a98 symbol=FUN_002699bc lang=c99 */
 /* Clone of src/eboot/store_f8_f138_then_notify_0025950c.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed Obj struct, bool flags as ints, the && test on the two values as !((x != 0) ^ 1) && !((y != 0) ^ 1) (matching idiom: materialised sltu/xori tests), `if (bVar4 == 0)` with one shared store, and bVar1 = 0 on equality instead of a != materialisation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed Obj struct, bool flags as ints, the && test on the two values as !((x != 0) ^ 1) && !((y != 0) ^ 1) (matching idiom: materialised sltu/xori tests), `if (bVar4 == 0)` with one shared store, and bVar1 = 0 on equality instead of a != materialisation; exact match verified; names and types await human review. */
 typedef struct Obj { char pad[0xf8]; int f_f8; char pad2[0x3c]; int f_138; } Obj;
 extern int FUN_00014934(int, int);
 extern void FUN_00113a50(Obj *);

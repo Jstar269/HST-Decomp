@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00100de8 end=0x00100eb8 symbol=FUN_00100de8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Vec { int f0; int *data; unsigned size; unsigned cap; };

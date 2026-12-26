@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002174bc end=0x00217548 symbol=FUN_002174bc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed object view, the limit field read into a local first and reused as the divisor, and the finished arm (counter >= limit) written first; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed object view, the limit field read into a local first and reused as the divisor, and the finished arm (counter >= limit) written first; readability pass; exact match verified; names and types await human review. */
 #include "hst/animator.h"
 
 /* Advance the counter one tick: ease `value` along steps * unit, snapping to the end value at the limit. */

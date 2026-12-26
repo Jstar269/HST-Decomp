@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d100 end=0x0005d4f0 symbol=FUN_0005d100 lang=c++ */
-/* Hand-written reconstruction: port of tex_anim_bind_0005dfec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tex_anim_bind_0005dfec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Bind a texture animation to a model: load the textures of its frames, then find the materials whose texture has the
    animation's name, optionally only in the meshes named before a colon, and keep each with its original texture. */
 struct Alloc {};

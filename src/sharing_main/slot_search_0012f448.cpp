@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012f448 end=0x0012f5f0 symbol=FUN_0012f448 lang=c++ */
-/* Hand-written reconstruction: port of slot_search_00124274.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_search_00124274.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/scan_slot.h"
 
 extern int DAT_003e1e84;

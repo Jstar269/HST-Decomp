@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170860 end=0x00170910 symbol=FUN_00170860 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Clamp the value from 0x1706b0 (arguments passed through) to [0x387934, 0x387938] through an inline clamp taking
    const references (gives retail's double load of each bound), map v/9 linearly from 0x3ea5d0 towards 0x3ea5cc,
    and add the bonus 0x3ea824 for kind 1 or 2. */

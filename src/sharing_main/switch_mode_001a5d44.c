@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a5d44 end=0x001a5dd4 symbol=FUN_001a5d44 lang=c99 rodata=0x002d2fac */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: reordered the switch cases to retail body order 2,4,5,3,9,10 and typed the object as a struct; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: reordered the switch cases to retail body order 2,4,5,3,9,10 and typed the object as a struct; exact match verified; names and types await human review. */
 typedef struct Obj {
   char pad_0[4];
   int f4;

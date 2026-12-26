@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020498c end=0x00204ac8 symbol=FUN_0020498c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: shared the allocation and table store across the null path and used a zeroed four-word local array; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: shared the allocation and table store across the null path and used a zeroed four-word local array; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/chrsel_unit.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00059f10 end=0x0005a228 symbol=FUN_00059f10 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: Vec4 is aligned(16) (the 1/scale vector sits at sp+32, the 16-byte scale query result at sp+48, so the query out-parameter is a Vec4 although only x,y,z are read); `#pragma opt_strength_reduction off` keeps the per-pass i*144 / i*72 recomputation; the loop counters are declared and zeroed BEFORE the `if (count != 0)` guard so `move s4,zero` fills the guard's delay slot; Mat4 = four Vec4 members (row-batched lwc1/swc1 copies for the implicit assignment). */
 #pragma opt_strength_reduction off
 struct Vec3 { float x, y, z; };

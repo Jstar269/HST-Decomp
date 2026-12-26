@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f4260 end=0x000f4c9c symbol=FUN_000f4260 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (29 words): retail loads DAT_002d812c above the alpha store before it and the lui of the second DAT_00338b44 before the first digit; everything else is exact. The twin 0xf9954 has the same size. Names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (29 words): retail loads DAT_002d812c above the alpha store before it and the lui of the second DAT_00338b44 before the first digit; everything else is exact. The twin 0xf9954 has the same size. Names and types await human review. */
 /* One frame of the score board: slides the board in, turns the digits that changed over like the leaves of a flip clock and lights the lamp next to them. */
 #pragma inline_depth(8)
 extern "C" float fabsf(float);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002270a0 end=0x00227408 symbol=FUN_002270a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the by-value Vec4 parameter is a plain aligned struct so the callee copies it, the scaled vector comes from an inline Scale() returning by value, the (float)func((double)x) round trips go through __extendsfdf2/__truncdfsf2, the identity matrix is copied from an extern const Mat4 with a memberwise copy constructor); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the by-value Vec4 parameter is a plain aligned struct so the callee copies it, the scaled vector comes from an inline Scale() returning by value, the (float)func((double)x) round trips go through __extendsfdf2/__truncdfsf2, the identity matrix is copied from an extern const Mat4 with a memberwise copy constructor); names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
 } __attribute__((aligned(16)));

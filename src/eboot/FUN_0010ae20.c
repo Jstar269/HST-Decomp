@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010ae20 end=0x0010aeb0 symbol=FUN_0010ae20 lang=c99 data=0x002d91c0 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d91c0-0x002d920f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d91c0-0x002d920f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 extern void FUN_00012ad0();

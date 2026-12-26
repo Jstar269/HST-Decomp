@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a5ccc end=0x001a5f34 symbol=FUN_001a5ccc lang=c++ */
-/* Hand-written reconstruction: port of vec_assign_fill_0023b020.cpp for a 48-byte element (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of vec_assign_fill_0023b020.cpp for a 48-byte element (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* vector<Elem>::assign(n, x): when n exceeds the capacity grow and reallocate, then append n copies; otherwise
    copy-assign min(n, size) elements, then erase the tail or append n - size copies. The body lives in an inline
    function taking n by const reference (size and n are read into locals once before the tail is erased or appended), with empty by-value tag parameters on the helpers. Names provisional. */

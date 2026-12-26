@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00259bc8 end=0x0025a70c symbol=FUN_00259bc8 lang=c++ */
 /* Clone of src/eboot/motion_frame_sfx_002499c0.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Mat4 { Vec4 r0, r1, r2, r3; };
 

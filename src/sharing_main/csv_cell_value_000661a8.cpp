@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000661a8 end=0x00066258 symbol=FUN_000661a8 lang=c++ */
-/* Hand-written reconstruction: clone of the source of csv_cell_value_00066038.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of csv_cell_value_00066038.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp (file name and assert texts from the strings): debug build with both assertions kept; returns the value
    of the cell at (row, column) through its second virtual. The row/column containers are a vector-like template whose
    inline operator[] computes the element address (base-first addu, as retail); the same subscript written directly in

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f443c end=0x001f5214 symbol=FUN_001f443c lang=c++ rodata=0x002d9164 */
 /* Clone of src/eboot/set_mode_widgets_001e6224.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Mode switch over the panel widgets. SetTwoWidgetsFlag/ApplyOffsets are inline copies of the same-file functions 0x1e611c/0x1e617c (expanded here). Matching idioms: the int flag parameter is narrowed to an unsigned char local just before the switch (retail keeps the raw t0 in s7) and the inline takes it as bool, and the case-16 test is a bare `if (flag)` (`flag != 0` re-masks with andi); sub-object addresses held in pointer locals (wp) as in 0x1e617c. */
 extern "C" {
 void FUN_00105470(void *, int);

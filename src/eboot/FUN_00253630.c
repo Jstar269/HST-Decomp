@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00253630 end=0x002536f0 symbol=FUN_00253630 lang=c99 */
 /* IromonoRuleList ctor: data/common/rule/Rule_Iromono.txt; see docs/DATA-TABLES.md */
-/* Ghidra pseudocode (hstgen.py tag t0) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag t0) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define RULE_COLUMN_FLAG 3      /* column whose nonzero value selects a row */

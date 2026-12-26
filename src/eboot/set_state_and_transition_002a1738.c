@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1738 end=0x002a17e0 symbol=FUN_002a1738 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: corrected callee prototype argument orders for float parameters; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: corrected callee prototype argument orders for float parameters; readability pass; exact match verified; names and types await human review. */
 #include "hst/anim_host.h"
 
 extern void FUN_00057bc0(void *self, float f1, int a, int b, float f2, float f3);

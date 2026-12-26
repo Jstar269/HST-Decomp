@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00139e7c end=0x00139f64 symbol=FUN_00139e7c lang=c99 */
 /* Clone of src/eboot/copy_camera_matrix_0012e924.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the unused first parameter is an int (the generator's float-typed undefined4 moved the other parameter to a0); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the unused first parameter is an int (the generator's float-typed undefined4 moved the other parameter to a0); exact match verified; names and types await human review. */
 extern int DAT_003da704;
 extern float FUN_0000c018(float param_1);
 

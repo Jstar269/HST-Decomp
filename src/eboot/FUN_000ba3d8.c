@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ba3d8 end=0x000ba48c symbol=FUN_000ba3d8 lang=c99 data=0x002d4b0c */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_000ba3d8.c) corrected by hand: passed the tested field to FUN_002b78e8, typed the variadic log helper, and reversed the result branch; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d4b0c-0x002d4b57) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: passed the tested field to FUN_002b78e8, typed the variadic log helper, and reversed the result branch; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d4b0c-0x002d4b57) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/adhoc_net.h"
 

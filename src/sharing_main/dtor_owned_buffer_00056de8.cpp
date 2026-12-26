@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056de8 end=0x00056ecc symbol=FUN_00056de8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2/v15) corrected by hand: rebuilt as classes (owned buffer object with an inline destructor, delete of the buffer and delete[] of its element array with the implicit null checks), exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v15) corrected by an AI agent: rebuilt as classes (owned buffer object with an inline destructor, delete of the buffer and delete[] of its element array with the implicit null checks), exact match verified; names and types await human review. */
 /* matching idiom: the buffer destructor tests p0 twice (nested if) before the free call. */
 extern "C" {
 void FUN_000104e0(void *);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000627e8 end=0x000628b4 symbol=FUN_000627e8 lang=c99 */
 /* Clone of src/sharing_main/rebind_handle_000636ac.c (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: struct layout with unsigned char flag at +8, early return -1 on negative handle, and non-zero/zero callback branch order; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: struct layout with unsigned char flag at +8, early return -1 on negative handle, and non-zero/zero callback branch order; exact match verified; names and types await human review. */
 typedef struct {
     int pad0;
     int f4;

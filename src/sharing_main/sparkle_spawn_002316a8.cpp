@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002316a8 end=0x00231970 symbol=FUN_002316a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Start up to `count` sparkles in the free slots of a sparkle box: they appear in turn near the left and the right edge
    at a random height and drift outwards. */
 struct Sparkle {

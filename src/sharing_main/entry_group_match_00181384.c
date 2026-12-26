@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00181384 end=0x00181680 symbol=FUN_00181384 lang=c99 */
-/* Hand-written reconstruction: port of entry_group_match_00174f40.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of entry_group_match_00174f40.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* Registry entry returned by FUN_000dca74; the low six bits of byte 0x63 hold a signed group number. */
 typedef struct Ent {
     char pad0[0x63];

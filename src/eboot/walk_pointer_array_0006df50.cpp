@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006df50 end=0x0006dfe4 symbol=FUN_0006df50 lang=c++ */
-/* Hand-written reconstruction: port of walk_pointer_array_001c8a7c.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of walk_pointer_array_001c8a7c.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/sharing_main/walk_pointer_array_001c8a7c.cpp. */
 struct It {
     int *p;
     It(int *x) : p(x) {}

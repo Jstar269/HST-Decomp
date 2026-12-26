@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026beb8 end=0x0026bf18 symbol=FUN_0026beb8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restored the second initialization-helper argument; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restored the second initialization-helper argument; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/sharing_screen.h"
 

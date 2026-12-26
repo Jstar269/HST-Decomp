@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fa51c end=0x001fa630 symbol=FUN_001fa51c lang=c++ */
-/* Hand-written reconstruction: port of update_player_flags_001ec210.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of update_player_flags_001ec210.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Rect { char pad[0xe]; unsigned short flags; };
 struct RectList { char pad[0x10]; Rect **rects; int count; };

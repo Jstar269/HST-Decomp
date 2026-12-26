@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aafa4 end=0x002ab1ec symbol=FUN_002aafa4 lang=c99 */
-/* Hand-written reconstruction: port of bundle_read_002aa06c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bundle_read_002aa06c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 extern const char DAT_002db65c[];
 extern const char DAT_002db644[];
 extern const char DAT_002db62c[];

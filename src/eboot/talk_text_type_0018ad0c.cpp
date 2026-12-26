@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018ad0c end=0x0018b1d0 symbol=FUN_0018ad0c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Types the text of the talk window: scrolls the window up to the current line, then copies one, or three, more
    characters per frame out of the message. Control characters start and end small text (7, 8, 11), '\n' starts the next
    line and the terminating 0 ends the message. */

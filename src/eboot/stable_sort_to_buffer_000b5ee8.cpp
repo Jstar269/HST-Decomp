@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b5ee8 end=0x000b62d0 symbol=FUN_000b5ee8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the casts of the first iterator (only form that copies it through its home slot; the same as in inplace_merge_000b5900.cpp). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the casts of the first iterator (only form that copies it through its home slot; the same as in inplace_merge_000b5900.cpp). */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Stable sort of draw records into the uninitialised buffer: one and two records directly, up to twenty by an
    insertion sort in place, more by two sorted halves in the buffer half of which is merged. */

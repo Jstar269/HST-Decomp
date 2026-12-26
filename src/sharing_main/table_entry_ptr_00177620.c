@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00177620 end=0x00177684 symbol=FUN_00177620 lang=c99 */
 /* Clone of src/eboot/table_entry_ptr_0016b45c.c (hstclone.py tag fm1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Bounds-checked pointer into a record table: 15 rows of 56 bytes, 4 records of 12 bytes each inside a row,
    records start at +0xd0 of DAT_003eb004. Out-of-range either index returns 0. Matching idiom: the four tests
    are nested ifs with ONE shared trailing `return 0` (early returns, a result variable and an && chain all give

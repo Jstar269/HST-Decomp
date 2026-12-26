@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015f984 end=0x0015fa80 symbol=FUN_0015f984 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_00158b2c takes a second int in a1 that it ignores; FUN_00158b2c(param_2, param_2) keeps a1 live at the first call, which moves param_2's home copy into the beqz delay slot. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_00158b2c takes a second int in a1 that it ignores; FUN_00158b2c(param_2, param_2) keeps a1 live at the first call, which moves param_2's home copy into the beqz delay slot. */
 /* Same source as src/eboot/create_select_obj_001501bc.cpp with this module's addresses; here the last two FUN_001da890 arguments are (+0xc, +8). */
 extern "C" {
 extern unsigned char DAT_003e9630;

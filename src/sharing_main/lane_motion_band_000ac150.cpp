@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ac150 end=0x000ac53c symbol=FUN_000ac150 lang=c++ */
 /* Clone of src/eboot/lane_motion_band_000a975c.cpp (hstclone.py tag a1225ih): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/lane_motion_band_000ac150.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/lane_motion_band_000ac150.cpp); exact match verified; names and types await human review. */
 extern "C" {
 extern const float DAT_0037acac;
 extern const float DAT_0037acb0;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00252fbc end=0x00253054 symbol=FUN_00252fbc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/disp_ctx.h"
 
 struct Inner { char pad[0x318]; unsigned char f318; };

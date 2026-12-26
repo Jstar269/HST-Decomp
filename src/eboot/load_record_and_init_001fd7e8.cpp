@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fd7e8 end=0x001fdb80 symbol=FUN_001fd7e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the record copy `self->rec = *rec` relies on Str16 having a user constructor (non-POD, so the implicit copy is memberwise: 2-per-pass count-down loops for the 16-char arrays); Rgb and S3 are 3-member sub-structs only because retail copies those runs as one batch (loads first, then stores); the mode tests are switches (cases listed ascending, tests come out reversed). */
 struct Str16 { char c[16]; Str16() {} };
 struct Rgb { unsigned char r, g, b; };

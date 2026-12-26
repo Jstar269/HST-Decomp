@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001078e4 end=0x001079b4 symbol=FUN_001078e4 lang=c++ data=0x0037f8e8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::f_001055a4), value)) over a vector<Elem *> member at
    +0x10 {data, size, cap}; the method is the NON-virtual member 0x1055a4 taking an int, so the 12-byte
    pointer-to-member in .data {0, -1, func} relocates against a mangled member name. Names provisional. */

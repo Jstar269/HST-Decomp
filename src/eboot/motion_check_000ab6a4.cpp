@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ab6a4 end=0x000ab9c4 symbol=FUN_000ab6a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Asks every stroke check that fits the stroke kind; the ball must also come down (negative y at +4 of the first vector). */
 struct Vec4 {
     float x, y, z, w;

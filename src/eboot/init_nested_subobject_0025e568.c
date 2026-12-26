@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025e568 end=0x0025e600 symbol=FUN_0025e568 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/spawn_owner.h"
 
 extern int DAT_0030779c;

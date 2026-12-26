@@ -212,8 +212,8 @@ def retarget(text: str, e_start: int, t_start: int, t_end: int, calls: dict[int,
     if unmapped:
         return None  # a helper the exemplar never calls directly cannot be placed in the clone
     # a jump table's base is built with lui/addiu, so the placed .rodata moves with the data mapping
-    # placed data sections (rodata=, data=, sdata=, bss=, sbss=) move with the data mapping as well
-    for placed in re.finditer(r"\b(rodata|data|sdata|bss|sbss)=0x([0-9a-fA-F]+)", head):
+    # placed data sections (rodata=, data=, sdata=, vtables=, bss=, sbss=) move with the data mapping as well
+    for placed in re.finditer(r"\b(rodata|data|sdata|vtables|bss|sbss)=0x([0-9a-fA-F]+)", head):
         try:
             new = map_value("DAT", int(placed.group(2), 16), e_start, t_start, calls, data)
         except KeyError:

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00048e38 end=0x00048fb8 symbol=FUN_00048e38 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* bgtask.cpp: end the background task once. While it runs: with wait set, flush (0x516a0), signal 0x375e84 and
    wait on both semaphores (each "ret >= 0" asserted, lines 162/165/168); without it, poll 0x375e8c and give up
    (return 0) when the poll fails. Then 0x2c7748 on the task id (0 on failure), id = -1, finished flag = 1.

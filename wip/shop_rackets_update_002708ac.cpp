@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002708ac end=0x00273284 symbol=FUN_002708ac lang=c++ data=0x002fe338 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop's racket page: scrolls the list, moves the cursor, shows the chosen racket with its gauges and
    price, and asks whether it is to be bought. */
 #include "hst/shop_page.h"

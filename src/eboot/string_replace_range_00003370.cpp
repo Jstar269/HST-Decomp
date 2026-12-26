@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00003370 end=0x0000371c symbol=FUN_00003370 lang=c++ data=0x002cf200 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Library string: put the characters [first, last) in place of n characters at pos. The new text goes into a larger
    block when it does not fit; a source range inside the part that moves is copied away first. */
 #include "hst/string_runtime.h"

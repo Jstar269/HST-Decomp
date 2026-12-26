@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00227284 end=0x002273b8 symbol=FUN_00227284 lang=c99 */
-/* Hand-written reconstruction: port of dispatch_int_by_kind_002181a4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dispatch_int_by_kind_002181a4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d0154[];
 extern const char DAT_002d012c[];
 extern const char DAT_002d011c[];

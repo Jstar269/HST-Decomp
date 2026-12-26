@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00237b74 end=0x00237f18 symbol=FUN_00237b74 lang=c++ data=0x0039ae84 */
-/* Hand-written reconstruction: clone of the source of court_ambient_sound_00228600.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (11 strings, 0x002f2ab8-0x002f2b4c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent: clone of the source of court_ambient_sound_00228600.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (11 strings, 0x002f2ab8-0x002f2b4c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Prop kinds, named after the sound each one starts (the string it passes). */
 enum {
     PROP_KIND_ROCK = 1,

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b55d4 end=0x001b567c symbol=FUN_001b55d4 lang=c++ */
 /* Clone of src/eboot/vec_fill_n_0006666c.cpp (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct False {};
 struct Elem { int w[3]; };
 extern "C" void *FUN_00002f60(unsigned, void *);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d6b6c end=0x000d6e34 symbol=FUN_000d6b6c lang=c++ */
 /* Clone of src/eboot/sync_item_matrix_000d2f10.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4 { float x, y, z, w; };
 #pragma pack(1)

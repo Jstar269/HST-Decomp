@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018f1ac end=0x0018f238 symbol=FUN_0018f1ac lang=c99 */
-/* Hand-written reconstruction from the disassembly (candidate hstgen.py a1/v0 restructured with structs; row offset written as i * 12 + (int)rows via a local); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; candidate hstgen.py a1/v0 restructured with structs; row offset written as i * 12 + (int)rows via a local); exact match verified; names and types await human review. */
 extern char DAT_002c0e18;
 extern char DAT_002c0e1c;
 extern char DAT_002c0e20;

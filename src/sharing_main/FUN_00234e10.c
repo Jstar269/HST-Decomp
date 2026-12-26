@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00234e10 end=0x00234e6c symbol=FUN_00234e10 lang=c99 */
 /* Clone of src/eboot/FUN_0022589c.c (hstclone.py tag u5fr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: merged allocation and constructor store pattern for sub-object; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: merged allocation and constructor store pattern for sub-object; exact match verified; names and types await human review. */
 
 extern void *DAT_003b28d4;
 extern void *DAT_003f3610;

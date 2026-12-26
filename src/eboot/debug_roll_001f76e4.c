@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f76e4 end=0x001f780c symbol=FUN_001f76e4 lang=c99 helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly (near miss wip/debug_roll_001f76e4.c, completed with its same-file static helper FUN_001ef3f8 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/debug_roll_001f76e4.c, completed with its same-file static helper FUN_001ef3f8 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 #define SLOT_COUNT 128
 #define ROLL_RANGE 10000  /* the roll is compared with the probability in 1/10000 units */
 

@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b4f7c end=0x002b50dc symbol=FUN_002b4f7c lang=c++ */
 /* Clone of src/eboot/mode_dispatch_002a57ec.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: C++ virtual method calls on sub-objects, mode switch dispatching sub-object updates and child notifications; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: C++ virtual method calls on sub-objects, mode switch dispatching sub-object updates and child notifications; exact match verified; names and types await human review. */
 
 extern "C" {
 extern int DAT_003a9b0c;

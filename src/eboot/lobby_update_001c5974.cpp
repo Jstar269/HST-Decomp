@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c5974 end=0x001c5ed0 symbol=FUN_001c5974 lang=c++ data=0x002ea608 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the lobby: the menu, the player's buttons, the voice request, the objects on the stage, and the
    start of the challenge or the event that waits for the talk to end. */
 #include "hst/lobby_scene.h"

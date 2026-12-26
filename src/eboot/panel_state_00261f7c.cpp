@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261f7c end=0x002621ac symbol=FUN_00261f7c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/option_panel.h"
 
 /* Virtual view of the panel: slot 8 reports whether the panel is active. */

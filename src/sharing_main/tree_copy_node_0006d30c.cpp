@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006d30c end=0x0006d4bc symbol=FUN_0006d30c lang=c++ */
 /* Clone of src/eboot/tree_copy_node_0006bd24.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Copies a node of a red-black tree below the given parent, then its two subtrees (library tree, 8-byte value). */
 #pragma inline_depth(8)

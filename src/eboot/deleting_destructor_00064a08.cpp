@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064a08 end=0x00064a88 symbol=FUN_00064a08 lang=c++ */
 /* Clone of src/sharing_main/deleting_destructor_000658cc.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: expressed virtual slot +0x0c dispatch through V4; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: expressed virtual slot +0x0c dispatch through V4; exact match verified; names and types await human review. */
 
 extern unsigned char DAT_003070cc;
 extern "C" void FUN_00000a00(void *);

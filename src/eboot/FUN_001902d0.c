@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001902d0 end=0x00190304 symbol=FUN_001902d0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct BlockVec {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d7d80 end=0x000d7e30 symbol=FUN_000d7d80 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: modeled signed -1 fields separately from the unsigned 0xffff fields; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: modeled signed -1 fields separately from the unsigned 0xffff fields; exact match verified; names and types await human review. */
 typedef struct {
   short low[6];
   char pad0[20];

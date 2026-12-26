@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001739b4 end=0x00173e84 symbol=FUN_001739b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Applies the character under the cursor of the select screen: hides or loads the preview, refreshes the card and the
    item page, and puts the shared hint text back to its normal place, or shows the "random" hint. */
 enum { ID_RANDOM = 0x7fff, ID_EMPTY = 0x7ffe };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c0634 end=0x000c067c symbol=FUN_000c0634 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/ptp_link.h"
 
 extern void FUN_000ff5b0(PtpQueue *queue, int data, int length, int tail);

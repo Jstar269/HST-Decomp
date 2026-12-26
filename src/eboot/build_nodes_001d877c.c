@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d877c end=0x001d8854 symbol=FUN_001d877c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_002c6498[];
 extern void FUN_000ffca4(void *);
 struct Self

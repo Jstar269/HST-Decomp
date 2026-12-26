@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00205428 end=0x002054b0 symbol=FUN_00205428 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed struct with the item vector, delete-style FUN_00055e48(p, 1) loop with offset pointer, size cleared via shrink(n, Alloc()); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed struct with the item vector, delete-style FUN_00055e48(p, 1) loop with offset pointer, size cleared via shrink(n, Alloc()); exact match verified; names and types await human review. */
 
 struct Alloc {};
 struct Vec { int **data; unsigned size; void shrink(int n, Alloc) { size -= n; } };

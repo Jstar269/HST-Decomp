@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ccf40 end=0x001cd060 symbol=FUN_001ccf40 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (wip near miss near_miss_001ccf40, lane u6fr1-0) corrected by hand: `sub` declared first and assigned late, `iVar2 = -1` declared after the first calls, case 8 stores iVar2 before c4/c8, `iVar2 >= 0`; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (wip near miss near_miss_001ccf40, lane u6fr1-0) corrected by an AI agent: `sub` declared first and assigned late, `iVar2 = -1` declared after the first calls, case 8 stores iVar2 before c4/c8, `iVar2 >= 0`; exact match verified; names and types await human review. */
 
 extern int DAT_002ea2ec;
 extern char DAT_0034a100;

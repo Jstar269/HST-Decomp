@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d99b8 end=0x000d9a00 symbol=FUN_000d99b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct EtcOffset_000d99b8 { short x, y, z; };
 struct InTag_000d99b8 {};
 struct FwdTag_000d99b8 : InTag_000d99b8 {};

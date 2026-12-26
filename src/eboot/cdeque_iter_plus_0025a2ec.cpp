@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025a2ec end=0x0025a360 symbol=FUN_0025a2ec lang=c++ */
 /* Clone of src/eboot/cdeque_iter_plus_00190e5c.cpp (hstclone.py tag c38): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Out-of-line cdeque (circular buffer) iterator operator+(n) for the block map of the 4-byte-element deque
    (0x191840 inlines the same code): copy, wrap the index into [0, cap) and return by value. Iterator is
    {ptr, buffer begin, logical first, buffer end}. Names provisional. */

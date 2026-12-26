@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288be8 end=0x00288c74 symbol=FUN_00288be8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ mode, struct member access and virtual method call on slot 11; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 11; readability pass; exact match verified; names and types await human review. */
 #include "hst/npc_obj.h"
 
 extern "C" void FUN_00288c74(NpcObj *npc);

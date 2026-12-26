@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cc47c end=0x001cc6bc symbol=FUN_001cc47c lang=c++ */
-/* Hand-written reconstruction: port of item_table_reset_001be728.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_table_reset_001be728.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Sets the item table to everything (full) or to an empty start: the money, the rank, the invitations and the records. */
 enum { RECORDS = 40, MONEY_FULL = 9999999, INVITATIONS_FULL = 99 };
 enum Rank { RANK_FIRST = 0, RANK_LAST = 16 };

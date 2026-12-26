@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fc820 end=0x000fc91c symbol=FUN_000fc820 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: sum written as `iVar2 + FUN_00004b74()`, buffer address as &DAT_00338c40 (lui/addiu), the two globals loaded into locals in retail order (DAT_0032b244 before DAT_0032b24c); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: sum written as `iVar2 + FUN_00004b74()`, buffer address as &DAT_00338c40 (lui/addiu), the two globals loaded into locals in retail order (DAT_0032b244 before DAT_0032b24c); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define SCREEN_WIDTH 480

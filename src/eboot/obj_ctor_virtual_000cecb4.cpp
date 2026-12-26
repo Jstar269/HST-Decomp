@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cecb4 end=0x000ced88 symbol=FUN_000cecb4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: base ctor receives this, virtual slot 2 call, FUN_00057b58 takes a float first argument; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: base ctor receives this, virtual slot 2 call, FUN_00057b58 takes a float first argument; readability pass; exact match verified; names and types await human review. */
 extern char DAT_003074f8[];
 extern char DAT_002d6374[];
 extern char DAT_002d637c[];

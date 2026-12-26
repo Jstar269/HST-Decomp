@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146f64 end=0x00147188 symbol=FUN_00146f64 lang=c++ */
 /* Clone of src/sharing_main/vec_insert_one_0015284c.cpp (hstclone.py tag c034920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 40-byte string-led records: insert(pos, x), the 40-byte sibling of vec_insert_one_0010d030.cpp. With spare capacity the new tail slot is copy-constructed from the last element, x is re-pointed when it lies in the moved range, the tail is shifted up by the inline element-wise operator= (the string part is the out-of-line 0x3e04) and *pos is assigned; otherwise a split buffer (0x154a10) is filled, swapped in by 0x1547d0 and destroyed by 0x152f14. Matching idioms: `goto done` shared return, and `end` taken through the inline Vec::End() member (the plain expression v->data + v->size swaps the s0/s1 colours of v and end). Names provisional. */
 extern "C" void FUN_00003e04(void *, const void *);
 

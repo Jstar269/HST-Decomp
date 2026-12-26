@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201a84 end=0x00201cf4 symbol=FUN_00201a84 lang=c99 data=0x002ef19c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ef19c-0x002ef1af) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ef19c-0x002ef1af) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Matching idioms: the radians conversion must be one direct multiply expression assigned to the member (a local factor puts the constant in the multiply destination FPR); the two player statements use distinct p1/p2 locals (retail reuses s1) and access the member directly for the two later stat reads. */
 #include "hst/match_players.h"
 #include "hst/game.h"

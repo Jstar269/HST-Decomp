@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f9528 end=0x001f98f0 symbol=FUN_001f9528 lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
 /* Clone of src/sharing_main/match_place_players_00207be0.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/FUN_001f9528_001f9528.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/FUN_001f9528_001f9528.cpp); exact match verified; names and types await human review. */
 /* Put both players of the match into their slots and log their profiles. The log function is empty in this build. */
 struct Profile {
     short parts[6];           /* 0x00 */

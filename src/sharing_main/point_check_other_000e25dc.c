@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e25dc end=0x000e2708 symbol=FUN_000e25dc lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/point_check_other_000de3f0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/point_check_other_000de3f0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 typedef struct Slot { char pad[0x144]; unsigned f144; } Slot;
 typedef struct Game { char pad[0x70]; Slot *slots[2]; } Game;
 typedef struct Match {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c6ef8 end=0x000c7284 symbol=FUN_000c6ef8 lang=c++ */
-/* Hand-written reconstruction: port of ball_ground_hit_000c3728.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block after the first two loads. */
+/* Reconstruction by an AI agent: port of ball_ground_hit_000c3728.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block after the first two loads. */
 /* Finds where a flying body meets the court: the extra triangles of the court first, when there is a world, then the
    ground plane, with the bounce and the friction of the surface that was hit. */
 #pragma inline_depth(8)

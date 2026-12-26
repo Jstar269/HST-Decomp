@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d68ac end=0x000d696c symbol=FUN_000d68ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Vector of 24-byte elements {short-string-optimised string, vector of words}: destroy the last n elements
    (size -= n first, then walk back from the old end). Each element's implicit destructor keeps its own

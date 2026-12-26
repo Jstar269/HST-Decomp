@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c3728 end=0x000c3a1c symbol=FUN_000c3728 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block after the first two loads. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block after the first two loads. */
 /* Finds where a flying body meets the court: the extra triangles of the court first, when there is a world, then the
    ground plane, with the bounce and the friction of the surface that was hit. */
 #pragma inline_depth(8)

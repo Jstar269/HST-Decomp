@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00205bb0 end=0x00205d10 symbol=FUN_00205bb0 lang=c++ rodata=0x002d95b0 helpers=FUN_001469e0@0x001469e0-0x00146eb4,FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of item_win_chance_001f7584.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of item_win_chance_001f7584.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 #include "hst/ground_dim.h"
 
 extern "C" {

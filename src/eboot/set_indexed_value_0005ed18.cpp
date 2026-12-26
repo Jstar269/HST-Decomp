@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ed18 end=0x0005ee5c symbol=FUN_0005ed18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets an element of a growable int array (the data pointer `values`, the count `count`, the capacity
    `capacity`) and clears the element's bit in the parallel bitmap (`bits`, one bit per element).
    Matching idioms: the fourth argument of the grow helper is an EMPTY tag struct passed BY VALUE

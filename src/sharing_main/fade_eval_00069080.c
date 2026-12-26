@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00069080 end=0x00069104 symbol=FUN_00069080 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: proper EABI parameter typing, float function pointer prototype; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: proper EABI parameter typing, float function pointer prototype; exact match verified; names and types await human review. */
 
 struct Obj {
     char pad[12];

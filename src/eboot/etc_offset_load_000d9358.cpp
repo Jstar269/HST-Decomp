@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9358 end=0x000d98ac symbol=FUN_000d9358 lang=c++ data=0x002d6a84 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the accessory offset table (etc_offset.csv): the first line maps part names to columns, every further line
    maps a character model to one x/y/z offset (in tenths) per part. */
 #pragma inline_depth(8)

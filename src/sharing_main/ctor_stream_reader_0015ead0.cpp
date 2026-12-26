@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ead0 end=0x0015ebe0 symbol=FUN_0015ead0 lang=c++ */
 /* Clone of src/eboot/ctor_stream_reader_00152948.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: typed struct instead of pointer arithmetic, the mode is an unsigned int (masked ushort result) tested by `switch (m) { case 2: ...; case 0: ... }` (case 2 body first), goto removed; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: typed struct instead of pointer arithmetic, the mode is an unsigned int (masked ushort result) tested by `switch (m) { case 2: ...; case 0: ... }` (case 2 body first), goto removed; exact match verified; names and types await human review. */
 struct S_0015ead0 {
     unsigned int vptr;
     unsigned char f4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00129224 end=0x001293b4 symbol=FUN_00129224 lang=c++ */
-/* Hand-written reconstruction from the disassembly (tag a1 candidate used only for the pseudocode shape); the manager pointer tested first is FUN_0012d75c's argument (Ghidra dropped it, retail loads it into a0); the hit record is 144 bytes and the dead first store to *id is kept as retail has it; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tag a1 candidate used only for the pseudocode shape); the manager pointer tested first is FUN_0012d75c's argument (Ghidra dropped it, retail loads it into a0); the hit record is 144 bytes and the dead first store to *id is kept as retail has it; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

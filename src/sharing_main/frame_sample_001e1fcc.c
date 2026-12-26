@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e1fcc end=0x001e20f4 symbol=FUN_001e1fcc lang=c99 */
 /* Clone of src/eboot/frame_sample_001d41c8.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: ROW() spells the key-row address index-first ((idx<<4)+self, then the member) to get retail addu operand order. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: ROW() spells the key-row address index-first ((idx<<4)+self, then the member) to get retail addu operand order. */
 typedef struct V4 { float v[4]; } V4;
 
 typedef struct Sampler {

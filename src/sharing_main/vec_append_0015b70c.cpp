@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015b70c end=0x0015b948 symbol=FUN_0015b70c lang=c++ */
 /* Clone of src/eboot/vec_append_0014f70c.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Container append of n copies of *value through a local split buffer: grow, reserve, fill, move the old
    elements in front, clear the old storage, swap buffers; the buffer's destructor (0x14fa2c) frees the old

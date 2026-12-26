@@ -36,8 +36,8 @@ source is copied into it.
     [lbp-psp-decomp](https://github.com/Jstar269/lbp-psp-decomp) builds from GNU and pspdev sources
     (`toolchain/gcc4/` there); the same kit's GCC 4.0.4 build `psp-gcc-4.0.4x` for the `cc=gcc404x-*` sources
     and `psp-gcc-4.0.4d` for the `cc=gcc404d-*` sources (Sony SDK code only);
-  - only for the `cc=gcc333x*-*` sources (Sony SDK code only): the GCC 3.3.3 PSP build of
-    [`toolchain/gcc33/`](toolchain/gcc33/README.md), made from the GNU source.
+  - only for the `cc=gcc333x*-*` sources (public newlib sources, and Sony SDK code): the GCC 3.3.3 PSP build of
+    [`toolchain/gcc33/`](toolchain/gcc33/README.md), which you make from the GNU source with its `build.sh`.
 
   [Setup](docs/GUIDE.md#setup) gives the directory layout the tools expect and the `hst-config.json` keys
   (`mwcc_native`, `gcc_home`, `gcc4_home`, `pspdev_bin`, `campaign_root`).
@@ -63,9 +63,9 @@ These hold for every file, commit, pull request, issue and comment, here and any
 - **No game data.** No retail or decrypted modules, no disassembly dumps or listings of the game, no hex dumps, no
   data files, images or audio taken from the disc, no keys. Your own inputs stay in your campaign directory, outside
   the repository (`build/` and `try/` are gitignored for the same reason).
-- **No fake matches.** No `asm` that emits instructions (except the inline VFPU rule below), no `.word`/`.byte`
-  directives, no included binaries, no `extra=` flags or byte masking in `src/`. A match is the compiler's own output
-  from C or C++.
+- **No fake matches.** No `asm` that emits instructions (except the two cases in the ground rules below), no
+  `.word`/`.byte` directives, no included binaries, no `extra=` flags or byte masking in `src/`. Outside those two cases
+  a match is the compiler's own output from C or C++.
 - **Nothing derived from the disc on web tools.** Do not post retail bytes, disassembly or decompiler output of the
   game to decomp.me scratches, pastebins, chat services, AI web services or public issues. Work stays on your
   machine; in issues and pull requests, addresses, file names and tool output (`hstmatch.py`, `hstdiff.py` status
@@ -83,7 +83,10 @@ These hold for every file, commit, pull request, issue and comment, here and any
   project-authored headers in `include/` exist for that). Library sources are produced by `tools/hstnewlib.py`.
 - Do not commit game data of any kind: no retail modules, no disassembly dumps of whole modules, no keys, no
   compilers. The ignore rules already exclude binaries and key files; keep it that way.
-- No machine code in a source (`tools/hstgate.py`, gate 2 of `docs/COMPLETION.md`). The one exception is inline
+- No machine code in a source (`tools/hstgate.py`, gate 2 of `docs/COMPLETION.md`). There are two exceptions. The first
+  is a closed list: five functions that were assembly in the original (`memcpy`, `strlen` and three CodeWarrior C++
+  runtime helpers; `ORIGINAL_ASSEMBLY` in `tools/hstgate.py`). They are done, and a pull request can't add a sixth: only
+  the maintainer decides that. The second is inline
   VFPU asm where the original SDK or game code used it (owner decision 2026-10-27): the header says `asm=vfpu`,
   a line starting `Original inline VFPU asm:` gives the reason, and every instruction in the asm is a VFPU
   instruction, with loads and stores written `lv.q C000, 16(%0)` (an explicit base register) or `sv.s S000, %0`
@@ -135,7 +138,7 @@ printf '%s\n' 'name = 0xADDR;   # <your source file>' >> symbols/<module>.txt
 
 A function whose constants or jump table live in `.rodata` needs `rodata=0xADDR` in the header, the address that
 retail's `lui`/`lo` pair loads. The matcher then also requires the placed bytes to equal retail (`data=`, `sdata=`,
-`bss=` and `sbss=` work the same way).
+`vtables=`, `bss=` and `sbss=` work the same way).
 
 ### Same-file static helpers
 
@@ -181,14 +184,18 @@ above, `asm=vfpu` (inline
 VFPU asm, see the ground rules; the source then carries a line `/* Original inline VFPU asm: <reason> */` after the
 note) and the experimental `extra=`.
 
-**Line 2: the note.** Exactly one provenance note, and it must be true. "Hand-written" means a person wrote it; a
-source that started from a generated candidate names the generator tag. In notes from before 26 December 2026,
-"Hand-written" also covers sources that the maintainer's AI agents wrote.
+**Line 2: the note.** Exactly one provenance note, and it must be true. AI agents and tools wrote the sources that are
+already here, and their notes say so. "Hand-written" and "by hand" are for a source or a correction you made yourself.
+A source that started from a generated candidate names the generator tag.
 
-- Written from scratch, or heavily restructured:
+- You wrote it from scratch, or restructured it heavily, yourself:
   `/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */`
+- An AI agent wrote it; the brackets name the tool, or say "tool not recorded":
+  `/* Reconstruction by an AI agent from the disassembly (<tool>, <model>); exact match verified; names and types await human review. */`
+  Start with `AI-assisted reconstruction` instead when you and an AI tool wrote it together.
 - Derived from a generated candidate with small corrections:
   `/* Ghidra pseudocode (hstgen.py tag <tag>) corrected by hand: <what you changed>; exact match verified; names and types await human review. */`
+  (`corrected by an AI agent:` when an agent made the corrections).
 - The tools write the other kinds themselves: `Mechanical translation of Ghidra pseudocode (hstgen.py tag X)`,
   `Clone of src/... (hstclone.py tag X)`, `... (template instance, hsttmpl.py tag X)` and
   `Library source: newlib <release> <dir>/<file>.c function <name>, ...`. Text of GCC's runtime library says
@@ -196,7 +203,10 @@ source that started from a generated candidate names the generator tag. In notes
 
 A one-line pointer comment, such as a `docs/DATA-TABLES.md` reference, may sit between the header and the note;
 nothing else may. `python tools/hstlint.py` and `python tools/hstprcheck.py` reject a source without a known note kind
-there.
+there, and a note that names a source or draft that is not in the tree. For a new source `hstprcheck.py` also refuses
+"Hand-written" when its commit has an `Assisted-by` line, unless a `Contributed-by` line names the person who wrote it.
+And it refuses `volatile` in a source without the `MATCH-PENDING matching idiom:` marker, unless a comment on that line
+says who else changes the value; it doesn't see a `volatile` in a header, so mark such a source yourself.
 
 ## Source quality
 
@@ -314,7 +324,7 @@ function, a family of clones of one function, one compiler lesson, or one tool f
 
 A pull request contains:
 
-- the sources, each with its header and a true line-2 note (`Hand-written reconstruction ...` when you wrote it;
+- the sources, each with its header and a true line-2 note (`Hand-written reconstruction ...` only when you wrote it yourself;
   name the generator tag when you started from a generated candidate), and any appended `symbols/` lines;
 - in the description: the `python tools/hstmatch.py <files>` output showing `EXACT` for each source, what you
   changed from any starting candidate, and, if you used an AI tool, which one (the source must still be work you

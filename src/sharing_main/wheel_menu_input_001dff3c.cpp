@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dff3c end=0x001e0fc4 symbol=FUN_001dff3c lang=c++ rodata=0x002d6be4 */
-/* Hand-written reconstruction (port of src/eboot/wheel_menu_input_001d2138.cpp, its twin: addresses substituted; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/wheel_menu_input_001d2138.cpp, its twin: addresses substituted; no other change); exact match verified; names and types await human review. */
 struct Pad {
     char pad00[0x80];
     unsigned int held;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211020 end=0x002110a8 symbol=FUN_00211020 lang=c++ */
 /* Clone of src/eboot/set_blend_params_00202850.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Obj {
     char pad[0x380];
     float f380;

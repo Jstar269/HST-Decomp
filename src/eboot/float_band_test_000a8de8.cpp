@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a8de8 end=0x000a902c symbol=FUN_000a8de8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed structs in C++, context getter called inside the first comparison, division duplicated into both arms, `Min(const float &, const float &)` returning by value (double global load) for the upper clamp, locals declared offset, abs_offset, ratio, raw_ratio, lo, hi for the FPR numbering, final test through a bool-returning inline `Lt` compared `== false` (matching idiom: keeps the materialised bool and its unfilled-slot return); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed structs in C++, context getter called inside the first comparison, division duplicated into both arms, `Min(const float &, const float &)` returning by value (double global load) for the upper clamp, locals declared offset, abs_offset, ratio, raw_ratio, lo, hi for the FPR numbering, final test through a bool-returning inline `Lt` compared `== false` (matching idiom: keeps the materialised bool and its unfilled-slot return); exact match verified; names and types await human review. */
 struct Ctx { char pad[0x2c]; float unk2c; /* 0x2c */ };
 struct Obj { char pad[0x440]; int unk440; /* 0x440 */ };
 extern "C" {

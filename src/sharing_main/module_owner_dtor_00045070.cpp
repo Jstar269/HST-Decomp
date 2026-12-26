@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00045070 end=0x00045260 symbol=FUN_00045070 lang=c++ */
-/* Hand-written reconstruction: port of module_owner_dtor_00044f4c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of module_owner_dtor_00044f4c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct VD {
     virtual ~VD();
 };

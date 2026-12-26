@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233f9c end=0x00234604 symbol=FUN_00233f9c lang=c++ bss=0x003f35d4 */
-/* Hand-written reconstruction: port of lobby_chip_ctor_00224a28.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_chip_ctor_00224a28.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { CHIP_COUNT = 64, SMALL_CHIP_COUNT = 11 };
 
 struct Vec4 {

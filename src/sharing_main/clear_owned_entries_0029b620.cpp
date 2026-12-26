@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029b620 end=0x0029b720 symbol=FUN_0029b620 lang=c++ */
 /* Clone of src/eboot/clear_owned_entries_00289e84.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem {
   int *f0;
   int *f4;

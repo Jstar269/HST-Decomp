@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000febfc end=0x000fffc0 symbol=FUN_000febfc lang=c++ rodata=0x002d0f68 */
-/* Hand-written reconstruction: port of hud_manager_event_000f9508.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_manager_event_000f9508.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Match display: handles one event of the match (service, point, game, replay, result): makes and frees the panes, starts
    and hides them and resets their values. Always returns 0. */
 #pragma inline_depth(8)

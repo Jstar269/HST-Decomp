@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ea55c end=0x000ea624 symbol=FUN_000ea55c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* effect_ball.cpp (assert strings): replaces the ball-locus child object (0xc0 bytes, ctor FUN_000e5aec) and asserts it (line 1229). */
 struct BallLocus { virtual ~BallLocus(); };
 struct EffectBall {

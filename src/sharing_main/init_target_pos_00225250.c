@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00225250 end=0x002252e0 symbol=FUN_00225250 lang=c99 */
 /* Clone of src/eboot/init_target_pos_0021624c.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: typed float structs, field-by-field copy, early return on byte flag; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: typed float structs, field-by-field copy, early return on byte flag; exact match verified; names and types await human review. */
 
 extern float FUN_001760cc(void *a, void *b);
 extern float FUN_001760e8(void *a, void *b);

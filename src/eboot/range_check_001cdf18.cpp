@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cdf18 end=0x001ce020 symbol=FUN_001cdf18 lang=c++ */
-/* Hand-written reconstruction from the disassembly (ds11 near-miss restructured: derived-to-base pointer compare, 16-aligned Vec4 buffers, && chain returning !ok); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (ds11 near-miss restructured: derived-to-base pointer compare, 16-aligned Vec4 buffers, && chain returning !ok); exact match verified; names and types await human review. */
 extern "C" {
 int FUN_001cde28(int h);
 int FUN_001ce028(void *self, int h);

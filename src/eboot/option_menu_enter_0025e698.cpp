@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025e698 end=0x0025eca0 symbol=FUN_0025e698 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/option_menu.h"
 #include "hst/text_bank_lookup.h"
 

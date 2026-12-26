@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a154 end=0x0022a228 symbol=FUN_0022a154 lang=c++ rodata=0x002d9ec8 */
 /* Clone of src/eboot/wrapper_set_state_0021abe0.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the slot-3 call is a C++ virtual method (dispatch at vtable +0x0c, so the class declares two virtuals) and the switch lists all 19 states, which is what makes MWCC emit retail's jump table; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the slot-3 call is a C++ virtual method (dispatch at vtable +0x0c, so the class declares two virtuals) and the switch lists all 19 states, which is what makes MWCC emit retail's jump table; exact match verified; names and types await human review. */
 
 extern "C" int *DAT_003ea8ec;
 extern "C" void FUN_00111aa4(int a, int b, int c);

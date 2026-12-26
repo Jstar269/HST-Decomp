@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b7868 end=0x000b7a00 symbol=FUN_000b7868 lang=c++ */
 /* Clone of src/eboot/insertion_sort_records_000b4578.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Insertion sort of 80-byte records (16 floats + tag, aligned 16) by the float at +0x38, std-style guarded linear insert, same iterator/functor shape as insertion_sort_by_key_001076c8.cpp. Matching idioms: Record has the user copy constructor of swap_records_000b41b8.cpp (unrolled copy for val); the comparator takes the second element BY VALUE as the POD view Item (retail copies it with the 10-pair 80-byte block loop on the stack), reached by (Item *)&*--k; the trailing empty functor parameter gives the 16 extra bytes of frame. */
 struct Item {
     float f[16];

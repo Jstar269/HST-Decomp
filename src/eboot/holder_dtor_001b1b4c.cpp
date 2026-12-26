@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1b4c end=0x001b1be0 symbol=FUN_001b1b4c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (the member is released with a real delete of a class with an inline destructor, so MWCC keeps both null tests); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the member is released with a real delete of a class with an inline destructor, so MWCC keeps both null tests); names and types await human review. */
 extern "C" {
 extern void FUN_00000a00(void *);
 extern void FUN_00062418(void *, int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023ed34 end=0x0023fad8 symbol=__ct__10C_0023fad8Fi lang=c++ */
-/* Hand-written reconstruction from the disassembly (same helpers as gimmick_ctor_0024b5a0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same helpers as gimmick_ctor_0024b5a0.cpp); exact match verified; names and types await human review. */
 /* Constructor of a living thing beside a court (dog, pigeon, train ...): takes its model and its three motions from the lists
    that all of them share, loads what is missing, and looks up the bones that carry its shadow and its effects. */
 #include "hst/gimmick_parts.h"

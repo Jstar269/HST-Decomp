@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00111b58 end=0x00111bf8 symbol=FUN_00111b58 lang=c++ */
 /* Clone of src/eboot/set_selection_index_0010b980.cpp (hstclone.py tag s10172123g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inline Clamp with const ref bounds and ternary flag; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inline Clamp with const ref bounds and ternary flag; exact match verified; names and types await human review. */
 
 extern const int DAT_0037fff0;
 

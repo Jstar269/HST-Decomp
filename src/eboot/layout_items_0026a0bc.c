@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026a0bc end=0x0026a4b4 symbol=FUN_0026a0bc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed structs (rect pointers, short position tables, float scale table), `#pragma opt_strength_reduction off`, tail if/else-if rewritten as a switch (cases 4 then 7, tested in reverse), centering written with const Width()/Height() getters and short temporaries (matching idioms: the ys load declared before the rect pointer reload, `+=` for the second corner, the mode table reached through a local int pointer, the signed /2 on int not short); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed structs (rect pointers, short position tables, float scale table), `#pragma opt_strength_reduction off`, tail if/else-if rewritten as a switch (cases 4 then 7, tested in reverse), centering written with const Width()/Height() getters and short temporaries (matching idioms: the ys load declared before the rect pointer reload, `+=` for the second corner, the mode table reached through a local int pointer, the signed /2 on int not short); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 typedef struct Rect {
   char pad[4];

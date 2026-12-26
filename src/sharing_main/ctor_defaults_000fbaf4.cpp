@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbaf4 end=0x000fbbcc symbol=FUN_000fbaf4 lang=c++ */
 /* Clone of src/eboot/ctor_defaults_000f6400.cpp (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Matching idiom: each container is cleared by an inline `int n = size; shrink(n, Alloc());` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) after its fields were zeroed, as in 0xd3204. */
 struct Alloc {};
 struct Buf4 {

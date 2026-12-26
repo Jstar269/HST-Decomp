@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000458b4 end=0x000459d0 symbol=FUN_000458b4 lang=c++ */
 /* Clone of src/eboot/string_decode_chars_000457b4.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Decodes the character string of a text object: the string is either the bytes behind the object or the
    pointer in its third word, and every character is appended through FUN_000460fc (a 2/3/4-byte lead
    encoding, 0xc0-0xef two- and three-byte forms, 0xf0 an empty code point).

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bf7c0 end=0x002bf8fc symbol=FUN_002bf7c0 lang=c99 */
 /* Clone of src/eboot/ctor_slot_array_002afd70.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_0001ec44(void *p);
 extern void FUN_0010873c(void *p);
 extern void FUN_000007f4(void *p, void *ctor, void *dtor, int size, int n);

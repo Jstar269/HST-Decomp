@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021d7b4 end=0x0021d9e0 symbol=FUN_0021d7b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Param { char pad[0x98]; float aggression; };
 struct Action { short id; char pad[8]; short sub; };
 struct Player;

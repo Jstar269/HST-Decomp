@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e6224 end=0x001e6ffc symbol=FUN_001e6224 lang=c++ rodata=0x002c8d24 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Mode switch over the panel widgets. SetTwoWidgetsFlag/ApplyOffsets are inline copies of the same-file functions 0x1e611c/0x1e617c (expanded here). Matching idioms: the int flag parameter is narrowed to an unsigned char local just before the switch (retail keeps the raw t0 in s7) and the inline takes it as bool, and the case-16 test is a bare `if (flag)` (`flag != 0` re-masks with andi); sub-object addresses held in pointer locals (wp) as in 0x1e617c. */
 extern "C" {
 void FUN_000ffb3c(void *, int);

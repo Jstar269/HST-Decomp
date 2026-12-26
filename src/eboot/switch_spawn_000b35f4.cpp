@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b35f4 end=0x000b37dc symbol=FUN_000b35f4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s10171846g1r1, FUN_000b35f4.c) corrected by hand: switch cases rewritten in ascending retail order, address argument as the DAT_ symbol, Vec4 with memberwise copy ctor; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s10171846g1r1, FUN_000b35f4.c) corrected by an AI agent: switch cases rewritten in ascending retail order, address argument as the DAT_ symbol, Vec4 with memberwise copy ctor; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

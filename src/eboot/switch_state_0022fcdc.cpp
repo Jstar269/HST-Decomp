@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022fcdc end=0x0022ff60 rodata=0x002c9bfc symbol=FUN_0022fcdc lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct W {
     virtual void v0();
     virtual void v1(int);

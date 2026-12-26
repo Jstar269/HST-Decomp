@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029e160 end=0x0029e3cc symbol=FUN_0029e160 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Constructor of the scene that receives a shared game: loads its menu file and builds the receiver
    (stream buffer, wireless session, message thread, waiting text). */

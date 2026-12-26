@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002ab8fc end=0x002abb70 symbol=FUN_002ab8fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vshistory.h"
 
 struct Widget {

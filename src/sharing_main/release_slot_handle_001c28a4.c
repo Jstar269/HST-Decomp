@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c28a4 end=0x001c2914 symbol=FUN_001c28a4 lang=c99 */
 /* Clone of src/eboot/release_slot_handle_001b47d8.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 extern void FUN_00063810(int, int);
 
 typedef struct Obj {

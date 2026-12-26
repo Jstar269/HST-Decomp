@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f3ec0 end=0x000f3f28 symbol=FUN_000f3ec0 lang=c99 */
 /* Clone of src/eboot/set_slot_limits_then_chain_000ee7f8.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: FUN_00109024 call regained its dropped second argument (0); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: FUN_00109024 call regained its dropped second argument (0); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_000f3f58();

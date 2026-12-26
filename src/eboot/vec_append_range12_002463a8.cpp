@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002463a8 end=0x00246484 symbol=FUN_002463a8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: reconstructed 12-byte float array element, derived fwd_tag local, and batched lwc1/swc1 copies; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: reconstructed 12-byte float array element, derived fwd_tag local, and batched lwc1/swc1 copies; exact match verified; names and types await human review. */
 
 struct in_tag {};
 struct fwd_tag : in_tag {};

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021fd1c end=0x00220080 symbol=FUN_0021fd1c lang=c++ */
-/* Hand-written reconstruction from the disassembly, revising the sn6 and prior lane drafts; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the sn6 and prior lane drafts; exact match verified; names and types await human review. */
 #include "hst/event_cam.h"
 #include "hst/parts_pane.h"
 #include "hst/slot_table.h"

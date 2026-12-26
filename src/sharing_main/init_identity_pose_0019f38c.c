@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019f38c end=0x0019f4a8 symbol=FUN_0019f38c lang=c99 */
 /* Clone of src/eboot/init_identity_pose_00192b7c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: the 16-word copy from DAT_002cc260.. is four Vec4 struct assignments in plain C (batched lwc1 then swc1; in C++ MWCC interleaves or reorders them), the tail words stay integer constants; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: the 16-word copy from DAT_002cc260.. is four Vec4 struct assignments in plain C (batched lwc1 then swc1; in C++ MWCC interleaves or reorders them), the tail words stay integer constants; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct {
     Vec4 r0, r1, r2, r3;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211238 end=0x002112f8 symbol=FUN_00211238 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_002112f8();
 extern const char DAT_00397260[], DAT_0039728c[], DAT_003972a4[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_002112f8(DAT_00397260, DAT_0039728c, DAT_003972a4, line); for (;;) {} } } while (0)

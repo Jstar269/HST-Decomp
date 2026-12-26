@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00174260 end=0x001744b0 symbol=FUN_00174260 lang=c++ */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, from an earlier draft of lane fm8 (decompiler-style pseudocode), rewritten against the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, from an earlier draft of lane fm8 (decompiler-style pseudocode), rewritten against the disassembly; exact match verified; names and types await human review. */
 
 #define ITEM_COUNT 15
 #define OPTION_SOUND 3                       /* played when an option is switched */

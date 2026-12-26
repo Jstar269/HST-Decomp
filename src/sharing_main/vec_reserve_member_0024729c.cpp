@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024729c end=0x00247344 symbol=FUN_0024729c lang=c++ */
 /* Clone of src/eboot/vec_reserve_member_00237138.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_member_001a6594.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_member_001a6594.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n) for a 72-byte element type: allocate a temporary vector of capacity n (0x2381f0, empty tag
    by value), copy-construct the old elements into it (0x2371e0, forward range append), swap capacity/data/size
    with the temporary and let its destructor free the old block (size cleared through the inline shrink).

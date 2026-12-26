@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000987e4 end=0x00098af8 symbol=FUN_000987e4 lang=c++ */
-/* Hand-written reconstruction: port of shot_event_receive_000966ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_event_receive_000966ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Takes the shot another console has sent for a player: passes the receipt on to the local players' rows, copies the shot
    into the player when it is newer than the last one and plays it. */
 #pragma inline_depth(8)

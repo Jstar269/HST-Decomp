@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e2c0c end=0x000e30f8 symbol=FUN_000e2c0c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rule.cpp (struct layout as in src/eboot/rule_on_event_000dbc90.cpp): match-point test for a team (-1 = either);
    FUN_000e2708 is the set-point test of the same shape, FUN_000e30f8 the tie-break test. */
 struct Player { char pad0[0x144]; int side; };

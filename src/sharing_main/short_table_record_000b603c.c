@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b603c end=0x000b6164 symbol=FUN_000b603c lang=c99 */
-/* Hand-written reconstruction: port of short_table_record_000b2f0c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of short_table_record_000b2f0c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_0037a6cc[];
 extern const char DAT_0037afa0[];
 extern const char DAT_0037a704[];

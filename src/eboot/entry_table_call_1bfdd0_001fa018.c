@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa018 end=0x001fa0e4 symbol=FUN_001fa018 lang=c99 */
-/* Hand-written reconstruction from the disassembly (matching idiom: the call arguments read the entry kind through the inline getter Kind(); plain member reads are CSE'd with the compares); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idiom: the call arguments read the entry kind through the inline getter Kind(); plain member reads are CSE'd with the compares); exact match verified; names and types await human review. */
 #define ENTRY_COUNT 10
 #define ENTRY_STRIDE 12
 #define ENTRY_KIND_SELECT 0xc /* kind whose val is mapped to 5, 10 or 1 */

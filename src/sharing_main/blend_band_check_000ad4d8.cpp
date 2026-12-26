@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ad4d8 end=0x000ad948 symbol=FUN_000ad4d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (the blend arithmetic and idioms follow the sibling src/sharing_main/blend_range_check_000ab274.cpp: locals declared v, y, x, z, res, av, w2, w1, blend; matching idioms: the three Vec4 components read into locals before the z test, `unsigned char` flag set as (p != 0) ^ 1, final compare written `y >= F(..)`); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the blend arithmetic and idioms follow the sibling src/sharing_main/blend_range_check_000ab274.cpp: locals declared v, y, x, z, res, av, w2, w1, blend; matching idioms: the three Vec4 components read into locals before the z test, `unsigned char` flag set as (p != 0) ^ 1, final compare written `y >= F(..)`); names and types await human review. */
 extern "C" {
 extern const float DAT_0037acac;
 extern const float DAT_0037acb0;

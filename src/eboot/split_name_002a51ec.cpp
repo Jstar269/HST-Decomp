@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a51ec end=0x002a5370 symbol=FUN_002a51ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 enum { LINE_CHARS = 12, LINE_BYTES = 128 };
 

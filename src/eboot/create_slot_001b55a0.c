@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b55a0 end=0x001b5640 symbol=FUN_001b55a0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (sibling of 0x1b5764); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of 0x1b5764); exact match verified; names and types await human review. */
 #include "hst/slot_handles.h"
 
 extern int DAT_0034179c[];

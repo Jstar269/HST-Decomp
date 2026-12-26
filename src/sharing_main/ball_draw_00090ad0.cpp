@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00090ad0 end=0x00091548 symbol=FUN_00090ad0 lang=c++ data=0x003789f4 */
-/* Hand-written reconstruction: port of ball_draw_0008ef40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ball_draw_0008ef40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the ball: keeps it at least a few pixels wide on the screen, lays its shadow on the ground below it (or on what a ray down from it hits) and adds the glow that says whether the ball is in or out. */
 #pragma inline_depth(8)
 

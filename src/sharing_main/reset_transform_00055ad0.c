@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00055ad0 end=0x00055b54 symbol=FUN_00055ad0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: prototyped float callee signatures for proper EABI float argument passing; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: prototyped float callee signatures for proper EABI float argument passing; exact match verified; names and types await human review. */
 
 extern const char DAT_002cc260[];
 extern void FUN_00055b64(void *self, const void *mat);

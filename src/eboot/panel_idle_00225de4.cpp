@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225de4 end=0x00225f6c symbol=FUN_00225de4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* True when every part of the panel has finished its fade. */
 struct Fade {
     char pad[0x78];

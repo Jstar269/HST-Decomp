@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026a188 end=0x0026a46c symbol=FUN_0026a188 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/cleanup_and_reset_flags_00259cd8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/cleanup_and_reset_flags_00259cd8.cpp); exact match verified; names and types await human review. */
 /* Deactivate a versus screen: switch its models off, note which players still need a new match, then reset the view. */
 struct Model {
     virtual void s0();

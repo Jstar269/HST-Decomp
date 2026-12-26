@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b150c end=0x001b163c symbol=FUN_001b150c lang=c++ */
-/* Hand-written reconstruction: port of bgm_switch_001bf504.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bgm_switch_001bf504.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 extern "C" {

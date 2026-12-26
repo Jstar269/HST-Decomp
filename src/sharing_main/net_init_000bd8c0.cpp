@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bd8c0 end=0x000bdad0 symbol=FUN_000bd8c0 lang=c++ data=0x0037b62c */
-/* Hand-written reconstruction: clone of the source of net_init_000ba57c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent: clone of the source of net_init_000ba57c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The eight-word config copy is written field by field: a struct assignment of the same 32 bytes makes MWCC
    copy through $f0..$f3 with lwc1/swc1 instead of lw/sw (see docs/MWCC-NOTES.md). Data: its string literals (8 strings, 0x002d4d64-0x002d4e68) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/adhoc_net.h"

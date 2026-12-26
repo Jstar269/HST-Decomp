@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b8b2c end=0x002b8cfc symbol=FUN_002b8b2c lang=c++ */
 /* Clone of src/eboot/set_flag_update_screen_002a9370.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets the flag byte at +0x30c5 and updates the screen: flag set = hide (slot-1 call with 0 on the object at +0x74,
    ent[1..4] a/b/c f78 = 0.0f, FUN_002b910c, then FUN_002b8cfc/FUN_002ba0cc when `flag`); flag clear = show
    (slot-1 call with 1, FUN_002b88d0 re-apply of the mode when `flag`, f3120 = 30, b3114 = 0). Both paths share the

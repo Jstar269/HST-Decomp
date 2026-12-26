@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010b76c end=0x0010b8cc symbol=FUN_0010b76c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: Elem is a union with a float[3] view (its copy is then the 3x lwc1/swc1 block copy); push_back is an inline member with an unused Tag parameter (frame +16); the two re-reads of the cached index use char* arithmetic. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: Elem is a union with a float[3] view (its copy is then the 3x lwc1/swc1 block copy); push_back is an inline member with an unused Tag parameter (frame +16); the two re-reads of the cached index use char* arithmetic. */
 struct Tag {};
 struct Vec;
 extern "C" void FUN_00115f24(void *, void *, Tag);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00285e84 end=0x00285f28 symbol=FUN_00285e84 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: structured loop with early continues and row pointer computed before ret-index test; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: structured loop with early continues and row pointer computed before ret-index test; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { ROSTER_COUNT = 4, UNIT_STRIDE = 0x458 };

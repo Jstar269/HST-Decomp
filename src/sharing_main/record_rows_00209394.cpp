@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00209394 end=0x00209720 symbol=FUN_00209394 lang=c++ */
 /* Clone of src/eboot/record_rows_001fac7c.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: lang=c++ with `bool ok, full, part` declared at function scope (byte-sized stack slots 59/58(sp); unsigned char, volatile or struct flags give word slots), `*p - 4U > 1` (sltiu at), rem and quot computed before the flags are declared (prologue schedule), the row pointer computed BEFORE the sum is read into `v`, and `#pragma opt_unroll_loops off` for the ten-table loop. */
 #pragma opt_unroll_loops off
 typedef struct Row {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006a070 end=0x0006a208 symbol=FUN_0006a070 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol2); exact match verified; names and types await human review. */
 /* Counts for the chosen motion set how many steps each motion group needs, and keeps the sums in a map keyed by
    group. */
 #pragma inline_depth(8)

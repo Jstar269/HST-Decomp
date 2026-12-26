@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c51dc end=0x001c596c symbol=FUN_001c51dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* First step of the lobby: the first call loads every archive of the lobby, creates the menus and effects, enters the
    first room and opens the result prompt after a match. Later calls wait for the button or the time limit of that
    prompt and then start the lobby itself. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008c1d0 end=0x0008c348 symbol=FUN_0008c1d0 lang=c++ */
-/* Hand-written reconstruction: port of ready_check_0008ab10.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; MATCH-PENDING matching idiom: `(x != 0) ^ 1` for the negated callee result, an int `go` assigned on both paths; names and types await human review. */
+/* Reconstruction by an AI agent: port of ready_check_0008ab10.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; MATCH-PENDING matching idiom: `(x != 0) ^ 1` for the negated callee result, an int `go` assigned on both paths; names and types await human review. */
 #include "hst/scene.h"
 #include "hst/pad_state.h"
 

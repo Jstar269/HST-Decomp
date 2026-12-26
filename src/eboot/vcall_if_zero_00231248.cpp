@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231248 end=0x00231280 symbol=FUN_00231248 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Store a new value and, when it is zero, ask the object's virtual slot +0xc to react.  The store
    happens on both paths (retail keeps it in the branch delay slot).

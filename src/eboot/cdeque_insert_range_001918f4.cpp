@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001918f4 end=0x001923d0 symbol=FUN_001918f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss drafts of lanes big3 and agy1224p6); exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: cbegin() reads the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss drafts of lanes big3 and agy1224p6); exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: cbegin() reads the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. */
 /* Circular deque (the shape of the compiler library's cdeque) of 4-byte elements (pointers): insert(position, first, last,
    forward_iterator_tag) for a cdeque iterator range (caller 0x1915f4). n = distance; if size()+n fits the
    capacity, shift the shorter side (front: push the head of [first,last) / old front elements in front of

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000aaf54 end=0x000ab044 symbol=FUN_000aaf54 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Normalizes param_1, clamps via inline Clamp between DAT_002d46b0 and DAT_002d46b4, lerps between fields 324 and 320 from FUN_000b3c68, and scales by -0.01 * field_24 * 0.01. */
 
 extern float DAT_002d46b0;

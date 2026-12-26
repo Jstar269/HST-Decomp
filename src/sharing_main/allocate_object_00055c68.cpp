@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00055c68 end=0x00055d24 symbol=FUN_00055c68 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: modeled the indirect dispatch as a typed virtual call and shared the allocation result store across both paths; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: modeled the indirect dispatch as a typed virtual call and shared the allocation result store across both paths; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" int FUN_00000bcc(int);

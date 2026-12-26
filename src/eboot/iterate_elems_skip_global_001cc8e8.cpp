@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cc8e8 end=0x001cc988 symbol=FUN_001cc8e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Base0 { char pad[0x1320]; };
 struct Base1 { int x; };
 struct Derived : Base0, Base1 { };

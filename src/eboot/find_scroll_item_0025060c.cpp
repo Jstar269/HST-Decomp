@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025060c end=0x00250718 symbol=FUN_0025060c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/scroll_list_obj.h"
 
 struct ScrollIterator {

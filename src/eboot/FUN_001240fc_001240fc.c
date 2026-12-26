@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001240fc end=0x00124238 symbol=FUN_001240fc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v1) corrected by hand: float globals, byte flag, and mode branch; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v1) corrected by an AI agent: float globals, byte flag, and mode branch; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_owner.h"
 
 typedef struct BlendState {

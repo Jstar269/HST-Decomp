@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ea80c end=0x000ebd48 symbol=FUN_000ea80c lang=c++ */
-/* Hand-written reconstruction: port of ribbon_ctor_000e5b9c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ribbon_ctor_000e5b9c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a ribbon: resets its samples, sets up the texture and fills both vertex buffers of a quad for each
    sample. */
 #pragma inline_depth(8)

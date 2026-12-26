@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011bcb8 end=0x0011be88 symbol=FUN_0011bcb8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: range initialisation from a pair of cdeque
    iterators (forward-iterator overload). The forward_iterator_tag by-value parameter gives the 16-byte
    frame slot; distance() takes the iterators by value and accounts for wrap-around. Names provisional. */

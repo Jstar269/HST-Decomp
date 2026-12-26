@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a4af4 end=0x001a4b74 symbol=FUN_001a4af4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of lookup_flag_001a4b74.c: when the object's own byte flag at +0x2a4 is set and the global
    manager DAT_00338ac4 has its flag byte (+0x178) clear the function answers 1 right away, otherwise it
    looks for the value 2 in the int table at +0x360 (length +0x364) and returns whether the parallel table

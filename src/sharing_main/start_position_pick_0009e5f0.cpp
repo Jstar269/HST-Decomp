@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009e5f0 end=0x0009ed90 symbol=FUN_0009e5f0 lang=c++ rodata=0x002d000c data=0x0037aa1c */
-/* Hand-written reconstruction: port of start_position_pick_0009c1a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of start_position_pick_0009c1a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Picks the place where a player stands before a rally: collects the start markers of the court on the player's side,
    takes one at random (doubles partners take different halves of the list), and may swap it for the marker in front. */
 #pragma inline_depth(8)

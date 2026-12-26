@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010cd24 end=0x0010cf4c symbol=FUN_0010cd24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_list.h"
 #include "hst/pad_state.h"
 #include "hst/slot_lookup.h"

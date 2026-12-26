@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00002a64 end=0x00002acc symbol=FUN_00002a64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct EmptyTag {};
 extern "C" int FUN_00014a40(const char *);
 extern "C" void *FUN_00000a90(unsigned);

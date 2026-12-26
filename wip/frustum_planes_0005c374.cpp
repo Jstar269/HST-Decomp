@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005c374 end=0x0005c76c symbol=FUN_0005c374 lang=c++ */
-/* Hand-written reconstruction from the disassembly; near miss (8 words); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; near miss (8 words); names and types await human review. */
 /* Frustum clip planes of the camera: four side planes through the near-plane corners (half-width near * tan(fov/2)
    from the FOV in degrees at +0x200, half-height scaled by height/width; symmetric, unlike the projection frustum
    of 0x5bc58), rotated by the view basis and offset by the eye; stored as columns (x, y, z, d of the four planes

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002aef68 end=0x002af094 symbol=FUN_002aef68 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the four-flag gate is a materialised bool chain 'ok = a; if (ok) ok = b; ...' and the guard is written as an early return); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the four-flag gate is a materialised bool chain 'ok = a; if (ok) ok = b; ...' and the guard is written as an early return); names and types await human review. */
 #include "hst/match_cfg.h"
 
 struct Row {

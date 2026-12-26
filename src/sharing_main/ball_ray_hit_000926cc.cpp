@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000926cc end=0x00092cd4 symbol=FUN_000926cc lang=c++ */
-/* Hand-written reconstruction: port of ball_ray_hit_00090a60.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference cast in the test of the ground height (a constant read as a variable), which keeps the two reads apart. */
+/* Reconstruction by an AI agent: port of ball_ray_hit_00090a60.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference cast in the test of the ground height (a constant read as a variable), which keeps the two reads apart. */
 /* Tests the way of the ball in one step against the court, the stage models and the moving props; tells a prop that it
    was hit and gives the bounce and friction factors of the surface. Returns whether something was hit. */
 #pragma inline_depth(8)

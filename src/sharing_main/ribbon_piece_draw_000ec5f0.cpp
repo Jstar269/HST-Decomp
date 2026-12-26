@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ec5f0 end=0x000ecdb0 symbol=FUN_000ec5f0 lang=c++ rodata=0x002cc604 */
-/* Hand-written reconstruction: port of ribbon_piece_draw_000e75f4.cpp from the other module with its assertions; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ribbon_piece_draw_000e75f4.cpp from the other module with its assertions; exact match verified; names and types await human review. */
 /* Draws one piece of the ribbon: a quad in the ribbon's colour, faded with the age of the sample, at the sample's position and turned to the camera. */
 #pragma inline_depth(8)
 #pragma exceptions off

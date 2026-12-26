@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001088b4 end=0x0010896c symbol=FUN_001088b4 lang=c++ */
 /* Clone of src/eboot/clear_elem_vector_00102fb0.cpp (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 class Elem_00103068 {
 public:

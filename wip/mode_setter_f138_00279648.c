@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00279648 end=0x002796b4 symbol=FUN_00279648 lang=c99 */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (5 words); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (5 words); names and types await human review. */
 extern char DAT_002fe660[];
 extern void FUN_0026f7f4();
 

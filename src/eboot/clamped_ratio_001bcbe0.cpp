@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bcbe0 end=0x001bcc84 symbol=FUN_001bcbe0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* 100 * n / d clamped to [DAT_002e9d68, DAT_002e9d6c], or 0.0f when d is 0. Matching idioms: the two sums are by-value parameters of a static inline helper that are modified and called with (0, 0) (a literal 0 + x folds away, a modified inline parameter keeps `move aN,zero; addu`), statement order n before d, and the nonzero arm first; the clamp is the const-reference Clamp of 0x113580. */
 struct Obj {
   char pad0[0x40];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00268630 end=0x00268744 symbol=FUN_00268630 lang=c99 */
 /* Clone of src/eboot/construct_cleanup_children_00258180.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed the pointer walk and ordered the cursor and count locals to match the loop registers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed the pointer walk and ordered the cursor and count locals to match the loop registers; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b264c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021ab8c end=0x0021abe0 symbol=FUN_0021ab8c lang=c99 rodata=0x002c98c0 */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by hand: the item table is read as menu->item[menu->cursor], which emits the retail index-first address addition; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by an AI agent: the item table is read as menu->item[menu->cursor], which emits the retail index-first address addition; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/selection_menu.h"
 

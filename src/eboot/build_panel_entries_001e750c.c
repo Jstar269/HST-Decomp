@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e750c end=0x001e7700 symbol=FUN_001e750c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by hand: entries as one `Entry e[10]` indexed `e[i + 4]`/`e[i + 7]`/`e[i + 1]` (gives retail's index+base+field-offset adds), mode dispatch as a switch in case order 0,1,2 through `Holder *h = &p->holder`, call result stored through a reloaded `Scene *o`; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by an AI agent: entries as one `Entry e[10]` indexed `e[i + 4]`/`e[i + 7]`/`e[i + 1]` (gives retail's index+base+field-offset adds), mode dispatch as a switch in case order 0,1,2 through `Holder *h = &p->holder`, call result stored through a reloaded `Scene *o`; readability pass; exact match verified; names and types await human review. */
 extern void FUN_000ffb3c();
 extern void FUN_000ffc70();
 extern void FUN_00102c54();

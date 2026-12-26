@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044550 end=0x000447b8 symbol=FUN_00044550 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Draws one letter of a text line: fits it into the fixed width when there is one, sets the clip rectangle, draws
    it and moves the pen on. */
 #pragma inline_depth(8)

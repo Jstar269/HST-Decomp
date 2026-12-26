@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025604c end=0x002561b4 symbol=FUN_0025604c lang=c++ */
-/* Hand-written reconstruction from the disassembly, sibling of slot_text_pair_00255ec8.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, sibling of slot_text_pair_00255ec8.cpp; exact match verified; names and types await human review. */
 
 extern const char DAT_002fd698[];   /* "%d " */
 extern const char DAT_002fd69c[];   /* "%d" */

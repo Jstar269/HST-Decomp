@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015be74 end=0x0015c078 symbol=FUN_0015be74 lang=c++ data=0x002de34c */
 /* Clone of src/sharing_main/load_two_slots_0016841c.cpp (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002de34c-0x002de3a2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Idioms: `if (obj == 0 || F(..) != 0)` guard, `p = alloc(0x48); if (p) p = ctor(p); self->obj = p;` (see MWCC-NOTES 'Likely-branch merged store'), `delete` of a virtual-destructor object behind an explicit null test. */
 struct Obj_000511c4 {
   virtual ~Obj_000511c4();

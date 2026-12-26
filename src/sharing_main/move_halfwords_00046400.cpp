@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00046400 end=0x000464e4 symbol=FUN_00046400 lang=c++ */
-/* Hand-written reconstruction from the disassembly (MSL char_traits::move shape for 16-bit characters); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (MSL char_traits::move shape for 16-bit characters); exact match verified; names and types await human review. */
 /* matching idiom: the copies go through an inline assign(char_type &, const char_type &) so the 8x-unrolled forward loop keeps its extra destination address register. */
 
 typedef unsigned short wc;

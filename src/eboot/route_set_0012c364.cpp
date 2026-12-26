@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012c364 end=0x0012c530 symbol=FUN_0012c364 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx4 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx4 and terraflex); exact match verified; names and types await human review. */
 /* Avatar::SetRoute: copies the route points, moves the avatar to the first one and computes the tangents.
    A route needs at least two points. The helper layers of PointList (each with its own empty tag) follow the
    template library; their number is what gives retail's stack slots. */

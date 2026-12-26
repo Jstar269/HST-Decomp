@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b72c end=0x0012b760 symbol=FUN_0012b72c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct S { char pad[868]; unsigned char f364, pad2[1]; unsigned char f366, f367; };
 
 /* Map a mode to a state byte. The explicit `default: break;` is load-bearing: without it mwcc builds an

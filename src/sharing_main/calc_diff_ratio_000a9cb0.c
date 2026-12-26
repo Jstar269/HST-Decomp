@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a9cb0 end=0x000a9da8 symbol=FUN_000a9cb0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // Compute scaled relative difference ratio between two entries
 
 #include "hst/types.h"

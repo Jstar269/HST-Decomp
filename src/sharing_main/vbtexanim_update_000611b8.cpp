@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000611b8 end=0x000615dc symbol=FUN_000611b8 lang=c++ */
-/* Hand-written reconstruction: port of vbtexanim_update_00060334.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of vbtexanim_update_00060334.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* VBlank texture animation, one step: after `interval` calls the next frame (4444 texture) is blended over the saved
    background and written into the current frame buffer, which is 5551 or 8888. AnimatedTexture is the VbTexAnim
    of include/hst/vbtexanim.h with its counters named; the two belong in one header at the next toolchain migration. */

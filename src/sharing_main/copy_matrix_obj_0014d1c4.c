@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014d1c4 end=0x0014d25c symbol=FUN_0014d1c4 lang=c99 */
 /* Clone of src/eboot/copy_matrix_obj_00141b78.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed 16-element float matrix and int id; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed 16-element float matrix and int id; exact match verified; names and types await human review. */
 
 struct Obj {
     int id;

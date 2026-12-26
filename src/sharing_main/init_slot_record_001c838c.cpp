@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c838c end=0x001c84d4 symbol=FUN_001c838c lang=c++ */
 /* Clone of src/eboot/init_slot_record_001ba644.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the 24-byte record is zeroed by a placement new[] of chars, and the byte result of FUN_001c8cc8 is masked at the call site, int k = (unsigned char)F(...), which fixes the saved-register colouring); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the 24-byte record is zeroed by a placement new[] of chars, and the byte result of FUN_001c8cc8 is masked at the call site, int k = (unsigned char)F(...), which fixes the saved-register colouring); names and types await human review. */
 struct Rec {
   int id;
   unsigned a, b, c, d;

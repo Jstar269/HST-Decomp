@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025d660 end=0x0025d7c0 symbol=FUN_0025d660 lang=c++ */
 /* Clone of src/eboot/FUN_0024d458.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" void FUN_0005ffd8(void *p, int n);
 

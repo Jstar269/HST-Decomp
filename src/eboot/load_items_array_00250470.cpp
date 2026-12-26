@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00250470 end=0x002505a0 symbol=FUN_00250470 lang=c++ data=0x002fcb58 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: `p = alloc(0x48); if (p) p = ctor(p); self->field = p;` merged-store idiom and `FUN_00051398(ITEM_PARAM, ...)` float first argument; readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002fcb58-0x002fcbbe) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: `p = alloc(0x48); if (p) p = ctor(p); self->field = p;` merged-store idiom and `FUN_00051398(ITEM_PARAM, ...)` float first argument; readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002fcb58-0x002fcbbe) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #define ITEM_COUNT 15       /* numbered items, then two extra objects */
 #define ITEM_OBJ_SIZE 0x48  /* allocation size of one item object */
 #define ITEM_PARAM 2000.0f  /* float argument passed to each item after loading */

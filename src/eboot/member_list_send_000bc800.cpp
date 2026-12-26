@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bc800 end=0x000bc99c symbol=FUN_000bc800 lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sy4 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sy4 and terraflex); exact match verified; names and types await human review. */
 /* Sends the list of the members in use (address, slot number, flag) to every other member over the PTP link. */
 enum { MEMBER_COUNT = 16 };
 

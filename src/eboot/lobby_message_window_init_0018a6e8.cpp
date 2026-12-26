@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018a6e8 end=0x0018a950 symbol=FUN_0018a6e8 lang=c++ data=0x002e0b08 bss=0x00341528 */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. */
 /* Sets up the message window of the lobby: finds the name and the two lines of its layout, colours them and gives them
    the shadow and the font size. */
 #define TEXT_COUNT 3                /* the name and two lines */

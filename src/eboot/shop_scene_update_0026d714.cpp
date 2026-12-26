@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026d714 end=0x0026e7a4 symbol=FUN_0026d714 lang=c++ rodata=0x002ca9ac data=0x002fe20c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop: reads the buttons, changes the page or the entry, runs the state's own step and shows the
    notices of new goods. */
 #include "hst/pad_buttons.h"

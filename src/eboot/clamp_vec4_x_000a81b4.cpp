@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a81b4 end=0x000a82b8 symbol=FUN_000a81b4 lang=c++ */
 /* Clone of src/sharing_main/clamp_vec4_x_000aaba8.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: Vec4 struct copies and const-ref min/max templates; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: Vec4 struct copies and const-ref min/max templates; exact match verified; names and types await human review. */
 extern "C" {
 extern const float DAT_002d46a4;
 extern const float DAT_002d46a8;

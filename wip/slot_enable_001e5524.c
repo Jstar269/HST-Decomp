@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e5524 end=0x001e5934 symbol=FUN_001e5524 lang=c99 */
-/* Hand-written from the pseudocode; enables/disables a family of HUD handles by mode, with five virtual slot-0xc calls. */
+/* Written by an AI agent from the pseudocode; enables/disables a family of HUD handles by mode, with five virtual slot-0xc calls. */
 
 typedef int code();
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dab30 end=0x000dac88 symbol=FUN_000dab30 lang=c++ */
 /* Clone of src/sharing_main/tree_insert_node_000deaf0.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006cc5c.cpp; 28-byte node, out-of-line 16-byte value copy ctor, errors reported through the empty print stub 0xdd96c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006cc5c.cpp; 28-byte node, out-of-line 16-byte value copy ctor, errors reported through the empty print stub 0xdd96c); exact match verified; names and types await human review. */
 extern "C" {
 struct Reent_000dab30 { int pad[3]; void *err; };
 Reent_000dab30 *FUN_0000fe3c(void);

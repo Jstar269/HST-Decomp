@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013914c end=0x001392d0 symbol=FUN_0013914c lang=c++ */
 /* Clone of src/eboot/ctor_init_floats_from_globals_0012dc4c.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v17c) corrected by hand: the 16 copied words are float (DAT globals declared float -> lwc1/swc1, 1.0f literals), typed object with float arrays, virtual slot 7 takes a float pointer (changes the argument setup order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v17c) corrected by an AI agent: the 16 copied words are float (DAT globals declared float -> lwc1/swc1, 1.0f literals), typed object with float arrays, virtual slot 7 takes a float pointer (changes the argument setup order); exact match verified; names and types await human review. */
 extern "C" {
 extern float DAT_002cc260, DAT_002cc264, DAT_002cc268, DAT_002cc26c;
 extern float DAT_002cc280, DAT_002cc284, DAT_002cc288, DAT_002cc28c;

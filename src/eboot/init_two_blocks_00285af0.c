@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00285af0 end=0x00285c14 symbol=FUN_00285af0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (via the lane od3 near-miss wip; hstgen tag not recorded) corrected by hand: the memset at +0x34 gets its dropped third argument 1 (shares the constant with the store); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (via the lane od3 near-miss wip; hstgen tag not recorded) corrected by an AI agent: the memset at +0x34 gets its dropped third argument 1 (shares the constant with the store); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct TwoBlocks {

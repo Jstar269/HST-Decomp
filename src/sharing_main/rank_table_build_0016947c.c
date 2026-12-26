@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016947c end=0x00169698 symbol=FUN_0016947c lang=c99 */
 /* Clone of src/eboot/rank_table_build_0015ced4.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: each of the three loops has its own block-scope counter (a shared counter changes the register colouring of the last loop). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: each of the three loops has its own block-scope counter (a shared counter changes the register colouring of the last loop). */
 extern unsigned char DAT_003ea44c;
 extern int DAT_003e974c[256];
 extern int DAT_003e9b4c[256];

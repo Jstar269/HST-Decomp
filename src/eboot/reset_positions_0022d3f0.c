@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d3f0 end=0x0022d49c symbol=FUN_0022d3f0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified (the two position globals are extern const, so retail's loads schedule above the frame save and the first store); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the two position globals are extern const, so retail's loads schedule above the frame save and the first store); names and types await human review. */
 extern float DAT_002f34a8;
 extern const float DAT_0034a354;
 extern const float DAT_0034a358;

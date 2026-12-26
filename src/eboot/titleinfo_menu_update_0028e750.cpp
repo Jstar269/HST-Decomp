@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028e750 end=0x0028f3fc symbol=FUN_0028e750 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the table-6 entry is read as a byte offset `(char *)data + slot * 4 + 4` to get base-first addressing; table lookups via a static inline GetText with early returns, inline_depth(8)); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the table-6 entry is read as a byte offset `(char *)data + slot * 4 + 4` to get base-first addressing; table lookups via a static inline GetText with early returns, inline_depth(8)); names and types await human review. */
 
 enum { RING_FRAMES = 32, EXIT_DELAY = 60 };
 

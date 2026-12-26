@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00189b64 end=0x00189c84 symbol=FUN_00189b64 lang=c++ */
-/* Hand-written reconstruction: port of slot_select_0017d470.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_select_0017d470.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/slot_select_0017d470.cpp. */
 /* Makes `slot` the current one. A slot with values of its own in the table switches to state 1 at once; any other asks for
    state 3, and when it shows the same model as the slot before it, it takes over that slot's playing time. */
 #include "hst/slot_mgr.h"

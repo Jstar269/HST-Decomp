@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011ede8 end=0x0011f2ac symbol=FUN_0011ede8 lang=c++ */
 /* Clone of src/eboot/deque_grow_back_0011e790.cpp (hstclone.py tag c1222f3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reworked from the grow-back draft. The map holds a trailing sentinel after the data blocks.
    Like cdeque push-back and reserve, this container unit inlines nested iterator operations. */
 #pragma inline_depth(8)

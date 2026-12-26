@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fd46c end=0x001fd50c symbol=FUN_001fd46c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a/v1) corrected by hand: modelled the zero block as two four-word arrays and typed the float arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a/v1) corrected by an AI agent: modelled the zero block as two four-word arrays and typed the float arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Regulation screen: only the fields this function writes. */

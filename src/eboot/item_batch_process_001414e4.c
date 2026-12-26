@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001414e4 end=0x001415e8 symbol=FUN_001414e4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern void FUN_000ce8e8(void *p);
 extern void FUN_00058694(void *p, void *src);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011cee0 end=0x0011d3d0 symbol=FUN_0011cee0 lang=c++ */
-/* Hand-written reconstruction: port of progress_digits_layout_00112ed8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the lowest number, so that it is read again. */
+/* Reconstruction by an AI agent: port of number_row_layout_00112ed8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the lowest number, so that it is read again. */
 /* Shows a whole number with one row of the digit sprites of a progress bar, left to right from the first sprite, each digit with its own trim at the right and at the bottom. */
 #define HST_SPRITE_ASSERT
 #include "hst/number_pane.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa23c end=0x001fa2b4 symbol=FUN_001fa23c lang=c99 */
-/* Hand-written reconstruction (port of src/sharing_main/counter_step_00208924.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/counter_step_00208924.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Copies a->f1040 to b, then (while a->b521 and a->b1050 are set) steps the counter b->f33fc by one, clamped
    to [DAT_002ee40c, DAT_002ee410] (0 and 100 in the retail .data); the counter is cleared when a->b521 is clear
    or a->b1051 is set. The same body is inlined into FUN_001fa35c. Names provisional. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b65c4 end=0x002b69a8 symbol=FUN_002b65c4 lang=c++ */
 /* Clone of src/eboot/menu_input_update_002a6e34.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Scrolling list menu input: four button polls (0x10, 0x40, 0x80, 0x20) move the cursor/scroll window of a 38-row page; mode 0 handles all four buttons (b1/b2 step by two rows), mode 1 only b3/b4. Matching idioms: a switch (case 0, case 1) on the mode; if/else-if chains over the buttons; cursor/scroll updates written as relative member updates (m->cursor = m->cursor + 2; ... m->cursor = m->cursor - 1) so the stored value is reused from a register; 'x >= limit' (not 'limit <= x') gives slt v1 instead of at; the final loop walks the parameter pointer for the item table and a copy for the name rows. */
 struct Item {
   char pad[0xf8];

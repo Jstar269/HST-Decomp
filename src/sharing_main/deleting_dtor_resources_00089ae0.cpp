@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00089ae0 end=0x00089d58 symbol=FUN_00089ae0 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_resources_00088388.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a6, variant v18c) corrected by hand: merged else-branches split back into independent null-checked blocks, the array global read once into a local, the callee prototyped with a float parameter, loop counter declared before the walking pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6, variant v18c) corrected by an AI agent: merged else-branches split back into independent null-checked blocks, the array global read once into a local, the callee prototyped with a float parameter, loop counter declared before the walking pointer; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001e7ac end=0x0001eb84 symbol=FUN_0001e7ac lang=c++ */
-/* Hand-written reconstruction: port of pad_use_idle_0001ebd4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pad_use_idle_0001ebd4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Makes the game read a pad that nobody touches: selects the idle pad and clears it with the constant empty one.
    FUN_0001eb84 selects the real pad again, pad_update_0001deb4.cpp fills it. */
 #include "hst/vec4_math.h"

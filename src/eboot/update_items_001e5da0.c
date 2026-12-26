@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e5da0 end=0x001e5df0 symbol=FUN_001e5da0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: declaration order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: declaration order; readability pass; exact match verified; names and types await human review. */
 #include "hst/result_widgets.h"
 
 extern void FUN_00102c54(ResultWidget *);

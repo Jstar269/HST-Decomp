@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000be8dc end=0x000bea90 symbol=FUN_000be8dc lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
-/* Hand-written reconstruction (port of src/eboot/add_peer_entry_000bb468.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/add_peer_entry_000bb468.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct Tag {};
 struct Name6 {
   char c[6];

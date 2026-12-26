@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029650c end=0x00296718 symbol=FUN_0029650c lang=c++ */
-/* Hand-written reconstruction: port of chara_entry_make_00284f04.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chara_entry_make_00284f04.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/rival_chara.h"
 
 struct S_00099c98 : public CharaRec {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c4040 end=0x000c413c symbol=FUN_000c4040 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container reserve(n): allocate a temporary vector of capacity n (empty allocator passed by value), move the
    old elements into it, clear the old storage, swap, and let the temporary destructor free the old block.
    distance() takes its iterators by const reference, which keeps end - begin unfolded. Names provisional. */

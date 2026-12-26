@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00173468 end=0x00173978 symbol=FUN_00173468 lang=c++ */
-/* Hand-written reconstruction: port of camera_limit_turn_001672a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_limit_turn_001672a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Keeps a camera that looks at a target from a distance inside its view: when the yaw or the pitch is further from the
    wanted angle than a part of the angle of view, it is set to that limit and the eye is moved to the new direction. */
 struct Vec4 {

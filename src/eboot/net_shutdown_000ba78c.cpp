@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ba78c end=0x000ba96c symbol=FUN_000ba78c lang=c++ data=0x002d4e68 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: each slot release keeps a redundant second null test (`if (p != 0) { if (p != 0) ... }`) -
    retail carries three tests per slot (outer guard, redundant guard, and delete's own test), and MWCC folds
    away a single guard. The net teardown is written as sequential early-return guards, which is what puts the

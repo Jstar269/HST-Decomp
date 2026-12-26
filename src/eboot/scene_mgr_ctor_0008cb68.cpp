@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008cb68 end=0x0008cd9c symbol=FUN_0008cb68 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
 struct Sub9e0 {
     char pad[0x9e0];
 };

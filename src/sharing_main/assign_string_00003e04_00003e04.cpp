@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00003e04 end=0x00003eb4 symbol=FUN_00003e04 lang=c++ */
 /* Clone of src/eboot/assign_string_00003e04.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Str;
 struct SmallRep { unsigned words[3]; };
 extern "C" {

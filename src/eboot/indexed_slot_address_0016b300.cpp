@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b300 end=0x0016b348 symbol=FUN_0016b300 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Block {
     char pad[0x84c];
     char slots[640];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00133be0 end=0x00133f04 symbol=FUN_00133be0 lang=c++ rodata=0x002d184c */
 /* Clone of src/eboot/avatar_move_00128970.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly and the Ghidra pseudocode (the error string says Avatar::Move); matching idioms: all eight Vec4 locals declared at the top (four copies c1..c4 above four out-pointer results d1..d4), the f404 != 0 arm written first, the f254 == 0 path as a single-case switch (beql + b), the default error print takes the mode as its dropped second argument, and the final reset copies field by field from a non-const global so every load is repeated; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode (the error string says Avatar::Move); matching idioms: all eight Vec4 locals declared at the top (four copies c1..c4 above four out-pointer results d1..d4), the f404 != 0 arm written first, the f254 == 0 path as a single-case switch (beql + b), the default error print takes the mode as its dropped second argument, and the final reset copies field by field from a non-const global so every load is repeated; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

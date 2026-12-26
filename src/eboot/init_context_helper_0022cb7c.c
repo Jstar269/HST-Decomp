@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022cb7c end=0x0022cbd4 symbol=FUN_0022cb7c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: nested if checks with shared final return 0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: nested if checks with shared final return 0; readability pass; exact match verified; names and types await human review. */
 extern int DAT_003415a8;  /* address of the global system block */
 extern char * DAT_0034a114;
 extern int FUN_0028c4c0(int, int);

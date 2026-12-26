@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019a218 end=0x0019ab34 symbol=FUN_0019a218 lang=c++ rodata=0x002c2b74 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::ChangeState (name from its error text): enters a state of the title screen: the start of the panel,
    the save requests, the messages about the user's name, the install and save screens, the movie and the fades. */
 #include "hst/text_bank_lookup.h"

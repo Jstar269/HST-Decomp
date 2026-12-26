@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023e844 end=0x0023e930 symbol=FUN_0023e844 lang=c++ */
-/* Hand-written reconstruction from the disassembly; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; readability pass; exact match verified; names and types await human review. */
 #include "hst/tagged_deque.h"
 
 struct Base {};

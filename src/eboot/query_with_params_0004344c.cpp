@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004344c end=0x00043580 symbol=FUN_0004344c lang=c++ */
 /* Clone of src/sharing_main/query_with_params_00043530.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the default constructor already sets every field and the null-pointer branch assigns the same seven defaults again (both sets are in retail); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the default constructor already sets every field and the null-pointer branch assigns the same seven defaults again (both sets are in retail); names and types await human review. */
 struct Params {
   float a, b;
   unsigned short c;

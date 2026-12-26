@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c1344 end=0x001c14c8 symbol=FUN_001c1344 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/record_table.h"
 
 /* Table entry looked up by index; only its kind byte is read here. */

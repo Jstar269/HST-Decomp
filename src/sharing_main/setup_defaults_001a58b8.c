@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a58b8 end=0x001a5b08 symbol=FUN_001a58b8 lang=c99 rodata=0x002d2f80 */
 /* Clone of src/eboot/setup_defaults_00198eb4.c (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/vec.h"
 
 /* A default vector, copied word by word from the settings and as floats to the block. */

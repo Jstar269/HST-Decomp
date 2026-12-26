@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000524a8 end=0x00052690 symbol=FUN_000524a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes hst-camera-near and fm11); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes hst-camera-near and fm11); exact match verified; names and types await human review. */
 /* Writes the GE commands of one textured rectangle: two vertices inside the list, jumped over by the list itself;
    the alpha of the colour is doubled and capped. */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009b96c end=0x0009ba58 symbol=FUN_0009b96c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2/v10) corrected by hand: typed the four output temporaries and matrix row copies as Float4; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v10) corrected by an AI agent: typed the four output temporaries and matrix row copies as Float4; readability pass; exact match verified; names and types await human review. */
 #include "hst/rig_obj.h"
 
 typedef struct { Float4 row[4]; } Matrix4;

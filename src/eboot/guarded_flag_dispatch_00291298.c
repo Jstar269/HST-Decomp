@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291298 end=0x00291338 symbol=FUN_00291298 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: typed object struct with the two flag bytes and two pointers, the first `if` kept as a nested test with a re-read flag, and the dropped argument of FUN_00051450 (the +0x30 member, loaded into a0) restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: typed object struct with the two flag bytes and two pointers, the first `if` kept as a nested test with a re-read flag, and the dropped argument of FUN_00051450 (the +0x30 member, loaded into a0) restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/player_service.h"
 
 extern void FUN_0028fb70(void *);

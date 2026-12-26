@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005d9a4 end=0x0005da74 symbol=FUN_0005d9a4 lang=c++ */
-/* Hand-written reconstruction: port of quad_set_get_0005cc18.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of quad_set_get_0005cc18.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/quad_set.h"
 
 extern "C" {

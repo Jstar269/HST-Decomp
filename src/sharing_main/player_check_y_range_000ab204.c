@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ab204 end=0x000ab274 symbol=FUN_000ab204 lang=c99 */
-/* Hand-written reconstruction from the disassembly (Sharing twin of EBOOT 0x000a8810); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Sharing twin of EBOOT 0x000a8810); exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 #include "hst/vec.h"
 

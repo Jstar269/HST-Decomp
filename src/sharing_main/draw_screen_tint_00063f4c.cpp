@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00063f4c end=0x0006433c symbol=FUN_00063f4c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 union Color { struct { unsigned char r, g, b, a; } c; unsigned int u; };

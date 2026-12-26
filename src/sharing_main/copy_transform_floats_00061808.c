@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061808 end=0x0006187c symbol=FUN_00061808 lang=c99 */
 /* Clone of src/eboot/copy_transform_floats_00060984.c (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies the twelve transform floats of the source object into the twelve float slots at +0x1d0 of the
    destination (the global at 0x3da704 when no destination is given). Names provisional. */
 typedef struct {

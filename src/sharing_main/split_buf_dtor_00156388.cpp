@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00156388 end=0x00156488 symbol=__dt__12Buf_00156388Fv lang=c++ */
 /* Clone of src/eboot/split_buf_dtor_0006705c.cpp (hstclone.py tag c34): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Split-buffer destructor (MWCC deleting form: this + short flag) for a buffer of 12-byte vector-like
    elements {data, size, capacity, alloc*, start}: destroy [data + start, data + start + size) back to front
    (destroy(p) checks p; derived and base element destructors add a null check each), clear the size, then

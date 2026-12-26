@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015d23c end=0x0015d4f0 symbol=FUN_0015d23c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct LobbyActionCmd {

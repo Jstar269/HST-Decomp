@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d3ac end=0x0022d4e0 symbol=FUN_0022d3ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls FUN_002bf498 for the table index bracketing f200, stores the 28.4 fixed-point table values (first word >> 4) of entries idx and idx+1 (0 outside 0..29) in f1f0/f1f4, hands a set f20c (>= 0) to FUN_001c0018 and clears it to -1, passes idx to the f16c object (FUN_0022c6d8) and copies f1fc to f200 when f1f4 - f1f0 <= 0. Both lookups are the same inline helper: MWCC itself gives the first expansion bltz + beqzl (the table load fills the bltz slot) and the second bltzl + beqz. */
 struct Ent { int value; int pad; };
 struct Mode;

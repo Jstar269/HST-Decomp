@@ -51,12 +51,14 @@ def kind_of(note: str) -> str:
         return "library"
     if "Mechanical translation" in note:
         return "generated"
-    if "corrected by hand" in note:
+    if "corrected by hand" in note or "corrected by an AI agent" in note:
         return "corrected"
     if "hsttmpl.py tag" in note:
         return "template"
     if "Hand-written reconstruction" in note:
         return "hand"
+    if "Reconstruction by an AI agent" in note or "AI-assisted reconstruction" in note:
+        return "agent"
     return "unknown"
 
 

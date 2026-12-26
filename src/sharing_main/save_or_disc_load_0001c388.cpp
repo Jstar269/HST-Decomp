@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c388 end=0x0001c5f4 symbol=FUN_0001c388 lang=c++ */
-/* Hand-written reconstruction: port of save_or_disc_load_0001c858.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of save_or_disc_load_0001c858.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/loader_obj.h"
 

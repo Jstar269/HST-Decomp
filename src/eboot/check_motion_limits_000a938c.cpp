@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a938c end=0x000a975c symbol=FUN_000a938c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/check_motion_limits_000a938c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/check_motion_limits_000a938c.cpp); exact match verified; names and types await human review. */
 struct Vec4;
 extern "C" {
 extern const float DAT_002d46a4;

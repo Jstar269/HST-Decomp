@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008a634 end=0x0008a72c symbol=FUN_0008a634 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/play_flow.h"
 
 extern void FUN_002aef68(void *ctx);

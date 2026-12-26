@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ac7f4 end=0x000ac984 symbol=FUN_000ac7f4 lang=c++ */
 /* Clone of src/eboot/float_band_check_diff_000a9e00.cpp (hstclone.py tag s10170158a4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Subtracts two Vec4 (0x22434), derives a limit from the context (0x16442c, 0x000b3c68), and when |dx| is under it applies the float band test of 0x000a9d20 to dy. Matching idioms: the float locals (s, dx, dy) are declared before the Vec4 call and assigned afterwards (FPR order f22/f21/f20); the limit is its own float local; the band test is a static inline with early returns (as in 0x000a9d20), the outer test a bool. */
 extern "C" float fabsf(float);
 struct Vec4 { float x, y, z, w; };

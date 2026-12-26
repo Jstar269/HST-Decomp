@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001acf64 end=0x001ad350 symbol=FUN_001acf64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; near match (24/251 words differ, 227 words identical); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; near match (24/251 words differ, 227 words identical); names and types await human review. */
 #pragma opt_strength_reduction off
 
 static inline int Clamp(int v, const int &lo, const int &hi) {

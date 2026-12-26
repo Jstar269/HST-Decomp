@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a4098 end=0x000a4220 symbol=FUN_000a4098 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand, starting from the sn7 near miss: each of the two limit tests reads the limit through its own local Sub pointer (sub1 before the first ladder, sub2 before the GetF230 check), with the operands written f268 < limit; matching idiom: the two Sub pointer locals; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent, starting from the sn7 near miss: each of the two limit tests reads the limit through its own local Sub pointer (sub1 before the first ladder, sub2 before the GetF230 check), with the operands written f268 < limit; matching idiom: the two Sub pointer locals; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Sub {

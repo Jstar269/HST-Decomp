@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231614 end=0x0023165c symbol=FUN_00231614 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Target { virtual void unused0(); virtual void unused1(); virtual void unused2(); virtual void invoke(); };
 struct Entry { Target *target; int guard; };
 extern Entry *DAT_0034a65c;

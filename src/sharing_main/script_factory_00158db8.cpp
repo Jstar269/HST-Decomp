@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00158db8 end=0x00158ee4 symbol=FUN_00158db8 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac */
-/* Hand-written reconstruction from the disassembly (adapted from the EBOOT twin src/eboot/script_factory_0014d2d0.cpp: same source with the Sharing log stub FUN_00157280 defined static in front of it and placed at its own retail address by helpers=, Sharing strings, flag byte and class vtables); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the EBOOT twin src/eboot/script_factory_0014d2d0.cpp: same source with the Sharing log stub FUN_00157280 defined static in front of it and placed at its own retail address by helpers=, Sharing strings, flag byte and class vtables); exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x14d2d0. Script "Wait" command factory: optional debug trace (indentation by sequence depth and the
    wait time), then a new command object (base vtable 0x3b1698, derived 0x3b1648) whose virtual Init (slot 1) gets
    the time and the sequence; a failed Init deletes it (virtual deleting dtor) and returns 0. Names provisional. */

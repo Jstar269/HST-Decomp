@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005d42c end=0x0005d4d0 symbol=FUN_0005d42c lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/light_set.h"
 
 extern "C" {

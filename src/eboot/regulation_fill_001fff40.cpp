@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fff40 end=0x00200bc4 symbol=FUN_001fff40 lang=c++ rodata=0x002c9380 */
-/* Hand-written reconstruction from the disassembly (parts as in regulation_menu_parts_ctor_001ff69c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (parts as in regulation_menu_parts_ctor_001ff69c.cpp); exact match verified; names and types await human review. */
 #include "hst/game.h"
 
 /* A picture; `frame` counts from `first`. */

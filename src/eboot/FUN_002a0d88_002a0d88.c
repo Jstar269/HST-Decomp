@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a0d88 end=0x002a0df4 symbol=FUN_002a0d88 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: kept the update flag as int and narrowed it after the float stores; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: kept the update flag as int and narrowed it after the float stores; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct PairHolder {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009eefc end=0x0009f31c symbol=FUN_0009eefc lang=c++ */
-/* Hand-written reconstruction: port of player_point_reset_0009c9d0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_point_reset_0009c9d0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Prepares a player for the next point: clears the stroke state, draws the idle delay and puts the player at the server's, the partner's or the receiver's start position. */
 #define PLAYER_COUNT 4
 #define SOUND_NONE 0xd0

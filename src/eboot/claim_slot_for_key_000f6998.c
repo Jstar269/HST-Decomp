@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f6998 end=0x000f6b0c symbol=FUN_000f6998 lang=c99 */
 /* Clone of src/sharing_main/claim_slot_for_key_000fc08c.c (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Scans the 32 slots (64-byte stride, first state byte at +0x30) for an active entry whose four-float key equals the
    argument key and returns if one exists; otherwise claims the first free slot (state 0), stores the id as
    remainder/quotient of a per-manager divisor, the key, the truncated timer twice and a call result.

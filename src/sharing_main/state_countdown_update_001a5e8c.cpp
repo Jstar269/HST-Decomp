@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a5e8c end=0x001a6030 symbol=FUN_001a5e8c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cfg { char pad[0x8b]; signed char lo : 2; signed char mode : 2; signed char sel : 2; };
 struct Obj {
     char pad0[0x18];

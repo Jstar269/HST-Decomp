@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000917c8 end=0x000918c8 symbol=FUN_000917c8 lang=c99 */
 /* Clone of src/eboot/struct_copy_0008fbc8.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restructured as a struct whose words at +0x38..0x40 and +0x80/+0x84 are int (lw/sw) while the rest are float (lwc1/swc1); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restructured as a struct whose words at +0x38..0x40 and +0x80/+0x84 are int (lw/sw) while the rest are float (lwc1/swc1); exact match verified; names and types await human review. */
 typedef struct S {
   float a[14];
   int b[3];

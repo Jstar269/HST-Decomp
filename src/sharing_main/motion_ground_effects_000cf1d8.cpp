@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cf1d8 end=0x000d1700 symbol=FUN_000cf1d8 lang=c++ */
-/* Hand-written reconstruction: port of motion_ground_effects_000cb5dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of motion_ground_effects_000cb5dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts the ground effects of one player for the current frame of the motion: every motion has a list of frames, and
    for each motion the bones are fixed here at which an effect appears. */
 #pragma exceptions off

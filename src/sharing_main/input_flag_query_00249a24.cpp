@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00249a24 end=0x00249c14 symbol=FUN_00249a24 lang=c++ */
 /* Clone of src/eboot/input_flag_query_0023988c.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Collects input/runtime flags into eight byte outputs: four one-bit reads through FUN_0001e6b0 over the register block at +0x17a4..+0x17b0, then four 2-bit status fields of the config byte at DAT_003751d4+0x89, each reported inverted. The outputs are cleared with a chained assignment, which is why the stores appear in reverse order. */
 typedef unsigned char u8;
 

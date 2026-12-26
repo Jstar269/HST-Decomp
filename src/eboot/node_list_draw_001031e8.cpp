@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001031e8 end=0x001033e8 symbol=FUN_001031e8 lang=c++ data=0x002d8bd0 */
-/* Hand-written reconstruction from the disassembly, algorithm templates from for_each_bind2nd_rev_00102490.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, algorithm templates from for_each_bind2nd_rev_00102490.cpp; exact match verified; names and types await human review. */
 /* Draws the nodes of a list in either direction, between the list's own begin and end calls. */
 class Node {
 public:

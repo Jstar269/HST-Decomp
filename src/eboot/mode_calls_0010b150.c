@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010b150 end=0x0010b29c symbol=FUN_0010b150 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/mode_list.h"
 

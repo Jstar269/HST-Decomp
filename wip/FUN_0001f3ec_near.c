@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001f3ec end=0x0001f540 symbol=FUN_0001f3ec lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 48 = 28 saved registers + 16 bytes of home area, which the unprototyped indirect
    dispatch forces. a0 = the object (its first word is the vtable), a1 = a slot index (stride 8: bytes 36/37 and a
    word at 40 per slot), a2 = an offset that is also added to a0 for a gate byte at +32. The tail walks an intrusive

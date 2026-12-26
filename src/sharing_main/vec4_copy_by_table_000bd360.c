@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bd360 end=0x000bd3c0 symbol=FUN_000bd360 lang=c99 */
 /* Clone of src/eboot/vec4_copy_by_table_000ba01c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the 16-byte copy typed as four float fields (interleaved lwc1/swc1), table pointer global typed as a struct pointer with the index scaled first; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the 16-byte copy typed as four float fields (interleaved lwc1/swc1), table pointer global typed as a struct pointer with the index scaled first; exact match verified; names and types await human review. */
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct Ent { char pad[0x5bc]; int k; } Ent;
 typedef struct Tab { char pad[0x70]; Ent *e[1]; } Tab;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00125340 end=0x00125480 symbol=FUN_00125340 lang=c++ */
 /* Clone of src/eboot/mode_action_dispatch_0011a16c.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the guard chain is an early return (if (a != 0 || b != 0 || ... || f() != 0) return;) followed by the switch; the nested-if form lays the call result test out as bnez/nop instead of retail's beqzl + b END. */
 struct Player {
   char pad[0x4d8];

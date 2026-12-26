@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027a658 end=0x0027a7a0 symbol=FUN_0027a658 lang=c++ */
-/* Hand-written reconstruction (lane p5, Claude Sonnet 5.6) from the disassembly, starting from the earlier draft wip/median_of_three_0027a658.cpp; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: the iterator declares its own operator= (which keeps the iterator parameters in memory), and the swap takes its second element as a plain pointer. */
+/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, starting from the earlier draft; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: the iterator declares its own operator= (which keeps the iterator parameters in memory), and the swap takes its second element as a plain pointer. */
 
 /* Puts three items in order by key: the median step of the introsort of the C++ library. */
 struct Item {

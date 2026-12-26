@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cb158 end=0x001cb338 symbol=FUN_001cb158 lang=c++ */
 /* Clone of src/eboot/calc_clamped_stat_ratio_001bd370.cpp (hstclone.py tag s10172123g4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from disassembly: std::min<unsigned long long> with total (f8 + fc) and DAT_003919e0, 8x-unrolled record sum loop over 0xa0-byte entries at +0xc0, clamped ratio (num * 100 / den) with DAT_00391998..64; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from disassembly: std::min<unsigned long long> with total (f8 + fc) and DAT_003919e0, 8x-unrolled record sum loop over 0xa0-byte entries at +0xc0, clamped ratio (num * 100 / den) with DAT_00391998..64; exact match verified; names and types await human review. */
 
 template <typename T>
 static inline const T &Min(const T &a, const T &b) {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013936c end=0x00139554 symbol=FUN_0013936c lang=c99 */
-/* Hand-written reconstruction: port of mode_init_0012de6c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of mode_init_0012de6c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stage_obj.h"
 
 extern int DAT_003e48b4;  /* table of entry pointers */

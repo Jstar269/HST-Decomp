@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fa3e4 end=0x000fa5a4 symbol=FUN_000fa3e4 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/slot_pair_update_000f4cf0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/slot_pair_update_000f4cf0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/inp_panes.h"
 

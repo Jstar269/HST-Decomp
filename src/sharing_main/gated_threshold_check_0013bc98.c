@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013bc98 end=0x0013bd24 symbol=FUN_0013bc98 lang=c99 */
 /* Clone of src/eboot/gated_threshold_check_001306e0.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003f39a8;
 extern float DAT_00382398;
 extern int FUN_0023c334(void);

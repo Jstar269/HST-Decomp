@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029e768 end=0x0029e84c symbol=FUN_0029e768 lang=c++ */
 /* Clone of src/eboot/vec_grow_0009156c.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container growth policy for a 32-byte element type: max_size = 0xffffffff / sizeof(T); grow by 3/5 of
    the capacity below max/3, by 1/2 below 2*max/3, otherwise to max_size; never less than n.
    max() returns a const reference, so n and the computed sizes live on the stack. Names provisional. */

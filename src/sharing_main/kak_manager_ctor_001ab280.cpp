@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ab280 end=0x001ac3f0 symbol=__ct__10KakManagerFPC8KakMatchUciiP8CharaRecP8CharaRec lang=c++ data=0x0038941c */
-/* Hand-written reconstruction: port of kak_manager_ctor_0019dd0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of kak_manager_ctor_0019dd0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* The confirmation screen of a match: works out from the running mode what the player may change, fills the slots of the
    players and their partners and sets every list row to its start. */
 #define HST_SHARING_MAIN

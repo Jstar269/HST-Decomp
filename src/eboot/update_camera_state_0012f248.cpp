@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012f248 end=0x0012f3f0 symbol=FUN_0012f248 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* State switch of the camera object (0 = query manager, 1/default = follow, 2 = from source object, 3 = blend). Matching idioms: case 1 and default share one body (case 1: default:), the manager call is the 38th declared virtual (vtable offset 156), Basis basis is declared before Mat srcMat (slots 80 and 16), and the translation pointer base+0x30 is computed before the first call (s1 in the delay slot). */
 #include "hst/camera_obj.h"
 

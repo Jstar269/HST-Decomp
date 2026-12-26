@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c80c8 end=0x000c8170 symbol=FUN_000c80c8 lang=c99 */
 /* Clone of src/eboot/event_dispatch_000c482c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern u32 DAT_003e1e04;
 extern u32 DAT_003e1e84;

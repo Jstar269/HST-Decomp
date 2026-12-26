@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002736fc end=0x00273a5c symbol=FUN_002736fc lang=c++ */
-/* Hand-written reconstruction: port of room_menu_set_mode_002628b4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of room_menu_set_mode_002628b4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Menu {
     virtual void v1();
     virtual void SetActive(int);

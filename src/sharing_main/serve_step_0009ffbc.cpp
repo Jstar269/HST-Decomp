@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009ffbc end=0x000a14ac symbol=FUN_0009ffbc lang=c++ data=0x0037aac4 rodata=0x002cfd80 */
-/* Hand-written reconstruction: port of serve_step_0009da90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of serve_step_0009da90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the player who serves: waits for the button, tosses the ball, waits for the stroke, hits or misses the ball,
    and goes back when the ball is caught again. A player of another console only repeats what that console sent. */
 #pragma inline_depth(8)

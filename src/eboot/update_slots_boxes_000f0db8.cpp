@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0db8 end=0x000f0e94 symbol=FUN_000f0db8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/ingame_panes.h"
 
 /* Global object (selected by DAT_00338b44): two values the boxes are offset by. */

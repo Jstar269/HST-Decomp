@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00063354 end=0x00063544 symbol=FUN_00063354 lang=c++ */
-/* Hand-written reconstruction: port of sound_load_00062468.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sound_load_00062468.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* Loaded sound: its data, the handle created from it, and optional extra data (flagged by ext). */
 struct Snd {
     void *data;             /* 0x00 */

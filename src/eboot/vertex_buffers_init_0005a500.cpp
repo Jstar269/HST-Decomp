@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005a500 end=0x0005a648 symbol=FUN_0005a500 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Makes one or two vertex buffers and, unless told to keep them as they are, fills them with grey or white. */
 #pragma inline_depth(8)
 #pragma exceptions off

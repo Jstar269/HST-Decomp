@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00200df0 end=0x00200f48 symbol=FUN_00200df0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_00200df0.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #define QUAD_ENTRY_STRIDE 0x14 /* bytes between the two entries of each pane group */
 #define QUAD_ENTRY_COUNT 2
 

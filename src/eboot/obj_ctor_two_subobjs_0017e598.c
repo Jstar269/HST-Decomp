@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017e598 end=0x0017e654 symbol=FUN_0017e598 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: typed struct with float globals/fields (lwc1/swc1); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: typed struct with float globals/fields (lwc1/swc1); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/light_obj.h"
 

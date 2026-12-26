@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00262204 end=0x00262310 symbol=FUN_00262204 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ virtual call, declaration order for saved registers, merged alloc/ctor pattern; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ virtual call, declaration order for saved registers, merged alloc/ctor pattern; exact match verified; readability pass; names and types await human review. */
 
 extern "C" {
 extern char DAT_002fdddc[];

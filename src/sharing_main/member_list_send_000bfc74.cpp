@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bfc74 end=0x000bfe40 symbol=FUN_000bfc74 lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
 enum { MEMBER_COUNT = 16 };
 
 struct EtherAddr {

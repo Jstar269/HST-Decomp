@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010d030 end=0x0010d16c symbol=FUN_0010d030 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: insert(pos, x). With spare capacity the tail is shifted up one element (x is
    re-pointed when it lies inside the moved range) and *pos is overwritten; otherwise the growth policy
    (0x10ddfc) is queried, the new block reserved (0x10dee0), x stored at its final slot and the old elements

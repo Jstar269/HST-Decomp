@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028deb0 end=0x0028df98 symbol=FUN_0028deb0 lang=c99 */
 /* Clone of src/eboot/node_kind_dispatch_0027cb40.c (hstclone.py tag fm3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the doubled null test on the node pointer is retail's (Ghidra renders it the same way);
    both kind fields are read before the inner test, and their || chain alternates first/second field. */
 typedef struct {

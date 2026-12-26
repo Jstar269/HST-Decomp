@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027cc74 end=0x0027d0e0 symbol=FUN_0027cc74 lang=c99 */
-/* Hand-written: straight-line vector math on the pose record at DAT_003313c4, ten named 16-byte vectors, no loops. */
+/* Written by an AI agent: straight-line vector math on the pose record at DAT_003313c4, ten named 16-byte vectors, no loops. */
 
 extern void  FUN_00022518(float *a, float *b);
 extern void  FUN_000224f8(float *a, float *b, float *c);

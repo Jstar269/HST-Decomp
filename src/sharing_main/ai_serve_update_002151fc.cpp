@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002151fc end=0x002164c4 symbol=FUN_002151fc lang=c++ rodata=0x002d9894 */
-/* Hand-written reconstruction: port of ai_serve_update_00206994.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_serve_update_00206994.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/ai_serve_update_00206994.cpp. */
 /* PlayerAI: the serve of a computer player. Walks to a place behind the base line, tosses the ball, draws the kind, the
    curve and the timing of the serve from the odds of the AI parameters and holds the stick until the ball is hit. */
 #include "hst/pad_state.h"

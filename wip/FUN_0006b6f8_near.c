@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006b6f8 end=0x0006b888 symbol=FUN_0006b6f8 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 64: ra 28, s3 24, s2 20, s1 16, s0 12, and a 24-byte header object at sp+40
    (f0 40, f4 44, f8 byte 48, fc 52, f10 56, f14 60). a0 = self (s1), a1 = arg (s0); arg->f4 is the anchor node. */
 typedef unsigned int u32;

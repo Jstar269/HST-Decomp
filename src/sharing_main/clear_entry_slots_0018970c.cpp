@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018970c end=0x001898e4 symbol=FUN_0018970c lang=c++ */
 /* Clone of src/eboot/clear_entry_slots_0017d018.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed structs, loop index/idx declaration order, f54-flag block as store-then-test (f54 = 1; if (f54 != 0) { f50 = 1; f54 = 0; }) in an if (f50 != 1) / else, vector clear as shrink(n, Alloc()) through a Vec cast; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed structs, loop index/idx declaration order, f54-flag block as store-then-test (f54 = 1; if (f54 != 0) { f50 = 1; f54 = 0; }) in an if (f50 != 1) / else, vector clear as shrink(n, Alloc()) through a Vec cast; exact match verified; names and types await human review. */
 struct Alloc {};
 struct Vec { int **data; unsigned size; void shrink(int n, Alloc) { size -= n; } };
 struct Slot { int pad[4]; };

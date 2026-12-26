@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102824 end=0x00102958 symbol=FUN_00102824 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_00102824.c) corrected by hand: C++ with trailing unused empty False parameter; loop-continue flag as int; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: C++ with trailing unused empty False parameter; loop-continue flag as int; readability pass; exact match verified; names and types await human review. */
 // matching idioms: trailing unused empty `False` by-value parameter (retail frame is 16 bytes larger); `more = (p == end) ^ 1` flag instead of `!(p == end)` (C++ bool would add andi); declare `i` before `src` for the s-register order.
 #include "hst/types.h"
 

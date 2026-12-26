@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb5f4 end=0x000fb734 symbol=FUN_000fb5f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; near miss (40 words off); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; near miss (40 words off); names and types await human review. */
 
 struct SubA0 {
     char pad[0x514];

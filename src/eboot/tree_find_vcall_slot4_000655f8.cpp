@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000655f8 end=0x0006569c symbol=FUN_000655f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Twin of tree_find_vcall_slot3_00065554.cpp / tree_find_vcall_slot5_0006569c.cpp: tree lookup by C-string key,
    then a virtual call on the found record, here returning the float at vtable slot 4 (the shared zero path
    materialises 0.0f, and the first guard's likely branch fills its delay slot with it). Same steering tricks as

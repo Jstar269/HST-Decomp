@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024aaf4 end=0x0024ad34 symbol=FUN_0024aaf4 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Clone of src/eboot/trajectory_step_002289a4.cpp (same body, fields at +0x30); addresses substituted; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;

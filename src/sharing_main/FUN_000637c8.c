@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000637c8 end=0x00063810 symbol=FUN_000637c8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: direct negative early return reproduces bltz and the argument-save delay slot; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: direct negative early return reproduces bltz and the argument-save delay slot; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00063908();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00165004 end=0x001650a8 symbol=FUN_00165004 lang=c99 data=0x002e03c4 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed entry/table structs, #pragma opt_strength_reduction off; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e03c4-0x002e03e7) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed entry/table structs, #pragma opt_strength_reduction off; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e03c4-0x002e03e7) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/char_param.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00276c08 end=0x00276c70 symbol=FUN_00276c08 lang=c++ */
 /* Clone of src/eboot/FUN_00265d00.cpp (hstclone.py tag u5fr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: reconstructed C++ virtual method calls on the object and subobject, supplied the missing DAT_003e1a08 argument to FUN_0008f170; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: reconstructed C++ virtual method calls on the object and subobject, supplied the missing DAT_003e1a08 argument to FUN_0008f170; exact match verified; names and types await human review. */
 
 extern "C" {
 extern void *DAT_003e1a08;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cc190 end=0x000cc2a8 symbol=FUN_000cc190 lang=c++ */
 /* Clone of src/eboot/project_scale_000c85f0.cpp (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Projects the live node's vector (sub+0x10) through two basis calls, then writes a scale into the target's
    field at 0xc0: the flat value when the projected w is non-positive, otherwise the base scale times
    kMax / x when x is inside the range. */

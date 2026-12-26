@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026b69c end=0x0026c178 symbol=FUN_0026b69c lang=c++ */
-/* Hand-written reconstruction: port of cdeque_insert_range_0025b1ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: cbegin() reads the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. Looks like a container or algorithm template of the C++ library; origin not proven. */
+/* Reconstruction by an AI agent: port of cdeque_insert_range_0025b1ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: cbegin() reads the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. Looks like a container or algorithm template of the C++ library; origin not proven. */
 /* Circular deque (the shape of the compiler library's cdeque) of 4-byte elements (pointers): insert(position, first, last,
    forward_iterator_tag) for a cdeque iterator range. n = distance; if size()+n fits the
    capacity, shift the shorter side (front: push the head of [first,last) / old front elements in front of

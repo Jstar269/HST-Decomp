@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fdc28 end=0x001fe0dc symbol=FUN_001fdc28 lang=c++ rodata=0x002d940c */
-/* Hand-written reconstruction: port of page_slide_step_001ef824.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of page_slide_step_001ef824.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_flow.h"
 
 extern "C" {

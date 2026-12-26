@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066bb0 end=0x00066cdc symbol=FUN_00066bb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp: look a row up by its key (C-string map find 0x670b4, -1 when absent), assert row/column are
    valid ("false", line 362), and return the cell through its third virtual (slot 2; return type unknown, int
    assumed). GetNumColumn/GetCell are the inline accessors whose assertions (lines 204 and 210) expand here. */

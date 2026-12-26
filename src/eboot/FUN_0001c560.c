@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001c560 end=0x0001c604 symbol=FUN_0001c560 lang=c99 */
 /* Clone of src/sharing_main/FUN_0001c090.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: positive-path guard, retained intermediate pointer store, and u8-offset expression; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: positive-path guard, retained intermediate pointer store, and u8-offset expression; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0001c204();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00287d7c end=0x00288828 symbol=FUN_00287d7c lang=c99 */
 /* Clone of src/eboot/update_five_gauges_00276bcc.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct members, flipped mirrored float comparisons, and inline span difference `(float)(param_1->f9e4 - param_1->f9e0)`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct members, flipped mirrored float comparisons, and inline span difference `(float)(param_1->f9e4 - param_1->f9e0)`; exact match verified; names and types await human review. */
 
 extern char DAT_003a70d0[];
 extern char DAT_003a70dc[];

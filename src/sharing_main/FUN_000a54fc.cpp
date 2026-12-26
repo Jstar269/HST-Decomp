@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a54fc end=0x000a5680 symbol=FUN_000a54fc lang=c++ */
 /* Clone of src/eboot/FUN_000a2d90.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (tag a1 candidate used only for the pseudocode shape); the 16-byte vector locals are declared in slot order (matrix, v, r, d), v = d is the struct copy that moves z through a GPR; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tag a1 candidate used only for the pseudocode shape); the 16-byte vector locals are declared in slot order (matrix, v, r, d), v = d is the struct copy that moves z through a GPR; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

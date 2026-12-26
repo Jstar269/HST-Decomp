@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b680c end=0x000b69f4 symbol=FUN_000b680c lang=c++ */
 /* Clone of src/eboot/switch_spawn_000b35f4.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s10171846g1r1, FUN_000b680c.c) corrected by hand: switch cases rewritten in ascending retail order, address argument as the DAT_ symbol, Vec4 with memberwise copy ctor; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s10171846g1r1, switch_spawn_000b680c.cpp) corrected by an AI agent: switch cases rewritten in ascending retail order, address argument as the DAT_ symbol, Vec4 with memberwise copy ctor; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

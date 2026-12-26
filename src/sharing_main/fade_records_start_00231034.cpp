@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00231034 end=0x002314f8 symbol=FUN_00231034 lang=c++ bss=0x003f3590 */
-/* Hand-written reconstruction: port of fade_records_start_00221ac0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of fade_records_start_00221ac0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts up to `n` free sprites: each waits a random time and gets a random size, angle and turn, by turns in the upper
    right and in the lower left part of the area. */
 struct Sprite;

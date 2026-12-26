@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021f338 end=0x0021f59c symbol=FUN_0021f338 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag km4 near miss, wip/near_0021f338.cpp) corrected by hand: FUN_001b1f7c takes the sound handle (self->sound) as a second argument (retail loads it into a1); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag km4 near miss, wip/near_0021f338.cpp) corrected by an AI agent: FUN_001b1f7c takes the sound handle (self->sound) as a second argument (retail loads it into a1); readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction on
 #include "hst/types.h"
 #include "hst/status_overlay.h"

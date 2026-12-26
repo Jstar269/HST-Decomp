@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00233384 end=0x002334e0 symbol=FUN_00233384 lang=c++ */
 /* Clone of src/sharing_main/reset_node_matrix_00243484.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Resets the matrix of the first node of the DAT_003415ac manager from the 64-byte global DAT_002bc410 (zero in the
    image), puts (float)w/(float)h into its translation x/y, writes that x/y pair back through an inline setter, and
    sets the two floats at +0x74/+0x78 to 1.0f. The node's transform is a second base class at +48: the explicit

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bad34 end=0x001badb0 symbol=FUN_001bad34 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: one-pointer iterator with a user-declared copy constructor and free bool operator!=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: one-pointer iterator with a user-declared copy constructor and free bool operator!=; exact match verified; names and types await human review. */
 struct It {
   int *p;
   It(int *x) : p(x) {}

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093d10 end=0x00093ef0 symbol=FUN_00093d10 lang=c99 */
-/* Hand-written reconstruction: clone of the source of char_state_apply_00092078.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: restored the float types, split the table index into two statements and reordered the float/int call parameters; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of char_state_apply_00092078.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: restored the float types, split the table index into two statements and reordered the float/int call parameters; readability pass; exact match verified; names and types await human review. */
 #include "hst/char_model.h"
 
 extern float DAT_00378b1c; /* lower bound of the blend value for item 2 */

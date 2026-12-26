@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00062e40 end=0x00062ee8 symbol=FUN_00062e40 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Closes the handle (when it is not negative), clears the cached handle at +0xc when it still
    matches, then spins up to 30 times calling FUN_00062150(30.0f)/FUN_002b7a78() until the global
    counter DAT_00331b80 has changed from the value saved on entry. */

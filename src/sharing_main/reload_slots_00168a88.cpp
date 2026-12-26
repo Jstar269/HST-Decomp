@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00168a88 end=0x00168dfc symbol=FUN_00168a88 lang=c++ */
-/* Hand-written reconstruction: clone of the source of reload_slots_0015c4e0.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of reload_slots_0015c4e0.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned int undefined4;
 extern "C" {
 extern char DAT_00385a3c[];

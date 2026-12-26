@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c98a0 end=0x001c9a40 symbol=FUN_001c98a0 lang=c99 */
 /* Clone of src/eboot/grid_step_001bbab8.c (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_001c98a0.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; names and types await human review. */
 typedef struct Ent { unsigned char st; char pad; } Ent;
 typedef struct Sub { char pad[0x34c]; Ent tab[640]; } Sub;
 typedef struct Grid { char pad[0x80]; Sub sub; } Grid;

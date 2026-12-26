@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288dec end=0x00288e50 symbol=FUN_00288dec lang=c99 */
 /* Clone of src/sharing_main/list_count_0029a588.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Node count of the list behind the object's +0xc pointer, 0 when it has no header node or is empty.
    FUN_0014cdd8 walks the nodes from f4->f8 to f14 and returns 0 when f14 == f4 + 4. The two predicates are
    static inline helpers combined in value context (`int ok = A && !B;`), which gives retail's

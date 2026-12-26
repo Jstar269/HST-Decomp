@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010838c end=0x00108558 symbol=FUN_0010838c lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (4 words short, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (4 words short, see trailing comments); names and types await human review. */
 extern "C" {
     extern int FUN_00014934(const char *, const char *);
     extern void FUN_0010532c(const void *, const char *);

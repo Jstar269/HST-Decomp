@@ -116,6 +116,19 @@ class HelperHeader(unittest.TestCase):
         self.assertEqual(M.placed_functions(h)[0], ("FUN_00291434", 0x291434, 0x2914c0))
         self.assertEqual(M.placed_functions(self.header("")), [("FUN_00291434", 0x291434, 0x2914c0)])
 
+    def test_thunk_of_a_virtual_base(self) -> None:
+        h = self.header("helpers=@112@304@__dt__9PulsePaneFv@0x00116e3c-0x00116e4c,Log@0x0028fb44-0x0028fb70")
+        self.assertEqual(h["helpers"], [("@112@304@__dt__9PulsePaneFv", 0x116e3c, 0x116e4c),
+                                        ("Log", 0x28fb44, 0x28fb70)])
+
+    def test_at_sign_is_accepted_only_in_the_thunk_form(self) -> None:
+        for name in ("@__dt__1AFv", "@112@__dt__1AFv", "@112@304@", "@112@304@16@__dt__1AFv", "@x@304@__dt__1AFv",
+                     "@0x70@304@__dt__1AFv", "@112@-4@__dt__1AFv", "@0@304@__dt__1AFv", "@112@0@__dt__1AFv",
+                     "@112@0304@__dt__1AFv", "@@112@304@__dt__1AFv", "@112@304@@__dt__1AFv", "@112@304@__dt__@1AFv",
+                     "__dt__1AFv@112@304", "A@B", "@112@304@1A", "@112@304@__dt__1AFv@"):
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.header(f"helpers={name}@0x00116e3c-0x00116e4c")
+
     def test_bad_entries_are_rejected(self) -> None:
         for bad in ("helpers=Log", "helpers=Log@0x0028fb44", "helpers=Log@0x0028fb46-0x0028fb70",
                     "helpers=Log@0x0028fb70-0x0028fb44",

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016cf24 end=0x0016e74c symbol=FUN_0016cf24 lang=c++ data=0x00385ea0 */
-/* Hand-written reconstruction: port of common_param_load_00160998.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of common_param_load_00160998.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the row with this ID of data/common/parameter/common.csv (see docs/DATA-TABLES.md); a negative ID takes the last
    one found, and an unknown ID the first row. */
 #define HST_SHARING_MAIN

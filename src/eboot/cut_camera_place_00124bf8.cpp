@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00124bf8 end=0x00125200 symbol=FUN_00124bf8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Places the camera of a slot after a row of the cut table: eye and target follow two camera points, the yaw of the row
    is turned towards the player or the ball, and the row gives the field of view. */
 #pragma inline_depth(8)

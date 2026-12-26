@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004fb88 end=0x0004fcf8 symbol=FUN_0004fb88 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Iterates the asset bank's name table and registers names missing from the list (same lock/assert idiom as src/eboot/FUN_0004f52c.c; the object compiled with opt_strength_reduction off). */
 #pragma opt_strength_reduction off
 extern char DAT_002d0d40[];

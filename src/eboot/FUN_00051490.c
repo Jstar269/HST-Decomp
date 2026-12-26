@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00051490 end=0x00051580 symbol=FUN_00051490 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct S { float f; int *pp; int cnt; int a, b, c; } S;
 typedef struct O { int p0; int m4; int pad[4]; float f24; int pad2[3]; int m[24]; } O;
 extern int *DAT_0032b17c;

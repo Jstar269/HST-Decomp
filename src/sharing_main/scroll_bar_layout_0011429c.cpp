@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011429c end=0x00114c54 symbol=FUN_0011429c lang=c++ */
-/* Hand-written reconstruction: port of scroll_bar_layout_0010dcf4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the (int) casts of arrowX and knobX in the SetPos calls load them before the sprite's own x. */
+/* Reconstruction by an AI agent: port of scroll_bar_layout_0010dcf4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the (int) casts of arrowX and knobX in the SetPos calls load them before the sprite's own x. */
 /* Builds the eight sprites of a scroll bar from their records and lays them out: the first record gives the origin and
    the height, the arrows go to both ends, the rail and the knob are centred on the wider part. */
 #define HST_SPRITE_ASSERT

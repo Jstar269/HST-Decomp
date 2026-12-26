@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00160998 end=0x001621c0 symbol=FUN_00160998 lang=c++ data=0x002de8e4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the row with this ID of data/common/parameter/common.csv (see docs/DATA-TABLES.md); a negative ID takes the last
    one found, and an unknown ID the first row. */
 #include "hst/param_csv.h"

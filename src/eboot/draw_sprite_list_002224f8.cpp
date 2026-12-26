@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002224f8 end=0x002226b4 symbol=FUN_002224f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: Tex *t declared at function scope between i and the walking pointer (saved-register order i > t > s); x0/y0 kept as ints across the first draw call; the 48-byte stride walks the pointer by a char cast because the fields reach +0x3c; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Tex *t declared at function scope between i and the walking pointer (saved-register order i > t > s); x0/y0 kept as ints across the first draw call; the 48-byte stride walks the pointer by a char cast because the fields reach +0x3c; names and types await human review. */
 struct Tag4 { unsigned char c[4]; };
 
 struct Tex {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00239a7c end=0x0023a80c symbol=FUN_00239a7c lang=c++ */
-/* Hand-written reconstruction from the disassembly (screen of option_screen_ctor_0023b7b8.cpp, states as in state_machine_002395f8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (screen of option_screen_ctor_0023b7b8.cpp, states as in state_machine_002395f8.cpp); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/pad_state.h"
 

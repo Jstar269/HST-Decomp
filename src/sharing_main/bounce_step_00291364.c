@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00291364 end=0x0029140c symbol=FUN_00291364 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of a table-driven offset (set up by FUN_0029134c, reset by FUN_0029140c): the byte table
    DAT_002db038 (21 entries 0,6,11,15,19,17,...,1, a decaying hop) is scaled by `scale`, negated when `invert`
    is set, and added to the saved base; the target's f4 takes the new value and its f8 moves by the same

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00193708 end=0x00193860 symbol=FUN_00193708 lang=c++ */
 /* Clone of src/eboot/ui_element_offsets_00186fbc.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane ds10 near miss reworked, layout shared with 0x00187114); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane ds10 near miss reworked, layout shared with 0x00187114); exact match verified; names and types await human review. */
 struct Item {
     int a;
     int b;

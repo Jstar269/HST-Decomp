@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d49c end=0x0022d67c symbol=FUN_0022d49c lang=c++ */
-/* Hand-written reconstruction (external matching lane); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); readability pass; exact match verified; names and types await human review. */
 /* Pad cursor step: reads four held-button tests (left, right, L and R trigger), builds a small range container from
    the pad-state array at +0x374, and turns whichever test kept its value (the container
    keeps only the entries still held when it holds fewer than two) into a +/-1 or +/-10

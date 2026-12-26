@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006af20 end=0x0006b064 symbol=FUN_0006af20 lang=c++ */
 /* Clone of src/sharing_main/vec_append_range_0006c508.cpp (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 inline void *operator new(unsigned, void *p) { return p; }
 struct Tag_0006af20 {};

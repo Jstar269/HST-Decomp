@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00298d9c end=0x00299000 symbol=FUN_00298d9c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct AlignFloat4 : Float4 {

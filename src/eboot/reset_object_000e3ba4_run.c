@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e3ba4 end=0x000e3cd8 symbol=FUN_000e3ba4 lang=c99 */
 /* Clone of src/sharing_main/reset_object_000e8534_run.c (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; two-function run (0xe8534 ends in a tail call `j` to the next function 0xe861c, defined in the same file); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; two-function run (0xe8534 ends in a tail call `j` to the next function 0xe861c, defined in the same file); exact match verified; names and types await human review. */
 
 extern void FUN_00051398(float, void *);
 extern void FUN_000513a0(void *, int);

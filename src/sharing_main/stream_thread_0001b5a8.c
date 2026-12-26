@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001b5a8 end=0x0001b6b4 symbol=FUN_0001b5a8 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s21, Claude Opus 5.6, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s21, Claude Opus 5.6, medium); exact match verified; names and types await human review. */
 extern int DAT_00374f8c;
 extern int DAT_003b7e9c;
 extern unsigned char DAT_003b7ea4;

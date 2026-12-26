@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00047da4 end=0x000481dc symbol=FUN_00047da4 lang=c++ */
-/* Hand-written reconstruction: clone of the source of frame_body_00047920.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (decomp-opus lane 2026-11-04, Claude Opus 5.5); the state test is a switch with its cases in reverse order (retail's beq chain) and FUN_000481dc takes pointer arguments; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of frame_body_00047920.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (decomp-opus lane 2026-11-04, Claude Opus 5.5); the state test is a switch with its cases in reverse order (retail's beq chain) and FUN_000481dc takes pointer arguments; exact match verified; names and types await human review. */
 /* 60 Hz note: once per frame. playTime (save +0x48) counts frames, clamped at 0xfffffff0. DAT_003ba2e0 selects the rate passed to FUN_00062fd4: 30.0f when 0, 60.0f when set. DAT_003ba31c counts frames while FUN_00048958() returns 0. */
 struct Pad { int pad[0x80 / 4]; unsigned int held; };
 struct Ui {

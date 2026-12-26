@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cb464 end=0x001cb5ec symbol=FUN_001cb464 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane p1, Claude Sonnet 5.6); MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); exact match verified; names and types await human review. */
 
 /* Empty objects the container library passes by value: allocator and category tags. */
 struct Alloc {};

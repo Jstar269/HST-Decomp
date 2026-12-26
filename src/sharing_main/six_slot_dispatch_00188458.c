@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00188458 end=0x001884d4 symbol=FUN_00188458 lang=c99 */
 /* Clone of src/eboot/six_slot_dispatch_0017bd64.c (hstclone.py tag fm2od3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (same six-slot loop as 0x0017bce8, field +0x74); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same six-slot loop as 0x0017bce8, field +0x74); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
 

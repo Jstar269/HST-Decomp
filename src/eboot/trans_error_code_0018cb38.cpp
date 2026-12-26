@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018cb38 end=0x0018cd90 symbol=FUN_0018cb38 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 extern "C" void FUN_0018cd90(const char *fmt, ...);
 extern "C" char DAT_002e11d4[];
 extern "C" char DAT_002e1208[];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b3cf4 end=0x000b3f20 symbol=FUN_000b3cf4 lang=c++ data=0x002d4780 */
 /* LoadNpcVoicePack: data/chara/parameter/npc_voicepack.csv; see docs/DATA-TABLES.md Data: its string literals (2 strings, 0x002d4780-0x002d47aa) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/npc_voice.h"
 
 struct Tag {};

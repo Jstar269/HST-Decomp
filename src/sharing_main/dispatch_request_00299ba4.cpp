@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299ba4 end=0x00299cc8 symbol=FUN_00299ba4 lang=c++ */
 /* Clone of src/eboot/dispatch_request_00288470.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (sibling of dispatch_request_00288414.cpp); exact match verified; names and types await human review. Matching idioms: the queued item is a 24-byte record of which only tag/count/f are written (the unwritten tail gives the 80-byte frame), the returned and position iterators are class temporaries with a user copy ctor (passed by reference), and the clamp is a const-reference max returning `a < b ? b : a`. */
+/* Reconstruction by an AI agent from the disassembly (sibling of dispatch_request_00288414.cpp); exact match verified; names and types await human review. Matching idioms: the queued item is a 24-byte record of which only tag/count/f are written (the unwritten tail gives the 80-byte frame), the returned and position iterators are class temporaries with a user copy ctor (passed by reference), and the clamp is a const-reference max returning `a < b ? b : a`. */
 struct Node { Node *prev, *next; };
 struct Iter {
   Node *node;

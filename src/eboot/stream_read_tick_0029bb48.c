@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029bb48 end=0x0029bcfc symbol=FUN_0029bb48 lang=c99 */
-/* Hand-written reconstruction from the disassembly (started from wip/stream_read_tick_0029bb48.c, Ghidra pseudocode); exact match verified; names and types await human review. Matching idiom: `return;` at the end of the first arm (puts MWCC's branch cleanup in the mode that keeps the dead originals of delay-slot copies); FUN_000ff5b0 takes the byte count as 3rd arg and FUN_0029a584 the error code as 2nd arg, both dropped by Ghidra. */
+/* Reconstruction by an AI agent from the disassembly (started from wip/stream_read_tick_0029bb48.c, Ghidra pseudocode); exact match verified; names and types await human review. Matching idiom: `return;` at the end of the first arm (puts MWCC's branch cleanup in the mode that keeps the dead originals of delay-slot copies); FUN_000ff5b0 takes the byte count as 3rd arg and FUN_0029a584 the error code as 2nd arg, both dropped by Ghidra. */
 #include "hst/net_xfer.h"
 
 extern char DAT_002cb984[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d14c end=0x0014d1cc symbol=__dt__10C_0014d14cFv */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Polymorphic class owning a heap array at +8: free it and clear the pointer; the inline base
    destructor restores the base vtable. Names provisional. */
 class B_0030840c {

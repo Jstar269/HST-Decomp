@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002182a0 end=0x0021869c symbol=FUN_002182a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { ICONS = 4, NO_ICON = 255 };
 
 /* One ability of a character: 1 is good, -1 is bad, 0 is ordinary. */

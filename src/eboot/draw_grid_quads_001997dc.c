@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001997dc end=0x00199904 symbol=FUN_001997dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: rewritten as a counted loop with the float arguments written out; the callee's declared parameter order is (int, nine floats, int), which sets the argument-setup schedule, and the function has a dropped float parameter (alpha, f12); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: rewritten as a counted loop with the float arguments written out; the callee's declared parameter order is (int, nine floats, int), which sets the argument-setup schedule, and the function has a dropped float parameter (alpha, f12); readability pass; exact match verified; names and types await human review. */
 enum {
   SCREEN_WIDTH = 480,
   SCREEN_HEIGHT = 272,

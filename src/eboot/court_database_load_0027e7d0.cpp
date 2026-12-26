@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027e7d0 end=0x0027ed88 symbol=FUN_0027e7d0 lang=c++ data=0x002fe798 */
-/* Hand-written reconstruction from the disassembly (CSV reader recipe of item_tables_load_0028af58.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (CSV reader recipe of item_tables_load_0028af58.cpp); exact match verified; names and types await human review. */
 struct Tag {};
 
 enum { COURT_COUNT = 21, COURT_LEVELS = 10, COURT_GIMMICKS = 9, COURT_ORDER_MAX = 1024, NOT_LISTED = 0x7fff };

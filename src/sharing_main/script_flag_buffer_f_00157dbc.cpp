@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157dbc end=0x00157e10 symbol=FUN_00157dbc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* script_command.cpp (assert strings, line 368): bounds-checked element address of the float buffer m_FlagBufferF[64]. */
 #define BULK_OF(a) (sizeof(a) / sizeof((a)[0]))
 

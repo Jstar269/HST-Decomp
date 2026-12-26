@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00207044 end=0x002079a4 symbol=FUN_00207044 lang=c++ */
-/* Hand-written reconstruction: port of result_setup_001f898c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_setup_001f898c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/match_profile.h"
 #include "hst/rival_chara.h"
 

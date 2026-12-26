@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00244258 end=0x002446bc symbol=FUN_00244258 lang=c++ helpers=FUN_0024422c__Fe@0x0024422c-0x00244258 */
-/* Hand-written reconstruction: port of request_sequence_00234158.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of request_sequence_00234158.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/sequence_list.h"
 
 /* The empty log call of retail; the compiler sees here that it leaves the registers alone. */

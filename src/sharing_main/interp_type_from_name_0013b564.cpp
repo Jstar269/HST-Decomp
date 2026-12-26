@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013b564 end=0x0013b62c symbol=FUN_0013b564 lang=c++ data=0x00382234 */
 /* Clone of src/eboot/interp_type_from_name_0012ffac.cpp (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. Data: its string literals (5 strings, 0x00382234-0x00382272) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Map an interpolation-type name to an id with strstr (0x14d64): NORMALLINEAR 1, NORMALSECOND 2,
    VALUELINEAR 3, INSTANT 4, CROSSFADE 5, else 0; a null name gives 0 through the same if/else-if chain
    (an early return or an enclosing if(name) changes the layout). The first argument is unused. */

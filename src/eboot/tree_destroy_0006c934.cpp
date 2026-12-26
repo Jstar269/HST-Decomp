@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006c934 end=0x0006cc00 symbol=FUN_0006c934 lang=c++ */
 /* Clone of src/sharing_main/tree_destroy_0006df1c.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recursion levels spelled out as in src/eboot/tree_destroy_000d71a8.cpp; the inner levels call the out-of-line accessors 0x6e23c/0x6e210, allocator destroy 0x6e218, deallocate 0x6e208 and value dtor 0x69ea8); exact match verified (matching idiom: the top-level value teardown spells the nested inline-dtor layers as repeated null tests of the member addresses, as in FUN_00068a54.c); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recursion levels spelled out as in src/eboot/tree_destroy_000d71a8.cpp; the inner levels call the out-of-line accessors 0x6e23c/0x6e210, allocator destroy 0x6e218, deallocate 0x6e208 and value dtor 0x69ea8); exact match verified (matching idiom: the top-level value teardown spells the nested inline-dtor layers as repeated null tests of the member addresses, as in FUN_00068a54.c); names and types await human review. */
 #pragma inline_depth(8)
 struct Obj36 { int a, b; };
 struct Vec24 { char *data; int size; int cap; };

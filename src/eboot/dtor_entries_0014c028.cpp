@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c028 end=0x0014c100 symbol=FUN_0014c028 lang=c++ */
 /* Clone of src/sharing_main/dtor_entries_001579f8.cpp (hstclone.py tag ag56e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Child;
 

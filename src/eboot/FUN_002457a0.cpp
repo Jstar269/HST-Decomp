@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002457a0 end=0x00245b04 symbol=FUN_002457a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane wip ported to C++: Vec4 with user default and memberwise copy ctors, the velocity product as inline Mul(Sub(a, b), c) helpers returning by value, #pragma inline_depth(8) so the copy ctor inlines); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane wip ported to C++: Vec4 with user default and memberwise copy ctors, the velocity product as inline Mul(Sub(a, b), c) helpers returning by value, #pragma inline_depth(8) so the copy ctor inlines); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #pragma inline_depth(8)

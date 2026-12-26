@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d8160 end=0x000d8228 symbol=FUN_000d8160 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #define VALUE_COUNT 5 /* entries clamped in the values array */
 
 extern int DAT_0034a77c;

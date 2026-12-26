@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000493fc end=0x000494d0 symbol=FUN_000493fc lang=c++ data=0x002d0758 */
 /* Clone of src/sharing_main/remap_resource_path_000492ac.cpp (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d0758-0x002d0765) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
     extern char *FUN_000149a8(char *dest, const char *src);

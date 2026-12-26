@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dd458 end=0x001e0420 symbol=__ct__11ResultPanelFv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the result scene (include/hst/result_scene.h is its C view): every animator is cleared by its own
    constructor and every slot of the member arrays starts out empty; the scene starts in mode 2, before the first
    update. */

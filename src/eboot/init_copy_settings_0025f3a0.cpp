@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f3a0 end=0x0025f4ac symbol=FUN_0025f3a0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ object with a slot-6 virtual call, bool flag built as (enabled != 0) ^ 1 then re-tested (as in the sibling initializer), and the three float runs plus two bytes copied as ONE struct assignment of a nested struct (separate member assignments interleave the loads); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ object with a slot-6 virtual call, bool flag built as (enabled != 0) ^ 1 then re-tested (as in the sibling initializer), and the three float runs plus two bytes copied as ONE struct assignment of a nested struct (separate member assignments interleave the loads); readability pass; exact match verified; names and types await human review. */
 extern "C" {
 extern unsigned char DAT_003417be;
 extern void FUN_00103540(float, void *);

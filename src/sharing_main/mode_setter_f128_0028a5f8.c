@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028a5f8 end=0x0028a664 symbol=FUN_0028a5f8 lang=c99 helpers=FUN_00280834@0x00280834-0x00280860 */
-/* Hand-written reconstruction from the disassembly (port of the matched EBOOT twin src/eboot/mode_setter_f128_00279314.c; the same-file static log stub FUN_00280834 is defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (port of the matched EBOOT twin src/eboot/mode_setter_f128_00279314.c; the same-file static log stub FUN_00280834 is defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 extern char DAT_003a7358[];
 static void FUN_00280834(...)
 {

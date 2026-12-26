@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b910c end=0x002b9bac symbol=FUN_002b910c lang=c++ data=0x003aa0d4 */
-/* Hand-written reconstruction: port of history_row_fill_002a9950.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_row_fill_002a9950.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/history_page.h"
 

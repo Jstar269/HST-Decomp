@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002387dc end=0x002388d4 symbol=FUN_002387dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: unified element pointer in reverse destruction loop, typed buffer delete; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: unified element pointer in reverse destruction loop, typed buffer delete; readability pass; exact match verified; names and types await human review. */
 
 extern void FUN_00000788(void *, void *, int, int);
 extern void FUN_00000a00(void *);

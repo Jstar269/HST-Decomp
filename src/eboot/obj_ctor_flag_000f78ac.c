@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f78ac end=0x000f7950 symbol=FUN_000f78ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the if/else flag store is a single store of a bool local (r = DAT == 0x2a; if (r) r = f() != 0), callee returns int; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the if/else flag store is a single store of a bool local (r = DAT == 0x2a; if (r) r = f() != 0), callee returns int; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/member_owner.h"
 

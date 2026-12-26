@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012ee68 end=0x0012f2c8 symbol=FUN_0012ee68 lang=c++ data=0x00381198 */
 /* Clone of src/eboot/camera_cut_wait_00123c94.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Continued the previous camera_cut_wait reconstruction. The local table swaps each pair of indices.
    The slot lookup retries a repeated selection up to the original 100 attempts. */
 #include "hst/actor_state.h"

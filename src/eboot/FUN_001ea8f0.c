@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ea8f0 end=0x001ea930 symbol=FUN_001ea8f0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p2) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p2) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/two_quad_screen.h"
 
 /* Resets both records of the screen to -1 and clears a flag byte. */

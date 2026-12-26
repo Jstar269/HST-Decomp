@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028f41c end=0x0028f558 symbol=FUN_0028f41c lang=c++ */
 /* Clone of src/eboot/vec_reserve_copy_0027dfac.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn6; template src/eboot/vec3_reserve_copy_00115f68.cpp): 104-byte element = char[100] + 4-uchar sub-struct with a user default ctor (implicit memberwise copy: 2-per-pass lb/sb loop, then the sub-struct loaded whole), reserve callee 0x27e4c0, trailing unused empty `False` parameter gives the 48-byte frame; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn6; template src/eboot/vec3_reserve_copy_00115f68.cpp): 104-byte element = char[100] + 4-uchar sub-struct with a user default ctor (implicit memberwise copy: 2-per-pass lb/sb loop, then the sub-struct loaded whole), reserve callee 0x27e4c0, trailing unused empty `False` parameter gives the 48-byte frame; exact match verified; names and types await human review. */
 struct Tag { char c; };
 struct False {};
 inline void *operator new(unsigned, void *p) { return p; }

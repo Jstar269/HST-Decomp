@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201910 end=0x002019cc symbol=FUN_00201910 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ virtual call on slot 2 (VC with three virtuals), typed object view with nine 0x8c-byte records, and the nine FUN_00217940 calls written out (a for loop stays rolled); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ virtual call on slot 2 (VC with three virtuals), typed object view with nine 0x8c-byte records, and the nine FUN_00217940 calls written out (a for loop stays rolled); readability pass; exact match verified; names and types await human review. */
 #include "hst/menu_obj.h"
 
 extern "C" void FUN_00201604(MenuObj *);

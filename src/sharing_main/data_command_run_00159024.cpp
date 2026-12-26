@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159024 end=0x00159158 symbol=FUN_00159024 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac bss=0x003e9634 */
-/* Hand-written reconstruction from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Copies a script data command's arguments into the global int register table (starting at slot 8) with bounds check, then constructs the 0x28-byte command object. */
 #include "hst/script_node.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5224 end=0x001c5324 symbol=FUN_001c5224 lang=c++ */
-/* Hand-written reconstruction: port of slot_update_001b7564.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_update_001b7564.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
   float x, y, z, w;

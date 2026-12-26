@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001554d0 end=0x001555a0 symbol=FUN_001554d0 lang=c++ data=0x002dcaf4 */
-/* Hand-written reconstruction: clone of the source of cmd_factory_001532e4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dcaf4-0x002dcaff) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent: clone of the source of cmd_factory_001532e4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dcaf4-0x002dcaff) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Script-command factory: optional trace hook and debug print (0x14d044, variadic stub 0x14fd94), call 0x1ccf40
    on the manager global, then `new` a 4-byte command object (base vtable 0x3083cc = C_0014c8cc, derived vtable
    0x308ac0 whose slot 0 is the deleting destructor 0x1533b4 and slot 1 the init method 0x153410), run its

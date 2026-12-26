@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022a9a8 end=0x0022aae8 symbol=FUN_0022a9a8 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane s10170158a1r1-0, hstgen tag a2 origin) restructured by hand: the first branch reads its cells through a static inline Cell3500(idx, j) that re-derives the unfolded row address (int cast keeps +0x3500 and +0x800 separate, row index multiply first), which gives retail's multiply-before-load schedule; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane s10170158a1r1-0, hstgen tag a2 origin) restructured by an AI agent: the first branch reads its cells through a static inline Cell3500(idx, j) that re-derives the unfolded row address (int cast keeps +0x3500 and +0x800 separate, row index multiply first), which gives retail's multiply-before-load schedule; exact match verified; names and types await human review. */
 #include "hst/side_table.h"
 
 extern char *DAT_003415a8;

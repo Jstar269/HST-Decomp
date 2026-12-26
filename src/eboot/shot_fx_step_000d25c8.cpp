@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d25c8 end=0x000d2f10 symbol=FUN_000d25c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the shot effects: moves the trail with the ball, leaves a ring behind a ball that comes at the net fast,
    fades and removes the old rings, ends everything at the next hit and advances the extra effect. */
 #include "hst/shot_fx.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00193e40 end=0x00193f78 symbol=FUN_00193e40 lang=c++ data=0x002e1458 */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling loader src/eboot/load_challenge_table_001938d8.cpp: record size 0x70, constructor 0x193f78, path pointer 0x2e1488, table pointer 0x341738); exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x002e1458-0x002e148c) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling loader src/eboot/load_challenge_table_001938d8.cpp: record size 0x70, constructor 0x193f78, path pointer 0x2e1488, table pointer 0x341738); exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x002e1458-0x002e148c) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
 /* Table file layout: a 4-byte record count, then the records; the record array is allocated with a 16-byte header. */
 #define TABLE_FILE_COUNT_SIZE 4
 #define TABLE_FILE_ALIGN 16

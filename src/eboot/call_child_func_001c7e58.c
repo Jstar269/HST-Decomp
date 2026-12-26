@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c7e58 end=0x001c7e80 symbol=FUN_001c7e58 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Obj_001c7e58 {

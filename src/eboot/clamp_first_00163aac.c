@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00163aac end=0x00163bec symbol=FUN_00163aac lang=c99 */
-/* Hand-written reconstruction from the disassembly (the clamp at the end is a chained conditional expression: with an early return before it MWCC only duplicates the frame restore into the branch delay for that form); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the clamp at the end is a chained conditional expression: with an early return before it MWCC only duplicates the frame restore into the branch delay for that form); exact match verified; names and types await human review. */
 #include "hst/stat_calc.h"
 
 #define MOD_ID_NO_LIMIT 0x32 /* id / 10 value that returns the limit table's minimum directly */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000a550 end=0x0000ad10 symbol=FUN_0000a550 lang=c99 cc=gcc171-O2 rodata=0x002ba3f0 */
-/* Library source: newlib libm kf_rem_pio2.c function __kernel_rem_pio2f (fdlibm-derived; Sun Microsystems notice kept below), adapted by hand from the newlib source, newlib version not recorded; exact match verified; names and types await human review. */
+/* Library source: newlib libm kf_rem_pio2.c function __kernel_rem_pio2f (fdlibm-derived; Sun Microsystems notice kept below), adapted by an AI agent from the newlib source, newlib version not recorded; exact match verified; names and types await human review. */
 /* Identified as newlib libm kf_rem_pio2.c (__kernel_rem_pio2f, float version of fdlibm k_rem_pio2.c,
  * converted by Ian Lance Taylor, Cygnus Support); SDK object, GCC.
  * ====================================================

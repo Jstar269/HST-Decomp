@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f1b0 end=0x0004f3f8 symbol=FUN_0004f1b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly: VRAM first-fit allocator of i3d.cpp (log strings "Vram: total/max", "Vram::Alloc: Vram overflow. Use heap", asserts "First" line 810 and "First->m_Prev == 0" line 811); the block split is an inline Block ctor; on overflow the address comes from FUN_00010184(0x40, size); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly: VRAM first-fit allocator of i3d.cpp (log strings "Vram: total/max", "Vram::Alloc: Vram overflow. Use heap", asserts "First" line 810 and "First->m_Prev == 0" line 811); the block split is an inline Block ctor; on overflow the address comes from FUN_00010184(0x40, size); exact match verified; names and types await human review. */
 extern "C" void FUN_0004efe0(...);
 extern "C" void *FUN_00000bcc(unsigned);
 extern "C" void FUN_0004f5f0(unsigned *, unsigned *);

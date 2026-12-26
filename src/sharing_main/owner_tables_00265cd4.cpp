@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00265cd4 end=0x002660d0 symbol=FUN_00265cd4 lang=c++ */
 /* Clone of src/eboot/owner_tables_00255824.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Target {
     virtual void slot0();
     virtual void slot1();

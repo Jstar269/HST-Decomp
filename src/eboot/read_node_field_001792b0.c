@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001792b0 end=0x00179348 symbol=FUN_001792b0 lang=c99 rodata=0x002c1f78 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. (jump table in .rodata; case 0 is an empty label so its entry reuses the shared return-0 block) */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. (jump table in .rodata; case 0 is an empty label so its entry reuses the shared return-0 block) */
 #include "hst/list_host.h"
 
 /* First word of the index'th record in the list chosen by kind (kinds 3 and 4 share a list); 0 for kind 0. */

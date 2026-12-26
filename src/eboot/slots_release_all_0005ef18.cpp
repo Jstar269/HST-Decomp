@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ef18 end=0x0005eff8 symbol=FUN_0005ef18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Item;

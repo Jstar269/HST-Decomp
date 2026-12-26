@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a1d14 end=0x002a2024 symbol=FUN_002a1d14 lang=c++ helpers=FUN_002a130c@0x002a130c-0x002a1338 */
 /* Clone of src/eboot/init_stages_002905bc.cpp (hstclone.py tag a0db26h2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sub { char pad[0x14]; int handle; char pad18[4]; } Sub;
 
 typedef struct Obj {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00293700 end=0x00293a38 symbol=FUN_00293700 lang=c99 */
-/* Hand-written reconstruction: port of slot_name_notice_00282214.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. Matching idiom: the id-reset loop walks an int pointer from the owner base (MATCH-PENDING matching idiom: table offset added at each store). */
+/* Reconstruction by an AI agent: port of slot_name_notice_00282214.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. Matching idiom: the id-reset loop walks an int pointer from the owner base (MATCH-PENDING matching idiom: table offset added at each store). */
 #define DAT_002c0e20 DAT_002d10d4
 #define DAT_002c0e1c DAT_002d10d0
 #define DAT_002c0e18 DAT_002d10cc

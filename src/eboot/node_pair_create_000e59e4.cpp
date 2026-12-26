@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e59e4 end=0x000e5b9c symbol=FUN_000e59e4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
 /* Rebuilds the holder's two nodes: frees the old ones, creates new ones in a neutral grey and attaches them. */
 #define NODE_SIZE 0xc0
 

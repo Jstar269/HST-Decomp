@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00231970 end=0x00231a6c symbol=FUN_00231970 lang=c++ */
 /* Clone of src/eboot/update_record_pool_002223fc.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rec {
   unsigned char active;
   char pad1[7];

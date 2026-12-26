@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00262930 end=0x00262c00 symbol=FUN_00262930 lang=c++ */
-/* Hand-written reconstruction: port of exhibition_menu_draw_002525dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of exhibition_menu_draw_002525dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/exhibition_menu.h"
 
 #define FACE_BY_LOT 15

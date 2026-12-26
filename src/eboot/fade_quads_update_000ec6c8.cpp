@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec6c8 end=0x000ecae4 symbol=FUN_000ec6c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Entry loop uses the pointer-wrapper iterator (free operator!= as !(a == b), begin() const, end() non-const) as in 0x000ecae4, with the body working on Entry *p = &*e. */
+/* Reconstruction by an AI agent from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Entry loop uses the pointer-wrapper iterator (free operator!= as !(a == b), begin() const, end() non-const) as in 0x000ecae4, with the body working on Entry *p = &*e. */
 struct Vec4 {
     float x, y, z, w;
     Vec4 &operator=(const Vec4 &o) { float a = o.x; float b = o.y; float c = o.z; float d = o.w; w = d; z = c; y = b; x = a; return *this; }

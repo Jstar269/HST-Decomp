@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bc748 end=0x001bc7e0 symbol=FUN_001bc748 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted if/else branches; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted if/else branches; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Initial values: a high sentinel and a low one (their use is not visible here). */

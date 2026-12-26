@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b5640 end=0x001b5740 symbol=FUN_001b5640 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from the lane-fm6 wip draft); exact match verified; names and types await human review. Matching idiom: trailing unused empty Tag parameter (reserves the 16 extra frame bytes), plain C++ otherwise. */
+/* Reconstruction by an AI agent from the disassembly (started from the lane-fm6 wip draft); exact match verified; names and types await human review. Matching idiom: trailing unused empty Tag parameter (reserves the 16 extra frame bytes), plain C++ otherwise. */
 struct Counter {
     short cur;
     short max;

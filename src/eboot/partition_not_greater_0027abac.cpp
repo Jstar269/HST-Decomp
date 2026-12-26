@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027abac end=0x0027ae4c symbol=FUN_0027abac lang=c++ */
 /* Clone of src/sharing_main/partition_not_greater_0028be90.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); MATCH-PENDING matching idiom: a local reference to `first` for the element swap.; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); MATCH-PENDING matching idiom: a local reference to `first` for the element swap.; exact match verified; names and types await human review. */
 /* std::partition for a 48-byte record sorted by the int at +0x10 (the bidirectional version of the library): the small
    iterator and predicate functions are inline here and called where the inlining gets too deep. */
 struct Record {

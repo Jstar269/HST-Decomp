@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002559a8 end=0x00255d0c symbol=FUN_002559a8 lang=c++ */
 /* Clone of src/eboot/FUN_002457a0.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane wip ported to C++: Vec4 with user default and memberwise copy ctors, the velocity product as inline Mul(Sub(a, b), c) helpers returning by value, #pragma inline_depth(8) so the copy ctor inlines); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane wip ported to C++: Vec4 with user default and memberwise copy ctors, the velocity product as inline Mul(Sub(a, b), c) helpers returning by value, #pragma inline_depth(8) so the copy ctor inlines); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #pragma inline_depth(8)

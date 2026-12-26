@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cb338 end=0x001cb560 symbol=FUN_001cb338 lang=c++ */
 /* Clone of src/eboot/calc_ratio_clamped_001bd550.cpp (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 template <typename T>
 static inline const T& min(const T& a, const T& b) {

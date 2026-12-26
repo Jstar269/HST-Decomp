@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b74a8 end=0x000b759c symbol=FUN_000b74a8 lang=c++ */
 /* Clone of src/eboot/swap_records_000b41b8.cpp (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Record {
     float f[16];
     int tag;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018c9f4 end=0x0018ca94 symbol=FUN_0018c9f4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the function-local static guard DAT_003415b4 is a signed char and DAT_003415c4 a struct {char; int} (sb/sw), the registration record is passed as a symbol address; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the function-local static guard DAT_003415b4 is a signed char and DAT_003415c4 a struct {char; int} (sb/sw), the registration record is passed as a symbol address; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/text_bank_lookup.h"
 

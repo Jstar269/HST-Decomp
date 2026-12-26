@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a46d4 end=0x002a47a0 symbol=FUN_002a46d4 lang=c99 */
 /* Clone of src/eboot/initialize_fields_002930c8.c (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct {
     char pad0[4];

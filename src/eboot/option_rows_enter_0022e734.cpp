@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022e734 end=0x0022f9f4 symbol=FUN_0022e734 lang=c++ rodata=0x002c9b9c data=0x002f3598 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Opens the option screen: puts the cursor on the first row, builds each row's list of values and of the texts shown for
    them (leaving out what the save has not opened yet) and sets every row to the value in the save. */
 struct Tag {};

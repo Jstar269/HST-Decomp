@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027a394 end=0x0027a4d4 symbol=FUN_0027a394 lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling list insert src/eboot/list_insert_vertex_00289544.cpp: 56-byte node with a 48-byte payload of three plain Vec4 members copied in lwc1/swc1 batches of four, allocation-failure message printed through 0xf3e8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling list insert src/eboot/list_insert_vertex_00289544.cpp: 56-byte node with a 48-byte payload of three plain Vec4 members copied in lwc1/swc1 batches of four, allocation-failure message printed through 0xf3e8); exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent_0027a394 { int pad[3]; void *err; };

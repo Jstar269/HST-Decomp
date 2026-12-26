@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bd7ec end=0x002bde98 symbol=FUN_002bd7ec lang=c++ */
-/* Hand-written reconstruction: port of online_record_fill_002adfc4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of online_record_fill_002adfc4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/online_history.h"
 
 extern "C" {

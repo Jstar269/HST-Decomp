@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089a44 end=0x00089abc symbol=FUN_00089a44 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: fixed the callback prototype, float constants, and integer return type; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: fixed the callback prototype, float constants, and integer return type; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void *DAT_00331b88;

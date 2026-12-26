@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00116424 end=0x00116688 symbol=FUN_00116424 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Container append of n copies of a 12-byte float triple through a local split buffer (adapted from
    src/eboot/vec_append18_000b4d00.cpp): grow, reserve, placement-copy fill, move the old elements in

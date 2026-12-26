@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ef0fc end=0x001ef1ac symbol=FUN_001ef0fc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/prize_screen.h"
 
 extern void FUN_001f2934(PrizeScreen *self);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b6ffc end=0x000b74d4 symbol=FUN_000b6ffc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: casts of the first iterator, member-by-member temporary of the buffered record. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: casts of the first iterator, member-by-member temporary of the buffered record. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges a buffered range of 80-byte records with the range behind the gap, front to back; returns the end of the output. */
 #include "hst/draw_sort.h"

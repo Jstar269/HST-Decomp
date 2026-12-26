@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093ef0 end=0x000942c8 symbol=FUN_00093ef0 lang=c++ data=0x00378b24 */
 /* Clone of src/eboot/widget_flags_update_00092258.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00378b24-0x00378b4a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly (restructured from the hstgen.py tag a3 candidate); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the hstgen.py tag a3 candidate); exact match verified; names and types await human review. */
 /* Matching idioms: the four state flags are `bool`s read from signed 4-bit field bits (`e->hi62 & 1`, `& 2`) and the second accumulates with `b2 |= e->hi62 & 1` (a `||` short-circuits); `if (b4 || (b1 && b3))` is one shared block; the loop counts go through an inline `Count(c)` ternary in a `while` condition (rotated test with entry jump); the per-index value is `v9 != 0 && !(flags & 2)` (the `^ 1` and bool-variable spellings add an extra sltu/andi); `(v9 != 0) ^ 1` is kept for the later call (sltu;xori). Names provisional. */
 struct List;
 struct Ctrl {

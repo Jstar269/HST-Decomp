@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fbc44 end=0x001fc238 symbol=FUN_001fbc44 lang=c++ */
-/* Hand-written reconstruction: port of camera_result_view_001ed87c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_result_view_001ed87c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 
 typedef PrizeVec4 V4;

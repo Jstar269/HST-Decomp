@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017dcfc end=0x0017de30 symbol=FUN_0017dcfc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Wrap the three angles at +0x30/+0x34/+0x38 (a rotation vector) back into [-pi, pi] by one 2*pi step.
    Names provisional. */
 struct Obj_0017dcfc {

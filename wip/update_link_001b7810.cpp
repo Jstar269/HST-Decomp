@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b7810 end=0x001b7870 symbol=FUN_001b7810 lang=c++ */
-/* Hand-written reconstruction from the disassembly; 6 words differ (a0/a1 register swap on state vs &o->link); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; 6 words differ (a0/a1 register swap on state vs &o->link); names and types await human review. */
 
 struct Link {
     char pad[0x24];

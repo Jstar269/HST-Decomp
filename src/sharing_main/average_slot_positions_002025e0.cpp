@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002025e0 end=0x00202778 symbol=FUN_002025e0 lang=c++ */
 /* Clone of src/eboot/average_slot_positions_001f4050.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ with Vec4/Mat4 (user ctor) views, the four DAT floats are one extern const Vec4 copied as a unit (retail's pipelined copy), the three sums and the count initialised before it, the translation floats read into locals declared z,y,x but assigned x,y,z before the first-iteration test (matching idiom: it decouples the f1..f3 numbering from the load order), the count kept as a float local for the three divides, and the flag passed as unsigned char (flag != 0) ^ 1; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ with Vec4/Mat4 (user ctor) views, the four DAT floats are one extern const Vec4 copied as a unit (retail's pipelined copy), the three sums and the count initialised before it, the translation floats read into locals declared z,y,x but assigned x,y,z before the first-iteration test (matching idiom: it decouples the f1..f3 numbering from the load order), the count kept as a float local for the three divides, and the flag passed as unsigned char (flag != 0) ^ 1; exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; Vec4() {} };
 struct Mat4 { Vec4 r[4]; };
 struct Sub { char pad[0x50]; Vec4 pos; };

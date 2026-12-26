@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f010 end=0x0004f130 symbol=FUN_0004f010 lang=c99 rodata=0x002bc3b0 helpers=FUN_0004ea98@0x0004ea98-0x0004eac4 */
-/* Hand-written reconstruction from the disassembly; same-file static log stub FUN_0004ea98 placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; same-file static log stub FUN_0004ea98 placed by helpers=; exact match verified; names and types await human review. */
 extern char DAT_002d0a8c[];
 extern char DAT_002d0a98[];
 extern char DAT_002d0aa4[];

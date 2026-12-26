@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3cb0 end=0x001c3d58 symbol=FUN_001c3cb0 lang=c99 */
 /* Clone of src/eboot/first_use_notice_001b5ff0.c (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: ternary (x >= 0 ? tab[x] : 0) for the if/else assignment, single && condition (owner == cur && flag == 0) instead of nested ifs with a duplicated tail load, &DAT_003eaad8 symbol address, typed structs; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: ternary (x >= 0 ? tab[x] : 0) for the if/else assignment, single && condition (owner == cur && flag == 0) instead of nested ifs with a duplicated tail load, &DAT_003eaad8 symbol address, typed structs; exact match verified; names and types await human review. */
 typedef struct Mgr { char pad0[0x140]; int *tab; char pad1[0xd60 - 0x144]; int sel; } Mgr;
 typedef struct Item { char pad0[0x10]; char a[0x10]; char b[0x18]; int arg; int pad1; int owner; } Item;
 typedef struct Obj { char pad[0x7b]; unsigned char flag; } Obj;

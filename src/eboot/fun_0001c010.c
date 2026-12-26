@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001c010 end=0x0001c0fc symbol=FUN_0001c010 lang=c99 data=0x002cfc10 */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: removed cc=gcc171-Os (retail is MWCC), typed 60.0f float literal for FUN_00062150, reordered *(uchar *)(param_1 + 0x1009) != 0 branch first, and added callback null check; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002cfc10-0x002cfc22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: removed cc=gcc171-Os (retail is MWCC), typed 60.0f float literal for FUN_00062150, reordered *(uchar *)(param_1 + 0x1009) != 0 branch first, and added callback null check; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002cfc10-0x002cfc22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 #define OPEN_REPEAT_COUNT 3          /* times the follow-up pair of calls runs */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001898ec end=0x00189b64 symbol=FUN_001898ec lang=c++ */
-/* Hand-written reconstruction (lane p5, Claude Sonnet 5.6) from the disassembly, starting from the earlier drafts wip/stage_setup_0017d1f8.cpp, wip/menu_init_near_0017d1f8.cpp and wip/stage_setup_near_0017d1f8.cpp (lane p3); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the part setter takes the four colours last first, and the two flags are written as "? true : false". */
+/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, starting from earlier drafts (lane p3); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the part setter takes the four colours last first, and the two flags are written as "? true : false". */
 /* Twin of src/eboot/item_preview_setup_0017d1f8.cpp. */
 
 /* Sets up the preview of an item: its four parts are drawn with the item's colours, then the preview mode is

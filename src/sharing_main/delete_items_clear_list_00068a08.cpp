@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00068a08 end=0x00068a94 symbol=FUN_00068a08 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Shape: delete every list element through an inline for_each with an empty by-value functor (its slot is the never-written frame-top word), then an inline List::clear() forwarding to the out-of-line erase FUN_00068d80; a named end local keeps &head in s0. */
 struct Item {
     virtual ~Item();

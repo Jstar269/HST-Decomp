@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b7e7c end=0x000b801c symbol=FUN_000b7e7c lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_000b7e7c.c); exact match verified; matching idiom: the raw value is stored to the field first and the clamped value (nested ternary) stored again, as retail does; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_000b7e7c.c); exact match verified; matching idiom: the raw value is stored to the field first and the clamped value (nested ternary) stored again, as retail does; names and types await human review. */
 extern "C" {
 extern int DAT_002d496c;
 extern int DAT_002d4970;

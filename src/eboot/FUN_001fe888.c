@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe888 end=0x001fe8c0 symbol=FUN_001fe888 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/key_record.h"
 
 /* Counts the records whose key is not the empty marker. */

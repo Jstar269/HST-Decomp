@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f9290 end=0x000f9508 symbol=FUN_000f9290 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; outer switch default-first places case 8 at fallthrough; inner switch case 3..1 lowers to ascending beq chain; 3rd arg 1 to FUN_001ec488 hoists li a2, 1 before switch comparison; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; outer switch default-first places case 8 at fallthrough; inner switch case 3..1 lowers to ascending beq chain; 3rd arg 1 to FUN_001ec488 hoists li a2, 1 before switch comparison; names and types await human review. */
 
 #include "hst/root_state.h"
 

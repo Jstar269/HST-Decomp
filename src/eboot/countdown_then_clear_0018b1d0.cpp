@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018b1d0 end=0x0018b2bc symbol=FUN_0018b1d0 lang=c++ data=0x002e0ba0 */
-/* Hand-written reconstruction (port of src/sharing_main/countdown_then_clear_0019791c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e0ba0-0x002e0bae) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/sharing_main/countdown_then_clear_0019791c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e0ba0-0x002e0bae) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Cfg { char pad[0x8b]; signed char lo : 2; signed char mode : 2; };
 struct Obj {
     char pad0[0x54];

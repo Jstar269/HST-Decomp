@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020a6c0 end=0x0020a888 symbol=FUN_0020a6c0 lang=c++ data=0x00397014 */
 /* Clone of src/eboot/ctor_tutorial_widgets_001fbfa8.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00397014-0x00397055) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly (structure taken from the sibling constructors ctor_two_tables_000f13e8.cpp and ctor_two_tables_000ee6d4.c); exact match verified (matching idioms: the re-read of the stored array element uses an (unsigned long) address cast so it is not CSE'd with the (unsigned int) store, the callee FUN_00051d38 declares its pointer parameter before the float, and the virtual call goes through the stored slot); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from the sibling constructors ctor_two_tables_000f13e8.cpp and ctor_two_tables_000ee6d4.c); exact match verified (matching idioms: the re-read of the stored array element uses an (unsigned long) address cast so it is not CSE'd with the (unsigned int) store, the callee FUN_00051d38 declares its pointer parameter before the float, and the virtual call goes through the stored slot); names and types await human review. */
 extern char DAT_003b281c[];
 extern float DAT_00396df4;
 extern char *DAT_00396f5c[];

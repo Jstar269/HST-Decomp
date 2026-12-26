@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00197834 end=0x0019806c symbol=FUN_00197834 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Text-string layout/draw (t_string.cpp): walks a string of glyphs and control codes (FUN_000447b8 returns the
    token length and code); 10 newline, 7 colour (0x5x) or style (0x4x), 8 two-byte callback string, 12 size or
    callback strings, 11 inline icons (queued in the icon list) / variable strings / name slots, 16 a 10x20 glyph

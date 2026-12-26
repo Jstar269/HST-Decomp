@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00049e34 end=0x00049ec0 symbol=FUN_00049e34 lang=c++ */
-/* Hand-written reconstruction: clone of the source of neg_mat_x_00049da8.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of neg_mat_x_00049da8.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void FUN_000495f8(...);
 extern "C" const char DAT_00375fa4[], DAT_00375ff4[], DAT_00375fe0[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_000495f8(DAT_00375fa4, DAT_00375ff4, DAT_00375fe0, line); for (;;) {} } } while (0)

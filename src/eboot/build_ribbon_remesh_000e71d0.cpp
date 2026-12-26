@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e71d0 end=0x000e7494 symbol=FUN_000e71d0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, revising the typed lane draft of the ds2 work; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the typed lane draft of the ds2 work; exact match verified; names and types await human review. */
 #include "hst/avatar_route.h"
 
 typedef RouteVec4 Vec4;

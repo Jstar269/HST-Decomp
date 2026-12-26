@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020b62c end=0x0020b7a0 symbol=FUN_0020b62c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: bool/flag locals loaded before the first test, `(flag != 0) ^ 1`, Min/Max inlines taking const int& and returning by value); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: bool/flag locals loaded before the first test, `(flag != 0) ^ 1`, Min/Max inlines taking const int& and returning by value); names and types await human review. */
 #include "hst/chara_player.h"
 #include "hst/match_cfg.h"
 

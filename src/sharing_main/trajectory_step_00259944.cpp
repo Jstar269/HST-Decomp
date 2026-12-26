@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00259944 end=0x00259bc8 symbol=FUN_00259944 lang=c++ */
 /* Clone of src/eboot/trajectory_step_0024973c.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct V4 {
     float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027aadc end=0x0027ab5c symbol=FUN_0027aadc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the five-word tail as floats; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the five-word tail as floats; exact match verified; readability pass; names and types await human review. */
 
 /* Record of five flag bytes, five integer words and five floats (copied member by member). */
 typedef struct {

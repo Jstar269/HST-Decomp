@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d98ac end=0x000d9910 symbol=__dt__10C_000d98acFv */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 struct A_000d98ac { int a; };
 class B_000d9f40 { public: int b; ~B_000d9f40(); };
 class M_000d98ac : public B_000d9f40 { public: ~M_000d98ac() {} };

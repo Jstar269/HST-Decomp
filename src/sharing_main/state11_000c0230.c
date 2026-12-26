@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c0230 end=0x000c02d8 symbol=FUN_000c0230 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: MWCC tests the cases of a small switch in reverse source order, so case 4/8 are written before case 10. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: MWCC tests the cases of a small switch in reverse source order, so case 4/8 are written before case 10. */
 extern void FUN_000bd6f0();
 extern const char DAT_0037b7e4[], DAT_0037b810[], DAT_0037b818[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_000bd6f0(DAT_0037b7e4, DAT_0037b810, DAT_0037b818, line); for (;;) {} } } while (0)

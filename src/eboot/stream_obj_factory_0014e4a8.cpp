@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e4a8 end=0x0014e650 symbol=FUN_0014e4a8 lang=c++ rodata=0x002c1a50 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Element factory: builds the element object for a type code read from the stream (cases 1/2 a 4-byte word
    read as int or float, case 3 an object holding a packed 4/12-bit halfword, 4..15 no payload); the caller is
    the container reader 0x14df40. The vtable pointers are written explicitly (base 0x308460 first, then the

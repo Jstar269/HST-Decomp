@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028eecc end=0x0028f028 symbol=FUN_0028eecc lang=c++ */
-/* Hand-written reconstruction: port of pos_get_0027db5c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pos_get_0027db5c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d20e8[];
 extern const char DAT_002d20d0[];
 extern const char DAT_002d20b8[];

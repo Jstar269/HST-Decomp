@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002643dc end=0x002645b8 symbol=FUN_002643dc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Actor_002643dc { char pad_00[0x1b4]; int id; };
 struct Owner_002643dc { char pad_00[0x50]; Actor_002643dc *actor; };
 struct Info_002643dc { char pad_00[0x24]; unsigned char alt; };

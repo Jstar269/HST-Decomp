@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009117c end=0x00091280 symbol=FUN_0009117c lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_copy_001160a0.cpp with a 32-byte element: int, byte, int, then a 16-aligned Vec4 member whose user memberwise copy ctor gives the interleaved lwc1/swc1 pairs; the destructor clears size through shrink(n, Alloc()) before operator delete); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_copy_001160a0.cpp with a 32-byte element: int, byte, int, then a 16-aligned Vec4 member whose user memberwise copy ctor gives the interleaved lwc1/swc1 pairs; the destructor clears size through shrink(n, Alloc()) before operator delete); exact match verified; names and types await human review. */
 struct Tag {};
 struct Alloc {};
 struct Vec4 {

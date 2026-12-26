@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a13b4 end=0x001a1630 symbol=FUN_001a13b4 lang=c++ */
-/* Hand-written reconstruction: port of character_model_dress_00194ba4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of character_model_dress_00194ba4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Dresses a character model with the costume that the player has chosen for the character; `without` leaves out some of the parts. */
 enum { CHARACTERS = 15, COSTUMES = 4, PART_KINDS = 6, PART_NONE = 0x7fffffff, WITHOUT_C = 8, WITHOUT_D = 0x10, WITHOUT_E = 0x20, HANDICAP_SPECIAL = 2 };
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e7ac4 end=0x001e7c50 symbol=FUN_001e7ac4 lang=c++ */
 /* Clone of src/eboot/state_enter_handler_001d9a0c.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the three-way flag is a materialised bool chain 'flag = a; if (!flag) flag = b; if (!flag) flag = c;', and the repeated state==3 test is left unthreaded); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the three-way flag is a materialised bool chain 'flag = a; if (!flag) flag = b; if (!flag) flag = c;', and the repeated state==3 test is left unthreaded); names and types await human review. */
 struct SubA {
   virtual void m0();
   virtual void m1();

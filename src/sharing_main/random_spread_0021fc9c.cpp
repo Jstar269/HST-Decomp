@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021fc9c end=0x0021fecc symbol=FUN_0021fc9c lang=c++ */
 /* Clone of src/eboot/random_spread_00210f9c.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: `goto done` to the one shared return (an early `return` drops retail's unthreaded `b; nop` after the last clamp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `goto done` to the one shared return (an early `return` drops retail's unthreaded `b; nop` after the last clamp); names and types await human review. */
 // Base width 4.1148 / 5.4864 (13.5 ft / 18 ft in metres) picked by the DAT_003e1e84 +0x45 flag.
 // With p != 0 a random roll against max(DAT_00397cdc, sum of the two +0xa4 stats) * 0.01 returns
 // width * p directly; otherwise the width is reduced by max(bound, short stat sum) * 0.01 (stats

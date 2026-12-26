@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00291130 end=0x00291224 symbol=FUN_00291130 lang=c99 */
 /* Clone of src/eboot/color_pulse_0027fcbc.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lanes ds8/lnm1 near miss, finished by lane wf20261026-e01-03: each clamped channel is narrowed with (unsigned char) before it is packed); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lanes ds8/lnm1 near miss, finished by lane wf20261026-e01-03: each clamped channel is narrowed with (unsigned char) before it is packed); exact match verified; names and types await human review. */
 extern unsigned char DAT_002db018[];
 extern unsigned int DAT_003a76c0;
 extern unsigned int DAT_003a76c4;

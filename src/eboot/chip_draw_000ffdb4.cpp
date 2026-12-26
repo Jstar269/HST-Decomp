@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ffdb4 end=0x001004f4 symbol=FUN_000ffdb4 lang=c++ data=0x002d8a30 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws one chip of a sheet: transforms its two corners, tints it, looks up its texture rectangle (a missing chip is reported once and hidden), applies the flips and quarter turns, and emits it into the shared or the sheet's own list, clipped if asked. */
 
 typedef unsigned char u8;

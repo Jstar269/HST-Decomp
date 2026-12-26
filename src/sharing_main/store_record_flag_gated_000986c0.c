@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000986c0 end=0x000987e4 symbol=FUN_000986c0 lang=c99 */
 /* Clone of src/eboot/store_record_flag_gated_00096588.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: gate flag as int (DAT != 0, then (byte != 0) ^ 1), unsigned char flag globals, the 0x39-byte record copied as typed struct (two Vec4 members assigned whole, then scalar members one by one); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: gate flag as int (DAT != 0, then (byte != 0) ^ 1), unsigned char flag globals, the 0x39-byte record copied as typed struct (two Vec4 members assigned whole, then scalar members one by one); exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct {

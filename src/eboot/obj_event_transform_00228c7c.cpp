@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00228c7c end=0x0022909c symbol=FUN_00228c7c lang=c++ */
-/* Hand-written reconstruction from the disassembly (rewrites the s10171846g1r1-0 macro/goto near miss as a switch over the event with UpdateTransform/ResetTransform inline helpers; the identity matrix is an extern const Mat4 copied through Mat4's memberwise copy ctor, which gives the row-batched copy); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (rewrites the s10171846g1r1-0 macro/goto near miss as a switch over the event with UpdateTransform/ResetTransform inline helpers; the identity matrix is an extern const Mat4 copied through Mat4's memberwise copy ctor, which gives the row-batched copy); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

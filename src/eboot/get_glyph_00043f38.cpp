@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00043f38 end=0x00044550 symbol=FUN_00043f38 lang=c++ rodata=0x002bc18c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* gf_string.cpp (per the Sharing twin's assert strings): place of a character in the font texture. A character that
    is not in the texture is drawn into the cell of one that the current frame does not use. Two sorted tables lead to
    the cells: by character code and by use. Returns false when every cell is in use. */

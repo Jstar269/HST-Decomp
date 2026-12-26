@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023eb04 end=0x0023ebec symbol=FUN_0023eb04 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: declared the nested delete helper arguments and passed the deleted fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: declared the nested delete helper arguments and passed the deleted fields; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tagged_deque.h"
 

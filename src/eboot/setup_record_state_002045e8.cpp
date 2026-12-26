@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002045e8 end=0x00204754 symbol=FUN_002045e8 lang=c++ helpers=__ct__10S_00097b2cFRC10S_00097b2c@0x00204754-0x0020498c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* EBOOT twin of the Sharing 0x212e50 (same source). Rebuilds a 200-byte record state from the 0x9c-byte table
    entry `id` (0x193474) when there is one - a temporary built by the inline ctor (implicit copy ctor of the record,
    five flag bytes cleared, 0xd7e70 resets the rest) and assigned with the implicit copy assignment (the record part

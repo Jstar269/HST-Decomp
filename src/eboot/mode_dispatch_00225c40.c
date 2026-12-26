@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225c40 end=0x00225d40 symbol=FUN_00225c40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_parts.h"
 
 #define LINK_COUNT 2

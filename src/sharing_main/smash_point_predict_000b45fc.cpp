@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b45fc end=0x000b4e20 symbol=FUN_000b45fc lang=c++ */
-/* Hand-written reconstruction: port of smash_point_predict_000b1610.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of smash_point_predict_000b1610.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Predicts the point where the player can smash a high ball: walks the ball's predicted path, keeps the nearest and
    the farthest point within reach above the head and publishes the middle; may also make a player shout. */
 #pragma inline_depth(8)

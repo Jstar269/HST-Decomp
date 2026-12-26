@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f2140 end=0x000f224c symbol=FUN_000f2140 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Item loop over 0x60-byte records with a pointer-wrapper iterator (free operator!= as !(a == b), begin() const, end() non-const), as in the other iterator loops. */
 extern "C" {
     extern void FUN_00051e30(void *, int, int, int, int, int, int);

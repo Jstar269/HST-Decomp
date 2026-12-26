@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ad89c end=0x001ade94 symbol=FUN_001ad89c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the team page: the up/down arrows and the number of each team's row, then the four player names. With
    rules kind 0 or 4 only one name per team is shown. `active` shows the cursor on the chosen team. */
 #include "hst/match_entry_screen.h"

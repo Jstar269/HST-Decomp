@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000de100 end=0x000de208 symbol=FUN_000de100 lang=c99 */
-/* Hand-written reconstruction from the disassembly and pseudocode; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and pseudocode; exact match verified; names and types await human review. */
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;
 

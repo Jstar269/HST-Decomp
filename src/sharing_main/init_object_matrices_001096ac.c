@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001096ac end=0x001098a0 symbol=FUN_001096ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: base vtable and fields initialized, two 16-float matrices copied from DAT_002cc260 row-by-row with null-checked offset for the first matrix; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: base vtable and fields initialized, two 16-float matrices copied from DAT_002cc260 row-by-row with null-checked offset for the first matrix; exact match verified; names and types await human review. */
 
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Mat4 { Vec4 r0, r1, r2, r3; } Mat4;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e0c0 end=0x0025e1ac symbol=FUN_0025e0c0 lang=c99 rodata=0x002daba8 */
 /* Clone of src/eboot/check_level_threshold_0024de88.c (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: switch table thresholds, early break/return idiom; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: switch table thresholds, early break/return idiom; exact match verified; names and types await human review. */
 
 int FUN_0025e0c0(void *unused, int param_2, int param_3)
 {

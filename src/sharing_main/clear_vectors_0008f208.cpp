@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f208 end=0x0008f2ac symbol=FUN_0008f208 lang=c++ */
 /* Clone of src/eboot/clear_vectors_0008d9f8.cpp (hstclone.py tag s10172123g4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" void FUN_00092f18(void *, int);
 

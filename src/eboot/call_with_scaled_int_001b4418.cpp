@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4418 end=0x001b4458 symbol=FUN_001b4418 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Shared {
     char pad[0x7b4];
     int f7b4;

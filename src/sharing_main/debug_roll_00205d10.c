@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00205d10 end=0x00205e38 symbol=FUN_00205d10 lang=c99 helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
 /* Clone of src/eboot/debug_roll_001f76e4.c (hstclone.py tag a0db26h2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (near miss wip/debug_roll_00205d10.c, completed with its same-file static helper FUN_001fbc18 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss, completed with its same-file static helper FUN_001fbc18 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 typedef struct Slot {
     int f0;
     int f4;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023bba8 end=0x0023bc10 symbol=FUN_0023bba8 lang=c99 */
-/* Hand-written reconstruction: clone of the source of reg_bit1_set_0022c0f4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of reg_bit1_set_0022c0f4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned char *DAT_003ea8e8;  /* address of the global system block */
 struct Regs { unsigned char pad[0xd504]; unsigned short ctrl; };
 

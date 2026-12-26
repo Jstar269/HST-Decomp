@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f0600 end=0x001f06e0 symbol=FUN_001f0600 lang=c++ */
 /* Clone of src/eboot/ctor_result_exhibition_001e23ac.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_00393ed4;
 extern "C" char DAT_00393b74;
 extern "C" char DAT_002d8a04;

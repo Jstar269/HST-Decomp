@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006881c end=0x00068850 symbol=FUN_0006881c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Link { int pad; int id; };
 struct Node { void *vtbl; int owner; int id; float weight; unsigned char done; };
 extern char DAT_003b045c[];

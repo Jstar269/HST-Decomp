@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021a370 end=0x0021a6bc symbol=FUN_0021a370 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NOT exact, 28 of 211 words differ; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NOT exact, 28 of 211 words differ; names and types await human review. */
 enum { ELEMENTS = 31, OPTIONS = 7, PAGES = 2, SCORE_DIGITS = 7, LAST_DIGIT = 29 };
 
 struct Element {

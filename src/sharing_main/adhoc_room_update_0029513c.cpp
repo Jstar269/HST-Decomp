@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029513c end=0x0029650c symbol=FUN_0029513c lang=c++ rodata=0x002db090 data=0x003a7890 */
-/* Hand-written reconstruction: port of adhoc_room_update_00283c14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of adhoc_room_update_00283c14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the room of a wireless match: leaves it when a dialog says so, reports a network error, and otherwise
    follows the state of the network object: opens or searches a room, seats the players who ask to enter, joins the
    room under the cursor and hands the records over when the match starts. */

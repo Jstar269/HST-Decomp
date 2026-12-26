@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ff678 end=0x000ff74c symbol=FUN_000ff678 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Ring buffer read (copy up to n bytes out; peek flag leaves the read position alone). */
 extern void FUN_002b77d8(char *dst, char *src, unsigned n);
 extern void FUN_00011090(char *dst, char *src, unsigned n);

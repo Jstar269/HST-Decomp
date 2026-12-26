@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00234c2c end=0x00234e10 symbol=FUN_00234c2c lang=c++ */
 /* Clone of src/eboot/update_children_002256b8.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* While the global mode is 0x20 or 2: let FUN_0022a3fc handle the holder at +0x28 unless its state is 11, then (flag DAT_00398358) run virtual slot 3 of the child objects, with state 11 / state 0 specific work first, and finally FUN_000fc33c on +0x30 when DAT_00398359 is set. The calls through `lw t9,0(a0); lw t9,20(t9)` are C++ virtual calls (slot 3; slot 2 for the main object). */
 struct VObj {
     virtual void v0();

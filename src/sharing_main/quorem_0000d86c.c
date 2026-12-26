@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000d86c end=0x0000dab4 symbol=quorem lang=c99 cc=gcc171-O2 */
 /* Clone of src/eboot/quorem_0000d854.c (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Library source: newlib 1.15.0 libc_stdlib/dtoa.c function quorem, preprocessed (comments kept; __DYNAMIC_REENT__ defined) and trimmed to this function, built with the GCC profile in the header; si and zs are declared inside the two loops (adapted by hand); exact match verified; external names are newlib's, their addresses read from retail. */
+/* Library source: newlib 1.15.0 libc_stdlib/dtoa.c function quorem, preprocessed (comments kept; __DYNAMIC_REENT__ defined) and trimmed to this function, built with the GCC profile in the header; si and zs are declared inside the two loops (adapted by an AI agent); exact match verified; external names are newlib's, their addresses read from retail. */
 /****************************************************************
  *
  * The author of this software is David M. Gay.

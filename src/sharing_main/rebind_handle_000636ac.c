@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000636ac end=0x00063778 symbol=FUN_000636ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: struct layout with unsigned char flag at +8, early return -1 on negative handle, and non-zero/zero callback branch order; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: struct layout with unsigned char flag at +8, early return -1 on negative handle, and non-zero/zero callback branch order; exact match verified; names and types await human review. */
 typedef struct {
     int pad0;
     int f4;

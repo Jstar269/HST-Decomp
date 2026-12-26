@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00055c2c end=0x00055c68 symbol=FUN_00055c2c lang=c++ */
 /* Clone of src/eboot/vcall_then_store_0005510c.cpp (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj {
   virtual void m0();

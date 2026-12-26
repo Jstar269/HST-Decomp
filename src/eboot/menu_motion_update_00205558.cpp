@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00205558 end=0x002059ec symbol=FUN_00205558 lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip/t205558.c gave the control flow); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip/t205558.c gave the control flow); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Motion {
     char pad00[0xc4];

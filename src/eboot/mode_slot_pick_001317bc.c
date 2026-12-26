@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001317bc end=0x001318dc symbol=FUN_001317bc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Self { char pad[0x128]; int unk128; int unk12c; int unk130; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024e268 end=0x0024e2d0 symbol=FUN_0024e268 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" int DAT_002fbefc;
 
 /* const-reference Max returning the reference (retail selects between the global and a stack slot) */

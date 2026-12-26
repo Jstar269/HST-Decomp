@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aea50 end=0x002aeb5c symbol=FUN_002aea50 lang=c99 */
 /* Clone of src/eboot/read_into_buffer_0029f70c.c (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct view, the early-return guard written as `if (f10 >= f14) { if (call < 1) { flag = 1; return; } }`, typed prototypes (the two print calls take a format string and a value); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct view, the early-return guard written as `if (f10 >= f14) { if (call < 1) { flag = 1; return; } }`, typed prototypes (the two print calls take a format string and a value); exact match verified; names and types await human review. */
 
 typedef struct Obj_002aea50 {
   int f0;

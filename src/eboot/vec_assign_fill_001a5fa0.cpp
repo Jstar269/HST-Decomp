@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a5fa0 end=0x001a60c8 symbol=FUN_001a5fa0 lang=c++ */
 /* Clone of src/eboot/vec_assign_fill_00179ad8.cpp (hstclone.py tag c31): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* vector<vector<int>>::assign(n, x)-style: grow path (recommend 0x17a548, reallocate 0x17a62c, append n copies
    0x179c00); otherwise copy-assign min(n, size) elements (inner assign 0x179fb0), then erase the tail (0x17a4b4)
    or append n - size copies. The grow path is written as the fall-through after an if/else whose else-part

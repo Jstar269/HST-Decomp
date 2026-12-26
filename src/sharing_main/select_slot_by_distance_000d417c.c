@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d417c end=0x000d45a4 symbol=FUN_000d417c lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/select_slot_by_distance_000d0580.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/select_slot_by_distance_000d0580.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Matching idioms: the whole selection is one if / else-if ladder (early returns leave dead copies of the delay-slot
    instructions); the tracker limit is the left operand (`tracker->f58 > F(tracker)`) so it is loaded before the call;
    the in-range test `d <= 376.36f && d >= 225.0f` has two identical arms, as in retail. */

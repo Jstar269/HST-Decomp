@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000df000 end=0x000df060 symbol=FUN_000df000 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: set found in the match branch, clear it after exhaustion, then select the byte before shared logical-not; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: set found in the match branch, clear it after exhaustion, then select the byte before shared logical-not; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern char DAT_003417b8;
 struct Self

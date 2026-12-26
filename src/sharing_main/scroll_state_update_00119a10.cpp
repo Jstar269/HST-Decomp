@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00119a10 end=0x00119e24 symbol=FUN_00119a10 lang=c++ */
 /* Clone of src/eboot/scroll_state_update_00110bfc.cpp (hstclone.py tag u4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct GlobalState {
     char pad[0x86bd0];

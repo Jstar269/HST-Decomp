@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017dc14 end=0x0017dc8c symbol=FUN_0017dc14 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: this/float argument order and clamp access; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: this/float argument order and clamp access; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_mgr.h"
 
 extern "C" SlotSettings *FUN_0016bc7c();

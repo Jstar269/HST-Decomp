@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bce08 end=0x000bcf88 symbol=FUN_000bce08 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm6); exact match verified; names and types await human review. */
 /* Sends the ping packet to every other active peer, collects the active peers' addresses as the targets still to
    answer and enters the wait state. */
 enum { MAX_PEERS = 16 };

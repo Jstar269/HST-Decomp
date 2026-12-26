@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009265c end=0x00092720 symbol=FUN_0009265c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v21) corrected by hand: typed the string lookup and dispatch prototypes, used the null-result ternary, and expressed the final negative exit; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v21) corrected by an AI agent: typed the string lookup and dispatch prototypes, used the null-result ternary, and expressed the final negative exit; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/char_model.h"
 

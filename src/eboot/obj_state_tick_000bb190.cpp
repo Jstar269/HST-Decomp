@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb190 end=0x000bb468 symbol=FUN_000bb190 lang=c++ */
-/* Hand-written reconstruction from the disassembly, revising the typed lane draft; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the typed lane draft; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 
 struct PendingItem {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017de58 end=0x0017df2c symbol=FUN_0017de58 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed the float stack record and modeled the singleton member call; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed the float stack record and modeled the singleton member call; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_mgr.h"
 

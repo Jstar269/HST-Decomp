@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014f188 end=0x0014f228 symbol=FUN_0014f188 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Doubly-linked list erase(first, last): unlink [first, last), then free each node, advancing first and
    decrementing the size; the result iterator is last. Names provisional. */
 struct Node_0014f188 { Node_0014f188 *prev; Node_0014f188 *next; };

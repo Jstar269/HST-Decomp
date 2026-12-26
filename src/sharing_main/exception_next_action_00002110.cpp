@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00002110 end=0x00002408 symbol=FUN_00002110 lang=c++ rodata=0x002c8f4c */
 /* Clone of src/eboot/exception_next_action_00002110.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom steer=pragma:opt_loop_invariants (loop-invariant motion off), as the retail loop reads the action again each time. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: steer=pragma:opt_loop_invariants (loop-invariant motion off), as the retail loop reads the action again each time. */
 /* Exception runtime: step the iterator over the current action to the next one, leaving the frame when its list of
    actions ends; branch actions are followed at once. */
 #include "hst/eh_runtime.h"

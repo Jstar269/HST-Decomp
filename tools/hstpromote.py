@@ -29,7 +29,7 @@ of an earlier build can be read):
   4. on the matcher's artifacts, with tools/hstproof.py's own ELF reader: each was written during this run; the function
      is linked at its retail address; the linked code is the object's code with only relocation fields filled in; the
      claimed range lies inside the object's code; the bytes equal the retail bytes, read through the module's own
-     program headers from the image the target lock pins; the same for each placed .rodata/.data/.sdata; the link
+     program headers from the image the target lock pins; the same for each placed .rodata/.data/.sdata/.vtables; the link
      script defines exactly the object's undefined names, each at the address the symbol map (or its address name)
      gives, with placeholders only for names the compared code does not reference. A source with same-file helpers
      (header `helpers=`, tools/hstmatch.py) is checked function by function: every function of the object is the
@@ -147,7 +147,7 @@ JOB_MESSAGE = re.compile(r"compile job: .*?(?:\(left (/tmp/hstproof\.\w+)\))?\s*
 # words of a compile log that name an error or a crash (a successful compile leaves warnings at most)
 TROUBLE = re.compile(M.COMPILER_CRASH.pattern + r"|\b(?:error|errors|fatal|killed|aborted|terminated|undefined)\b"
                      r"|out of memory|cannot allocate|compile job:", re.I)
-PLACED = ("rodata", "data", "sdata")
+PLACED = ("rodata", "data", "sdata", "vtables")
 PLACEHOLDER = "/* not referenced by the compared function */"
 
 
@@ -674,9 +674,9 @@ class Run:
             n = sum(1 for i in range(0, span, 4) if ours[i:i + 4] != retail[i:i + 4])
             raise ProofError("mismatch", f"independent comparison: {n} of {span // 4} words differ from retail")
         compared = {".text": {"addr": hx(start), "size": span, "sha256": P.sha256(ours)}}
-        self.compare_data(h, o, ln, compared)
-        refs = [(addr + r.offset, r.sym) for sec, addr in place for r in o.relocations(sec)]
-        return compared, self.check_symbols(o, syms_ld, symmap, refs, [(start, start + max(fsize, span))])
+        refs, ranges = self.compare_data(h, o, ln, compared)
+        refs += [(addr + r.offset, r.sym) for sec, addr in place for r in o.relocations(sec)]
+        return compared, self.check_symbols(o, syms_ld, symmap, refs, [(start, start + max(fsize, span)), *ranges])
 
     def compare_placed(self, c: Candidate, obj: bytes, linked: bytes, syms_ld: str, symmap: dict) -> tuple[dict, list]:
         """A helpers= source (tools/hstmatch.py): every function of the object is the header symbol or a listed helper,
@@ -736,12 +736,15 @@ class Run:
         if rest:
             raise ProofError("placement", f"the object has {len(rest)} function section(s) that are neither the target "
                                           "nor a listed helper")
-        self.compare_data(h, o, ln, compared)
-        return compared, self.check_symbols(o, syms_ld, symmap, refs, ranges)
+        data_refs, data_ranges = self.compare_data(h, o, ln, compared)
+        return compared, self.check_symbols(o, syms_ld, symmap, refs + data_refs, ranges + data_ranges)
 
-    def compare_data(self, h: dict, o: P.Elf, ln: P.Elf, compared: dict) -> None:
-        """Each placed .rodata/.data/.sdata: linked at its header address, the object's bytes with only relocation fields
-        filled in, equal to retail; recorded in `compared`."""
+    def compare_data(self, h: dict, o: P.Elf, ln: P.Elf, compared: dict) -> tuple[list, list[tuple[int, int]]]:
+        """Each placed .rodata/.data/.sdata/.vtables: linked at its header address, the object's bytes with only
+        relocation fields filled in, equal to retail; recorded in `compared`. Returns the relocations of these sections,
+        (linked address, symbol index), and their linked ranges, for check_symbols: a name that only a vtable or a table
+        of pointers uses is a used name."""
+        refs, ranges = [], []
         for key in PLACED:
             inputs = [s for s in o.named("." + key, P.SHT_PROGBITS) if s.size]
             if not inputs or key not in h:
@@ -755,13 +758,16 @@ class Run:
                 bad = P.masked_difference(o.contents(sec), lb[a - addr:a - addr + sec.size], o.relocations(sec))
                 if bad is not None:
                     raise ProofError("relocation", f"the linked .{key} differs from the object outside relocation fields")
+                refs += [(a + r.offset, r.sym) for r in o.relocations(sec)]
+            ranges.append((addr, addr + len(lb)))
             if lb != P.image_range(h["module"], addr, addr + len(lb), self.target, executable=False):
                 raise ProofError("section-mismatch", f".{key} ({len(lb)} bytes at {hx(addr)}) differs from retail")
             compared["." + key] = {"addr": hx(addr), "size": len(lb), "sha256": P.sha256(lb)}
+        return refs, ranges
 
     def check_symbols(self, o: P.Elf, syms_ld: str, symmap: dict, refs: list, ranges: list[tuple[int, int]]) -> list:
-        """`ranges`: the compared code ([lo, hi) linked addresses); a placeholder is allowed only for a name no
-        relocation inside them uses."""
+        """`ranges`: the compared code and placed sections ([lo, hi) linked addresses); a placeholder is allowed only for
+        a name no relocation inside them uses."""
         syms = o.symbols()
         undefined = sorted({s.name for s in syms if s.shndx == 0 and s.name})
         defs: dict[str, tuple[int, bool]] = {}

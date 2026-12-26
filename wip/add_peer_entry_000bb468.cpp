@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb468 end=0x000bb61c symbol=FUN_000bb468 lang=c++ */
-/* Hand-written reconstruction from the disassembly (siblings: src/sharing_main/table_set_entry_000bf090.cpp, erase_entry_by_key_000bea90.cpp); NEAR MISS, not exact: 11 words differ, register naming only; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (siblings: src/sharing_main/table_set_entry_000bf090.cpp, erase_entry_by_key_000bea90.cpp); NEAR MISS, not exact: 11 words differ, register naming only; names and types await human review. */
 struct Tag {};
 struct Name6 {
   char c[6];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013d6dc end=0x0013d738 symbol=FUN_0013d6dc lang=c99 */
 /* Clone of src/eboot/find_short_key_00132124.c (hstclone.py tag lnmc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: initialized result pointer and key on the left of the short comparison; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: initialized result pointer and key on the left of the short comparison; exact match verified; names and types await human review. */
 extern char DAT_003e48c4[];
 
 char *FUN_0013d6dc(int key, int *out)

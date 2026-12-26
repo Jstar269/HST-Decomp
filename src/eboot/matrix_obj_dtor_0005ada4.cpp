@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ada4 end=0x0005aea4 symbol=FUN_0005ada4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct RecycleObject0005ada4 {
     const void *vtable;

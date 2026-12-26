@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d5cc end=0x0005d638 symbol=FUN_0005d5cc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the float array at +0x18 of the object and returns the entry of the index array at +0x1c
    for the first value above the limit; the limit is the argument raised by 1e-7.  An empty array
    (count at +0x14 == 0) returns -1.

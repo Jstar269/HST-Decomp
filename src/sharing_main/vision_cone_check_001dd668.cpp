@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dd668 end=0x001dd940 symbol=FUN_001dd668 lang=c++ */
 /* Clone of src/eboot/vision_cone_check_001cef8c.cpp (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

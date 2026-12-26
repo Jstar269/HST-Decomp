@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000691e4 end=0x000692a8 symbol=FUN_000691e4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: declared a three-float callback and float output fields to preserve the EABI FPR arguments and callback results; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: declared a three-float callback and float output fields to preserve the EABI FPR arguments and callback results; exact match verified; names and types await human review. */
 
 typedef float (*callback_t)(float,float,float);
 

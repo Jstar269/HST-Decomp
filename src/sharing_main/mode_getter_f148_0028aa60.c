@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028aa60 end=0x0028aacc symbol=FUN_0028aa60 lang=c99 data=0x003a739c */
 /* Clone of src/eboot/mode_getter_f148_0027977c.c (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a739c-0x003a73b5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_00280834();
 
 typedef struct Obj {

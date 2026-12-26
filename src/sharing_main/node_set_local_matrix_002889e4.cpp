@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002889e4 end=0x00288ac4 symbol=FUN_002889e4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies the 64-byte matrix at +0x8e0 into the local matrix of the node at +0x484 and refreshes its world transform
    (FUN_00108558 = world_transform_update_00108558.cpp), after the slot-1 virtual calls on the two objects. The node's
    matrix is a second base at +0x30, so the implicit conversion `Transform *t = node;` is retail's null-checked

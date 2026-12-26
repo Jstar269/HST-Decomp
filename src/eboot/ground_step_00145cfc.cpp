@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00145cfc end=0x00145f14 symbol=FUN_00145cfc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 /* The two slots start at 0xf0 in each part. lo and hi are inclusive. */
 struct GroundSlot {

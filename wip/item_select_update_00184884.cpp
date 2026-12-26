@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00184884 end=0x00184afc symbol=FUN_00184884 lang=c++ */
-/* Hand-written reconstruction from disassembly; near miss (13/158 words differ). */
+/* Reconstruction by an AI agent from disassembly; near miss (13/158 words differ). */
 
 typedef int (*Func)(int);
 struct Mgr {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00250788 end=0x002508ac symbol=FUN_00250788 lang=c++ */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of src/sharing_main/scroll_list_cursor_00260adc.cpp, identical masked code: addresses substituted); exact match verified (matching idiom: the clamp is an inline taking its value and bounds by const reference, which reloads the global lower bound like retail); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/scroll_list_cursor_00260adc.cpp, identical masked code: addresses substituted); exact match verified (matching idiom: the clamp is an inline taking its value and bounds by const reference, which reloads the global lower bound like retail); names and types await human review. */
 /* Moves a 16-row list cursor by delta: inside the window only the row (+0x35c) changes; past the top or bottom
    edge the row is pinned (0 / 15) and the first visible index (+0x364) is taken from +0x300 or +0x2fc (chosen by
    FUN_00250cc4) and clamped between the global minimum DAT_002fcbc0 / DAT_002fcbc4 and count (+0x308) - 16.

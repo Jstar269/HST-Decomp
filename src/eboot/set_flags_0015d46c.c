@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d46c end=0x0015d4bc symbol=FUN_0015d46c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the first global is a byte store (undefined1), the FUN_0022cd60 result is typed as a struct pointer with byte members at 0xf0/0x13d; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the first global is a byte store (undefined1), the FUN_0022cd60 result is typed as a struct pointer with byte members at 0xf0/0x13d; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/profile_data.h"
 

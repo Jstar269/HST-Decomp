@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f3fb8 end=0x001f4008 symbol=FUN_001f3fb8 lang=c99 */
 /* Clone of src/eboot/update_items_001e5da0.c (hstclone.py tag u5fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: declaration order and loop pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: declaration order and loop pointer; exact match verified; names and types await human review. */
 
 struct SubObj {
     char pad_00[0x60];

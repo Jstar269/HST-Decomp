@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d4bc end=0x0015d8b8 symbol=FUN_0015d4bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the loading stage: creates the background track object if there is none, takes the way to load from the
    kind of the next stage and starts the load, or for the save kinds the save menu. */
 enum { MODE_ANY, MODE_COURT, MODE_LESSON, MODE_LOBBY, MODE_SAVE };

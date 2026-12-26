@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001ed28 end=0x0001ef14 symbol=__dt__12Obj_0001ed28Fv lang=c++ */
-/* Hand-written reconstruction from src/eboot/node_dtor_0001f0f0.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/node_dtor_0001f0f0.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Destructor of a task: takes it out of its parent's list of children. */
 struct Obj_0001ed28;
 struct ListNode_0001ed28 {

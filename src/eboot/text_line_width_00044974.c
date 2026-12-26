@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044974 end=0x00044ae4 symbol=FUN_00044974 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag ag5 draft, wip/text_layout_width_00044974.c) corrected by hand: the extra-width ternary replaces the nested if/else and the second read of the decoded character goes through a volatile access; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag ag5 draft, wip/text_layout_width_00044974.c) corrected by an AI agent: the extra-width ternary replaces the nested if/else and the second read of the decoded character goes through a volatile access; exact match verified; names and types await human review. */
 /* Measures the widest line of a string: per character, advance by the style's base width plus the glyph extra (fixed size, halved for some glyphs, or glyph width * scale). Matching idioms: `extra = F() ? fixed / 2.0f : fixed` as a ternary (an if/else threads the join away and drops the `b; nop`), and `tag_val = *(volatile unsigned short *)&tag` (retail reads the decoded character again after the newline test instead of reusing the compare's load). */
 
 struct TextStyle {

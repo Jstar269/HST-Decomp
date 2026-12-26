@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00187440 end=0x0018a3a4 symbol=FUN_00187440 lang=c++ data=0x002e0a20 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Dress-up page of the character select screen: builds the six chip layers (the two plates, the owned head parts, body
    parts and accessories, and the frame on top), loads the picture of every owned item, and lays all chips out in rows
    of four with the pitch that the layout file gives. */

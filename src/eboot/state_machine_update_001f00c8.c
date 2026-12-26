@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f00c8 end=0x001f02fc symbol=FUN_001f00c8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed object struct (slot array of 0x14-byte records, index table), if/else-if chain on the state field rewritten as a switch with cases written 0, 2, 3 (MWCC tests them in reverse), the duplicated activate sequence kept in both arms, and the `!= TAB_NONE` arm written first; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed object struct (slot array of 0x14-byte records, index table), if/else-if chain on the state field rewritten as a switch with cases written 0, 2, 3 (MWCC tests them in reverse), the duplicated activate sequence kept in both arms, and the `!= TAB_NONE` arm written first; readability pass; exact match verified; names and types await human review. */
 extern void FUN_001e09dc(void *, int);
 extern void FUN_001e2990(void *);
 extern void FUN_001e28e0(void *);

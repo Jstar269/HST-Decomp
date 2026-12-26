@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dc5f4 end=0x001dc6fc symbol=FUN_001dc5f4 lang=c++ */
 /* Clone of src/eboot/range_check_001cdf18.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (ds11 near-miss restructured: derived-to-base pointer compare, 16-aligned Vec4 buffers, && chain returning !ok); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (ds11 near-miss restructured: derived-to-base pointer compare, 16-aligned Vec4 buffers, && chain returning !ok); exact match verified; names and types await human review. */
 extern "C" {
 int FUN_001dc504(int h);
 int FUN_001dc704(void *self, int h);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cddb0 end=0x001cde28 symbol=FUN_001cddb0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Three identical views of the same object: each Kind() call reloads the vtable. */

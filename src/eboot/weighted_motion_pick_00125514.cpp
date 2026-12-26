@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00125514 end=0x00125750 symbol=FUN_00125514 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
 /* Picks a reaction motion for the scene by weighted chance; returns its index or -1. */
 enum { MOTION_COUNT = 224, MAX_PICKS = 32, ANY_SCENE = 16 };
 struct Motion {

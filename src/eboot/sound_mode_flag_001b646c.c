@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b646c end=0x001b64fc symbol=FUN_001b646c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: merged if/else-if into single || condition with bitwise OR, struct field access; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: merged if/else-if into single || condition with bitwise OR, struct field access; readability pass; exact match verified; names and types await human review. */
 #include "hst/state_obj.h"
 
 extern unsigned char DAT_003386b8;

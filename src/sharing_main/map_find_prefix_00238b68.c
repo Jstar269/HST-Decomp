@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00238b68 end=0x00238c14 symbol=FUN_00238b68 lang=c99 */
 /* Clone of src/eboot/map_find_prefix_002295f4.c (hstclone.py tag s10172123g5r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: structured do-while loop with post-decrement skip check; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: structured do-while loop with post-decrement skip check; exact match verified; names and types await human review. */
 
 extern char *FUN_00014d64(const char *haystack, const char *needle);
 extern void FUN_000652ac(void **it);

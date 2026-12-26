@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002180a8 end=0x002181a4 symbol=FUN_002180a8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/row_tables.h"
 
 extern RowTables *DAT_00341508;

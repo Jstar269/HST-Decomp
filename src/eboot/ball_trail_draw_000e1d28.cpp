@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e1d28 end=0x000e393c symbol=FUN_000e1d28 lang=c++ data=0x002d6b6c bss=0x00338b50 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the trail of the ball: a strip through the recorded points, newest first, turned to the camera, that ends at the
    configured length. The strip is drawn in two parts when it crosses the net, so that the far part gets its own depth. */
 #pragma inline_depth(8)

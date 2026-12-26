@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c1098 end=0x000c1e3c symbol=FUN_000c1098 lang=c++ data=0x0037be60 rodata=0x002d0248 helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c,__ct__16ChildEventRecordFv@0x000c1e3c-0x000c1e54 */
-/* Hand-written reconstruction: port of adhoc_event_drain_000bdb1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of adhoc_event_drain_000bdb1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Handles what the matching callback and the menus queued since the last frame: events seen as a child, events seen as the parent, and requests to change the state. Each queue is copied under the semaphore and emptied first. */
 #pragma exceptions off
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002946b0 end=0x00294840 symbol=FUN_002946b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Deleting destructor of the install scene: ends the worker thread, waits for the open file and closes it. */
 extern "C" {

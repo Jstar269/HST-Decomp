@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a0bc4 end=0x002a0c98 symbol=FUN_002a0bc4 lang=c++ */
 /* Clone of src/eboot/mode_switch_virtual_calls_0028f3fc.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Self {
     virtual void d0();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028c9f4 end=0x0028cc88 symbol=FUN_0028c9f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 96-byte element (twenty-four ints -> lw/sw loop, twelve per element); max_size 0x2aaaaaaa.
    The frame only comes out with a by-value empty `True` on each inlined helper (8-byte slot) plus a bare
    `Alloc();` opening it (the 4-byte slot that moves the Max() temporaries to retail's 0x38/0x34/0x30).

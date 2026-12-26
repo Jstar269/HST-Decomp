@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004b13c end=0x0004b1bc symbol=FUN_0004b13c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: nested null check on m0 in C++ (matching idiom); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: nested null check on m0 in C++ (matching idiom); exact match verified; names and types await human review. */
 
 extern "C" {
 void FUN_000006e8(void *, void *);

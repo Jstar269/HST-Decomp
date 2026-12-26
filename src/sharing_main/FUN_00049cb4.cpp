@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00049cb4 end=0x00049da8 symbol=FUN_00049cb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the product is computed in a local before the final multiply (a single expression swaps the mul operands) */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the product is computed in a local before the final multiply (a single expression swaps the mul operands) */
 extern "C" {
 extern void FUN_000495f8(...);
 extern const char DAT_00375fa4[], DAT_00375ff4[], DAT_00375fe0[];

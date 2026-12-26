@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b6c4 end=0x0001b73c symbol=FUN_0001b6c4 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct HashEntry_0001b6c4 {
     int key;
     void *val;

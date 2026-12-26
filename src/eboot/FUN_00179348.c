@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00179348 end=0x001793e8 symbol=FUN_00179348 lang=c99 rodata=0x002c1f90 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/list_host.h"
 

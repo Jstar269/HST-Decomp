@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b066c end=0x002b0704 symbol=FUN_002b066c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: added empty Tag temporary by value and float parameter for subobject configuration; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: added empty Tag temporary by value and float parameter for subobject configuration; readability pass; exact match verified; names and types await human review. */
 #define CHANNEL_COUNT 10
 
 struct Tag {};

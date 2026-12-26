@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e3cd8 end=0x000e42d8 symbol=FUN_000e3cd8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Particle emitter: moves the emission point in front of the camera, starts new particles at the configured interval and advances the three two-step timers and the approach of every live one. */
 
 #pragma inline_depth(8)

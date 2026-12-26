@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157d68 end=0x00157dbc symbol=FUN_00157d68 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* script_command.cpp (debug build): bounds-asserted access to the integer flag buffer (assert line 362). */
 #define BULK_OF(a) (sizeof(a) / sizeof((a)[0]))
 

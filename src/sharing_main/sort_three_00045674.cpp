@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00045674 end=0x00045790 symbol=FUN_00045674 lang=c++ */
 /* Clone of src/eboot/sort_three_00045574.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Entry {
   unsigned short key;
   unsigned short val;

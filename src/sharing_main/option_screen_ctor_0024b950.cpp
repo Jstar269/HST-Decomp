@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024b950 end=0x0024c0ec symbol=__ct__10C_0024b950Fv lang=c++ */
-/* Hand-written reconstruction: port of option_screen_ctor_0023b7b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of option_screen_ctor_0023b7b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern const char DAT_003b2b98[];       /* vtable */
 void *FUN_00000bcc(unsigned size);

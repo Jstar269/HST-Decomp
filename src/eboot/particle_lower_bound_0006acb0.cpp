@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006acb0 end=0x0006ae98 symbol=FUN_0006acb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Particle { unsigned key; char pad[164]; unsigned char order; };
 struct Node { Node *prev, *next; char gap[8]; Particle value; };
 struct ListIt {

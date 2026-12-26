@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001293b4 end=0x001299c0 symbol=FUN_001293b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Moves the avatar from the start point to *pos and slides it along the court walls: first wall, crease between two walls, then a stop in front of the third one. Returns 1 when a wall was hit. */
 #pragma inline_depth(8)
 

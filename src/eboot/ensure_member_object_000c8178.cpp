@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c8178 end=0x000c81c0 symbol=FUN_000c8178 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Sub;
 struct Owner {
     char pad[0x44];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00001314 end=0x000015ec symbol=FUN_00001314 lang=c++ rodata=0x002c8e8c */
-/* Hand-written reconstruction: port of exception_find_handler_00001314.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
+/* Reconstruction by an AI agent: port of exception_find_handler_00001314.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
 /* Exception runtime: steps a copy of the unwind state from action to action until a catch block takes the thrown type,
    and returns that action. An exception specification that does not allow the type is entered at once. */
 #include "hst/eh_runtime.h"

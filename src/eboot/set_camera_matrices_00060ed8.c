@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00060ed8 end=0x00060fb0 symbol=FUN_00060ed8 lang=c99 */
 /* Clone of src/sharing_main/set_camera_matrices_00061d5c.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed fields as float to emit lwc1/swc1 and typed fallback pointer to DAT_003313c4; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed fields as float to emit lwc1/swc1 and typed fallback pointer to DAT_003313c4; exact match verified; names and types await human review. */
 
 extern char *DAT_003313c4;
 extern float FUN_0000c000(float angle);

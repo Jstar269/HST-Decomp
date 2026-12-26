@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b2628 end=0x002b2d78 symbol=FUN_002b2628 lang=c++ */
-/* Hand-written reconstruction from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
 #include "hst/battle_cards.h"
 
 extern "C" {

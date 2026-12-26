@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c70fc end=0x001c715c symbol=FUN_001c70fc lang=c++ */
 /* Clone of src/eboot/remove_ascending_short_pairs_001b9410.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct ShortPair_001c70fc {
     short lo;
     short hi;

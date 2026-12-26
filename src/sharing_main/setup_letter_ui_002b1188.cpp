@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b1188 end=0x002b136c symbol=FUN_002b1188 lang=c++ */
 /* Clone of src/eboot/setup_letter_ui_002a1d7c.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names (from the model-part name strings l_key10..30, l_assign10..30, letter0, envelope0) and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names (from the model-part name strings l_key10..30, l_assign10..30, letter0, envelope0) and types await human review. */
 struct Widget {
     char pad0[0x60];
     float x;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00167c4c end=0x00167f00 symbol=FUN_00167c4c lang=c++ rodata=0x002d2134 */
 /* Clone of src/eboot/load_mes_state_0015b6a4.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: `if (flag != 0) { else-call } else { switch }` puts the else call first like retail, member-array delete loop indexed as self->arr[i] (self-based walker with displacement), delete on a virtual-destructor pointee for the null-check chain, rodata=0x2d2134 is the 12-entry jump table; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `if (flag != 0) { else-call } else { switch }` puts the else call first like retail, member-array delete loop indexed as self->arr[i] (self-based walker with displacement), delete on a virtual-destructor pointee for the null-check chain, rodata=0x2d2134 is the 12-entry jump table; names and types await human review. */
 struct VC {
     virtual ~VC();
 };

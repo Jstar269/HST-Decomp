@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066a84 end=0x00066bb0 symbol=FUN_00066a84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp (assert strings): look a row up by name in the name->row map (find 0x670b4 returns the iterator by value), assert the row/column bounds and return the cell's value through its slot-1 virtual. Shape notes: the iterator has a user default ctor and a memberwise copy ctor, and the inline find() returns a named copy; that pair gives retail's frame (iterator at sp+20, an unwritten slot at sp+24). Names provisional. */
 extern const char DAT_00377108[];   /* "assertion \"%s\" failed: file \"%s\", line %d\n" */
 extern const char DAT_00377134[];   /* "row < GetNumRow()" */

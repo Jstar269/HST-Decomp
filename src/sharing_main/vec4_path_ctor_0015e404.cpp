@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015e404 end=0x0015e54c symbol=FUN_0015e404 lang=c++ */
 /* Clone of src/eboot/vec4_path_ctor_001522b4.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed Obj/V4 structs, float reads (swc1) from the stream helper, (h >> 12) & 0xf field extract (ext), unsigned h for the sltiu range test with -1 as the then value, indexed loop over the point array; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed Obj/V4 structs, float reads (swc1) from the stream helper, (h >> 12) & 0xf field extract (ext), unsigned h for the sltiu range test with -1 as the then value, indexed loop over the point array; exact match verified; names and types await human review. */
 struct V4 { float x, y, z, w; };
 struct Obj {
   void *vptr;

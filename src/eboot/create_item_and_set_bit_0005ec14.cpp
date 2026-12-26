@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ec14 end=0x0005ed18 symbol=FUN_0005ec14 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Creates an item of 20 bytes (operator new + the out-of-line constructor FUN_0005d638) when the third
    argument is not zero, hands the item to FUN_0005ed18 and then sets the bit (index >> 5, index & 0x1f)
    of the bit set (`bits`) of the object.

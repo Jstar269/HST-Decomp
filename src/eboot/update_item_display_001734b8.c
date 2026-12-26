@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001734b8 end=0x0017358c symbol=FUN_001734b8 lang=c99 */
-/* Hand-written reconstruction from Ghidra pseudocode: branch order (count > 0 first); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from Ghidra pseudocode: branch order (count > 0 first); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Placement {

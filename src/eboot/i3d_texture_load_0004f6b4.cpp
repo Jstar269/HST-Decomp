@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f6b4 end=0x0004fb88 symbol=FUN_0004f6b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* i3d.cpp (per the Sharing twin's assert strings): get a texture by name. One that is loaded gets another reference;
    otherwise a TIM2 file, from memory or from <dir><name>.gim, goes into a free slot. Returns the slot, -1 when the
    file cannot be read. */

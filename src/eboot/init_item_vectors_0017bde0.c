@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017bde0 end=0x0017beb4 symbol=FUN_0017bde0 lang=c99 */
 /* Clone of src/sharing_main/init_item_vectors_001884d4.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #include "hst/types.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002374f4 end=0x002376c0 symbol=FUN_002374f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_append_n_00215c9c.cpp with the 560-byte element, growth bounds 0x270270/0x4e04e0 = max_size/3, 2*max_size/3 for max_size 0x750750, and out-of-line fill 0x237770 / move 0x2376c0 / buffer dtor 0x2387dc); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_append_n_00215c9c.cpp with the 560-byte element, growth bounds 0x270270/0x4e04e0 = max_size/3, 2*max_size/3 for max_size 0x750750, and out-of-line fill 0x237770 / move 0x2376c0 / buffer dtor 0x2387dc); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
 struct Flag { char v; Flag(char x) : v(x) {} };

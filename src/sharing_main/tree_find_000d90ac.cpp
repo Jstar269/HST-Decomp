@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d90ac end=0x000d912c symbol=FUN_000d90ac lang=c++ */
 /* Clone of src/eboot/tree_find_000d53bc.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Tree find(key): lower_bound from the root (tree+4 doubles as the end/header node), then the not-found test compares key against the node key (+12); the result iterator is stored through a0. */
 struct Node { Node *l; Node *r; int pad; char key[4]; };
 struct Tree { int pad0; Node *root; };

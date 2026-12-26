@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1d10 end=0x001b1e24 symbol=FUN_001b1d10 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag fm6 near miss, wip/select_target_001b1d10.cpp) corrected by hand: result computed in a local r and copied to the address-taken res before the r >= 0 test (matching idiom: the r/res split gives the single store in the bltz delay slot); range test written >= 0x1d && <= 0x74 (slti v0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm6 near miss, wip/select_target_001b1d10.cpp) corrected by an AI agent: result computed in a local r and copied to the address-taken res before the r >= 0 test (matching idiom: the r/res split gives the single store in the bltz delay slot); range test written >= 0x1d && <= 0x74 (slti v0); readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_lookup.h"
 
 extern "C" SlotDef DAT_002e5fe8[];

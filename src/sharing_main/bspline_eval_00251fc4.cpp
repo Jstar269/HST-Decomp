@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00251fc4 end=0x00252470 symbol=FUN_00251fc4 lang=c++ */
-/* Hand-written reconstruction: port of bspline_eval_00241dbc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bspline_eval_00241dbc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4 operator+(const Vec4 &o) const;

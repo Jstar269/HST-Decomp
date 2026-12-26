@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00253afc end=0x00253cd8 symbol=__ct__10C_00253afcFv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: constructor of a class with 16-byte Vec4 members whose ctor/copy ctor/operator=/4-float ctor are out-of-line (symbols __ct__4Vec4Fv, __ct__4Vec4Fffff, __ct__4Vec4FRC4Vec4, __as__4Vec4FRC4Vec4 = 0x57344, 0x6de18, 0x4c644, 0x54330); the 4-element zero loop is a do/while over unk60[i] (a for loop is unrolled). */
 struct Vec4 {
   float x, y, z, w;

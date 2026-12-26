@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002821a0 end=0x00282214 symbol=FUN_002821a0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag fm2 near miss) corrected by hand: the default case passes the switch value as a second (variadic) argument to the log stub FUN_002803d8, which Ghidra dropped; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm2 near miss) corrected by an AI agent: the default case passes the switch value as a second (variadic) argument to the log stub FUN_002803d8, which Ghidra dropped; readability pass; exact match verified; names and types await human review. */
 extern char DAT_002fe988;
 extern void FUN_002803d8(const char *, ...);
 

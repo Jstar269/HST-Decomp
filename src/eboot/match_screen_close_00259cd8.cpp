@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00259cd8 end=0x00259fbc symbol=FUN_00259cd8 lang=c++ */
 /* Clone of src/sharing_main/match_screen_close_0026a188.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/cleanup_and_reset_flags_00259cd8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/cleanup_and_reset_flags_00259cd8.cpp); exact match verified; names and types await human review. */
 /* Deactivate a versus screen: switch its models off, note which players still need a new match, then reset the view. */
 struct Model {
     virtual void s0();

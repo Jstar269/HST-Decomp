@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00263b28 end=0x00263d94 symbol=FUN_00263b28 lang=c++ */
 /* Clone of src/eboot/slot_text_by_mask_002536f0.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the loop keeps a separate widget counter `k` (retail walks a pointer bumped by 4 with the +16 displacement left in the access); the inlined bit test takes an unused by-value empty Tag, which only reserves the hidden never-written stack slot that makes retail's frame 48 bytes (any single hidden slot gives it); `none()` is `!any()` so the empty test is the materialised `(mask != 0) ^ 1`. */
 extern char DAT_002d10cc[];
 extern char DAT_002d10d0[];

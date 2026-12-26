@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d2ec end=0x0008d388 symbol=FUN_0008d2ec lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Tail of a larger Entry-like record (0xc8 and up), sibling layout of Entry in hst/entry_records.h. */

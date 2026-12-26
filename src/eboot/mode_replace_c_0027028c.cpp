@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027028c end=0x002704c0 symbol=FUN_0027028c lang=c++ data=0x002fe2d4 */
-/* Hand-written reconstruction from the disassembly (continued from lane fm8 near-miss wip/mode_replace_c_0027028c.cpp); exact match verified; matching idiom: `return;` ending the `cVar1 == 0` arm (puts MWCC's branch cleanup in retail's unthreaded mode) and `base + iVar2 + 0x14` addressing; names and types await human review. Data: its string literals (3 strings, 0x002fe2d4-0x002fe323) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (continued from lane fm8 near-miss wip/mode_replace_c_0027028c.cpp); exact match verified; matching idiom: `return;` ending the `cVar1 == 0` arm (puts MWCC's branch cleanup in retail's unthreaded mode) and `base + iVar2 + 0x14` addressing; names and types await human review. Data: its string literals (3 strings, 0x002fe2d4-0x002fe323) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/replace_screen.h"
 

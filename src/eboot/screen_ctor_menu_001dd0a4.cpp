@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dd0a4 end=0x001dd1c0 symbol=FUN_001dd0a4 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/menu_result_ctor_001dd0a4.cpp, restructured; MATCH-PENDING matching idiom: the loops count in longs, and the handle is read back through a const accessor (a direct read keeps the slot address in a register); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/menu_result_ctor_001dd0a4.cpp, restructured; MATCH-PENDING matching idiom: the loops count in longs, and the handle is read back through a const accessor (a direct read keeps the slot address in a register); exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

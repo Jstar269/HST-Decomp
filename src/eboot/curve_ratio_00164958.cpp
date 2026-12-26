@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164958 end=0x00164ac4 symbol=FUN_00164958 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 /* One row of the curve table. */
 struct CurveRow {

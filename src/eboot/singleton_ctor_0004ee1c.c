@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004ee1c end=0x0004ef98 symbol=FUN_0004ee1c lang=c99 data=0x002d0a74 */
 /* Clone of src/sharing_main/singleton_ctor_0004f670.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d0a74-0x002d0a8a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the singleton whose deleting dtor is src/sharing_main/deleting_dtor_0004f7ec.c: zero the
    3-word member at +0x1a0a8, stop with "already exist." when the instance flag is set, clear the tables, name
    the 576 entries ".%04d" (sprintf 0x143b0) and reset the state fields. Matching idioms: `int base = (int)self;`

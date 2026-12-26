@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00290b0c end=0x00290c94 symbol=FUN_00290b0c lang=c99 data=0x002ff720 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002ff720-0x002ff7a8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002ff720-0x002ff7a8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Receive loop: poll FUN_002b78a0 into a request message, handle the 0x800201b4 status (FUN_002b7ee0, retry after FUN_002b7958(PSMF_IDLE_DELAY)) and message types STOP and START; leaves when DAT_0034a80c is set or the closing flag is set. */
 #include "hst/psmf_player.h"
 

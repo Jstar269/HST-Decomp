@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ff3dc end=0x001ff4a0 symbol=FUN_001ff3dc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/record_bank.h"
 

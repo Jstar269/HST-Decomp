@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001cad0 end=0x0001cb88 symbol=FUN_0001cad0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/loader_obj.h"
 
 typedef char *va_list;

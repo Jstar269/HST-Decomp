@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00185e0c end=0x00185ea8 symbol=FUN_00185e0c lang=c99 */
 /* Clone of src/eboot/state_update_clear_cur_00179718.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the table symbol passed as &DAT_003eaad8 (addiu, not ori), the callee 0x1b1f7c takes the tested member as its dropped second argument, and the sign test is >= 0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the table symbol passed as &DAT_003eaad8 (addiu, not ori), the callee 0x1b1f7c takes the tested member as its dropped second argument, and the sign test is >= 0; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003eaad8;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c7e8c end=0x001c816c symbol=FUN_001c7e8c lang=c++ */
 /* Clone of src/sharing_main/map_reset_001d6320.cpp (hstclone.py tag r25d): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Leave a map: free its objects, characters and script buffers, and put every table back to its empty size. */
 #pragma inline_depth(8)
 struct Tag {};

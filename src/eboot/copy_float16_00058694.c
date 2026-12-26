@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00058694 end=0x0005871c symbol=FUN_00058694 lang=c99 */
 /* Clone of src/sharing_main/copy_float16_0005931c.c (hstclone.py tag s10170158a1r4e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies 16 floats (a 4x4 matrix) element by element (interleaved lwc1/swc1) and returns the destination. */
 struct Mat16 {
   float m[16];

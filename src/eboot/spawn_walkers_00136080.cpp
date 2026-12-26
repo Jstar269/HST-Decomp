@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00136080 end=0x00136a28 symbol=FUN_00136080 lang=c++ data=0x002db900 helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Puts one or two walkers of three kinds beside the court: the places are shuffled, a second walker gets a
    place on the other side of the net. Every walker gets a shadow. Then an area object and the props of the court are created. */
 #include "hst/court_walkers.h"

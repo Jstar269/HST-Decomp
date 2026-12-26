@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000931ec end=0x00093434 symbol=FUN_000931ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
 /* Places the six items of a character: mirrors the two accessories when asked, looks up where an accessory sits on
    the body, the head or the face, and hangs every item on the body. */
 #pragma inline_depth(8)

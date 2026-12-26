@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cdd14 end=0x001cdd68 symbol=FUN_001cdd14 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Object with a virtual Kind() query (slot 11); slots 1..10 are unused here. */

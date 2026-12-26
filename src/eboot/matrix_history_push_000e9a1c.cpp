@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e9a1c end=0x000e9b10 symbol=FUN_000e9a1c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" {
 typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Vec4;
 struct Matrix {

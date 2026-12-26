@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199754 end=0x001997dc symbol=FUN_00199754 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: Ghidra's if/else-if chain on the mode is a `switch (m)` (case 0..3 in source order; retail tests 3,2,1,0 in reverse order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: Ghidra's if/else-if chain on the mode is a `switch (m)` (case 0..3 in source order; retail tests 3,2,1,0 in reverse order); exact match verified; names and types await human review. */
 struct S_00199754 {
     char pad0[0x18];
     int mode;

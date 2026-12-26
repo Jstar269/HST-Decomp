@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108290 end=0x00108310 symbol=FUN_00108290 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: pointer-wrapper iterator with operator!= as !(a == b) and const begin()/end(), so the entry test is not folded to size*4 == 0. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: pointer-wrapper iterator with operator!= as !(a == b) and const begin()/end(), so the entry test is not folded to size*4 == 0. */
 extern "C" void FUN_00105224(char *, int);
 struct Item { char pad[84]; int f84; };
 struct Iter;

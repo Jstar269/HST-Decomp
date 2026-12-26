@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005eff8 end=0x0005f030 symbol=FUN_0005eff8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Bounds-checked element read: returns 0 for a negative index or an index past the count at +0xac,
    else the int at base(+0xa8)[index].

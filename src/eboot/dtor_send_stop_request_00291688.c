@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291688 end=0x002917ac symbol=FUN_00291688 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/player_service.h"
 
 #define SEND_RESULT_SPECIAL (-0x7ffdfe4d) /* result that gets its own log message */

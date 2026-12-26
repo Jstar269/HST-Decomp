@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c3a1c end=0x000c3f0c symbol=FUN_000c3a1c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Tests a hit against the two extra triangles of the court (another pair when the court's flag is clear), each from both sides, and marks a contact with attribute 26. */
 
 #define ATTRIBUTE_EXTRA 26

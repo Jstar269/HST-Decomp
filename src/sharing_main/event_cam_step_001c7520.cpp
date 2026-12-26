@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c7520 end=0x001c7828 symbol=FUN_001c7520 lang=c++ */
-/* Hand-written reconstruction: port of event_cam_step_001b9834.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of event_cam_step_001b9834.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/event_cam.h"
 
 extern EvCamHost *DAT_003ea8ec;

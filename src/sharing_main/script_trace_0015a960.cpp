@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015a960 end=0x0015aa7c symbol=FUN_0015a960 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac */
 /* Clone of src/eboot/script_trace_0014e958.cpp (hstclone.py tag a0db26h2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (near miss wip/script_trace_0015a960.cpp, completed with its same-file static helper FUN_00157280 defined in front of it and placed at its own retail address by helpers=; callee prototype (Obj*, float, Node*) and the kind read moved first); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss, completed with its same-file static helper FUN_00157280 defined in front of it and placed at its own retail address by helpers=; callee prototype (Obj*, float, Node*) and the kind read moved first); exact match verified; names and types await human review. */
 struct Thing { char pad[8]; int kind; };
 struct Node { char pad[0x18]; int depth; Thing *thing; };
 struct Obj {

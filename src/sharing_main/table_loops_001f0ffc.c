@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f0ffc end=0x001f12fc symbol=FUN_001f0ffc lang=c99 */
 /* Clone of src/eboot/table_loops_001e2da8.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned char DAT_003eaaf0;
 extern int DAT_002d8f18[];
 extern int DAT_002d8f50[];

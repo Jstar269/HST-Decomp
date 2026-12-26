@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c5928 end=0x000c5c78 symbol=FUN_000c5928 lang=c99 */
 /* Clone of src/eboot/FUN_000c2158.c (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_003b06f0;

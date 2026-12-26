@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ac28 end=0x0012ad54 symbol=FUN_0012ac28 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: the goto web is one || chain with the else arm first (c1 || c2 || c3 || !F(G)), the hidden global argument of 0xd75c restored, Vec4 members with a 4-float ctor and an inline operator- (args evaluated right to left, the loads batch like retail), field-by-field float copies; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: the goto web is one || chain with the else arm first (c1 || c2 || c3 || !F(G)), the hidden global argument of 0xd75c restored, Vec4 members with a 4-float ctor and an inline operator- (args evaluated right to left, the loads batch like retail), field-by-field float copies; readability pass; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

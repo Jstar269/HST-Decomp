@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f2cf0 end=0x000f2d40 symbol=FUN_000f2cf0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh128a) corrected by hand: changed both third helper arguments to an empty C++ tag; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh128a) corrected by an AI agent: changed both third helper arguments to an empty C++ tag; exact match verified; names and types await human review. */
 struct EmptyTag {};
 extern "C" void FUN_000f2d40(unsigned int, int, EmptyTag);
 extern "C" void FUN_000f3010(unsigned int, int, EmptyTag);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028cdb4 end=0x0028d104 symbol=FUN_0028cdb4 lang=c++ */
 /* Clone of src/eboot/step_state_0027bad0.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed C++ structs, the neg-position path as the else arm of `prev >= 0.0f`, repeated mode calls as written (the 4/1/2 tests are one || chain, bodies of the duplicated float-call arms spelled out twice), the 1.0f step in a non-const local (value-first add.s / shared $f3), table entries indexed `tab[o->f54].f34` (index-first); 0x477eff00 is 65279.0f; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed C++ structs, the neg-position path as the else arm of `prev >= 0.0f`, repeated mode calls as written (the 4/1/2 tests are one || chain, bodies of the duplicated float-call arms spelled out twice), the 1.0f step in a non-const local (value-first add.s / shared $f3), table entries indexed `tab[o->f54].f34` (index-first); 0x477eff00 is 65279.0f; exact match verified; names and types await human review. */
 struct Entry {
     char pad0[0x24];
     int f24;

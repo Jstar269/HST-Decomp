@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d160c end=0x001d18b8 symbol=FUN_001d160c lang=c++ */
 /* Clone of src/eboot/lobby_step_001c3280.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from wip/state_step_001d160c.c, lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from an earlier draft, lane dsn8); exact match verified; names and types await human review. */
 #include "hst/lobby_step.h"
 
 extern char DAT_002d10d4;

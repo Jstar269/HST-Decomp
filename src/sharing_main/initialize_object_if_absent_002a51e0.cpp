@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a51e0 end=0x002a5278 symbol=FUN_002a51e0 lang=c++ */
 /* Clone of src/eboot/initialize_object_if_absent_00293bd4.cpp (hstclone.py tag u5cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Csv {
   virtual ~Csv();
 };

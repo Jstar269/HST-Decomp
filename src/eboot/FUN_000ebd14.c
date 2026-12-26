@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ebd14 end=0x000ebdfc symbol=FUN_000ebd14 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag q4, float variant) corrected by hand: the int field and the 1.0f constants typed; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q4, float variant) corrected by an AI agent: the int field and the 1.0f constants typed; readability pass; exact match verified; names and types await human review. */
 extern float DAT_002bc410;
 extern float DAT_002bc414;
 extern float DAT_002bc418;

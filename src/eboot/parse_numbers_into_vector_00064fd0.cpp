@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064fd0 end=0x00065078 symbol=FUN_00064fd0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the lane om1 near miss wip/parse_numbers_into_vector_00064fd0.c); exact match verified; matching idioms: the inline push_back takes an unused by-value empty Tag (its never-written slot plus the grow call's Tag() temp put the cursor at sp+16) and the loop exit is `int done = (r != 0) ^ 1;`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the lane om1 near miss wip/parse_numbers_into_vector_00064fd0.c); exact match verified; matching idioms: the inline push_back takes an unused by-value empty Tag (its never-written slot plus the grow call's Tag() temp put the cursor at sp+16) and the loop exit is `int done = (r != 0) ^ 1;`; names and types await human review. */
 /* Splits a text row with FUN_00065078 and appends each converted field to an int vector. */
 struct Tag {};
 struct Vec;

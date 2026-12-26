@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d993c end=0x001d9a6c symbol=FUN_001d993c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies the 80-byte entries of the global list (DAT_003e48b4+0xc04) into a local vector (FUN_001dcb1c = range init), finds the entry with the given id, stores its +0x40 vector to *pos and *pos + the +0x30 vector to *out (inline operator+ over FUN_00022440, rotated return copy), destroys the copy (FUN_00152db8 = vector dtor) and returns 1, else 0. Matching idioms: the derived iterator tag is passed as a temporary rnd_tag() (lb a3,44(sp) from a never-written slot; a named tag local sits at 48); the entry is read through a reference local `const Elem &e = *it;` (a direct `it->id == id` gives bnel s2,v0 in either operand order); the vector dtor is called explicitly with flag 0 as retail does (a local with a real dtor passes -1; 0 is what a base subobject gets); free operator!= written !(a == b). */
 struct Vec4 {
     float x, y, z, w;

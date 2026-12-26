@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ed758 end=0x000ed810 symbol=FUN_000ed758 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v2) corrected by hand: typed struct with int words at 16,17,19,20 among floats (lw/sw instead of lwc1/swc1); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v2) corrected by an AI agent: typed struct with int words at 16,17,19,20 among floats (lw/sw instead of lwc1/swc1); exact match verified; names and types await human review. */
 typedef struct S {
   float f0;
   float f1;

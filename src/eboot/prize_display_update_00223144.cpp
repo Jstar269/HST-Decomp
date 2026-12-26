@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00223144 end=0x00223740 symbol=FUN_00223144 lang=c++ */
-/* Hand-written reconstruction from the disassembly (screen of prize_display_setup_00222bb8.cpp, shown test as in timer_threshold_check_00222b48.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (screen of prize_display_setup_00222bb8.cpp, shown test as in timer_threshold_check_00222b48.c); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/prize_display.h"
 

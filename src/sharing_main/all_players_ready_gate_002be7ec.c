@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002be7ec end=0x002be918 symbol=FUN_002be7ec lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/all_players_ready_gate_002aef68.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/all_players_ready_gate_002aef68.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/match_cfg.h"
 
 struct Row {

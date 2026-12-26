@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021ff70 end=0x00220e48 symbol=FUN_0021ff70 lang=c++ */
-/* Hand-written reconstruction: port of ai_shot_choose_00211270.cpp from the other module, addresses taken from the disassembly; exact match verified; matching idiom: place has five entries for the stack frame, four are used; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_shot_choose_00211270.cpp from the other module, addresses taken from the disassembly; exact match verified; matching idiom: place has five entries for the stack frame, four are used; names and types await human review. */
 #define FLT_MAX 3.40282347e+38f
 
 struct Vec4 {

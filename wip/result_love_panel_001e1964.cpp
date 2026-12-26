@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1964 end=0x001e1c40 symbol=FUN_001e1964 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (183/183 words, 42 differ, all saved-register naming; see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (183/183 words, 42 differ, all saved-register naming; see trailing comments); names and types await human review. */
 struct Entry { char pad[24]; short v; char pad2[0x120 - 26]; };
 struct Game { char pad[0x3cc]; int f3cc; int f3d0; };
 struct Tmp { int a, b; };

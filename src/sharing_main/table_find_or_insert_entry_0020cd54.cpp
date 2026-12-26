@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020cd54 end=0x0020cf88 symbol=table_find_or_insert_entry_0020cd54 lang=c++ */
 /* Clone of src/eboot/table_find_or_insert_entry_001fe584.cpp (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Find an existing entry by id or claim the first free slot, update fields, and shift the entry to index 0 unless noMove. */
 
 struct Vals {

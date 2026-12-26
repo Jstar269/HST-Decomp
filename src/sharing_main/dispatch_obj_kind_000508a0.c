@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000508a0 end=0x00050920 symbol=FUN_000508a0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: switch statement on obj->kind with inner result variable assigned to outer result; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: switch statement on obj->kind with inner result variable assigned to outer result; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct {

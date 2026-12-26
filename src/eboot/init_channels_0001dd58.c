@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001dd58 end=0x0001dfa0 symbol=FUN_0001dd58 lang=c99 */
 /* Clone of src/sharing_main/init_channels_0001d9a4.c (hstclone.py tag ag56e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct ChannelBits {
     signed char a:2;

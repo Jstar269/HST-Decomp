@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00200d94 end=0x00200df0 symbol=FUN_00200d94 */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 class Part {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00223740 end=0x002239ec symbol=FUN_00223740 lang=c++ */
 /* Clone of src/sharing_main/flip_board_draw_00232cb4.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/near_00223740.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/near_00223740.c); exact match verified; names and types await human review. */
 /* Draw a flip board: the panel turns by the cosine of its angle, its rows shrink with it, and the animated picture is
    drawn on the front side. */
 struct Panel {

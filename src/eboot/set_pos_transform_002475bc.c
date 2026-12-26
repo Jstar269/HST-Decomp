@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002475bc end=0x00247674 symbol=FUN_002475bc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-s256a/v2) corrected by hand: Vec4 struct value copy, explicit field assignments for subsequent float stores; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-s256a/v2) corrected by an AI agent: Vec4 struct value copy, explicit field assignments for subsequent float stores; readability pass; exact match verified; names and types await human review. */
 #include "hst/posed_obj.h"
 
 typedef struct {

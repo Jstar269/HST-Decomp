@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c6d4c end=0x002c6f80 symbol=FUN_002c6d4c lang=c++ data=0x003ac3dc */
 /* Clone of src/eboot/fill_entry_table_002b6fac.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003ac3dc-0x003ac41a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0. Matching idioms: the local C_002b6eb0 (vtable __vt__10C_002b6eb0 = 0x3b32c8) has an inline ctor that stores the vptr, memset()s the whole 8 bytes and sets two bytes to -1, and an inline virtual dtor that only restores the vptr; each loop has its own int index (i, j, k) with explicit walking pointers assigned in the guard shape of the pseudocode; the index is int against the unsigned size so the entry address stays i*8; the sort argument reads the size through an inline getter so it is reloaded after the loop. */
 extern "C" void *FUN_000114c0(void *, int, unsigned);
 extern "C" void FUN_002c6f80(...);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022cb40 end=0x0022cb7c symbol=FUN_0022cb40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: `(char *)0 +` seeds the offset sum so the a*384 term is added to the base first. */
 extern unsigned char *DAT_003415a8;
 

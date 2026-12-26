@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00219184 end=0x00219210 symbol=FUN_00219184 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/particle_sys.h"
 
 extern "C" {

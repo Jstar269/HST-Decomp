@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b77ec end=0x002b7e24 symbol=FUN_002b77ec lang=c++ */
-/* Hand-written reconstruction: port of pc_load_thread_run_002a805c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pc_load_thread_run_002a805c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pc_load_thread.h"
 
 extern "C" {

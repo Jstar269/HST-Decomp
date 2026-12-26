@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018a950 end=0x0018a960 symbol=FUN_0018a950 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/phase_screen.h"
 

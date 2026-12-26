@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a0738 end=0x000a14e0 symbol=FUN_000a0738 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Chooses the motion a player shows between two points, with the call that goes with it: after the match, after a set or a game, or by chance after the point; then puts them at a random place in the back half of their side, looking along the court. */
 #pragma inline_depth(8)
 

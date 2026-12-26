@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001160a0 end=0x0011619c symbol=FUN_001160a0 lang=c++ */
 /* Clone of src/sharing_main/vec_reserve_copy_00120fbc.cpp (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_copy_00215b34.cpp with a 16-byte float element); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_copy_00215b34.cpp with a 16-byte float element); exact match verified; names and types await human review. */
 struct Tag {};
 struct Elem { float x, y, z, w; };
 inline void *operator new(unsigned, void *p) { return p; }

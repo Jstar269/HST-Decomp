@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028dae4 end=0x0028dc10 symbol=FUN_0028dae4 lang=c99 */
 /* Clone of src/eboot/pick_weighted_entry_0027c774.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Picks a random slot among the table entries whose key equals the key of entry `sel` (each weighted 100), starting from the entry itself. Matching idiom: the result is a separate local `sel` initialised from the parameter (using the parameter itself shifts the entry offset into the callee-saved copy); `total += weights[n]` reads the just-stored weight back. */
 typedef struct Item {
     char pad0[0x30];

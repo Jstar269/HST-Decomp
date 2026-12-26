@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025d7c0 end=0x0025da10 symbol=FUN_0025d7c0 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/handle_code_0024d5b8.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/handle_code_0024d5b8.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Switch on a small code (a1) for the object at a0; always returns 0. Codes 0xe/0x16 set +0x208 = -1, force +0x3c to 1,
    copy the Vec4 at +0x210 to +0x230 and call FUN_00055be8; code 8 calls FUN_0025bc70 and bumps +0x240 (unless the global
    state at +0x3c is 7); code 0xc may set the flag byte at +0x268 (and DAT_003f3aa8) depending on the state word at +0x20c

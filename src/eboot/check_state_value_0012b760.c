@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b760 end=0x0012b7cc symbol=FUN_0012b760 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reordered the conditions and grouped the signed offset expression; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered the conditions and grouped the signed offset expression; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/avatar_obj.h"
 

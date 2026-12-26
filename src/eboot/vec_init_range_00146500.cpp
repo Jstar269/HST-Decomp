@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146500 end=0x001465ac symbol=FUN_00146500 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: range initialisation from a pointer range (forward-iterator overload, tag in a3,
    called from the copy-construct path of 0x146368). Reserve through 0x14a86c (empty tag by value), copy the
    block with 0x111c0, bump the size. The element count must be a byte difference divided by the element

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e9de0 end=0x001eaf5c symbol=FUN_001e9de0 lang=c++ */
 /* Clone of src/eboot/umpire_model_load_001dbc40.cpp (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; the eight model-type branches were generated from the call list (try/lane-work/gen1dbc40.py), strings named through DAT_ address externs; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; the eight model-type branches were generated from the call list (try/lane-work/gen1dbc40.py), strings named through DAT_ address externs; exact match verified; names and types await human review. */
 struct Skeleton;
 struct ModelData { char pad[8]; Skeleton *skel; };
 struct Model {

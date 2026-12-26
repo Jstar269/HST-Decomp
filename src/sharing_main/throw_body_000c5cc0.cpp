@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c5cc0 end=0x000c618c symbol=FUN_000c5cc0 lang=c++ */
-/* Hand-written reconstruction: port of throw_body_000c24f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of throw_body_000c24f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/body_obj.h"
 
 #define HALF_PI 1.5707964f

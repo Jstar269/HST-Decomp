@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005dc04 end=0x0005dd7c symbol=FUN_0005dc04 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: opt_strength_reduction off (the first loop recomputes index*4); the id loops keep an explicit byte-offset induction variable next to the counter, the offset initialised inside the non-empty guard; the two member-destructor calls each sit behind a doubled null test. */
 typedef struct {
   int a;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c733c end=0x002c73ec symbol=FUN_002c733c lang=c++ */
 /* Clone of src/eboot/vec_destroy_and_free_002b759c.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches, giving andi+seb with the seb in the call slot; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches, giving andi+seb with the seb in the call slot; names and types await human review. */
 struct Alloc {};
 struct Flag { unsigned char v; };
 struct Elem { virtual void destroy(int flag); int value; };

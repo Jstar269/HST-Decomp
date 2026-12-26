@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096c2c end=0x00096d1c symbol=FUN_00096c2c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restored switch case dispatch and short-circuit checks; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restored switch case dispatch and short-circuit checks; readability pass; exact match verified; names and types await human review. */
 #include "hst/player_record.h"
 
 extern int DAT_00338b44;

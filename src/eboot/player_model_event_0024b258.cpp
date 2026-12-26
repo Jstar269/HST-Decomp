@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024b258 end=0x0024b5a0 symbol=FUN_0024b258 lang=c++ */
 /* Clone of src/sharing_main/player_model_event_0025b460.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/event_retry_0024b258.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/event_retry_0024b258.c); exact match verified; names and types await human review. */
 /* Event handler of a player model: event 8 ends the queued motion, events 14 and 22 pick the next state from the
    queued motion and its level, event 24 resets the object. */
 struct Vec4 {

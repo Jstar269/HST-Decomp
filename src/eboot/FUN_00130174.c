@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00130174 end=0x00130274 symbol=FUN_00130174 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern char DAT_002db094[]; extern char DAT_002db0a4[]; extern char DAT_002db0b0[]; extern char DAT_002db0bc; extern char DAT_002db0c4[]; extern char DAT_002db0d4[]; extern char DAT_002db0dc[];
 extern int FUN_00014d64(const char *, const char *);

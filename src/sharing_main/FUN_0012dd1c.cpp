@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012dd1c end=0x0012e590 symbol=FUN_0012dd1c lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/FUN_00122b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_00122b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/actor_state.h"
 

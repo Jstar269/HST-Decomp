@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca92c end=0x001ca9c8 symbol=FUN_001ca92c lang=c++ */
 /* Clone of src/eboot/pct_001bcb44.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Third member of the pct_001bca0c family: ratio from the object's fields at +0x38/+0x3c, bounds in
    DAT_00391998/DAT_0039199c.  Same inlined clamp, same zeroed `y +=`/`x +=` accumulators. */
 extern float DAT_00391998;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023bb30 end=0x0023bb88 symbol=FUN_0023bb30 lang=c99 */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT sibling src/eboot/reg_bit0_set_0022c07c.c, same instruction shape: the register block pointer is DAT_003ea8e8); matching idiom: the load and the store spell the 0xd504 field differently (member vs flattened cast, see the trailing comment); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT sibling src/eboot/reg_bit0_set_0022c07c.c, same instruction shape: the register block pointer is DAT_003ea8e8); matching idiom: the load and the store spell the 0xd504 field differently (member vs flattened cast, see the trailing comment); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern unsigned char *DAT_003ea8e8;  /* address of the global system block */

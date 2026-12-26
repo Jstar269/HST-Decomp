@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00045af4 end=0x00045ffc symbol=FUN_00045af4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library string of 16-bit characters: put the characters [first, last) in place of n characters at pos. The new text
    goes into a larger block when it does not fit; a source range inside the part that moves is copied away first. */

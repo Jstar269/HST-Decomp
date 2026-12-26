@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee3e8 end=0x000ee44c symbol=FUN_000ee3e8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the six float constants as one float[6] local (retail frame, lw of the int-typed return); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the six float constants as one float[6] local (retail frame, lw of the int-typed return); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define TABLE_SIZE 6

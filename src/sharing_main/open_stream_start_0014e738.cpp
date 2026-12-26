@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014e738 end=0x0014e86c symbol=FUN_0014e738 lang=c++ data=0x00382e48 */
 /* Clone of src/eboot/open_stream_start_00142f90.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00382e48-0x00382e56) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ virtual call (slot 2) on the device with 6 arguments, flag ternary reversed (param_5 != 0 ? 3 : 1), float first argument 0.0f (f12) to FUN_0005fe20, float fields copied, typed structs; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ virtual call (slot 2) on the device with 6 arguments, flag ternary reversed (param_5 != 0 ? 3 : 1), float first argument 0.0f (f12) to FUN_0005fe20, float fields copied, typed structs; exact match verified; names and types await human review. */
 struct Dev {
   virtual void d0();
   virtual void d1();

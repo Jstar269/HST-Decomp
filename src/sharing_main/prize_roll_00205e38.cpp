@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00205e38 end=0x00206198 symbol=FUN_00205e38 lang=c++ */
-/* Hand-written reconstruction: port of prize_roll_001f780c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_roll_001f780c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Prize roll: fills the list of prizes that can be won, draws one by weight and hands it out when it is not owned yet. */
 struct Prize {
     bool used;                /* 0x00 */

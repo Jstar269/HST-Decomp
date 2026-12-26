@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00273a5c end=0x00274188 symbol=FUN_00273a5c lang=c++ */
-/* Hand-written reconstruction: port of room_menu_update_00262c14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of room_menu_update_00262c14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 enum { SEATS = 4, SEAT_OPEN = 3, HOLD_FRAMES = 15, FADE_LEAVE = 30, FADE_START = 60 };

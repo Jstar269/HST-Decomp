@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00246158 end=0x002464b8 symbol=FUN_00246158 lang=c++ data=0x0039db3c */
 /* Clone of src/eboot/load_ai_param_table_00235ff4.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0039db3c-0x0039db6d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/table_records_load_001607a4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/table_records_load_001607a4.cpp); exact match verified; names and types await human review. */
 /* Loads the table file at 0x39db3c (data/common/parameter/AI/Param_D...) through a local reader object (derived class of the FUN_00065884 base,
    two sub-objects built with FUN_0008d97c and torn down with FUN_0006778c, destructor storing the vptr), first clearing the vector through the
    out-of-line shrink 0x8b1a8, reserving rows-1 elements (0x237138) and appending one 72-byte record per row: an id, 14 floats and 9 bytes read by

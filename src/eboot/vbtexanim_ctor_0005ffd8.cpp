@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ffd8 end=0x00060138 symbol=FUN_0005ffd8 lang=c++ */
-/* Hand-written reconstruction: port of vbtexanim_ctor_00060dc8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of vbtexanim_ctor_00060dc8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Tag {};
 struct PtrVec;

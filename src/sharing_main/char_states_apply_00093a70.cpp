@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093a70 end=0x00093d10 symbol=FUN_00093a70 lang=c++ */
-/* Hand-written reconstruction: port of char_states_apply_00091dd8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of char_states_apply_00091dd8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/char_model.h"
 
 enum { STATE_KEEP = 0x7fff, CHANNELS = 2 };

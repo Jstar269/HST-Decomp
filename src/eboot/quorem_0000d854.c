@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000d854 end=0x0000da9c symbol=quorem lang=c99 cc=gcc171-O2 */
-/* Library source: newlib 1.15.0 libc_stdlib/dtoa.c function quorem, preprocessed (comments kept; __DYNAMIC_REENT__ defined) and trimmed to this function, built with the GCC profile in the header; si and zs are declared inside the two loops (adapted by hand); exact match verified; external names are newlib's, their addresses read from retail. */
+/* Library source: newlib 1.15.0 libc_stdlib/dtoa.c function quorem, preprocessed (comments kept; __DYNAMIC_REENT__ defined) and trimmed to this function, built with the GCC profile in the header; si and zs are declared inside the two loops (adapted by an AI agent); exact match verified; external names are newlib's, their addresses read from retail. */
 /****************************************************************
  *
  * The author of this software is David M. Gay.

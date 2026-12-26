@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050bec end=0x00050d8c symbol=FUN_00050bec lang=c++ */
 /* Clone of src/sharing_main/clear_channel_00051500.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: struct-typed vector clear (lane ag6 near miss), the post-loop count read through a cast to the same struct so it reloads like retail (matching idiom: identical-type cast), trailing empty by-value Tag for the frame; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: struct-typed vector clear (lane ag6 near miss), the post-loop count read through a cast to the same struct so it reloads like retail (matching idiom: identical-type cast), trailing empty by-value Tag for the frame; exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 

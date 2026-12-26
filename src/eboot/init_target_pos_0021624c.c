@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021624c end=0x002162dc symbol=FUN_0021624c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: typed float structs, field-by-field copy, early return on byte flag; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: typed float structs, field-by-field copy, early return on byte flag; readability pass; exact match verified; names and types await human review. */
 #include "hst/target_obj.h"
 
 extern float FUN_00169f08(void *a, void *b);

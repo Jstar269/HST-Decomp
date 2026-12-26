@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000944c8 end=0x00094690 symbol=FUN_000944c8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the 16-float matrix copy is two 8-trip loops (a single 16-trip loop is unrolled 8x and stays rolled); the else-arm clear of out->m is int stores (retail uses sw zero, not swc1); the matrix index mapping (0 -> -1) is an inline helper with an early-return "if (a != 0) return F(a,b); return -1;". Names provisional. */
 extern int FUN_0002fe80(int, int);
 

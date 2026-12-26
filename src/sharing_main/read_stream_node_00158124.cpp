@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00158124 end=0x00158268 symbol=FUN_00158124 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct with SubList::end() and SubList::insert(), and null-checked allocation before reading stream header; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct with SubList::end() and SubList::insert(), and null-checked allocation before reading stream header; exact match verified; names and types await human review. */
 struct Stream {
     virtual void *v0(char **);
 };

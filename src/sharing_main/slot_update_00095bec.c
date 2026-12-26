@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095bec end=0x00095cc8 symbol=FUN_00095bec lang=c99 */
 /* Clone of src/eboot/slot_update_00093cc8.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: local declaration order changed (uVar3, iVar2, piVar1) to fix the saved-register assignment; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: local declaration order changed (uVar3, iVar2, piVar1) to fix the saved-register assignment; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002ceaac;

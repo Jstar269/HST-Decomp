@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bdb1c end=0x000be79c symbol=FUN_000bdb1c lang=c++ data=0x002d5510 rodata=0x002c0020 helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8,__ct__16ChildEventRecordFv@0x000be79c-0x000be7b4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Handles what the matching callback and the menus queued since the last frame: events seen as a child, events seen as the parent, and requests to change the state. Each queue is copied under the semaphore and emptied first. */
 #pragma exceptions off
 

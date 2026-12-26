@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e850 end=0x0014e958 symbol=FUN_0014e850 lang=c99 helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (started from the lane-fm6 wip draft); the empty variadic log stub FUN_0014c610 is a static helper placed by helpers=; exact match verified; names and types await human review. Matching idiom: the trace-flag test is written twice (nested), as retail tests it twice. */
+/* Reconstruction by an AI agent from the disassembly (started from the lane-fm6 wip draft); the empty variadic log stub FUN_0014c610 is a static helper placed by helpers=; exact match verified; names and types await human review. Matching idiom: the trace-flag test is written twice (nested), as retail tests it twice. */
 typedef struct {
   char pad0[8];
   signed char r[8];

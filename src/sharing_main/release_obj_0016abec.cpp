@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016abec end=0x0016ac90 symbol=FUN_0016abec lang=c++ */
 /* Clone of src/eboot/release_obj_0015e660.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class Poly { public: virtual ~Poly(); };
 extern "C" {
 extern char DAT_003b2348;

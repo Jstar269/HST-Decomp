@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ba7fc end=0x002ba93c symbol=FUN_002ba7fc lang=c++ */
 /* Clone of src/eboot/split_by_flag_indices_002ab040.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: register loop counter k kept beside the address-taken push value idx (k = idx + 1; idx = k) so the counter lives in s2; clear loop via int n = size; shrink(n, Alloc()); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: register loop counter k kept beside the address-taken push value idx (k = idx + 1; idx = k) so the counter lives in s2; clear loop via int n = size; shrink(n, Alloc()); names and types await human review. */
 struct Tag {};
 struct Alloc {};
 struct IntVec;

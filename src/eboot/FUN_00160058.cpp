@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00160058 end=0x00160278 symbol=FUN_00160058 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: C++ Node hierarchy traversal, virtual GetTransform, animation track blending; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: C++ Node hierarchy traversal, virtual GetTransform, animation track blending; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

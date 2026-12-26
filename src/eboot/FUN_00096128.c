@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096128 end=0x00096178 symbol=FUN_00096128 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_00096128.c) corrected by hand: materialized the state test as an int and initialized the return local from it before the conditional call; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: materialized the state test as an int and initialized the return local from it before the conditional call; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Record whose halfword at 0xe carries two low flag bits. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00241d5c end=0x00242084 symbol=FUN_00241d5c lang=c++ */
 /* Clone of src/eboot/pick_target_by_direction_00231c5c.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idioms: plain else-if chain over the four 2-bit config fields ending in 'else return', float locals declared in retail register order (best score first, directions last), the activity gate materialised as 'int act = 0; if (cnt >= 2) act = 1;', and '>' spelled for the positive-direction tests; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: plain else-if chain over the four 2-bit config fields ending in 'else return', float locals declared in retail register order (best score first, directions last), the activity gate materialised as 'int act = 0; if (cnt >= 2) act = 1;', and '>' spelled for the positive-direction tests; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Cfg {

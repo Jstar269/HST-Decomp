@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e172c end=0x000e1798 symbol=FUN_000e172c lang=c++ */
-/* Hand-written reconstruction from the disassembly (release of an array member and a polymorphic member); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; release of an array member and a polymorphic member); exact match verified; names and types await human review. */
 
 struct E { E(); int x; };
 struct VD { virtual ~VD(); };

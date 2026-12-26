@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000de99c end=0x000deaf0 symbol=FUN_000de99c lang=c++ */
 /* Clone of src/eboot/tree_insert_string_000da9dc.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 struct Reent_000da040 { int pad[3]; void *err; };
 Reent_000da040 *FUN_0000fe3c(void);

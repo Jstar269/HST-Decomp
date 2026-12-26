@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009c864 end=0x0009c8ec symbol=FUN_0009c864 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container push_back with out-of-line helpers: compare size against *capacity_ptr() through a less<>
    functor temporary (its slot is the 32-byte frame); with room, construct at end() through the allocator
    reference and grow the size, otherwise take the slow insert path. Names provisional. */

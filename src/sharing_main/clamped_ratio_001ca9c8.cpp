@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca9c8 end=0x001caa6c symbol=FUN_001ca9c8 lang=c++ */
 /* Clone of src/eboot/clamped_ratio_001bcbe0.cpp (hstclone.py tag s10170158a4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* 100 * n / d clamped to [DAT_003919a0, DAT_003919a4], or 0.0f when d is 0. Matching idioms: the two sums are by-value parameters of a static inline helper that are modified and called with (0, 0) (a literal 0 + x folds away, a modified inline parameter keeps `move aN,zero; addu`), statement order n before d, and the nonzero arm first; the clamp is the const-reference Clamp of 0x113580. */
 struct Obj {
   char pad0[0x40];

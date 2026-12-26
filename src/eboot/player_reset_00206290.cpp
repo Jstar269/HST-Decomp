@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00206290 end=0x00206640 symbol=FUN_00206290 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #define SLOT_COUNT 6
 #define MODE_FALLBACK_SLOT 99  /* value passed to the setup helper when the first table entry is out of range */
 #define FIRST_ENTRY_LIMIT 15

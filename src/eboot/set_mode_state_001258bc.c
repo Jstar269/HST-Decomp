@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001258bc end=0x00125c4c symbol=FUN_001258bc lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: signed u8 tables and mode bounds were matched; shared table pointers and branch layout were reconstructed; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: signed u8 tables and mode bounds were matched; shared table pointers and branch layout were reconstructed; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/actor_state.h"
 

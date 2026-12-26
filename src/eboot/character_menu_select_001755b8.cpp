@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001755b8 end=0x00179150 symbol=FUN_001755b8 lang=c++ data=0x002e0614 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The buttons of the character select menu: the list of characters, the items of the chosen one, the start of the match
    and the pages of the outfit. Each button leads to the next state, which 0x00171714 carries out. */
 #include "hst/character_menu_parts.h"

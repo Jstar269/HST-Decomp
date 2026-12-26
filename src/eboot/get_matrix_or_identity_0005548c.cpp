@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005548c end=0x000555b4 symbol=FUN_0005548c lang=c++ */
-/* Hand-written reconstruction: port of get_matrix_or_identity_000958c8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of get_matrix_or_identity_000958c8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct Mat4_0005548c {
     float m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33;
     Mat4_0005548c() {}

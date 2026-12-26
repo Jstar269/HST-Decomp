@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00132344 end=0x0013244c symbol=FUN_00132344 lang=c99 helpers=FUN_00131f8c@0x00131f8c-0x00131fb8 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_00131f8c placed by helpers=; the first range forwards param_2 with -1/0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_00131f8c placed by helpers=; the first range forwards param_2 with -1/0); exact match verified; names and types await human review. */
 /* Ids below MOTION_PLAIN_END are kinds of their own (variant -1); each later range is one kind (6 to 10) whose
    variant is the id's offset inside the range. Out-of-range ids are reported through the log stub. */
 enum {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bde80 end=0x000bdf54 symbol=FUN_000bde80 lang=c99 */
-/* Hand-written reconstruction: port of FUN_000bab10.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_000bab10.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 
 extern const char DAT_0037b7e4[];

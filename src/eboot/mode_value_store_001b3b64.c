@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b3b64 end=0x001b3bac symbol=FUN_001b3b64 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: pointer arithmetic replaced by a struct view, branch order swapped (`param_2 >= 0` tested first) and the sum written `f7a4 * 2 + 0x98 + param_2`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: pointer arithmetic replaced by a struct view, branch order swapped (`param_2 >= 0` tested first) and the sum written `f7a4 * 2 + 0x98 + param_2`; exact match verified; names and types await human review. */
 typedef struct Obj_001b3b64 {
   char pad000[0x7a4];
   int f7a4;

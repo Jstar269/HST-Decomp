@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00173084 end=0x00173468 symbol=FUN_00173084 lang=c++ */
 /* Clone of src/eboot/curve_angles_00166ec0.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 struct Curve {
     char pad[20];
 };

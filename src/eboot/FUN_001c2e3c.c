@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2e3c end=0x001c2ea8 symbol=FUN_001c2e3c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: use the raw integer helper result and explicit early return; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: use the raw integer helper result and explicit early return; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/menu_state.h"
 extern u32 DAT_003415ac;

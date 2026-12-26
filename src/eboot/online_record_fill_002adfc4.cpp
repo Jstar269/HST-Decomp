@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002adfc4 end=0x002ae670 symbol=FUN_002adfc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (history data of history_set_comment, vs_history_data.cpp per the Sharing assert strings); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (history data of history_set_comment, vs_history_data.cpp per the Sharing assert strings); exact match verified; names and types await human review. */
 #include "hst/online_history.h"
 
 extern "C" {

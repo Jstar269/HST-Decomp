@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0ca4 end=0x002b0e58 symbol=FUN_002b0ca4 lang=c99 */
 /* Clone of src/eboot/setup_entry_002a1898.c (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct views and prototypes (the float-argument calls FUN_00058814/FUN_000587ac/FUN_00059ba8 and the float-returning clamp); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct views and prototypes (the float-argument calls FUN_00058814/FUN_000587ac/FUN_00059ba8 and the float-returning clamp); exact match verified; names and types await human review. */
 
 typedef struct Sub_002b0ca4 {
   char pad[0x78];

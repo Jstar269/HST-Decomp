@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00060dc8 end=0x00060f58 symbol=FUN_00060dc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* vbtexanim.cpp constructor body: vtable DAT_003b033c, cleared texture vector m_Texture (+0x28, pushed through the
    inline push_back whose slow path FUN_0005505c takes an empty tag), the textures of a NUL-terminated name list
    loaded through FUN_0004fdb4 with the DAT_003ba6ac flag cleared around each load, ASSERT(m_Texture.size()) (line

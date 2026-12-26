@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c5084 end=0x001c51c8 symbol=FUN_001c5084 lang=c99 rodata=0x002c63ec */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/phase_obj.h"
 
 typedef PhaseObj Obj;

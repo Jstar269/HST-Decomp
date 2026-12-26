@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ae974 end=0x001aecf4 symbol=FUN_001ae974 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x001ae974.c as a guide): typed Widget virtuals (slots 5/6), float arguments, the dimmed colour as an inline per-byte Half(); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x001ae974.c as a guide): typed Widget virtuals (slots 5/6), float arguments, the dimmed colour as an inline per-byte Half(); exact match verified; names and types await human review. */
 /* Matching idiom: the dimmed colour must be computed from the value READ BACK from the object (Half(page[0x246]) after the 0x80808080 store): the store-forwarded register value is not a compile-time constant, so MWCC keeps retail's ext/srl/sll/or byte chain instead of folding it to 0x80404040. */
 struct Widget {
   virtual void v0();

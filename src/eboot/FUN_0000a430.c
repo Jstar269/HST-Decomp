@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000a430 end=0x0000a550 symbol=FUN_0000a430 lang=c99 cc=gcc171x-O2 rodata=0x002ba3cc */
-/* Library source: newlib libm kf_cos.c function __kernel_cosf (fdlibm-derived; Sun Microsystems notice kept below), adapted by hand from the newlib source, newlib version not recorded; exact match verified; names and types await human review. The static const coefficients are macros here: the retail object holds only the literal pool, in first-use order, without the unreferenced static copies GCC 3.3 emits for static const declarations. */
+/* Library source: newlib libm kf_cos.c function __kernel_cosf (fdlibm-derived; Sun Microsystems notice kept below), adapted by an AI agent from the newlib source, newlib version not recorded; exact match verified; names and types await human review. The static const coefficients are macros here: the retail object holds only the literal pool, in first-use order, without the unreferenced static copies GCC 3.3 emits for static const declarations. */
 /* ====================================================
  * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
  *

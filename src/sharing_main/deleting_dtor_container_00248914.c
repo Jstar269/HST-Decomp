@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00248914 end=0x00248a0c symbol=FUN_00248914 lang=c99 */
 /* Clone of src/eboot/deleting_dtor_container_002387dc.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: unified element pointer in reverse destruction loop, typed buffer delete; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: unified element pointer in reverse destruction loop, typed buffer delete; exact match verified; names and types await human review. */
 
 extern void FUN_00000788(void *, void *, int, int);
 extern void FUN_00000a00(void *);

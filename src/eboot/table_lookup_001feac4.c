@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001feac4 end=0x001fec00 symbol=FUN_001feac4 lang=c99 data=0x002ef0a0 */
-/* Hand-written reconstruction from the disassembly; exact match verified (79/79 words).
+/* Reconstruction by an AI agent from the disassembly; exact match verified (79/79 words).
    Two-level lookup: kind 2/3 -> record 0xc, kind 1 -> record 7, anything else returns the
    default string; the shared body is a static inline helper inlined twice (retail has two
    copies, and only the kind-12 copy is shared by its two case labels, which is why the

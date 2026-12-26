@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029b720 end=0x0029b9cc symbol=FUN_0029b720 lang=c++ */
-/* Hand-written reconstruction from the disassembly: builds a 16-byte set of three models and one texture from sprintf'd paths (the model ctor FUN_00054130 and its deleting dtor FUN_000541d8, texture ctor FUN_000569a4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly: builds a 16-byte set of three models and one texture from sprintf'd paths (the model ctor FUN_00054130 and its deleting dtor FUN_000541d8, texture ctor FUN_000569a4); exact match verified; names and types await human review. */
 struct Model;
 struct Tex;
 extern "C" void *FUN_00000bcc(unsigned);

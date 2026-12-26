@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00203680 end=0x002038ec symbol=FUN_00203680 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Draws the icon of one mark of the map, tinted, when all of it is on the drawing area. */
 #define ICON_SIZE 42
 

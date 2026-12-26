@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a780 end=0x0028a8f4 symbol=FUN_0028a780 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: lookat orient matrix computation for the effect source's model holders; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: lookat orient matrix computation for the effect source's model holders; exact match verified; names and types await human review. */
 
 #include "hst/effect_source.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f655c end=0x000f6758 symbol=FUN_000f655c lang=c++ */
-/* Hand-written reconstruction: port of icon_pane_frames_000f0e94.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of icon_pane_frames_000f0e94.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/icon_pane_frames_000f0e94.cpp. */
 #include "hst/hud_icon_pane.h"
 #include "hst/match_cfg.h"
 

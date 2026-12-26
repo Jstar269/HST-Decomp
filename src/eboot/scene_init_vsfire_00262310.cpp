@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00262310 end=0x00262468 symbol=FUN_00262310 lang=c++ data=0x002fde14 */
 /* Clone of src/sharing_main/scene_init_vsfire_00273138.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002fde14-0x002fde20) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor-style init of a scene object: base init 0x268090 (gets the second argument unchanged), vtable
    0x309a04, menu index 13, four menu items laid out around the current entry, "bg"/"vsfire0" lookup, then
    virtual slot 7. The two entry loads are written x then y (retail loads y first, x in the jal slot). */

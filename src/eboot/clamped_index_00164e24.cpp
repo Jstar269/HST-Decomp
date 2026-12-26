@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164e24 end=0x00164ec4 symbol=FUN_00164e24 lang=c++ */
 /* Clone of src/eboot/clamped_index_00164c60.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Map the normalised position from 0x1646a0 (inverted, 1 - t) onto an index of the table behind 0x341510
    (count at +4) and clamp it to [global minimum 0x2e03b8, count - 2]. The clamp must take lo/hi by const
    reference (inline): that gives retail's second, separate load of the minimum for the return value.

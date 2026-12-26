@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025db40 end=0x0025dc80 symbol=FUN_0025db40 lang=c99 data=0x003a480c */
 /* Clone of src/eboot/parabola_curve_0024d908.c (hstclone.py tag fm2od3): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003a480c-0x003a481a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py) corrected by hand: calls are `pow(double,double)` (0xc07c is newlib pow), the float sum `(i+1)+NeedX` is computed in single precision before the double conversion, and the destination walker is the same base pointer in the i==0 branch via `param_1 + i*4 + 0x30`; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py) corrected by an AI agent: calls are `pow(double,double)` (0xc07c is newlib pow), the float sum `(i+1)+NeedX` is computed in single precision before the double conversion, and the destination walker is the same base pointer in the i==0 branch via `param_1 + i*4 + 0x30`; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

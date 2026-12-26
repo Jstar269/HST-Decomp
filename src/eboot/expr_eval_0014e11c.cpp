@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e11c end=0x0014e49c symbol=FUN_0014e11c lang=c++ helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* The conditional command of the talk scripts: works out its expression, operator by operator in the order of their
    priority, and pushes on the block stack whether the following block runs, is left out, or lies in a block that is
    left out itself. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d9a6c end=0x001d9bf4 symbol=FUN_001d9a6c lang=c++ */
 /* Clone of src/eboot/collect_item_positions_001cb464.cpp: addresses substituted; exact match verified; MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane p1, Claude Sonnet 5.6); MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); exact match verified; names and types await human review. */
 
 /* Empty objects the container library passes by value: allocator and category tags. */
 struct Alloc {};

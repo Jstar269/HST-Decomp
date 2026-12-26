@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5f20 end=0x001c63e4 symbol=FUN_001c5f20 lang=c++ */
-/* Hand-written reconstruction: port of jukebox_next_song_001b8260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of jukebox_next_song_001b8260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Picks the next song: songs not heard for ten picks are open again, the closed ones are removed, the rest is sorted
    by how often it was played and shuffled, and the first one is started. */
 struct Song {

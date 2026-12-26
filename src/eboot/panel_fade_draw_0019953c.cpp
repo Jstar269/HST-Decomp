@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019953c end=0x00199754 symbol=FUN_0019953c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lanes near-a, big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the FADE_HIDDEN test below the size choice has no effect and leaves no code; it only keeps the constant alive, as retail's registers show. */
+/* Reconstruction by an AI agent from the disassembly (lanes near-a, big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the FADE_HIDDEN test below the size choice has no effect and leaves no code; it only keeps the constant alive, as retail's registers show. */
 /* Origin unknown: the original must use the hidden state a second time in a way that leaves no code, such as a check that was compiled out. */
 
 /* Color as four bytes, passed by value in one register. */

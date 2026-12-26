@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b1558 end=0x000b3d2c symbol=FUN_000b1558 lang=c++ rodata=0x002cff58 data=0x0037ae84 */
-/* Hand-written reconstruction: port of player_hit_000ae774.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_hit_000ae774.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Hits the ball: works out speed, lift and curve of a shot from the stats of the player, the button, the timing, the height
    and the way the ball came, starts the ball with them and sends the shot to the other consoles. */
 #pragma inline_depth(8)

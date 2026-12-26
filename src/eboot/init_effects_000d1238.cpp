@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d1238 end=0x000d13e4 symbol=FUN_000d1238 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The vector-grow helper takes its third argument as a by-value TAG STRUCT (`struct Tag { char c; }`,
    called as `Tag()`), not a char or an int: that is what gives retail's `move v0,zero` + `seb a2,v0`
    in the branch delay slot and the 16-byte-larger frame; every char/bool spelling folds to

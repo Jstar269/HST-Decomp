@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000935b4 end=0x00093734 symbol=FUN_000935b4 lang=c99 */
 /* Clone of src/eboot/obj_take_0009191c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: plain-C struct with Vec4/Vec3/Vec2 members assigned whole (batched lwc1/swc1) and signed char at +0x74, float resets; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: plain-C struct with Vec4/Vec3/Vec2 members assigned whole (batched lwc1/swc1) and signed char at +0x74, float resets; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float x, y; } Vec2;

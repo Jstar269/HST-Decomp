@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cb5dc end=0x000cdb04 symbol=FUN_000cb5dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Starts the ground effects of one player for the current frame of the motion: every motion has a list of frames, and
    for each motion the bones are fixed here at which an effect appears. */
 #pragma exceptions off

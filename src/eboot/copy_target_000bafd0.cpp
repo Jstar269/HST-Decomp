@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bafd0 end=0x000bb034 symbol=FUN_000bafd0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the callee FUN_002b7dc8 takes four arguments and the incoming a2/a3 are forwarded untouched (Ghidra shows two),
    which keeps a2/a3 live so the six-byte memberwise copy loop takes t0/t1. */
 struct Target { unsigned char id[6]; Target() {} };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e5b9c end=0x000e6d4c symbol=FUN_000e5b9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a ribbon: resets its samples, sets up the texture and fills both vertex buffers of a quad for each
    sample. */
 #pragma inline_depth(8)

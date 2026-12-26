@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb468 end=0x000bb61c symbol=FUN_000bb468 lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/add_peer_entry_000bb468.cpp, completed with its same-file static helper FUN_000ba3ac defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss wip/add_peer_entry_000bb468.cpp, completed with its same-file static helper FUN_000ba3ac defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 struct Tag {};
 struct Name6 {
   char c[6];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca418 end=0x001ca530 symbol=FUN_001ca418 lang=c99 */
 /* Clone of src/eboot/score_level_001bc630.c (hstclone.py tag c22rt2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Score bucket 0..10: round(100*score) selects 1100/1000/900/800 bands 0..3; below 800 a raw
    `score >= 700.0f` shortcut returns 4, then 600/500/400/300/200/100 bands 5..9 and the default 10.
    The `float f = RoundI(...); int v = (int)f;` round-trip is source-real: it is what makes the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00234158 end=0x002345bc symbol=FUN_00234158 lang=c++ helpers=FUN_0023412c__Fe@0x0023412c-0x00234158 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/sequence_list.h"
 
 /* The empty log call of retail; the compiler sees here that it leaves the registers alone. */

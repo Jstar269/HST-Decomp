@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00126524 end=0x00126558 symbol=__ct__10C_00126524Fv */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 class C_00126524 {
 public:
     virtual void key_00126524();

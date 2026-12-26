@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019d02c end=0x0019d1a4 symbol=FUN_0019d02c lang=c++ */
-/* Hand-written reconstruction: port of dtor_001aa568.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dtor_001aa568.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Base {
     const void *vtable;

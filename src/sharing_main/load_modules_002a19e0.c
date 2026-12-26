@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a19e0 end=0x002a1b24 symbol=FUN_002a19e0 lang=c99 data=0x003a8380 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x003a8380-0x003a83ee) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x003a8380-0x003a83ee) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Sharing twin of src/eboot/load_modules_00290288.c (EBOOT 0x290288), the same source with the addresses substituted:
    early return for the already-loaded flag, shared fail label placed after the success return, declaration order
    i, name, id, names, handles for the saved registers. Loads and starts the two PSMF player modules. */

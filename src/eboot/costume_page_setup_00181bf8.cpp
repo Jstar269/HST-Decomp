@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00181bf8 end=0x001821b0 symbol=FUN_00181bf8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets up the costume page of the select screen for character `id`: rebuilds the costume and the face lists without
    the character's own ones, places the three rows in the page and looks which of them have choices. */
 enum {

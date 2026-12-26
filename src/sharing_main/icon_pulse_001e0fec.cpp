@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e0fec end=0x001e1368 symbol=FUN_001e0fec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Per-frame update of the pulsing icon: fades it in, eases and pulses its scale, centres it on the anchor sprite and hides it by state. */
 struct Rect {
     short x0;

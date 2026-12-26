@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a16b0 end=0x002a19e0 symbol=FUN_002a16b0 lang=c99 helpers=FUN_002a130c@0x002a130c-0x002a1338 */
-/* Hand-written reconstruction: port of dev_shutdown_0028ff38.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dev_shutdown_0028ff38.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Dev {
     char pad0[0x28];

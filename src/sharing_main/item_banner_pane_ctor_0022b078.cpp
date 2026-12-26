@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022b078 end=0x0022b3bc symbol=FUN_0022b078 lang=c++ */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, after an exact draft cloned from src/eboot/lobby_pane_ctor_0021bb04.cpp, rewritten with typed lists; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, after an exact draft cloned from src/eboot/lobby_pane_ctor_0021bb04.cpp, rewritten with typed lists; exact match verified; names and types await human review. */
 
 /* A colour or vector of four floats. */
 struct Vec4 {

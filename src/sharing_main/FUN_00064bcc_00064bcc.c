@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00064bcc end=0x00064c8c symbol=FUN_00064bcc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: restored the object and float parameter positions from the EABI register evidence; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the object and float parameter positions from the EABI register evidence; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00051d40();

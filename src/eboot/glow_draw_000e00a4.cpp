@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e00a4 end=0x000e1584 symbol=FUN_000e00a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws a glow: a quad turned to the camera in the glow's colour; a strong one first gets a brighter quad that grows and
    fades with its age. */
 #pragma inline_depth(8)

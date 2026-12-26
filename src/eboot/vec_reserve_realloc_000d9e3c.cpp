@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9e3c end=0x000d9f40 symbol=FUN_000d9e3c lang=c++ */
 /* Clone of src/sharing_main/vec_reserve_realloc_000dddfc.cpp (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector reallocation for a 6-byte element type (three shorts), same recipe as vec_reserve_realloc_0005e90c.cpp: local buffer object with zeroing ctor and inline dtor (shrink + null-checked delete), copy-construct the old elements with a user memberwise copy ctor (lh/sh pairs), swap data/size/capacity; increment list `++first, ++buf.size, ++dst`. Names provisional. */
 struct Alloc {};
 inline void *operator new(unsigned, void *p) { return p; }

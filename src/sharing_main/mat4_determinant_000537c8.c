@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000537c8 end=0x000538d8 symbol=FUN_000537c8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Determinant of a 4x4 float matrix by Laplace expansion into the six 2x2 minors of rows 0-1 times the complementary minors of rows 2-3; the sum keeps the retail association A + ((B + (C + (D - E))) - F) (Ghidra printed it without those parentheses). */
 typedef struct Mat4 {
   float m[4][4];

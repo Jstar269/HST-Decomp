@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f6e68 end=0x001f7c00 symbol=FUN_001f6e68 lang=c++ */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from wip/name_panel_setup_001e8bc4.cpp (lane big); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference bound to the returned level. */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from an earlier draft (lane big); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference bound to the returned level. */
 
 enum { SCORE_SIDES = 2, NAME_COUNT = 4, NAME_SETS = 6 };
 

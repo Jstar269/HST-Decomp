@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b45c end=0x0016b4c0 symbol=FUN_0016b45c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Bounds-checked pointer into a record table: 15 rows of 56 bytes, 4 records of 12 bytes each inside a row,
    records start at +0xd0 of DAT_00341ccc. Out-of-range either index returns 0. Matching idiom: the four tests
    are nested ifs with ONE shared trailing `return 0` (early returns, a result variable and an && chain all give

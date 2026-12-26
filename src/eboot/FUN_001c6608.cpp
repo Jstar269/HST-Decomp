@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6608 end=0x001c67e8 symbol=FUN_001c6608 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane wip, then the dropped call arguments FUN_001c6354(self) and FUN_002917ac(DAT_0034a81c) restored; matching idiom: the doubled p+0x61 test); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane wip, then the dropped call arguments FUN_001c6354(self) and FUN_002917ac(DAT_0034a81c) restored; matching idiom: the doubled p+0x61 test); exact match verified; names and types await human review. */
 
 struct Disp_1c6608 {
     virtual void v0();

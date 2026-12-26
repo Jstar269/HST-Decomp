@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ec120 end=0x000ec194 symbol=FUN_000ec120 lang=c99 */
 /* Clone of src/eboot/tween_tick_000e7124.c (hstclone.py tag ds1018ar4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Tween {
     char pad[0x2f8];
     float f2f8;

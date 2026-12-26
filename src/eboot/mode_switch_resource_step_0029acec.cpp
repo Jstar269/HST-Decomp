@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029acec end=0x0029ade8 symbol=FUN_0029acec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/net_adhoc.h"
 
 struct Res;

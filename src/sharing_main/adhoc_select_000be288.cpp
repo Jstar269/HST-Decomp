@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000be288 end=0x000be418 symbol=FUN_000be288 lang=c++ */
-/* Hand-written reconstruction: port of adhoc_select_000bae98.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of adhoc_select_000bae98.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/adhoc_address.h"
 extern "C" const char DAT_0037b7e4[];

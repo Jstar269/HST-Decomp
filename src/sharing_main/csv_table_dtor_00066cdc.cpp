@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066cdc end=0x00066dc0 symbol=__dt__17CsvTable_00066cdcFv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Destructor of the CSV table reader that npc_voice_load_000b6f54.cpp and load_ai_param_table_00246158.cpp
    build on the stack (vtable DAT_003b0388, base vtable DAT_003b0398): MWCC deleting-destructor form (this +
    short flag, delete when flag > 0). Two tree-backed members (+0x10, +0x20, out-of-line tree dtor 0x6778c) are

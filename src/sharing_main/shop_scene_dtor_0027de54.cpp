@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027de54 end=0x0027e264 symbol=FUN_0027de54 lang=c++ */
-/* Hand-written reconstruction: port of shop_scene_dtor_0026ce14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shop_scene_dtor_0026ce14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/shop_scene_dtor_0026ce14.cpp. */
 #pragma inline_depth(8)
 struct Item { virtual ~Item(); };
 struct Node { Node *prev; Node *next; };

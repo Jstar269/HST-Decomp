@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001da430 end=0x001da640 symbol=FUN_001da430 lang=c++ */
 /* Clone of src/eboot/attach_slot_001cbccc.cpp (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The table lookup is one inline helper used by both branches (retail's per-branch return joins), and the slot pointer is read once after the if/else. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The table lookup is one inline helper used by both branches (retail's per-branch return joins), and the slot pointer is read once after the if/else. */
 #include "hst/types.h"
 
 extern "C" {

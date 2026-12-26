@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021bb04 end=0x0021be48 symbol=FUN_0021bb04 lang=c++ */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly: the form of src/sharing_main/item_banner_pane_ctor_0022b078.cpp for this module; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly: the form of src/sharing_main/item_banner_pane_ctor_0022b078.cpp for this module; exact match verified; names and types await human review. */
 
 /* A colour or vector of four floats. */
 struct Vec4 {

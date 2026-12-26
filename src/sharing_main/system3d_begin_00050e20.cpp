@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00050e20 end=0x000510c4 symbol=FUN_00050e20 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Start the 3D system for a frame: report a pending graphics error, reset the camera matrices and create the render
    stage. */
 struct Vec4 {

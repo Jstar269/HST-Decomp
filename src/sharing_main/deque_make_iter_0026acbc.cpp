@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026acbc end=0x0026ad70 symbol=FUN_0026acbc lang=c++ */
 /* Clone of src/eboot/deque_make_iter_00191840.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per 512-byte block; block pointers in a circular cdeque map):
    iterator for position pos. The map iterator is begin() + block index through the cdeque iterator's
    operator+ (out-of-line instance 0x190e5c); the start offset must be added inside the argument,

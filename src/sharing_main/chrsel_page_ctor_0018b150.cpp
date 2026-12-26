@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018b150 end=0x0018c540 symbol=__ct__10ChrSelPageFv lang=c++ data=0x00387e68 */
-/* Hand-written reconstruction: port of chrsel_page_ctor_0017ea5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chrsel_page_ctor_0017ea5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the character select page: clears its slots, finds the scene it belongs to and creates the four small
    pictures ("PreR") that show the player's own characters. */
 #define HST_SHARING_MAIN

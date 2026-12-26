@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151e94 end=0x00151f3c symbol=FUN_00151e94 lang=c++ */
 /* Clone of src/eboot/vec_assign_range_001465ac.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: assign(first, last) from a pointer range (3-arg variant of 0x179fb0 with out-of-line grow 0x14a6d8 and reserve 0x14a7bc); the empty tag temporary of the inline copy gives the extra 16 bytes of frame. Names provisional. */
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned n);
 struct Tag_00151e94 {};

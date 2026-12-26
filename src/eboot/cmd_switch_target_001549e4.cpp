@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001549e4 end=0x00154b44 symbol=FUN_001549e4 lang=c++ */
-/* Hand-written reconstruction: port of cmd_switch_target_00160d9c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cmd_switch_target_00160d9c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct LobbySwitchTargetCmd {

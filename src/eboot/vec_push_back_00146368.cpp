@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146368 end=0x001463f8 symbol=FUN_00146368 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style vector of 12-byte vectors (of 4-byte elements): push_back(const value_type &x). With spare
    capacity, construct a copy in place through an allocator temporary (placement new: null-checked) whose
    inlined copy constructor zeroes the three fields and calls range init vec_init_range_00146500 with a

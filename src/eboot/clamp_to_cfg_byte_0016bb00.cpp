@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016bb00 end=0x0016bb5c symbol=FUN_0016bb00 lang=c++ */
 /* Clone of src/sharing_main/clamp_to_cfg_byte_00177cc4.cpp (hstclone.py tag s10170158a4r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cfg { char pad[0x43]; unsigned char f43; };
 extern "C" {
 extern int DAT_002e04b0;

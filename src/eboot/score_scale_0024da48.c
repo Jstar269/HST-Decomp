@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024da48 end=0x0024dd40 symbol=FUN_0024da48 lang=c99 rodata=0x002ca5d0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_002fbe08[], DAT_002fbe14[], DAT_002fbe1c[], DAT_002fbe28[], DAT_002fbe30[], DAT_002fbe3c[];
 extern char DAT_002fbe44[], DAT_002fbe50[], DAT_002fbe5c[], DAT_002fbe68[], DAT_002fbe70[], DAT_002fbe78[];
 extern char DAT_002fbe80[], DAT_002fbe88[], DAT_002fbe90[], DAT_002fbe9c[], DAT_002fbea8[], DAT_002fbeb0[];

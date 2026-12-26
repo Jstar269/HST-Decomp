@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000605c0 end=0x00060638 symbol=FUN_000605c0 lang=c99 data=0x00376dec */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: reuse the scaled size for the unsigned boundary and preserve the selected-local branch order; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00376dec-0x00376e03) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: reuse the scaled size for the unsigned boundary and preserve the selected-local branch order; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00376dec-0x00376e03) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 extern int FUN_0000d530(void);
 extern u8 *FUN_0000fe3c(void);

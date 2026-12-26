@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006c10c end=0x0006c1b4 symbol=FUN_0006c10c lang=c99 */
 /* Clone of src/eboot/init_item_table_0006ab24.c (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 typedef struct Item_0006c10c {
     unsigned char unk0[432];
 } Item_0006c10c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00119040 end=0x0011931c symbol=FUN_00119040 lang=c++ data=0x002d9c2c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002d9c2c-0x002d9c5c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002d9c2c-0x002d9c5c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/banner_screen.h"
 
 struct Banner {

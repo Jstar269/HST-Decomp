@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001766cc end=0x0017677c symbol=FUN_001766cc lang=c++ */
 /* Clone of src/eboot/player_curve_offset_0016a508.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Adds a scaled (curve - 1) term to x: curve value from 0x195a18 for the given player's object at +0x154,
    or, with no player, for the current player (index from 0x3e1e04 when the 0x3e19f8 flag is set, else 0).
    Names provisional. */

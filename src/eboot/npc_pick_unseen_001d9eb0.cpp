@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d9eb0 end=0x001da0a8 symbol=FUN_001d9eb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define MAX_NPCS 20
 #define COLLECT_MATCHING 1

@@ -29,12 +29,20 @@ the definition from the start, and the scope never shrinks.
    code only, the `gcc404x` profile adopted by the owner on 2026-11-09, lbp-psp-decomp's GCC 4.0.4 build with the same
    kind of measured Allegrex changes including ins-from-zero, which the gate refuses outside the listed SDK units; under
    the same gate rule `gcc404d`, the later build of that compiler, and `gcc333x`, this repository's GCC 3.3.3 build
-   with a measured Allegrex patch, owner decision 2026-12-25)
+   with a measured Allegrex patch, owner decision 2026-12-25; and, only for CodeWarrior's C++ runtime at 0x6e8-0x3000
+   of both game modules, which came to the game as a compiled library, the older build 205 of `mwccpsp` from the same kit
+   (`mwcc205`, owner decision 2026-12-25), which the gate refuses everywhere else)
    and recorded per-file settings, or from
    hand-written assembly only where the original was assembly. Never: retail bytes included as binary, machine code
    pasted into a source (`asm` statements that emit instructions, `.word`/`.byte` emission), object or byte patching,
    post-link fix-ups, changes to the verifier, skipped comparisons, or experimental flags (`extra=`).
-   One exception (owner decision 2026-10-27, the rule lbp-psp-decomp also adopted): inline VFPU assembly where the
+   Assembly is allowed in two cases. The first (owner decision 2026-12-25) is five functions, the same in both game
+   modules, that were assembly in the original: `memcpy` and `strlen`, in newlib's own text, and three helpers of the
+   CodeWarrior C++ runtime (`__ptmf_scall`, `__throw` and the jump into a catch block at 0x25a8), written for this
+   project. `hstgate.ORIGINAL_ASSEMBLY` lists each by module, address and name, with the reason and the instructions it
+   may use; `hstgate.py` reports them as the idiom `original-assembly` and refuses assembly in any other function. They
+   count as matched, but not as C or C++ and not as clean.
+   The second (owner decision 2026-10-27, the rule lbp-psp-decomp also adopted): inline VFPU assembly where the
    original SDK or game code used it. The PSP compilers emit almost no VFPU instructions, so that code was
    written as inline `asm` and is reconstructed as such. It is allowed only in a source whose header says
    `asm=vfpu`, with a line starting `Original inline VFPU asm:` giving the reason, and only when every
@@ -42,7 +50,7 @@ the definition from the start, and the scope never shrinks.
    for locals and parameters (plus the SDK's
    `.set push`/`noreorder`/`pop` mode switches, which emit nothing; the owner approved both of these extensions on
    2026-10-27); `hstgate.py`
-   reports it as the idiom `vfpu-inline-asm` and refuses anything else. All other code around it is C.
+   reports it as the idiom `vfpu-inline-asm` and refuses anything else. All code around it is C.
    A named steering class (owner decision 2026-11-09): a per-function optimiser pragma that the original compiler
    documents (`hstgate.STEER_PRAGMAS`: `opt_lifetimes`, `opt_dead_assignments`, `opt_propagation`, ...) may make
    one function byte-identical when no natural source matches. It is scoped to that function (`#pragma push` /
@@ -71,9 +79,9 @@ scope are fixed, it can only rise; a published figure goes down only through a r
 error ([Corrections](#corrections)). The tiers below explain where the remaining work is; each is a share of the same
 denominator.
 
-| Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-12-25<!-- hstprogress:end --> (public sources) |
+| Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-12-26<!-- hstprogress:end --> (public sources) |
 | --- | --- | --- |
-| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->56.135% (5,206,960 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
+| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->56.163% (5,209,544 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
 | T2 | it is reproduced by the whole-module build from source (gates 1-4, 6) | <!-- hstprogress:begin completion-t2 -->43.961% (4,077,715 B<!-- hstprogress:end -->; code, data and relocation-table bytes the whole-module build produces from source, so it can exceed T1; retail-derived scaffolding is never counted; current public build reports, both game-module images identical and all generated relocation tables equal) |
 | T3 | T2, and the shifted build passes (gate 5) | <!-- hstprogress:begin completion-t3 -->43.931% (4,074,995 B<!-- hstprogress:end -->; shifted static checks and numeric-address scans passed for counted sources; shifted runtime not run) |
 | T4 = strict | T3, and the source is reviewed (gate 7) | <!-- hstprogress:begin completion-t4 -->0.000% (0 B)<!-- hstprogress:end --> |
@@ -81,7 +89,7 @@ denominator.
 **Byte-match and clean figures** (owner decision 2026-11-23). The byte-match figure is tier 1's code figure over the
 functions of the two game modules (the README's "Code matched"): every exact source counts and it never drops. The
 clean figure has the same denominator and counts a function's code bytes only when a clean source covers it:
-<!-- hstprogress:begin completion-clean -->75.205% (4,334,152 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
+<!-- hstprogress:begin completion-clean -->73.885% (4,258,024 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
 reaches a field through a fixed-offset pointer cast or when its note comments (the comments between the header and
 the code) mark a steering trick (`MATCH-PENDING matching idiom: <what>`, or `matching idiom:` in a note written before
 2026-11-23). `tools/hstclean.py` defines both precisely. A fixed-offset cast is a cast to a pointer type applied

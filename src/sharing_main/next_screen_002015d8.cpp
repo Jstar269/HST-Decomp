@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002015d8 end=0x00201c30 symbol=FUN_002015d8 lang=c++ rodata=0x002d9498 helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of next_screen_001f3144.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of next_screen_001f3144.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 #define SCREEN_COUNT 13

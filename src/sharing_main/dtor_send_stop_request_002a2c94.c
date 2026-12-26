@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a2c94 end=0x002a2db8 symbol=FUN_002a2c94 lang=c99 */
 /* Clone of src/eboot/dtor_send_stop_request_00291688.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Svc {
   char pad0[0x28];
   unsigned char ready;

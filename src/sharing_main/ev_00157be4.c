@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157be4 end=0x00157c78 symbol=FUN_00157be4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the 3-argument FUN_0015827c gets the list pointer as its second argument; the element word is read as *(int *)((char *)data + (idx << 3) + 4) so the index shift comes first. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the 3-argument FUN_0015827c gets the list pointer as its second argument; the element word is read as *(int *)((char *)data + (idx << 3) + 4) so the index shift comes first. */
 extern void FUN_00157280();
 extern const char DAT_003834cc[], DAT_0038355c[], DAT_0038350c[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_00157280(DAT_003834cc, DAT_0038355c, DAT_0038350c, line); for (;;) {} } } while (0)

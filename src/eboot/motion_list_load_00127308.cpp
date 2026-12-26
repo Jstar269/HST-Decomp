@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127308 end=0x00127770 symbol=FUN_00127308 lang=c++ data=0x002da850 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the lobby motions a player set needs: common.csv lists the shared motions, special.csv the ones behind them;
    a row is read when the group's bit is set in `used` or the row says "autoload". */
 #include "hst/motion_obj.h"

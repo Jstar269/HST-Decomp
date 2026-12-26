@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024c8b4 end=0x0024d81c symbol=FUN_0024c8b4 lang=c++ */
-/* Hand-written reconstruction: port of record_screen_change_page_0023c71c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of record_screen_change_page_0023c71c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills the page of the player record screen that is selected now: the overview (level gauge, titles, three collection rates), the
    table of the statistics, the bar graph of the shots, and the list of the medals with its two counters; then marks the selected
    tab and prints its help text. */

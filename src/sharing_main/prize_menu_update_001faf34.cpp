@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001faf34 end=0x001fb3dc symbol=FUN_001faf34 lang=c++ rodata=0x002d91ec */
-/* Hand-written reconstruction: port of prize_menu_update_001ecbc4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_menu_update_001ecbc4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 /* Pad state of the frame: four two-bit fields per byte, 0 when the button counts as pressed. */
 struct Bits {

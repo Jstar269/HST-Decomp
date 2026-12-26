@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00060334 end=0x00060758 symbol=FUN_00060334 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* VBlank texture animation, one step: after `interval` calls the next frame (4444 texture) is blended over the saved
    background and written into the current frame buffer, which is 5551 or 8888. AnimatedTexture is the VbTexAnim
    of include/hst/vbtexanim.h with its counters named; the two belong in one header at the next toolchain migration. */

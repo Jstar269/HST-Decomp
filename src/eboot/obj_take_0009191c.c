@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009191c end=0x00091a9c symbol=FUN_0009191c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: plain-C struct with Vec4/Vec3/Vec2 members assigned whole (batched lwc1/swc1) and signed char at +0x74, float resets; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: plain-C struct with Vec4/Vec3/Vec2 members assigned whole (batched lwc1/swc1) and signed char at +0x74, float resets; readability pass; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float x, y; } Vec2;

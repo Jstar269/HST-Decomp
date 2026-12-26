@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028a85c end=0x0028a8c0 symbol=FUN_0028a85c lang=c99 */
 /* Clone of src/eboot/FUN_00279578.c (hstclone.py tag s10171846c1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: retained the four-case switch and typed its table as a member array; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: retained the four-case switch and typed its table as a member array; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_003a7370[];

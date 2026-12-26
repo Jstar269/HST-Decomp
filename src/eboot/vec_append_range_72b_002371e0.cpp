@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002371e0 end=0x002372ec symbol=FUN_002371e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (derived from the 0x165688 / 0xd9ccc forward range-append recipe: copy ctor member-by-member, inline placement new); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (derived from the 0x165688 / 0xd9ccc forward range-append recipe: copy ctor member-by-member, inline placement new); exact match verified; names and types await human review. */
 struct Rgb { unsigned char r, g, b; };
 struct Elem_002371e0 {
     int id;

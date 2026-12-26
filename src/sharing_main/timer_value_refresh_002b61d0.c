@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b61d0 end=0x002b62c0 symbol=FUN_002b61d0 lang=c99 */
 /* Clone of src/eboot/timer_value_refresh_002a6a40.c (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Child {
     unsigned char pad0[0x24];
     int a;

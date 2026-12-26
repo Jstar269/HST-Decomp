@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00202cb8 end=0x002033a8 symbol=FUN_00202cb8 lang=c++ helpers=FUN_002028d8@0x002028d8-0x00202a68 */
-/* Hand-written reconstruction from the disassembly (types from lensflare_init_002021d4.cpp and angle_table_fill_00202aec.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types from lensflare_init_002021d4.cpp and angle_table_fill_00202aec.c); exact match verified; names and types await human review. */
 enum { FLARE_MAX = 12, STREAK_MAX = 20 };
 
 struct Color {

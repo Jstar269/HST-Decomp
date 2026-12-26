@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d7ac end=0x0017d880 symbol=FUN_0017d7ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/slot_mgr.h"
 
 /* Virtual interface of the entry's sub-object (slot 1 starts it). */

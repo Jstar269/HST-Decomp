@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002beaa8 end=0x002beb28 symbol=FUN_002beaa8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (vs_history_data.cpp per the assert strings; strlen/memset/strcpy are FUN_00014a40/FUN_000114c0/FUN_000149a8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (vs_history_data.cpp per the assert strings; strlen/memset/strcpy are FUN_00014a40/FUN_000114c0/FUN_000149a8); exact match verified; names and types await human review. */
 struct HistoryData {
     char pad[0x1c];
     char comment[75];

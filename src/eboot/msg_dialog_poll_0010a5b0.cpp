@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a5b0 end=0x0010a674 symbol=FUN_0010a5b0 lang=c++ helpers=FUN_0010a4a8@0x0010a4a8-0x0010a4d4 */
-/* Hand-written reconstruction from the disassembly with the same-file log stub placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly with the same-file log stub placed by helpers=; exact match verified; names and types await human review. */
 #include "hst/utility_params.h"
 
 enum {

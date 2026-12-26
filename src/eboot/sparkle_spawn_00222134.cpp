@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222134 end=0x002223fc symbol=FUN_00222134 lang=c++ */
 /* Clone of src/sharing_main/sparkle_spawn_002316a8.cpp (hstclone.py tag r25d): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Start up to `count` sparkles in the free slots of a sparkle box: they appear in turn near the left and the right edge
    at a random height and drift outwards. */
 struct Sparkle {

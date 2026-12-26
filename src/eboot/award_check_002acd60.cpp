@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002acd60 end=0x002ad74c symbol=FUN_002acd60 lang=c++ rodata=0x002cc434 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { COURT_COUNT = 15, FULL = 100, PLAY_TIME = 10800000 };
 
 /* Result on one court (56 bytes). */

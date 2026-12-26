@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00205df4 end=0x002060f8 symbol=FUN_00205df4 lang=c++ */
 /* Clone of src/sharing_main/player_dress_0021465c.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/player_setup_00205df4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/player_setup_00205df4.cpp); exact match verified; names and types await human review. */
 /* Dress a player model: free the old slots and motions, apply the new outfit and load what it needs. */
 struct Outfit {
     int character;            /* 0x00 */

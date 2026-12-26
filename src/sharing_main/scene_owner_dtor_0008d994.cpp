@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008d994 end=0x0008db80 symbol=FUN_0008d994 lang=c++ */
 /* Clone of src/eboot/scene_owner_dtor_0008c248.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_0008d994.c); exact match verified; matching idiom: the null test of each inlined member destructor is written four times (nested inlined destructor layers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; matching idiom: the null test of each inlined member destructor is written four times (nested inlined destructor layers); names and types await human review. */
 extern "C" {
 extern char DAT_003b0388;
 extern int DAT_003ba2c4;

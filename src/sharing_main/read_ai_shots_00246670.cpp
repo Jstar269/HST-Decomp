@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00246670 end=0x002468b4 symbol=FUN_00246670 lang=c++ */
 /* Clone of src/eboot/read_ai_shots_0023650c.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: pointer to the csv buffer cast through int so MWCC keeps the base register for the +32 ctor (retail addiu a0,s0,32); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: pointer to the csv buffer cast through int so MWCC keeps the base register for the +32 ctor (retail addiu a0,s0,32); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Tag {};

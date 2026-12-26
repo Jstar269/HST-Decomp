@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b88d0 end=0x002b8b2c symbol=FUN_002b88d0 lang=c++ */
 /* Clone of src/eboot/apply_mode_002a9114.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the row index into the 12-byte table is `(unsigned char)((b30c4 != 0) ^ 1)` (retail sltu/xori/andi 0xff); the name buffers at +0x103d are 63-byte names after a flag byte in 64-byte slots. */
 struct W {
     char pad0[0x78];

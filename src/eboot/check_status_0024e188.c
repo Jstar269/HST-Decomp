@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024e188 end=0x0024e1c0 symbol=FUN_0024e188 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern unsigned char DAT_002fbef8;
 extern int DAT_0034a780;

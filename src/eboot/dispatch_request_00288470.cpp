@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288470 end=0x00288594 symbol=FUN_00288470 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of dispatch_request_00288414.cpp. Matching idioms: the queued item is a 24-byte record of which only tag/count/f are written (the unwritten tail gives the 80-byte frame); the returned and position iterators are class temporaries with a user copy ctor (passed by reference); the clamp is a const-reference max returning `a < b ? b : a`. */
 #include "hst/mode_obj.h"
 

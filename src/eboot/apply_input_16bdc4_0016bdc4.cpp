@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016bdc4 end=0x0016bee8 symbol=FUN_0016bdc4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: C++ with prototyped float parameters (65535.0f/-1.0f in f12/f13), the byte flag is unsigned char (lbu), and the two zeroed 16-byte argument temporaries are `Zero4()` objects (user ctor) with aligned(16), which leaves retail 8-byte hole above them; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: C++ with prototyped float parameters (65535.0f/-1.0f in f12/f13), the byte flag is unsigned char (lbu), and the two zeroed 16-byte argument temporaries are `Zero4()` objects (user ctor) with aligned(16), which leaves retail 8-byte hole above them; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/ctl_obj.h"
 
 struct Cam { char pad[0xc]; float f0c; };

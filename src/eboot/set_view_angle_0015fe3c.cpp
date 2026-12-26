@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015fe3c end=0x00160058 symbol=FUN_0015fe3c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes wf20261026 and sx3); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes wf20261026 and sx3); exact match verified; names and types await human review. */
 /* Sets the camera's view angle (degrees, clamped) and moves the camera along its view direction so that the
    subject keeps its size: distance * tan(old / 2) / tan(new / 2). */
 struct Vec4 {

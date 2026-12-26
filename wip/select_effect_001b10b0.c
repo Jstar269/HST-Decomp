@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b10b0 end=0x001b1384 symbol=FUN_001b10b0 lang=c99 */
-/* Ghidra pseudocode (advisory) corrected by hand: the 0x17a test polarity was inverted, the
+/* Ghidra pseudocode (advisory) corrected by an AI agent: the 0x17a test polarity was inverted, the
    table element offsets and the byte count are typed here; names and types await human review. */
 
 typedef unsigned int uint;

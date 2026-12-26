@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c972c end=0x001c98a0 symbol=FUN_001c972c lang=c99 */
 /* Clone of src/eboot/find_slot_matching_value_001bb944.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (matching idioms: static inline bounds-checked SlotAt() that still dereferences its null result, bool flag set in both arms of an && / else, switch on the kind with cases in source order 1,2,3); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: static inline bounds-checked SlotAt() that still dereferences its null result, bool flag set in both arms of an && / else, switch on the kind with cases in source order 1,2,3); exact match verified; names and types await human review. */
 typedef unsigned char bool;
 typedef struct Ent { char pad0[4]; unsigned char state; char pad1[0x33]; } Ent;
 typedef struct Block { Ent ents[15]; } Block;

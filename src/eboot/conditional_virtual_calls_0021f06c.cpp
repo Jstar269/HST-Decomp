@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021f06c end=0x0021f0f8 symbol=FUN_0021f06c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Handler { virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); };
 struct Obj {
     char pad000[0x16c];

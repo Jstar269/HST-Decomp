@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006682c end=0x00066958 symbol=FUN_0006682c lang=c++ */
-/* Hand-written reconstruction: port of tree_find_vcall_slot4_000655f8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tree_find_vcall_slot4_000655f8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00377108[];
 extern const char DAT_00377134[];
 extern const char DAT_00377148[];

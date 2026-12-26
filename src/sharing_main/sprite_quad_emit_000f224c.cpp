@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f224c end=0x000f2684 symbol=FUN_000f224c lang=c++ */
-/* Hand-written reconstruction: port of sprite_quad_emit_000ecbf0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sprite_quad_emit_000ecbf0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002cc5d8[];
 extern const char DAT_002cc5c8[];
 extern const char DAT_002cc5bc[];

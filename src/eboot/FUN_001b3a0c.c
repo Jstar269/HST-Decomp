@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b3a0c end=0x001b3b34 symbol=FUN_001b3a0c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: combined the range and slot-present tests and stored the incoming mode value; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: combined the range and slot-present tests and stored the incoming mode value; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014f064 end=0x0014f0cc symbol=FUN_0014f064 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: list nodes typed, loop over first/last wrapped in a one-pointer iterator class with a converting ctor and a free operator!= (the guard then compares the incoming argument registers), out-iterator slots declared in reverse order; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: list nodes typed, loop over first/last wrapped in a one-pointer iterator class with a converting ctor and a free operator!= (the guard then compares the incoming argument registers), out-iterator slots declared in reverse order; exact match verified; names and types await human review. */
 struct Node { Node *prev; Node *next; int value; };
 struct List;
 extern "C" void FUN_0014f0cc(Node **out, List *l);

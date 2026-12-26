@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001013cc end=0x00101428 symbol=FUN_001013cc lang=c99 */
 /* Clone of src/eboot/advance_counter_000fbc90.c (hstclone.py tag s10200333g2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct { unsigned char pad[0x4c]; unsigned char flag; } Cfg;
 typedef struct {
     unsigned char pad0[0x3c];

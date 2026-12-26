@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009ddbc end=0x0009dea8 symbol=FUN_0009ddbc lang=c99 */
 /* Clone of src/eboot/compose_vector_rows_0009b96c.c (hstclone.py tag u4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v10) corrected by hand: typed the four output temporaries and matrix row copies as Float4; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v10) corrected by an AI agent: typed the four output temporaries and matrix row copies as Float4; exact match verified; names and types await human review. */
 
 typedef struct { float x, y, z, w; } Float4;
 typedef struct { Float4 row[4]; } Matrix4;

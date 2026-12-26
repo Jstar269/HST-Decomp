@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00154a10 end=0x00154b60 symbol=FUN_00154a10 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 40-byte records (data, size, capacity): prepares the split buffer used by insert(pos, x) (see vec_insert_one_0015284c.cpp) -- asks the growth policy (cap * 8/5 below 0x2222222, cap * 3/2 below 0x4444444, else the 0x6666666 maximum; throws via 0x43b4 when the request exceeds the maximum), reserves that much (0x156910) and records the insertion index pos - data in the buffer's start field. The growth policy and Max() are the 0x153fe0 recipe at a 40-byte element size. Matching idiom: the grown capacity is computed into a local BEFORE the call `buf->reserve(cap2, Flag(0))` (inline call arguments are evaluated right to left; written as `reserve(Grow(..), Flag(0))` the flag byte is computed early and held in a saved register). Names provisional. */
 #pragma inline_depth(8)
 extern "C" {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004cb5c end=0x0004cd60 symbol=FUN_0004cb5c lang=c++ */
-/* Clone of src/eboot/shape_find_hit_0004c8d8.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Clone of src/eboot/shape_find_hit_0004c8d8.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Walks the tree of a shape for the nearest triangle that a moving ball meets; tells which part, bone and triangle
    it was. */
 #pragma inline_depth(8)

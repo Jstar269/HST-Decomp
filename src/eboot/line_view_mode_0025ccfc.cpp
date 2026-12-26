@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025ccfc end=0x0025cf20 symbol=FUN_0025ccfc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Puts the line view into one of its four modes: help text, hidden, confirm text, end. */
 #include "hst/text_bank_lookup.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00099658 end=0x00099c98 symbol=FUN_00099658 lang=c++ data=0x0037a79c rodata=0x002d01e8 */
-/* Hand-written reconstruction: port of chara_apply_record_00097520.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chara_apply_record_00097520.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Dresses a player after a character record: copies the record, looks up the parameters of the character, loads the parts
    that changed (in the order of the part table), puts the pose back and asks for a new portrait. */
 #include "hst/char_model.h"

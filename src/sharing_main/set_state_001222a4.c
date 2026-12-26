@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001222a4 end=0x00122338 symbol=FUN_001222a4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: both switches list the empty cases 0/1 (old state) and 3 (new state) explicitly; MWCC tests labels in reverse source order. */
 extern void FUN_00121f3c();
 

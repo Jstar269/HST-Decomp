@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016aafc end=0x0016ac58 symbol=FUN_0016aafc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern float fabsf(float);
 extern float FUN_0000c9c4(float, float);

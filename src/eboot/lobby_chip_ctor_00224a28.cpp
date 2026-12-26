@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00224a28 end=0x00225090 symbol=FUN_00224a28 lang=c++ bss=0x0034a2a4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { CHIP_COUNT = 64, SMALL_CHIP_COUNT = 11 };
 
 struct Vec4 {

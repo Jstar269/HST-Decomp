@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00176528 end=0x00176640 symbol=FUN_00176528 lang=c++ */
 /* Clone of src/eboot/FUN_0016a364.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idioms: a Vec4 with a four-float constructor (arguments evaluated right to left, so t.x/t.z are re-stored from the transformed vector), a local float zero kept in a variable so MWCC does not fold x - 0.0f, and x/y/z of the result read into locals before the stores; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: a Vec4 with a four-float constructor (arguments evaluated right to left, so t.x/t.z are re-stored from the transformed vector), a local float zero kept in a variable so MWCC does not fold x - 0.0f, and x/y/z of the result read into locals before the stores; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dbb6c end=0x001dbc38 symbol=FUN_001dbb6c lang=c++ */
 /* Clone of src/eboot/FUN_001cd490.cpp (hstclone.py tag u6cr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: preserve the positive guard and type the global manager virtual dispatch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: preserve the positive guard and type the global manager virtual dispatch; exact match verified; names and types await human review. */
 #include "hst/types.h"
 struct Manager { virtual void f0(); virtual void f1(); };
 extern "C" {

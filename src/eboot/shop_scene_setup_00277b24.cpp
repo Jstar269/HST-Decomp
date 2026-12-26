@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00277b24 end=0x00278bd4 symbol=FUN_00277b24 lang=c++ data=0x002fe518 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Prepares the shop: finds the layouts and sprites of the scene, gives them their depths and first motions, and lists
    the goods on sale of each page, sorted. */
 

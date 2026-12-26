@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b6644 end=0x000b667c symbol=FUN_000b6644 lang=c++ */
-/* Hand-written reconstruction: port of step_clip_check_000b342c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of step_clip_check_000b342c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Animation {
     char pad000[0x124];

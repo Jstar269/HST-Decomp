@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00192ac4 end=0x00192ce8 symbol=FUN_00192ac4 lang=c99 */
 /* Clone of src/eboot/update_slot_flags_00186378.c (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: 3-way mode switch with case-scoped loop induction variables, Table5 struct copy, pragma opt_strength_reduction off for indexed access; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: 3-way mode switch with case-scoped loop induction variables, Table5 struct copy, pragma opt_strength_reduction off for indexed access; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 #include "hst/types.h"

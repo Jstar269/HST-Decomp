@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012eef8 end=0x0012f248 symbol=FUN_0012eef8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4;
 extern "C" {
 Vec4 *FUN_00057344(Vec4 *);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015ced4 end=0x0015d0f0 symbol=FUN_0015ced4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: each of the three loops has its own block-scope counter (a shared counter changes the register colouring of the last loop). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: each of the three loops has its own block-scope counter (a shared counter changes the register colouring of the last loop). */
 extern unsigned char DAT_0034110c;
 extern int DAT_0034040c[256];
 extern int DAT_0034080c[256];

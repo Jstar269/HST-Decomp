@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c0d14 end=0x000c0fb8 symbol=FUN_000c0d14 lang=c99 rodata=0x002c00f8 */
-/* Hand-written reconstruction from disassembly; exact match verified. */
+/* Reconstruction by an AI agent from disassembly; exact match verified. */
 #include "hst/data_pack.h"
 
 enum {

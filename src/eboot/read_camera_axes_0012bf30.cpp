@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012bf30 end=0x0012c1c4 symbol=FUN_0012bf30 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cfg {
     char pad[0x89];
     signed char a:2, b:2, c:2, d:2;

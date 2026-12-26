@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bf720 end=0x000bf8a8 symbol=FUN_000bf720 lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
 /* Clone of src/eboot/add_record_000bc2ac.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/FUN_000bf720_near.cpp; the empty variadic log stub 0xba3ac is a same-file static helper placed by helpers=); exact match verified; matching idioms: the 6-char name is a user-ctor struct assigned whole (rolled lb/sb pair loop, node slot not reloaded) and the push is `v->data[Inc(v)] = node` with an inline Inc that does `size += 1; return size - 1;`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss; the empty variadic log stub 0xba3ac is a same-file static helper placed by helpers=); exact match verified; matching idioms: the 6-char name is a user-ctor struct assigned whole (rolled lb/sb pair loop, node slot not reloaded) and the push is `v->data[Inc(v)] = node` with an inline Inc that does `size += 1; return size - 1;`; names and types await human review. */
 
 extern const char DAT_0037bc84[];
 extern const void *DAT_003b0698;

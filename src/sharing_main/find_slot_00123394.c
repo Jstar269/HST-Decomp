@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00123394 end=0x00123424 symbol=FUN_00123394 lang=c99 */
 /* Clone of src/eboot/find_slot_001181c0.c (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 typedef struct ReplaySlot {
     char pad00[0x38];
     int value;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011b96c end=0x0011bab8 symbol=FUN_0011b96c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Debug-flag gated update: after a global subsystem check, writes the same value into both words of the target, a scale in [0..1] derived from the countdown, an intensity from the current entry and one more scale into the layer, then flushes and advances the handler. */
 #include "hst/tick_obj.h"
 

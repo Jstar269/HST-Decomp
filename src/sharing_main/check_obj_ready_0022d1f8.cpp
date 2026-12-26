@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d1f8 end=0x0022d280 symbol=FUN_0022d1f8 lang=c++ */
 /* Clone of src/eboot/check_obj_ready_0021dc84.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct TimerInfo_0022d1f8 {
     char pad00[0x78];
     float remaining;

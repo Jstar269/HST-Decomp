@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024038c end=0x002411d0 symbol=FUN_0024038c lang=c++ data=0x0039bf04 */
-/* Hand-written reconstruction: port of option_rows_update_0023028c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of option_rows_update_0023028c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/option_rows.h"
 
 struct Vec4 {

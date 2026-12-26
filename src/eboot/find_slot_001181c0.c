@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001181c0 end=0x00118250 symbol=FUN_001181c0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 typedef struct ReplaySlot {
     char pad00[0x38];
     int value;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ffb8c end=0x000ffbdc symbol=FUN_000ffb8c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: struct view, virtual call through a three-slot polymorphic child (slot 2), branch order of the flag update restored; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: struct view, virtual call through a three-slot polymorphic child (slot 2), branch order of the flag update restored; exact match verified; names and types await human review. */
 struct Child_000ffb8c {
   virtual void s0();
   virtual void s1();

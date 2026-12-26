@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024da48 end=0x0024dd40 symbol=FUN_0024da48 lang=c99 rodata=0x002fbed4 */
-/* Hand-written reconstruction from the disassembly and pseudocode; near miss, not installed. */
+/* Reconstruction by an AI agent from the disassembly and pseudocode; near miss, not installed. */
 #include "hst/types.h"
 
 extern char DAT_002fbe08, DAT_002fbe14, DAT_002fbe1c, DAT_002fbe28, DAT_002fbe30, DAT_002fbe3c;

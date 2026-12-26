@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fcbe4 end=0x000fcc4c symbol=FUN_000fcbe4 lang=c99 data=0x002d8480 */
 /* GameData::CreateFileTable(count): allocates the BDL index buffer (DAT_0033a664) and slot offset table (DAT_0033a66c); see docs/BDL-INDEX-FORMAT.md Data: its string literals (1 strings, 0x002d8480-0x002d84a8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag q3) corrected by hand: the propagated default constant undone and the strength-reduced sizes written as multiplies; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q3) corrected by an AI agent: the propagated default constant undone and the strength-reduced sizes written as multiplies; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define DEFAULT_FILE_COUNT 0xa8c

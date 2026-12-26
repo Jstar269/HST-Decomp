@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a2b84 end=0x000a2d44 symbol=FUN_000a2b84 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the state reload for the FUN_001c31b4 argument needs a cast to an identical-layout struct view (Self2); a plain self->state is CSE'd with the 0xd0 compare. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the state reload for the FUN_001c31b4 argument needs a cast to an identical-layout struct view (Self2); a plain self->state is CSE'd with the 0xd0 compare. */
 typedef struct Node { char pad[0xf0]; int code; } Node;
 typedef struct Link { char pad[0x58]; Node *node; } Link;
 typedef struct Global95c4 { char pad[0x8c]; int mode; char pad1[0x128 - 0x90]; int target; } Global95c4;

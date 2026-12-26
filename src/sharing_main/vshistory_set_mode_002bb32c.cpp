@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bb32c end=0x002bb62c symbol=FUN_002bb32c lang=c++ data=0x003abcf8 */
-/* Hand-written reconstruction (port of src/eboot/vshistory_set_mode_002abb70.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/vshistory_set_mode_002abb70.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct Str {
     char d[12];
 };

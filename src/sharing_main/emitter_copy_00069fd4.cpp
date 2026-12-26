@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00069fd4 end=0x0006a084 symbol=FUN_00069fd4 lang=c++ */
-/* Hand-written reconstruction: port of emitter_copy_00068b80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of emitter_copy_00068b80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct input_tag {};
 struct forward_tag : input_tag {};
 

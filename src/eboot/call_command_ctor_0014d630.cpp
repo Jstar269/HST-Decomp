@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d630 end=0x0014d77c symbol=__ct__10C_0014d630FP11ModuleTableUii lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the 40-byte script "Call" command that the factory 0x14d53c creates (release twin of the Sharing
    script_command.cpp source, 0x159158 there): base vtable 0x3083cc (C_0014c8cc), own vtable 0x308348, then the module
    context member at +4, built empty by its out-of-line ctor 0x14c794 and assigned the context returned by value from

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027f480 end=0x0027f814 symbol=FUN_0027f480 lang=c++ */
 /* Clone of src/sharing_main/vec_append_n_002908f4.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6; split-buffer append recipe of src/eboot/vec_append_n_0006d2b0.cpp; the 40-byte record of vec_assign_fill_002904c0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6; split-buffer append recipe of src/eboot/vec_append_n_0006d2b0.cpp; the 40-byte record of vec_assign_fill_002904c0.cpp); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
 struct Flag { char v; Flag(char x) : v(x) {} };

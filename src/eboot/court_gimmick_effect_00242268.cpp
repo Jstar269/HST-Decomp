@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00242268 end=0x00243928 symbol=FUN_00242268 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Dust and other effects of the court gimmicks: at fixed frames of its motion each one starts an effect at a bone,
    turned like the gimmick itself (the ball and gimmick 37 leave the effect unturned). */
 #include "hst/court_effect.h"

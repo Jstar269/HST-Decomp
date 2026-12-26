@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f984 end=0x0004fbfc symbol=FUN_0004f984 lang=c++ */
-/* Clone of src/eboot/model_system_init_0004f130.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Clone of src/eboot/model_system_init_0004f130.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Sets up the 3D library: checks the structure sizes, starts the renderer, allocates the display lists inside one
    16 MB segment and puts one free block over the video memory. */
 #pragma inline_depth(8)

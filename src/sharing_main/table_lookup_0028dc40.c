@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028dc40 end=0x0028dc78 symbol=FUN_0028dc40 lang=c99 */
 /* Clone of src/eboot/table_lookup_0027c8d0.c (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Index lookup with a negative-result escape: the signed int at +0x78 is returned as-is when it is
    not negative, otherwise it indexes a table of 64-int rows (the row index is the int at +0x54) at

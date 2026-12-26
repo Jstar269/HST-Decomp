@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00111944 end=0x00111aa4 symbol=FUN_00111944 lang=c++ */
 /* Clone of src/eboot/elem_push_0010b76c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: Elem is a union with a float[3] view (its copy is then the 3x lwc1/swc1 block copy); push_back is an inline member with an unused Tag parameter (frame +16); the two re-reads of the cached index use char* arithmetic. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: Elem is a union with a float[3] view (its copy is then the 3x lwc1/swc1 block copy); push_back is an inline member with an unused Tag parameter (frame +16); the two re-reads of the cached index use char* arithmetic. */
 struct Tag {};
 struct Vec;
 extern "C" void FUN_00120e40(void *, void *, Tag);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f6b0c end=0x000f6b7c symbol=FUN_000f6b0c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Slot {
     char pad0[0x30];
     unsigned char f30;

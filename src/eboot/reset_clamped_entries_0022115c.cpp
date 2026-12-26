@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022115c end=0x00221260 symbol=FUN_0022115c lang=c++ */
 /* Clone of src/sharing_main/reset_clamped_entries_002306d0.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Follows the sibling src/sharing_main/init_clamped_entries_00230c40.cpp (same entry loop and const-reference Clamp, five entries here); FUN_00221298 takes the object Ghidra dropped; the +0x70 entry is the polymorphic object whose second virtual is called with 0. */
 extern "C" {
 extern unsigned DAT_002eff90;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00109d30 end=0x00109db8 symbol=FUN_00109d30 lang=c++ */
 /* Clone of src/sharing_main/lower_bound_by_key_0010faf0.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* lower_bound over a range of object pointers ordered by the float at +0x20 (largest first, comparator functor
    `Greater`); twin of 0x10fa68 (upper_bound) with the same stack-copy idiom: Distance() takes its first iterator as
    the plain-struct const-iterator type CIt (converted from It by a conversion operator), so retail spills `first`

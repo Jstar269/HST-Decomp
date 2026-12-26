@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233f50 end=0x00233f9c symbol=FUN_00233f50 lang=c++ */
 /* Clone of src/eboot/prepare_then_virtual_call_002249dc.cpp (hstclone.py tag u5cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct VC {
   virtual void slot0();
   virtual void slot1();

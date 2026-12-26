@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014cb30 end=0x0014cc34 symbol=FUN_0014cb30 lang=c99 */
-/* Hand-written reconstruction: clone of the source of item_batch_process_001414e4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of item_batch_process_001414e4.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern void FUN_000d24e4(void *p);
 extern void FUN_0005931c(void *p, void *src);

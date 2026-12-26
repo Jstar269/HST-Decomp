@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029993c end=0x00299a84 symbol=FUN_0029993c lang=c++ */
 /* Clone of src/eboot/dialogue_action_dispatch_00288208.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Virtual slot 11 gates on mode 4; the a4<1 arm calls slots 8 and 9 and releases two sound/handle objects, the other arm queues a 0x34 record through 0x289544 (insert into the circular list whose sentinel node sits at +0x68). The Key tail word is copied by the callee but never written here. */
 
 extern "C" void FUN_00059c1c(void *o, float f, int n);

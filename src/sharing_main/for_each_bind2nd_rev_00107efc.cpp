@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00107efc end=0x001080cc symbol=FUN_00107efc lang=c++ data=0x0037f904 */
-/* Hand-written reconstruction: clone of the source of for_each_bind2nd_rev_00102490.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of for_each_bind2nd_rev_00102490.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(rbegin(), rend(), bind2nd(mem_fun(&Elem::f), flag)) over a vector<Elem*> at +0x10 when flag != 0,
    for_each(begin(), end(), ...) otherwise; the NON-virtual member 0x102660 (PTMF {0, -1, func} per instantiation,
    so symbols/EBOOT.BIN.txt carries f_00102660__13Elem_00102490Fb). Matching idiom: RevIt has an unwritten

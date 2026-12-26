@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152de0 end=0x00153168 symbol=FUN_00152de0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (structs from the far draft of lane ol2; both id lookups written out in the function, the start vector built from the four DAT_002bc440..4c floats); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structs from the far draft of lane ol2; both id lookups written out in the function, the start vector built from the four DAT_002bc440..4c floats); exact match verified; names and types await human review. */
 struct V4 {
     float x, y, z, w;
     V4() {}

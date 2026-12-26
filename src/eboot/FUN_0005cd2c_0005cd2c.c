@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005cd2c end=0x0005ce18 symbol=FUN_0005cd2c lang=c99 */
 /* Clone of src/sharing_main/FUN_0005daf4_0005daf4.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Hand-written experiment. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Experiment. */
 typedef struct { char pad[0x20]; int count; float *data; } FloatTable;
 void FUN_0005cd2c(FloatTable *self, int index, float *out0, float *out1, float *out2, float *out3, float *out4)
 {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f2f7c end=0x001f3268 symbol=FUN_001f2f7c lang=c++ rodata=0x002d90d8 */
 /* Clone of src/eboot/panel_layout_update_001e4d64.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idioms: the 20-byte Slot{item,val} array at +0x2ac addressed as &self->slots[k] pointer locals, float t first parameter (f12) passed to both lookup helpers, the non-zero mode arm written first, int sum computed before the item pointer is loaded; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: the 20-byte Slot{item,val} array at +0x2ac addressed as &self->slots[k] pointer locals, float t first parameter (f12) passed to both lookup helpers, the non-zero mode arm written first, int sum computed before the item pointer is loaded; exact match verified; names and types await human review. */
 struct Item {
   char pad[0x24];
   int f24;

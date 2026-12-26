@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a9f70 end=0x000aa02c symbol=FUN_000a9f70 lang=c99 */
 /* Clone of src/eboot/FUN_000a75a8.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: copied the four float fields through a typed array, aligned the vector result buffer, and typed the matrix-member argument to preserve the call setup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: copied the four float fields through a typed array, aligned the vector result buffer, and typed the matrix-member argument to preserve the call setup; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { char pad[0x5a0]; float matrix[4]; } MatrixOwner;
 extern int FUN_000aa02c();

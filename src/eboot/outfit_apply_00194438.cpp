@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194438 end=0x0019487c symbol=FUN_00194438 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Puts the parts and the body type of an outfit on a character model, reading their archives when `load` is set. When
    one part cannot be loaded, the whole model falls back to the default parts. */
 enum { PART_COUNT = 6, PART_WEAR = 2, PART_RACKET = 5, PART_NONE = -1, OUTFIT_LEFT = 2 };

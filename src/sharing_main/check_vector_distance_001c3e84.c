@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3e84 end=0x001c3fbc symbol=FUN_001c3e84 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/check_vector_distance_001b61c4.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/check_vector_distance_001b61c4.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Distance check with a random trigger: the global vector DAT_003e1aa0 (its w component at +0xc is
    DAT_003e1aac) is only used when that component is above zero, the vector difference against the
    target of FUN_0009575c is taken in the x/z plane and compared with the squared radius

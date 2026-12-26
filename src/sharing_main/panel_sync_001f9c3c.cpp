@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f9c3c end=0x001f9f68 symbol=FUN_001f9c3c lang=c++ */
-/* Hand-written reconstruction: port of panel_sync_001eb960.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of panel_sync_001eb960.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/panel_sync_001eb960.cpp. */
 extern const char DAT_002d9270[];
 extern const char DAT_002d924c[];
 extern const char DAT_002d9244[];

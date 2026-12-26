@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c1d74 end=0x001c1e20 symbol=FUN_001c1d74 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_001c1d74.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #include "hst/unit_block.h"
 #include "hst/screen_obj.h"
 #include "hst/slot_block.h"

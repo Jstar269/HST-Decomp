@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001bc6c end=0x0001be84 symbol=FUN_0001bc6c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the thread id and the stop flag, which the read thread shares, are volatile */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the thread id and the stop flag, which the read thread shares, are volatile */
 /* Starts the disc read thread one step above the caller's priority; stops for good with a message when the system
    refuses. */
 extern "C" {

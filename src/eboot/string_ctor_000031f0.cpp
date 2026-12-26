@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000031f0 end=0x00003268 symbol=FUN_000031f0 lang=c++ */
-/* Hand-written reconstruction: port of copy_ctor2_0006ce70.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of copy_ctor2_0006ce70.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/copy_ctor2_0006ce70.cpp. */
 struct in_tag_000031f0 {};
 struct fwd_tag_000031f0 : in_tag_000031f0 {};
 extern "C" void FUN_0000300c(void *t);

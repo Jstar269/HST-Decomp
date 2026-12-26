@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c0adc end=0x001c0bcc symbol=FUN_001c0adc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: opt_loop_invariants off and opt_unroll_loops off, nested memset and ctor-clear loops; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: opt_loop_invariants off and opt_unroll_loops off, nested memset and ctor-clear loops; exact match verified; names and types await human review. */
 
 #pragma opt_unroll_loops off
 #pragma opt_loop_invariants off

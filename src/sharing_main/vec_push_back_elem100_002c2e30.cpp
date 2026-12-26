@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c2e30 end=0x002c2f70 symbol=FUN_002c2e30 lang=c++ */
 /* Clone of src/eboot/vec_push_back_elem100_002b3370.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct Str32 { char c[32]; Str32() {} };
 struct Str16 { char c[16]; Str16() {} };

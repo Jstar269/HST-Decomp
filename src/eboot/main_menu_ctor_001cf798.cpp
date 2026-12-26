@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cf798 end=0x001d059c symbol=__ct__8MenuTaskFv lang=c++ helpers=FUN_001d08f0@0x001d08f0-0x001d091c */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane big; layout from hst/wheel_slots.h); exact match verified; names and types await human review. MATCH-PENDING matching idioms: the pointers w and wheel beside this, which make MWCC keep the byte offsets and the row pointer of the table loops; a null result of new is stored back through an inline that takes a const reference, which leaves the empty slot after the first branch out of the wheel's constructor. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane big; layout from hst/wheel_slots.h); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers w and wheel beside this, which make MWCC keep the byte offsets and the row pointer of the table loops; a null result of new is stored back through an inline that takes a const reference, which leaves the empty slot after the first branch out of the wheel's constructor. */
 #include "hst/wheel_slots.h"
 
 struct TaskBase;

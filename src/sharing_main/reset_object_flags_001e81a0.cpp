@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e81a0 end=0x001e8244 symbol=FUN_001e81a0 lang=c++ */
 /* Clone of src/eboot/reset_object_flags_001da0bc.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of reset_object_flags_002595e8.cpp (same body, 1010.0f, class has a vptr) plus a final virtual slot-2 call on the object. Names provisional. */
 struct VC {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();

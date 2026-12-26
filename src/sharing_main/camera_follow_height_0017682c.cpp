@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017682c end=0x00176b00 symbol=FUN_0017682c lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/camera_follow_height_0016a668.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/camera_follow_height_0016a668.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct V4 {
     float x, y, z, w;
 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a871c end=0x001a9088 symbol=FUN_001a871c lang=c++ rodata=0x002d30f0 */
-/* Hand-written reconstruction: port of title_action_state_0019b490.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_action_state_0019b490.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::ActionState (name from its error text): one frame of the current state of the title screen: voices of
    the start, the choice of the panel, the answers of the save questions, the movie and the way to the next scene. */
 #define HST_TEXT_BANK_SHARING

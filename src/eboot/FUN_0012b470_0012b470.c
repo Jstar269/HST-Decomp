@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b470 end=0x0012b568 symbol=FUN_0012b470 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/avatar_obj.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000944c0 end=0x00094a98 symbol=FUN_000944c0 lang=c++ data=0x00378b80 */
-/* Hand-written reconstruction: port of char_model_set_item_00092790.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of char_model_set_item_00092790.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Puts model `key` into item slot `slot`: nothing happens when the slot already holds it, a negative key empties the
    slot. A new item is created and its file requested; then the parts that belong to the slot are set up (face textures,
    body mesh, bone lookups, the racket and the extra animation). Returns true when a new item was made. */

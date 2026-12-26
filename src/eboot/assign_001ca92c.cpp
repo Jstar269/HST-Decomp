@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ca92c end=0x001caa90 symbol=FUN_001ca92c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct S_001ca92c {
   S_001ca92c();

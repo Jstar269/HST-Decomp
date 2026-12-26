@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e6528 end=0x001e6600 symbol=FUN_001e6528 lang=c99 */
 /* Clone of src/eboot/build_nodes_001d877c.c (hstclone.py tag fm2od3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_002d6a04[];
 extern void FUN_001055d8(void *);
 struct Self

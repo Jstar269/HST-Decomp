@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00210f9c end=0x002111cc symbol=FUN_00210f9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: `goto done` to the one shared return (an early `return` drops retail's unthreaded `b; nop` after the last clamp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `goto done` to the one shared return (an early `return` drops retail's unthreaded `b; nop` after the last clamp); names and types await human review. */
 // Base width 4.1148 / 5.4864 (13.5 ft / 18 ft in metres) picked by the DAT_00338b44 +0x45 flag.
 // With p != 0 a random roll against max(DAT_002efa88, sum of the two +0xa4 stats) * 0.01 returns
 // width * p directly; otherwise the width is reduced by max(bound, short stat sum) * 0.01 (stats

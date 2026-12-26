@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c34e4 end=0x001c3930 symbol=FUN_001c34e4 lang=c++ helpers=FUN_001c328c@0x001c328c-0x001c32b8 */
-/* Hand-written reconstruction: port of lob_se_request_001b57f8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; helpers=FUN_001c328c@0x001c328c-0x001c32b8 (same-file static log stub); MATCH-PENDING matching idiom: the frames loop mixes direct `size` reads (CSE'd with the guard) and const getters Count()/Data() (reloaded per pass), written as `if (i < size) do {..} while (i < Count());` with an if-assigned clamp index in at(); names and types await human review. */
+/* Reconstruction by an AI agent: port of lob_se_request_001b57f8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; helpers=FUN_001c328c@0x001c328c-0x001c32b8 (same-file static log stub); MATCH-PENDING matching idiom: the frames loop mixes direct `size` reads (CSE'd with the guard) and const getters Count()/Data() (reloaded per pass), written as `if (i < size) do {..} while (i < Count());` with an if-assigned clamp index in at(); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

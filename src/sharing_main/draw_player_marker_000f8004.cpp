@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f8004 end=0x000f82bc symbol=FUN_000f8004 bss=0x003e1f20 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/draw_player_marker_000f293c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/draw_player_marker_000f293c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

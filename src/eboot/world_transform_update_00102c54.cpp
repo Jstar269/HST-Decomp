@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102c54 end=0x00102e14 symbol=FUN_00102c54 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The world matrix copy must be four row assignments of a struct with a float[4] array member, and the
    worldScale statement has to come LAST in the if-block: written first, MWCC schedules it after the rows. */
 #pragma opt_strength_reduction off

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ad350 end=0x001ad604 symbol=FUN_001ad350 lang=c++ */
 /* Clone of src/sharing_main/court_menu_rows_001ba9b8.cpp (hstclone.py tag r25d): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Refreshes the court list page of the menu: the caption, the nine court rows and the three marks of a real court. */
 struct Sprite {
     char pad00[0x24];

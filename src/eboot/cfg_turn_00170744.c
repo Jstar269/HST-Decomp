@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170744 end=0x00170820 symbol=FUN_00170744 lang=c99 */
 /* Clone of src/sharing_main/cfg_turn_0017c9bc.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Two input-driven adjustments of the object at +0x178, selected by 2-bit signed fields of the config bytes at
    +0x88/+0x8c (LSB-first bitfields give retail's sll/sra pairs): FUN_0017dc14 gets +/-f2bc (only when flag is 0;
    the value is read before the tests, as retail loads it into $f12 ahead of the first branch), FUN_0017de30 gets

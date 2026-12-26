@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000611d0 end=0x000612dc symbol=FUN_000611d0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 struct Q { float x, y, z, w; };
 struct Self {
   char pad00[48];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dfa08 end=0x001dfc70 symbol=FUN_001dfa08 lang=c++ */
 /* Clone of src/eboot/show_pair_items_001d1c04.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pair_items_obj.h"
 struct Helper {
     virtual void m0();

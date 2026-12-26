@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001107c8 end=0x001108a4 symbol=game_sharing_update_001107c8 lang=c99 data=0x0037fde8 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x0037fde8-0x0037fe85) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x0037fde8-0x0037fe85) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern void FUN_00110268(const char *name, int val);
 extern int FUN_002c7a08(int mode);
 extern int FUN_002c7a20(void);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067830 end=0x00067898 symbol=FUN_00067830 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates a 20-byte object and initialises it: the vtable pointer at +0 is the class vtable
    DAT_00307190 (symbol __vt__10C_00067640 in symbols/EBOOT.BIN.txt), +4 takes the second
    argument, +8 copies the +4 field of the first argument (0 when that argument is null),

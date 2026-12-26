@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c0154 end=0x002c0214 symbol=FUN_002c0154 lang=c99 */
 /* Clone of src/eboot/FUN_002b0704.c (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane u5cr1-2, unreviewed) corrected by hand: Ghidra dropped FUN_001118ac's third argument, which is the already computed iVar5 - 1 held in a2; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane u5cr1-2, unreviewed) corrected by an AI agent: Ghidra dropped FUN_001118ac's third argument, which is the already computed iVar5 - 1 held in a2; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_001118ac(int, int, int);

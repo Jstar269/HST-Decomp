@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151ea4 end=0x00151f24 symbol=FUN_00151ea4 lang=c99 data=0x002dc608 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: restored the dropped print arguments (&DAT_002dc608, cmd->arg1, cmd->arg0), typed Ctx/Obj views, and the global's field is read into a local before the single-statement store of the comparison (that is what keeps the compare before the call and in the retail load order); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc608-0x002dc621) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: restored the dropped print arguments (&DAT_002dc608, cmd->arg1, cmd->arg0), typed Ctx/Obj views, and the global's field is read into a local before the single-statement store of the comparison (that is what keeps the compare before the call and in the retail load order); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc608-0x002dc621) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/script_cmd.h"
 

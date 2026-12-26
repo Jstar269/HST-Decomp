@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023e74c end=0x0023e834 symbol=FUN_0023e74c lang=c++ */
 /* Clone of src/eboot/param_change_table_0022e64c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void *DAT_003ea8e8;
 extern "C" int DAT_003f3648[15];
 

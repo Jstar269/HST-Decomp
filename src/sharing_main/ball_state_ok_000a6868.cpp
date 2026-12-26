@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a6868 end=0x000a69f0 symbol=FUN_000a6868 lang=c++ */
-/* Hand-written reconstruction: clone of the source of ball_state_ok_000a4098.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand, starting from the sn7 near miss: each of the two limit tests reads the limit through its own local Sub pointer (sub1 before the first ladder, sub2 before the GetF230 check), with the operands written f268 < limit; matching idiom: the two Sub pointer locals; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of ball_state_ok_000a4098.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent, starting from the sn7 near miss: each of the two limit tests reads the limit through its own local Sub pointer (sub1 before the first ladder, sub2 before the GetF230 check), with the operands written f268 < limit; matching idiom: the two Sub pointer locals; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Sub {

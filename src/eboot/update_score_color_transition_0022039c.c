@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022039c end=0x002205e4 symbol=FUN_0022039c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: typed float globals, hoisted the shared source float, and matched the color conversion and completion branches; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: typed float globals, hoisted the shared source float, and matched the color conversion and completion branches; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/fade_pane.h"
 

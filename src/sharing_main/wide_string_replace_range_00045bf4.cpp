@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00045bf4 end=0x000460fc symbol=FUN_00045bf4 lang=c++ */
-/* Hand-written reconstruction: port of wide_string_replace_range_00045af4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wide_string_replace_range_00045af4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library string of 16-bit characters: put the characters [first, last) in place of n characters at pos. The new text
    goes into a larger block when it does not fit; a source range inside the part that moves is copied away first. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002508b4 end=0x00250cb8 symbol=FUN_002508b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/digit_display.h"
 #include "hst/scroll_list_obj.h"
 

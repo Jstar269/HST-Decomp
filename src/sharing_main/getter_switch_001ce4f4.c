@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ce4f4 end=0x001ce840 symbol=FUN_001ce4f4 lang=c99 rodata=0x002d67f8 */
 /* Clone of src/eboot/getter_switch_001c02e0.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: kinds 0..6 are inline byte getters (`static inline` with `unsigned char r = 0; ... if (p != 0) r = *p; return r;`, called as `return Gk(self, idx)`), which is what leaves their branch delay slots unfilled in retail (`lbu v0,0(v1); b END; nop`); kinds 7.. are written directly in the switch (`r = *p; break;`, delay slot filled). The jump table sits at rodata 0x2d67f8. */
 static inline unsigned char G0(char *self, int idx)
 {

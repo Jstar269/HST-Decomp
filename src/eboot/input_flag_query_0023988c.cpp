@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023988c end=0x00239a7c symbol=FUN_0023988c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Collects input/runtime flags into eight byte outputs: four one-bit reads through FUN_0001ea64 over the register block at +0x17a4..+0x17b0, then four 2-bit status fields of the config byte at DAT_002cfc8c+0x89, each reported inverted. The outputs are cleared with a chained assignment, which is why the stores appear in reverse order. */
 typedef unsigned char u8;
 

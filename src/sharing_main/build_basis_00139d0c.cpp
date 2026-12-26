@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00139d0c end=0x00139df0 symbol=FUN_00139d0c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: typed Vec4/struct views, difference vector built by an inline Sub returning by value (scheduled copy), the fourth row copied field by field; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: typed Vec4/struct views, difference vector built by an inline Sub returning by value (scheduled copy), the fourth row copied field by field; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

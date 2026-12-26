@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020899c end=0x00208a44 symbol=FUN_0020899c lang=c99 */
 /* Clone of src/eboot/write_resource_updates_001fa2b4.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag u5cr1-1) corrected by hand: struct view of the object, FUN_001c9abc declared (u8 *, float) so the buffer address is computed before the float load and self is copied to s1 first; exact match verified; matching idiom: pointer-before-float parameter order; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u5cr1-1) corrected by an AI agent: struct view of the object, FUN_001c9abc declared (u8 *, float) so the buffer address is computed before the float load and self is copied to s1 first; exact match verified; matching idiom: pointer-before-float parameter order; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003eaaf0;

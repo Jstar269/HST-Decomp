@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a7cc end=0x0010a8a0 symbol=FUN_0010a7cc lang=c99 helpers=FUN_0010a4a8@0x0010a4a8-0x0010a4d4 */
-/* Hand-written reconstruction from the disassembly, with the same-file logger placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with the same-file logger placed by helpers=; exact match verified; names and types await human review. */
 #include "hst/utility_dialog_objs.h"
 
 extern char DAT_002d8f1c;

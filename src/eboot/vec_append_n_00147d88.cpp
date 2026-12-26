@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00147d88 end=0x00147fec symbol=FUN_00147d88 lang=c++ */
 /* Clone of src/sharing_main/vec_append_n_00153670.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the EBOOT instance src/eboot/vec_append_n_001167fc.cpp: 32-byte element of five floats with a user memberwise copy constructor, Sharing reserve 0x156f70 and buffer destructor 0x1564f4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the EBOOT instance src/eboot/vec_append_n_001167fc.cpp: 32-byte element of five floats with a user memberwise copy constructor, Sharing reserve 0x156f70 and buffer destructor 0x1564f4); exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer (template instance, twin of EBOOT
    0x147d88): grow the capacity (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less than
    needed), reserve through an inline chain that builds the char flag one level below reserve(),

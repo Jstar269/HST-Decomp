@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028b678 end=0x0028b7b8 symbol=FUN_0028b678 lang=c++ */
 /* Clone of src/eboot/list_insert_0027a394.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling list insert src/eboot/list_insert_vertex_00289544.cpp: 56-byte node with a 48-byte payload of three plain Vec4 members copied in lwc1/swc1 batches of four, allocation-failure message printed through 0xf3e8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling list insert src/eboot/list_insert_vertex_00289544.cpp: 56-byte node with a 48-byte payload of three plain Vec4 members copied in lwc1/swc1 batches of four, allocation-failure message printed through 0xf3e8); exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent_0028b678 { int pad[3]; void *err; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011d3d0 end=0x0011d550 symbol=FUN_0011d3d0 lang=c99 */
-/* Hand-written near miss derived from the EBOOT twin wip/vbase_ctor_00113194.c (Ghidra pseudocode, hstgen.py tag sh2/v0c); 3 words differ; names and types await human review. */
+/* Near miss written by an AI agent derived from the EBOOT twin wip/vbase_ctor_00113194.c (Ghidra pseudocode, hstgen.py tag sh2/v0c); 3 words differ; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

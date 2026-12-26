@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000561d4 end=0x000562b8 symbol=FUN_000561d4 lang=c++ */
 /* Clone of src/sharing_main/dtor_owned_buffer_00056de8.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v15) corrected by hand: rebuilt as classes (owned buffer object with an inline destructor, delete of the buffer and delete[] of its element array with the implicit null checks), exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v15) corrected by an AI agent: rebuilt as classes (owned buffer object with an inline destructor, delete of the buffer and delete[] of its element array with the implicit null checks), exact match verified; names and types await human review. */
 /* matching idiom: the buffer destructor tests p0 twice (nested if) before the free call. */
 extern "C" {
 void FUN_000104e0(void *);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024c1d8 end=0x0024c444 symbol=FUN_0024c1d8 lang=c++ data=0x0039de00 */
-/* Hand-written reconstruction: port of record_screen_load_0023c040.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of record_screen_load_0023c040.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/record_screen.h"
 
 struct Loader;

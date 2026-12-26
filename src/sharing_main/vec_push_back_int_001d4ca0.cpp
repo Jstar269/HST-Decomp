@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4ca0 end=0x001d4d00 symbol=FUN_001d4ca0 lang=c++ */
 /* Clone of src/eboot/vec_push_back_int_001c68a8.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* push_back(x) onto the int vector at +0x58 (data, size, capacity): with spare capacity size++ then back() = x
    (index scaled before the data load), otherwise the out-of-line grow FUN_001dcc30 gets &x and an empty tag.
    x is address-taken, so the by-value parameter lives in the frame (sp+20). Matching idiom: push_back takes

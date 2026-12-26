@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028c148 end=0x0028c268 symbol=FUN_0028c148 lang=c++ */
-/* Hand-written reconstruction: port of sort_records_0027ae64.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
+/* Reconstruction by an AI agent: port of sort_records_0027ae64.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 #pragma inline_depth(8)
 

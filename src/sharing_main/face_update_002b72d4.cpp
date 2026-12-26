@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b72d4 end=0x002b7738 symbol=FUN_002b72d4 lang=c++ bss=0x003f47a4 */
-/* Hand-written reconstruction: port of face_update_002a7b44.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of face_update_002a7b44.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/face_view.h"
 
 #define DEG_TO_RAD 0.017453292f

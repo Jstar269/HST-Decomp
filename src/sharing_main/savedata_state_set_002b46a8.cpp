@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b46a8 end=0x002b497c symbol=FUN_002b46a8 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/savedata_state_set_002a4f18.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/savedata_state_set_002a4f18.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/savedata_screen.h"
 
 /* Limits record that the info object points at. */

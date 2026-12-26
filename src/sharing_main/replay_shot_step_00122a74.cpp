@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00122a74 end=0x00122c74 symbol=FUN_00122a74 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Replay.cpp (from the assert, line 509): advances the shot index ring of 9 records when the frame counter reaches the next record's start frame, then clamps f70 with an MSL-style `const int &Min` (both operands get stack homes, retail's address select); `self->frame >= rec->frame` gives the register `slt`, `-rec->frame <= self->frame` the `$at` one. */
 struct VObj {
     virtual void v0();

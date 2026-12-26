@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015a7e0 end=0x0015a960 symbol=FUN_0015a7e0 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac */
-/* Hand-written reconstruction from the disassembly (helpers= places static FUN_00157280); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (helpers= places static FUN_00157280); exact match verified; names and types await human review. */
 
 struct ScriptPermuteCmd {
   void *vt;

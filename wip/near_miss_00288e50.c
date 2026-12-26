@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288e50 end=0x00288f2c symbol=FUN_00288e50 lang=c99 */
-/* Hand-written reconstruction; current best is 32/55 words different after seven lane compiles. */
+/* Reconstruction by an AI agent; current best is 32/55 words different after seven lane compiles. */
 
 extern char DAT_002feb30[];
 extern void FUN_0014c214(void *, int, int, void *);

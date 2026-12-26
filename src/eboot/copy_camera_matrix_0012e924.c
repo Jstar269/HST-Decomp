@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012e924 end=0x0012ea0c symbol=FUN_0012e924 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the unused first parameter is an int (the generator's float-typed undefined4 moved the other parameter to a0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the unused first parameter is an int (the generator's float-typed undefined4 moved the other parameter to a0); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Source: a 4x4 matrix (rows at 0x00..0x30) followed by the lens values. */

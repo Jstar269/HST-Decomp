@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00207ae0 end=0x0020b600 symbol=FUN_00207ae0 lang=c++ rodata=0x002c9414 */
-/* Hand-written reconstruction from the disassembly; MATCH-PENDING matching idiom: the null test in GetPlace leaves no code, but without it the compiler drops the unused stores to the copied path point that retail keeps; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; MATCH-PENDING matching idiom: the null test in GetPlace leaves no code, but without it the compiler drops the unused stores to the copied path point that retail keeps; exact match verified; names and types await human review. */
 /* PlayerAI: one frame of a computer player during a rally. Keeps count of what the opponent does, chooses the place for
    the next hit, waits for the ball, picks the kind of the shot and its aim, and in doubles shares the court with the
    partner. The pad it fills in is handed to the same code that reads a human's. */

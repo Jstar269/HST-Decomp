@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d9ac end=0x0008d9f8 symbol=FUN_0008d9ac lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (inputs/pseudocode/ram-0x0008d9ac.c, no hstgen tag) corrected by hand: the float store through char-pointer arithmetic and the returned pointer as an address; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (a generated draft, no hstgen tag) corrected by an AI agent: the float store through char-pointer arithmetic and the returned pointer as an address; readability pass; exact match verified; names and types await human review. */
 extern char DAT_002d2780;
 extern char DAT_002d277c;
 extern char DAT_0034179c;

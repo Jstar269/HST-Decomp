@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051d40 end=0x00051d84 symbol=FUN_00051d40 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: expressed the three stores as ascending switch cases; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: expressed the three stores as ascending switch cases; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_00051d40(int param_1,int param_2)

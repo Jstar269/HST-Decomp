@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aa2cc end=0x002aa3b8 symbol=FUN_002aa2cc lang=c++ rodata=0x002db4c4 */
 /* Clone of src/eboot/state_dispatch_table_0029b05c.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void *DAT_003ea8ec;
 
 extern "C" void FUN_002aa06c(void *, int);

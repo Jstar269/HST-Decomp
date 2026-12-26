@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f8ca4 end=0x001f8d74 symbol=FUN_001f8ca4 lang=c++ */
 /* Clone of src/eboot/set_m58_update_sprites_001eaa00.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
 #include "hst/overlay_parts.h"
 
 extern MatchRules *DAT_003e1e84;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014fdc0 end=0x0014febc symbol=FUN_0014fdc0 lang=c++ data=0x002dc380 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_0014d044 takes a second int in a1 that it ignores; FUN_0014d044(ctx, ctx) keeps a1 live at the first call, which moves ctx's home copy into the beqz delay slot. Data: its string literals (1 strings, 0x002dc380-0x002dc391) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_0014d044 takes a second int in a1 that it ignores; FUN_0014d044(ctx, ctx) keeps a1 live at the first call, which moves ctx's home copy into the beqz delay slot. Data: its string literals (1 strings, 0x002dc380-0x002dc391) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 #include "hst/vtable_obj.h"
 

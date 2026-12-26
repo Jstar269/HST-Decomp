@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c8b14 end=0x001c8bf8 symbol=FUN_001c8b14 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the b-side difference vector is built by the inline Sub (copy-constructor copy, z/x/y load order), the a-side one by a direct
    FUN_00022434 call into a named local followed by `da = ra` (batched struct assignment); locals declared da, db, ra. */
 struct Vec4 {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028bdc0 end=0x0028be40 symbol=FUN_0028bdc0 lang=c99 */
 /* Clone of src/eboot/FUN_0027aadc_0027aadc.c (hstclone.py tag u5cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the five-word tail as floats; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the five-word tail as floats; exact match verified; names and types await human review. */
 
 typedef struct {
   unsigned char bytes[5];

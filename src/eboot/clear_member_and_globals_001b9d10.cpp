@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b9d10 end=0x001b9d78 symbol=FUN_001b9d10 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ virtual deleting-destructor call on the member (vptr at +4 via a 4-byte non-polymorphic base), typed global pointers; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ virtual deleting-destructor call on the member (vptr at +4 via a 4-byte non-polymorphic base), typed global pointers; readability pass; exact match verified; names and types await human review. */
 #include "hst/owned_member_obj.h"
 
 struct VB_0 { int x; };

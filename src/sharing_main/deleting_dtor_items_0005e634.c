@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005e634 end=0x0005e6e0 symbol=FUN_0005e634 lang=c99 */
 /* Clone of src/eboot/deleting_dtor_items_0005d818.c (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor of an object holding a pointer array: every element is destroyed through
    FUN_0005dc04(elem, 1), the member at +0 is destroyed through FUN_000104e0, the vector-like member
    at +4 through FUN_0005eac0 (behind a doubled null test on its address, as in destroy_buffers_0005dc04.c),

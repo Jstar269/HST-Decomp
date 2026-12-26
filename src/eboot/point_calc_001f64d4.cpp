@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f64d4 end=0x001f6bec symbol=FUN_001f64d4 lang=c++ rodata=0x002c90a4 helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly (names of the counters from its log strings); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (names of the counters from its log strings); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 /* What a player did in the match. */

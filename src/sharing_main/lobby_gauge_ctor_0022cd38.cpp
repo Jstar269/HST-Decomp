@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022cd38 end=0x0022cfb0 symbol=__ct__10C_0022cd38Fv lang=c++ data=0x00398be0 */
 /* Clone of src/eboot/lobby_gauge_ctor_0021d7c4.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00398be0-0x00398c38) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Obj {
     virtual void v0();
     virtual void Show(int on);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cbbbc end=0x000cbc80 symbol=FUN_000cbbbc lang=c99 */
 /* Clone of src/eboot/lazy_init_four_000c801c.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Self {
     char pad0[0x3c];
     void *f3c;

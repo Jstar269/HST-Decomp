@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b0ef8 end=0x001b10b0 symbol=FUN_001b0ef8 lang=c++ data=0x002e96fc */
-/* Hand-written reconstruction: port of load_slot_001be964.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of load_slot_001be964.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" int DAT_002e5148[5];
 extern "C" char *DAT_002c5a34[];
 extern "C" void *FUN_00000bcc(unsigned);

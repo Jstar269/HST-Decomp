@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bbba4 end=0x000bbc1c symbol=FUN_000bbba4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: loop counter declared before walking pointer, for loop with strncmp check; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: loop counter declared before walking pointer, for loop with strncmp check; exact match verified; names and types await human review. */
 
 extern "C" int FUN_0001100c(const void *s1, const void *s2, unsigned int n);
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00049094 end=0x00049194 symbol=FUN_00049094 lang=c++ */
-/* Hand-written reconstruction: port of bgtask_end_00048e38.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bgtask_end_00048e38.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 void FUN_00050d8c(void *, int);

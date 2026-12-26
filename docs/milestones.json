@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.milestone-record.v1",
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "milestones": [
   {
    "id": "inventory",
@@ -13,16 +13,16 @@
   {
    "id": "game-code",
    "title": "Game code matched",
-   "progress": 96.5820057456255,
-   "detail": "5,206,960 of 5,391,232 code bytes (371,848 B of Sony code kept out of this repository are not counted)",
+   "progress": 96.62993542106888,
+   "detail": "5,209,544 of 5,391,232 code bytes (371,848 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 94.44313851815093,
-   "detail": "5,206,960 of 5,513,328 code bytes (376,360 B of Sony code kept out of this repository are not counted)",
+   "progress": 94.49000676179614,
+   "detail": "5,209,544 of 5,513,328 code bytes (376,360 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
@@ -53,8 +53,8 @@
   {
    "id": "portable-source",
    "title": "Portable source",
-   "progress": 17.469894341071157,
-   "detail": "993,972 of 5,689,628 code bytes are source that compiles for all 5 host targets (7,076 of 11,571 sources)",
+   "progress": 52.573808732401055,
+   "detail": "2,834,376 of 5,391,232 code bytes are source that compiles for all 5 host targets (11,967 of 15,968 sources)",
    "reached": null,
    "regressed": false
   },

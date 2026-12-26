@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00234604 end=0x002347fc symbol=FUN_00234604 lang=c99 */
 /* Clone of src/eboot/alloc_subsystems_00225090.c (hstclone.py tag s10181937g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 FUN_00000bcc();

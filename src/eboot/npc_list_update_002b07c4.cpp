@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b07c4 end=0x002b23d8 symbol=FUN_002b07c4 lang=c++ helpers=FUN_002b0640@0x002b0640-0x002b066c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the NPC list: the buttons, the question before a jump to a character's place, the seal and the message of a
    cleared lobby, then the numbers, the key guide and the cards, which slide while the list scrolls. */
 #include "hst/npc_list_screen.h"

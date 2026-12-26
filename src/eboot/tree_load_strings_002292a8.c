@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002292a8 end=0x002293d4 symbol=FUN_002292a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed FUN_002293d4(param_1) delay-slot save, Pair local layout at 36(sp), and branch structure; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed FUN_002293d4(param_1) delay-slot save, Pair local layout at 36(sp), and branch structure; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tree_map.h"
 

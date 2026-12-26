@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00100eb8 end=0x00101048 symbol=FUN_00100eb8 lang=c++ */
-/* Hand-written reconstruction: port of sprite_create_sprites_00101048.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sprite_create_sprites_00101048.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* sprite.cpp: reserves room for n sprites when the vector is empty, then creates n plain sprites with one shared image file. */
 struct Tag {};
 struct Sprite;

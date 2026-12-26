@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d399c end=0x000d40b4 symbol=FUN_000d399c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the four racket trails: every frame adds the line between two racket bones; when a swing
    starts, a new trail is made and gets extra lines before and after the racket along the bone directions. */
 #pragma inline_depth(8)

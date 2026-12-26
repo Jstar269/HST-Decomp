@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c5ed0 end=0x001c5f54 symbol=FUN_001c5ed0 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_001c5ed0.c (tag: a1, hand-written C++ reconstruction) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1, C++ reconstruction) */
 struct Item {
     virtual void d0();
     virtual void d1();

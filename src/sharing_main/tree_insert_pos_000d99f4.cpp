@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d99f4 end=0x000d9ab8 symbol=FUN_000d99f4 lang=c++ */
 /* Clone of src/eboot/tree_insert_pos_000d5d04.cpp (hstclone.py tag u4r1-3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct String { int rep[3]; };
 

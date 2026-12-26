@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cca9c end=0x001ccb74 symbol=FUN_001cca9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* For each of the 640 kind-2 objects of the manager DAT_003e1e48 (FUN_000dca74 lookup): clear the object's mark byte
    (marks2[index]), then, for an existing object with a non-negative state byte, call FUN_001cd780(self, index, 5) when
    `all` is set, when the state is 1, or when FUN_001c972c(self, 2, index) accepts it. Names provisional. */

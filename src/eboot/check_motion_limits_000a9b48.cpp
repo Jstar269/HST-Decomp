@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a9b48 end=0x000a9d20 symbol=FUN_000a9b48 lang=c++ */
 /* Clone of src/sharing_main/check_motion_limits_000ac53c.cpp (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern void *DAT_003386b0;

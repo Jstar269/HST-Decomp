@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ab10 end=0x0008ac88 symbol=FUN_0008ab10 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/FUN_0008ab10_near.cpp; same shape as the exact FUN_0008a72c: an inline helper returning unsigned char with early `return 0`); exact match verified; matching idioms: `(x != 0) ^ 1` for the negated callee result, an int `go` assigned on both paths; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/FUN_0008ab10_near.cpp; same shape as the exact FUN_0008a72c: an inline helper returning unsigned char with early `return 0`); exact match verified; matching idioms: `(x != 0) ^ 1` for the negated callee result, an int `go` assigned on both paths; names and types await human review. */
 extern "C" {
 extern unsigned char DAT_003386b8;
 extern void *DAT_00338c20;

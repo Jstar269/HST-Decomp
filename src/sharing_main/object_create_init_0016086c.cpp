@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016086c end=0x001609a0 symbol=FUN_0016086c lang=c++ data=0x00383dc8 */
-/* Hand-written reconstruction from the disassembly (modelled on the matched factory siblings device_create_init_0015c510 and FUN_00161ec8); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383dc8-0x00383de6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (modelled on the matched factory siblings device_create_init_0015c510 and FUN_00161ec8); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383dc8-0x00383de6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Debug trace when enabled, reset the existing target for context->id through its slot-8 virtual, then (only when
    context->enable is set) build an 8-byte object (base vtable 0x3b1698, then 0x3b1b70; id copied), run its
    slot-1 initializer and delete it again on failure. The enabled test must enclose the build: an early

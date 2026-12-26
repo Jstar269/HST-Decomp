@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00114f38 end=0x00114fb8 symbol=FUN_00114f38 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { short f0; short f2; short f4; short f6; short f8; short f10; } S;
 
 /* Re-centre p on q: move p's 4/6/8/10 shorts by the same deltas, with the f6 step being half of the

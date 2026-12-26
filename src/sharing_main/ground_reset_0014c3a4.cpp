@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014c3a4 end=0x0014cb30 symbol=FUN_0014c3a4 lang=c++ */
-/* Hand-written reconstruction: port of ground_reset_00140d58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ground_reset_00140d58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Empties the ground of a court: deletes the models and objects of every list, the walkers with their shadows, the
    groups and the two owned objects, and clears the lists and the flags. */
 #pragma inline_depth(8)

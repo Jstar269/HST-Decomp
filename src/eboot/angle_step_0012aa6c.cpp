@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012aa6c end=0x0012ac28 symbol=FUN_0012aa6c lang=c++ */
-/* Hand-written reconstruction from the disassembly, revising the sw1 angle-step draft; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the sw1 angle-step draft; exact match verified; names and types await human review. */
 #include "hst/player_slot.h"
 
 struct MotionTransform;

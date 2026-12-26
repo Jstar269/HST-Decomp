@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00137570 end=0x00137840 symbol=FUN_00137570 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode from wip/FUN_00137570_00137570.c was only the starting point); exact match verified; matching idioms: index loop with opt_strength_reduction off, Item330::Mark() so the three flag stores share one reload, Vec4 aligned(16) locals, push_back with an empty Tag, by-value Vec2 setter (loads both floats first); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode from wip/FUN_00137570_00137570.c was only the starting point); exact match verified; matching idioms: index loop with opt_strength_reduction off, Item330::Mark() so the three flag stores share one reload, Vec4 aligned(16) locals, push_back with an empty Tag, by-value Vec2 setter (loads both floats first); names and types await human review. */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Vec4 {

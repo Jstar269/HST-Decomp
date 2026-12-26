@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00252470 end=0x00253b30 symbol=FUN_00252470 lang=c++ */
-/* Hand-written reconstruction: port of court_gimmick_effect_00242268.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_gimmick_effect_00242268.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Dust and other effects of the court gimmicks: at fixed frames of its motion each one starts an effect at a bone,
    turned like the gimmick itself (the ball and gimmick 37 leave the effect unturned). */
 #include "hst/court_effect.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f5a08 end=0x001f5d0c symbol=FUN_001f5a08 lang=c++ */
 /* Clone of src/eboot/row_select_update_001e77f0.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Type note: Elem f24/f28 are unsigned (with int fields the implicit int->unsigned conversion is missing and the sum colours v1/a0 the other way round; a no-op (int) cast on the table value also matches). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Type note: Elem f24/f28 are unsigned (with int fields the implicit int->unsigned conversion is missing and the sum colours v1/a0 the other way round; a no-op (int) cast on the table value also matches). */
 struct Elem_001f5a08;
 struct Text_001f5a08;
 struct Game_001f5a08;

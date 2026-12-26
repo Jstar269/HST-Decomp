@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00248f48 end=0x002491a0 symbol=FUN_00248f48 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Vec_00248f48 { char pad[16]; };
 struct Part_00248f48 {
     void *vtbl;

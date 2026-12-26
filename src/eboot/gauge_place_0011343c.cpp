@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011343c end=0x00113580 symbol=FUN_0011343c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn7); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn7); exact match verified; names and types await human review. */
 /* Places a gauge: draws its bar at x, y with at least the smallest width, moves its end cell and starts the fill. */
 #define END_CELL_OFFSET 19
 #define FIRST_CELL 6

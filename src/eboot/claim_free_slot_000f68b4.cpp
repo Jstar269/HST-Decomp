@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f68b4 end=0x000f6998 symbol=FUN_000f68b4 lang=c++ */
 /* Clone of src/sharing_main/claim_free_slot_000fbfa8.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: rebuilt with a 32-entry slot table struct (64-byte stride starting at +0x30), first-free-slot search with break-free loop, and the quotient/remainder computed before the free-slot test; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: rebuilt with a 32-entry slot table struct (64-byte stride starting at +0x30), first-free-slot search with break-free loop, and the quotient/remainder computed before the free-slot test; exact match verified; names and types await human review. */
 extern "C" unsigned FUN_0001342c();
 
 struct Slot {

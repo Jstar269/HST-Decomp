@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015bdf8 end=0x0015bef4 symbol=FUN_0015bdf8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_00158b2c(arg, arg) passes a second int that the callee ignores (keeps a1 live at the first call, which moves the home copy of arg into the beqz delay slot), as in the EBOOT twin src/eboot/create_scene_obj_0014fdc0.cpp. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: FUN_00158b2c(arg, arg) passes a second int that the callee ignores (keeps a1 live at the first call, which moves the home copy of arg into the beqz delay slot), as in the EBOOT twin src/eboot/create_scene_obj_0014fdc0.cpp. */
 /* Adapted from the EBOOT twin (same instruction shape, immediates differ): debug trace when DAT_003e9630 is set,
    bail out when DAT_003e9734 is set, then build the object (inlined base/derived ctors store the two vtables
    0x3b1698/0x3b2298) and run it; on failure it is deleted through its virtual destructor (slot 0, a1 = 1;

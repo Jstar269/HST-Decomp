@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c2aa0 end=0x000c35d0 symbol=FUN_000c2aa0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Moves a flying body by one tick: takes its place from the curve of the throw, tests the way against the world and, on a hit, works out how it bounces, slides or stops and starts a new curve from there. */
 #pragma inline_depth(8)
 

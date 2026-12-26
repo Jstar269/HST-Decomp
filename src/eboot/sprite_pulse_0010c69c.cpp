@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010c69c end=0x0010cd24 symbol=FUN_0010c69c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Release-build twin of src/sharing_main/sprite_pulse_00112a80.cpp: the sprite.h GetSprite() assertion
    (line 1014) compiles out here. */
 

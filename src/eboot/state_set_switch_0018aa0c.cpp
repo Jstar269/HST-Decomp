@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018aa0c end=0x0018ab04 symbol=FUN_0018aa0c lang=c++ */
 /* Clone of src/sharing_main/state_set_switch_00197158.cpp (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Sub {
   virtual void s0();
   virtual void s1(int on);

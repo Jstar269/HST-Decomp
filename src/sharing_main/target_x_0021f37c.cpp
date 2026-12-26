@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021f37c end=0x0021fc9c symbol=FUN_0021f37c lang=c++ rodata=0x002d9b88 */
-/* Hand-written reconstruction: port of target_x_00210740.cpp from the other module, with the assertions of this build; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of target_x_00210740.cpp from the other module, with the assertions of this build; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Vec4 {

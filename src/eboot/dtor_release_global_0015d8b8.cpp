@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d8b8 end=0x0015d960 symbol=FUN_0015d8b8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: global virtual-deleting-destructor call written as C++ delete on a struct with virtual ~V(); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: global virtual-deleting-destructor call written as C++ delete on a struct with virtual ~V(); readability pass; exact match verified; names and types await human review. */
 struct V { virtual ~V(); };
 struct Obj { void *vptr; };
 extern char DAT_00309054;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002984ac end=0x00298504 symbol=FUN_002984ac lang=c++ */
 /* Clone of src/eboot/set_flag_notify_00286db0.cpp (hstclone.py tag s10200333g2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 class Base {
 public:
     virtual void v00();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000953a8 end=0x00095448 symbol=FUN_000953a8 lang=c99 */
 /* Clone of src/eboot/effect_float_scale_00093484.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: local declaration order changed (uVar3, pfVar2, iVar1) to fix the saved-register assignment; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: local declaration order changed (uVar3, pfVar2, iVar1) to fix the saved-register assignment; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_00378ad4;

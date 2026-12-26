@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001712dc end=0x001717c0 symbol=FUN_001712dc lang=c++ */
 /* Clone of src/eboot/copy_record_001650ec.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rec {
   Rec() {}
   short f000;

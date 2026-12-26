@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b3d08 end=0x001b3dd8 symbol=FUN_001b3d08 lang=c++ */
 /* Clone of src/eboot/vector_copy_ctor_001a673c.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (wip near miss vec_assign_001b3d08 as hint); exact match verified; matching idiom: `int n = bytes / 4;` for the count but `(long)bytes / (long)4` for the size update and `(last - first) * 4` for the copy length (MWCC CSEs all three otherwise); the empty by-value `False` tag is the grow call's 3rd argument; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss vec_assign_001b3d08 as hint); exact match verified; matching idiom: `int n = bytes / 4;` for the count but `(long)bytes / (long)4` for the size update and `(last - first) * 4` for the copy length (MWCC CSEs all three otherwise); the empty by-value `False` tag is the grow call's 3rd argument; names and types await human review. */
 struct False {};
 struct IntVec {
     int *data;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00106b90 end=0x00106d1c symbol=FUN_00106b90 lang=c++ */
-/* Hand-written reconstruction: port of sprite_create_sprites_00106984.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sprite_create_sprites_00106984.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct Tag {};
 struct Sprite;
 struct SpriteVec {

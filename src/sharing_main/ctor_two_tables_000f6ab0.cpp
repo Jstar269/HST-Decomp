@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f6ab0 end=0x000f6c28 symbol=FUN_000f6ab0 lang=c++ */
 /* Clone of src/eboot/ctor_two_tables_000f13e8.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003b0b40;
 extern int DAT_0037e544;
 extern int DAT_0037da74;

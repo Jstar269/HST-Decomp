@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005982c end=0x00059a00 symbol=FUN_0005982c lang=c++ */
-/* Hand-written reconstruction: port of row_scale_inverse_00058b78.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of row_scale_inverse_00058b78.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef struct Vec4 {
     float x, y, z, w;
 } Vec4;

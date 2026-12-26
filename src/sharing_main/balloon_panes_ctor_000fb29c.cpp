@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fb29c end=0x000fb360 symbol=__ct__10C_000fb29cFv lang=c++ data=0x0037ef44 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037ef44-0x0037ef49) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037ef44-0x0037ef49) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Constructor of a polymorphic object (vtable 0x003b0aac, deleting dtor 0x000fb360) holding two 72-byte panes
    (polymorphic class with out-of-line ctor 0x000518d4 / dtor 0x000519d4, built by __construct_array): each pane
    is loaded from "data/menu/inpane/inp_fukidashi/" + "fukidashi000" / "moyamoya" (FUN_000143b0 = sprintf,

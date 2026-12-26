@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015bc5c end=0x0015be74 symbol=FUN_0015bc5c lang=c++ data=0x002de2f8 */
 /* Clone of src/sharing_main/load_scene_res_00168204.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002de2f8-0x002de34c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct layout, virtual deleting destructors, and null-checked allocations; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct layout, virtual deleting destructors, and null-checked allocations; exact match verified; names and types await human review. */
 struct Obj_00102e38 {
     virtual ~Obj_00102e38();
 };

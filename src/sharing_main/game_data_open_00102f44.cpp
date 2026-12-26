@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00102f44 end=0x00103b24 symbol=FUN_00102f44 lang=c++ rodata=0x002d1094 data=0x0037f3c4 helpers=FUN_00102388@0x00102388-0x001023b4 */
-/* Hand-written reconstruction: port of game_data_open_000fd850.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of game_data_open_000fd850.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* GameData::Open: finds a file in the index, reads it into the buffer, decodes it and tests its checksum. After an error the
    game data is closed and opened again; when that does not help a message is shown. */
 #include "hst/game_data.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b85a0 end=0x002b8778 symbol=FUN_002b85a0 lang=c++ */
 /* Clone of src/eboot/slot_owner_dtor_002a8de4.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_002b85a0.cpp); exact match verified; matching idioms: null tests of the inlined member destructors written twice, the vector size read for shrink() through a cast; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; matching idioms: null tests of the inlined member destructors written twice, the vector size read for shrink() through a cast; names and types await human review. */
 extern "C" {
 extern char DAT_003b31e4;
 extern void FUN_00000788(...);

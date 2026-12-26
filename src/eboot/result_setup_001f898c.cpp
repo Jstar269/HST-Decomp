@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f898c end=0x001f92ec symbol=FUN_001f898c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/match_profile.h"
 #include "hst/rival_chara.h"
 

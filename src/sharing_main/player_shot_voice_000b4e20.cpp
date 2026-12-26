@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b4e20 end=0x000b515c symbol=FUN_000b4e20 lang=c++ */
-/* Hand-written reconstruction: port of player_shot_voice_000b1e34.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_shot_voice_000b1e34.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Chooses what the character of a player says to a shot from the timing of the hit, tells an online game about it and
    starts the voice when the player is the one on screen. */
 #pragma inline_depth(8)

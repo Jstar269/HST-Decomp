@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011aaf4 end=0x0011acfc symbol=FUN_0011aaf4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7/v21c) corrected by hand: typed owner/deque/element structs (cdeque of 12-byte {int,int,float} with memberwise copy ctor, front() = buf_[start/42][start%42]), the `==10||==9||==8` chain is a `switch (first_kind) { case 8: case 9: case 10: ... default: }`; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21c) corrected by an AI agent: typed owner/deque/element structs (cdeque of 12-byte {int,int,float} with memberwise copy ctor, front() = buf_[start/42][start%42]), the `==10||==9||==8` chain is a `switch (first_kind) { case 8: case 9: case 10: ... default: }`; readability pass; exact match verified; names and types await human review. */
 enum { ELEMS_PER_BLOCK = 42, COUNT_SHORT = 30, COUNT_LONG = 45 };
 
 struct Elem {

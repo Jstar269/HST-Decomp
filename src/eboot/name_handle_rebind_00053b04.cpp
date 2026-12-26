@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053b04 end=0x00053e08 symbol=FUN_00053b04 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct IntVec;
 struct PtrVec;

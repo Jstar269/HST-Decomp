@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00184fac end=0x001851e0 symbol=FUN_00184fac lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (2 words off, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (2 words off, see trailing comments); names and types await human review. */
 struct Target { char pad[0x24]; int f24; int f28; };
 struct Pair { Target *t; int v; };
 struct Sub { char pad[0xf8]; int f0f8; char pad1[0x138 - 0xfc]; int f138; };

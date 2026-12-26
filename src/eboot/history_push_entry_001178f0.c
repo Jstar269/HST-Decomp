@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001178f0 end=0x00117a54 symbol=FUN_001178f0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Ninth-slot ring buffer (entry 0x70 bytes at +0x80): the reset branch must be `if (reset != 0) {init}
    else {store}` so that the likely branch jumps to the shared store, and the unk60 test is inverted the
    same way (`if (unk60 != idx2) unk60 = 0; else unk60 = (idx2+1)%9;`). */

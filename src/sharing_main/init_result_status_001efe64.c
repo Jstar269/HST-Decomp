@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001efe64 end=0x001eff94 symbol=FUN_001efe64 lang=c99 data=0x00393c84 */
 /* Clone of src/eboot/init_result_status_001e1c40.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00393c84-0x00393cf1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_layout.h"
 
 enum { STATUS_PANES = 5, STATUS_UNITS = 123, STATUS_REFS_A = 4, STATUS_REFS_B = 60 };

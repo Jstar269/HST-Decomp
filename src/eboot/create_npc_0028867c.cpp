@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028867c end=0x00288828 symbol=FUN_0028867c lang=c++ helpers=FUN_00286acc@0x00286acc-0x00286af8 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 struct ScriptData;
 struct ScriptActor;
 

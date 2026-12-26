@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261d70 end=0x00261e1c symbol=FUN_00261d70 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_00102c54();
 
 typedef struct Entry {

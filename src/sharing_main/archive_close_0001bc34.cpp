@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001bc34 end=0x0001bd2c symbol=FUN_0001bc34 lang=c++ helpers=FUN_0001b6b4@0x0001b6b4-0x0001b6e0 */
-/* Hand-written reconstruction: port of archive_close_0001c104.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of archive_close_0001c104.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { FILE_MODE_NONE = 4 };
 
 struct Archive {

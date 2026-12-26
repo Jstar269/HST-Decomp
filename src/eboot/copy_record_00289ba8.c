@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289ba8 end=0x00289c3c symbol=FUN_00289ba8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed the copied record fields as floats; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed the copied record fields as floats; readability pass; exact match verified; names and types await human review. */
 #include "hst/vec.h"
 
 /* Record pool: the number of records in use and the start of the record array. */

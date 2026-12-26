@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00294d9c end=0x0029513c symbol=FUN_00294d9c lang=c++ */
-/* Hand-written reconstruction: port of player_sync_00283874.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_sync_00283874.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015a844 end=0x0015aa1c symbol=FUN_0015a844 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: positive `if (bit && F(..) == 0)` else-if chain instead of the inverted nests, signed char flag byte, unsigned char global, int-returning F; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: positive `if (bit && F(..) == 0)` else-if chain instead of the inverted nests, signed char flag byte, unsigned char global, int-returning F; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

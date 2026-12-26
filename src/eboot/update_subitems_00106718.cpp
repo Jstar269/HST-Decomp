@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00106718 end=0x001067c0 symbol=FUN_00106718 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: structured node and host types, early return on non-zero skip, #pragma opt_strength_reduction off; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: structured node and host types, early return on non-zero skip, #pragma opt_strength_reduction off; readability pass; exact match verified; names and types await human review. */
 #include "hst/ui_node.h"
 
 #pragma opt_strength_reduction off

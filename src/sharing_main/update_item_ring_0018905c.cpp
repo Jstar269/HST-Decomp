@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018905c end=0x00189578 symbol=FUN_0018905c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the item ring owner (same TU as FUN_00188a90/FUN_00188dc8/FUN_00189578): while the
    current item is in state 2/3 the ring angle ry advances by speed*20 degrees until it crosses zero (then the
    item gets 5 or 4); the yaw/pitch/roll matrix built from the identity DAT_002cc260 plus the position row is

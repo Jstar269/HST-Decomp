@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044858 end=0x0004490c symbol=FUN_00044858 lang=c++ */
-/* Hand-written reconstruction from the disassembly (twin of src/sharing_main/text_char_width_000449fc.cpp with the addresses substituted; matching idiom: the fixed-pitch case is a `static inline` helper with early returns, which keeps retail's own join block for its if/else); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (twin of src/sharing_main/text_char_width_000449fc.cpp with the addresses substituted; matching idiom: the fixed-pitch case is a `static inline` helper with early returns, which keeps retail's own join block for its if/else); exact match verified; names and types await human review. */
 /* gf_string.cpp (the assert in the Sharing twin's callee names the file): width of one character
    code. FUN_00043f38 looks the code up and fills three float pairs (named as in
    text_layout_height_00044ae4.c); with a fixed pitch set (signed byte at +0x1c) the width is that

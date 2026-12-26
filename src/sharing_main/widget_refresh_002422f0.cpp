@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002422f0 end=0x002424e0 symbol=FUN_002422f0 lang=c++ rodata=0x002da228 */
 /* Clone of src/eboot/widget_refresh_002321f0.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: the tests read `int m = self->mode;` back after the store (the parameter itself then stays in a1 for the store). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: the tests read `int m = self->mode;` back after the store (the parameter itself then stays in a1 for the store). */
 struct Ctl {
     virtual void v0();
     virtual void SetEnabled(bool on);

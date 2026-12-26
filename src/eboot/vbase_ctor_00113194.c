@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00113194 end=0x00113314 symbol=FUN_00113194 lang=c99 helpers=FUN_00112cc0@0x00112cc0-0x00112e10 */
-/* Ghidra pseudocode (hstgen.py tag from the lane-fm7 near miss) corrected by hand: base = self + 0xc for the sub-object members, vbase offsets through a char * local t = (char *)self + 0x110, FUN_00112cc0 defined static in front (placed by helpers=, hand-copied from src/eboot/obj_init_00112cc0.c) with an unused third parameter and the dummy argument &DAT_00307d50; matching idioms: the char * t used for the +4 store, the dummy third argument; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag from the lane-fm7 near miss) corrected by an AI agent: base = self + 0xc for the sub-object members, vbase offsets through a char * local t = (char *)self + 0x110, FUN_00112cc0 defined static in front (placed by helpers=, hand-copied from src/eboot/obj_init_00112cc0.c) with an unused third parameter and the dummy argument &DAT_00307d50; matching idioms: the char * t used for the +4 store, the dummy third argument; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002bc410;

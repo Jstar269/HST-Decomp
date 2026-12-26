@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b91d8 end=0x000b95c0 symbol=FUN_000b91d8 lang=c++ */
-/* Hand-written reconstruction: port of stable_sort_to_buffer_000b5ee8.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the casts of the first iterator (only form that copies it through its home slot; names and types await human review. */
+/* Reconstruction by an AI agent: port of stable_sort_to_buffer_000b5ee8.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the casts of the first iterator (only form that copies it through its home slot; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Stable sort of draw records into the uninitialised buffer: one and two records directly, up to twenty by an
    insertion sort in place, more by two sorted halves in the buffer half of which is merged. */

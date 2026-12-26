@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b57f8 end=0x001b5c44 symbol=FUN_001b57f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane ol3 near miss wip/lob_se_request_001b57f8.cpp, finished by lane pn4); exact match verified; matching idiom: the frames loop mixes direct `size` reads (CSE'd with the guard) and const getters Count()/Data() (reloaded per pass), written as `if (i < size) do {..} while (i < Count());` with an if-assigned clamp index in at(); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane ol3 near miss wip/lob_se_request_001b57f8.cpp, finished by lane pn4); exact match verified; matching idiom: the frames loop mixes direct `size` reads (CSE'd with the guard) and const getters Count()/Data() (reloaded per pass), written as `if (i < size) do {..} while (i < Count());` with an if-assigned clamp index in at(); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

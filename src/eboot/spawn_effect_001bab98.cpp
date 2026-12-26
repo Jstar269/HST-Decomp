@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bab98 end=0x001bace8 symbol=FUN_001bab98 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (wip/spawn_effect_001bab98.cpp was the starting point: the 2nd argument of FUN_00205df4 is the unsigned char result of FUN_001baf80, passed as an unsigned char parameter); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (wip/spawn_effect_001bab98.cpp was the starting point: the 2nd argument of FUN_00205df4 is the unsigned char result of FUN_001baf80, passed as an unsigned char parameter); names and types await human review. */
 
 extern "C" int FUN_0019d474();
 extern "C" int FUN_0016b1dc(void *p);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126b40 end=0x00126c8c symbol=FUN_00126b40 lang=c++ */
 /* Clone of src/eboot/action_scale_setup_0011b96c.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Debug-flag gated update: after a global subsystem check, writes the pair of timer values at +0x24/+0x28 of the node payload, a scale in [0..1] derived from +0xcc, an intensity from +0xb8 and one more scale at +0x78, then flushes and advances the handler. */
 
 extern unsigned DAT_0037c440;

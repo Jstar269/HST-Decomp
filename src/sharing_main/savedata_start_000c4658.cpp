@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c4658 end=0x000c4a80 symbol=FUN_000c4658 lang=c++ rodata=0x002d0358 data=0x0037c32c */
-/* Hand-written reconstruction: port of savedata_start_000c0fb8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of savedata_start_000c0fb8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills the parameter block of the system's savedata dialog for the pack's mode and layout and starts the dialog.
    Returns 0 when it does not start. */
 #include "hst/data_pack.h"

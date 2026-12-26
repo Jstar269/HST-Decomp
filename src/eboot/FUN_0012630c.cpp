@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012630c end=0x001264f8 symbol=FUN_0012630c lang=c++ data=0x002da210 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002da210-0x002da283) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002da210-0x002da283) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 enum {
     RECV_SIZE = 0x1690,            /* bytes received per packet */
     RING_LIMIT = 0x4000,           /* receive ring capacity */

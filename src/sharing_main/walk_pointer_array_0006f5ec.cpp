@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f5ec end=0x0006f680 symbol=FUN_0006f5ec lang=c++ */
 /* Clone of src/eboot/walk_pointer_array_0006df50.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction: port of walk_pointer_array_001c8a7c.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of walk_pointer_array_001c8a7c.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct It {
     int *p;
     It(int *x) : p(x) {}

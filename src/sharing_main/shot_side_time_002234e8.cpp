@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002234e8 end=0x00223970 symbol=FUN_002234e8 lang=c++ */
-/* Hand-written reconstruction: port of shot_side_time_0021465c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_side_time_0021465c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 extern "C" float sqrtf(float);

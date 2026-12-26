@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00262c00 end=0x00262fd8 symbol=FUN_00262c00 lang=c++ rodata=0x002dac4c */
 /* Clone of src/eboot/step_display_controller_002528ac.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/disp_ctx.h"
 struct DispVt {
     virtual void fn0();

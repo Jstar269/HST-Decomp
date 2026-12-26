@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00192ce8 end=0x00193178 symbol=FUN_00192ce8 lang=c++ */
-/* Hand-written reconstruction: port of result_page_update_0018659c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_page_update_0018659c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the result page: four stat frames (the last one only in game mode 5), four stat icons that light up when
    their bonus was earned, and the four captions with the numbers of the finished round. */
 struct Icon {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00103ce0 end=0x00104c64 symbol=FUN_00103ce0 lang=c++ data=0x0037f5f4 helpers=FUN_00102388@0x00102388-0x001023b4 */
-/* Hand-written reconstruction: port of bundle_read_file_000fe448.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bundle_read_file_000fe448.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* FileBundle::ReadFile: reads one file out of a bundle on the Memory Stick (index, decoding and checksum as for the game data).
    Returns its size, -1 when it does not fit or the user gave up, 0 when it is missing. */
 #include "hst/game_data.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026340c end=0x00263580 symbol=FUN_0026340c lang=c++ */
 /* Clone of src/eboot/build_view_002530b8.cpp (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Builds a view object: 4x4 frame from src, stores its last three rows into the object at 0x1d0..0x1fc in
    reverse row order, sets up the 480x272 projection from two floats at src+0x20, then feeds the two
    billboard axes at src+0x30/src+0x40 through the mesh slots at 0,1 and finishes with the pending payload. */

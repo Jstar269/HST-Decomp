@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bee50 end=0x002befc0 symbol=FUN_002bee50 lang=c99 */
-/* Hand-written reconstruction: port of struct_array_shift_002af480.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of struct_array_shift_002af480.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_003abef4[], DAT_003abfa4[], DAT_003abf44[];
 extern void FUN_002be7c0(const char *, ...);
 

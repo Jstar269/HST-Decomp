@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a9b8 end=0x0028ac5c symbol=FUN_0028a9b8 lang=c++ */
-/* Hand-written reconstruction: C++ struct copy with 25-iteration unrolled string copy,
+/* Reconstruction by an AI agent: C++ struct copy with 25-iteration unrolled string copy,
    FUN_0022cad0 check, 3-state f10 dispatch, vector erase with empty Tag temporary,
    and Item loop with inlined vector push_back. 173/169 words (4 words over). */
 

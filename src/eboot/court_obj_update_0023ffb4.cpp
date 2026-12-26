@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023ffb4 end=0x00241164 symbol=FUN_0023ffb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Runs an object of the court for one frame: its animation, its sounds and, when a ball hits it, its flight. */
 #pragma inline_depth(8)
 struct V4 {

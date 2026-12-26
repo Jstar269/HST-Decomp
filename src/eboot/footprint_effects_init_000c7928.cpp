@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c7928 end=0x000c7cd0 symbol=FUN_000c7928 lang=c++ data=0x002d5f4c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (10 strings, 0x002d5f4c-0x002d6125) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (10 strings, 0x002d5f4c-0x002d6125) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Effect;
 struct Anim;
 

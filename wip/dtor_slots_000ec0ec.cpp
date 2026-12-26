@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec0ec end=0x000ec204 symbol=FUN_000ec0ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; near miss (29 of 70 words differ). */
+/* Reconstruction by an AI agent from the disassembly; near miss (29 of 70 words differ). */
 /* Virtual destructor of a class that owns an array of 16 slots (each slot 96 bytes apart, the
    managed pointer at +0x40 of the slot): the vtable pointer is reset to the base vtable
    (DAT_00307728), the base destructor FUN_000ec664 is called, then every slot that still holds a

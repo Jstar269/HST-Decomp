@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e5948 end=0x000e59e4 symbol=FUN_000e5948 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py candidate FUN_000e5948) corrected by hand: single null-tested new/construct chain with the store after the if; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py candidate FUN_000e5948) corrected by an AI agent: single null-tested new/construct chain with the store after the if; readability pass; exact match verified; names and types await human review. */
 
 #define CHILD_SIZE 0xc0
 

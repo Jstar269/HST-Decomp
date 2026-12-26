@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029bd0c end=0x0029bf68 symbol=FUN_0029bd0c lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/net_adhoc.h"
 #include "hst/utility_params.h"
 

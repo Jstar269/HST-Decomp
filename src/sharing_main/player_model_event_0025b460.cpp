@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025b460 end=0x0025b7a8 symbol=FUN_0025b460 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/event_retry_0024b258.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/event_retry_0024b258.c); exact match verified; names and types await human review. */
 /* Event handler of a player model: event 8 ends the queued motion, events 14 and 22 pick the next state from the
    queued motion and its level, event 24 resets the object. */
 struct Vec4 {

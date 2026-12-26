@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004ffc4 end=0x00050044 symbol=FUN_0004ffc4 lang=c99 */
 /* Clone of src/sharing_main/dispatch_obj_kind_000508a0.c (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: switch statement on obj->kind with inner result variable assigned to outer result; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: switch statement on obj->kind with inner result variable assigned to outer result; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00244308 end=0x002444b0 symbol=FUN_00244308 lang=c99 */
-/* Hand-written reconstruction from the disassembly, restarting from wip/court_effect_update_00244308.c (lane dsn7): the goto into the second block is a switch with the cars case falling through into the radio-helicopter case; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, restarting from wip/court_effect_update_00244308.c (lane dsn7): the goto into the second block is a switch with the cars case falling through into the radio-helicopter case; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Court effect object: only the fields this update uses. */

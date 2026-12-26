@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028966c end=0x002896f8 symbol=FUN_0028966c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: initialize the allocation before the positive-size retry loop. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: initialize the allocation before the positive-size retry loop. */
 
 extern int DAT_002fec20;
 extern unsigned char DAT_0030a038;

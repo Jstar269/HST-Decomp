@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00124b98 end=0x00124bf8 symbol=FUN_00124b98 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 typedef struct TimedObj {
   char pad0[0x48];
   float unk48;     /* 0x48 */

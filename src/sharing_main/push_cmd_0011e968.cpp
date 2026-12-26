@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011e968 end=0x0011eab8 symbol=FUN_0011e968 lang=c++ */
-/* Hand-written reconstruction: port of push_cmd_00114190.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared fallback. */
+/* Reconstruction by an AI agent: port of push_cmd_00114190.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared fallback. */
 typedef struct { int a, b, c, d; } Cmd;
 typedef struct { float v[4]; } V4;
 struct Tag {};

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015dec0 end=0x0015df28 symbol=FUN_0015dec0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: loop index declared before the walking pointer (s-register order); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: loop index declared before the walking pointer (s-register order); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { SLOT_COUNT = 3 };

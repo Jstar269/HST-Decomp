@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a4ca4 end=0x002a4d64 symbol=FUN_002a4ca4 lang=c99 */
 /* Clone of src/eboot/mat4_row_replace_store_00293698.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float m[16]; } Mat4;
 
 typedef struct {

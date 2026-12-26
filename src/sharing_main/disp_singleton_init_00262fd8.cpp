@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00262fd8 end=0x00263224 symbol=FUN_00262fd8 lang=c++ */
 /* Clone of src/eboot/disp_singleton_init_00252c84.cpp (hstclone.py tag fm4c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct DispVt {
   virtual void fn0();
   virtual void fn1();

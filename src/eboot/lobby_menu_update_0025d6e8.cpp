@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025d6e8 end=0x0025dd90 symbol=FUN_0025d6e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (layout and helpers after titleinfo_menu_update_0028e750.cpp and center_two_widgets_x_0025d5c4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (layout and helpers after titleinfo_menu_update_0028e750.cpp and center_two_widgets_x_0025d5c4.cpp); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/text_bank_lookup.h"
 

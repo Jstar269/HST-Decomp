@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00262c14 end=0x0026330c symbol=FUN_00262c14 lang=c++ */
-/* Hand-written reconstruction from the disassembly (screen layout of room_menu_set_mode_002628b4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (screen layout of room_menu_set_mode_002628b4.cpp); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 enum { SEATS = 4, SEAT_OPEN = 3, HOLD_FRAMES = 15, FADE_LEAVE = 30, FADE_START = 60 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c8d8 end=0x0022c928 symbol=FUN_0022c8d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: put the set-bit path in the true arm and clear in the else arm. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: put the set-bit path in the true arm and clear in the else arm. */
 #include "hst/types.h"
 #include "hst/entry_flags.h"
 

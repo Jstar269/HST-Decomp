@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002639f0 end=0x00263a60 symbol=FUN_002639f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* adhoc_common.cpp (assert strings, line 173): index of a court id in m_court_id; member names from the neighbouring
    getter's assert "court_id >= 0 && court_id < m_court_id_num" (0x00263998). */
 struct AdhocCommon {

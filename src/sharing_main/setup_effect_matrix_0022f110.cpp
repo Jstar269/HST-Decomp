@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022f110 end=0x0022f290 symbol=setup_effect_matrix_0022f110 lang=c++ */
 /* Clone of src/eboot/setup_effect_matrix_0021fb9c.cpp (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Copy the default 4x4 matrix, replace the translation row with the position argument, and dispatch to effect systems. */
 
 struct Vec4 {

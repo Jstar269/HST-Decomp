@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001668dc end=0x001669a4 symbol=FUN_001668dc lang=c++ */
 /* Clone of src/eboot/release_slots_virtual_calls_0015a304.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: byte flag unsigned char (lbu), the two indirect calls written as C++ virtual calls (slot 3), loop index declared before the walking pointer for the s-registers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: byte flag unsigned char (lbu), the two indirect calls written as C++ virtual calls (slot 3), loop index declared before the walking pointer for the s-registers; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" void FUN_001669a4(...);

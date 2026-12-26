@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021d9e0 end=0x0021dbd8 symbol=FUN_0021d9e0 lang=c++ */
-/* Hand-written reconstruction: port of ai_collect_actions_0020edac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_collect_actions_0020edac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Collects the actions of one mode that the AI player may choose now. An excluded action is left out; one that its level
    allows counts once, and once more for every time it is in the extra list. Returns how many there are. */
 struct Action {

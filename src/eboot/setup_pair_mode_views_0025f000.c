@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f000 end=0x0025f0c4 symbol=FUN_0025f000 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a7/v21/FUN_0025f000.c (tag: a7) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a7) */
 extern unsigned char DAT_003417be;
 
 typedef struct PairScreen {

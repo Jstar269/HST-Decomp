@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4b64 end=0x001b4c84 symbol=FUN_001b4b64 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/free_slot_001b4b64.c, restructured after the exact twin src/eboot/dup_release_001b4c84.c; MATCH-PENDING matching idiom: the entry address is taken through a reference to the four-entry array (a direct &table->unk778[index] adds in the other order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/free_slot_001b4b64.c, restructured after the exact twin src/eboot/dup_release_001b4c84.c; MATCH-PENDING matching idiom: the entry address is taken through a reference to the four-entry array (a direct &table->unk778[index] adds in the other order); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 #define SHARE_LIMIT 2    /* a slot object is deleted only when fewer than this many entries use it */

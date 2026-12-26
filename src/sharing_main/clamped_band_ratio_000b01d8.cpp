@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b01d8 end=0x000b072c symbol=FUN_000b01d8 lang=c++ */
-/* Hand-written reconstruction: port of clamped_band_ratio_000ad6a0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of clamped_band_ratio_000ad6a0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern const char DAT_0037a6cc[], DAT_0037a8b8[], DAT_0037a704[];
 extern const char DAT_0037ad60[], DAT_0037ad74[], DAT_0037ad9c[], DAT_0037adb0[], DAT_0037adc0[];

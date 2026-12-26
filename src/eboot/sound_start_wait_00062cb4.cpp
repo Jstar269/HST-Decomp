@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00062cb4 end=0x00062e40 symbol=FUN_00062cb4 lang=c++ */
 /* Clone of src/sharing_main/sound_start_wait_00063b78.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Voice {
     int f0;
     int id;

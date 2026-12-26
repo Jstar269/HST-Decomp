@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b880 end=0x0001b918 symbol=FUN_0001b880 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Poll loop: waits until FUN_002b7cf8() reports bit 0x20, logging DAT_002cfb08 through FUN_0001b918 once per
    pass, releasing the object held in DAT_00338ac4 through FUN_0000bb190 when its +40 field is 11, and sleeping
    1,000,000us per pass; the terminal sleep(100) is shared with the early-exit path (the li a0,100 in the

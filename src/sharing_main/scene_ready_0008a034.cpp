@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008a034 end=0x0008a144 symbol=FUN_0008a034 lang=c++ */
 /* Clone of src/eboot/scene_ready_000888dc.cpp: addresses substituted; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
 /* Whether the scene may go on: nothing blocks it in its current state and its timer has run down. */
 #include "hst/scene.h"
 #include "hst/rule_obj.h"

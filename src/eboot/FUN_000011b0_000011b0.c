@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000011b0 end=0x00001314 symbol=FUN_000011b0 lang=c99 */
 /* Clone of src/sharing_main/FUN_000011b0.c (hstclone.py tag c042120): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: unsigned char read pointer for the 32-bit little-endian load, redundant first store of info.b before the ternary; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: unsigned char read pointer for the 32-bit little-endian load, redundant first store of info.b before the ternary; names and types await human review. */
 struct Ctx {
     int a;
     int b;

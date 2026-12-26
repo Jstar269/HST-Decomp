@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001afa1c end=0x001b15ac symbol=FUN_001afa1c lang=c++ rodata=0x002d3358 */
-/* Hand-written reconstruction: port of kak_manager_input_001a2450.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of kak_manager_input_001a2450.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Buttons of the character confirmation screen: on the main row, in its menu, and on each page of the menu. */
 #define HST_SHARING_MAIN
 #define HST_SHARING_MAIN

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110adc end=0x00110be0 symbol=FUN_00110adc lang=c99 */
 /* Clone of src/eboot/text_set_relocate_0010ad1c.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Relocates a 'TO1' text-set file in place: entry table at +16, each entry holds a pointer table (rebased) whose words are rebased too. Matching idiom: integer address arithmetic `(int)ctx->entries + off` through int* temporaries, declaration order j,i,off,p,q,q2. */
 typedef struct Entry {
     int *ptrs;

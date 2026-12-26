@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001be728 end=0x001be968 symbol=FUN_001be728 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Sets the item table to everything (full) or to an empty start: the money, the rank, the invitations and the records. */
 enum { RECORDS = 40, MONEY_FULL = 9999999, INVITATIONS_FULL = 99 };
 enum Rank { RANK_FIRST = 0, RANK_LAST = 16 };

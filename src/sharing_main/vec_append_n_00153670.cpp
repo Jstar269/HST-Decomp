@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00153670 end=0x001538d4 symbol=FUN_00153670 lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the EBOOT instance src/eboot/vec_append_n_001167fc.cpp: 32-byte element of five floats with a user memberwise copy constructor, Sharing reserve 0x156f70 and buffer destructor 0x1564f4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the EBOOT instance src/eboot/vec_append_n_001167fc.cpp: 32-byte element of five floats with a user memberwise copy constructor, Sharing reserve 0x156f70 and buffer destructor 0x1564f4); exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer (template instance, twin of EBOOT
    0x147d88): grow the capacity (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less than
    needed), reserve through an inline chain that builds the char flag one level below reserve(),

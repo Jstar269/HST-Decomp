@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c5014 end=0x000c50c4 symbol=FUN_000c5014 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: byte entries as a typed 7-byte struct array (unsigned char flag, lbu), for-loop with signed bound (blez) and index declared before use; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: byte entries as a typed 7-byte struct array (unsigned char flag, lbu), for-loop with signed bound (blez) and index declared before use; readability pass; exact match verified; names and types await human review. */
 #include "hst/member_session.h"
 
 #define PLAYERS_SINGLES 2

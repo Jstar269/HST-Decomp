@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bd480 end=0x000bd568 symbol=FUN_000bd480 lang=c++ data=0x002d5498 */
-/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by hand: typed 7-byte entry struct (unsigned char on = lbu) and slot array member addressed as g->slots[idx] at every use (the local-pointer form flips the addu operands), allocation stored with the merged store (beqzl) and o->c written through the new object; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d5498-0x002d54e2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by an AI agent: typed 7-byte entry struct (unsigned char on = lbu) and slot array member addressed as g->slots[idx] at every use (the local-pointer form flips the addu operands), allocation stored with the merged store (beqzl) and o->c written through the new object; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d5498-0x002d54e2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/member_host.h"
 
 extern "C" {

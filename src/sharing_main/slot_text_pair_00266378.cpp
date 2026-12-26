@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00266378 end=0x002664fc symbol=FUN_00266378 lang=c++ */
 /* Clone of src/eboot/slot_text_pair_00255ec8.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the slot base is formed offset-first from a named `off = slot * 4`; the first slot pointer is
    taken before the first test and the second inside the first `if` (nested ifs, not `&&`). */
 extern char DAT_002d10cc[];

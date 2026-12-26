@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c3280 end=0x001c352c symbol=FUN_001c3280 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from wip/state_step_001c3280.c, lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from wip/state_step_001c3280.c, lane dsn8); exact match verified; names and types await human review. */
 #include "hst/lobby_step.h"
 
 extern char DAT_002c0e20;

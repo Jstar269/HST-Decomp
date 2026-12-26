@@ -21,7 +21,14 @@ instruction pasted as text is the thing to find):
                     whose function [start, end) is not inside one of the SDK and library units of data/sdk-gcc4-units.json
                     (tools/hstsdkunits.py): game code keeps mwccpsp. gcc171n and gcc333xn (-fno-strict-aliasing) are
                     bound to that file's "no_strict_aliasing" ranges, the sound library, in the same way; gcc404n (the
-                    same option) to "no_strict_aliasing_gcc4", the display-list and model library
+                    same option) to "no_strict_aliasing_gcc4", the display-list and model library; gcc171a (an option for
+                    the assembler) to memcpy of ORIGINAL_ASSEMBLY
+  <profile>-outside-runtime  a header with an older build of mwccpsp (OLDER_MWCC_PROFILES, owner decision 2026-12-25)
+                    that is not a function of CodeWarrior's C++ runtime: its [start, end) must lie inside MWCC_RUNTIME, in
+                    EBOOT.BIN or the Sharing module, without helpers=, and its symbol must be a runtime name (MW_RUNTIME:
+                    origin class mw-runtime). The game's own code keeps build 219. Any other cc=mwcc... is refused too
+                    (unknown-mwcc-profile)
+  unread-profile-key  a header with profile= (the key is cc=), or a cc= with a blank before or after the name
 
 Tagged but allowed:
 
@@ -41,6 +48,11 @@ Tagged but allowed:
                          `.set push|pop|noreorder|reorder|nomacro|macro` (the SDK's VFPU blocks are wrapped in
                          `.set push; .set noreorder ... .set pop`, which is why retail keeps a `nop` after them in a
                          return's delay slot). Anything else stays asm-emit (refused).
+  original-assembly      project rule (owner decision 2026-12-25): assembly in the source of one of the five functions of
+                         ORIGINAL_ASSEMBLY, which were assembly in the original too. The source's HSTMATCH header must
+                         name an entry exactly (module, start, end and symbol, no helpers=), and the assembly may hold
+                         only the instructions of that entry, labels and the directives of ORIGINAL_DIRECTIVE. The
+                         assembly of any other source, and anything else in these, stays asm-emit (refused).
   steer-pragma           project rule (owner decision 2026-11-09): an optimiser-pass switch (STEER_PRAGMAS:
                          opt_lifetimes, opt_dead_assignments, opt_propagation, ...) that the compiler documents,
                          set for the one function it makes byte-identical. It must be scoped (`#pragma push` /
@@ -135,8 +147,23 @@ SDK_ONLY_PROFILES = {"gcc404x", "gcc404d", "gcc333x", "gcc333xl", "gcc333xb", "g
 NO_ALIASING_PROFILES = {"gcc171n", "gcc333xn"}
 # families allowed only inside its "no_strict_aliasing_gcc4" ranges (the display-list and model library)
 NO_ALIASING_GCC4_PROFILES = {"gcc404n"}
+# families with an option for the assembler, allowed only for memcpy of ORIGINAL_ASSEMBLY: newlib's `ulw` and `usw`
+ASSEMBLER_OPTION_PROFILES = {"gcc171a"}
 # GCC families allowed at any address; a gcc family in none of these sets is refused until it is put in one
 OPEN_PROFILES = {"gcc131", "gcc131x", "gcc171", "gcc171x", "gcc171l", "gcc402x"}
+# Older builds of mwccpsp, allowed only for CodeWarrior's C++ runtime, which came to the game as a compiled library
+# (owner decision 2026-12-25: there only). The range is the part where the builds were told apart: from 0x3000 on build
+# 219 and the older ones give the same code (docs/MWCC-NOTES.md, 2026-12-25). Not in a data file on purpose: a wider
+# range needs the owner's decision.
+DEFAULT_MWCC = "mwcc219"
+OLDER_MWCC_PROFILES = {"mwcc205"}
+MWCC_RUNTIME = {"EBOOT.BIN": (0x6e8, 0x3000), "hstp_trans_main.prx": (0x6e8, 0x3000)}    # the same block in both
+# Names of the Metrowerks C++ runtime support functions (pointer-to-member-function helpers, array
+# construction/destruction, global object registration, operator new). Compiler-generated __ct__/__dt__ member names
+# of the game's classes are NOT runtime and stay `game` (tools/hstorigin.py).
+MW_RUNTIME = re.compile(r"^(?:__ptmf_\w+|__destroy_\w+|__construct_\w+|__register_global_object|"
+                        r"__destroy_global_chain|__init_cpp_exceptions|__fini_cpp_exceptions|"
+                        r"__nw__FUi(?:RCQ23std9nothrow_t)?)$")
 SDK_UNITS_FILE = Path("data") / "sdk-gcc4-units.json"
 _sdk_units: dict = {}
 
@@ -162,6 +189,17 @@ def in_sdk_unit(header: dict, root: Path = ROOT, key_name: str = "modules") -> b
     # helpers= places further functions at their own addresses; hstmatch.py takes it for mwccpsp sources only
     return not header.get("helpers") and any(
         lo <= start < end <= hi for lo, hi in sdk_units(root, key_name).get(header.get("module", ""), []))
+
+
+def in_mwcc_runtime(header: dict) -> bool:
+    """Whether the header (its values as written) names one function of CodeWarrior's C++ runtime by a runtime name."""
+    lo, hi = MWCC_RUNTIME.get(header.get("module", ""), (0, 0))
+    try:
+        start, end = int(header["start"], 16), int(header["end"], 16)
+    except (KeyError, ValueError):
+        return False
+    return (lo <= start < end <= hi and not header.get("helpers")
+            and MW_RUNTIME.match(header.get("symbol", "")) is not None)
 
 
 @dataclass(frozen=True)
@@ -408,7 +446,8 @@ def decode_template(template: str) -> str | None:
     """An asm template as the compiler hands it to the assembler: every C escape decoded, octal (`\\012`) and hex
     (`\\x0a`) included, and a backslash-newline removed; tabs become spaces. None when the decoded text holds
     anything but printable ASCII, spaces, tabs and newlines, or a backslash: an escape the assembler could read as
-    a line or statement separator (`\\012`, `\\073`), a macro argument or a second instruction."""
+    a line or statement separator (`\\012`, `\\073`), a macro argument or a second instruction; and when it holds a
+    `/*`: the assembler skips a comment, over line ends too, so what follows it on a line would not be read here."""
     out: list[str] = []
     i, n = 0, len(template)
     while i < n:
@@ -436,7 +475,7 @@ def decode_template(template: str) -> str | None:
         else:
             return None
     text = "".join(out)
-    if BACKSLASH in text or any(not (ch in "\n\t" or " " <= ch <= "~") for ch in text):
+    if BACKSLASH in text or "/*" in text or any(not (ch in "\n\t" or " " <= ch <= "~") for ch in text):
         return None
     return text.replace("\t", " ")
 
@@ -468,6 +507,76 @@ def vfpu_only(template: str, operands: list[tuple[str | None, str]] | None = Non
 def vfpu_allowed(text: str, header: dict | None) -> bool:
     """The source-level conditions of the VFPU rule: header key `asm=vfpu` and a line `Original inline VFPU asm: ...`."""
     return header is not None and header.get("asm") == "vfpu" and bool(VFPU_REASON.search(text))
+
+
+# The five functions that may be assembly (owner decision 2026-12-25), the same in both program files: they were
+# assembly in the original. {symbol: (start, end, instructions its assembly may use, why it is not C)}. A sixth needs
+# the owner's decision, not only a line here.
+ORIGINAL_ASSEMBLY_MODULES = ("EBOOT.BIN", "hstp_trans_main.prx")
+WHOLE_FUNCTION = frozenset(("add addiu addu b beq bgez bltz bne bnez j jal jr l.s lbu lw lwc1 move nop or s.s sub "
+                            "subu sw swc1").split())
+ORIGINAL_ASSEMBLY = {
+    "__ptmf_scall": (0x100c, 0x1040, WHOLE_FUNCTION,
+                     "CodeWarrior's call through a C++ member pointer: it gets the pointer in $t9 and jumps to the member "
+                     "with every argument register as the caller left it"),
+    "FUN_000025a8": (0x25a8, 0x260c, WHOLE_FUNCTION,
+                     "CodeWarrior's jump into a catch block: it loads every saved register and the stack pointer from a "
+                     "record and does not return"),
+    "__throw": (0x260c, 0x2688, WHOLE_FUNCTION,
+                "CodeWarrior's throw: it stores the saved registers as the thrower left them, before a compiled function "
+                "would have changed them"),
+    "memcpy": (0x11090, 0x1119c, frozenset(("ulw", "usw")),
+               "newlib's libc/machine/mips/memcpy.c: C with two assembly statements, the unaligned load and store"),
+    "strlen": (0x14a40, 0x14a58, WHOLE_FUNCTION, "newlib's libc/machine/mips/strlen.c: assembly for 32-bit MIPS"),
+}
+# the directives such assembly may hold; .globl, .ent and .end only with the function's own name
+ORIGINAL_DIRECTIVE = re.compile(r"\.set\s+(?:push|pop|noreorder|reorder|nomacro|macro|noat|at)|\.(?:globl|ent|end)\s+(\w+)")
+ASM_LABEL = re.compile(r"[A-Za-z_$.\d][\w$.]*:\s*")
+# a CodeWarrior assembly function, `asm void f(void) { ... }`
+ASM_FUNCTION = re.compile(r"asm\s+[\w\s*]+\([\w\s*,]*\)\s*\{([^{}]*)\}")
+HASH = re.compile(r"#|%:|\?\?=")
+
+
+def original_assembly(header: dict | None) -> str | None:
+    """The name of the ORIGINAL_ASSEMBLY entry that the header (its values as written) names exactly, or None."""
+    if header is None or header.get("module") not in ORIGINAL_ASSEMBLY_MODULES or header.get("helpers"):
+        return None
+    entry = ORIGINAL_ASSEMBLY.get(header.get("symbol", ""))
+    try:
+        span = int(header["start"], 16), int(header["end"], 16)
+    except (KeyError, ValueError):
+        return None
+    return header["symbol"] if entry and entry[:2] == span else None
+
+
+def original_assembly_only(code: str, pos: int, name: str) -> bool:
+    """True when the asm statement or CodeWarrior asm function whose keyword is at `pos` holds at least one instruction,
+    and only instructions, labels and directives that the ORIGINAL_ASSEMBLY entry `name` allows. A CodeWarrior function
+    is code, not a string, so its source may hold no `#` in any spelling: a macro could stand for an instruction."""
+    function = ASM_FUNCTION.match(code, pos)
+    if function:
+        body = None if HASH.search(code) else function.group(1)
+    else:
+        template = asm_template(code, pos)
+        body = None if template is None else decode_template(template)
+    if body is None:
+        return False
+    seen = False
+    for part in re.split(r"[\n;]", body):
+        part = part.split("#", 1)[0].strip()
+        while label := ASM_LABEL.match(part):
+            part = part[label.end():]
+        if not part:
+            continue
+        directive = ORIGINAL_DIRECTIVE.fullmatch(part)
+        if directive:
+            if directive.group(1) not in (None, name):
+                return False
+        elif part.split()[0] in ORIGINAL_ASSEMBLY[name][2]:
+            seen = True
+        else:
+            return False
+    return seen
 
 
 REGISTER_BINDING = re.compile(r"""^\s*(?:static\s+|volatile\s+|const\s+)*register\b[^;{}]*?(?<![\w$])(?:__asm__|__asm|asm)\s*\(\s*["']\$?\w+["']\s*\)\s*(?:=[^;]*)?;?\s*$""", re.S)
@@ -519,6 +628,7 @@ def check_text(text: str, header: dict | None = None, tree: str = "src", root: P
     findings: list[Finding] = []
     lines = text.split("\n")
     vfpu_ok = vfpu_allowed(text, header)
+    original = original_assembly(header)
     code_lines = code.split("\n")
     for m in ASM_TOKEN.finditer(code):
         stmt = _statement_around(code, m.start())
@@ -533,6 +643,8 @@ def check_text(text: str, header: dict | None = None, tree: str = "src", root: P
         elif (vfpu_ok and (tpl := asm_template(code, m.start())) is not None
               and vfpu_only(tpl, asm_operands(code, m.start()))):
             findings.append(Finding("vfpu-inline-asm", IDIOM, ln, shown))
+        elif original and original_assembly_only(code, m.start(), original):
+            findings.append(Finding("original-assembly", IDIOM, ln, shown))
         else:
             findings.append(Finding("asm-emit", REFUSE, ln, shown))
     for m in LOOSE_SPLICE.finditer(text):
@@ -568,8 +680,20 @@ def check_text(text: str, header: dict | None = None, tree: str = "src", root: P
     if table and not in_sdk_unit(header, root, table):
         findings.append(Finding(f"{family}-outside-sdk", REFUSE, 1, f'cc={header["cc"]} module={header.get("module")} '
                                 f'start={header.get("start")}'))
-    if family.lower().startswith("gcc") and not table and family not in OPEN_PROFILES:
+    if family in ASSEMBLER_OPTION_PROFILES:
+        if original != "memcpy":
+            findings.append(Finding(f"{family}-outside-memcpy", REFUSE, 1, f'cc={header["cc"]} module='
+                                    f'{header.get("module")} start={header.get("start")}'))
+    elif family.lower().startswith("gcc") and not table and family not in OPEN_PROFILES:
         findings.append(Finding("unknown-gcc-profile", REFUSE, 1, f'cc={header["cc"]}'))
+    if family in OLDER_MWCC_PROFILES and header["cc"] == family:
+        if not in_mwcc_runtime(header):
+            findings.append(Finding(f"{family}-outside-runtime", REFUSE, 1, f'cc={header["cc"]} module='
+                                    f'{header.get("module")} start={header.get("start")} symbol={header.get("symbol")}'))
+    elif family.lower().startswith("mwcc") and header["cc"] != DEFAULT_MWCC:
+        findings.append(Finding("unknown-mwcc-profile", REFUSE, 1, f'cc={header["cc"]}'))
+    if header is not None and ("profile" in header or str(header.get("cc", "")) != str(header.get("cc", "")).strip()):
+        findings.append(Finding("unread-profile-key", REFUSE, 1, "profile=, or a blank in cc=, is a name no rule above reads"))
     return sorted(findings, key=lambda f: (f.line, f.kind))
 
 

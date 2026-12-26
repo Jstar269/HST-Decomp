@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c23b8 end=0x001c2498 symbol=FUN_001c23b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 
 struct GObj { virtual ~GObj(); };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a2a1c end=0x000a2b84 symbol=FUN_000a2a1c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Player { char pad[0x462]; unsigned char f462; } Player;
 typedef struct Glob { char pad0[0x70]; Player *players[4]; char pad1[0x10]; void *f90; } Glob;
 typedef struct Obj {

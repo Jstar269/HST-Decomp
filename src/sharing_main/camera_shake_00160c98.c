@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00160c98 end=0x00160d1c symbol=FUN_00160c98 lang=c99 data=0x00383e44 */
 /* Clone of src/eboot/camera_shake_001548e0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383e44-0x00383e5f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed FUN_00020f84 float->long long, aligned 64-bit arg to even register pair, typed FUN_00299b48 float parameter in f12; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed FUN_00020f84 float->long long, aligned 64-bit arg to even register pair, typed FUN_00299b48 float parameter in f12; exact match verified; names and types await human review. */
 
 extern unsigned char DAT_003e9630;
 extern long long FUN_00020f84(float);

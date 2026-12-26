@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00222620 end=0x00222994 symbol=FUN_00222620 lang=c++ */
-/* Hand-written reconstruction: port of ai_shot_aim_00213804.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `land` points at the returned temporary itself (a named copy or a const reference builds the arguments of the next call in the other order). */
+/* Reconstruction by an AI agent: port of ai_shot_aim_00213804.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `land` points at the returned temporary itself (a named copy or a const reference builds the arguments of the next call in the other order). */
 #define HST_SHARING_MAIN
 #include "hst/vec4_math.h"
 

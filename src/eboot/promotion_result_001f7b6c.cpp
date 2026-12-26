@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f7b6c end=0x001f7f64 symbol=FUN_001f7b6c lang=c++ */
 /* Clone of src/sharing_main/promotion_result_00206198.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/init_rec_001f7b6c.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/init_rec_001f7b6c.c); exact match verified; names and types await human review. */
 /* Work out the promotion result of a finished match: whether the player rises, by level (dani) or by score. */
 struct Profile {
     short parts[6];           /* 0x00 */

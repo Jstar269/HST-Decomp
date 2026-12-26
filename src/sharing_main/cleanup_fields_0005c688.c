@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005c688 end=0x0005c700 symbol=FUN_0005c688 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by hand: simplified field cleanup branches and typed helpers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: simplified field cleanup branches and typed helpers; exact match verified; names and types await human review. */
 
 extern void FUN_000009e4(int);
 extern void FUN_00000a00(int *);

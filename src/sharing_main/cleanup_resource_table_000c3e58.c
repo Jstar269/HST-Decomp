@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c3e58 end=0x000c3fcc symbol=FUN_000c3e58 lang=c99 */
 /* Clone of src/eboot/cleanup_resource_table_000c07b8.c (hstclone.py tag km3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: pass each tested field pointer to FUN_000009e4 and keep the loop index separate from its scaled offset. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: pass each tested field pointer to FUN_000009e4 and keep the loop index separate from its scaled offset. */
 #include "hst/types.h"
 
 extern char DAT_003b06d4;

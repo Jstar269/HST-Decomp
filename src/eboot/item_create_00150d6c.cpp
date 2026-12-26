@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150d6c end=0x00150ed0 symbol=FUN_00150d6c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 #define ITEM_ID_MAX 0x11    /* item ids at or above this are rejected */

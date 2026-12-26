@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000180c end=0x00001960 symbol=FUN_0000180c lang=c++ rodata=0x002c8ecc */
 /* Clone of src/eboot/find_caught_exception_0000180c.cpp (hstclone.py tag kit1224): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/eh_runtime.h"
 
 /* For a rethrow: steps a copy of the unwind state to the enclosing active catch (action 13) and takes the thrown

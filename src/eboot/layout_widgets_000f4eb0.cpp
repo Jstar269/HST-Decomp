@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f4eb0 end=0x000f511c symbol=FUN_000f4eb0 lang=c++ */
 /* Clone of src/sharing_main/layout_widgets_000fa5a4.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Widget {
     unsigned int color;
     short x0, y0, x1, y1;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f188 end=0x0008f208 symbol=FUN_0008f188 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Menu.cpp (per its assert `index >= 0 && index < BULK_OF(movie)` at line 1452): refreshes the float of the
    movie table entry `index` from 0x1c0b98 (a member taking the index as its second argument, which is why the
    index lives in a1 from the start) and returns the entry. Names provisional. */

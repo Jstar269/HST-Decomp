@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021a9ec end=0x0021aa34 symbol=FUN_0021a9ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (same source as the Sharing twin src/sharing_main/call_slot3_then_notify_00229f60.cpp, addresses substituted); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same source as the Sharing twin src/sharing_main/call_slot3_then_notify_00229f60.cpp, addresses substituted); exact match verified; names and types await human review. */
 struct Child {
     virtual void v0();
     virtual void v1();

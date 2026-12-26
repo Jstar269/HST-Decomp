@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004848c end=0x00048548 symbol=FUN_0004848c lang=c99 */
-/* Hand-written reconstruction from the disassembly, adapted from the twin src/eboot/row_blit_000483d0.c in the same module: addresses substituted; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, adapted from the twin src/eboot/row_blit_000483d0.c in the same module: addresses substituted; exact match verified; names and types await human review. */
 extern void FUN_00047920(int a, int b, int c);
 extern char DAT_002d0224;
 extern void FUN_00004f60(int a, int b);

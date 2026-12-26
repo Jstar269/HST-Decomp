@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001db05c end=0x001db1ec symbol=FUN_001db05c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds a rotation matrix: identity copied in, rotateY-in-place by -angles[1], then rotateX-in-place by a[0], then the 16 floats copied out one by one. Both callees are the SDK rotation stubs. */
 struct Mat {
     float m[16];

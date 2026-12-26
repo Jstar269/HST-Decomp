@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00091548 end=0x000917c8 symbol=FUN_00091548 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/config_snapshot_run_0008f948.cpp, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/config_snapshot_run_0008f948.cpp, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change); exact match verified; names and types await human review. */
 /* Sibling of FUN_000918d8 (same local config copy, written as explicit member-copy-ctor calls); here the last FUN_000c5cc0 argument is (float)n / FRAME_RATE (30.0f) and the follow-up call is FUN_000903c8(self, 2). */
 
 #define FRAME_RATE 30.0f

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d09a8 end=0x000d0a9c symbol=FUN_000d09a8 lang=c99 */
 /* Clone of src/sharing_main/cleanup_objects_by_mode_000d45a4.c (hstclone.py tag u6cr5e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: rebuilt the mode ladder as a switch and typed the float cleanup argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: rebuilt the mode ladder as a switch and typed the float cleanup argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00058fc0(void *, int);

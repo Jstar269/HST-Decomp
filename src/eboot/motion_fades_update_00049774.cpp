@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00049774 end=0x00049970 symbol=FUN_00049774 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Starts and drives the fade in and the fade out of a motion from its two blend tables; the fade out starts one
    step early. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d4698 end=0x000d48f8 symbol=FUN_000d4698 lang=c++ */
 /* Clone of src/eboot/update_child_000d0a9c.cpp (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (finishing the lane ag4 near miss in wip/); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (finishing the lane ag4 near miss in wip/); exact match verified; names and types await human review. */
 
 typedef unsigned char u8;
 

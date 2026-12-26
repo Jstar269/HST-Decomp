@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4918 end=0x000d4b8c symbol=FUN_000d4918 lang=c++ */
 /* Clone of src/sharing_main/effect_update_locus_000d8608.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: the entry array is indexed `[(unsigned)i]` so MWCC recomputes i*32 each pass instead of adding an induction register; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the entry array is indexed `[(unsigned)i]` so MWCC recomputes i*32 each pass instead of adding an induction register; exact match verified; names and types await human review. */
 /* Effect.cpp (same file as FUN_000d4758, assert "p.locus"): for each of the four players with a record,
    records seven bone translation rows (FUN_00055240 bone matrices) into the player's locus ring
    (FUN_000ea62c), deleting the locus when FUN_000b3558 says the player no longer qualifies or when the

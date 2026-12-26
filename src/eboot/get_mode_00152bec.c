@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152bec end=0x00152c60 symbol=FUN_00152bec lang=c99 helpers=FUN_0014c610@0x0014c610-0x0014c63c,FUN_0014d044@0x0014d044-0x0014d0a8,FUN_0014fd94@0x0014fd94-0x0014fdc0 */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/get_mode_00152bec.c, completed with its same-file static helpers FUN_0014c610, FUN_0014d044, FUN_0014fd94 defined in front of it and placed at their own retail addresses by helpers=); matching idiom: the context pointer is reassigned (`ctx = *ctx`) so it shares s0 with the loaded value; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss wip/get_mode_00152bec.c, completed with its same-file static helpers FUN_0014c610, FUN_0014d044, FUN_0014fd94 defined in front of it and placed at their own retail addresses by helpers=); matching idiom: the context pointer is reassigned (`ctx = *ctx`) so it shares s0 with the loaded value; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_cmd.h"
 #include "hst/script_node.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00115cac end=0x00115dc8 symbol=FUN_00115cac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Packed-colour setter: store the 32-bit RGBA word at +0x118 and a float copy of its four bytes (unsigned
    to float) scaled by 0.008f into the vector at +0x120 through the VFPU scale routine 0x22498, written as an
    inline operator* returning by value (gives the scheduled 4-load/4-store copy; a named local result

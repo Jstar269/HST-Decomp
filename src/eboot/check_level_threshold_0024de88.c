@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024de88 end=0x0024df74 symbol=FUN_0024de88 lang=c99 rodata=0x002ca5e8 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: switch table thresholds, early break/return idiom; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: switch table thresholds, early break/return idiom; readability pass; exact match verified; names and types await human review. */
 
 /* Return 1 when count is enough for the given level (level 0 never passes, level 1 always does, levels 2..17 need 1..9). */
 int FUN_0024de88(void *unused, int level, int count)

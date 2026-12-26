@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016781c end=0x0016787c symbol=FUN_0016781c */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Quat;
 typedef struct { Quat q[4]; int extra[6]; } QuatSet;
 

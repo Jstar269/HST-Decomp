@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001193bc end=0x001196f0 symbol=FUN_001193bc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Place and animate the 27 models of the menu stage: a model whose animations have ended goes away when it was told
    to stop; the others get a scale and a height that depend on their slot. */
 struct Vec4 {

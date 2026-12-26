@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028ba54 end=0x0028bb2c symbol=FUN_0028ba54 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* For every non-null object in the manager's pointer vector, query two Vec4 values by the object's id and,
    when the query succeeds, hand them to the object's virtual slots 5 and 7. Names provisional.
    Required shapes: const begin() with non-const end() (else the entry test folds), a free operator!= written

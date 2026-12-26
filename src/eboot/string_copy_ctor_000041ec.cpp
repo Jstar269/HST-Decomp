@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000041ec end=0x000042cc symbol=FUN_000041ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct in_tag_000041ec {};
 struct fwd_tag_000041ec : in_tag_000041ec {};
 extern "C" int FUN_00003064(const void *o);

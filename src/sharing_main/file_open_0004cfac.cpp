@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004cfac end=0x0004d2c4 symbol=FUN_0004cfac lang=c++ */
-/* Hand-written reconstruction: port of file_open_0004ccb8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of file_open_0004ccb8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Net {
     char pad[0x28];
     int state;

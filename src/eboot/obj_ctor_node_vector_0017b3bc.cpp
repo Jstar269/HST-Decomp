@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017b3bc end=0x0017b554 symbol=FUN_0017b3bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a polymorphic object holding a vector of 240-byte nodes (data/size/cap at +8): reserves n slots, then appends n freshly built nodes. Matching idiom: `Node *x = p;` (the address-taken copy that goes to the out-of-line push_back) next to the allocation local p. */
 struct Tag {};
 struct Node {

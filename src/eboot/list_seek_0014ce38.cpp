@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014ce38 end=0x0014d044 symbol=FUN_0014ce38 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the iterator advance is an inline bidirectional advance written as 'if (n >= 0) { for (; n > 0; --n) ... } else { for (; n < 0; ++n) ... }' on an address-taken iterator, which MWCC unrolls 8x with the overflow guards seen in retail); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the iterator advance is an inline bidirectional advance written as 'if (n >= 0) { for (; n > 0; --n) ... } else { for (; n < 0; ++n) ... }' on an address-taken iterator, which MWCC unrolls 8x with the overflow guards seen in retail); names and types await human review. */
 struct Node {
   Node *prev;
   Node *next;

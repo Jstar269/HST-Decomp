@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d5948 end=0x000d5a84 symbol=FUN_000d5948 lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip near miss FUN_000d5948 as hint); exact match verified; matching idiom: Vec3 as `float v[3]` so the struct copy is retail's batched lwc1 x3 / swc1 x3, a named `False tag;` for the first callee (`lb t1,44(sp)`), and the vector-copy recipe of 0x001a673c; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss FUN_000d5948 as hint); exact match verified; matching idiom: Vec3 as `float v[3]` so the struct copy is retail's batched lwc1 x3 / swc1 x3, a named `False tag;` for the first callee (`lb t1,44(sp)`), and the vector-copy recipe of 0x001a673c; names and types await human review. */
 struct False {};
 struct IntVec { int *data; int size; int cap; };
 struct Vec3 { float v[3]; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b939c end=0x000b9450 symbol=FUN_000b939c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: changed FUN_000487c8 return type from bool to int to preserve retail integer testing; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: changed FUN_000487c8 return type from bool to int to preserve retail integer testing; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/pad_state.h"
 #include "hst/debug_cam_host.h"

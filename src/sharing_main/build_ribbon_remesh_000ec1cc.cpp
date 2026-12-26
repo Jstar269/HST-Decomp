@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ec1cc end=0x000ec490 symbol=FUN_000ec1cc lang=c++ */
 /* Clone of src/eboot/build_ribbon_remesh_000e71d0.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, revising the typed lane draft of the ds2 work; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the typed lane draft of the ds2 work; exact match verified; names and types await human review. */
 #include "hst/avatar_route.h"
 
 typedef RouteVec4 Vec4;

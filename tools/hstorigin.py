@@ -5,12 +5,13 @@
 
 Every source under src/ (and the near misses under wip/) gets exactly one origin class:
 
-  game              compiled with Metrowerks mwccpsp (a header without `cc=`, or cc=mwcc219) and not a runtime
+  game              compiled with Metrowerks mwccpsp (a header without `cc=`, or cc=mwcc...) and not a runtime
                     helper: the game's own code
   newlib            a newlib library function (the note says `Library source: newlib ...` or `Identified as
                     newlib ...`), compiled with psp-gcc; its terms are newlib's own (third_party/newlib/)
-  mw-runtime        compiled with mwccpsp but the symbol is a Metrowerks runtime name (MW_RUNTIME below, for
-                    example __ptmf_scall or __destroy_arr/__construct_array)
+  mw-runtime        compiled with mwccpsp but the symbol is a Metrowerks runtime name (hstgate.MW_RUNTIME, for
+                    example __ptmf_scall or __destroy_arr/__construct_array), and the three CodeWarrior helpers of
+                    hstgate.ORIGINAL_ASSEMBLY, whichever compiler assembles them
   sony-prx          code of a Sony system-library module: sources under src/libfont, src/psmfp, src/psmf and
                     src/sharing_font (SONY_PRX_DIRS)
   sony-middleware-sgx
@@ -57,6 +58,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hstgate
 import hstmatch as M
 
 ROOT = M.ROOT
@@ -69,11 +71,8 @@ SOURCE_TREES = ("src", "wip")
 SOURCE_SUFFIXES = (".c", ".cpp")
 # src/<dir> directories built from Sony system-library modules (hstnewlib.SRC_DIRS names the modules)
 SONY_PRX_DIRS = frozenset({"libfont", "psmfp", "psmf", "sharing_font"})
-# Names of the Metrowerks C++ runtime support functions (pointer-to-member-function helpers, array
-# construction/destruction, global object registration). Compiler-generated __ct__/__dt__ member names
-# of the game's classes are NOT runtime and stay `game`.
-MW_RUNTIME = re.compile(r"^(?:__ptmf_\w+|__destroy_\w+|__construct_\w+|__register_global_object|"
-                        r"__destroy_global_chain|__init_cpp_exceptions|__fini_cpp_exceptions)$")
+MW_RUNTIME = hstgate.MW_RUNTIME     # the gate decides with the same names where an older mwccpsp build is allowed
+MW_ASSEMBLY = {"__ptmf_scall", "FUN_000025a8", "__throw"}    # of hstgate.ORIGINAL_ASSEMBLY; the other two are newlib's
 NEWLIB_NOTE = re.compile(r"Library source: newlib|Identified as newlib")
 CLONE_NOTE = re.compile(r"^/\* Clone of (src/\S+) \(hstclone\.py tag \w+\)")
 
@@ -98,6 +97,8 @@ def own_class(path: Path, root: Path = ROOT) -> str:
     header = M.parse_header(path)
     if in_sgx_block(header):
         return SGX
+    if hstgate.original_assembly({**header, "start": hex(header["start"]), "end": hex(header["end"])}) in MW_ASSEMBLY:
+        return "mw-runtime"
     cc = header.get("cc", "mwcc219")
     if cc.startswith("gcc"):
         return "gcc-unattributed"

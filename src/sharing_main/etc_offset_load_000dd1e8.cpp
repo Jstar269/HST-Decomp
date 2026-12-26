@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dd1e8 end=0x000dd818 symbol=FUN_000dd1e8 lang=c++ data=0x0037d654 */
-/* Hand-written reconstruction: port of etc_offset_load_000d9358.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of etc_offset_load_000d9358.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the accessory offset table (etc_offset.csv): the first line maps part names to columns, every further line
    maps a character model to one x/y/z offset (in tenths) per part. */
 #pragma inline_depth(8)

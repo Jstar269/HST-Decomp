@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170ef0 end=0x00171014 symbol=FUN_00170ef0 lang=c++ */
 /* Clone of src/eboot/table_ratio_index_00164d00.cpp (hstclone.py tag c21rt1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem {
     int pad0;
     float key;

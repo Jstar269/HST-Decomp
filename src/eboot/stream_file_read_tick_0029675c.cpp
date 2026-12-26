@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029675c end=0x00296918 symbol=FUN_0029675c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { READ_SIZE = 0x7400, RETRY_DELAY = 100 };
 
 struct Ring;

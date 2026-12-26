@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001ebd4 end=0x0001efac symbol=FUN_0001ebd4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Makes the game read a pad that nobody touches: selects the idle pad and clears it with the constant empty one.
    FUN_0001efac selects the real pad again, pad_update_0001e268.cpp fills it. */
 #include "hst/vec4_math.h"

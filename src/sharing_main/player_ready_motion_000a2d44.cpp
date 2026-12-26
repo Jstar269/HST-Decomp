@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a2d44 end=0x000a3b70 symbol=FUN_000a2d44 lang=c++ data=0x0037ab3c */
-/* Hand-written reconstruction: port of player_ready_motion_000a0738.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_ready_motion_000a0738.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Chooses the motion a player shows between two points, with the call that goes with it: after the match, after a set or a game, or by chance after the point; then puts them at a random place in the back half of their side, looking along the court. */
 #pragma inline_depth(8)
 

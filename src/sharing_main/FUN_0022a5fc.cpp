@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a5fc end=0x0022a73c symbol=FUN_0022a5fc lang=c++ */
 /* Clone of src/eboot/FUN_0021b088.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Fresh reconstruction from the disassembly, byte-exact on the first install in the lane since pass 32.
    Two statements through the p->q pointer, each re-reading it, is what reproduces the double 100(s2) load
    and puts the zero store in the beqz delay; the float is assigned in the conditional and stored

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013d3b8 end=0x0013d6dc symbol=FUN_0013d3b8 lang=c++ */
 /* Clone of src/eboot/shot_camera_setup_00131e00.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Set up the camera move of a shot: the camera's own first point, the first ball point and the ball point it ends at,
    with their times, the player it follows and whether that player is the opponent. */
 struct Vec4 {

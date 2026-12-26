@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001cd04 end=0x0001cdb0 symbol=FUN_0001cd04 lang=c99 */
-/* Hand-written reconstruction from the disassembly (matching idioms: float locals declared z, y, x; stores through an inline setter that takes the four floats); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: float locals declared z, y, x; stores through an inline setter that takes the four floats); exact match verified; names and types await human review. */
 
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 

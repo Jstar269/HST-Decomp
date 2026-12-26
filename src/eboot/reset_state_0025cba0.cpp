@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025cba0 end=0x0025ccb4 symbol=FUN_0025cba0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_menu.h"
 
 /* Virtual slots of the menu object (slot 2 is called here). */

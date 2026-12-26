@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016442c end=0x00164474 symbol=FUN_0016442c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_curve.h"
 
 extern float DAT_003414d4[]; /* percent scale per level */

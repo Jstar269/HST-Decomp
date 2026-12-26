@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231b08 end=0x00231ba0 symbol=FUN_00231b08 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3/v0) corrected by hand: typed the record tables as floats and used the short-circuit index guard; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3/v0) corrected by an AI agent: typed the record tables as floats and used the short-circuit index guard; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/challenge_menu.h"
 

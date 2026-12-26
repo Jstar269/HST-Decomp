@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d1f38 end=0x001d2534 symbol=FUN_001d1f38 lang=c++ */
-/* Hand-written reconstruction: port of lobby_ctor_001c3bac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_ctor_001c3bac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the lobby: creates the menu, the sounds and the item names, clears the match profile, stores the last
    chosen speed in the save and puts every list and counter to its start value. */
 #include "hst/lobby_scene.h"

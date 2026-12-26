@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00125480 end=0x00125680 symbol=FUN_00125480 lang=c++ rodata=0x002d16a0 */
 /* Clone of src/eboot/score_event_0011a2ac.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn6); exact match verified; names and types await human review. */
 /* Records a scoring event: picks the points for the kind (whether it counts for the current player or the other
    one), queues them for display and, while the kind is enabled, adds them to the total and its counter. */
 enum { KIND_COUNT = 11, MODE_FINAL = 7 };

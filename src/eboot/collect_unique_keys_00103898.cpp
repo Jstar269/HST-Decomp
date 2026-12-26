@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00103898 end=0x001039d8 symbol=FUN_00103898 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/FUN_00103898_near.c); exact match verified; matching idioms: the push helper takes the item by const reference plus an unused empty Tag (frame slots), grows with `size += 1; data[size - 1] = e`, and the final sort call takes a Tag(); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/FUN_00103898_near.c); exact match verified; matching idioms: the push helper takes the item by const reference plus an unused empty Tag (frame slots), grows with `size += 1; data[size - 1] = e`, and the final sort call takes a Tag(); names and types await human review. */
 struct Tag { char c; };
 struct Entry { char pad[0x20]; float key; };
 struct Item { char pad[0x20]; Entry *entry; };

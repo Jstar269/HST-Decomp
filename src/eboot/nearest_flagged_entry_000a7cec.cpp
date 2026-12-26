@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a7cec end=0x000a7ee0 symbol=FUN_000a7cec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 typedef PrizeVec4 Vec4;
 struct Entry {

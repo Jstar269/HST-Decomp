@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023212c end=0x002324cc symbol=FUN_0023212c lang=c++ data=0x00399380 */
 /* Clone of src/eboot/prize_display_setup_00222bb8.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00399380-0x003993cc) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: #pragma opt_strength_reduction off with the pointer walks written out by hand [the panes loop walks a Obj pointer by 4, the two 16-entry clears walk s += 0x30 and MWCC unrolls them 8x], the fb1 != 0 arm written first, the float defaults as ternaries 'p3 != 0 ? G : 0.0f', and sel declared before g); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: #pragma opt_strength_reduction off with the pointer walks written out by an AI agent [the panes loop walks a Obj pointer by 4, the two 16-entry clears walk s += 0x30 and MWCC unrolls them 8x], the fb1 != 0 arm written first, the float defaults as ternaries 'p3 != 0 ? G : 0.0f', and sel declared before g); names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Widget {

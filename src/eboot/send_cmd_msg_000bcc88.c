@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bcc88 end=0x000bcd8c symbol=FUN_000bcc88 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/member_session.h"
 
 extern int FUN_0001100c(const void *a, const void *b, int n);

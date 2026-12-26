@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d2ac8 end=0x001d33dc symbol=FUN_001d2ac8 lang=c++ rodata=0x002d68e4 helpers=FUN_001d0468@0x001d0468-0x001d0494 */
-/* Hand-written reconstruction: port of lobby_step_001c4704.cpp from the other module, addresses taken from the disassembly; exact match verified; the empty variadic print function FUN_001d0468 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_step_001c4704.cpp from the other module, addresses taken from the disassembly; exact match verified; the empty variadic print function FUN_001d0468 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
 /* Per-frame function of the lobby scene: carries out a waiting change to another screen (shop, dressing room, match
    lists) or the return from it, runs the current step of the lobby, and moves and animates the objects. */
 #include "hst/lobby_scene.h"

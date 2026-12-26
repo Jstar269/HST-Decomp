@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127dc4 end=0x00128138 symbol=FUN_00127dc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra tag a1 pseudocode as the guide); exact match verified (matching idioms: the 18-way inequality chain is a materialised flag 'ok = v != G0; if (ok) ok = v != G1; ...', the pseudo-random draw is '(h >> 16) & 0x7fff' on an unsigned so MWCC emits ext, and the clamp between two int globals is an inline ClampI(float, const int&, const int&) with 'v < lo ? lo : (!(v > hi) ? v : hi)'); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra tag a1 pseudocode as the guide); exact match verified (matching idioms: the 18-way inequality chain is a materialised flag 'ok = v != G0; if (ok) ok = v != G1; ...', the pseudo-random draw is '(h >> 16) & 0x7fff' on an unsigned so MWCC emits ext, and the clamp between two int globals is an inline ClampI(float, const int&, const int&) with 'v < lo ? lo : (!(v > hi) ? v : hi)'); names and types await human review. */
 #include "hst/motion_obj.h"
 
 extern "C" {

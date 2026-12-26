@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00058090 end=0x00058118 symbol=FUN_00058090 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by hand: branch polarity inverted (param_3 != 0 first), inline new/ctor allocation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent: branch polarity inverted (param_3 != 0 first), inline new/ctor allocation; exact match verified; names and types await human review. */
 extern void *FUN_00000bcc(int);
 extern void *FUN_00056dac(void *, int);
 extern void FUN_00058118(int, int, void *, int);

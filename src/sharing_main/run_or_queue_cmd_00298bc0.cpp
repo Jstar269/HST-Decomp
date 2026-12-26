@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00298bc0 end=0x00298cf4 symbol=FUN_00298bc0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Runs command 0x24 at once when `delay` <= 0, otherwise appends {0x24, delay, a, b, c, d} to the owner's message list
    (FUN_0029ace0 is the out-of-line list insert: sret iterator in a0, list in a1, position iterator by reference in
    a2, element in a3; the position is end(), the list header node at +4). FUN_0029a220 returns the owner's player

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010ef0c end=0x0010f13c symbol=FUN_0010ef0c lang=c++ */
 /* Clone of src/sharing_main/set_text_and_measure_00116848.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the string copy is written out in both arms of the `p5 == 0` test, the float accumulators use `+=` and the lower clamp goes through an inline const-reference Max); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the string copy is written out in both arms of the `p5 == 0` test, the float accumulators use `+=` and the lower clamp goes through an inline const-reference Max); names and types await human review. */
 struct Obj {
     char pad0[0xf8];
     char *f0f8;

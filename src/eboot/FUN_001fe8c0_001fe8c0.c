@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe8c0 end=0x001fe974 symbol=FUN_001fe8c0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the mixed word, byte, and float record members and grouped the two-float tail; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the mixed word, byte, and float record members and grouped the two-float tail; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/key_record.h"
 

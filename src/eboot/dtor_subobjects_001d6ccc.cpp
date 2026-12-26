@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d6ccc end=0x001d6db8 symbol=FUN_001d6ccc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Object reached through the DAT_003386c8 handle; only a flag word is cleared. */
 struct Inner { char pad00[100]; int unk64; };
 struct Handle { char pad00[4]; Inner **ref; /* 0x04 */ };

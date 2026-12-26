@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022977c end=0x002297d8 symbol=FUN_0022977c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: declared key before iterator buffer, used explicit 0xffff0000 mask and inverted equality to return -1; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: declared key before iterator buffer, used explicit 0xffff0000 mask and inverted equality to return -1; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tree_map.h"
 

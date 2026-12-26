@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cc190 end=0x001cc354 symbol=FUN_001cc190 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (mechanical draft inputs/generated/FUN_001cc190.c, generator tag not recorded) corrected by hand: bounds test respelled as `iVar2 < 0 || !(iVar2 < size)`; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (mechanical draft, generator tag not recorded) corrected by an AI agent: bounds test respelled as `iVar2 < 0 || !(iVar2 < size)`; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/name_box_owner.h"
 

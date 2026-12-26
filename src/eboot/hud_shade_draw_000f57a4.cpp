@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f57a4 end=0x000f5ba8 symbol=FUN_000f57a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the players' name plates of the match display: the user's side first and, in a doubles match, the partners' plates. */
 #pragma inline_depth(8)
 

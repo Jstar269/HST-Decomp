@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000592c4 end=0x0005931c symbol=FUN_000592c4 lang=c++ */
 /* Clone of src/eboot/construct_matrix_pair_0005863c.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/player_slot.h"
 
 

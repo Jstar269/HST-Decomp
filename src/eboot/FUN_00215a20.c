@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00215a20 end=0x00215a58 symbol=FUN_00215a20 */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 typedef struct { char d[0x230]; } Item230;
 typedef struct { char pad[0x14]; Item230 *items; char pad2[8]; } Rec20;
 typedef struct { char pad[0x158]; int rec; int pad2; int item; } Sel158;

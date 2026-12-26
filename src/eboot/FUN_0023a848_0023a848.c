@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023a848 end=0x0023a900 symbol=FUN_0023a848 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: wrote the threshold as count >= 2 to match the retail comparison result register; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: wrote the threshold as count >= 2 to match the retail comparison result register; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/hist_obj.h"
 

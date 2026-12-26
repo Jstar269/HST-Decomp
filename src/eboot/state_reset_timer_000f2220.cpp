@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f2220 end=0x000f22ac symbol=FUN_000f2220 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct with unsigned char flag (lbu), range test rewritten as if (v >= 100) / else if (v >= 30) / else; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct with unsigned char flag (lbu), range test rewritten as if (v >= 100) / else if (v >= 30) / else; readability pass; exact match verified; names and types await human review. */
 #include "hst/graded_obj.h"
 
 extern "C" int FUN_0000d530(int);

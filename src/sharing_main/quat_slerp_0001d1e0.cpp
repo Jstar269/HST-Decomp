@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001d1e0 end=0x0001d418 symbol=FUN_0001d1e0 lang=c++ */
 /* Clone of src/eboot/quat_slerp_0001d594.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Spherical interpolation between two quaternions; takes the short way round and returns the end value when they
    are nearly equal. */
 #pragma inline_depth(8)

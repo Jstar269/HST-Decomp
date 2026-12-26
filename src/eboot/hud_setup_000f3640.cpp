@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f3640 end=0x000f3948 symbol=FUN_000f3640 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; the per-player HUD fields are parallel two-entry arrays (retail keeps one induction pointer per stride); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; the per-player HUD fields are parallel two-entry arrays (retail keeps one induction pointer per stride); names and types await human review. */
 
 struct Item {
     int color;

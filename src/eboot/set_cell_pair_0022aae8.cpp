@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022aae8 end=0x0022ab44 symbol=FUN_0022aae8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0022aae8.c) corrected by hand: C++ with an inline row-address helper; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: C++ with an inline row-address helper; readability pass; exact match verified; names and types await human review. */
 #include "hst/side_table.h"
 
 extern char *DAT_003415a8;

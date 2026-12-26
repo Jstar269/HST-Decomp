@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00095104 end=0x000952f8 symbol=FUN_00095104 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
 /* Loads one character model part; when the ad hoc version is missing it falls back to the normal one, and coloured
    body and head parts get the textures of their colour. */
 #pragma inline_depth(8)

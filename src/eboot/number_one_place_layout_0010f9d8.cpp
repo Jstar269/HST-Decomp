@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f9d8 end=0x0011020c symbol=FUN_0010f9d8 lang=c++ data=0x002d9248 helpers=FUN_000dff70@0x000dff70-0x000e00a4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000dff70 in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000dff70 in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
 /* Shows a number with one decimal place on a number pane, or a row of dashes for a negative one: picks the picture of each digit, then lays the drawn ones out in a row with the asked alignment. */
 #include "hst/number_pane.h"
 #include "hst/decay_value.h"

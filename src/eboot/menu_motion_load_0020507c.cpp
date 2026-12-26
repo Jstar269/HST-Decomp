@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020507c end=0x002052b8 symbol=FUN_0020507c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the container-grow call takes an empty Tag by value (move v0,zero; seb a2,v0 in the likely slot) and the 6th parameter of FUN_00092e50 is unsigned char (orders the owner load before the lbu); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the container-grow call takes an empty Tag by value (move v0,zero; seb a2,v0 in the likely slot) and the 6th parameter of FUN_00092e50 is unsigned char (orders the owner load before the lbu); names and types await human review. */
 extern "C" void FUN_0001ca58(int *, char *, int);
 extern "C" void FUN_00206640(void *, int);
 extern "C" void FUN_000143b0(char *, char *, ...);

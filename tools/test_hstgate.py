@@ -113,7 +113,7 @@ class WiringTests(unittest.TestCase):
                 if any(f.kind == "vfpu-inline-asm" for f in found):
                     vfpu.append(p.name)       # the VFPU rule's sources (owner decision 2026-10-27)
                     self.assertIn(" asm=vfpu", p.read_text(encoding="utf-8").split("\n", 1)[0], p.name)
-                elif any(f.severity == G.IDIOM and f.kind != "steer-pragma" for f in found):
+                elif any(f.severity == G.IDIOM and f.kind not in ("steer-pragma", "original-assembly") for f in found):
                     idioms.append(p.name)
                 if any(f.kind == "steer-pragma" for f in found):   # the steering class (owner decision 2026-11-09)
                     self.assertIn("steer=pragma:", p.read_text(encoding="utf-8"), p.name)
@@ -136,6 +136,68 @@ LEGACY_STEER = {"libfont_init_00044d40.cpp", "register_globals_000029f0.c", "res
                 "vector8_grow_append_000e9074.cpp", "register_globals_000029f0_000029f0.c", "reset_block_001cecf0.c",
                 "select_global_mode_002bd0f4.c", "slot_apply_float_001c1984.c", "vec48_grow_append_0028c268.cpp",
                 "vector8_grow_append_000ee148.cpp"}
+
+
+class OlderMwccTests(unittest.TestCase):
+    """Owner decision 2026-12-25: an older mwccpsp build only for CodeWarrior's C++ runtime, there and nowhere else."""
+
+    BODY = "void *f(void) { return 0; }\n"
+    OUTSIDE = {"mwcc205-outside-runtime"}
+
+    def refused(self, module: str = "EBOOT.BIN", start: int = 0xbcc, end: int = 0xc7c, symbol: str = "__nw__FUi",
+                cc: str = "mwcc205", tree: str = "src", **more: str) -> set[str]:
+        header = {"module": module, "start": f"0x{start:08x}", "end": f"0x{end:08x}", "symbol": symbol, "cc": cc} | more
+        return {f.kind for f in G.refusals(G.check_text(self.BODY, header, tree, G.ROOT))}
+
+    def test_a_runtime_function_passes_in_both_modules(self) -> None:
+        for module in ("EBOOT.BIN", "hstp_trans_main.prx"):
+            self.assertEqual(self.refused(module), set())
+            self.assertEqual(self.refused(module, 0xb30, 0xbcc, "__nw__FUiRCQ23std9nothrow_t"), set())
+            self.assertEqual(self.refused(module, 0x6e8, 0x788, "__destroy_new_array"), set())      # the first one
+            self.assertEqual(self.refused(module, 0x2fc0, 0x3000, "__construct_array"), set())      # up to the end
+
+    def test_every_place_outside_the_block_is_refused(self) -> None:
+        # a runtime name does not help: the byte before and after, both borders, the game's own code
+        for module in ("EBOOT.BIN", "hstp_trans_main.prx"):
+            for start, end in ((0x6e0, 0x6e8), (0x6e4, 0x788), (0x2fe8, 0x3004), (0x3000, 0x3004), (0x4408, 0x449c),
+                               (0x1b9020, 0x1b9364), (0xbcc, 0xbcc), (0xc7c, 0xbcc)):
+                self.assertEqual(self.refused(module, start, end), self.OUTSIDE, (module, hex(start), hex(end)))
+        for module in ("libfont.prx", "scePsmf_library.prx", "scePsmfP_library.prx", "hstp_trans_sceFont_Library.prx"):
+            self.assertEqual(self.refused(module), self.OUTSIDE, module)
+        for tree in ("wip", "other"):
+            self.assertEqual(self.refused(start=0x1b9020, end=0x1b9364, tree=tree), self.OUTSIDE)
+
+    def test_a_function_without_a_runtime_name_is_refused_inside_the_block(self) -> None:
+        for symbol in ("FUN_00000bcc", "__dt__10C_00000a3cFv", "__nw__FUiPv", "x__nw__FUi", "__nw__FUi2",
+                       "__dl__FPv", "__dla__FPv"):
+            self.assertEqual(self.refused(symbol=symbol), self.OUTSIDE, symbol)
+
+    def test_a_helper_or_a_broken_span_is_refused(self) -> None:
+        self.assertEqual(self.refused(helpers="FUN_001b9020@0x001b9020-0x001b9364"), self.OUTSIDE)
+        header = {"module": "EBOOT.BIN", "start": "0x00000bcc", "end": "none", "symbol": "__nw__FUi", "cc": "mwcc205"}
+        self.assertEqual({f.kind for f in G.refusals(G.check_text(self.BODY, header, "src", G.ROOT))}, self.OUTSIDE)
+
+    def test_another_build_or_spelling_is_refused_everywhere(self) -> None:
+        for cc in ("mwcc210", "mwcc180", "mwcc", "MWCC205", "mwcc205-O4", "mwcc219-O4"):
+            for start, end in ((0xbcc, 0xc7c), (0x1b9020, 0x1b9364)):
+                self.assertEqual(self.refused(start=start, end=end, cc=cc), {"unknown-mwcc-profile"}, cc)
+        self.assertEqual(self.refused(start=0x1b9020, end=0x1b9364, symbol="FUN_001b9020", cc="mwcc219"), set())
+
+    def test_a_profile_key_the_rules_do_not_read_is_refused(self) -> None:
+        for cc in (" mwcc205", "mwcc205 ", " gcc171a-O2"):
+            self.assertIn("unread-profile-key", self.refused(start=0x1b9020, end=0x1b9364, cc=cc), cc)
+        self.assertEqual(self.refused(cc="mwcc219", profile="mwcc205"), {"unread-profile-key"})
+
+    def test_the_block_is_the_owners_range_and_every_older_source_is_a_runtime_function(self) -> None:
+        self.assertEqual(G.OLDER_MWCC_PROFILES, {"mwcc205"})
+        self.assertEqual(G.MWCC_RUNTIME, dict.fromkeys(("EBOOT.BIN", "hstp_trans_main.prx"), (0x6e8, 0x3000)))
+        import hstorigin
+        for p in (G.ROOT / "src").rglob("*.c*"):
+            with p.open(encoding="utf-8", errors="replace") as f:
+                line = f.readline()
+            if "cc=mwcc" in line and "cc=mwcc219" not in line:
+                self.assertEqual(hstorigin.own_class(p), "mw-runtime", p.name)
+                self.assertEqual(G.refusals(G.check_file(p)), [], p.name)
 
 
 class SteerPragmaTests(unittest.TestCase):
@@ -235,7 +297,8 @@ class SdkOnlyProfileTests(unittest.TestCase):
 
     def test_every_gcc_family_has_a_rule_and_an_unknown_one_is_refused(self) -> None:
         families = {name.partition("-")[0] for name in M.GCC_PROFILE_NAMES}
-        rules = (G.SDK_ONLY_PROFILES, G.NO_ALIASING_PROFILES, G.NO_ALIASING_GCC4_PROFILES, G.OPEN_PROFILES)
+        rules = (G.SDK_ONLY_PROFILES, G.NO_ALIASING_PROFILES, G.NO_ALIASING_GCC4_PROFILES, G.OPEN_PROFILES,
+                 G.ASSEMBLER_OPTION_PROFILES)
         self.assertEqual({f: sum(f in r for r in rules) for f in families}, dict.fromkeys(families, 1))
         for cc in ("gcc404z-O2", "gcc333y-O2", "GCC404D-O2"):
             self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2d498, 0x2d4a8, cc), G.ROOT), {"unknown-gcc-profile"})
@@ -361,6 +424,92 @@ class VfpuRuleTests(unittest.TestCase):
         self.assertEqual(refused(text), {"asm-emit"})
 
 
+class OriginalAssemblyTests(unittest.TestCase):
+    """The five functions that may be assembly (owner decision 2026-12-25): these, exactly as listed, and no others."""
+
+    FIVE = {"__ptmf_scall": (0x100c, 0x1040), "FUN_000025a8": (0x25a8, 0x260c), "__throw": (0x260c, 0x2688),
+            "memcpy": (0x11090, 0x1119c), "strlen": (0x14a40, 0x14a58)}
+    STATEMENT = '__asm__(".set noreorder\\n"\n".globl %s\\n"\n"%s:\\n"\n"1: jr $31\\n"\n"nop\\n");\n'
+    FUNCTION = "asm void %s(void)\n{\n    .set noreorder\n    jr $ra\n    nop\n}\n"
+    MEMCPY = ('void f(int *a, int *b) { int t; __asm__ ("ulw %0,%1" : "=r" (t) : "m" (*a)); '
+              '__asm__ ("usw %1,%0" : "=m" (*b) : "r" (t)); }\n')
+
+    def header(self, name: str, **changes: str) -> dict:
+        start, end = self.FIVE[name]
+        return {"module": "EBOOT.BIN", "start": f"0x{start:08x}", "end": f"0x{end:08x}", "symbol": name,
+                "lang": "c99"} | changes
+
+    def body(self, name: str) -> str:
+        return self.MEMCPY if name == "memcpy" else self.STATEMENT % (name, name)
+
+    def test_the_list_is_the_five_and_each_has_a_reason(self) -> None:
+        self.assertEqual({n: e[:2] for n, e in G.ORIGINAL_ASSEMBLY.items()}, self.FIVE)
+        self.assertEqual(G.ORIGINAL_ASSEMBLY_MODULES, ("EBOOT.BIN", "hstp_trans_main.prx"))
+        self.assertTrue(all(e[3] for e in G.ORIGINAL_ASSEMBLY.values()))
+        self.assertEqual(G.WHOLE_FUNCTION, {
+            "add", "addiu", "addu", "b", "beq", "bgez", "bltz", "bne", "bnez", "j", "jal", "jr", "l.s", "lbu", "lw", "lwc1",
+            "move", "nop", "or", "s.s", "sub", "subu", "sw", "swc1"})
+        self.assertEqual({n: e[2] for n, e in G.ORIGINAL_ASSEMBLY.items()},
+                         {n: {"ulw", "usw"} if n == "memcpy" else G.WHOLE_FUNCTION for n in self.FIVE})
+
+    def test_each_of_the_five_passes_in_both_modules(self) -> None:
+        for name in self.FIVE:
+            for module in G.ORIGINAL_ASSEMBLY_MODULES:
+                header = self.header(name, module=module)
+                self.assertEqual(refused(self.body(name), header), set(), name)
+                self.assertEqual(kinds(self.body(name), header), {"original-assembly"}, name)
+        self.assertEqual(kinds(self.FUNCTION % "__throw", self.header("__throw")), {"original-assembly"})
+
+    def test_a_sixth_function_is_refused(self) -> None:
+        memmove = {"module": "EBOOT.BIN", "start": "0x000111c0", "end": "0x000112bc", "symbol": "memmove"}
+        for body in (self.STATEMENT % ("memmove", "memmove"), self.FUNCTION % "memmove", self.MEMCPY):
+            self.assertEqual(refused(body, memmove), {"asm-emit"})
+            self.assertEqual(refused(body, None), {"asm-emit"})
+
+    def test_a_listed_name_must_have_its_own_module_and_address(self) -> None:
+        for name in self.FIVE:
+            for change in ({"module": "libfont.prx"}, {"start": "0x00020000"}, {"end": "0x00020000"},
+                           {"symbol": name + "_"}, {"symbol": "FUN_000111c0"}, {"start": "x"},
+                           {"helpers": "FUN_00020000@0x00020000-0x00020010"}):
+                self.assertEqual(refused(self.body(name), self.header(name, **change)), {"asm-emit"}, (name, change))
+        for one in self.FIVE:       # the name of one with the address of another
+            for other in set(self.FIVE) - {one}:
+                self.assertIsNone(G.original_assembly(self.header(one) | {"symbol": other}))
+
+    def test_only_the_listed_instructions_and_directives(self) -> None:
+        header = self.header("strlen")
+        for line in ("mult $2,$3", "syscall 1", "opword 5", "lwl $2,0($4)", ".align 4", ".section .text", ".globl memmove",
+                     ".ent memmove", ".set mips32", "LW $2,0($4)", "nop\\073syscall 1", "/* x */ nop",
+                     "nop ; syscall 1", "nop \\073 syscall 1", "nop /*\\n nop */ syscall 1"):
+            text = '__asm__("nop\\n"\n"%s\\n");\n' % line
+            self.assertEqual(refused(text, header), {"asm-emit"}, line)
+        self.assertIn("data-directive", refused('__asm__("nop\\n"\n".word 5\\n");\n', header))
+        self.assertEqual(refused('__asm__(".set noreorder\\n");\n', header), {"asm-emit"})   # no instruction at all
+        for line in ("nop", "jr $31", "lw $2,0($4)"):     # memcpy is C: only its two statements are assembly
+            self.assertEqual(refused('void f(void) { __asm__("%s"); }\n' % line, self.header("memcpy")), {"asm-emit"})
+
+    def test_a_macro_cannot_stand_for_an_instruction(self) -> None:
+        header = self.header("__throw")
+        for line in ("#define nop opword 5", '#include "x.h"', "%:define nop opword 5"):
+            self.assertIn("asm-emit", refused(line + "\n" + self.FUNCTION % "__throw", header), line)
+        self.assertEqual(refused('#define BODY "nop"\n__asm__(BODY);\n', header), {"asm-emit"})
+
+    def test_the_other_refusals_hold_for_the_five(self) -> None:
+        header = self.header("strlen")
+        self.assertEqual(refused(self.body("strlen") + "#pragma asm\n", header), {"pragma-code"})
+        self.assertEqual(refused(self.body("strlen") + '#include "code.bin"\n', header), {"binary-include"})
+        self.assertEqual(refused(self.body("strlen"), header | {"extra": "-O1"}), {"extra-header"})
+
+    def test_the_assembler_option_is_for_memcpy_only(self) -> None:
+        self.assertEqual(refused(self.MEMCPY, self.header("memcpy", cc="gcc171a-O2")), set())
+        self.assertEqual(refused(self.MEMCPY, self.header("memcpy", cc="gcc171a-O2", start="0x000111c0")),
+                         {"asm-emit", "gcc171a-outside-memcpy"})
+        self.assertEqual(refused(self.body("strlen"), self.header("strlen", cc="gcc171a-O2")),
+                         {"gcc171a-outside-memcpy"})
+        self.assertEqual(refused("int f(void) { return 0; }\n", {"module": "EBOOT.BIN", "start": "0x0002d498",
+                                 "end": "0x0002d4a8", "symbol": "f", "cc": "gcc171a-O2"}), {"gcc171a-outside-memcpy"})
+
+
 class EmptyBarrierIsThisStatementTests(unittest.TestCase):
     def test_an_emitting_asm_followed_by_a_barrier_is_refused(self) -> None:
         # the barrier idiom must describe the asm statement itself, not a barrier written after it
@@ -391,6 +540,12 @@ class VfpuTemplateEscapeTests(unittest.TestCase):
         self.assertEqual(self.found("lv.s S000, 0(%0)" + b + "n" + b + "tvmov.s S001, S000" + b + "n"),
                          {("vfpu-inline-asm", G.IDIOM)})
         self.assertEqual(self.found("lv.s S000, 0(%0)" + b + "012vmov.s S001, S000"), {("vfpu-inline-asm", G.IDIOM)})
+
+    def test_a_comment_in_the_template_does_not_hide_an_instruction(self) -> None:
+        # the assembler skips the comment over the line end and then sees `lw`
+        for comment in ("/*" + chr(92) + "n vnop */", "/* */", chr(92) + "057* */"):
+            self.assertEqual(self.found("vadd.q C000,C010,C020 " + comment + " lw $2,0($4)" + chr(92) + "n"),
+                             {("asm-emit", G.REFUSE)}, comment)
 
 
 class TextSectionSpellingTests(unittest.TestCase):

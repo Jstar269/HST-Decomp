@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f1b38 end=0x000f1b6c symbol=FUN_000f1b38 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The `self->f94 = x;` store must come BEFORE the call in the source: mwcc then sinks it into the `jal`
    delay slot and keeps no saved register for self. Writing the store after the call keeps `self` live
    across it (an s0 save, 17 words vs retail's 13). */

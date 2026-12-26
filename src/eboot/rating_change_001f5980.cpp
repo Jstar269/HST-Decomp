@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f5980 end=0x001f6108 symbol=FUN_001f5980 lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Tag {};

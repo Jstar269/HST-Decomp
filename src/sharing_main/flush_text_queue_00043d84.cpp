@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00043d84 end=0x0004401c symbol=FUN_00043d84 lang=c++ */
 /* Clone of src/eboot/flush_text_queue_00043ca0.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Params {
   float a, b;
   unsigned short c;

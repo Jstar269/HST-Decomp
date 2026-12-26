@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec204 end=0x000ec664 symbol=FUN_000ec204 lang=c99 */
-/* Hand-written: six-slot footprint sweep + four-slot effect sweep, 512-byte format buffer, 19 calls. */
+/* Written by an AI agent: six-slot footprint sweep + four-slot effect sweep, 512-byte format buffer, 19 calls. */
 
 extern int  FUN_00000bcc(int size);
 extern int  FUN_00050ff4(int obj, char *text, int mode);

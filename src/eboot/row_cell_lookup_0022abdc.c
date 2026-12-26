@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022abdc end=0x0022ac78 symbol=FUN_0022abdc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: block-scope index locals `int i = param_2 + 15;` on a typed 2D byte table (stride 20) keep the +15/+5 out of the 0x3d00 displacement (as in flag_lookup_0022af6c.c). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: block-scope index locals `int i = param_2 + 15;` on a typed 2D byte table (stride 20) keep the +15/+5 out of the 0x3d00 displacement (as in flag_lookup_0022af6c.c). */
 typedef struct S { char pad[0x3d00]; unsigned char tab[1][20]; } S;
 extern S *DAT_003415a8;
 extern int FUN_0022a9a8(int, int);

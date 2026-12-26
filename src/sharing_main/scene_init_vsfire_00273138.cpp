@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00273138 end=0x00273290 symbol=FUN_00273138 lang=c++ data=0x003a6a24 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003a6a24-0x003a6a30) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003a6a24-0x003a6a30) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Constructor-style init of a scene object: base init 0x268090 (gets the second argument unchanged), vtable
    0x3b2cec, menu index 13, four menu items laid out around the current entry, "bg"/"vsfire0" lookup, then
    virtual slot 7. The two entry loads are written x then y (retail loads y first, x in the jal slot). */

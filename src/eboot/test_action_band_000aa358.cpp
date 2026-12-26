@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000aa358 end=0x000aa800 symbol=FUN_000aa358 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 #pragma inline_depth(8)
 struct Unit { char pad[340]; void *target; char gap[744]; int level; };

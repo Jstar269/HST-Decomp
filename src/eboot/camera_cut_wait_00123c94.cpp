@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00123c94 end=0x001240f4 symbol=FUN_00123c94 lang=c++ data=0x002da1b8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Continued the previous camera_cut_wait reconstruction. The local table swaps each pair of indices.
    The slot lookup retries a repeated selection up to the original 100 attempts. */
 #include "hst/actor_state.h"

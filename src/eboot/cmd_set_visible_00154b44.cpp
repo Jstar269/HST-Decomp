@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00154b44 end=0x00154c5c symbol=FUN_00154b44 lang=c++ data=0x002dc9b4 */
-/* Hand-written reconstruction: clone of the source of cmd_set_visible_001519b4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc9b4-0x002dc9cf) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent: clone of the source of cmd_set_visible_001519b4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc9b4-0x002dc9cf) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Script command "SetEnablePatrol %d %s": optional trace hook and debug print (0x14d044, variadic stub 0x14fd94,
    on/off strings), then resolve the target object by id (-1: the global player converted to its Obj base at
    +0xe0, a derived-to-base null-checked add; negative: the context object, read up front; < 100: manager

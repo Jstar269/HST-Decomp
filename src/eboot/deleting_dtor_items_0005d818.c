@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d818 end=0x0005d8c4 symbol=FUN_0005d818 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor of an object holding a pointer array: every element is destroyed through
    FUN_0005ce3c(elem, 1), the member at +0 is destroyed through FUN_000104e0, the vector-like member
    at +4 through FUN_0005dca4 (behind a doubled null test on its address, as in destroy_buffers_0005ce3c.c),

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011b4b8 end=0x0011b5c4 symbol=FUN_0011b4b8 lang=c99 */
-/* Hand-written reconstruction: port of inpane_point_ctor_0011a95c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of inpane_point_ctor_0011a95c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 typedef struct ModelRes {
     char pad00[0x24];
     int unk24;

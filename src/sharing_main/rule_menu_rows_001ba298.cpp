@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ba298 end=0x001ba5cc symbol=FUN_001ba298 lang=c++ */
-/* Hand-written reconstruction: port of rule_menu_rows_001acc30.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `tiebreak = Value(tiebreak);` does nothing in the program; it only moves the stack slot of the tie-break. */
+/* Reconstruction by an AI agent: port of rule_menu_rows_001acc30.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `tiebreak = Value(tiebreak);` does nothing in the program; it only moves the stack slot of the tie-break. */
 /* The assignment of the tie-break to itself has no effect, and the order in which the four settings are declared is chosen for the stack slots; the original source probably said something else here. */
 /* Refreshes the rule page of the menu: the values of its three rows and the arrows beside the chosen one. */
 struct Sprite {

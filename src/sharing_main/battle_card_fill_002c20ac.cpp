@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c20ac end=0x002c2838 symbol=FUN_002c20ac lang=c++ */
-/* Hand-written reconstruction: port of battle_card_fill_002b2628.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of battle_card_fill_002b2628.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_SHARING_MAIN
 #include "hst/battle_cards.h"
 

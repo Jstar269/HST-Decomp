@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00233c48 end=0x00233d54 symbol=FUN_00233c48 lang=c++ rodata=0x002c9cc4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/challenge_lobby.h"
 
 extern void *DAT_0034a120;

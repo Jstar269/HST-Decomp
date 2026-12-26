@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b5430 end=0x002b55cc symbol=FUN_002b5430 lang=c99 */
 /* Clone of src/eboot/menu_cursor_move_002a5ca0.c (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_002b5430.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; names and types await human review. */
 extern unsigned char FUN_0020c850(int, int, int);
 
 typedef struct Menu {

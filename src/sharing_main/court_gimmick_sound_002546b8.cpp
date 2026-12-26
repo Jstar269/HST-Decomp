@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002546b8 end=0x002559a8 symbol=FUN_002546b8 lang=c++ rodata=0x002daa78 data=0x003a0e60 */
-/* Hand-written reconstruction: port of court_gimmick_sound_002444b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_gimmick_sound_002444b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Sounds of the court gimmicks (named by the sounds they start): one sound when the gimmick starts, then a second one that
    is started again whenever it has ended and that follows the gimmick. */
 #include "hst/court_effect.h"

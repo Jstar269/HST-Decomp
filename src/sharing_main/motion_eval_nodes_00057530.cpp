@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00057530 end=0x000577ec symbol=FUN_00057530 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Write the node matrices of a motion at a frame: from the baked frames when there are any, else by evaluating the
    motion, blended with a second one if given. A mirrored motion then has its x axis flipped. */
 struct Vec4 {

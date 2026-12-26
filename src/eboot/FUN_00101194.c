@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101194 end=0x00101220 symbol=FUN_00101194 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the member argument Ghidra dropped from the call restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the member argument Ghidra dropped from the call restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_00307b58;

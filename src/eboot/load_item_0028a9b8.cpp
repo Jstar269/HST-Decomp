@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a9b8 end=0x0028ac5c symbol=FUN_0028a9b8 lang=c++ */
 /* Clone of src/sharing_main/load_item_0029c1ac.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/load_item_data_0028a9b8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/load_item_data_0028a9b8.cpp); exact match verified; names and types await human review. */
 /* Load an item: copy its description, react to its state when it belongs to the current stage, and collect the
    placements of that stage and item kind with their ground code. */
 struct Vec3 {

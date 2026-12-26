@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008a72c end=0x0008ab10 symbol=FUN_0008a72c lang=c++ */
-/* Hand-written reconstruction from the disassembly (from the near miss wip/FUN_0008a72c_near.cpp); the mode check is an inline helper returning unsigned char whose early `return 0` rejoins the caller's test with a folded zero; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss wip/FUN_0008a72c_near.cpp); the mode check is an inline helper returning unsigned char whose early `return 0` rejoins the caller's test with a folded zero; exact match verified; names and types await human review. */
 
 extern "C" {
 extern unsigned char DAT_003386b8;

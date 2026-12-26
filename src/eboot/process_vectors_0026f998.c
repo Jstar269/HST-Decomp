@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026f998 end=0x0026fcec symbol=FUN_0026f998 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand, starting from lane sn3's near-miss wip: the tail calls of the fifth loop pass the shared constant 3 as fourth argument too (Ghidra dropped it), which colours the element and kind registers like retail; prototypes added; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent, starting from lane sn3's near-miss wip: the tail calls of the fifth loop pass the shared constant 3 as fourth argument too (Ghidra dropped it), which colours the element and kind registers like retail; prototypes added; readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 /* 0x30-byte element of the five lists. */
 typedef struct Elem {

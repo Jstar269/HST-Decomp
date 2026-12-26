@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c7d30 end=0x001c7df0 symbol=FUN_001c7d30 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted readiness guards and typed float/pointer helper arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted readiness guards and typed float/pointer helper arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Setup {

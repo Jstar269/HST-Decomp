@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d185c end=0x000d1d7c symbol=FUN_000d185c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: `volatile int last` (loop bound reloaded per pass), by-value getter `GetV10()` (batched Vec4 copy), byte-offset accumulation `off = idx * 16; off += (int)self` (index-first addu), by-value inline setter `SetV60(Vec4)` called with a Vec4(...) temporary (two stack copies), chained ifs for the 0/1/2 mappings, unsigned range test `k - 4U < 2`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: `volatile int last` (loop bound reloaded per pass), by-value getter `GetV10()` (batched Vec4 copy), byte-offset accumulation `off = idx * 16; off += (int)self` (index-first addu), by-value inline setter `SetV60(Vec4)` called with a Vec4(...) temporary (two stack copies), chained ifs for the 0/1/2 mappings, unsigned range test `k - 4U < 2`; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00055eac end=0x00056098 symbol=FUN_00055eac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. Steering trick: the error path is a goto fail. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. Steering trick: the error path is a goto fail. */
 extern "C" char DAT_002d0f08[];
 extern "C" char DAT_002d0f14[];
 extern "C" char DAT_00311170[];

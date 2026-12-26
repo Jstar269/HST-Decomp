@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f6ef0 end=0x000f7074 symbol=FUN_000f6ef0 lang=c++ */
 /* Twin of src/eboot/screen_ctor_shot_point_ingame_000f1828.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/ctor_table_float_000f1828.cpp, restructured; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/ctor_table_float_000f1828.cpp, restructured; exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

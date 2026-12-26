@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00221ac0 end=0x00221f84 symbol=FUN_00221ac0 lang=c++ bss=0x0034a260 */
-/* Hand-written reconstruction from the disassembly (record of fade_records_step_00221f84.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (record of fade_records_step_00221f84.cpp); exact match verified; names and types await human review. */
 /* Starts up to `n` free sprites: each waits a random time and gets a random size, angle and turn, by turns in the upper
    right and in the lower left part of the area. */
 struct Sprite;

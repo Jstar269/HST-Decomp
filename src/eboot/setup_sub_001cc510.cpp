@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cc510 end=0x001cc6cc symbol=FUN_001cc510 lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip from lane ag4 restructured: iterator class with !(==) and const begin()/end(), Matrix44 rows, unsigned loop counter); exact match verified; names and types await human review. Matching idioms: `void *local_sub[2]` (only [0] used) reproduces retail's 4-byte frame hole above the out-parameter slot; the second loop initialises all its cursors in the for-init. */
+/* Reconstruction by an AI agent from the disassembly (wip from lane ag4 restructured: iterator class with !(==) and const begin()/end(), Matrix44 rows, unsigned loop counter); exact match verified; names and types await human review. Matching idioms: `void *local_sub[2]` (only [0] used) reproduces retail's 4-byte frame hole above the out-parameter slot; the second loop initialises all its cursors in the for-init. */
 
 extern "C" {
 extern void *DAT_0034a2e0;

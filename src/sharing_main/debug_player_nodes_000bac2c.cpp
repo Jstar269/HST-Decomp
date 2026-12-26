@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bac2c end=0x000bb05c symbol=FUN_000bac2c lang=c++ data=0x0037b058 */
-/* Hand-written reconstruction: port of debug_player_nodes_000b793c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of debug_player_nodes_000b793c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Builds the "Player" branch of the debug tree: one group per player with its model parts below it. */
 struct A_003073ac {
     virtual void key_003073ac();

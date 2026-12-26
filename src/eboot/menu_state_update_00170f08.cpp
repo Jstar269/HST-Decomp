@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170f08 end=0x00171588 symbol=FUN_00170f08 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Menu/selection state step: loop indices are int compared against unsigned sizes (this keeps MWCC from
    strength-reducing/unrolling the loops, as in retail); twin: src/sharing_main/menu_state_update_0017d1d4.cpp. */
 

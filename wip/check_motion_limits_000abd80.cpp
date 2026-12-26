@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000abd80 end=0x000ac150 symbol=FUN_000abd80 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the earlier far draft; first half is the clamp/limit code of src/sharing_main/check_motion_limits_000ac53c.cpp); NEAR MISS, not exact: 244 of 244 words, 19 differing; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the earlier far draft; first half is the clamp/limit code of src/sharing_main/check_motion_limits_000ac53c.cpp); NEAR MISS, not exact: 244 of 244 words, 19 differing; names and types await human review. */
 extern "C" {
 extern const float DAT_0037acac;
 extern const float DAT_0037acb0;

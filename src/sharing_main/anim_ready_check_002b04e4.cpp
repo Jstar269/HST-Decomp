@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b04e4 end=0x002b07a4 symbol=FUN_002b04e4 lang=c++ */
 /* Clone of src/eboot/anim_ready_check_002a10d8.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the object's `last` index is volatile (the scan bound is re-read every pass), FUN_000588b4 takes the incoming (self, idx) registers unchanged (Ghidra shows no arguments), the Level/Ready helpers are inline with `!F(..)` giving sltu/xori/andi, and the middle arm loads the limit before the level; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the object's `last` index is volatile (the scan bound is re-read every pass), FUN_000588b4 takes the incoming (self, idx) registers unchanged (Ghidra shows no arguments), the Level/Ready helpers are inline with `!F(..)` giving sltu/xori/andi, and the middle arm loads the limit before the level; names and types await human review. */
 struct Obj8 {
     char pad[8];
     float f8;

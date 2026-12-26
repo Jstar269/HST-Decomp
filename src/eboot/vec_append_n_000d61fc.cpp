@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d61fc end=0x000d6450 symbol=FUN_000d61fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000d6534.cpp (recipe of vec_append_n_002374f4.cpp), 16-byte element (four ints, explicit memberwise copy ctor -> per-member lw/sw); max_size 0x0fffffff, thirds at 0x05555555/0x0aaaaaaa. Names provisional. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);

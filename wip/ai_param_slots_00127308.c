@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127308 end=0x00127770 symbol=FUN_00127308 lang=c99 */
-/* Hand-written: two 0x30-byte motion objects, the 0x31-slot table fill, two motion lists, two vtable disposes. */
+/* Written by an AI agent: two 0x30-byte motion objects, the 0x31-slot table fill, two motion lists, two vtable disposes. */
 
 extern void FUN_00127788(void);
 extern int  FUN_00000bcc(int size);

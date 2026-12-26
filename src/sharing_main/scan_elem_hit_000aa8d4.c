@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aa8d4 end=0x000aaa74 symbol=FUN_000aa8d4 lang=c99 */
 /* Clone of src/eboot/scan_elem_hit_000a7ee0.c (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec4;

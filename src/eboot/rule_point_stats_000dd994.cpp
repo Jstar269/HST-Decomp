@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dd994 end=0x000ddbb0 symbol=FUN_000dd994 lang=c++ */
-/* Hand-written reconstruction: port of rule_point_stats_000e1b54.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of rule_point_stats_000e1b54.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* Rule.cpp (assert text "m_GetPointTeamNo >= 0", line 0x4e1): per-point statistics counters of the match rule object. */
 struct Player {
     char pad0[0x144];

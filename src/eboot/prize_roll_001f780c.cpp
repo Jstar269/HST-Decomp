@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f780c end=0x001f7b6c symbol=FUN_001f780c lang=c++ */
 /* Clone of src/sharing_main/prize_roll_00205e38.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
 /* Prize roll: fills the list of prizes that can be won, draws one by weight and hands it out when it is not owned yet. */
 struct Prize {
     bool used;                /* 0x00 */

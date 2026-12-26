@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015e2ac end=0x0015e33c symbol=FUN_0015e2ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Alloc {};
 struct StringBuf {
     int vptr;

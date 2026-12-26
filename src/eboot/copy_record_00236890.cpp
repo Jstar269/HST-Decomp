@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00236890 end=0x00236ce4 symbol=FUN_00236890 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from wip/copy_record_pending_00236890.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from an earlier draft); exact match verified; names and types await human review. */
 typedef unsigned char uchar;
 #include "hst/vec.h"
 struct Pre {

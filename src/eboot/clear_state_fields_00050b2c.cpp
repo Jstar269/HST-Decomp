@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050b2c end=0x00050bb8 symbol=FUN_00050b2c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Asks FUN_00039d5c for a mode and, when it is not zero, reports it with FUN_0004f010; then it clears
    the five counters at +0x1a00c of the object.
    Matching idiom: the counters are at +0x1a00c, so MWCC addresses them through the 0x20000 page

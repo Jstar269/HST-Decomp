@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025cf20 end=0x0025d580 symbol=FUN_0025cf20 lang=c++ helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Hand-written reconstruction from the disassembly (field names after include/hst/adhoc_menu.h, counter digits after titleinfo_menu_update_0028e750.cpp); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly (field names after include/hst/adhoc_menu.h, counter digits after titleinfo_menu_update_0028e750.cpp); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 #include "hst/text_bank_lookup.h"
 #include "hst/ground_dim.h"
 

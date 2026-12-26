@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cb80c end=0x001cc1a4 symbol=FUN_001cb80c lang=c++ helpers=FUN_001c9440__Fe@0x001c9440-0x001c946c */
-/* Hand-written reconstruction: port of career_game_add_001bda24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of career_game_add_001bda24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Adds one finished game to the player's career record: logs the numbers, adds them to the totals (each with its own
    limit) and stores the game in the ring of the last ten. The parameter names are the ones of the log text. */
 struct GameResult {

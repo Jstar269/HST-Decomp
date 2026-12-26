@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064bf4 end=0x00064f40 symbol=FUN_00064bf4 lang=c++ */
 /* Clone of src/sharing_main/text_table_load_00065ab8.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Text-table loader: reads the file, turns CR into LF, skips a UTF-8 BOM, splits lines with strtok (FUN_00015ea0) into a vector of line pointers (the first one skipped when skip != 0), splits each non-empty line into a field vector (FUN_00064fd0), shrinks it to fit and appends it to the row vector, then shrinks the row vector to fit. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Text-table loader: reads the file, turns CR into LF, skips a UTF-8 BOM, splits lines with strtok (FUN_00015ea0) into a vector of line pointers (the first one skipped when skip != 0), splits each non-empty line into a field vector (FUN_00064fd0), shrinks it to fit and appends it to the row vector, then shrinks the row vector to fit. */
 struct InTag {};
 struct FwdTag : InTag {};
 struct Tag {};

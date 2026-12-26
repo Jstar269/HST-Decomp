@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001802b4 end=0x0018059c symbol=FUN_001802b4 lang=c++ data=0x002e08a4 */
 /* DressUp_LoadLayoutAndUnitList: data/menu/dressup/dressup_unitlist.txt; see docs/DATA-TABLES.md Data: its string literals (4 strings, 0x002e08a4-0x002e092b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly and the Ghidra pseudocode; matching idioms: each member is allocated as p = alloc(n); if (p != 0) p = ctor(p); field = p (merged likely-branch store), the screen is a struct so every access is a displacement off one register, and the panel is read into a local for the two stores but through the member again for the virtual call; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode; matching idioms: each member is allocated as p = alloc(n); if (p != 0) p = ctor(p); field = p (merged likely-branch store), the screen is a struct so every access is a displacement off one register, and the panel is read into a local for the two stores but through the member again for the virtual call; exact match verified; names and types await human review. */
 extern char DAT_0030ebf4[];
 extern char DAT_002e07f8[];
 extern char DAT_002e0820[];

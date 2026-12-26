@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012f698 end=0x0012fdb0 symbol=FUN_0012f698 lang=c++ data=0x002dae10 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the camera data base (cameradatabase.csv: replay, "guts" and "set" cameras start at rows 0, 128 and 192 of
    the slot table), counts the rows that share an id, then reads the near, far, FOV and height limits of
    camera_nearfar.txt into the camera object. */

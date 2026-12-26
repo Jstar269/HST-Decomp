@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001814bc end=0x001815bc symbol=FUN_001814bc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a/v3) corrected by hand: inverted outer and nested condition ordering; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a/v3) corrected by an AI agent: inverted outer and nested condition ordering; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Global option block read through an accessor. */

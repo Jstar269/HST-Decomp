@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00209b70 end=0x00209c04 symbol=FUN_00209b70 lang=c99 */
 /* Clone of src/eboot/handle_countdown_release_001fb458.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restored the dropped handle argument to FUN_001c0010, swapped the != 0 / == 0 branches, changed -1 < handle to handle >= 0, typed the flag as unsigned char, and passed &DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restored the dropped handle argument to FUN_001c0010, swapped the != 0 / == 0 branches, changed -1 < handle to handle >= 0, typed the flag as unsigned char, and passed &DAT_003eaad8; exact match verified; names and types await human review. */
 typedef struct Obj_00209b70 {
     char pad[0x12d0];
     int handle;

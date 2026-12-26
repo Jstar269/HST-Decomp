@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a9088 end=0x001a95d8 symbol=FUN_001a9088 lang=c++ rodata=0x002d3160 */
-/* Hand-written reconstruction: port of title_draw_state_0019be18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_draw_state_0019be18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::DrawState (name from its error text): draws the picture of the current state of the title screen:
    the logo model at its frame, the background in two textures, the panels and the menu. */
 #define TextureBegin FUN_00051e30

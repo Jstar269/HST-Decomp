@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00245860 end=0x00245c7c symbol=FUN_00245860 lang=c++ */
 /* Clone of src/eboot/copy_record_230_00235734.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_00245860.c (tag: a1, hand-written C++ reconstruction) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1, C++ reconstruction) */
 struct Vec4 {
     float x, y, z, w;
 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00124274 end=0x0012441c symbol=FUN_00124274 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from the Ghidra-transcribed wip/free_slot_search_00124274.c, rewritten as two for loops); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the Ghidra-transcribed wip/free_slot_search_00124274.c, rewritten as two for loops); exact match verified; names and types await human review. */
 /* Scans the 225-entry table at 0x33b584 (stride 0x58, wrapping index 224 back to 0) from the stored cursor for an entry of type 3 (type 2 and cursor DAT_002da1a0 when the host byte at +0x79 is nonzero) whose count is positive and that the 0x1252fc test accepts; stores the cursor and the test result in DAT_002da1a8, and copies a non-negative DAT_002da1a8 to host+0x58. */
 #include "hst/scan_slot.h"
 

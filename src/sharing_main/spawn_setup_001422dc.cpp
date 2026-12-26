@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001422dc end=0x001424e0 symbol=FUN_001422dc lang=c++ */
 /* Clone of src/eboot/spawn_setup_00136c90.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Tag {};

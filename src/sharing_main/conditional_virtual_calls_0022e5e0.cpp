@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022e5e0 end=0x0022e66c symbol=FUN_0022e5e0 lang=c++ */
 /* Clone of src/eboot/conditional_virtual_calls_0021f06c.cpp (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V { virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); };
 extern "C" void FUN_00108aec();
 extern "C" void FUN_0022e5e0(int param_1)

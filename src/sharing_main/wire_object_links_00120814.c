@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00120814 end=0x00120960 symbol=FUN_00120814 lang=c99 */
 /* Clone of src/eboot/wire_object_links_001158f8.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: formed relative pointers from field addresses before subtracting nested bases and corrected a nested offset; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: formed relative pointers from field addresses before subtracting nested bases and corrected a nested offset; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b0a68;

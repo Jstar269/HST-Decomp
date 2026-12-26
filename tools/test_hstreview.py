@@ -29,8 +29,11 @@ class ReviewHelperTests(unittest.TestCase):
         self.assertEqual(R.kind_of("Library source code from SDK"), "library")
         self.assertEqual(R.kind_of("Mechanical translation from disassembly"), "generated")
         self.assertEqual(R.kind_of("Source code corrected by hand"), "corrected")
+        self.assertEqual(R.kind_of("Ghidra pseudocode corrected by an AI agent"), "corrected")
         self.assertEqual(R.kind_of("Generated with hsttmpl.py tag"), "template")
         self.assertEqual(R.kind_of("Hand-written reconstruction"), "hand")
+        self.assertEqual(R.kind_of("Reconstruction by an AI agent from the disassembly"), "agent")
+        self.assertEqual(R.kind_of("AI-assisted reconstruction from the disassembly"), "agent")
         self.assertEqual(R.kind_of("Uncategorized note"), "unknown")
 
 

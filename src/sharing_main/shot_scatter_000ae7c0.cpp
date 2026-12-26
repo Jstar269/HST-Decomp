@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ae7c0 end=0x000aea60 symbol=FUN_000ae7c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4;
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00238db0 end=0x00239008 symbol=FUN_00238db0 lang=c++ */
-/* Hand-written reconstruction: port of menu_ctor_00248f48.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_ctor_00248f48.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec_00248f48 { char pad[16]; };
 struct Part_00248f48 {
     void *vtbl;

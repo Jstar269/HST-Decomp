@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00266664 end=0x00268090 symbol=FUN_00266664 lang=c++ rodata=0x002dacf8 */
-/* Hand-written reconstruction: port of slot_panel_state_002561b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_panel_state_002561b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Shows one slot of the member list in a new state: which of the slot's 41 cells are seen, the team mark, the number and
    the three items beside the cells. */
 #include "hst/cell_grid.h"

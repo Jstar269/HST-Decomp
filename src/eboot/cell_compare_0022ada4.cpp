@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022ada4 end=0x0022ae88 symbol=FUN_0022ada4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct S { char pad[0x3d00]; unsigned char tab[1][20]; };
 extern "C" {

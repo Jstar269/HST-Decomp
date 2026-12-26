@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001acb5c end=0x001acc30 symbol=FUN_001acb5c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5, variant v17) corrected by hand: the loop bound read through a pointer to the sub-object at +0x360 (reloaded each iteration), the element address written (param_1 + (offset + 0x7bc)) + 9 words, locals declared counter/selected/offset; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5, variant v17) corrected by an AI agent: the loop bound read through a pointer to the sub-object at +0x360 (reloaded each iteration), the element address written (param_1 + (offset + 0x7bc)) + 9 words, locals declared counter/selected/offset; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019494c end=0x00194ba4 symbol=FUN_0019494c lang=c++ */
-/* Hand-written reconstruction: port of npc_apply_colors_001a115c.cpp from the other module, addresses taken from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of npc_apply_colors_001a115c.cpp from the other module, addresses taken from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

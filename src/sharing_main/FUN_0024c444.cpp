@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024c444 end=0x0024c4d0 symbol=FUN_0024c444 lang=c++ */
 /* Clone of src/eboot/FUN_0023c2ac.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the +0x1750 access is a member of param_1, the two vtable calls are real C++ virtuals (slot 0x10) on two view structs, the two float stores re-read the param_1+0x14c0 member (no CSE) and keep the destination pointer in a0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the +0x1750 access is a member of param_1, the two vtable calls are real C++ virtuals (slot 0x10) on two view structs, the two float stores re-read the param_1+0x14c0 member (no CSE) and keep the destination pointer in a0; exact match verified; names and types await human review. */
 extern "C" void FUN_00226564(int);
 extern "C" void FUN_00108558(void);
 struct V { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b3d2c end=0x002b40c8 symbol=FUN_002b3d2c lang=c99 */
-/* Hand-written reconstruction: port of party_event_002a45d8.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of party_event_002a45d8.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_003a97cc[];
 extern const char DAT_003a97f8[];
 extern const char DAT_003a9828[];

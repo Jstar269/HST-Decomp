@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2f90 end=0x001c30b8 symbol=FUN_001c2f90 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: vector member offset correction (w at 0xdc) and scalar field initialization avoiding .data section; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: vector member offset correction (w at 0xdc) and scalar field initialization avoiding .data section; readability pass; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 
 extern "C" void *DAT_0034a2e0;

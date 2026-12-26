@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00098f50 end=0x00099248 symbol=FUN_00098f50 lang=c99 */
 /* Clone of src/eboot/node_tree_visit_00096e18.c (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* The recursion MWCC unrolled 7 levels deep is spelled out as static inline levels W1..W7 (inline_depth 8), each with its own loop index and child node. */
 #pragma inline_depth(8)
 typedef struct Node Node;

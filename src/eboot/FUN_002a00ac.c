@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a00ac end=0x002a0140 symbol=FUN_002a00ac lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag t0), refined by hstperm.py random mutation from try/gen-s256b/v0/FUN_002a00ac.c; readability pass; exact match verified; names and types await human review. */
+/* Mechanical translation of Ghidra pseudocode (hstgen.py tag t0), refined by hstperm.py random mutation from a generated candidate; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/install_thread.h"
 

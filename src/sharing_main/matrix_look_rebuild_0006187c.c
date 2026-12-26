@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006187c end=0x00061a3c symbol=FUN_0006187c lang=c99 */
-/* Hand-written reconstruction from the disassembly (generated sh2 candidate unused); exact match verified (matching idiom: the translation row is copied onto itself field by field before being overwritten, as in matrix_basis_ctor_0006163c.c; EBOOT twin is wip/matrix_rebuild_000609f8.c); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (generated sh2 candidate unused); exact match verified (matching idiom: the translation row is copied onto itself field by field before being overwritten, as in matrix_basis_ctor_0006163c.c; EBOOT twin is wip/matrix_rebuild_000609f8.c); names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { Vec4 r0, r1, r2, r3; } Mat4;
 typedef struct {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00249474 end=0x00249790 symbol=FUN_00249474 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/status_init_002392dc.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/status_init_002392dc.cpp); exact match verified; names and types await human review. */
 /* Status screen: load its parameter tables and build the lists of characters, unlocked items and sort keys. */
 struct Tag {};
 

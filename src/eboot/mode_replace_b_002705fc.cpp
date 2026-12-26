@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002705fc end=0x00270738 symbol=FUN_002705fc lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* EXACT. Same two levers as its sibling 0x002704c0 (see that file): `void *dup = &DAT_002fe32c;`
    for the duplicated 3rd/4th argument (so `lui a2,0x30; addiu a2,a2,-7380` stays back to back),
    and ONE store after the `if` on the alloc result so MWCC duplicates it and encodes the null path

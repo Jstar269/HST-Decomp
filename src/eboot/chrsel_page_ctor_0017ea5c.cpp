@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017ea5c end=0x0017fe4c symbol=__ct__10ChrSelPageFv lang=c++ data=0x002e0830 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the character select page: clears its slots, finds the scene it belongs to and creates the four small
    pictures ("PreR") that show the player's own characters. */
 #include "hst/chrsel_page.h"

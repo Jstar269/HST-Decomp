@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002905bc end=0x002908cc symbol=FUN_002905bc lang=c++ helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/psmf_player.h"
 
 extern "C" {

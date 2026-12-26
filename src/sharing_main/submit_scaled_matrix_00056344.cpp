@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056344 end=0x00056488 symbol=FUN_00056344 lang=c++ */
 /* Clone of src/eboot/submit_scaled_matrix_00055798.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 struct Mat4 { Vec4 r0, r1, r2, r3; } __attribute__((aligned(16)));
 struct Params { int mode; float a, b, c, d, e; };

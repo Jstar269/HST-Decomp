@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c6da0 end=0x000c6ef8 symbol=FUN_000c6da0 lang=c++ */
 /* Clone of src/eboot/orient_matrix_000c35d0.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 { float v[4]; };
 struct Mat4 { Vec4 r[4]; };
 struct Quad { float x, y, z, w; };

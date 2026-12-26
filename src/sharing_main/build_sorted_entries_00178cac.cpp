@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00178cac end=0x001791d8 symbol=FUN_00178cac lang=c++ rodata=0x002d2338 */
-/* Hand-written reconstruction from the disassembly (structure and helper types taken from the sibling build_sorted_entries_001782b8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure and helper types taken from the sibling build_sorted_entries_001782b8.cpp); exact match verified; names and types await human review. */
 /* Collects the table entries 0..14 (15 + 1 with the trailing sentinel) into a pointer vector, flags entries whose
    properties fail one of the two filter kinds, appends the sentinel, reorders the vector by sorted (score, index)
    pairs and returns the number of counted items through outCount. Matching idioms (as in the sibling): the entry

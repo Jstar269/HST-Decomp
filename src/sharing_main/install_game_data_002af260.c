@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002af260 end=0x002af39c symbol=FUN_002af260 lang=c99 */
-/* Hand-written reconstruction: clone of the source of install_game_data_0029ff1c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the saved status as the variadic error argument. */
+/* Reconstruction by an AI agent: clone of the source of install_game_data_0029ff1c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the saved status as the variadic error argument. */
 #include "hst/types.h"
 
 /* Install job as seen by the worker thread (the thread argument points at a pointer to it). */

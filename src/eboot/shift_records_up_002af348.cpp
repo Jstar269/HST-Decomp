@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002af348 end=0x002af480 symbol=FUN_002af348 lang=c++ */
-/* Hand-written reconstruction: port of shift_records_down_002af5b0.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shift_records_down_002af5b0.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #define RECORD_COUNT 100
 struct F2 { float x, y; };
 struct Rec {

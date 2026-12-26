@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166aa0 end=0x00166c04 symbol=FUN_00166aa0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: `int off = slot * 4; (Snd **)(off + (int)self + 0x34)` (offset-first addu; `&self->snd[slot]` gives `addu v0,s1,v0`, one word off). The flag is an `int` (a uchar local adds `andi 0xff`); `*pp` is re-read after the new/ctor (lw a0,0(s2)); the virtual deleting dtor is slot 0 of Snd (`delete *pp`). */
 struct Snd { virtual ~Snd(); };
 struct Chan { char b[0x100]; };

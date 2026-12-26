@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f130 end=0x0004f374 symbol=FUN_0004f130 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Variant B: fixed parameters, the word at sp+44 is read through a pointer to the address-taken
    float local (retail: swc1 f0,44(sp); addiu s4,sp,44; lw s0,0(s4); ... addiu s4,s4,4 in the loop-back delay). */
 typedef unsigned int u32;

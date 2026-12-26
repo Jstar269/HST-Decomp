@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ee7f8 end=0x001ee96c symbol=FUN_001ee7f8 lang=c99 */
 /* Clone of src/eboot/ctor_subobjects_001e05d4.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
 
 typedef struct L3 { char pad0[4]; void *f4; } L3;

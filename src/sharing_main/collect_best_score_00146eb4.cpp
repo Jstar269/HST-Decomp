@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00146eb4 end=0x0014726c symbol=FUN_00146eb4 lang=c++ */
 /* Clone of src/eboot/collect_best_score_0013b868.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: NOTE is a macro (an inline function hoists `move a0,s1` above the null test), the three list walks fetch their element through static inline accessors taking an unsigned index while the counter is a plain int (keeps retail's per-pass `sll`, no strength reduction), Ready() is the inline scan on the embedded Anim object at +0x1d0 (plain `last`), the player branch is `A && !Ready ... else if (f3d8 != 0 && !Ready && kind in {6,1,7,8}) ... else if (flag) ...`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: NOTE is a macro (an inline function hoists `move a0,s1` above the null test), the three list walks fetch their element through static inline accessors taking an unsigned index while the counter is a plain int (keeps retail's per-pass `sll`, no strength reduction), Ready() is the inline scan on the embedded Anim object at +0x1d0 (plain `last`), the player branch is `A && !Ready ... else if (f3d8 != 0 && !Ready && kind in {6,1,7,8}) ... else if (flag) ...`; names and types await human review. */
 struct Obj8 {
     char pad[8];
     float f8;

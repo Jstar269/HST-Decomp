@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a4b70 end=0x002a4c68 symbol=FUN_002a4b70 lang=c++ data=0x003a8a9c */
 /* Clone of src/eboot/init_stream_and_sub_00293564.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003a8a9c-0x003a8ad8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Stream {
     char pad0[8];
     int f8;

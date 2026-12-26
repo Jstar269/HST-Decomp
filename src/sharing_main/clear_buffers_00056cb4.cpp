@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056cb4 end=0x00056d24 symbol=FUN_00056cb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Frees a malloc buffer (FUN_000104e0 = free) and a new[] array of a class with a constructor (16-byte cookie), then clears all four fields. Matching idiom: the buffer pointer is tested by the caller and again inside the inline SafeFree helper (retail tests it twice). */
 struct E { E(); int x; };
 struct Buf {

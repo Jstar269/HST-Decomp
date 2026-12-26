@@ -41,6 +41,14 @@ adds or changes:
                   SDK units of the base (data/sdk-gcc4-units.json), so a pull request cannot widen them for itself
   offset-cast     a source the branch adds to src/ that reaches a field through a fixed-offset pointer cast
                   (tools/hstclean.py offset_casts; owner decision 2026-11-23: new matches use typed members)
+  note            a source in src/ whose note names a file of src/ or wip/ (or a draft in try/ or inputs/) that the
+                  branch does not hold; and a source the branch adds whose note says "Hand-written" although a commit
+                  that adds it has an Assisted-by line (CONTRIBUTING.md: the word means a person wrote it). A
+                  Contributed-by line in that commit names the contributor whose own source an agent applied
+  marker          a source the branch adds without the `MATCH-PENDING matching idiom:` marker although its code uses
+                  `volatile` (not for a value another thread, an interrupt or the hardware changes: a comment on that
+                  line says so), or is nearly the same as the source its note names, which has the marker. Library
+                  sources and clones are exempt. It reads the source only, not a `volatile` in a header
   figures         a figure correction added, changed or removed in data/figure-corrections.json, or that file deleted
                   or made unreadable: the record is the one way a published figure goes down, and only the maintainer
                   appends an entry, when landing a correction they approved (docs/COMPLETION.md, "Corrections"). A
@@ -56,6 +64,7 @@ it is accepted. Exit status 1 when anything is refused.
 from __future__ import annotations
 
 import argparse
+import difflib
 import re
 import subprocess
 import sys
@@ -104,6 +113,8 @@ PRIVATE = re.compile(r"(?i:[a-z]:[\\/]+Users[\\/]+(?!<)\w|/home/(?!<|user\b)\w|/
                      r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
 DUMP_LINE = re.compile(r"^\W*(0x)?[0-9a-fA-F]{6,8}:?\s+(0x)?[0-9a-fA-F]{8}\s+[a-z][a-z0-9.]{1,9}\b")
 DUMP_LIMIT = 16
+SHARED_VALUE = re.compile(r"(?:/\*|//).*\b(?:threads?|interrupts?|hardware)\b", re.I)
+SAME_CODE = 0.9     # share of equal lines from which a source counts as a copy of the one its note names
 HEADER = re.compile(rf"^/\* {MATCH} (?=.*\bmodule=\S)(?=.*\bstart=0x[0-9a-fA-F]+)(?=.*\bend=0x[0-9a-fA-F]+)"
                     r"(?=.*\bsymbol=\S).*\*/\s*$")
 
@@ -342,6 +353,8 @@ def check(repo: Path, base: str) -> list[str]:
 
 def _check(repo: Path, base: str, units_root: Path) -> list[str]:
     refusals: list[str] = []
+    tree: set[str] = set()
+    names: set[str] = set()
     binaries = binary_paths(repo, base)
     for status, path in removed_files(repo, base):
         if append_only(path):     # deleting, renaming or replacing the file deletes every line of it
@@ -427,6 +440,10 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
                 refusals.append(f"header   {path}: {problem}")
             elif path.startswith("src/") and hstlint.provenance_note(text)[0] is None:
                 refusals.append(f"header   {path}: no provenance note CONTRIBUTING.md lists right after the header")
+            if path.startswith("src/"):
+                tree = tree or branch_paths(repo)
+                names = names or hstlint.file_names(tree)
+                refusals.extend(note_problems(repo, base, status, path, text, tree, names))
             casts = hstclean.offset_casts(text) if status == "A" and path.startswith("src/") else []
             if casts:
                 refusals.append(f"offset-cast {path}: a new source with a fixed-offset pointer cast ({casts[0]}); "
@@ -435,6 +452,64 @@ def _check(repo: Path, base: str, units_root: Path) -> list[str]:
             if found:
                 refusals.append(f"gate     {path}: " + "; ".join(str(f) for f in found)[:200])
     return refusals
+
+
+def branch_paths(repo: Path) -> set[str]:
+    """The files of src/ and wip/ the branch holds."""
+    return set(git_z(repo, "ls-tree", "-r", "-z", "--name-only", "HEAD", "--", "src", "wip"))
+
+
+def steers_with_volatile(text: str) -> bool:
+    """Does the code use `volatile` on a line without a comment that says a thread, an interrupt or the hardware changes
+    the value? `asm volatile` is something else."""
+    code = re.sub(r"\b(?:__)?asm(?:__)?\s+(?:__)?volatile", "asm",
+                  re.sub(r"/\*.*?\*/|//[^\n]*", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S))
+    return any(re.search(r"\bvolatile\b", c) and not SHARED_VALUE.search(line)
+               for c, line in zip(code.split("\n"), text.split("\n")))
+
+
+def code_lines(text: str) -> list[str]:
+    """The lines of a source without comments, spacing and addresses, to compare a copy with its original."""
+    code = re.sub(r"(?:0x|(?<=_))[0-9a-fA-F]{6,8}\b", "#", re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S))
+    return [" ".join(line.split()) for line in code.split("\n") if line.strip()]
+
+
+def marked(text: str) -> bool:
+    return any(hstclean.pending_marker(c) for c in hstclean.note_comments(text))
+
+
+def marked_original(repo: Path, path: str, text: str, tree: set[str]) -> str | None:
+    """A marked source that the note of `path` names and whose code is nearly the same, or None."""
+    for m in hstlint.NOTE_FILE.finditer(hstlint.provenance_note(text)[1]):
+        name = m.group(0)
+        for other in sorted(p for p in tree if p.startswith("src/") and p != path
+                            and (p == name or p.endswith("/" + name))):
+            original = (repo / other).read_text(encoding="utf-8", errors="replace")
+            if marked(original) and difflib.SequenceMatcher(None, code_lines(text), code_lines(original),
+                                                            autojunk=False).ratio() >= SAME_CODE:
+                return other
+    return None
+
+
+def note_problems(repo: Path, base: str, status: str, path: str, text: str, tree: set[str],
+                  names: set[str]) -> list[str]:
+    """The refusals `note` and `marker` for a source of src/ (module docstring)."""
+    out = [f"note     {path}: the note names {name}, which is not in the tree"
+           for name in hstlint.missing_note_files(text, tree, names)[:1]]
+    kind = hstlint.provenance_note(text)[0]
+    if status != "A":
+        return out
+    trailers = lambda key: kind == "hand" and git(repo, "log", "--diff-filter=A", "--no-renames",
+                                                  f"--format=%(trailers:key={key},valueonly)", f"{base}..HEAD", "--", path).strip()
+    if trailers("Assisted-by") and not trailers("Contributed-by"):
+        out.append(f'note     {path}: "Hand-written" means a person wrote it, but the commit has an Assisted-by line; '
+                   'write "Reconstruction by an AI agent", or name the contributor who wrote it in a Contributed-by line')
+    if kind not in ("library", "clone") and not marked(text):
+        if steers_with_volatile(text):
+            out.append(f"marker   {path}: `volatile` without `MATCH-PENDING matching idiom:` in the note")
+        elif original := marked_original(repo, path, text, tree):
+            out.append(f"marker   {path}: {original} has the `MATCH-PENDING matching idiom:` marker, this copy does not")
+    return out
 
 
 def main() -> int:

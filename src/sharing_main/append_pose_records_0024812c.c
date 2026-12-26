@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024812c end=0x00248244 symbol=FUN_0024812c lang=c99 */
 /* Clone of src/eboot/append_pose_records_00237ff4.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Appends `count` copies of a 72-byte record to the ring buffer of the object: the write slot is
    base[f16] + f4, every record is copied field by field, the slot advances by one record and the
    write index f4 is bumped (the index is re-read after the copy because the copy may alias it).

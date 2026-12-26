@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b3a34 end=0x002b3c04 symbol=FUN_002b3a34 lang=c++ */
 /* Clone of src/sharing_main/vec_reserve_002c34f4.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_00236e38.cpp, element layout of src/eboot/swap_item_002b3738.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_00236e38.cpp, element layout of src/eboot/swap_item_002b3738.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n) for the 100-byte element type: allocate a temporary vector of capacity n (FUN_002b4bac, empty tag
    by value), copy-construct the old elements at its end, swap capacity/data/size with the temporary and let its
    destructor free the old block (the element destructor is trivial, so only `size -= n` remains: retail's

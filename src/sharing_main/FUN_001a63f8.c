@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a63f8 end=0x001a6500 symbol=FUN_001a63f8 lang=c99 */
 /* Clone of src/eboot/FUN_00199904.c (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern int DAT_003b247c;
 extern int DAT_003b7ebc;

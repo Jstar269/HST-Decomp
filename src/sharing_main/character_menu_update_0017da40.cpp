@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017da40 end=0x0017f75c symbol=FUN_0017da40 lang=c++ rodata=0x002d2388 */
-/* Hand-written reconstruction: port of character_menu_update_00171714.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a second reference to the list in FindPos. */
+/* Reconstruction by an AI agent: port of character_menu_update_00171714.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a second reference to the list in FindPos. */
 /* One frame of the character select menu: takes over the next state, then runs it. A state waits for a fade, a page that
    turns, a question or the other player, and chooses what follows. */
 #define HST_SHARING_MAIN

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d2550 end=0x000d26a0 symbol=__ct__10C_000d2550Fv lang=c++ */
 /* Clone of src/eboot/ctor_smash_table_000ce954.cpp (hstclone.py tag a1224c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // The constructor builds three slots. Only the first has a name in the resource table.
 struct B_0001ec44 {
     B_0001ec44();

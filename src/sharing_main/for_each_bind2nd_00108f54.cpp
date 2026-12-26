@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108f54 end=0x00109024 symbol=FUN_00108f54 lang=c++ data=0x0037fa10 */
-/* Hand-written reconstruction (port of src/eboot/for_each_bind2nd_00103628.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/for_each_bind2nd_00103628.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::method), flag)) over a vector<Elem *> member at +4
    {data, size, cap}; method is virtual slot 1 taking a bool. The binder (12-byte MWCC pointer-to-member in
    .data + the bool) is copied by value into for_each and called through __ptmf_scall (0x100c) with the bool

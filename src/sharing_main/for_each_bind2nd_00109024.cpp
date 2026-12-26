@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00109024 end=0x001090f4 symbol=FUN_00109024 lang=c++ data=0x0037fa1c */
-/* Hand-written reconstruction: clone of the source of for_each_bind2nd_00101c18.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of for_each_bind2nd_00101c18.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::SetFlag), flag)) over a vector<Elem *> member at +0x10
    {data, size, cap}; the method is virtual slot 2 (PTMF {0, 0x10, 0}; set-flag style, takes the bool),
    called through __ptmf_scall with the bool in a1; vector member at +4.

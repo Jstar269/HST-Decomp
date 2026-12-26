@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002381f0 end=0x00238610 symbol=FUN_002381f0 lang=c++ */
 /* Clone of src/eboot/obj_event_transform_00228c7c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (rewrites the s10171846g1r1-0 macro/goto near miss as a switch over the event with UpdateTransform/ResetTransform inline helpers; the identity matrix is an extern const Mat4 copied through Mat4's memberwise copy ctor, which gives the row-batched copy); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (rewrites the s10171846g1r1-0 macro/goto near miss as a switch over the event with UpdateTransform/ResetTransform inline helpers; the identity matrix is an extern const Mat4 copied through Mat4's memberwise copy ctor, which gives the row-batched copy); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000942f4 end=0x000943b8 symbol=FUN_000942f4 lang=c99 */
 /* Clone of src/eboot/lookup_and_dispatch_0009265c.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v21) corrected by hand: typed the string lookup and dispatch prototypes, used the null-result ternary, and expressed the final negative exit; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v21) corrected by an AI agent: typed the string lookup and dispatch prototypes, used the null-result ternary, and expressed the final negative exit; exact match verified; names and types await human review. */
 
 extern char DAT_00378b4c[];
 extern char DAT_00378b68[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027aa4c end=0x0027aadc symbol=FUN_0027aa4c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Record {
   unsigned char bytes[5];
   unsigned char padding[3];

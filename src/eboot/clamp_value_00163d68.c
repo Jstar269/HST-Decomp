@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00163d68 end=0x00163e60 symbol=FUN_00163d68 lang=c99 */
-/* Hand-written reconstruction from the disassembly (the offset of the last term is a block-scoped local, which flips MWCC's add operand order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the offset of the last term is a block-scoped local, which flips MWCC's add operand order); exact match verified; names and types await human review. */
 #include "hst/stat_calc.h"
 
 extern StatRecTable *DAT_0034150c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb810 end=0x000fb868 symbol=FUN_000fb810 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: stored and returned the field directly around the constructor call instead of keeping a separate result temporary; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: stored and returned the field directly around the constructor call instead of keeping a separate result temporary; readability pass; exact match verified; names and types await human review. */
 #include "hst/mode_screen.h"
 
 extern int FUN_00000bcc(unsigned int);

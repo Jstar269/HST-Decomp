@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233394 end=0x002339dc symbol=FUN_00233394 lang=c++ */
-/* Hand-written reconstruction: port of src/eboot/draw_dual_entries_00223e20.cpp from the other module (addresses by hstclone.py, text-bank strings of this module by hand); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of src/eboot/draw_dual_entries_00223e20.cpp from the other module (addresses by hstclone.py, text-bank strings of this module by an AI agent); exact match verified; names and types await human review. */
 #include "hst/dual_entry_pane.h"
 #define HST_TEXT_BANK_SHARING
 #include "hst/text_bank_lookup.h"

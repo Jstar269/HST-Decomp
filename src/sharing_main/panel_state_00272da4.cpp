@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00272da4 end=0x00272fd4 symbol=FUN_00272da4 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/panel_state_00261f7c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/panel_state_00261f7c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/option_panel.h"
 
 /* Virtual view of the panel: slot 8 reports whether the panel is active. */

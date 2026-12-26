@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b0d78 end=0x000b1358 symbol=FUN_000b0d78 lang=c++ rodata=0x002cff24 */
-/* Hand-written reconstruction: port of shot_stat_000ae050.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_stat_000ae050.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Power of a shot: the percentage of the character's record for the shot kind and strength, changed by the state of the
    ball, the height at which it is hit, the run-up and the ground, then handed to the stat calculation. */
 #include "hst/ball.h"

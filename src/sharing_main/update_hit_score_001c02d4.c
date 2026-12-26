@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c02d4 end=0x001c0414 symbol=FUN_001c02d4 lang=c99 */
 /* Clone of src/eboot/update_hit_score_001b2240.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Queries the game state (FUN_001c04cc) and, when it is available, computes a score (FUN_001c0510),
    reports it scaled by 128 (FUN_00063960), stores it through the optional out pointer, computes a second
    value (FUN_001c0650) and reports that one (FUN_00063980). Returns 0 when the state is not available.

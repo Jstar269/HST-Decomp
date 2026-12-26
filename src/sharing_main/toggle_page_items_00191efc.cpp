@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00191efc end=0x001920bc symbol=FUN_00191efc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idioms: `switch (mode) { case 0: .. }` (an `if (mode == 0)` lays out differently); `kind` is assigned at its declaration AND again at the end of case 0: with a single reaching definition MWCC folds the constant into the call arguments, with two it keeps the value in a saved register (retail's `li s3,1` twice, `move a1,s3`); #pragma opt_strength_reduction off keeps `items[idx]` recomputed per pass. */
 struct Iface { virtual void s0(); virtual void s1(int); };
 struct Cnt { char pad[0x104]; int f104; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dbb60 end=0x000dbba8 symbol=FUN_000dbb60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review (matching idiom: do-while loops with an unsigned counter, which keep the constant-trip loops rolled). */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review (matching idiom: do-while loops with an unsigned counter, which keep the constant-trip loops rolled). */
 /* Copies six halfwords from +0 to +0xbc, sets the word at +0xb8 to -1 and clears the five words at +0xa4..+0xb4. */
 struct Obj {
   short cur[6];

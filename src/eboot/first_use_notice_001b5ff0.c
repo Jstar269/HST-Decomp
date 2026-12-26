@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b5ff0 end=0x001b6098 symbol=FUN_001b5ff0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: ternary (x >= 0 ? tab[x] : 0) for the if/else assignment, single && condition (owner == cur && played == 0) instead of nested ifs with a duplicated tail load, &DAT_0034179c symbol address, typed structs; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: ternary (x >= 0 ? tab[x] : 0) for the if/else assignment, single && condition (owner == cur && played == 0) instead of nested ifs with a duplicated tail load, &DAT_0034179c symbol address, typed structs; readability pass; exact match verified; names and types await human review. */
 #include "hst/court_view.h"
 
 #define SOUND_FIRST_USE 0x9b /* sound played the first time the item is used */

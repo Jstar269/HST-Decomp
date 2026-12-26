@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021dbd8 end=0x0021e0d0 symbol=FUN_0021dbd8 lang=c++ rodata=0x002d9924 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Condition test by code (12..55, jump table at 0x2d9924; out-of-range codes count as true): player flags,
    the opponent's and the player's z position against -6.4008, the 0xa9f70 / 0xaae88 predicates, the ball state,
    the player's timer against DAT_003ea654, and two checks on the ball's hit records (Track layout as in

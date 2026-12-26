@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021ee08 end=0x0021f37c symbol=FUN_0021ee08 lang=c++ */
-/* Hand-written reconstruction: port of player_position_test_002101cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_position_test_002101cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" float fabsf(float);
 
 struct Vec4 {

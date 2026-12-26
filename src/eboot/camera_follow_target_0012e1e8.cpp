@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012e1e8 end=0x0012e67c symbol=FUN_0012e1e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Moves the camera with the followed position: outside mode 3 the focus is clamped to the level bounds, eased and
    the eye placed at a rotated offset; in mode 3 the pad moves the eye sideways around the position. */
 #pragma inline_depth(8)

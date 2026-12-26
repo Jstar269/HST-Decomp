@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005dd7c end=0x0005deac symbol=FUN_0005dd7c lang=c++ */
 /* Twin of src/eboot/keyed_record_read_0005cfb4.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6); push_back takes an unused by-value empty tag, as the library vector does; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the disassembly, from the earlier drafts in wip/read_container_0005cfb4.cpp (lanes u1r5-3, rt1 and hst-camera-near), restructured; push_back takes an unused by-value empty tag, as the library vector does; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the disassembly, from earlier drafts (lanes u1r5-3, rt1 and hst-camera-near), restructured; push_back takes an unused by-value empty tag, as the library vector does; exact match verified; names and types await human review. */
 
 /* Empty tag that the standard library's vector passes by value to its out-of-line growth function. */
 struct GrowTag {};

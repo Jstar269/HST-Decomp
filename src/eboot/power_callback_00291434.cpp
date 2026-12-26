@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291434 end=0x002914c0 symbol=FUN_00291434 lang=c++ helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/power_callback_00291434.cpp, completed with its same-file static helper FUN_0028fb44 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss wip/power_callback_00291434.cpp, completed with its same-file static helper FUN_0028fb44 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 /* Power-callback notification bits. */
 enum {
   POWER_CB_SUSPENDING = 0x10000,

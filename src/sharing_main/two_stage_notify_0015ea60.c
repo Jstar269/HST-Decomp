@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ea60 end=0x0015ead0 symbol=FUN_0015ea60 lang=c99 data=0x00383b84 */
 /* Clone of src/eboot/two_stage_notify_001527e8.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383b84-0x00383b91) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003e9630 is an unsigned char flag (lbu), not u32; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003e9630 is an unsigned char flag (lbu), not u32; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern unsigned char DAT_003e9630;

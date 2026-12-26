@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023dab8 end=0x0023dda4 symbol=FUN_0023dab8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: switch (mode) with case 0 before case 1 (retail tests 1 first); `Slot *cur = &self->cur` declared before the switch (hoisted into s0); entries read through an inline accessor taking `unsigned` (a plain `entries[i]` or `int` index strength-reduces i*8); Widget::SetFrame stores m24 then m28 (a chained `a = b = v` stores in the other order). The five slot groups are slots[9 + 15*k + i] of one 20-byte-stride array at +0x2c. */
 struct VC {
     virtual void s0();

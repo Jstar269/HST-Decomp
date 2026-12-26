@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029bbe8 end=0x0029be90 symbol=FUN_0029bbe8 lang=c++ */
 /* Clone of src/eboot/process_records_0028a3f4.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0. Matching idioms: Vec4 is aligned(16); the by-value Mat4::SetPos(Vec4) setter gives the in-place copy of the last row and its 16-byte parameter slot above m, and it (like the negation of the second row) writes w,z,y,x; the slot-range check is an early-return inline helper whose bound is read through a getter (reloaded per pass); the iterator is a class with a free operator!= and a const begin() so begin != end is not folded; the width is loaded before the guard and added to lo inside it; the effect object vptr is stored explicitly (0x3b0830, restored to 0x3b0808) around the out-of-line base ctor 0xce8e8 and the Mat4 copy 0x58694. */
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r0, r1, r2, r3; void SetPos(Vec4 v) { r3.w = v.w; r3.z = v.z; r3.y = v.y; r3.x = v.x; } };

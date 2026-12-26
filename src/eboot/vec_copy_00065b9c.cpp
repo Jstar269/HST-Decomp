@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065b9c end=0x00065c60 symbol=FUN_00065b9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: an empty tag temporary passed by value (move v0,zero; seb a2) and the element count written as a byte difference divided by the element size, so the copy length is recomputed as in retail (cf. 0x146500). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: an empty tag temporary passed by value (move v0,zero; seb a2) and the element count written as a byte difference divided by the element size, so the copy length is recomputed as in retail (cf. 0x146500). */
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned n);
 struct Tag_00065b9c {};
 typedef void *Elem_00065b9c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00191000 end=0x00191194 symbol=FUN_00191000 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per block, block pointers in a cdeque): destroy(first, last) for a
    trivially destructible element type, so only the per-block walk survives. Called from clear() (0x190cc8)
    and the destructor (0x190b1c). The iterators are taken by value; their user-defined copy constructor makes

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dcdbc end=0x001dd0a4 symbol=FUN_001dcdbc lang=c99 */
-/* Ghidra pseudocode (advisory) corrected by hand: the message test is a switch (compare chain
+/* Ghidra pseudocode (advisory) corrected by an AI agent: the message test is a switch (compare chain
    with out-of-line bodies) and the 0x14 arm walks a record based at +0x140; names and types await
    human review. */
 

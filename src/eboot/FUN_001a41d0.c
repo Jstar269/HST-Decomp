@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a41d0 end=0x001a4224 symbol=FUN_001a41d0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted dispatch condition; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted dispatch condition; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_select.h"
 
 extern void FUN_0016b998();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105f50 end=0x00105fe4 symbol=FUN_00105f50 lang=c99 */
 /* Clone of src/eboot/FUN_0010061c.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: the result is one variable `value = r; if (r == 0 || count <= 0) value = 0;` stored once (the if/else-with-two-stores form threads the jumps differently); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: the result is one variable `value = r; if (r == 0 || count <= 0) value = 0;` stored once (the if/else-with-two-stores form threads the jumps differently); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00014788(void *param_1, int *param_2);

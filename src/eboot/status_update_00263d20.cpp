@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00263d20 end=0x00263f8c symbol=FUN_00263d20 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide), from the lane fm4 near miss: the Obj0 vcall at +0x658 takes the dropped int argument 1, which shares its register (a1) with the stored literal 1; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide), from the lane fm4 near miss: the Obj0 vcall at +0x658 takes the dropped int argument 1, which shares its register (a1) with the stored literal 1; exact match verified; names and types await human review. */
 #include "hst/screen_obj.h"
 
 struct Obj {

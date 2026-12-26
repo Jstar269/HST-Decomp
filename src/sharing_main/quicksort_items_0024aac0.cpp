@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024aac0 end=0x0024b1b8 symbol=FUN_0024aac0 lang=c++ */
-/* Hand-written reconstruction: port of quicksort_items_0023a928.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of quicksort_items_0023a928.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/quicksort_items_0023a928.cpp. */
 struct Key {
     unsigned short s[6];
     unsigned int w;

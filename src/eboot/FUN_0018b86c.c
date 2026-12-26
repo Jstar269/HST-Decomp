@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018b86c end=0x0018b8b8 symbol=FUN_0018b86c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #define CELL_ROWS 15
 #define CELL_COLS 4
 

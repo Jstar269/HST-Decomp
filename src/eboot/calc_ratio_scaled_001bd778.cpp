@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bd778 end=0x001bd9ac symbol=FUN_001bd778 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/ratio_container.h"
 

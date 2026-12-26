@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014c118 end=0x0014c3a4 symbol=FUN_0014c118 lang=c99 */
 /* Clone of src/eboot/update_transforms_00140acc.c (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

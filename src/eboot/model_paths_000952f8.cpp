@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000952f8 end=0x0009547c symbol=FUN_000952f8 lang=c++ rodata=0x002beb60 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm6); exact match verified; names and types await human review. */
 /* Builds the folder and the texture file path of a character model part; adhoc play has its own textures for body,
    head and accessories. */
 extern "C" {

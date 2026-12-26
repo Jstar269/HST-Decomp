@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00155fac end=0x001580e4 symbol=FUN_00155fac lang=c++ rodata=0x002c1b34 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reads the next command of an event script: its number (the top bit asks the script to wait for it), then the
    command object takes its own arguments from the stream. */
 #pragma exceptions off

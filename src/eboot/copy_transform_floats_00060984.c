@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00060984 end=0x000609f8 symbol=FUN_00060984 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies the twelve transform floats of the source object into the twelve float slots at +0x1d0 of the
    destination (the global at 0x3313c4 when no destination is given). Names provisional. */
 typedef struct {

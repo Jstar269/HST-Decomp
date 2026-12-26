@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000fd34 end=0x0000fe3c symbol=FUN_0000fd34 lang=c99 cc=gcc171-O2 */
 /* Clone of src/eboot/FUN_0000fd34.c (hstclone.py tag a2c3s): addresses substituted; exact match verified; names and types await human review. */
-/* Library source: newlib libc stdio fwalk.c function _fwalk, the older form that walks the given list and then the global list (BSD-derived; Regents of the University of California, BSD licence), adapted by hand; exact match verified; names and types await human review. */
+/* Library source: newlib libc stdio fwalk.c function _fwalk, the older form that walks the given list and then the global list (BSD-derived; Regents of the University of California, BSD licence), adapted by an AI agent; exact match verified; names and types await human review. */
 typedef struct __sFILE { char pad0[12]; short _flags; char pad1[92 - 14]; } FILE;
 struct _glue { struct _glue *_next; int _niobs; FILE *_iobs; };
 struct _reent { char pad[604]; struct _glue __sglue; };

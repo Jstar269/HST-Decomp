@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d0a3c end=0x001d0b9c symbol=FUN_001d0a3c lang=c99 */
 /* Clone of src/eboot/FUN_001c2714.c (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char undefined1;
 typedef unsigned int undefined4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c16b0 end=0x001c184c symbol=FUN_001c16b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, types from preview_slot_fill_001c184c.cpp; exact match verified; MATCH-PENDING matching idiom: the parameter is copied to a const local; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, types from preview_slot_fill_001c184c.cpp; exact match verified; MATCH-PENDING matching idiom: the parameter is copied to a const local; names and types await human review. */
 
 #define ITEM_COUNT 15
 

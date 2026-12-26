@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00235358 end=0x002354e0 symbol=FUN_00235358 lang=c++ */
 /* Clone of src/eboot/panel_idle_00225de4.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* True when every part of the panel has finished its fade. */
 struct Fade {
     char pad[0x78];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f40c end=0x0006f4b4 symbol=FUN_0006f40c lang=c99 */
-/* Hand-written reconstruction: port of set_vec_in_cur_buf_0006ddb4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of set_vec_in_cur_buf_0006ddb4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002cc5d8[];
 extern const char DAT_002cc5c8[];
 extern const char DAT_002cc5bc[];

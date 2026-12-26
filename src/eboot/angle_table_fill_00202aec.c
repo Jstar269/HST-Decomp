@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00202aec end=0x00202cb8 symbol=FUN_00202aec lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag FUN_00202aec draft) corrected by hand: the four soft-float double calls are one expression (pi * ang / 2048.0), half computed before ang, struct for the count and tables; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag FUN_00202aec draft) corrected by an AI agent: the four soft-float double calls are one expression (pi * ang / 2048.0), half computed before ang, struct for the count and tables; readability pass; exact match verified; names and types await human review. */
 extern int FUN_0001342c(void);
 extern float FUN_0000bc34(float);
 extern float FUN_0000bf34(float);

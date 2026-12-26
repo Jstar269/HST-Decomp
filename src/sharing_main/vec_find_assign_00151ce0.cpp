@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151ce0 end=0x00151d74 symbol=FUN_00151ce0 lang=c++ */
 /* Clone of src/eboot/vec_find_assign_001463f8.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct False {};
 struct Obj { int pad[4]; int id; };

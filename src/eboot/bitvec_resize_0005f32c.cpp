@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005f32c end=0x0005f47c symbol=FUN_0005f32c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/bitvec.h"
 #include "hst/vec_reserve.h"
 

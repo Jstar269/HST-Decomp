@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa450 end=0x001aa558 symbol=FUN_001aa450 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review (matching idiom: each live range is its own local with a typed struct view, no variable reuse as in Ghidra, and the widget member read twice through one pointer, `EntryItem *pp = &o->items[1];`; supersedes the near miss wip/ui_state_enter_001aa450.c). */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review (matching idiom: each live range is its own local with a typed struct view, no variable reuse as in Ghidra, and the widget member read twice through one pointer, `EntryItem *pp = &o->items[1];`; supersedes the near miss). */
 /* Looks up an item id through the context getter (second list cursor), stores a label computed from it into the text widget and updates the frame of the sprite in items[7]; then shows the sprite in items[1] and, when FUN_001a4b74(ctx, 3) holds and the context field after the id table is greater than 1, hides it. */
 #include "hst/slot_select.h"
 #include "hst/selection_panel.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005fc4c end=0x0005fd08 symbol=FUN_0005fc4c lang=c++ */
 /* Clone of src/eboot/release_indexed_item_0005ee5c.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // release_indexed_item from retail 0x0005fc4c (188 bytes)
 
 struct El;

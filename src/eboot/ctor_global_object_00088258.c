@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00088258 end=0x00088388 symbol=FUN_00088258 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py candidate FUN_00088258) corrected by hand: float and symbol arguments, pointer-typed globals, loop declaration order; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py candidate FUN_00088258) corrected by an AI agent: float and symbol arguments, pointer-typed globals, loop declaration order; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/scene.h"
 

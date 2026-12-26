@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027ff44 end=0x00280524 symbol=FUN_0027ff44 lang=c++ */
 /* Clone of src/eboot/has_shop_state_two_0026ef04.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/shop_items.h"
 struct Pair {
     unsigned char state, other;

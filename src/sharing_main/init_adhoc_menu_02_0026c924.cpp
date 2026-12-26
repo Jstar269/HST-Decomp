@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026c924 end=0x0026d050 symbol=FUN_0026c924 lang=c++ data=0x003a64b8 */
-/* Hand-written reconstruction (port of src/eboot/init_adhoc_menu_02_0025c474.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (37 strings, 0x003a64b8-0x003a665d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/eboot/init_adhoc_menu_02_0025c474.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (37 strings, 0x003a64b8-0x003a665d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/adhoc_menu.h"
 

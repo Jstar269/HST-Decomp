@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012fdb0 end=0x0012ffac symbol=FUN_0012fdb0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (replaces the fm9 nested Ghidra draft with a flat else-if chain); matching idiom: the null-name arm assigns r = 0 explicitly (a bare early return folds to move v0,zero instead of retail's move v0,s0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (replaces the fm9 nested Ghidra draft with a flat else-if chain); matching idiom: the null-name arm assigns r = 0 explicitly (a bare early return folds to move v0,zero instead of retail's move v0,s0); exact match verified; names and types await human review. */
 extern char DAT_002daf5c[];
 extern char DAT_002daf68[];
 extern char DAT_002daf74[];

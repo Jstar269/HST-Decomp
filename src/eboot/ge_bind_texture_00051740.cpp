@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00051740 end=0x0005185c symbol=FUN_00051740 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Emits the GE texture state commands (flush, base pointer, buffer width 512, 512x512 size, mode, pixel format, mapping, wrap, filter, function, enable) into the renderer command list. */
 struct Renderer {
     char pad00[0x28];

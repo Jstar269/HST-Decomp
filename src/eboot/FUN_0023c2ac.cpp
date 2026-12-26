@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023c2ac end=0x0023c338 symbol=FUN_0023c2ac lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the +0x1750 access is a member of param_1, the two vtable calls are real C++ virtuals (slot 0x10) on two view structs, the two float stores re-read the param_1+0x14c0 member (no CSE) and keep the destination pointer in a0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the +0x1750 access is a member of param_1, the two vtable calls are real C++ virtuals (slot 0x10) on two view structs, the two float stores re-read the param_1+0x14c0 member (no CSE) and keep the destination pointer in a0; readability pass; exact match verified; names and types await human review. */
 #include "hst/range_screen.h"
 
 extern "C" void FUN_002174bc(void *);

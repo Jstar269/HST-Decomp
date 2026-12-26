@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f2088 end=0x001f2d64 symbol=FUN_001f2088 lang=c++ helpers=FUN_001eb3b8@0x001eb3b8-0x001eb3e4 */
-/* Hand-written reconstruction: port of result_page_fill_001e3e34.cpp from the other module, addresses taken from the disassembly; the log stub is a static of the same file; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_page_fill_001e3e34.cpp from the other module, addresses taken from the disassembly; the log stub is a static of the same file; exact match verified; names and types await human review. */
 #include "hst/result_screen.h"
 #include "hst/result_stats.h"
 #include "hst/stat_record.h"

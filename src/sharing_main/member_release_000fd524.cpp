@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fd524 end=0x000fd85c symbol=FUN_000fd524 lang=c++ */
 /* Clone of src/eboot/member_release_000f7e30.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/deleting_dtor_four_holders_001ae7e8.cpp); matching idioms: every virtual-destructor member is released with if (m != 0) { delete m; m = 0; } (delete's own null test doubles the check), the two non-virtual members through a static inline Destroy() that calls the destructor with flag 0 and then operator delete after its own null test, and the two holders with an inline destructor deleting their virtual pointee; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/deleting_dtor_four_holders_001ae7e8.cpp); matching idioms: every virtual-destructor member is released with if (m != 0) { delete m; m = 0; } (delete's own null test doubles the check), the two non-virtual members through a static inline Destroy() that calls the destructor with flag 0 and then operator delete after its own null test, and the two holders with an inline destructor deleting their virtual pointee; exact match verified; names and types await human review. */
 extern "C" {
 void FUN_001fa69c(void *, int);
 void FUN_001f8af8(void *, int);

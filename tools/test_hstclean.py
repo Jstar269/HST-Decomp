@@ -59,6 +59,14 @@ class OffsetCastTests(unittest.TestCase):
         self.assertEqual(C.unclean_reasons(head + NOTE + "int f(void) {\n  /* matching idiom: x */\n  return 0;\n}\n"),
                          [])
 
+    def test_allowed_assembly_is_never_clean(self) -> None:
+        head = "/* HSTMATCH module=EBOOT.BIN start=0x%08x end=0x%08x symbol=strlen lang=c99 cc=gcc171-O2 */\n"
+        body = '__asm__("strlen: jr $31\\n"\n"nop\\n");\n'
+        self.assertEqual(C.unclean_reasons(head % (0x14a40, 0x14a58) + NOTE + body), ["original-assembly"])
+        self.assertEqual(C.unclean_reasons(head % (0x14a40, 0x14a58) + NOTE + "int strlen(void);\n"), [])
+        self.assertFalse(C.is_assembly(head % (0x20000, 0x20018) + NOTE + body))      # not one of the five: the gate refuses it
+        self.assertFalse(C.is_assembly(body))
+
     def test_a_marker_in_a_comment_of_its_own_after_the_note_counts(self) -> None:
         # many notes written before the cutoff give the idiom as a separate comment after the note
         head = HEADER.format(s=0x10000, e=0x10008)
@@ -191,6 +199,29 @@ class CrashWordTests(unittest.TestCase):
 
 
 class CleanFigureTests(unittest.TestCase):
+    def test_assembly_counts_as_matched_but_not_as_c_and_not_as_clean(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            head = "/* HSTMATCH module=EBOOT.BIN start=0x%08x end=0x%08x symbol=%s lang=c99 cc=gcc171-O2 */\n" + NOTE
+            (root / "src" / "a.c").write_text(head % (0x14a40, 0x14a58, "strlen") + '__asm__("strlen: jr $31\\n"\n"nop\\n");\n',
+                                              encoding="utf-8")
+            (root / "src" / "b.c").write_text(head % (0x20000, 0x20028, "g") + "int g(void) { return 0; }\n", encoding="utf-8")
+            led = {"modules": [{"name": "EBOOT.BIN", "functions": [{"start": 0x14a40, "end": 0x14a58},
+                                                                   {"start": 0x20000, "end": 0x20028}]}]}
+            fig = P.measure(["EBOOT.BIN"], root=root, classes={"src/a.c": "newlib", "src/b.c": "game"}, led=led)
+            t = fig["total"]
+            self.assertEqual((t["matched_functions"], t["matched_code_bytes"]), (2, 64))
+            self.assertEqual((t["assembly_functions"], t["assembly_code_bytes"]), (1, 24))
+            self.assertEqual((t["clean_functions"], t["clean_code_bytes"]), (1, 40))
+            blocks = P.render_blocks(fig, P.tier_ladder(1000, 64, {}, None),
+                                     {"licences": ["CC0-1.0"], "sources": 2, "kinds": {"hand": 2}, "classes": {"game": 1},
+                                      "newlib_clones": 0, "profiles": {"mwcc219": 2}}, "2026-12-25")
+            self.assertIn("except in 1 functions (24 bytes) that are assembly because the original is", blocks["readme-glance"])
+            self.assertNotIn("whose C or C++ source", blocks["readme-glance"])
+            row = next(r for r in blocks["progress-figures"].splitlines() if "matched as C or C++" in r)
+            self.assertIn("| 40 B (1 functions) | 64 B (2 functions) | 62.500% |", row)
+
     def test_the_clean_figure_counts_only_clean_sources_and_the_byte_figure_all(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

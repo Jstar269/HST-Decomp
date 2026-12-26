@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00241268 end=0x002412cc symbol=FUN_00241268 lang=c99 */
 /* Clone of src/eboot/create_context_00231168.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct, shared assignment join; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct, shared assignment join; exact match verified; names and types await human review. */
 
 extern char DAT_0039bf14[];
 extern char DAT_003b7ebc[];

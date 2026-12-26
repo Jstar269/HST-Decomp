@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017bd04 end=0x0017be40 symbol=FUN_0017bd04 lang=c99 */
 /* Clone of src/eboot/release_idle_entry_0016fab8.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the sn6 near miss in wip/release_idle_entry_0017bd04.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the sn6 near miss); exact match verified; names and types await human review. */
 /* Matching idioms: `volatile unsigned count` (bound reloaded every pass); `volatile int id` (the id is read again for the call argument instead of reusing the compare's load);
    `#pragma opt_strength_reduction off` (index recomputed per pass); the compare walks a local copy of the item table taken after the emptiness test, while the returned entry is
    read through the identical struct Mgr2 so it is not shared with the compare's load (retail reloads the table in the match path). */

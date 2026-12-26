@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001066f0 end=0x001067c0 symbol=FUN_001066f0 lang=c++ */
 /* Clone of src/eboot/range_append_00100de8.cpp (hstclone.py tag fm2od3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Vec { int f0; int *data; unsigned size; unsigned cap; };

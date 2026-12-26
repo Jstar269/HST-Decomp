@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00291b78 end=0x00292368 symbol=FUN_00291b78 lang=c++ helpers=FUN_002918a8__Fe@0x002918a8-0x002918d4 */
-/* Hand-written reconstruction: port of match_room_init_00280830.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of match_room_init_00280830.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/match_room_init_00280830.cpp. */
 #include "hst/adhoc_net.h"
 #include "hst/match_room.h"
 

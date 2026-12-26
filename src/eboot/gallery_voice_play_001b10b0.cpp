@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b10b0 end=0x001b1384 symbol=FUN_001b10b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, neighbour of gallery_voices_load_001b0958.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, neighbour of gallery_voices_load_001b0958.cpp; exact match verified; names and types await human review. */
 
 struct SoundPlayer;
 

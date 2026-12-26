@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00125b30 end=0x00125c58 symbol=FUN_00125b30 lang=c99 */
 /* Clone of src/eboot/inpane_point_ctor_0011a95c.c (hstclone.py tag c145607): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the Ghidra pseudocode (lane sn3 near miss wip/inpane_point_ctor_00125b30.c, finished by lane pn4: the format argument global is `extern char *const`, which lets its load schedule into the prologue saves like retail); exact match verified; loop colours need declaration order `int i; char **names; int *p;` and block-scoped `int j; int *tab; int *q;`; names and types await human review. */
+/* Reconstruction by an AI agent from the Ghidra pseudocode (lane sn3 near miss, finished by lane pn4: the format argument global is `extern char *const`, which lets its load schedule into the prologue saves like retail); exact match verified; loop colours need declaration order `int i; char **names; int *p;` and block-scoped `int j; int *tab; int *q;`; names and types await human review. */
 extern char DAT_00380c3c[];
 extern char DAT_002d16cc[];
 extern char *const DAT_0038108c;

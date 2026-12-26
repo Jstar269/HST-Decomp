@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002004dc end=0x00200668 symbol=FUN_002004dc lang=c99 */
-/* Hand-written reconstruction: clone of the source of FUN_001f20d8.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of FUN_001f20d8.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern int DAT_003ea8ec;
 extern void FUN_001f5d60(int);
 extern int FUN_0020d1e0(int, int, int);

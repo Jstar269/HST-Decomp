@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008d554 end=0x0008d950 symbol=__ct__9MenuSceneFv lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the draft of lane big, itself a port of game_ctor_0008be64.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the draft of lane big, itself a port of game_ctor_0008be64.cpp); exact match verified; names and types await human review. */
 struct LoadingModel {
     LoadingModel();
     ~LoadingModel();

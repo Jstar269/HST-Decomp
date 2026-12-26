@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e4c48 end=0x001e4d64 symbol=FUN_001e4c48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the table row is read through a local `Row *r = &DAT_003417b8[idx]` (a direct `DAT_003417b8[idx].s18` folds the +0x18 into the lui/addiu base); the float parameter is declared before the int that is forwarded to 0x1e4d64 (callee prototyped (UiPanel *, float, int)); `&o->slot[0].item` / `&o->slot[1].item` are held in locals (retail keeps both addresses in s4/s3 across the getter call). Names provisional. */
 #include "hst/ui_panel.h"
 

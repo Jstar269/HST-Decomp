@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c07b8 end=0x000c092c symbol=FUN_000c07b8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: pass each tested field pointer to FUN_000009e4; the entry is indexed by the plain loop index with strength reduction off. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: pass each tested field pointer to FUN_000009e4; the entry is indexed by the plain loop index with strength reduction off. */
 #include "hst/types.h"
 #include "hst/data_pack.h"
 

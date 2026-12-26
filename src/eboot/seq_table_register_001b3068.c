@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b3068 end=0x001b3130 symbol=FUN_001b3068 lang=c99 data=0x002e9488 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the module address 0x30ebf4 is the symbol &DAT_0030ebf4 (lui/addiu, not lui/ori); readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002e9488-0x002e950b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the module address 0x30ebf4 is the symbol &DAT_0030ebf4 (lui/addiu, not lui/ori); readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002e9488-0x002e950b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

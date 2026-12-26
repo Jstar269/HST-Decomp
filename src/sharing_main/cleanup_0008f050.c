@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f050 end=0x0008f094 symbol=FUN_0008f050 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed the object as a struct with an unsigned byte flag (lbu) and pointer members; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed the object as a struct with an unsigned byte flag (lbu) and pointer members; exact match verified; names and types await human review. */
 typedef struct Obj {
   char pad_00[0x3c];
   void *f3c;

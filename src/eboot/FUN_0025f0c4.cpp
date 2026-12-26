@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f0c4 end=0x0025f1c4 symbol=FUN_0025f0c4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: inverted if/else on DAT_003417be, structured bool condition with xori, typed Obj fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: inverted if/else on DAT_003417be, structured bool condition with xori, typed Obj fields; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cc6bc end=0x001cc904 symbol=FUN_001cc6bc lang=c++ */
 /* Clone of src/eboot/slot_table_reset_001be968.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Row {
     short v[4];
     int pad;

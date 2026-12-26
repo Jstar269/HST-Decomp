@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b6c7c end=0x001b6e14 symbol=FUN_001b6c7c lang=c99 */
 /* Clone of src/eboot/ping_pong_lerp_001a96b0.c (hstclone.py tag u1r5s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 
 typedef struct Vec4 {
     float x;

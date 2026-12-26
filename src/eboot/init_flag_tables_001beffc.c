@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001beffc end=0x001bf1cc symbol=FUN_001beffc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: raw offsets replaced by a typed object (byte tables at +0xfcc, +0xfe1, +0x1025, five-byte cells at +0x3444), the dropped extra arguments of FUN_001be968 and FUN_001bebb0 restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: raw offsets replaced by a typed object (byte tables at +0xfcc, +0xfe1, +0x1025, five-byte cells at +0x3444), the dropped extra arguments of FUN_001be968 and FUN_001bebb0 restored; readability pass; exact match verified; names and types await human review. */
 /* Matching idioms: the five-byte cell loop uses its own counter j (a shared i swaps s3/s4) and tests `enable` twice (kind, then the four flags), as retail does. */
 #include "hst/flag_tables.h"
 

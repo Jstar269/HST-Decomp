@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d0f2c end=0x000d1238 symbol=FUN_000d0f2c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed Self struct, pointer-vector iterator loop (free !(a == b), const begin()) for the first vector, member delete walks with opt_strength_reduction off, vector clears as `n = size; size -= n` (matching idiom: the two walked vectors are cleared through an identical-layout VecB view, the first through the plain member); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed Self struct, pointer-vector iterator loop (free !(a == b), const begin()) for the first vector, member delete walks with opt_strength_reduction off, vector clears as `n = size; size -= n` (matching idiom: the two walked vectors are cleared through an identical-layout VecB view, the first through the plain member); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern "C" {
 extern void FUN_00000a00(...);

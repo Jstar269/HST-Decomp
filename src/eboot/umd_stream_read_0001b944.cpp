@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b944 end=0x0001bc3c symbol=FUN_0001b944 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from the parked near miss of lane ol3); matching idiom: volatile read-position global DAT_0030ebd0, clamp written `n < 65 ? n : 64`; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from the parked near miss of lane ol3); matching idiom: volatile read-position global DAT_0030ebd0, clamp written `n < 65 ? n : 64`; exact match verified; names and types await human review. */
 struct Task {
     char pad[0x28];
     int state;

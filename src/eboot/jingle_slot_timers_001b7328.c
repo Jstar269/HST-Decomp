@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b7328 end=0x001b7564 symbol=FUN_001b7328 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Self {
   char pad0[0x3c];
   int f3c;

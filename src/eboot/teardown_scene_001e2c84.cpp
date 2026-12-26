@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e2c84 end=0x001e2da8 symbol=FUN_001e2c84 lang=c++ */
-/* Hand-written reconstruction (external matching lane). Notes: a virtual call to retail's slot 0xc
+/* Reconstruction by an AI agent (external matching lane). Notes: a virtual call to retail's slot 0xc
    must be written as the SECOND declared virtual (mwcc puts declared virtual #0 at vtable offset 8
    and #1 at 0xc in this build), and the C++ TU needs every extern inside `extern "C" { }` or hstmatch
    reports MISSING_SYMBOLS with the mangled names. FUN_001e4b4c's second argument is a float 0.0f

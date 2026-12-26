@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8da8 end=0x001b8e6c symbol=FUN_001b8da8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: restored the dropped delete argument (FUN_00000a00(param_1)) and passed &DAT_0034179c (lui/addiu) instead of the numeric address; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: restored the dropped delete argument (FUN_00000a00(param_1)) and passed &DAT_0034179c (lui/addiu) instead of the numeric address; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003092c0;

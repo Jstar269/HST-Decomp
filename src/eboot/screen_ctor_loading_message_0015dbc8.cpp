@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015dbc8 end=0x0015dd9c symbol=FUN_0015dbc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

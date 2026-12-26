@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f4cf0 end=0x000f4eb0 symbol=FUN_000f4cf0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3, variant v0c) corrected by hand: the flag byte and the two byte globals typed unsigned char, the flag-set case laid out first and the join loads restructured as if/else-if with no else, loop locals declared counter/table/slot/cursor, the sum computed before the slot load and the join read as one load into one local; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3, variant v0c) corrected by an AI agent: the flag byte and the two byte globals typed unsigned char, the flag-set case laid out first and the join loads restructured as if/else-if with no else, loop locals declared counter/table/slot/cursor, the sum computed before the slot load and the join read as one load into one local; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/inp_panes.h"
 

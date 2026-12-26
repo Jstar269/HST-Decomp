@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0013fb58 end=0x00140718 symbol=FUN_0013fb58 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the ground of a court: empties all lists, creates the sky object and sets the matrices of the parts
    to the unit matrix. */
 #define ConstructArray FUN_000007f4

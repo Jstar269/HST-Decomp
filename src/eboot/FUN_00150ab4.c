@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150ab4 end=0x00150b6c symbol=FUN_00150ab4 lang=c99 */
 /* Clone of src/sharing_main/FUN_0015caec.c (hstclone.py tag c164820): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the store to DAT_0034a114+0xfd comes before `uVar2 = 1;` (the order Ghidra printed was 2 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the store to DAT_0034a114+0xfd comes before `uVar2 = 1;` (the order Ghidra printed was 2 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 * DAT_0034a114;

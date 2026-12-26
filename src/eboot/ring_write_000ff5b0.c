@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ff5b0 end=0x000ff678 symbol=FUN_000ff5b0 lang=c99 */
-/* Hand-written reconstruction (lane lnm1 near miss wip/ring_write_000ff5b0.c, finished by lane pn4: the length parameter is a signed `int` tested and returned as is, and the clamped count is a separate unsigned local, which keeps the incoming a2 for the early test and copies it to s0 after the ring loads like retail); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane lnm1 near miss wip/ring_write_000ff5b0.c, finished by lane pn4: the length parameter is a signed `int` tested and returned as is, and the clamped count is a separate unsigned local, which keeps the incoming a2 for the early test and copies it to s0 after the ring loads like retail); exact match verified; names and types await human review. */
 /* Ring-buffer write: copies up to n bytes (clamped to the free space) at the write index, wrapping once. */
 extern void FUN_002b77d8(char *dst, char *src, unsigned n);
 extern void FUN_00011090(char *dst, char *src, unsigned n);

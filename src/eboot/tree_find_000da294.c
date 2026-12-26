@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000da294 end=0x000da340 symbol=FUN_000da294 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: inline NodeLength helper for encoded-length selection. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: inline NodeLength helper for encoded-length selection. */
 
 typedef struct EncodedString {
   unsigned int tag;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170874 end=0x00170930 symbol=FUN_00170874 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: chained condition for upper bound, f4 declared before count for a3/a2 registers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: chained condition for upper bound, f4 declared before count for a3/a2 registers; exact match verified; names and types await human review. */
 
 typedef struct Ent {
     int f0;

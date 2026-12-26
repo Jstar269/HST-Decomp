@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001862f4 end=0x00186398 symbol=FUN_001862f4 lang=c++ */
 /* Clone of src/eboot/vec_append_copies_00179c00.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* vector<vector<int>> append n copies of x at the end (caller 0x179ad8): placement-new copy construction
    (null-checked) through the inner range-init 0x179eb8, ++size per element. The `lb a3,44(sp)` tag comes
    from a named empty tag local inside the inline copy constructor (never-written frame-top slot).

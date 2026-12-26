@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001553c8 end=0x001554d0 symbol=FUN_001553c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct RandCmd {
     char pad00[8];
     int id;

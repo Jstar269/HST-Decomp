@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000634a0 end=0x00063554 symbol=FUN_000634a0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
   Matching idiom: the pointer/integer parameters are declared before the floats. EABI gives int and float
   parameters independent registers, so the mapping is unchanged, but the prologue copies are emitted in

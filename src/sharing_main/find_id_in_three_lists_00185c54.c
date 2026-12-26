@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00185c54 end=0x00185db8 symbol=FUN_00185c54 lang=c99 */
 /* Clone of src/eboot/find_id_in_three_lists_00179560.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the od3 near miss in wip/find_id_in_three_lists_00185c54.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the od3 near miss); exact match verified; names and types await human review. */
 /* Matching idioms: `volatile unsigned count*` (bound reloaded every pass); `#pragma opt_strength_reduction off` (index recomputed per pass); each lookup is `unsigned i = 0; if (count != 0) { Entry **l = list; unsigned short id = ids[k]; do { ... } while (i < count); }`: the explicit emptiness test puts the table/id loads after the `beqz`, and declaring the table before the id gives retail's a2/a1 colouring. */
 #pragma opt_strength_reduction off
 struct Entry

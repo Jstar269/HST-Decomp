@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019d4a0 end=0x0019d6e0 symbol=FUN_0019d4a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define SCENE_CHALLENGE 0x29
 #define SCENE_TUTORIAL 0x30

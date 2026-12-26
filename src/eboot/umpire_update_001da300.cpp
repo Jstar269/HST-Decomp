@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001da300 end=0x001dad88 symbol=FUN_001da300 lang=c++ rodata=0x002c6fa0 */
-/* Hand-written reconstruction from the disassembly (motion helpers as in umpire_react_001db7f0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (motion helpers as in umpire_react_001db7f0.cpp); exact match verified; names and types await human review. */
 #include "hst/umpire.h"
 
 extern "C" {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022520c end=0x00225250 symbol=FUN_0022520c lang=c99 */
 /* Clone of src/eboot/init_obj_00216208.c (hstclone.py tag u5fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct with Vec3 floats; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct with Vec3 floats; exact match verified; names and types await human review. */
 
 struct Vec3 {
     float x;

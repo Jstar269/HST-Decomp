@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ede70 end=0x001ee0f8 symbol=FUN_001ede70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct VC;
 struct Rec { void *a, *b; VC *c; };
 struct X { Rec arr[20]; };

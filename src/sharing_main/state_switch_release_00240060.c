@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00240060 end=0x002400e4 symbol=FUN_00240060 lang=c99 */
 /* Clone of src/eboot/state_switch_release_0022ff60.c (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed object struct, if/else-if on the state field rewritten as a switch (cases written 3 then 4, MWCC tests them in reverse), dropped `this` argument of the case-3 callee restored; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed object struct, if/else-if on the state field rewritten as a switch (cases written 3 then 4, MWCC tests them in reverse), dropped `this` argument of the case-3 callee restored; exact match verified; names and types await human review. */
 extern int FUN_001c0018(void *, int *);
 extern void FUN_0023d77c(void *);
 extern void FUN_0023de04(void *);

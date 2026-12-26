@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001d3ac end=0x0001d594 symbol=FUN_0001d3ac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Turns the rotation part of a matrix into a quaternion, by its trace or by the largest diagonal element. */
 extern "C" float sqrtf(float);
 struct Quat {

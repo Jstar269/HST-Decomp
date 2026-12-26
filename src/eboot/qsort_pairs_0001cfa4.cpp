@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001cfa4 end=0x0001d0b8 symbol=FUN_0001cfa4 lang=c++ */
 /* Clone of src/sharing_main/qsort_pairs_0001cbf0.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x1cfa4. Recursive quicksort of (key, index) pairs by signed key (middle element as pivot,
    Hoare partition, recurse into both halves). The pair needs a user constructor: as a non-POD class its
    implicit copies are memberwise lw/sw (a POD copy goes through an FPU stack temporary), and the swap

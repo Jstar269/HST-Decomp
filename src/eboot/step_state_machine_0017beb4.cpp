@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017beb4 end=0x0017c204 symbol=FUN_0017beb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss drafts of lanes sn6 and agy1224p6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: in the arm of state 4 the owner's index and the two parts are read through inlines that take a const reference. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss drafts of lanes sn6 and agy1224p6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: in the arm of state 4 the owner's index and the two parts are read through inlines that take a const reference. */
 /* Advances a step's state machine by one state: takes over the requested state, restarts the animation of the step and of its two parts, and returns the state reached or 0. */
 struct Sub {
     virtual void m0();

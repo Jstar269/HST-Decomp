@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150c1c end=0x00150cdc symbol=FUN_00150c1c lang=c99 data=0x002dc444 */
 /* Clone of src/sharing_main/update_status_code_0015cc54.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc444-0x002dc45a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct {

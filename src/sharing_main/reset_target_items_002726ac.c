@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002726ac end=0x00272840 symbol=FUN_002726ac lang=c99 */
 /* Clone of src/eboot/reset_target_items_00261884.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Hand-decompiled: declaration order vy/vx/t, 4x4 float matrix copy from DAT_002cc260 with null-checked offset, -240.0f translation store, 3-iteration do-while loop; exact match verified. */
 
 typedef struct Vec4 {

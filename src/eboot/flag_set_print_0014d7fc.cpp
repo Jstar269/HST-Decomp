@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d7fc end=0x0014d9fc symbol=FUN_0014d7fc lang=c++ rodata=0x002c1998 helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (near miss wip/flag_set_print_0014d7fc.c, completed with its same-file static helper FUN_0014c610 defined in front of it and placed at its own retail address by helpers=; the float/int print dispatch is a switch with cases 1,3,5 in ascending order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/flag_set_print_0014d7fc.c, completed with its same-file static helper FUN_0014c610 defined in front of it and placed at its own retail address by helpers=; the float/int print dispatch is a switch with cases 1,3,5 in ascending order); exact match verified; names and types await human review. */
 #include "hst/script_node.h"
 extern "C" {
 extern int *FUN_0022a940(int);

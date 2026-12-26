@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00263a40 end=0x00263d20 symbol=FUN_00263a40 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Screen (re)open handler: hides the helper widget (virtual slots 10 and 11), shows the pane widgets through virtual slot 1 depending on the flag at +0x644, updates the highlight state of the panel at +0x640 from the environment object's flag (with the special-case byte store for modes 0x3f..0x42 + 0x43) and resets the camera helpers. The panel mode switch has no default (retail's miss path jumps to the shared store, not through a goto). Names provisional. */
 #include "hst/screen_obj.h"
 

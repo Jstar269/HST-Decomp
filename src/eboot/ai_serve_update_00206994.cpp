@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00206994 end=0x00207ae0 symbol=FUN_00206994 lang=c++ rodata=0x002c93fc */
-/* Hand-written reconstruction from the disassembly; MATCH-PENDING matching idiom: the pad class is declared aligned(64), the only form that puts it at the bottom of the frame; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; MATCH-PENDING matching idiom: the pad class is declared aligned(64), the only form that puts it at the bottom of the frame; exact match verified; names and types await human review. */
 /* PlayerAI: the serve of a computer player. Walks to a place behind the base line, tosses the ball, draws the kind, the
    curve and the timing of the serve from the odds of the AI parameters and holds the stick until the ball is hit. */
 #include "hst/pad_state.h"

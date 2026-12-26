@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000010dc end=0x00001178 symbol=FUN_000010dc lang=c++ */
 /* Clone of src/eboot/unpack_varint_000010dc.cpp (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" char *FUN_000010dc(char *p, unsigned *out)
 {
   int v = *p;

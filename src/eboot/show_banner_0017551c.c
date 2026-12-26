@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017551c end=0x001755b8 symbol=FUN_0017551c lang=c99 */
-/* Hand-written reconstruction (external matching lane): FUN_0016bf78 must be prototyped to return
+/* Reconstruction by an AI agent (external matching lane): FUN_0016bf78 must be prototyped to return
    unsigned char (a `char` return makes the caller emit `seb` where retail has `andi 0xff`), and the
    two calls must be written as `if (c != 0) {call} else if (DAT_0034a678 == 3) {call}` so that the
    zero case is the out-of-line block (`beqzl v0,L` with the 0x35 lui in the delay). The first

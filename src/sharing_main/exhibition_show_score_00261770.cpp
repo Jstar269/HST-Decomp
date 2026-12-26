@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00261770 end=0x00261958 symbol=FUN_00261770 lang=c++ data=0x003a56c4 */
-/* Hand-written reconstruction: port of exhibition_show_score_0025141c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the two readers of the score table add up the address in their parameters (`score[!single][who]` puts the address of the table last), and they take the table at different places. */
+/* Reconstruction by an AI agent: port of exhibition_show_score_0025141c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the two readers of the score table add up the address in their parameters (`score[!single][who]` puts the address of the table last), and they take the table at different places. */
 #include "hst/exhibition_menu.h"
 
 /* Results of one character: [3] is the best score, [4] is negative while the fourth level is closed. */

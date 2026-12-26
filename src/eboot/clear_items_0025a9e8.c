@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025a9e8 end=0x0025aa90 symbol=FUN_0025a9e8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct, delete argument, buffer order, if/else and loop control flow; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct, delete argument, buffer order, if/else and loop control flow; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/block_deque.h"
 

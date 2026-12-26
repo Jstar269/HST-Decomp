@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004c898 end=0x0004c8c0 symbol=__ct__10C_0004c898FRC10C_0004c898 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Out-of-line memberwise copy constructor of the 16-byte-aligned Vec4, emitted by MWCC after FUN_0004c078 which
    calls it. Names provisional. */
 

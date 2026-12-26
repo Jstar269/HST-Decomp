@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000473ac end=0x00047aa4 symbol=FUN_000473ac lang=c++ data=0x00375ce8 */
-/* Hand-written reconstruction: port of game_init_00047054.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of game_init_00047054.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Start of the game: loads the common archives one after the other and makes the objects and tables that live as long
    as the program runs. */
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f077c end=0x001f0814 symbol=FUN_001f077c lang=c++ data=0x00393f38 */
 /* Clone of src/eboot/result_menu_lose_001e2528.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00393f38-0x00393f63) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void FUN_00109a44(int a, const char *b, int c);
 extern "C" void FUN_00108e6c(int a, float x);
 extern "C" void FUN_001090f4(int a, int b);

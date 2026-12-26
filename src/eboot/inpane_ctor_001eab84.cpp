@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eab84 end=0x001eadb0 symbol=FUN_001eab84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: `#pragma opt_strength_reduction off` with explicit index/table/offset counters per loop; loop 3 stores through a named slot pointer `Obj **slot` and calls `(*slot)->set()`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: `#pragma opt_strength_reduction off` with explicit index/table/offset counters per loop; loop 3 stores through a named slot pointer `Obj **slot` and calls `(*slot)->set()`. */
 struct Obj {
   virtual void f0();
   virtual void f1();

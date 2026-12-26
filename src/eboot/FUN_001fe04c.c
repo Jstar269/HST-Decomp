@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe04c end=0x001fe080 symbol=FUN_001fe04c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 typedef struct Owner {
   char pad0[200];

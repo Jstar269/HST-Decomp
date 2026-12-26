@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b3298 end=0x001b3500 symbol=FUN_001b3298 lang=c++ */
 /* Clone of src/eboot/vec_assign_fill_001a5ccc.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* vector<Elem>::assign(n, x): when n exceeds the capacity grow and reallocate, then append n copies; otherwise
    copy-assign min(n, size) elements, then erase the tail or append n - size copies. The body lives in an inline
    function taking n by const reference (size and n are read into locals once before the tail is erased or appended), with empty by-value tag parameters on the helpers. Names provisional. */

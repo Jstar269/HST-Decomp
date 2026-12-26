@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006c6dc end=0x0006c73c symbol=FUN_0006c6dc lang=c++ */
 /* Clone of src/eboot/tree_find_0006b0f4.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct TreeNode0006c6dc {
     TreeNode0006c6dc *left;
     TreeNode0006c6dc *right;

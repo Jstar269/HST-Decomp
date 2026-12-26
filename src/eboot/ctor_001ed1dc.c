@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ed1dc end=0x001ed27c symbol=FUN_001ed1dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: loop counter and indexed entry stores (store order in the loop); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: loop counter and indexed entry stores (store order in the loop); readability pass; exact match verified; names and types await human review. */
 
 #include "hst/prize_camera.h"
 

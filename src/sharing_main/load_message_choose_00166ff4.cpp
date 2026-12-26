@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166ff4 end=0x00167c40 symbol=FUN_00166ff4 lang=c++ helpers=FUN_001665c8@0x001665c8-0x001665f4 */
-/* Hand-written reconstruction: port of load_message_choose_0015aa1c.cpp from the other module, addresses taken from the disassembly; exact match verified; the empty variadic print function FUN_001665c8 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
+/* Reconstruction by an AI agent: port of load_message_choose_0015aa1c.cpp from the other module, addresses taken from the disassembly; exact match verified; the empty variadic print function FUN_001665c8 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
 /* Chooses the hint that is shown while the game loads (the texts call it "Loadmes Calc"): collects the hints whose
    conditions fit in three lists (forced, not seen yet, seen), then takes the heaviest forced one or draws one. */
 #define LookedUpdate FUN_00169698

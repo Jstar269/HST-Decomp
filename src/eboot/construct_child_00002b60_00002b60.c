@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00002b60 end=0x00002bf4 symbol=FUN_00002b60 lang=c99 */
 /* Clone of src/sharing_main/construct_child_00002b60.c (hstclone.py tag c171220): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the store of the allocated child pointer to param_1[1] comes before the cleanup call FUN_00002bfc (retail puts it in that call's delay slot; Ghidra printed it after the later call); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the store of the allocated child pointer to param_1[1] comes before the cleanup call FUN_00002bfc (retail puts it in that call's delay slot; Ghidra printed it after the later call); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_00000bcc();

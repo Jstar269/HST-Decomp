@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029c74c end=0x0029cde8 symbol=FUN_0029c74c lang=c++ data=0x003a7cc0 */
-/* Hand-written reconstruction: port of item_tables_load_0028af58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_tables_load_0028af58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/item_tables_load_0028af58.cpp. */
 inline void *operator new(unsigned, void *p) { return p; }
 
 struct Tag {};

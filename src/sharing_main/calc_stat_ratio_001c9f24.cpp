@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c9f24 end=0x001ca1cc symbol=FUN_001c9f24 lang=c++ */
 /* Clone of src/eboot/calc_stat_ratio_001bc13c.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern float DAT_003919b8;

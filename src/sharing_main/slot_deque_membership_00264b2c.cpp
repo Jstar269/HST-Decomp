@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00264b2c end=0x00264d04 symbol=FUN_00264b2c lang=c++ */
 /* Clone of src/eboot/slot_deque_membership_002546b4.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: MSL-style deque<int> iterator (128 per block, iterator-at-position is the out-of-line FUN_0026acbc, see deque_make_iter_0026acbc.cpp); `Iter it;` declared then assigned so begin() goes through a temp copy into registers; operator++ stores end_ before cur_; != compares cur_ directly. */
 typedef int Elem;
 typedef Elem *Block;

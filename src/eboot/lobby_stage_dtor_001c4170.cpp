@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c4170 end=0x001c4704 symbol=FUN_001c4170 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Destructor of the lobby stage. When a match starts from here it first keeps copies of the models of the player, of
    the opponent and of the partner for the match, then deletes the objects of the stage, last one first. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000be1f4 end=0x000be288 symbol=FUN_000be1f4 lang=c99 */
-/* Hand-written reconstruction: clone of the source of stop_matchmaking_000bae04.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_000be1f4.c) corrected by hand: FUN_002c7b38 takes the dropped handle argument (loaded into a0 before the test), the handle is a struct member tested as `h > -1` inside one outer if (gives slti/bnezl, not bgez); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of stop_matchmaking_000bae04.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: FUN_002c7b38 takes the dropped handle argument (loaded into a0 before the test), the handle is a struct member tested as `h > -1` inside one outer if (gives slti/bnezl, not bgez); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/adhoc_net.h"
 

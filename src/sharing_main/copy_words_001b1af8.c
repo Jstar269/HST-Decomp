@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b1af8 end=0x001b1b44 symbol=FUN_001b1af8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed both objects as structs, unsigned byte flag (lbu) and signed char argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed both objects as structs, unsigned byte flag (lbu) and signed char argument; exact match verified; names and types await human review. */
 typedef struct Obj {
   char pad_000[0x2fc];
   int f2fc;

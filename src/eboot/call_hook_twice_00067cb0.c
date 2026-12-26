@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067cb0 end=0x00067d20 symbol=FUN_00067cb0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls the given hook twice (with 255.0f and 128.0f as the first argument) and stores the two results in
    the four float slots of the output object. Names provisional. */
 typedef struct {

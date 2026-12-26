@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d130 end=0x0022d170 symbol=FUN_0022d130 lang=c99 */
 /* Clone of src/eboot/cleanup_handle_20c_0021dbbc.c (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_0022d130.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 struct Obj {
     char pad[0x20c];
     int handle;

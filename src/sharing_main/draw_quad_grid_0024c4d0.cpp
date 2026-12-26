@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024c4d0 end=0x0024c6b8 symbol=FUN_0024c4d0 lang=c++ */
 /* Clone of src/eboot/draw_quad_grid_0023c338.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: FUN_00225e74 returns a one-word Color by value (hidden pointer in a0) and the word is read straight off the call's temporary (`F(..).Get()`); naming the result in a local folds the load to sp-relative and adds the lwc1/swc1 struct copy. */
 
 struct VBase {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00270738 end=0x002708ac symbol=FUN_00270738 lang=c++ */
-/* Hand-written reconstruction: port of mode_replace_c_00281804.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of mode_replace_c_00281804.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/replace_screen.h"
 

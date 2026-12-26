@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6cfc end=0x001c6f70 symbol=FUN_001c6cfc lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from the lane ol1 near miss in wip/); exact match verified; matching idiom: FUN_00022418 and FUN_00048f08 declared both as sret and as pointer-out functions; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the lane ol1 near miss in wip/); exact match verified; matching idiom: FUN_00022418 and FUN_00048f08 declared both as sret and as pointer-out functions; names and types await human review. */
 struct Tag {};
 
 struct Vec4 {

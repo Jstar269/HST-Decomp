@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b6e24 end=0x001b6f68 symbol=FUN_001b6e24 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a/v4) corrected by hand: corrected helper return and float argument types and used the named data symbol; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a/v4) corrected by an AI agent: corrected helper return and float argument types and used the named data symbol; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/state_obj.h"
 

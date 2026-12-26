@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c012c end=0x000c0230 symbol=FUN_000c012c lang=c99 */
 /* Clone of src/eboot/send_cmd_msg_000bcc88.c (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int FUN_0001100c(const void *a, const void *b, int n);
 extern void FUN_00011090(void *dst, const void *src, int n);
 extern int FUN_000c1090(char *self, int a, char *b, unsigned short c, void *d, int e, int f, int g);

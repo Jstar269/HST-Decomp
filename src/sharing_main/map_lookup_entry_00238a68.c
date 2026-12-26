@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00238a68 end=0x00238b68 symbol=FUN_00238a68 lang=c99 */
 /* Clone of src/eboot/map_lookup_entry_002294f4.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured if/else ladder sharing common return variable, ternary map end check; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured if/else ladder sharing common return variable, ternary map end check; exact match verified; names and types await human review. */
 extern void *DAT_002d10cc;
 extern void *DAT_002d10d0;
 extern void *DAT_002d10d4;

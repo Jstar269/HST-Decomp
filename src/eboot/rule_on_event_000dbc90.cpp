@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dbc90 end=0x000dc6a4 symbol=FUN_000dbc90 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Rule.cpp (file name and the m_ResultGame / m_GetPointTeamNo / GetGameResult() names come from the
    hstp_trans_main.prx twin's assert strings): point-won / event handler of the match rule object. */
 struct Player {

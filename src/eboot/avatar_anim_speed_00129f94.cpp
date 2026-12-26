@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00129f94 end=0x0012a254 symbol=FUN_00129f94 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vec4_math.h"
 
 enum { STATE_IDLE = 0, STATE_WALK = 4, STATE_RUN = 5, STATE_FALLEN = 12 };

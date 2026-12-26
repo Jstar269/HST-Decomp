@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017ca98 end=0x0017caec symbol=FUN_0017ca98 lang=c99 */
 /* Clone of src/eboot/clamp_or_wrap_index_00170820.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: struct views for the entry table, local entry pointer `e = t->ents + t->idx`, wrap flag tested `!= 0` with the wrapped value first in both branches; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: struct views for the entry table, local entry pointer `e = t->ents + t->idx`, wrap flag tested `!= 0` with the wrapped value first in both branches; exact match verified; names and types await human review. */
 typedef struct Ent_0017ca98 {
   int f0;
   int count;

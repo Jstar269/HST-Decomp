@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00242184 end=0x002422f0 symbol=FUN_00242184 lang=c++ */
 /* Clone of src/eboot/toggle_slot_flags_00232084.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Obj {
     char pad0[0x64];
     void *w[14];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c88e0 end=0x001c8a30 symbol=FUN_001c88e0 lang=c++ */
 /* Clone of src/eboot/spawn_effect_001bab98.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (wip/spawn_effect_001c88e0.cpp was the starting point: the 2nd argument of FUN_0021465c is the unsigned char result of FUN_001c8cc8, passed as an unsigned char parameter); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (an earlier draft was the starting point: the 2nd argument of FUN_0021465c is the unsigned char result of FUN_001c8cc8, passed as an unsigned char parameter); names and types await human review. */
 
 extern "C" int FUN_001aa91c();
 extern "C" int FUN_001773a0(void *p);

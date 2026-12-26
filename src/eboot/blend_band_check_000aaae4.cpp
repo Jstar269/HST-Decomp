@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000aaae4 end=0x000aaf54 symbol=FUN_000aaae4 lang=c++ */
 /* Clone of src/sharing_main/blend_band_check_000ad4d8.cpp (hstclone.py tag s10170158a1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (the blend arithmetic and idioms follow the sibling src/sharing_main/blend_range_check_000ab274.cpp: locals declared v, y, x, z, res, av, w2, w1, blend; matching idioms: the three Vec4 components read into locals before the z test, `unsigned char` flag set as (p != 0) ^ 1, final compare written `y >= F(..)`); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the blend arithmetic and idioms follow the sibling src/sharing_main/blend_range_check_000ab274.cpp: locals declared v, y, x, z, res, av, w2, w1, blend; matching idioms: the three Vec4 components read into locals before the z test, `unsigned char` flag set as (p != 0) ^ 1, final compare written `y >= F(..)`); names and types await human review. */
 extern "C" {
 extern const float DAT_002d46a4;
 extern const float DAT_002d46a8;

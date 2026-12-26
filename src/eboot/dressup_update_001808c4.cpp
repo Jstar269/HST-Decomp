@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001808c4 end=0x00180edc symbol=FUN_001808c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the dress-up screen: steps the animations of the layout, keeps the character picture inside the
    screen, moves the five ability gauges towards their values, and updates the item lists and the blinking cursors. */
 enum {

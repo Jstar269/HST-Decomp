@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b2f0 end=0x0026b590 symbol=FUN_0026b2f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rect {
   char pad[4];
   short x0;

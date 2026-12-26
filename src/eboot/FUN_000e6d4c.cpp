@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e6d4c end=0x000e6e24 symbol=FUN_000e6d4c lang=c++ */
 /* Clone of src/sharing_main/FUN_000ebd48.cpp (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct EmptyTag {};

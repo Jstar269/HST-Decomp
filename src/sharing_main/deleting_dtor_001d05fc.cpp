@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d05fc end=0x001d06dc symbol=FUN_001d05fc lang=c++ */
 /* Clone of src/eboot/deleting_dtor_001c23b8.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct GObj { virtual ~GObj(); };
 
 extern "C" char DAT_003b2608;

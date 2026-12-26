@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d1234 end=0x001d131c symbol=FUN_001d1234 lang=c99 */
 /* Clone of src/eboot/state_byte_check_call_1c7d30_001c2ea8.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed the two DAT pointers as structs, FUN_002bf720 as int and &DAT_003eaad8 as the address; kept the byte read as a uchar local and the second pointer in a local (matching idioms for register colours); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed the two DAT pointers as structs, FUN_002bf720 as int and &DAT_003eaad8 as the address; kept the byte read as a uchar local and the second pointer in a local (matching idioms for register colours); exact match verified; names and types await human review. */
 typedef struct Obj { char pad[0x18]; int f18; } Obj;
 typedef struct State { char pad[0x169]; unsigned char f169; unsigned char f16a; unsigned char f16b; } State;
 typedef struct Cfg { char pad[0xcc]; unsigned f_cc; unsigned f_d0; } Cfg;

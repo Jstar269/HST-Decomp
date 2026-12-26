@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000adb10 end=0x000adc94 symbol=FUN_000adb10 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Direction clamp/quantise: four SIGNED 2-bit bitfields at +0x89 (read in the order f3, f1, f0, f2) override the
    x/y direction, then atan2 -> +pi/8 -> mod 2pi -> /(pi/4) picks a table index through the pair of extern bounds.
    `pick_index` takes its bounds by const reference so the two global loads are not CSE-ed, and the high clamp is

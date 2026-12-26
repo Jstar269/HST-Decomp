@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002079a4 end=0x00207a0c symbol=FUN_002079a4 lang=c99 */
 /* Clone of src/eboot/mode_result_select_001f92ec.c (hstclone.py tag ds1018ar4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 u8 FUN_002079a4(void *self)

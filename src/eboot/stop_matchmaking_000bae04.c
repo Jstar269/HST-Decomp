@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bae04 end=0x000bae98 symbol=FUN_000bae04 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_000bae04.c) corrected by hand: FUN_002b7db0 takes the dropped handle argument (loaded into a0 before the test), the handle is a struct member tested as `h > -1` inside one outer if (gives slti/bnezl, not bgez); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: FUN_002b7db0 takes the dropped handle argument (loaded into a0 before the test), the handle is a struct member tested as `h > -1` inside one outer if (gives slti/bnezl, not bgez); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/adhoc_net.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dbae0 end=0x000dbc04 symbol=FUN_000dbae0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct PlayerRow {
     char pad00[0xe3];

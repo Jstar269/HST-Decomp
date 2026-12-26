@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d5c34 end=0x000d61f8 symbol=FUN_000d5c34 lang=c++ */
-/* Hand-written reconstruction: port of shot_fx_event_000d2004.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_fx_event_000d2004.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Match event `event` for the shot effects: the start and the end of a point remove every effect, the others only stop
    the glow or the trail. Always returns 0. */
 #include "hst/shot_fx.h"

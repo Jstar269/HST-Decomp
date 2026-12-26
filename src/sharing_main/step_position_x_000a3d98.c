@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a3d98 end=0x000a4108 symbol=FUN_000a3d98 lang=c99 */
 /* Clone of src/eboot/step_position_x_000a1708.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sideways step of a player: save the position, return early while any of three state flags is set; take
    the direction from the analog x axis (FUN_000a539c = dead-zone test + atan2f) or from two 2-bit input
    fields, pick message ids, then move x by 0.01 * DAT_003ea59c * sinf(angle) mirrored by the court side,

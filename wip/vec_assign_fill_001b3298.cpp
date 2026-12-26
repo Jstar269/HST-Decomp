@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b3298 end=0x001b3500 symbol=FUN_001b3298 lang=c++ */
-/* Hand-written reconstruction from the disassembly (near miss, parked in wip/); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss, parked in wip/); names and types await human review. */
 #pragma inline_depth(8)
 inline void *operator new(unsigned, void *p) { return p; }
 template <class T> inline const T &Min(const T &a, const T &b) { return b < a ? b : a; }

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cdb3c end=0x001cdd24 symbol=FUN_001cdb3c lang=c++ */
 /* Clone of src/eboot/item_flags_check_001bfbe8.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011fec8 end=0x001204a4 symbol=FUN_0011fec8 lang=c++ rodata=0x002d0050 */
-/* Hand-written reconstruction: port of pause_menu_update_001150d8.cpp from the other module with its assertions; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pause_menu_update_001150d8.cpp from the other module with its assertions; exact match verified; names and types await human review. */
 /* One frame of the dialogue window: takes the next queued command while the window is hidden, watches the confirm, cancel and page buttons, and places the window's panes from the sprite sizes with an eased opening. */
 #pragma exceptions off
 

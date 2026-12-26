@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023a928 end=0x0023b020 symbol=FUN_0023a928 lang=c++ */
-/* Hand-written reconstruction from the disassembly (structure from src/eboot/quicksort_entries_000451c8.cpp, comparator from order_three_keys_0023b1e8.cpp); matching idiom: the first iterator comes in as a plain pointer (register order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure from src/eboot/quicksort_entries_000451c8.cpp, comparator from order_three_keys_0023b1e8.cpp); matching idiom: the first iterator comes in as a plain pointer (register order); exact match verified; names and types await human review. */
 struct Key {
     unsigned short s[6];
     unsigned int w;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00201ca4 end=0x00201ef0 symbol=FUN_00201ca4 lang=c++ helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
 /* Clone of src/eboot/motion_start_001f37e4.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define KIND_FIXED 6
 #define MOTION_NONE (-1)

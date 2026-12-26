@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f7974 end=0x000f7a98 symbol=FUN_000f7974 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Steps a value (+0x78) toward its target (+0x7c) by +0x80 per call, clamped through an inline Clamp(v, lo, hi) taking lo/hi by const reference (the lower bound is the global 0x37e6b0, hence its double load), forwards the new value to 0x116fd4 unless the hold flag (+0x6c) is set, counts the step (+0x70) and notifies 0x108a2c. Names provisional. */
 struct Obj {
   char pad0[0x68];

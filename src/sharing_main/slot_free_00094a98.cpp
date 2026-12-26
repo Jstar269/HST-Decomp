@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00094a98 end=0x00094ba4 symbol=FUN_00094a98 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern void FUN_00094494(...), FUN_0005e634(...), FUN_00093ef0(...);
 extern const char DAT_00378b80[], DAT_00378bac[], DAT_00378bd0[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00282518 end=0x00282664 symbol=FUN_00282518 lang=c99 */
-/* Hand-written reconstruction from the disassembly (finished from an earlier lane's near-miss wip): the two trailing floats are one 2-float struct copy (`entry.v = src->v`, batched lwc1/lwc1/swc1/swc1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (finished from an earlier lane's near-miss wip): the two trailing floats are one 2-float struct copy (`entry.v = src->v`, batched lwc1/lwc1/swc1/swc1); exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 

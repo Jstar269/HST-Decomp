@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b7b40 end=0x001b7e24 symbol=FUN_001b7b40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: plain C (a C++ `int b = !F()` gets an extra andi); the member loads are written twice in `target->unk4 != 0 && target->unk4 != 0` (a named local folds the pair); the clamp bounds are passed by POINTER (`Clamp(t, &DAT_a, &DAT_b)`, inline, bounds dereferenced twice: repeated lui + double load); `FUN_001b210c(&DAT, &self->unk68, x, x)` takes the pointers first; `v.y > K` gives c.ngt.s; Vec4 copied field by field. */
 #include "hst/inst_obj.h"
 

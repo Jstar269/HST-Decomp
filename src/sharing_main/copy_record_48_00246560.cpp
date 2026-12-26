@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00246560 end=0x00246630 symbol=FUN_00246560 lang=c++ */
 /* Clone of src/eboot/copy_record_48_002363fc.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Byte3 {
     unsigned char a, b, c;
 };

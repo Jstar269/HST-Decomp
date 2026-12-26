@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026141c end=0x002615a8 symbol=FUN_0026141c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a7/v21/FUN_0026141c.c (tag: a7) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a7) */
 /* Sub-object with a vtable; slots 11 and 15 are called. */
 struct Sub {
     virtual void s0();

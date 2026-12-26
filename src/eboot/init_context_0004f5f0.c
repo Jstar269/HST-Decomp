@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f5f0 end=0x0004f6b4 symbol=FUN_0004f5f0 lang=c99 */
 /* Clone of src/sharing_main/init_context_0004fe78.c (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_002d0d40[];
 extern char DAT_002d0d80[];
 extern char DAT_002d0a6c[];

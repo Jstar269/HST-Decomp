@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0294 end=0x002b040c symbol=FUN_002b0294 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_002a0e88.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: member pointers released in reverse order (inline user dtors give the doubled null checks), base dtor FUN_00057904(this, 0), then operator delete(this) when flag > 0. Names provisional. */
 extern "C" {
 extern char DAT_003b3168[];

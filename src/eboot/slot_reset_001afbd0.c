@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afbd0 end=0x001afcd4 symbol=FUN_001afbd0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the two small clear loops written with block-scoped counter and pointer, with opt_unroll_loops and opt_strength_reduction off (rolled loops); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the two small clear loops written with block-scoped counter and pointer, with opt_unroll_loops and opt_strength_reduction off (rolled loops); readability pass; exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
 #include "hst/types.h"

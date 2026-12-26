@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020c948 end=0x0020c9c4 symbol=__ct__10C_0020c948Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a 0x144-byte table (embedded twice in the object built by 0x00187ab0): ten 32-byte entries
    {int = 0x7fffffff, four zero bytes, six ints = 0x7fffffff} built by the compiler's array-ctor loop
    (`do { ctor(p); p += 32; } while (p < end)`), then count = 0 and FUN_0020c9c4 (src/sharing_main/FUN_0020c9c4.c),

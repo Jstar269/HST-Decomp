@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e7df0 end=0x000e7f0c symbol=FUN_000e7df0 lang=c++ */
 /* Clone of src/sharing_main/init_obj_000ecec4.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct with virtual slot 5, Vec4 value copies, and null-checked subobject allocation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct with virtual slot 5, Vec4 value copies, and null-checked subobject allocation; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

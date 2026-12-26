@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00205bc0 end=0x00205dbc symbol=FUN_00205bc0 lang=c++ */
-/* Hand-written reconstruction from the disassembly and the Ghidra pseudocode; matching idioms: the table lookup is ONE compound condition with a single else (if (t != 0 && idx >= 0 && idx < 15) pf = ...; else pf = 0;) so the failing arms share one move-zero block, the entity is read into a local before the lookup so its load fills the beqz slot, FUN_002059ec gets the next-state as its dropped third argument, and the 16 identity floats are copied one statement at a time; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode; matching idioms: the table lookup is ONE compound condition with a single else (if (t != 0 && idx >= 0 && idx < 15) pf = ...; else pf = 0;) so the failing arms share one move-zero block, the entity is read into a local before the lookup so its load fills the beqz slot, FUN_002059ec gets the next-state as its dropped third argument, and the 16 identity floats are copied one statement at a time; exact match verified; names and types await human review. */
 struct Mat {
     float m[16];
 };

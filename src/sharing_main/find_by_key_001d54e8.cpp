@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d54e8 end=0x001d5580 symbol=FUN_001d54e8 lang=c++ */
 /* Clone of src/eboot/find_by_key_001c70c0.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: one-word iterator and key classes with user ctors passed BY VALUE to an inline Find (retail copies them through lwc1/swc1 frame slots); loop compares it.p but dereferences via a getter so the cursor reloads from its slot; != returns (a.p == b.p) ^ 1. */
 struct Elem { char pad[0x30]; int f30; };
 struct Owner { char pad[0x88]; Elem **beg; int count; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002815c4 end=0x002817e0 symbol=FUN_002815c4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: matching idiom: signed-char constants for high-bit byte fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: matching idiom: signed-char constants for high-bit byte fields; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_block.h"
 

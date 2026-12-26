@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051500 end=0x000516a0 symbol=FUN_00051500 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: struct-typed vector clear (lane ag6 near miss), the post-loop count read through a cast to the same struct so it reloads like retail (matching idiom: identical-type cast), trailing empty by-value Tag for the frame; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: struct-typed vector clear (lane ag6 near miss), the post-loop count read through a cast to the same struct so it reloads like retail (matching idiom: identical-type cast), trailing empty by-value Tag for the frame; exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012d098 end=0x0012da5c symbol=FUN_0012d098 lang=c++ */
-/* Hand-written reconstruction: the text of cdeque_insert_fill_001210e4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: begin() and cbegin() read the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. */
+/* Reconstruction by an AI agent: the text of cdeque_insert_fill_001210e4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: begin() and cbegin() read the data pointer once through an inline that takes a const reference, and the copy loop starts from a copy of its result. */
 /* Circular deque (the shape of the compiler library's cdeque) of 4-byte elements: insert(position, n, x) (fill insert; resize()
    calls it with end()). If size() + n fits capacity(), open the gap on the shorter side (front:
    construct copies of x / the first min(pb, n) old elements in front of begin(), shift [begin+n, begin+pb)

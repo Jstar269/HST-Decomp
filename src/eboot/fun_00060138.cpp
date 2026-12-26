@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00060138 end=0x00060224 symbol=FUN_00060138 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: switched to MWCC C++ (removed cc=gcc171-Os), added #pragma opt_strength_reduction off for the indexed loop, and restored inline member destructor null check; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: switched to MWCC C++ (removed cc=gcc171-Os), added #pragma opt_strength_reduction off for the indexed loop, and restored inline member destructor null check; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/vbtexanim.h"
 

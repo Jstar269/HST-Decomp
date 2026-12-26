@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021ab48 end=0x0021ab8c symbol=FUN_0021ab48 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the call to FUN_001b1c44 takes the module global by address and the state value 11 as the second argument Ghidra dropped (li a1,11 before the compare); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the call to FUN_001b1c44 takes the module global by address and the state value 11 as the second argument Ghidra dropped (li a1,11 before the compare); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/selection_menu.h"
 

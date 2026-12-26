@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231a18 end=0x00231b08 symbol=FUN_00231a18 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: ordered the typed cursor and count locals to match both virtual cleanup walks; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: ordered the typed cursor and count locals to match both virtual cleanup walks; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/challenge_menu.h"
 

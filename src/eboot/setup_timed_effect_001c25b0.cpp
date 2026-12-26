@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c25b0 end=0x001c2714 symbol=FUN_001c25b0 lang=c++ */
-/* Hand-written reconstruction (lane near-miss source revised by Codex using the matched callee signature and retail disassembly); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane near-miss source revised by Codex using the matched callee signature and retail disassembly); exact match verified; names and types await human review. */
 #include "hst/lobby_stage.h"
 #include "hst/menu_state.h"
 

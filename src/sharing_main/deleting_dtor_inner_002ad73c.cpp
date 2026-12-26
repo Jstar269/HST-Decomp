@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ad73c end=0x002ad894 symbol=FUN_002ad73c lang=c++ */
 /* Clone of src/eboot/deleting_dtor_inner_0029e3f8.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003b314c;
 extern char DAT_002dbac4[];

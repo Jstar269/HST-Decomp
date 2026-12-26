@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b87e8 end=0x001b8890 symbol=FUN_001b87e8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: express the two guarded paths and shared flag store explicitly; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: express the two guarded paths and shared flag store explicitly; readability pass; exact match verified; names and types await human review. */
 #include "hst/toggle_obj.h"
 
 extern u8 DAT_0034179c;

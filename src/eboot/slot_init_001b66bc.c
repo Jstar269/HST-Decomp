@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b66bc end=0x001b6868 symbol=FUN_001b66bc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3, via the km4 near miss) corrected by hand: the 4/5/6/7 selector is a nested if on bytes 0x90/0x93/0x94 (else 0x91), each arm storing its own result; the final test calls an inline int !*p helper (retail's sltu/xori/bnezl); exact match verified; names and types await human review. Matching idiom: int-returning inline IsClear(). */
+/* Ghidra pseudocode (hstgen.py tag a3, via the km4 near miss) corrected by an AI agent: the 4/5/6/7 selector is a nested if on bytes 0x90/0x93/0x94 (else 0x91), each arm storing its own result; the final test calls an inline int !*p helper (retail's sltu/xori/bnezl); exact match verified; names and types await human review. Matching idiom: int-returning inline IsClear(). */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

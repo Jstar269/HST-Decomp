@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00048560 end=0x0004861c symbol=FUN_00048560 lang=c99 */
-/* Hand-written reconstruction from the disassembly, adapted from the twin src/eboot/row_blit_000483d0.c in the other module: addresses substituted; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, adapted from the twin src/eboot/row_blit_000483d0.c in the other module: addresses substituted; exact match verified; names and types await human review. */
 extern void FUN_00047da4(int a, int b, int c);
 extern char DAT_0037596c;
 extern void FUN_00004f78(int a, int b);

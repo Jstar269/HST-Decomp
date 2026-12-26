@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002633a8 end=0x0026340c symbol=FUN_002633a8 lang=c++ rodata=0x002dac68 */
 /* Clone of src/eboot/global_state_dispatch_virtual_call_00253054.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: C++ mode, struct member access and virtual method call on slot 3; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 3; exact match verified; names and types await human review. */
 
 struct SubObj {
     virtual void v0();

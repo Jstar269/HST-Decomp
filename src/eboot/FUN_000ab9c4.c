@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ab9c4 end=0x000aba38 symbol=FUN_000ab9c4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: modeled the two copied values as Vec4 floats; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: modeled the two copied values as Vec4 floats; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 extern char *DAT_003386b0;
 extern void FUN_0008f948(int, const Vec4 *, const Vec4 *);

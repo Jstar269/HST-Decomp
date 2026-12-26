@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021e7a4 end=0x0021ed70 symbol=FUN_0021e7a4 lang=c++ rodata=0x002d9ab4 */
-/* Clone of src/eboot/aim_depth_0020fbf0.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
+/* Clone of src/eboot/aim_depth_0020fbf0.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
 #define FLT_MAX 3.40282347e+38f
 
 struct Vec4 {

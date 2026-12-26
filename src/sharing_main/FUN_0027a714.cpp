@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027a714 end=0x0027aa2c symbol=__ct__12WirelessMenuFv lang=c++ data=0x003a6cf8 */
-/* Hand-written reconstruction: port of FUN_00269798.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_00269798.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define MENU_PAGE B_0010873c
 #define CURSOR_PAGE M_003b264c
 #include "hst/wireless_menu.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ee0f8 end=0x001ee200 symbol=FUN_001ee0f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
 /* Two groups of 10 {a, b, c(virtual-dtor object)} records cleared from the back; the second group is reached as `q[10]` from the same cursor shape as the first (matching idiom: the +10 element access keeps the base register and gives retail's +0x78.. displacements; each loop declares its own index and pointer). */
 
 struct VB { int pad; };

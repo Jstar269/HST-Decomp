@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000545c4 end=0x00054928 symbol=FUN_000545c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* model.cpp: renames every texture whose name contains names[0] at its end to names[1], loads the new texture
    and records it in m_TexID/m_TexName, collects the old ids once and releases them afterwards. Matching idioms:
    #pragma opt_strength_reduction off (retail rescales the index each pass); the out-of-line grow call goes

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001acc30 end=0x001acf64 symbol=FUN_001acc30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); near miss, see the end; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); near miss, see the end; names and types await human review. */
 /* Refreshes the rule page of the menu: the values of its three rows and the arrows beside the chosen one. */
 struct Sprite {
     char pad00[0x24];

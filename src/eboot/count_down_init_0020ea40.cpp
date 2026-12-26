@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020ea40 end=0x0020ebb0 symbol=FUN_0020ea40 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define TRACK_COUNT 3
 #define FLOAT_MAX_BITS 0x7f7fffff

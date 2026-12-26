@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00233518 end=0x00233c48 symbol=FUN_00233518 lang=c++ rodata=0x002c9ca4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/challenge_lobby.h"
 #include "hst/pad_state.h"
 

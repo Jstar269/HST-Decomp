@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211324 end=0x00211520 symbol=FUN_00211324 lang=c99 */
-/* Hand-written reconstruction: port of angle_table_fill_00202aec.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of angle_table_fill_00202aec.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00397260[];
 extern const char DAT_003972b4[];
 extern const char DAT_003972a4[];

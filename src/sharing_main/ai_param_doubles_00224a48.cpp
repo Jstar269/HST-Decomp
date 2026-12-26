@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00224a48 end=0x00224af4 symbol=FUN_00224a48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_003978bc[];  /* "assertion \"%s\" failed: file \"%s\", line %d\n" (PlayerAI.cpp copy) */
 extern char DAT_00397e08[];  /* "0 <= rank && rank < g_AIParameterDoubles->m_Param.size()" */
 extern char DAT_003978fc[];  /* "PlayerAI.cpp" */

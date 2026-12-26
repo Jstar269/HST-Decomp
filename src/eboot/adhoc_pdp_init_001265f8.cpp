@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001265f8 end=0x00126864 symbol=FUN_001265f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (types from the lane ag4 draft); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types from the lane ag4 draft); exact match verified; names and types await human review. */
 
 struct Stream {
     virtual ~Stream();

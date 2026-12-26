@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b3bac end=0x001b3ce8 symbol=FUN_001b3bac lang=c99 */
-/* Hand-written reconstruction: port of sound_load_ambient_001bdcfc.c from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sound_load_ambient_001bdcfc.c from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/sound_mgr.h"
 
 extern unsigned int DAT_0034178c;

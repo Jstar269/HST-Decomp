@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131540 end=0x00131768 symbol=FUN_00131540 lang=c++ data=0x0038123c */
-/* Hand-written reconstruction: port of FUN_0012630c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0012630c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Packet { int type; int size; };
 extern const char DAT_00381250[];
 extern const char DAT_0038127c[];

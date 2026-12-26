@@ -154,7 +154,7 @@ def main() -> int:
         key = (h["module"], h["start"])
         ends[key] = h["end"]
         symbols[key], originals[key] = h["symbol"], text
-        if h.get("cc", "mwcc219") == "mwcc219":
+        if M.mwcc_build(h.get("cc", "mwcc219")):
             mwcc.add(key)                                   # the pragmas are Metrowerks controls
         state[key] = [row["words_left"], text, row["wip"], path.suffix]
     cmd = [sys.executable, str(Path(M.__file__)), "--quiet", "--parallel", str(args.parallel), "--json"]

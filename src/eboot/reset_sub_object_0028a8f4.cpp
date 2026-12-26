@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a8f4 end=0x0028a9ac symbol=FUN_0028a8f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/effect_source.h"
 
 extern "C" void FUN_00057b58(float, ModelHolder *, int, int);

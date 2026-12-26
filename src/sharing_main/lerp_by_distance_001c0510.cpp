@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c0510 end=0x001c0650 symbol=FUN_001c0510 lang=c++ */
 /* Clone of src/eboot/lerp_by_distance_001b247c.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the default position is chosen with a ternary, the sqrt term is computed before the range subtraction, and the signature lists the pointers before the floats); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the default position is chosen with a ternary, the sqrt term is computed before the range subtraction, and the signature lists the pointers before the floats); names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

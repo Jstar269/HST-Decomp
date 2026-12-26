@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f4b48 end=0x000f4c2c symbol=FUN_000f4b48 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_two_slots_000ef480.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5, variant v17c) corrected by hand: flag byte typed unsigned char, the global pointer read once into a local inside the flag block, locals declared index/walking pointer/element; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5, variant v17c) corrected by an AI agent: flag byte typed unsigned char, the global pointer read once into a local inside the flag block, locals declared index/walking pointer/element; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

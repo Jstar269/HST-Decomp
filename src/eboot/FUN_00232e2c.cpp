@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00232e2c end=0x00232ec4 symbol=FUN_00232e2c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/challenge_lobby.h"
 
 /* Owned objects, each deleted through its virtual destructor. */

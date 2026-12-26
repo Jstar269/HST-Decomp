@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00043180 end=0x0004344c symbol=FUN_00043180 lang=c++ */
 /* Clone of src/sharing_main/layout_text_lines_00043264.cpp (hstclone.py tag s10170158a1r4e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Text layout pass over a Font (the object text_layout_string_001a4184.cpp passes to FUN_000447b8): walks the string, appends the glyph codes to the Font's 2048-entry code buffer (buf, cursor cur) and starts a new line record (recs, cursor rcur) at every newline (code 10), returning the widest line; both arrays are real members, so the end tests are `buf + 2048` / `buf + 2047` (a raw `(char *)f + 0x106a` is hoisted into a saved register). Matching idioms: `switch (code)` with the default written FIRST, then `case 0:`, then `case 10:` (an if/else-if chain lays the newline block out first), the ternary `maxw = linew > maxw ? linew : maxw` (an `if` threads the skip branch past the shared `b`), and `if (*s != 0) for (;;) { ..; if (*s == 0) break; }` (a `while (*s != 0 && ..)` is rotated and gives 141 differing words). */
 struct Rec {
     float x;            /* 0x00 */

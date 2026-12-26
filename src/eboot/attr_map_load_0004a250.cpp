@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004a250 end=0x0004ad6c symbol=FUN_0004a250 lang=c++ rodata=0x002bc2a8 data=0x002d0824 bss=0x00311156 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* collision.cpp (per the Sharing twin's assert strings): load the attribute map of a course, a 16-colour texture
    whose colours stand for ground attributes. The colours used are rounded to the ones a designer can pick and looked
    up in a fixed table; the result is the 16-entry table that coll_hit_detail_0004b25c.cpp reads. */

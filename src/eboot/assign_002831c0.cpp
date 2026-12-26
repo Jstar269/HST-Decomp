@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002831c0 end=0x00283358 symbol=FUN_002831c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Implicit copy assignment of a class derived from S_00097b2c (whose operator= is FUN_00097b2c), same pattern as assign_00285230.cpp. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Implicit copy assignment of a class derived from S_00097b2c (whose operator= is FUN_00097b2c), same pattern as assign_00285230.cpp. */
 struct V3s_00097b2c { short x, y, z; };
 struct S_00097b2c {
     short a00[6];

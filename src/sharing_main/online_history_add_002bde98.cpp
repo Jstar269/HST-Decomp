@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bde98 end=0x002be7c0 symbol=FUN_002bde98 lang=c++ */
-/* Hand-written reconstruction: port of online_history_add_002ae670.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of online_history_add_002ae670.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/online_history.h"
 
 /* What the session keeps for each peer. */

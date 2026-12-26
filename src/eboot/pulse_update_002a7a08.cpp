@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a7a08 end=0x002a7b3c symbol=FUN_002a7a08 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_panel_obj.h"
 
 extern int DAT_0034179c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a4a84 end=0x002a4d08 symbol=FUN_002a4a84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Four-state notice driver for a gameplay object.  State lives at +0x5d0 and the optional
    response value at +0x5d4; every transition ends in FUN_002a4f18(object, next_state).

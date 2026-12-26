@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00174f40 end=0x0017523c symbol=FUN_00174f40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Registry entry returned by FUN_000d8c24; the low six bits of byte 0x63 hold a signed group number. */
 typedef struct Ent {
     char pad0[0x63];

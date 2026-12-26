@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00213780 end=0x002138e4 symbol=FUN_00213780 lang=c++ */
 /* Clone of src/eboot/update_state_flags_00204f18.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: retail has two call sites of FUN_002134f0 (one per arm of the flag test), so both arms spell the call;
    the two Info bytes are read into locals before the test. */
 typedef unsigned char u8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000effa0 end=0x000f031c symbol=FUN_000effa0 lang=c++ data=0x002d73c0 */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Fills the pane that tells the match before a set starts: the number of the set, the format of the match and the names
    of up to two special rules. */
 #include "hst/rule_obj.h"

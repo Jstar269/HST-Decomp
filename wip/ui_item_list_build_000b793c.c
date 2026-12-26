@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b793c end=0x000b7d6c symbol=FUN_000b793c lang=c99 */
-/* Hand-written reconstruction from the disassembly; near miss, not exact; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; near miss, not exact; names and types await human review. */
 #pragma opt_loop_invariants off
 typedef struct { int p; } Res;
 typedef struct { int vptr; int f4; } Obj8;

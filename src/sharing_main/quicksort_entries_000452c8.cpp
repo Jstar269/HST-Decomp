@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000452c8 end=0x00045674 symbol=FUN_000452c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (structure from src/sharing_main/quicksort_ptr_001c6d0c.cpp, Entry/Swap from selection_sort_entries_00045790.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure from src/sharing_main/quicksort_ptr_001c6d0c.cpp, Entry/Swap from selection_sort_entries_00045790.cpp); exact match verified; names and types await human review. */
 struct Entry {
   unsigned short key;
   unsigned short val;

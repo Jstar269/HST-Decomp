@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afcd4 end=0x001afd70 symbol=FUN_001afcd4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the do-while rewritten as a for loop with an inclusive bound (i <= 0x179); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the do-while rewritten as a for loop with an inclusive bound (i <= 0x179); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

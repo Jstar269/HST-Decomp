@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131868 end=0x00131ad4 symbol=FUN_00131868 lang=c++ */
 /* Clone of src/eboot/adhoc_pdp_init_001265f8.cpp (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (types from the lane ag4 draft); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types from the lane ag4 draft); exact match verified; names and types await human review. */
 
 struct Stream {
     virtual ~Stream();

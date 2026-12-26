@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018b3d4 end=0x0018b490 symbol=FUN_0018b3d4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: flag byte at +0x6f of the input state is unsigned char (lbu), loop index split from the call-result temporary and declared before the pointer (saved-register assignment); the screen stays an int base because a PhaseScreen pointer hoists the flag address out of the loop; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: flag byte at +0x6f of the input state is unsigned char (lbu), loop index split from the call-result temporary and declared before the pointer (saved-register assignment); the screen stays an int base because a PhaseScreen pointer hoists the flag address out of the loop; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define PHASE_IDLE 4 /* value of the phase counter (at +0x54) in which nothing is updated */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026cbac end=0x0026cc00 symbol=FUN_0026cbac lang=c++ rodata=0x002ca98c */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: C++ mode, struct member access and virtual method call on slot 3; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 3; exact match verified; names and types await human review. */
 
 struct SubObj {
     virtual void v0();

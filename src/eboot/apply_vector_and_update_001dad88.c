@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dad88 end=0x001dadf4 symbol=FUN_001dad88 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the float vector and helper argument order; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the float vector and helper argument order; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Ctx {

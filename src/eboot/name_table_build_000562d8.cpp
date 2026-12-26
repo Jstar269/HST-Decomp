@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000562d8 end=0x000564c4 symbol=FUN_000562d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

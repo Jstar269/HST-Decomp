@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6500 end=0x001a65f0 symbol=FUN_001a6500 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: restructured as a C++ deleting destructor; the member at +0x3c is a Slots object whose inline dtor makes the two calls and deletes six virtual-dtor pointers, so `delete self->slots` reproduces the doubled null test; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: restructured as a C++ deleting destructor; the member at +0x3c is a Slots object whose inline dtor makes the two calls and deletes six virtual-dtor pointers, so `delete self->slots` reproduces the doubled null test; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003b247c;
 extern char DAT_003eaad8;

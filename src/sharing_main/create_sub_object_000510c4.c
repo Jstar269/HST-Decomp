@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000510c4 end=0x00051138 symbol=FUN_000510c4 lang=c99 */
 /* Clone of src/eboot/create_sub_object_000507b0.c (hstclone.py tag c072507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); names and types await human review. */
 
 extern char DAT_003769ac[];
 

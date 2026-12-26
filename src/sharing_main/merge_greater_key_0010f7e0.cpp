@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010f7e0 end=0x0010fa68 symbol=FUN_0010f7e0 lang=c++ */
 /* Clone of src/eboot/merge_greater_key_00109a20.cpp (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem { char pad[0x20]; float key; };
 struct Buf { int cap; int size; Elem **data; };
 

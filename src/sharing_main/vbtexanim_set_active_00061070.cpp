@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061070 end=0x000611b8 symbol=FUN_00061070 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* VBlank texture animation (vbtexanim.cpp, from the Sharing build's assert strings) switched on or off: on, it
    asserts that no other instance is active (s_pThis == NULL, line 62), copies the w x h source rectangle at (x, y)
    of the current frame buffer (sceDisplayGetFrameBuf wrapper 0x615dc, 512-pixel stride, bpp bytes per pixel) into

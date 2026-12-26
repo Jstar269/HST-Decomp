@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002753cc end=0x00275a88 symbol=FUN_002753cc lang=c++ */
-/* Hand-written reconstruction: port of char_menu_update_00264550.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of char_menu_update_00264550.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 enum { LEVELS = 3, EXIT_DELAY = 60 };

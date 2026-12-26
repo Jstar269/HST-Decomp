@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c84d4 end=0x001c85f0 symbol=FUN_001c84d4 lang=c99 */
 /* Clone of src/eboot/apply_slot_001ba78c.c (hstclone.py tag c22rt2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int FUN_001773a0(int id);
 extern char *FUN_0017759c(int id, int prev);
 extern int FUN_00177360(int id);

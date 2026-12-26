@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00098b64 end=0x00098c3c symbol=FUN_00098b64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r[4]; };

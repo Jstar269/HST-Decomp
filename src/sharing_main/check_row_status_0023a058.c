@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023a058 end=0x0023a198 symbol=FUN_0023a058 lang=c99 */
 /* Clone of src/eboot/check_row_status_0022a9a8.c (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane s10170158a1r1-0, hstgen tag a2 origin) restructured by hand: the first branch reads its cells through a static inline Cell3500(idx, j) that re-derives the unfolded row address (int cast keeps +0x3500 and +0x800 separate, row index multiply first), which gives retail's multiply-before-load schedule; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane s10170158a1r1-0, hstgen tag a2 origin) restructured by an AI agent: the first branch reads its cells through a static inline Cell3500(idx, j) that re-derives the unfolded row address (int cast keeps +0x3500 and +0x800 separate, row index multiply first), which gives retail's multiply-before-load schedule; exact match verified; names and types await human review. */
 extern char *DAT_003ea8e8;
 extern unsigned char *FUN_0023ce60(void);
 

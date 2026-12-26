@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d66c end=0x0029d8c0 symbol=FUN_0029d66c lang=c++ */
 /* Clone of src/eboot/item_box_open_0028be78.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 #include "hst/model_holder.h"
 #include "hst/item_box.h"
 

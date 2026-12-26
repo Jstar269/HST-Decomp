@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00139740 end=0x00139bd4 symbol=FUN_00139740 lang=c++ */
-/* Hand-written reconstruction: port of camera_follow_target_0012e1e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_follow_target_0012e1e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Moves the camera with the followed position: outside mode 3 the focus is clamped to the level bounds, eased and
    the eye placed at a rotated offset; in mode 3 the pad moves the eye sideways around the position. */
 #pragma inline_depth(8)

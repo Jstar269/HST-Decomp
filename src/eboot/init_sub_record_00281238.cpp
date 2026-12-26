@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00281238 end=0x0028144c symbol=FUN_00281238 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ mode, non-POD struct memberwise copy assignment for 16-byte buffer, and 64-bit integer copy at tail; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ mode, non-POD struct memberwise copy assignment for 16-byte buffer, and 64-bit integer copy at tail; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 #include "hst/slot_block.h"

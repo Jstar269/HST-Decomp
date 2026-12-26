@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e1f50 end=0x000e20fc symbol=FUN_000e1f50 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Body { char pad[0x110]; float height; };
 struct Game { char pad[0x88]; Body *body; };
 struct Vec3 { float x, y, z; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00115800 end=0x0011587c symbol=__dt__10C_00115800Fv */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Deleting destructor of a polymorphic class three levels above B_00100b24: C (vtable 0x307bf8) :
    X (vtable 0x307a90) : M (vtable 0x30779c) : B (out-of-line destructor 0x100b24). Each inlined implicit
    base destructor stores its vtable behind its own `if (this)`; the key_* virtuals keep the vtables out

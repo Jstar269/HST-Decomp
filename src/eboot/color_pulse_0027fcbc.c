@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027fcbc end=0x0027fdb0 symbol=FUN_0027fcbc lang=c99 */
-/* Hand-written reconstruction from the disassembly (lanes ds8/lnm1 near miss, finished by lane wf20261026-e01-03: each clamped channel is narrowed with (unsigned char) before it is packed); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lanes ds8/lnm1 near miss, finished by lane wf20261026-e01-03: each clamped channel is narrowed with (unsigned char) before it is packed); exact match verified; names and types await human review. */
 #include "hst/color_pulse.h"
 
 extern unsigned char DAT_002caa58[];

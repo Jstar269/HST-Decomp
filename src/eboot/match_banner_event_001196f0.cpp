@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001196f0 end=0x00119ebc symbol=FUN_001196f0 lang=c++ rodata=0x002c125c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Match banners: reaction of the banner screen to one match event (create, start of a rally, point, game, end). */
 #include "hst/banner_screen.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f7f5c end=0x001f8124 symbol=FUN_001f7f5c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sharing twin of src/eboot/set_view_origin_001e9cb8.cpp (EBOOT 0x1e9cb8), the same source with the addresses substituted. */
 /* Computes target view origin from offsets and device state flag, initializes 4x4 transform matrix at DAT_003ea8ec and updates view scale; exact match verified. */
 

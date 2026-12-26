@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000eeef4 end=0x000eef50 symbol=FUN_000eeef4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: signed modulo 32 and inline setter target->Set(val); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: signed modulo 32 and inline setter target->Set(val); exact match verified; names and types await human review. */
 
 extern "C" {
     extern int DAT_002d7074;

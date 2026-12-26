@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017951c end=0x00179560 symbol=FUN_0017951c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 unsigned short FUN_0017951c(char *self, int kind)
 {
   unsigned short value = 0;

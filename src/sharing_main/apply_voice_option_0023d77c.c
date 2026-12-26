@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023d77c end=0x0023d948 symbol=FUN_0023d77c lang=c99 */
-/* Hand-written reconstruction: port of apply_voice_option_0022d67c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of apply_voice_option_0022d67c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/voice_option_screen.h"
 
 extern int DAT_0039bc88[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001d164 end=0x0001d3ac symbol=FUN_0001d164 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Rotation matrix of a quaternion of any length; the rows are made orthonormal again afterwards. */
 #pragma inline_depth(8)
 struct Vec4 {

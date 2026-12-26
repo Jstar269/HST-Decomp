@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d6ab0 end=0x001d6bb0 symbol=FUN_001d6ab0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the first four copied globals and destination fields as float; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the first four copied globals and destination fields as float; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Float bit patterns stored as integers (the object is initialised with word stores). */

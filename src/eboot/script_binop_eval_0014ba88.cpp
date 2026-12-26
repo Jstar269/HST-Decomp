@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014ba88 end=0x0014bee4 symbol=FUN_0014ba88 rodata=0x002c1918 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Expr {
     virtual void v0();
     virtual void v1();

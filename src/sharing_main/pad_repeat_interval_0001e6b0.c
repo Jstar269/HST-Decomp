@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001e6b0 end=0x0001e768 symbol=FUN_0001e6b0 lang=c99 */
-/* Hand-written reconstruction: port of pad_repeat_interval_0001ea64.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pad_repeat_interval_0001ea64.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Pad { int pad[0x80 / 4]; unsigned int held; };
 
 extern const char DAT_003751d8[];

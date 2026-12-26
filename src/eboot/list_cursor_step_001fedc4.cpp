@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fedc4 end=0x001feec4 symbol=FUN_001fedc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" int DAT_002ef0ac;
 extern "C" int DAT_002ef0b0;
 static inline int Clamp(int v, const int &lo, const int &hi) { return v < lo ? lo : (hi < v ? hi : v); }

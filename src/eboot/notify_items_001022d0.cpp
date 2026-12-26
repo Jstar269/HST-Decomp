@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001022d0 end=0x00102370 symbol=FUN_001022d0 lang=c++ */
 /* Clone of src/sharing_main/notify_items_00107d3c.cpp (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 class Sub {
 public:

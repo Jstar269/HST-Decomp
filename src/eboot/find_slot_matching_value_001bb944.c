@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bb944 end=0x001bbab8 symbol=FUN_001bb944 lang=c99 */
-/* Hand-written reconstruction from the disassembly (matching idioms: static inline bounds-checked SlotAt() that still dereferences its null result, bool flag set in both arms of an && / else, switch on the kind with cases in source order 1,2,3); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: static inline bounds-checked SlotAt() that still dereferences its null result, bool flag set in both arms of an && / else, switch on the kind with cases in source order 1,2,3); exact match verified; names and types await human review. */
 #include "hst/record_info.h"
 
 typedef unsigned char bool;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa2a4 end=0x001aa450 symbol=FUN_001aa2a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); MATCH-PENDING matching idiom: the marks pane is reached through a separate byte offset (MarkPane).; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); MATCH-PENDING matching idiom: the marks pane is reached through a separate byte offset (MarkPane).; exact match verified; names and types await human review. */
 
 #define SLOT_COUNT 2
 #define ROW_COUNT 2

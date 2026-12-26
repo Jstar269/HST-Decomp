@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000503d0 end=0x00050534 symbol=FUN_000503d0 lang=c++ */
 /* Clone of src/sharing_main/ge_screen_transfer_00050cac.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x503d0. Records a GE block transfer of a 480x272 image into a display list: a 24-byte descriptor
    (first field f, rest zero-initialised: the bytewise zeroing loop) selects the list state through FUN_0003cc80 /
    FUN_0003ca68, FUN_0003cc48(ctx, 0.0f) returns the command pointer, then TEXSYNC (0xcc), TRANSFERSIZE (0xee,

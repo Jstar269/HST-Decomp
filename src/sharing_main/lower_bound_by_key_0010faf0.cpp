@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010faf0 end=0x0010fb78 symbol=FUN_0010faf0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* lower_bound over a range of object pointers ordered by the float at +0x20 (largest first, comparator functor
    `Greater`); twin of 0x10fa68 (upper_bound) with the same stack-copy idiom: Distance() takes its first iterator as
    the plain-struct const-iterator type CIt (converted from It by a conversion operator), so retail spills `first`

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d6fa8 end=0x001d708c symbol=FUN_001d6fa8 lang=c++ */
 /* Clone of src/eboot/closer_to_point_001c8b14.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the b-side difference vector is built by the inline Sub (copy-constructor copy, z/x/y load order), the a-side one by a direct
    FUN_0002245c call into a named local followed by `da = ra` (batched struct assignment); locals declared da, db, ra. */
 struct Vec4 {

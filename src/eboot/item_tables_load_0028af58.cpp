@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028af58 end=0x0028b5f4 symbol=FUN_0028af58 lang=c++ data=0x002fed4c */
-/* Hand-written reconstruction from the disassembly (CSV reader and record vector recipe of table_records_load_001607a4.cpp); exact match verified; matching idiom: the unused empty Tag parameter of the inline Append (frame slots); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (CSV reader and record vector recipe of table_records_load_001607a4.cpp); exact match verified; matching idiom: the unused empty Tag parameter of the inline Append (frame slots); names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 
 struct Tag {};

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000560a0 end=0x00056110 symbol=FUN_000560a0 lang=c++ */
 /* Clone of src/sharing_main/clear_buffers_00056cb4.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Frees a malloc buffer (FUN_000104e0 = free) and a new[] array of a class with a constructor (16-byte cookie), then clears all four fields. Matching idiom: the buffer pointer is tested by the caller and again inside the inline SafeFree helper (retail tests it twice). */
 struct E { E(); int x; };
 struct Buf {

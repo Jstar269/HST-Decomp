@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004ff3c end=0x0005043c symbol=FUN_0004ff3c lang=c++ */
-/* Hand-written reconstruction: port of i3d_texture_load_0004f6b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of i3d_texture_load_0004f6b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* i3d.cpp (per the Sharing twin's assert strings): get a texture by name. One that is loaded gets another reference;
    otherwise a TIM2 file, from memory or from <dir><name>.gim, goes into a free slot. Returns the slot, -1 when the
    file cannot be read. */

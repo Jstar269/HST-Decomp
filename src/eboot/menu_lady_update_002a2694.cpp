@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a2694 end=0x002a3720 symbol=FUN_002a2694 lang=c++ rodata=0x002cc028 helpers=FUN_002a0b30@0x002a0b30-0x002a0b5c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the main menu's character: she stands and blinks, says the lines of a group, shows the lobby pane, speaks
    a voice, or holds the letter. */
 /* Log call, empty in this build. */

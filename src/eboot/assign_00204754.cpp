@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00204754 end=0x0020498c symbol=FUN_00204754 lang=c++ */
 /* Clone of src/eboot/assign_00097b2c.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Implicit (memberwise) copy assignment of a 0x9c-byte record: the class is non-POD (user-declared
    constructor), so MWCC copies member by member and copies each array as an aligned block (count-down
    loops, two elements per iteration when the count is even). The three shorts at +0x8a are a small struct

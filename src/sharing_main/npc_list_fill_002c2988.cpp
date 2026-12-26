@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c2988 end=0x002c2e30 symbol=FUN_002c2988 lang=c++ data=0x003ac2f8 helpers=FUN_002c0090@0x002c0090-0x002c00bc */
-/* Hand-written reconstruction: port of npc_list_fill_002b2ec8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of npc_list_fill_002b2ec8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/npc_list.h"
 

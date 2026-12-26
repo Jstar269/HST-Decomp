@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f5d0c end=0x000f5e1c symbol=FUN_000f5d0c lang=c++ */
 /* Clone of src/eboot/update_entry_offsets_000f0644.cpp (hstclone.py tag u4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by hand: materialized the inverted u8 gate, typed float fields, and expressed the final virtual call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by an AI agent: materialized the inverted u8 gate, typed float fields, and expressed the final virtual call; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 * DAT_003e1e84;

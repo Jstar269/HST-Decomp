@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00212198 end=0x00213804 symbol=FUN_00212198 lang=c++ rodata=0x002c9804 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared exit `done`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared exit `done`. */
 /* PlayerAI: where a computer player in doubles aims or stands. A habit is drawn from the fifteen odds of the AI
    parameters (habits 7 and up do nothing yet); each habit then picks its place from the ball, the opponent in front and
    the chance rolls of FUN_00210f9c. */

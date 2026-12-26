@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0e70 end=0x002b1188 symbol=FUN_002b0e70 lang=c++ rodata=0x002dc080 helpers=FUN_002aff58@0x002aff58-0x002aff84 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
 /* Starts one of the scripted motions of the character: resets the state, picks the motion and starts it at full speed. */
 struct Actor {
     char pad000[0x1b0];

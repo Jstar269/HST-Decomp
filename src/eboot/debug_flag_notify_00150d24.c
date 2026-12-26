@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150d24 end=0x00150d6c symbol=FUN_00150d24 lang=c99 data=0x002dc46c */
 /* Clone of src/eboot/debug_flag_notify_00150cdc.c (hstclone.py tag c46): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc46c-0x002dc47a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003402f0 is an unsigned char flag (lbu), not u32; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003402f0 is an unsigned char flag (lbu), not u32; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern unsigned char DAT_003402f0;

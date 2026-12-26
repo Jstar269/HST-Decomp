@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020452c end=0x00204570 symbol=FUN_0020452c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Tests whether the "kind" argument is one of 2..5 (the same set the neighbouring
    format_slot_kind_002044b4.c formats as 99). Ghidra's pseudocode claims the default case returns 0,
    but retail's default path falls through the branch-likely delay slot that holds "li v0,1", so retail

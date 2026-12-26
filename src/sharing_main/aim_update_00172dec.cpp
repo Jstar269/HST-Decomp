@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00172dec end=0x00173084 symbol=FUN_00172dec lang=c++ */
 /* Clone of src/eboot/aim_update_00166c28.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft target_interpolation_00172dec.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft aim_update_00172dec.cpp); exact match verified; names and types await human review. */
 /* Aim point between the start position and the goal, and the angles from it to the goal and to the ball; the blend
    factor is dropped when the target moves away. */
 #pragma inline_depth(8)

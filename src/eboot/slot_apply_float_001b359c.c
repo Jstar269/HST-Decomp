@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b359c end=0x001b3640 symbol=FUN_001b359c lang=c99 */
 /* Clone of src/sharing_main/slot_apply_float_001c1984.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (matching idiom: `#pragma opt_propagation off`, which keeps the constant slot index 0x5a in a register as retail's unfolded `li a0,90; slti v1,a0,474` and recomputed slot address; no source spelling found folds less without it); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idiom: `#pragma opt_propagation off`, which keeps the constant slot index 0x5a in a register as retail's unfolded `li a0,90; slti v1,a0,474` and recomputed slot address; no source spelling found folds less without it); exact match verified; names and types await human review. */
 #pragma opt_propagation off
 typedef struct Obj {
   int slot[0x1da];

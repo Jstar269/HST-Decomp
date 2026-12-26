@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008dd24 end=0x0008df24 symbol=FUN_0008dd24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the 0x110 float read through the inline accessor Field110() (orders the commutative mul.s operands); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the 0x110 float read through the inline accessor Field110() (orders the commutative mul.s operands); names and types await human review. */
 #include "hst/ball.h"
 
 extern "C" {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a57ec end=0x002a594c symbol=FUN_002a57ec lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: C++ virtual method calls on sub-objects, mode switch dispatching sub-object updates and child notifications; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: C++ virtual method calls on sub-objects, mode switch dispatching sub-object updates and child notifications; readability pass; exact match verified; names and types await human review. */
 
 extern "C" {
 extern int DAT_00300a70;

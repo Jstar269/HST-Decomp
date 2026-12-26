@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b76ec end=0x001b7b40 symbol=FUN_001b76ec lang=c99 */
-/* Hand-written from the pseudocode; float-range dispatch over foot bones with per-branch vector temporaries. */
+/* Written by an AI agent from the pseudocode; float-range dispatch over foot bones with per-branch vector temporaries. */
 
 extern int   FUN_000b3464(int obj);
 extern int   FUN_000b342c(int obj);

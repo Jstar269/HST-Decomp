@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00125750 end=0x001258bc symbol=FUN_00125750 lang=c99 */
-/* Hand-written reconstruction (lane dsn4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane dsn4); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/actor_state.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000efa04 end=0x000efb74 symbol=FUN_000efa04 lang=c++ */
-/* Hand-written reconstruction from Ghidra decompilation; matching idiom: class virtual action dispatch, offset array indexing, and switch mode handling; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from Ghidra decompilation; matching idiom: class virtual action dispatch, offset array indexing, and switch mode handling; exact match verified; names and types await human review. */
 extern char *DAT_002cfc8c;
 extern float DAT_002d71d0;
 extern unsigned char DAT_003386b8;

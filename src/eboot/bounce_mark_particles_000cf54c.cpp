@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cf54c end=0x000cf9c0 symbol=FUN_000cf54c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Starts the particle effect of the bounce mark: 28 for a serve, otherwise (rally mode only) the number that belongs
    to the ball speed, the ball kind and the stage. */
 #include "hst/bounce_mark.h"

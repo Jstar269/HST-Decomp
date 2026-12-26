@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012cc4c end=0x0012ccd0 symbol=FUN_0012cc4c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Size of the temporary object built on the stack. */

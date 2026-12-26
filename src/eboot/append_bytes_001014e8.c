@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001014e8 end=0x00101590 symbol=FUN_001014e8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: used indexed input access and typed the reserve and append helper parameters; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: used indexed input access and typed the reserve and append helper parameters; exact match verified; names and types await human review. */
 extern void FUN_00107174(void *, unsigned int);
 extern void FUN_00101798(void *, unsigned int, int, int, int, int, unsigned int);
 typedef struct { char pad[0x14]; unsigned int size; } Obj;

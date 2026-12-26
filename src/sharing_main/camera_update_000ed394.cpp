@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ed394 end=0x000ed52c symbol=FUN_000ed394 lang=c++ */
 /* Clone of src/eboot/camera_update_000e82c0.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_000ed394.c); exact match verified; matching idiom: the 64-byte copy into the outgoing matrix is written as sub-struct copies in the order a,b,c,d,f,e (retail loads the last three-float group before the lone int word); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; matching idiom: the 64-byte copy into the outgoing matrix is written as sub-struct copies in the order a,b,c,d,f,e (retail loads the last three-float group before the lone int word); names and types await human review. */
 struct V3 { float x, y, z; };
 struct M16 { float f[16]; };
 struct W3 { float x, y, z; W3() {} };

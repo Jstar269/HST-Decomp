@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ec00c end=0x000ec120 symbol=FUN_000ec00c lang=c99 */
 /* Clone of src/eboot/vec4_append_000e7010.c (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4_000ec00c { float x, y, z, w; };
 struct Pair_000ec00c { struct Vec4_000ec00c a, b; };
 

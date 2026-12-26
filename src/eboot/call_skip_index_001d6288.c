@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d6288 end=0x001d62f8 symbol=FUN_001d6288 lang=c99 */
-/* Hand-written reconstruction from the disassembly (rolled i*4 dispatch loop kept by pragmas); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (rolled i*4 dispatch loop kept by pragmas); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000657e4 end=0x00065888 symbol=FUN_000657e4 lang=c++ */
-/* Hand-written reconstruction: port of csv_reader_get_by_row_key_00066bb0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of csv_reader_get_by_row_key_00066bb0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Cell {
   virtual int GetValue2(); /* slot 2 */
   virtual const char *GetString();

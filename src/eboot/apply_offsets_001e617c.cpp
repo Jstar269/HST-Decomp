@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e617c end=0x001e6224 symbol=FUN_001e617c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Virtual slot-1 call on the object held at +0x1ab0, its fields +0xf8/+0x138 set (0x10d4a8 takes the object), then two
    widget offsets updated (+0x24 = +0x28 + b / c). Matching idiom: the sub-object addresses hp = &self->h and wp = &self->w1a5c are
    locals used twice each (declared at the call that precedes the second use), which keeps them in a saved register. Names provisional. */

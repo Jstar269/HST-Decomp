@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018ca94 end=0x0018cb28 symbol=FUN_0018ca94 lang=c++ data=0x002e0e54 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 21 strings, 0x002e0e54-0x002e11b0) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 21 strings, 0x002e0e54-0x002e11b0) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
 #include "hst/text_bank_lookup.h"
 
 #define TEXT_BANK_COUNT 0x15

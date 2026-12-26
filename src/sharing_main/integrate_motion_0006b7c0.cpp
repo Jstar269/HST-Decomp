@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006b7c0 end=0x0006b958 symbol=FUN_0006b7c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Motion step with the VFPU scale/add helpers (0x224c0 / 0x22440): counts the timer down, advances pos by vel*dt and acc*(dt*(dt+1)/2) (both scaled by f68) and vel by acc*dt, returns whether the timer ran out. Vec4 is a plain POD (a user constructor makes the copies out-of-line); the 16-byte copies in retail are the const-reference bindings of the Vec4 temporaries. Names provisional. */
 struct Vec4 {
     float x, y, z, w;

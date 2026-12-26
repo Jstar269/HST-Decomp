@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001791a8 end=0x001791f8 symbol=FUN_001791a8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Searches the pointer array at +0x01e4 (each element points to the int that is compared) for the value
    param_2 and returns its index, or 0x7fffffff when the array is empty / the value is not in it.
    Sibling of find_ptr_index_b_00179210.c and find_ptr_index_c_00179260.c (the same code at +0x01fc/+0x0208).

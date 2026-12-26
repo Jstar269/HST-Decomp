@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e9e80 end=0x001ea40c symbol=FUN_001e9e80 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane big); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane big); exact match verified; names and types await human review. */
 #include "hst/name_panel.h"
 
 extern "C" {

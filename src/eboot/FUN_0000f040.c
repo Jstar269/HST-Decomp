@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000f040 end=0x0000f13c symbol=FUN_0000f040 lang=c99 cc=gcc171-O2 */
-/* Library source: newlib libc stdio fflush.c function fflush (BSD-derived; Regents of the University of California, BSD licence), adapted by hand from the newlib source; exact match verified; names and types await human review. */
+/* Library source: newlib libc stdio fflush.c function fflush (BSD-derived; Regents of the University of California, BSD licence), adapted by an AI agent from the newlib source; exact match verified; names and types await human review. */
 #define __SLBF 0x0001
 #define __SNBF 0x0002
 #define __SWR 0x0008

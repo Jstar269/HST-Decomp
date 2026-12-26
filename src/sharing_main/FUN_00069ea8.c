@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00069ea8 end=0x00069f44 symbol=FUN_00069ea8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: expressed the guard as param_1 + 4 != 0; matching idiom: retained repeated null guards to match the retail branch sequence; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: expressed the guard as param_1 + 4 != 0; matching idiom: retained repeated null guards to match the retail branch sequence; exact match verified; names and types await human review. */
 
 extern void FUN_00000a00();
 extern int FUN_0006cf54();

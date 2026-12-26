@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028a488 end=0x0028a4f0 symbol=FUN_0028a488 lang=c99 */
 /* Clone of src/eboot/lookup_002791a4.c (hstclone.py tag s10171846c1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: grouped valid switch cases around the shared table lookup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: grouped valid switch cases around the shared table lookup; exact match verified; names and types await human review. */
 extern char DAT_003a7310[];
 extern void FUN_00280834();
 int FUN_0028a488(int param_1, int param_2)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016e8c4 end=0x0016f9b8 symbol=FUN_0016e8c4 lang=c++ */
 /* Clone of src/eboot/char_param_load_00162338.cpp (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (same CSV reader/record recipe as ai_param_load_00234898.cpp; field names from the CSV column strings); exact match verified; the main table also loads the racket table (same class, DAT_003ea84c) and the grade table (DAT_003ea850, FUN_0016cd30) when its path names character.csv; the new[1] arrays are spelled as explicit FUN_00000a90/FUN_000008d8 calls; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same CSV reader/record recipe as ai_param_load_00234898.cpp; field names from the CSV column strings); exact match verified; the main table also loads the racket table (same class, DAT_003ea84c) and the grade table (DAT_003ea850, FUN_0016cd30) when its path names character.csv; the new[1] arrays are spelled as explicit FUN_00000a90/FUN_000008d8 calls; names and types await human review. */
 struct Tag {};
 
 extern "C" {

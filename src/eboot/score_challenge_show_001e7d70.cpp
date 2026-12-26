@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e7d70 end=0x001e8424 symbol=FUN_001e7d70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/layout_list.h"
 

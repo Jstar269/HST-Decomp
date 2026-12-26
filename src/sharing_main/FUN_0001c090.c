@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c090 end=0x0001c134 symbol=FUN_0001c090 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: positive-path guard, retained intermediate pointer store, and byte-offset expression; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: positive-path guard, retained intermediate pointer store, and byte-offset expression; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0001bd34();

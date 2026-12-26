@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d31e8 end=0x001d3564 symbol=FUN_001d31e8 lang=c++ */
 /* Clone of src/sharing_main/icon_pulse_001e0fec.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Per-frame update of the pulsing icon: fades it in, eases and pulses its scale, centres it on the anchor sprite and hides it by state. */
 struct Rect {
     short x0;

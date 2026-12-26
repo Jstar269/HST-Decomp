@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001da150 end=0x001da430 symbol=FUN_001da150 lang=c++ */
-/* Hand-written reconstruction: port of panel_pick_text_001cb980.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of panel_pick_text_001cb980.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 /* The shared text lookup uses this module's fallback strings. */
 #define DAT_002c0e20 DAT_002d10d4
 #define DAT_002c0e1c DAT_002d10d0

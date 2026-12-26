@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00200d58 end=0x0020139c symbol=FUN_00200d58 lang=c++ */
-/* Hand-written reconstruction: port of prize_scene_load_001f2954.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_scene_load_001f2954.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { PLAYER_COUNT = 4, MOTION_COUNT = 10, WORK_SIZE = 0x100000, eMT_RESULT_NUM = 6 };

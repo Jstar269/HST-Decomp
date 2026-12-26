@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009aa88 end=0x0009ac50 symbol=FUN_0009aa88 lang=c++ */
-/* Hand-written reconstruction: port of chara_release_motions_00098870.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chara_release_motions_00098870.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 enum {
     MOTION_COUNT = 0x115,      /* entries in the motion table */

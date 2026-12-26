@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00242084 end=0x00242184 symbol=FUN_00242084 lang=c99 */
 /* Clone of src/eboot/dist_search_00231f84.c (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern float FUN_0000ce54(float value, float period);
 extern float sqrtf(float value);
 

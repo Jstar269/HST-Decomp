@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a164c end=0x001a1754 symbol=FUN_001a164c lang=c99 */
 /* Clone of src/eboot/build_params_00194e3c.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: f25/f24 are read into int locals before the out-struct is filled (retail loads them early into t0/a1). */
 struct Sub {
     short f18, f1a, f1c, f1e, f20, f22;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a8fbc end=0x002a9114 symbol=FUN_002a8fbc lang=c++ */
-/* Hand-written reconstruction: port of scroll_menu_move_002b8778.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scroll_menu_move_002b8778.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 template <class T>
 static inline const T &min(const T &a, const T &b)
 {

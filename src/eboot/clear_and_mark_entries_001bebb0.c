@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bebb0 end=0x001bec74 symbol=FUN_001bebb0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/flag_tables.h"
 
 extern int DAT_00338b08;

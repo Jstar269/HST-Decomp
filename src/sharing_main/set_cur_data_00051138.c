@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051138 end=0x0005121c symbol=FUN_00051138 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Installs a new data block and, when it changed, rebuilds the objects derived from it; the guarded
    rebuild of +0x1a01c uses the +0x30 sub-record through a pointer local (MWCC then forms its address once
    in the first bc1t delay slot and reads +0x14 through it, as retail does). */

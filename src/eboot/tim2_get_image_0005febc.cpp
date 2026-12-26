@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005febc end=0x0005ffb0 symbol=FUN_0005febc lang=c++ */
-/* Hand-written reconstruction from the disassembly (written together with the exact Sharing twin src/sharing_main/tim2_get_image_00060cac.cpp, EBOOT addresses); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (written together with the exact Sharing twin src/sharing_main/tim2_get_image_00060cac.cpp, EBOOT addresses); exact match verified; names and types await human review. */
 /* TIM2 picture image lookup (the layout of the TIM2 texture format: 48-byte picture header with HeaderSize at +0xc and
    MipMapTextures at +0x11, followed by the mipmap header whose MMImageSize[] table starts at +0x10): returns the image
    data of mipmap level `mipmap`, or 0 when the picture has fewer levels. Both builds compile it as C++ (the

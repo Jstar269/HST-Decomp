@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a3db4 end=0x001a3e54 symbol=FUN_001a3db4 lang=c++ */
 /* Clone of src/eboot/FUN_00197464.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Hand-written from the disassembly; exact match verified. Names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Written by an AI agent from the disassembly; exact match verified. Names and types await human review. */
 /* Matching idiom: a 16-byte `V4 v = *src;` local stages the vector through sp+16..31 (frame 32) for
    both the memberwise p->v copy and the four products into p->t. */
 struct V4 {

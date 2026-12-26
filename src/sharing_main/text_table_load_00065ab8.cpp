@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00065ab8 end=0x00065e04 symbol=FUN_00065ab8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Text-table loader: reads the file, turns CR into LF, skips a UTF-8 BOM, splits lines with strtok (FUN_00015ea0) into a vector of line pointers (the first one skipped when skip != 0), splits each non-empty line into a field vector (FUN_00065e94), shrinks it to fit and appends it to the row vector, then shrinks the row vector to fit. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Text-table loader: reads the file, turns CR into LF, skips a UTF-8 BOM, splits lines with strtok (FUN_00015ea0) into a vector of line pointers (the first one skipped when skip != 0), splits each non-empty line into a field vector (FUN_00065e94), shrinks it to fit and appends it to the row vector, then shrinks the row vector to fit. */
 struct InTag {};
 struct FwdTag : InTag {};
 struct Tag {};

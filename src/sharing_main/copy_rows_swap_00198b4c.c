@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00198b4c end=0x00198c8c symbol=FUN_00198b4c lang=c99 */
-/* Hand-written reconstruction: clone of the source of copy_rows_swap_0018c39c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane): the two copies are guarded by
+/* Reconstruction by an AI agent: clone of the source of copy_rows_swap_0018c39c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane): the two copies are guarded by
    `if (bufB != 0) { if (bufA != 0) {...} } else { <table check> }` so the bufB==0 block is laid
    out last; each row walk is `if (0 < height) { do { width = stride; .. } while (row >= 0 && row < height); }`
    with the stride load at the TOP of the body, which is what puts the reload in the bnezl delay slot.

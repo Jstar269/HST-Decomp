@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029c450 end=0x0029c550 symbol=FUN_0029c450 lang=c99 */
 /* Clone of src/eboot/lobby_enter_state_0028ac5c.c (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_001d5014(void *ctx, int a, int b, int c, int d, int e);
 extern void FUN_0029c5b8(void);
 extern void FUN_00055d60(void *buf, void *src, int mode);

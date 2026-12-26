@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001098a0 end=0x00109a44 symbol=FUN_001098a0 lang=c++ */
 /* Clone of src/eboot/texture_slots_rebuild_00103f74.cpp (hstclone.py tag r28b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane ds1018ar1-0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane ds1018ar1-0); exact match verified; names and types await human review. */
 /* Gives every sprite the index of its texture in the batch's list, adding textures that are not listed yet. */
 #pragma inline_depth(8)
 struct Tag {};

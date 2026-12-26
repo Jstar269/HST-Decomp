@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001624b4 end=0x0016465c symbol=FUN_001624b4 lang=c++ rodata=0x002d1f14 */
-/* Hand-written reconstruction: port of script_command_read_00155fac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of script_command_read_00155fac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Reads the next command of an event script: its number (the top bit asks the script to wait for it), then the
    command object takes its own arguments from the stream. */
 #pragma exceptions off

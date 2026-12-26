@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e8668 end=0x000e8c68 symbol=FUN_000e8668 lang=c++ */
-/* Hand-written reconstruction: port of speed_line_update_000e3cd8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of speed_line_update_000e3cd8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Particle emitter: moves the emission point in front of the camera, starts new particles at the configured interval and advances the three two-step timers and the approach of every live one. */
 
 #pragma inline_depth(8)

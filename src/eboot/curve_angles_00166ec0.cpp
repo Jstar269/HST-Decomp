@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00166ec0 end=0x001672a4 symbol=FUN_00166ec0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 struct Curve {
     char pad[20];
 };

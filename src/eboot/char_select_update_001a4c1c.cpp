@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a4c1c end=0x001a57d0 symbol=FUN_001a4c1c lang=c++ rodata=0x002c2e68 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the character-select screen: run the base state machine, follow the other console's choice
    (its character record is copied into the slot and its model requested), publish the host's choices to the match
    settings, then handle the pad and count the frames spent in the interactive states. */

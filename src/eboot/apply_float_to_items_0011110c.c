@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011110c end=0x00111178 symbol=FUN_0011110c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the pointer array at +0x04 of the object and writes the float parameter into element->f18 of
    every entry (FUN_00051398 stores the float at +0x18 of the entry). The loop stops when the signed
    count at +0x08 is not positive.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002323e0 end=0x00232558 symbol=FUN_002323e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/game_record.h"
 
 /* matching idiom: the i == count-1 test goes through an int-returning inline helper (int->bool conversion gives retail's extra sltu); a direct bool comparison folds it. */

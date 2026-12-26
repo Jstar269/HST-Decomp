@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e090 end=0x0021e14c symbol=FUN_0021e090 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed float first parameter, inline Clamp(const float &, const float &, const float &) for the double global loads, and 24-byte slot array; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed float first parameter, inline Clamp(const float &, const float &, const float &) for the double global loads, and 24-byte slot array; exact match verified; names and types await human review. */
 struct Rect_0021e090 {
     char pad[4];
     short x0;

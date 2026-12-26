@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb544 end=0x000fb590 symbol=FUN_000fb544 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: struct views (node-pointer array and 12-byte record array of one group), the two walking pointers turned into a counted for loop over g->nodes[i] / g->recs[i]; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: struct views (node-pointer array and 12-byte record array of one group), the two walking pointers turned into a counted for loop over g->nodes[i] / g->recs[i]; exact match verified; names and types await human review. */
 typedef struct Node_000fb544 {
   char pad000[0x60];
   int f60;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110370 end=0x00110434 symbol=FUN_00110370 lang=c++ helpers=FUN_00110268@0x00110268-0x00110294 */
 /* Clone of src/eboot/msg_dialog_poll_0010a5b0.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly with the same-file log stub placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly with the same-file log stub placed by helpers=; exact match verified; names and types await human review. */
 #include "hst/utility_params.h"
 
 enum {

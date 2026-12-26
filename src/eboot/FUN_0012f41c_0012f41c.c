@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012f41c end=0x0012f698 symbol=FUN_0012f41c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/camera_obj.h"
 
 /* Number of entries in the record table, each starting zeroed with unk40 = 1. */

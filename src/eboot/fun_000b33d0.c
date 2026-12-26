@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b33d0 end=0x000b342c symbol=FUN_000b33d0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: separated the inner pointer from its loaded value and kept the nested positive range checks; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: separated the inner pointer from its loaded value and kept the nested positive range checks; readability pass; exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 
 extern int FUN_00093b00();

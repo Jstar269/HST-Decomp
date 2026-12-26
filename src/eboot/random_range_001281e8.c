@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001281e8 end=0x00128298 symbol=FUN_001281e8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/avatar_obj.h"
 
 /* Constants of the linear congruential step applied to the random seed. */

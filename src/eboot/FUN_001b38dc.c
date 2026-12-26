@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b38dc end=0x001b39e4 symbol=FUN_001b38dc lang=c99 data=0x002e9544 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_001b38dc.c) corrected by hand: replaced the absolute data address literal with DAT_0030ebf4; readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002e9544-0x002e9597) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: replaced the absolute data address literal with DAT_0030ebf4; readability pass; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002e9544-0x002e9597) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

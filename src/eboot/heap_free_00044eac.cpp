@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044eac end=0x00044f4c symbol=FUN_00044eac lang=c++ helpers=FUN_00042dd8@0x00042dd8-0x00042e04 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The local logger is placed by helpers=. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The local logger is placed by helpers=. */
 #include "hst/vec_reserve.h"
 
 struct AllocationHeader00044eac {

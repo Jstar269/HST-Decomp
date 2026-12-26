@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021fb9c end=0x0021fd1c symbol=setup_effect_matrix_0021fb9c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Copy the default 4x4 matrix, replace the translation row with the position argument, and dispatch to effect systems. */
 
 struct Vec4 {

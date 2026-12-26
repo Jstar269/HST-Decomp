@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001114d8 end=0x0011173c symbol=FUN_001114d8 lang=c++ */
-/* Hand-written reconstruction from src/eboot/quad_shift_0010b3cc.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); MATCH-PENDING matching idiom: CheckSprite hands the loaded item through the check; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/quad_shift_0010b3cc.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); MATCH-PENDING matching idiom: CheckSprite hands the loaded item through the check; exact match verified; names and types await human review. */
 /* Moves the highlighted one of the three shown items with the cursor's swing, then sets the flags of all three. */
 typedef unsigned char u8;
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe244 end=0x001fe584 symbol=FUN_001fe244 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Find-or-insert in a table of 10 32-byte entries (id, four byte fields, six int values at +8): looks for an entry with
    the same id and tag byte (b7); a hit at index 0 waits on FUN_00049094 (or sets DAT_0034a140 when `noMove`), sets the
    out flag and refreshes id/b4/b5 and every value that is not the 0x7fffffff "unset" marker; otherwise the first free

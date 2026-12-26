@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fb9dc end=0x001fba70 symbol=FUN_001fb9dc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed C++ virtual method calls and inverted branch polarity; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed C++ virtual method calls and inverted branch polarity; exact match verified; names and types await human review. */
 struct Obj {
   virtual void slot0();
   virtual void slot1(int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001ce28 end=0x0001cf14 symbol=FUN_0001ce28 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* LZ-style decoder: a tag byte with low bits 00 starts a literal run of (tag >> 2) + 1 bytes; otherwise
    bit 0 selects a 2-byte (len 3..10, 12-bit distance) or 3-byte (len 3..1026, 20-bit distance) back reference. */
 void FUN_0001ce28(unsigned char *dst, const unsigned char *src, int size)

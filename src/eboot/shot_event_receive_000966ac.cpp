@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000966ac end=0x00096994 symbol=FUN_000966ac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Takes the shot another console has sent for a player: passes the receipt on to the local players' rows, copies the shot
    into the player when it is newer than the last one and plays it. */
 #pragma inline_depth(8)

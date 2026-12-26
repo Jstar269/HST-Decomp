@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023e834 end=0x0023faf4 symbol=FUN_0023e834 lang=c++ rodata=0x002da15c data=0x0039be5c */
-/* Hand-written reconstruction: port of option_rows_enter_0022e734.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of option_rows_enter_0022e734.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Opens the option screen: puts the cursor on the first row, builds each row's list of values and of the texts shown for
    them (leaving out what the save has not opened yet) and sets every row to the value in the save. */
 struct Tag {};

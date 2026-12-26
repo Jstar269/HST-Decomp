@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f5f0 end=0x0004f668 symbol=FUN_0004f5f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the block list at DAT_003d4574 and returns, through the two out-pointers, the largest and the
    total size (end - begin) of the blocks whose flag at +8 is set. The maximum is a reference-returning
    inline Max (retail picks the larger value by address: the size local lives at sp+12). */

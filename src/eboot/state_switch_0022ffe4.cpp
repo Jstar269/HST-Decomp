@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022ffe4 end=0x0023028c symbol=FUN_0022ffe4 lang=c++ rodata=0x002c9c20 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed object and virtual classes, FUN_000487f4 returns int (no andi), 0x34179c is the symbol DAT_0034179c, `if (g) { delete g; g = 0; }` instead of the doubled null test, the range test as `>= 0x28 && < 0x32`; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed object and virtual classes, FUN_000487f4 returns int (no andi), 0x34179c is the symbol DAT_0034179c, `if (g) { delete g; g = 0; }` instead of the doubled null test, the range test as `>= 0x28 && < 0x32`; readability pass; exact match verified; names and types await human review. */
 #include "hst/stateful_pane.h"
 
 /* Ids 0x28..0x31 select entries of the table; the entry number is the id minus this base. */

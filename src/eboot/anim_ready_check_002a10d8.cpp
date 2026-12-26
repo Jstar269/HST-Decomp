@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a10d8 end=0x002a1398 symbol=FUN_002a10d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the object's `last` index is volatile (the scan bound is re-read every pass), FUN_00057c60 takes the incoming (self, idx) registers unchanged (Ghidra shows no arguments), the Level/Ready helpers are inline with `!F(..)` giving sltu/xori/andi, and the middle arm loads the limit before the level; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the object's `last` index is volatile (the scan bound is re-read every pass), FUN_00057c60 takes the incoming (self, idx) registers unchanged (Ghidra shows no arguments), the Level/Ready helpers are inline with `!F(..)` giving sltu/xori/andi, and the middle arm loads the limit before the level; names and types await human review. */
 struct Obj8 {
     char pad[8];
     float f8;

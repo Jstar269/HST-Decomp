@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00168870 end=0x00168a88 symbol=FUN_00168870 lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/update_scene_object_0015c2c8.cpp, same instruction shape: Sharing addresses substituted); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: object pointers use u8 offsets; global references and the float callback argument are typed to retail; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/update_scene_object_0015c2c8.cpp, same instruction shape: Sharing addresses substituted); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: object pointers use u8 offsets; global references and the float callback argument are typed to retail; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

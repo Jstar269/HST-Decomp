@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f16dc end=0x000f17f4 symbol=FUN_000f16dc lang=c++ */
 /* Clone of src/eboot/dtor_slots_000ec0ec.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane km2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane km2); exact match verified; names and types await human review. */
 /* Virtual destructor of a class that owns an array of 16 slots (96 bytes apart, managed pointer at +0x40): vtable reset, base dtor 0xec664, each slot released through virtual slot 0 and cleared, then the sub-objects at +0x68 and +0x58 are destroyed and the base dtor 0x1f0f0 runs.
    matching idiom: the member-address tests are written as nested `if (&self->m)` pairs (inlined sub-object dtors each test their own this), which keeps the test in a0; the slot walk needs opt_strength_reduction off. */
 #pragma opt_strength_reduction off

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029f6dc end=0x0029f7f4 symbol=FUN_0029f6dc lang=c++ */
 /* Clone of src/eboot/initialize_route_0028df14.cpp (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the virtual dispatches, float argument, and module data address; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the virtual dispatches, float argument, and module data address; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_003751d4;

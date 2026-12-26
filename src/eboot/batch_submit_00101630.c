@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101630 end=0x001016f4 symbol=FUN_00101630 lang=c99 */
-/* Hand-written reconstruction from the disassembly (candidate hstgen.py a1/v0 restructured with structs; callee FUN_001018d0 prototyped with short parameters, which fixes the argument load order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; candidate hstgen.py a1/v0 restructured with structs; callee FUN_001018d0 prototyped with short parameters, which fixes the argument load order); exact match verified; names and types await human review. */
 typedef struct Ent {
   int f0, f1, f2, f3;
   short s4, s5, s6, s7, s8;

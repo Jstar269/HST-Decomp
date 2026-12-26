@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00202c44 end=0x00202cdc symbol=FUN_00202c44 lang=c++ */
 /* Clone of src/eboot/items_call_6_001f46b4.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Item {
   char pad[0x58];
   int f58;

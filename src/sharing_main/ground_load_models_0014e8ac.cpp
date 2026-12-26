@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014e8ac end=0x001512c0 symbol=FUN_0014e8ac lang=c++ data=0x00382e8c helpers=__ct__4Mat4Fv@0x00056cac-0x00056cb4,FUN_0014db60@0x0014db60-0x0014db8c */
-/* Hand-written reconstruction: port of ground_load_models_00143104.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ground_load_models_00143104.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the objects of a court (ClassGround.cpp, per the Sharing twin's assert strings). The motion file of the court has
    one node per object: its name says what the object is and which files it has, its matrix where it stands. The nodes are
    loaded in two halves; those for the other number of players are left out. */

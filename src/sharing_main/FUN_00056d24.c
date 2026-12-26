@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056d24 end=0x00056dac symbol=FUN_00056d24 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: typed the first helper as an object receiver and stored the allocated pointer after the guarded initialization; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: typed the first helper as an object receiver and stored the allocated pointer after the guarded initialization; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_00000bcc();

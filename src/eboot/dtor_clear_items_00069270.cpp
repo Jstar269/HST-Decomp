@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00069270 end=0x000693cc symbol=FUN_00069270 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting-destructor shaped teardown: sets the derived vtable, walks the tree at +0x38 deleting every
    sub-object, clears the item states at +0x14, destroys the map at +0x34, unlinks the list at +0x28 and
    finally restores the base vtable and frees the object when flag > 0. */

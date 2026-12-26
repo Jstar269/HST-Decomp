@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c80e0 end=0x000c8178 symbol=FUN_000c80e0 lang=c++ */
 /* Clone of src/sharing_main/lazy_init_members_000cbc80.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by hand: struct with the three member pointers and new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem); m = mem;`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by an AI agent: struct with the three member pointers and new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem); m = mem;`; exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned);
 void *FUN_000d3204(void *);

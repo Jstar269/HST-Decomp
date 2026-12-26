@@ -12,7 +12,7 @@
 **[Progress](docs/PROGRESS.md) · [Guide](docs/GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Nakagawa Recomp](https://github.com/Jstar269/nakagawa-recomp) · [LittleBigPlanet decomp](https://github.com/Jstar269/lbp-psp-decomp)**
 
 <!-- hstprogress:begin readme-badge -->
-[![Code matched: 90.3%, functions matched: 81.2%](docs/progress-badge.svg)](docs/PROGRESS.md)
+[![Code matched: 90.4%, functions matched: 81.3%](docs/progress-badge.svg)](docs/PROGRESS.md)
 [![CodeQL on main](https://github.com/Jstar269/hst-decomp/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Jstar269/hst-decomp/actions/workflows/codeql.yml?query=branch%3Amain)
 [![REUSE status](https://api.reuse.software/badge/github.com/Jstar269/hst-decomp)](https://api.reuse.software/info/github.com/Jstar269/hst-decomp)
 [![License: CC0-1.0 + MIT + GPL-3.0; newlib-derived files keep their own notices](docs/license-badge.svg)](#license)
@@ -22,8 +22,8 @@
 </div>
 
 This project rebuilds the code of *Hot Shots Tennis: Get a Grip* (PSP, UCUS98701), also known as *Everybody's Tennis
-Portable*, as C and C++. A function counts as matched only when the original compiler turns its source into exactly
-the bytes in the game.
+Portable*, as C and C++. Five small functions in each program file are assembly, because the original is. A function
+counts as matched only when the original compiler turns its source into exactly the bytes in the game.
 
 It covers both of the game's program files: the main game (`EBOOT.BIN`) and the Sharing Version
 (`hstp_trans_main.prx`), the trial copy that one PSP sends to another over wireless Game Sharing.
@@ -37,17 +37,19 @@ their owners, are shown only to identify the game, and are not covered by this p
 
 <div align="center"><sub>Hot Shots Tennis: Get a Grip belongs to its publisher. This repository contains no game data: you need your own copy of the game, and nothing here downloads one.</sub></div>
 
+This decompilation was done entirely with AI. AI agents and automated tools wrote the matching source, and each match is checked byte for byte against the original game. The files from the open-source newlib library are the exception: they keep their original authors.
+
 ## Progress at a glance
 
 <!-- hstprogress:begin readme-glance -->
 
 | | Progress | What it counts |
 |---|---|---|
-| **Code matched** (T1) | **90.3%** | 5,206,960 of the 5,763,080 code bytes of the game's two program files (`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source compiles, function by function, to the game's exact bytes. |
-| **Functions matched** (T1) | **81.2%** | 15,935 of the 19,634 functions of the same two files. |
+| **Code matched** (T1) | **90.4%** | 5,209,544 of the 5,763,080 code bytes of the game's two program files (`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose source compiles, function by function, to the game's exact bytes. The source is C or C++, except in 10 functions (1,136 bytes) that are assembly because the original is. |
+| **Functions matched** (T1) | **81.3%** | 15,971 of the 19,634 functions of the same two files. |
 | **Built from source** (T2) | **44.0%** | The share of every byte of the six program files on the disc (code, data and relocation tables) that the whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable with other projects' figures. |
 
-Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-25 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger.
+Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-26 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-12-25.
 
 <!-- hstprogress:end -->
 
@@ -84,14 +86,14 @@ output of the game to web tools such as decomp.me, pastebins or public issues.
 
 <!-- hstprogress:begin readme-progress -->
 
-**15,932 exact sources** (15,935 functions) and 1,274 near misses, measured 2026-12-25 with `python tools/hstcov.py`
+**15,968 exact sources** (15,971 functions) and 1,265 near misses, measured 2026-12-26 with `python tools/hstcov.py`
 and counted in code bytes:
 
 | Module | Matched / functions | Matched / code bytes | Share of bytes |
 |---|---|---|---|
-| `EBOOT.BIN` | 7,943 / 9,804 | 2,570,900 / 2,849,076 | 90.236 % |
-| `hstp_trans_main.prx` (Sharing Version) | 7,992 / 9,830 | 2,636,060 / 2,914,004 | 90.462 % |
-| **Both** | 15,935 / 19,634 | 5,206,960 / 5,763,080 | 90.350 % |
+| `EBOOT.BIN` | 7,961 / 9,804 | 2,572,192 / 2,849,076 | 90.282 % |
+| `hstp_trans_main.prx` (Sharing Version) | 8,010 / 9,830 | 2,637,352 / 2,914,004 | 90.506 % |
+| **Both** | 15,971 / 19,634 | 5,209,544 / 5,763,080 | 90.395 % |
 
 <!-- hstprogress:end -->
 
@@ -103,12 +105,14 @@ charts them.
 ## How the sources are made
 
 Tools produce most of the sources. Where the game contains the same code more than once, a tool reuses a function that
-already matches; other tools translate decompiler output into C. AI agents work on the functions the tools can't
-match, under the maintainer's direction.
+already matches; other tools translate decompiler output into C. AI agents correct those translations and write the
+functions the tools can't match, under the maintainer's direction.
 
 Every source passes the same checks. An automatic checker compiles it with the original compiler and accepts it only
 if it produces exactly the original bytes, and a second gate rejects fake matches, such as machine code pasted in as
-assembly instead of written as C. [What the sources are](docs/GUIDE.md#what-the-sources-are) breaks them down by how
+assembly instead of written as C. Assembly is accepted in five functions only, listed by name and address in the gate:
+`memcpy`, `strlen` and three helpers of the CodeWarrior C++ runtime, which were not plain C in the original either.
+[What the sources are](docs/GUIDE.md#what-the-sources-are) breaks them down by how
 they were made.
 
 ## Legal

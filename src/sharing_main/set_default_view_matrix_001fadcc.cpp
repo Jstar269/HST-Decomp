@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fadcc end=0x001faf20 symbol=FUN_001fadcc lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/set_default_view_matrix_001eca5c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/set_default_view_matrix_001eca5c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* If the global object DAT_003ea8ec exists: load the 4x4 matrix constant DAT_002cc260 into the matrix member
    (+0x30 of the object behind its holder; the base-pointer conversion is null-checked), set the translation row
    to (240.0f, 136.0f), re-set the same x/y through a two-float setter fed with its own values, and set both

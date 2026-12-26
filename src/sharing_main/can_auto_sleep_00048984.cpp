@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00048984 end=0x00048b70 symbol=FUN_00048984 lang=c++ */
 /* Clone of src/eboot/can_auto_sleep_000487f4.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
 /* True when nothing runs that must not be interrupted: no task, news, loader or dialog is busy, the flow is on
    screen 776 and no fade is running. The name can_auto_sleep is a guess. */
 #pragma inline_depth(8)

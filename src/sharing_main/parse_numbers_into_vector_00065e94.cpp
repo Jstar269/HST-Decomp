@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00065e94 end=0x00065f3c symbol=FUN_00065e94 lang=c++ */
 /* Clone of src/eboot/parse_numbers_into_vector_00064fd0.cpp (hstclone.py tag c145607): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the lane om1 near miss wip/parse_numbers_into_vector_00065e94.c); exact match verified; matching idioms: the inline push_back takes an unused by-value empty Tag (its never-written slot plus the grow call's Tag() temp put the cursor at sp+16) and the loop exit is `int done = (r != 0) ^ 1;`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the lane om1 near miss); exact match verified; matching idioms: the inline push_back takes an unused by-value empty Tag (its never-written slot plus the grow call's Tag() temp put the cursor at sp+16) and the loop exit is `int done = (r != 0) ^ 1;`; names and types await human review. */
 /* Splits a text row with FUN_00065f3c and appends each converted field to an int vector. */
 struct Tag {};
 struct Vec;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004b044 end=0x0004b13c symbol=FUN_0004b044 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by hand: reversed the status arms to preserve the retail logger branch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: reversed the status arms to preserve the retail logger branch; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0037607c;

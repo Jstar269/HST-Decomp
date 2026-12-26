@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00188978 end=0x001889f8 symbol=FUN_00188978 lang=c++ */
 /* Clone of src/eboot/walk_pointer_array_0017c284.cpp (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: one-pointer iterator with a user-declared copy constructor and free bool operator!=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: one-pointer iterator with a user-declared copy constructor and free bool operator!=; exact match verified; names and types await human review. */
 struct It {
   int *p;
   It(int *x) : p(x) {}

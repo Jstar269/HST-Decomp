@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d9adc end=0x000d9b54 symbol=FUN_000d9adc lang=c++ */
 /* Clone of src/eboot/tree_lower_bound_000d5dec.cpp (hstclone.py tag u1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: outer null check, hoisted comparator address, natural while loop; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: outer null check, hoisted comparator address, natural while loop; exact match verified; names and types await human review. */
 
 extern "C" int FUN_000d9ab8(void *comp, const void *k1, const void *k2);
 

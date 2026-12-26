@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001532e4 end=0x001533b4 symbol=FUN_001532e4 lang=c++ data=0x002dc73c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc73c-0x002dc74b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc73c-0x002dc74b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Script-command factory: optional trace hook and debug print (0x14d044, variadic stub 0x14fd94), call 0x1ccf40
    on the manager global, then `new` a 4-byte command object (base vtable 0x3083cc = C_0014c8cc, derived vtable
    0x308ac0 whose slot 0 is the deleting destructor 0x1533b4 and slot 1 the init method 0x153410), run its

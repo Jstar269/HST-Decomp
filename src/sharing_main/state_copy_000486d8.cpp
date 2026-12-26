@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000486d8 end=0x0004894c symbol=FUN_000486d8 lang=c++ */
 /* Clone of src/eboot/state_copy_00048548.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane fm11 near miss reworked by lane wf20261026-e01-03: record copy is the implicit memberwise assignment of a non-POD sub-struct with array-member Vec2/Vec4, the control block at 0x3ba388 is one struct, the dropped callee arguments are the tested globals); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane fm11 near miss reworked by lane wf20261026-e01-03: record copy is the implicit memberwise assignment of a non-POD sub-struct with array-member Vec2/Vec4, the control block at 0x3ba388 is one struct, the dropped callee arguments are the tested globals); exact match verified; names and types await human review. */
 struct Vec2 { float v[2]; };
 struct Vec4 { float v[4]; };
 

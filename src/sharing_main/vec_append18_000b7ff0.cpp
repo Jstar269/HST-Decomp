@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b7ff0 end=0x000b8284 symbol=FUN_000b7ff0 lang=c++ */
 /* Clone of src/eboot/vec_append18_000b4d00.cpp (hstclone.py tag c28): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 void FUN_000043b4(void);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b8e10 end=0x001b93f4 symbol=FUN_001b8e10 lang=c++ */
-/* Hand-written reconstruction: port of player_row_draw_001ab7e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_row_draw_001ab7e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills one row of the player list: the five gauge numbers of the character with its outfit, up to four level texts
    and the player's name. An empty or unready slot only hides the row. */
 #include "hst/match_entry_screen.h"

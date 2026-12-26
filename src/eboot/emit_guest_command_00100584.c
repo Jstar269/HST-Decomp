@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00100584 end=0x00100614 symbol=FUN_00100584 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: preserved the narrowed flag and typed row indexing; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: preserved the narrowed flag and typed row indexing; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Display-list command words: opcode in the top byte, y << 10 | x in the rest. */

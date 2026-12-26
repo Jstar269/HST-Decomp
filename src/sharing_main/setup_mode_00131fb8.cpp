@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131fb8 end=0x00132274 symbol=FUN_00131fb8 lang=c++ */
 /* Clone of src/eboot/setup_mode_00126d48.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Info {
     char pad0[0x24];
     unsigned char f24, f25, f26, f27, f28, f29, f2a, f2b;

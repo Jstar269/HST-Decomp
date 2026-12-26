@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001db0d0 end=0x001db6a8 symbol=FUN_001db0d0 lang=c++ helpers=FUN_001d0468__Fe@0x001d0468-0x001d0494 */
-/* Hand-written reconstruction: port of appeal_decide_001cc99c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of appeal_decide_001cc99c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Decides whether a lobby character makes an appeal to the player: every so many talks, for ordinary characters with
    room to stand in, by chance. Then draws the character the appeal is about from a table weighted by how often each
    one was met and by its level. */

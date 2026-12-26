@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ba23c end=0x000ba2a8 symbol=FUN_000ba23c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: modeled the 64-byte matrix temporary and copied its fourth row field by field; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: modeled the 64-byte matrix temporary and copied its fourth row field by field; readability pass; exact match verified; names and types await human review. */
 #include "hst/player_slot.h"
 
 extern PlayerTable *DAT_003386b0;

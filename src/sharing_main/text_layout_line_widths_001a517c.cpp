@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a517c end=0x001a54ac symbol=FUN_001a517c lang=c++ */
-/* Hand-written reconstruction: port of text_layout_line_widths_001987fc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of text_layout_line_widths_001987fc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/text_draw.h"
 #include "hst/glyph_style.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e9418 end=0x000e9504 symbol=FUN_000e9418 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #define ELEM_SUB_SIZE 0x2c0 /* an element is 0x30 bytes of header and this sub-object: 752 bytes */
 
 extern void FUN_00000a00();

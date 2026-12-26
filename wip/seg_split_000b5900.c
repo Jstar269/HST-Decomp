@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b5900 end=0x000b5d60 symbol=FUN_000b5900 lang=c99 */
-/* Hand-written: 8 parameters (a0-a3 + t0-t3), two 80-byte stack blocks (0x50 <- param_1, 0xa0 <- param_2),
+/* Written by an AI agent: 8 parameters (a0-a3 + t0-t3), two 80-byte stack blocks (0x50 <- param_1, 0xa0 <- param_2),
    the pair compare at word 14 of each block, and the four-way recursive splitter. Layout taken from the
    disassembly (addiu a2,sp,80 / addiu a3,sp,160), not from Ghidra's overlapping local names. */
 

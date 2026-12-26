@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ed710 end=0x000ed818 symbol=FUN_000ed710 lang=c++ */
 /* Clone of src/eboot/vec_append_fast_000e863c.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn4), restructured by hand; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto, and the greater<> functor temporary gives the 48-byte frame (as in vec_fill16_000d565c.cpp / vec_append_fast_000d8c98.cpp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn4), restructured by an AI agent; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto, and the greater<> functor temporary gives the 48-byte frame (as in vec_fill16_000d565c.cpp / vec_append_fast_000d8c98.cpp); names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 extern "C" void FUN_0005c658(void *dst, void *src);
 struct Elem {

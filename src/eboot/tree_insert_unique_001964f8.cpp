@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001964f8 end=0x001965b0 symbol=FUN_001964f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree insert_unique for C-string keys (value {key, data}): find the insert position
    (tree_find_insert_pos_0019660c), insert through tree_insert_node_0019695c unless j's key equals the
    new key (strcmp 0x14934), and return pair<iterator, bool>. The bool values come from writable byte

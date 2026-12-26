@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005e454 end=0x0005e634 symbol=FUN_0005e454 lang=c++ */
 /* Clone of src/eboot/manager_ctor_0005d638.cpp (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline push helper takes an unused by-value Tag (MSL-style) that reserves the extra frame slot. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline push helper takes an unused by-value Tag (MSL-style) that reserves the extra frame slot. */
 struct Pair {
   float *data;
   unsigned size;

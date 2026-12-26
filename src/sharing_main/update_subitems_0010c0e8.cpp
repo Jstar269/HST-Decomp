@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010c0e8 end=0x0010c190 symbol=FUN_0010c0e8 lang=c++ */
 /* Clone of src/eboot/update_subitems_00106718.cpp (hstclone.py tag s10172123g4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: structured SubItem and Obj types, early return on non-zero param_2, #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: structured SubItem and Obj types, early return on non-zero param_2, #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 

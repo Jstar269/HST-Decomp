@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002424e0 end=0x00242658 symbol=FUN_002424e0 lang=c++ */
 /* Clone of src/eboot/slot_refresh_002323e0.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the i == count-1 test goes through an int-returning inline helper (int->bool conversion gives retail's extra sltu); a direct bool comparison folds it. */
 /* Per-slot state refresh over ten slots: four int[10] tables at +0x200/+0x228/+0x250/+0x278; the slot
    flag bytes live in the game record at DAT_003ea8e8 + 0x3500 + 0x8d00 (same bytes the predicates

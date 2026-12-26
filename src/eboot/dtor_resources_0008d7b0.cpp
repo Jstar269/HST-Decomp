@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d7b0 end=0x0008d8b8 symbol=FUN_0008d7b0 lang=c++ */
 /* Clone of src/sharing_main/dtor_resources_0008ef48.cpp (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by hand: inlined array dtor double null check and member cleanup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent: inlined array dtor double null check and member cleanup; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

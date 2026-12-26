@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002508b4 end=0x00250cb0 symbol=FUN_002508b4 lang=c99 */
-/* Hand-written reconstruction from the pseudocode; measured draft, see the trailing note. */
+/* Reconstruction by an AI agent from the pseudocode; measured draft, see the trailing note. */
 #include "hst/types.h"
 
 extern char DAT_002fbef9;

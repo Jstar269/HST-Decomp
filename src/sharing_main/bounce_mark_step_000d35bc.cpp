@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d35bc end=0x000d3f60 symbol=FUN_000d35bc lang=c++ */
-/* Hand-written reconstruction: port of bounce_mark_step_000cf9c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bounce_mark_step_000cf9c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ball's hit mark: places the mark a little in front of the ball (toward the camera), starts the
    effect that belongs to the hit, sends the ground quads and advances the extra effect. */
 #define MARK_VEC_ADD FUN_00022440

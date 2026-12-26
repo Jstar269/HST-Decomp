@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005fd08 end=0x0005fde8 symbol=FUN_0005fd08 lang=c++ */
-/* Hand-written reconstruction: port of slots_release_all_0005ef18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slots_release_all_0005ef18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Item;

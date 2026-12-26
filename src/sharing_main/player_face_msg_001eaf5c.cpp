@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001eaf5c end=0x001eb244 symbol=FUN_001eaf5c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Matrix { float m[16]; } __attribute__((aligned(16)));
 struct Snapshot { Vec4 a, b, c; float t0, t1; int i0, i1, id; Matrix mat; };

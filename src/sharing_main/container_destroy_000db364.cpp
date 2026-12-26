@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000db364 end=0x000db490 symbol=FUN_000db364 lang=c++ */
 /* Clone of src/eboot/container_destroy_000d7674.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Alloc {};
 struct Vec3 {

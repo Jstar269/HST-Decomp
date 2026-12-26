@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ea468 end=0x001ea5d4 symbol=FUN_001ea468 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed structs, branch order swapped (flag set first), the first sub-object's float read before the flag test, loops over the 8 sub-objects; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed structs, branch order swapped (flag set first), the first sub-object's float read before the flag test, loops over the 8 sub-objects; readability pass; exact match verified; names and types await human review. */
 #include "hst/two_quad_screen.h"
 
 extern float DAT_002ed274;

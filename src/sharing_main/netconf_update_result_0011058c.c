@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011058c end=0x00110660 symbol=FUN_0011058c lang=c99 helpers=FUN_00110268@0x00110268-0x00110294 */
 /* Clone of src/eboot/netconf_update_result_0010a7cc.c (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, with the same-file logger placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with the same-file logger placed by helpers=; exact match verified; names and types await human review. */
 #include "hst/utility_dialog_objs.h"
 
 extern char DAT_0037fcf0;

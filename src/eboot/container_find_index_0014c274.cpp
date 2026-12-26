@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c274 end=0x0014c344 symbol=FUN_0014c274 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct input_iterator_tag {};
 struct forward_iterator_tag : input_iterator_tag {};

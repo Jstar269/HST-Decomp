@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006c298 end=0x0006c480 symbol=FUN_0006c298 lang=c++ */
 /* Clone of src/eboot/particle_lower_bound_0006acb0.cpp (hstclone.py tag a1224h): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Particle { unsigned key; char pad[164]; unsigned char order; };
 struct Node { Node *prev, *next; char gap[8]; Particle value; };
 struct ListIt {

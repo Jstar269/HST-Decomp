@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011931c end=0x001193bc symbol=FUN_0011931c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: loop index declared before the member pointer (s-register order); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: loop index declared before the member pointer (s-register order); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/banner_screen.h"
 

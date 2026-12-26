@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00211c10 end=0x00211ee8 symbol=FUN_00211c10 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/draw_poly_overlay_002033a8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/draw_poly_overlay_002033a8.cpp); exact match verified; names and types await human review. */
 /* Draw the filled outline of a map shape as a fan of triangles around its centre, when any part of it is on screen. */
 union Color {
     struct { unsigned char r, g, b, a; } c;

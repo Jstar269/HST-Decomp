@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a5680 end=0x002a57ec symbol=FUN_002a5680 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: readability pass, switch structure for mode dispatch, loop predicate variable, matching idiom (loop counter declared as parameter to steer s-register allocation); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: readability pass, switch structure for mode dispatch, loop predicate variable, matching idiom (loop counter declared as parameter to steer s-register allocation); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { CHOICE_COUNT = 4 };

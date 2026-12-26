@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00277794 end=0x002778c8 symbol=FUN_00277794 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* When the model's animation has ended (IsEnd: the same track scan as the particle emitter 0x6a894) and the repeat
    count at +0x1f8 is positive, decrement it, rewind the model (frame 0 on every track, time 0) and step it once,
    then do the same for the optional second model at +0x74. Names provisional. */

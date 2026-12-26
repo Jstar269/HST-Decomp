@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00062054 end=0x00062160 symbol=FUN_00062054 lang=c++ */
 /* Clone of src/eboot/quad_chain_copy_000611d0.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 struct Q { float x, y, z, w; };
 struct Self {
   char pad00[48];

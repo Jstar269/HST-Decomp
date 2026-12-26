@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a9f74 end=0x001aa1cc symbol=FUN_001a9f74 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
 struct Widget {
     char pad[0x24];
     int cur;

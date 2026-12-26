@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027dfac end=0x0027e0e8 symbol=FUN_0027dfac lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn6; template src/eboot/vec3_reserve_copy_00115f68.cpp): 104-byte element = char[100] + 4-uchar sub-struct with a user default ctor (implicit memberwise copy: 2-per-pass lb/sb loop, then the sub-struct loaded whole), reserve callee 0x27e4c0, trailing unused empty `False` parameter gives the 48-byte frame; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn6; template src/eboot/vec3_reserve_copy_00115f68.cpp): 104-byte element = char[100] + 4-uchar sub-struct with a user default ctor (implicit memberwise copy: 2-per-pass lb/sb loop, then the sub-struct loaded whole), reserve callee 0x27e4c0, trailing unused empty `False` parameter gives the 48-byte frame; exact match verified; names and types await human review. */
 struct Tag { char c; };
 struct False {};
 inline void *operator new(unsigned, void *p) { return p; }

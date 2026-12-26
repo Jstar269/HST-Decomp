@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d7ca0 end=0x000d7d60 symbol=FUN_000d7ca0 lang=c++ */
 /* Clone of src/eboot/vec_destroy_at_end_000d68ac.cpp (hstclone.py tag c36): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Vector of 24-byte elements {short-string-optimised string, vector of words}: destroy the last n elements
    (size -= n first, then walk back from the old end). Each element's implicit destructor keeps its own

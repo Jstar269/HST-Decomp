@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00247494 end=0x002475a8 symbol=FUN_00247494 lang=c++ */
 /* Clone of src/eboot/vec_reserve_copy_00237330.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: 28-byte element with a user copy ctor copied by placement new, reserve callee 0x238608); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: 28-byte element with a user copy ctor copied by placement new, reserve callee 0x238608); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Elem {

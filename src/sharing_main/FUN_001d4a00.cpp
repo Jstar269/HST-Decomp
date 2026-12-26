@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4a00 end=0x001d4be0 symbol=FUN_001d4a00 lang=c++ */
-/* Hand-written reconstruction: port of FUN_001c6608.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_001c6608.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Display {
     virtual void v0();

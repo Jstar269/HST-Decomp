@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100a38 end=0x00100bb4 symbol=FUN_00100a38 lang=c++ data=0x0037f08c */
 /* Clone of src/eboot/map_emoji_mode_000fb2d0.cpp (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037f08c-0x0037f098) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Maps the mode of the object at +0x38 to a rank (0..14) and, when the owner at +0x48 is idle,
    reports the rank: the rank is raised by 15 when the length of the vector at the third argument
    times 3.6 reaches the threshold in DAT_0037f080, and the vector at +0x10 of the second argument

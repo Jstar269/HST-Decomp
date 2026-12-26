@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f373c end=0x001f3b70 symbol=FUN_001f373c lang=c++ */
-/* Hand-written reconstruction: port of rank_page_show_001e5524.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of rank_page_show_001e5524.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/result_layout.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00263f8c end=0x00264470 symbol=FUN_00263f8c lang=c++ rodata=0x002ca86c */
 /* Clone of src/sharing_main/state_enter_00274e08.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* State-change handler (Ghidra pseudocode ram-0x00263f8c.c and the EXACT EBOOT sibling src/eboot/status_update_00263d20.cpp
    as guides): the state switch is a 10-entry jump table, the previous-state switch lists its labels 4, 5, 3/default so
    MWCC tests 3, 5, 4; the list member is re-read through the typed Self in each arm (an int-based

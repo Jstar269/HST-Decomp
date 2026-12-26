@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00057fa0 end=0x00057ff4 symbol=FUN_00057fa0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed the two members, nested the duplicated null test around delete[] (matching idiom: if (p) { if (p) delete[] p; p = 0; }); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed the two members, nested the duplicated null test around delete[] (matching idiom: if (p) { if (p) delete[] p; p = 0; }); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_000009e4();

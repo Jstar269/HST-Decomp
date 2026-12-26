@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00052860 end=0x00052c14 symbol=FUN_00052860 lang=c++ */
 /* Clone of src/eboot/submit_colored_triangle_00051da0.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V { float x, y, z, w; };
 struct Self { char pad00[40]; void *f40; };
 extern "C" void *FUN_00037cec(void *, const V *, const V *, const V *, const V *, const V *, const V *, const V *, const V *, const V *);

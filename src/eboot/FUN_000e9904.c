@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e9904 end=0x000e9980 symbol=FUN_000e9904 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128b) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128b) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/elem_owner.h"
 
 #define ELEM_SIZE 0x50

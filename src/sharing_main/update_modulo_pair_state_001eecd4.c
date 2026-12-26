@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001eecd4 end=0x001eedc4 symbol=FUN_001eecd4 lang=c99 */
 /* Clone of src/eboot/update_modulo_pair_state_001e0ab0.c (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_001eecd4.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 struct Arr6 {
     int v[6];
 };

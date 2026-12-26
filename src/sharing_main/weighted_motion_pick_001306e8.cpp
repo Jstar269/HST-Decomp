@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001306e8 end=0x00130958 symbol=FUN_001306e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 enum { MOTION_COUNT = 224, MAX_PICKS = 32, ANY_SCENE = 16 };
 struct Motion {
     char pad00[0x34];

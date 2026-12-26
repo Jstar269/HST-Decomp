@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00279b34 end=0x00279b50 symbol=FUN_00279b34 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct ModeMenu_00279b34 {

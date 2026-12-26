@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029b05c end=0x0029b148 symbol=FUN_0029b05c lang=c++ rodata=0x002cb524 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/net_xfer.h"
 
 extern "C" void *DAT_003415ac;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027cb40 end=0x0027cc28 symbol=FUN_0027cb40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the doubled null test on the node pointer is retail's (Ghidra renders it the same way);
    both kind fields are read before the inner test, and their || chain alternates first/second field. */
 #include "hst/blend_obj.h"

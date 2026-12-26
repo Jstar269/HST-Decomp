@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00225c2c end=0x00225d64 symbol=FUN_00225c2c lang=c++ */
 /* Clone of src/eboot/draw_ring_mesh_00216c28.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws a 16-segment textured 2D ring mesh connecting outer and inner vertex loops. */
 
 struct Point {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c02d8 end=0x000c0484 symbol=FUN_000c02d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 enum { MAX_PEERS = 16 };
 enum { STATE_CONNECT = 4, STATE_CREATE = 8, STATE_CLOSED = 10, STATE_WAIT = 11 };
 struct Address {

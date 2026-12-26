@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005691c end=0x00056b98 symbol=FUN_0005691c lang=c++ */
-/* Hand-written reconstruction: port of motion_eval_nodes_00057530.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of motion_eval_nodes_00057530.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Write the node matrices of a motion at a frame: from the baked frames when there are any, else by evaluating the
    motion, blended with a second one if given. A mirrored motion then has its x axis flipped. */
 struct Vec4 {

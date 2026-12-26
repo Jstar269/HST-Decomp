@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001177b4 end=0x001188c4 symbol=FUN_001177b4 lang=c++ data=0x0038001c helpers=FUN_000e415c@0x000e415c-0x000e4290 */
-/* Hand-written reconstruction: port of number_one_place_layout_0010f9d8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000e415c in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
+/* Reconstruction by an AI agent: port of number_one_place_layout_0010f9d8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000e415c in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
 /* Shows a number with one decimal place on a number pane, or a row of dashes for a negative one: picks the picture of each digit, then lays the drawn ones out in a row with the asked alignment. */
 #define HST_SPRITE_ASSERT
 #include "hst/number_pane.h"

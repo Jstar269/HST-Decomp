@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dea20 end=0x000def0c symbol=FUN_000dea20 lang=c++ */
 /* Clone of src/sharing_main/match_point_000e2c0c.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rule.cpp (struct layout as in src/eboot/rule_on_event_000dbc90.cpp): match-point test for a team (-1 = either);
    FUN_000de51c is the set-point test of the same shape, FUN_000def0c the tie-break test. */
 struct Player { char pad0[0x144]; int side; };

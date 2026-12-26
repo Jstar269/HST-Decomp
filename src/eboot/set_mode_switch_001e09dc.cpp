@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e09dc end=0x001e0ab0 symbol=FUN_001e09dc lang=c++ */
 /* Clone of src/sharing_main/set_mode_switch_001eec00.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the mode, then for mode 0 / 1 resets the screen (FUN_001e2694), calls virtual slot 1 of the page object
    at +0x40 / +0x3c and runs the matching setup helpers; any other mode only calls FUN_00103628(fd4, 1). A switch
    with labels 0, 1 written in that order gives retail's `beq 1; beqz` tests. Names provisional. */

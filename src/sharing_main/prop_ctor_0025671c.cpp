@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025671c end=0x002573cc symbol=__ct__10C_002573ccFi lang=c++ */
-/* Hand-written reconstruction: port of prop_ctor_00246514.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prop_ctor_00246514.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a thing beside a court that breaks when a ball hits it (basket, surfboard, snowman ...): takes its whole and its
    broken model and its collision model from the lists that all of them share, loads what is missing, looks up the bones of
    its effects, and loads the one extra figure that some of the courts have. */

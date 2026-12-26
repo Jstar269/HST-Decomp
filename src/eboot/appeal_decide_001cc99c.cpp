@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cc99c end=0x001ccf40 symbol=FUN_001cc99c lang=c++ helpers=FUN_001c5018__Fe@0x001c5018-0x001c5044 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Decides whether a lobby character makes an appeal to the player: every so many talks, for ordinary characters with
    room to stand in, by chance. Then draws the character the appeal is about from a table weighted by how often each
    one was met and by its level. */

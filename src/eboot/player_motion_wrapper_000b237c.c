@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b237c end=0x000b270c symbol=FUN_000b237c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum {
     MOTION_NONE = 0x7fff,   /* motion id meaning "leave this slot alone" */
     MOTION_ROW_COUNT = 0x115 /* rows of the motion table */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016bb98 end=0x0016bc30 symbol=FUN_0016bb98 lang=c99 data=0x002e04c8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e04c8-0x002e04cc) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e04c8-0x002e04cc) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 
 #define ROW_TABLE_NPC 1   /* index of the table used for names that start with "Npc" */
 #define ROW_TABLE_BASE 0

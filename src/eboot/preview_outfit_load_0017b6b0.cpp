@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017b6b0 end=0x0017bc60 symbol=FUN_0017b6b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the outfit of the preview character in `slot`: takes over a preloaded model when one is ready, loads the six
    part archives that changed, the body type, the face motions and the face pictures. Sets *done when nothing
    cancelled the load. */

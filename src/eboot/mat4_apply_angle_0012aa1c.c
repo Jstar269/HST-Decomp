@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012aa1c end=0x0012aa6c symbol=FUN_0012aa1c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct { float m[16]; } Mat4;
 typedef struct {
     unsigned char pad0[0x1b0];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222a00 end=0x00222b40 symbol=FUN_00222a00 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed deleting virtual calls and retained the duplicated global-pointer check with its zero-store arm; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed deleting virtual calls and retained the duplicated global-pointer check with its zero-store arm; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/prize_display.h"
 

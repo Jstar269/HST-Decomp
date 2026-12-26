@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025e500 end=0x0025e568 symbol=FUN_0025e500 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: modeled the resource pointer at +0x20 as a direct field store; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: modeled the resource pointer at +0x20 as a direct field store; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/spawn_owner.h"
 

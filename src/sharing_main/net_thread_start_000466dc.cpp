@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000466dc end=0x000468f4 symbol=FUN_000466dc lang=c++ */
-/* Hand-written reconstruction: port of net_thread_start_000465dc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of net_thread_start_000465dc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #define KERR_NO_MEMORY ((int)0x80020190)
 #define KERR_ILLEGAL_ATTR ((int)0x80020191)
 #define KERR_ILLEGAL_STACK_SIZE ((int)0x80020194)

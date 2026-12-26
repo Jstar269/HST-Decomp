@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005931c end=0x000593a4 symbol=FUN_0005931c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies 16 floats (a 4x4 matrix) element by element (interleaved lwc1/swc1) and returns the destination. */
 struct Mat16 {
   float m[16];

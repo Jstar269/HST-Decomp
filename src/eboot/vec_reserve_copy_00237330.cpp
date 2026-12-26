@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00237330 end=0x00237444 symbol=FUN_00237330 lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: 28-byte element with a user copy ctor copied by placement new, reserve callee 0x238608); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: 28-byte element with a user copy ctor copied by placement new, reserve callee 0x238608); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Elem {

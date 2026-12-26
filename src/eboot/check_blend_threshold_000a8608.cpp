@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a8608 end=0x000a8810 symbol=FUN_000a8608 lang=c++ */
 /* Clone of src/sharing_main/check_blend_threshold_000aaffc.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v1) corrected by hand: const-ref Min helper, float locals, and explicit if/return 1/0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v1) corrected by an AI agent: const-ref Min helper, float locals, and explicit if/return 1/0; exact match verified; names and types await human review. */
 extern "C" {
 extern float DAT_002d46ac;
 extern char DAT_00341120[];

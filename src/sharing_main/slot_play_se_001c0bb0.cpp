@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c0bb0 end=0x001c0ce8 symbol=FUN_001c0bb0 lang=c++ */
-/* Clone of src/eboot/slot_play_se_001b2af0.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Clone of src/eboot/slot_play_se_001b2af0.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 struct SlotHolder_001c0bb0 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f6400 end=0x000f64d8 symbol=FUN_000f6400 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Matching idiom: each container is cleared by an inline `int n = size; shrink(n, Alloc());` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) after its fields were zeroed, as in 0xd3204. */
 struct Alloc {};
 struct Buf4 {

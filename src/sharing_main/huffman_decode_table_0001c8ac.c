@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c8ac end=0x0001c984 symbol=FUN_0001c8ac lang=c99 */
-/* Hand-written reconstruction: clone of the source of huffman_decode_table_0001cc60.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of huffman_decode_table_0001cc60.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag d1) from the lane-ag5 near miss; minimised to two edits: (int) on the stride added to the table pointer and the loop bound spelled rev <= 1023. Exact match verified; names and types await human review. */
 
 struct Entry {

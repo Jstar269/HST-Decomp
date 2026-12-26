@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001dc34 end=0x0001de88 symbol=FUN_0001dc34 lang=c++ */
 /* Clone of src/eboot/reset_selected_channels_0001dfe8.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct ChannelBits { signed char a:2, b:2, c:2, d:2; };
 struct S {
     char pad[128];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025af3c end=0x0025b460 symbol=FUN_0025af3c lang=c++ */
-/* Hand-written reconstruction: port of actor_cull_0024ad34.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of actor_cull_0024ad34.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Vec4 {

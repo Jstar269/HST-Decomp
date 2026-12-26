@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d0364 end=0x000d0580 symbol=FUN_000d0364 lang=c++ */
 /* Clone of src/sharing_main/countdown_check_ready_000d3f60.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (the countdown part follows src/sharing_main/countdown_reset_000ce050.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the countdown part follows src/sharing_main/countdown_reset_000ce050.cpp); exact match verified; names and types await human review. */
 /* Countdown at +0x1b0 as in 0xce050; with the counter at zero and an active slot, a second inlined search over slots [lo, hi] (pointer at +0xf4 -> float at +8 against the float at +0x104) decides between the finish path (0x59ca4, 0x5ff00, return 1) and the retry path (0x5fec8, 0x59e58). The loop bound is read through the trivial getter Last() as in 0xce050. Names provisional. */
 struct Obj;
 extern "C" void FUN_0005f030(Obj *o, int a, float f);

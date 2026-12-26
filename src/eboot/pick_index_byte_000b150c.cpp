@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b150c end=0x000b1610 symbol=FUN_000b150c lang=c++ rodata=0x002bffa0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reads the object returned by FUN_000b3c68 and returns one of the signed bytes at +0x21c..+0x22b,
    selected by the third parameter `kind` (the switch with the jump table at 0x2bffa0) and the second parameter `sub`
    (the nested switch inside the cases 0, 1, 8 and 9). The cases 8, 9 and 10 fall through into each

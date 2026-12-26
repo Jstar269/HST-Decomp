@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b7890 end=0x000b793c symbol=FUN_000b7890 lang=c++ */
-/* Hand-written reconstruction from the disassembly; STL std::rotate for forward iterator with 80-byte Record; 4 differing words out of 43; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; STL std::rotate for forward iterator with 80-byte Record; 4 differing words out of 43; names and types await human review. */
 
 struct Rec {
     char data[80];

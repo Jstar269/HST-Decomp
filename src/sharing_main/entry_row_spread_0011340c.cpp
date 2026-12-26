@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011340c end=0x00113800 symbol=FUN_0011340c lang=c++ */
 /* Clone of src/eboot/entry_row_spread_0010cf4c.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Fill a row with count copies of a picture part: the pictures are spread evenly, overlapping when the row is too
    narrow for them. */
 struct DrawEntry {            /* 20 bytes, see FUN_00106f68.c */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00205218 end=0x00205bb0 symbol=FUN_00205218 lang=c++ rodata=0x002d956c */
-/* Hand-written reconstruction: port of prize_list_init_001f6bec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_list_init_001f6bec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/save_record.h"
 
 /* One prize shown after the match. */

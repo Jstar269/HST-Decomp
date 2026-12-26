@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cf9c0 end=0x000d0364 symbol=FUN_000cf9c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ball's hit mark: places the mark a little in front of the ball (toward the camera), starts the
    effect that belongs to the hit, sends the ground quads and advances the extra effect. */
 #define MARK_VEC_ADD FUN_00022418

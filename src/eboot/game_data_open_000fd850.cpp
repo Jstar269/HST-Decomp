@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fd850 end=0x000fe430 symbol=FUN_000fd850 lang=c++ rodata=0x002c0de0 data=0x002d86e0 helpers=FUN_000fcc4c@0x000fcc4c-0x000fcc78 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* GameData::Open: finds a file in the index, reads it into the buffer, decodes it and tests its checksum. After an error the
    game data is closed and opened again; when that does not help a message is shown. */
 #include "hst/game_data.h"

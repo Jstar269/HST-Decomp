@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002584d0 end=0x00258608 symbol=FUN_002584d0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured Obj/Vec4 types, matrix transform branch order, scalar load order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured Obj/Vec4 types, matrix transform branch order, scalar load order; readability pass; exact match verified; names and types await human review. */
 
 struct Vec4 {
   float x;

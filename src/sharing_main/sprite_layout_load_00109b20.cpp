@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00109b20 end=0x0010c004 symbol=FUN_00109b20 lang=c++ data=0x0037f9f8 helpers=FUN_0010532c@0x0010532c-0x00105358 */
-/* Hand-written reconstruction: port of sprite_layout_load_001041f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sprite_layout_load_001041f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* SpriteNodeList::LoadLayout: reads a layout table (first the texture list, then the sprite nodes with one part per row), builds the widgets that the type column asks for and hangs every node under a common root node. */
 #pragma inline_depth(8)
 #define MAX_PARTS 512

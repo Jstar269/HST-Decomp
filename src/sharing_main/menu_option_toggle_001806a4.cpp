@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001806a4 end=0x001808f4 symbol=FUN_001806a4 lang=c++ */
 /* Twin of src/eboot/menu_option_toggle_00174260.cpp with the Sharing module's addresses (lane p3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, from an earlier draft of lane fm8 (decompiler-style pseudocode), rewritten against the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, from an earlier draft of lane fm8 (decompiler-style pseudocode), rewritten against the disassembly; exact match verified; names and types await human review. */
 
 #define ITEM_COUNT 15
 #define OPTION_SOUND 3                       /* played when an option is switched */

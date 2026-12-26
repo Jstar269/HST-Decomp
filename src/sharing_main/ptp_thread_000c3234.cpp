@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c3234 end=0x000c394c symbol=FUN_000c3234 lang=c++ data=0x0037bf14 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Ad hoc PTP connection thread: listens/accepts (server) or opens/connects (client), then moves data between
    the socket and two ring buffers until the quit flag is set, and finally frees its context. Strings and the
    socket id global are this file's .data block (data=); identical to the EBOOT function at 0x000bfb94

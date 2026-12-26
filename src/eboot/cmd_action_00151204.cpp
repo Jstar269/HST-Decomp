@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151204 end=0x00151480 symbol=FUN_00151204 lang=c++ */
-/* Hand-written reconstruction: port of cmd_action_00153b98.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cmd_action_00153b98.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct LobbyActionCmd {

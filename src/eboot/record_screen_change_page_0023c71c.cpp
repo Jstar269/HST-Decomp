@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023c71c end=0x0023d684 symbol=FUN_0023c71c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the page of the player record screen that is selected now: the overview (level gauge, titles, three collection rates), the
    table of the statistics, the bar graph of the shots, and the list of the medals with its two counters; then marks the selected
    tab and prints its help text. */

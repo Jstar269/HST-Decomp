@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023b520 end=0x0023b684 symbol=FUN_0023b520 lang=c++ */
-/* Hand-written reconstruction: port of apply_values_0022bc14.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of apply_values_0022bc14.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 extern const char DAT_0039af44[];

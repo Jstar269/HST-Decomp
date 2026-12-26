@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000464e4 end=0x0004652c symbol=FUN_000464e4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the string size is a 7-bit bitfield view of the first byte (lbu; sll; srl), the sixth argument is a derived empty tag temporary (fwd_tag(), passed as lb from a never-written slot; same family as 0x460fc); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the string size is a 7-bit bitfield view of the first byte (lbu; sll; srl), the sixth argument is a derived empty tag temporary (fwd_tag(), passed as lb from a never-written slot; same family as 0x460fc); exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct ShortRep {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001142b0 end=0x00114f38 symbol=FUN_001142b0 rodata=0x002c11c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Opens the dialogue window with a text: sizes the frame round the text, then shows the cursor, the button help and the progress bar the kind of window needs. */
 #pragma inline_depth(8)
 

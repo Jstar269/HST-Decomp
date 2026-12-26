@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027c8d0 end=0x0027c908 symbol=FUN_0027c8d0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Index lookup with a negative-result escape: the signed int at +0x78 is returned as-is when it is
    not negative, otherwise it indexes a table of 64-int rows (the row index is the int at +0x54) at

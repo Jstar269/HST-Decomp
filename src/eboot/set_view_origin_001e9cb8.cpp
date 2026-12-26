@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e9cb8 end=0x001e9e80 symbol=FUN_001e9cb8 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Computes target view origin from offsets and device state flag, initializes 4x4 transform matrix at DAT_003415ac and updates view scale; exact match verified. */
 
 struct V4 {

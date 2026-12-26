@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fec00 end=0x001fecb4 symbol=FUN_001fec00 lang=c99 */
 /* Clone of src/sharing_main/table_string_0020d3d0.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* String for n rounded down to a multiple of ten from the table of resource 0x12 (FUN_0018c9f4): one of three
    distinct empty strings when the resource is not loaded (f4 == 0), its header value at +8 is below 26, or the
    index is out of range. Retail has three separate "" objects in reverse use order (MWCC pools identical

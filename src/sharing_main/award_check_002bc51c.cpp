@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bc51c end=0x002bcf08 symbol=FUN_002bc51c lang=c++ rodata=0x002dc720 */
-/* Hand-written reconstruction: port of award_check_002acd60.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of award_check_002acd60.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { COURT_COUNT = 15, FULL = 100, PLAY_TIME = 10800000 };
 
 /* Result on one court (56 bytes). */

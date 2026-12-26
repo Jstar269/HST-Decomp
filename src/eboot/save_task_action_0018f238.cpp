@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018f238 end=0x0018ff74 symbol=FUN_0018f238 lang=c++ rodata=0x002c2628 helpers=FUN_0018cd90@0x0018cd90-0x0018cdbc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* SaveTaskBody::Action (named by its messages): per-frame step of the save task. Every state waits for the save utility
    or for the message window and then chooses the next state from the result and from the running request. */
 #define TaskSetState FUN_0018cdbc

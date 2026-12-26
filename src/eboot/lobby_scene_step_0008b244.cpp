@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008b244 end=0x0008b6b4 symbol=FUN_0008b244 lang=c++ rodata=0x002be8e4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ad-hoc lobby scene: follows the state of the network object, starts matching as host or guest and
    sends the invitation or the answer that the pad selects; shuts the network down when its close timer ends. */
 #include "hst/adhoc_address.h"

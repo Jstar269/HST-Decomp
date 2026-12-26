@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005b670 end=0x0005b9d0 symbol=FUN_0005b670 lang=c99 */
 /* Clone of src/sharing_main/init_camera_viewport_0005c2f8.c (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from disassembly and pseudocode; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from disassembly and pseudocode; exact match verified; names and types await human review. */
 
 extern float FUN_0000c000(float f);
 extern void FUN_0005bbd4(void *self, float f0, float f1, float f2, float f3, float f4, float f5);

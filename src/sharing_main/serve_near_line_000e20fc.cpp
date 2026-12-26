@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e20fc end=0x000e22ec symbol=FUN_000e20fc lang=c++ */
-/* Hand-written reconstruction: port of serve_near_line_000ddf10.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of serve_near_line_000ddf10.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One local holds the ball radius and then the two coordinates; the results of the product are passed on field by field. */
 
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ba7c4 end=0x000bab60 symbol=FUN_000ba7c4 lang=c++ */
-/* Hand-written reconstruction: port of merge_backward_000b74d4.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the unused iterator tag passed by value to RestoreBack2 (tag dispatch as in the library; names and types await human review. */
+/* Reconstruction by an AI agent: port of merge_backward_000b74d4.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the unused iterator tag passed by value to RestoreBack2 (tag dispatch as in the library; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges a range of 80-byte records with a buffered range in front of the gap, back to front; returns the start of the output. */
 #include "hst/draw_sort.h"

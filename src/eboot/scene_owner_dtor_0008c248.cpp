@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008c248 end=0x0008c434 symbol=FUN_0008c248 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_0008c248.c); exact match verified; matching idiom: the null test of each inlined member destructor is written four times (nested inlined destructor layers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_0008c248.c); exact match verified; matching idiom: the null test of each inlined member destructor is written four times (nested inlined destructor layers); names and types await human review. */
 extern "C" {
 extern char DAT_003070bc;
 extern int DAT_00310fc4;

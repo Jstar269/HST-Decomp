@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015b6a4 end=0x0015b958 symbol=FUN_0015b6a4 lang=c++ rodata=0x2c1cf8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: `if (flag != 0) { else-call } else { switch }` puts the else call first like retail, member-array delete loop indexed as self->slot[i] (self-based walker with displacement), delete on a virtual-destructor pointee for the null-check chain, rodata=0x2c1cf8 is the 12-entry jump table; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `if (flag != 0) { else-call } else { switch }` puts the else call first like retail, member-array delete loop indexed as self->slot[i] (self-based walker with displacement), delete on a virtual-destructor pointee for the null-check chain, rodata=0x2c1cf8 is the 12-entry jump table; names and types await human review. */
 #include "hst/panel_host.h"
 
 /* Object with a virtual destructor. */

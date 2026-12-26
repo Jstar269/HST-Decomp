@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093734 end=0x0009378c symbol=FUN_00093734 lang=c99 */
 /* Clone of src/eboot/copy_mixed_record_00091a9c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 typedef struct S91a9c4 {
   float x;
   float y;

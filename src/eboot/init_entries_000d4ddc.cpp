@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4ddc end=0x000d4f44 symbol=FUN_000d4ddc lang=c++ data=0x002d67cc */
 /* Clone of src/sharing_main/init_entries_000d8acc.cpp (hstclone.py tag c034920): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d67cc-0x002d680f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the global's pointer slot is read through a byte offset (`(char *)G + 0x70 + off`) with the counter, offset and entry pointer declared in that order; `G->players[i]` gives other registers. The entry pointer starts at self itself (entry 0 overlaps the +0x3c/+0x40 members). */
 struct A3c { int x; };
 struct A40 { int x; };

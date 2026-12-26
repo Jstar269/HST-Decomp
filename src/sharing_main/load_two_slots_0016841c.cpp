@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016841c end=0x00168620 symbol=FUN_0016841c lang=c++ data=0x00385908 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00385908-0x0038595e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00385908-0x0038595e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Idioms: `if (obj == 0 || F(..) != 0)` guard, `p = alloc(0x48); if (p) p = ctor(p); self->obj = p;` (see MWCC-NOTES 'Likely-branch merged store'), `delete` of a virtual-destructor object behind an explicit null test. */
 struct Obj_00051ad8 {
   virtual ~Obj_00051ad8();

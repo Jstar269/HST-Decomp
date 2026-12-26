@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225288 end=0x002254ec symbol=FUN_00225288 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the global tested before FUN_00291cdc is that call's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the global tested before FUN_00291cdc is that call's argument (Ghidra dropped it, so retail loads it into a0); readability pass; exact match verified; names and types await human review. */
 #include "hst/mode_parts.h"
 
 extern "C" {

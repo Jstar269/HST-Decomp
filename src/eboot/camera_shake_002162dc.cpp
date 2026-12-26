@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002162dc end=0x00216aa0 symbol=FUN_002162dc lang=c++ */
-/* Hand-written reconstruction from the disassembly (camera and vector helpers as in pose_lerp_0016adf8.cpp); matching idiom: the depth of the small vector helpers gives the order of the stack slots; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (camera and vector helpers as in pose_lerp_0016adf8.cpp); matching idiom: the depth of the small vector helpers gives the order of the stack slots; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fb538 end=0x001fb7cc symbol=FUN_001fb538 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0. Matching idioms: the two four-slot loops are static inline helpers called once per branch of the cur_rec test; the record pointer is computed before the unk12c4 store; the table pointer is read into a local before the mode range test; the global in the second helper is declared before the loop index. */
 #include "hst/slot_panel.h"
 

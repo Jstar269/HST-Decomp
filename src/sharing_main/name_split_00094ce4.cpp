@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00094ce4 end=0x00094e8c symbol=FUN_00094ce4 lang=c++ */
 /* Clone of src/eboot/name_split_00092e50.cpp (hstclone.py tag r28b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes api-hstm and terraflex); exact match verified; names and types await human review. */
 /* Finds the file name and the bare name of the loader's current record (built from the record, or cut out of the
    first listed name between ':' and '_') and creates the item for it. */
 #pragma inline_depth(8)

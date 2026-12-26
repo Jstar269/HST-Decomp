@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c0fb8 end=0x000c13c0 symbol=FUN_000c0fb8 lang=c99 rodata=0x002c0130 */
-/* Hand-written from the pseudocode; savedata init: helper fills, a 14-case constant dispatch on mode, then the per-mode object rebuild. */
+/* Written by an AI agent from the pseudocode; savedata init: helper fills, a 14-case constant dispatch on mode, then the per-mode object rebuild. */
 
 extern void FUN_000114c0(void *dst, int value, int size);
 extern void FUN_000149a8(void *dst, void *src);

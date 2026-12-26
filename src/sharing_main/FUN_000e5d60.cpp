@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e5d60 end=0x000e5e64 symbol=FUN_000e5d60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The byte clear [this+0x5c, this+0xc0) is an inline loop whose count 0xc0 - (p - this) MWCC leaves unfolded (rolled/8x-unrolled with the 0x7fffffff guard); matching idiom: the pointer is bumped in the body, the counter declared after it; the abs is a ternary (an if gives bgezl). */
 struct Ref {
   char pad0[0x18];

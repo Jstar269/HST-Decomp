@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006dab0 end=0x0006dc58 symbol=FUN_0006dab0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 struct Elem { char b[0x70]; };
 struct Op { float s; Op(float v) : s(v) {} };

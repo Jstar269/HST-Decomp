@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064324 end=0x000643e8 symbol=FUN_00064324 lang=c99 */
 /* Clone of src/sharing_main/vec_divide_by_w_to_xy_000651e8.c (hstclone.py tag s10170158a4r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 extern char DAT_0032b1d0;
 extern void FUN_00022548(Vec4 *, void *, int);

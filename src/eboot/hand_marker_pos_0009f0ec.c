@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009f0ec end=0x0009f230 symbol=FUN_0009f0ec lang=c99 data=0x002d45fc */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0009f0ec.c) corrected by hand, from the lane fm5 near miss: restructured into struct members and ternaries, added the dropped leading owner argument (int) to FUN_000937c8; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d45fc-0x002d4613) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent, from the lane fm5 near miss: restructured into struct members and ternaries, added the dropped leading owner argument (int) to FUN_000937c8; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d45fc-0x002d4613) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/rig_obj.h"
 
 extern void FUN_000937c8(void *, float, float);

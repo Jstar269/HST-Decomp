@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbbcc end=0x000fbd84 symbol=FUN_000fbbcc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Modelled on src/eboot/FUN_000e6d4c.cpp and erase_entry_by_key_*.cpp: free !(a == b) iterator operator!=, const begin() / non-const end(), `int n = size; shrink(n, Tag())` clear, the out-of-line member destructors called as FUN_ addresses behind duplicated null tests. */
 struct Tag {};
 struct Base {

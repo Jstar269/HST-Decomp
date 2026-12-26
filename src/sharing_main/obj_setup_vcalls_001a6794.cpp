@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6794 end=0x001a6900 symbol=FUN_001a6794 lang=c++ data=0x00389258 */
 /* Clone of src/eboot/obj_setup_vcalls_00199e0c.cpp (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00389258-0x00389284) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Obj58 { virtual void d0(); virtual void v1(int); };
 struct Obj54 { virtual void d0(); virtual void v1(int); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void v10();
   char pad[0x118]; short a; short b; };

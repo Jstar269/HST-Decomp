@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00169290 end=0x0016947c symbol=FUN_00169290 lang=c99 rodata=0x002d2164 */
-/* Ghidra pseudocode (hstgen.py tag v0r) corrected by hand: used address-named 0x28-byte tables and kept the common zero result for out-of-range selectors; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0r) corrected by an AI agent: used address-named 0x28-byte tables and kept the common zero result for out-of-range selectors; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { u8 bytes[0x28]; } Entry28;
 

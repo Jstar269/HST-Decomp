@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199280 end=0x00199310 symbol=FUN_00199280 lang=c99 rodata=0x002c2aac */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by hand: the switch cases are written in retail body order (2, 4, 5, 3, 9, 10); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0r) corrected by an AI agent: the switch cases are written in retail body order (2, 4, 5, 3, 9, 10); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct InstallSetup {

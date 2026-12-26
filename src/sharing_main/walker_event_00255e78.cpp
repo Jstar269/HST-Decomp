@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00255e78 end=0x00256484 symbol=FUN_00255e78 lang=c++ */
-/* Hand-written reconstruction: port of walker_event_00245c70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `now` and `mark` are set again for the second comparison of frames, and `span` for the second part; `opt_strength_reduction off`. */
+/* Reconstruction by an AI agent: port of walker_event_00245c70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `now` and `mark` are set again for the second comparison of frames, and `span` for the second part; `opt_strength_reduction off`. */
 #pragma opt_strength_reduction off
 
 typedef unsigned char u8;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029ddb0 end=0x0029de6c symbol=FUN_0029ddb0 lang=c99 */
 /* Clone of src/eboot/rng_find_weighted_0028c5e8.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Entry {
     int f0;
     int f4;

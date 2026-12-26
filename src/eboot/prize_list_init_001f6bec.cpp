@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f6bec end=0x001f7584 symbol=FUN_001f6bec lang=c++ rodata=0x002c90d4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/save_record.h"
 
 /* One prize shown after the match. */

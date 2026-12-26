@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e2d4 end=0x0021e4cc symbol=FUN_0021e2d4 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0c/FUN_0021e2d4.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #include "hst/digit_panel.h"
 
 /* Glyph table: ints, DIGIT_TABLE_STRIDE per row; the tens and ones digit bases are at these indices. */

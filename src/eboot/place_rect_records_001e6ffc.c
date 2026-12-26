@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e6ffc end=0x001e70e0 symbol=FUN_001e6ffc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: the nested if/else is a switch (cases 1-3 share a body), the five-argument calls are over a typed array of four 0x8c-byte records; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: the nested if/else is a switch (cases 1-3 share a body), the five-argument calls are over a typed array of four 0x8c-byte records; exact match verified; names and types await human review. */
 typedef struct Rec {
   char pad0[8];
   short x;

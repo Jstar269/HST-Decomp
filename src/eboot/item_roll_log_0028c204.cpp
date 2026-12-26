@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028c204 end=0x0028c4c0 symbol=FUN_0028c204 lang=c++ data=0x002fee8c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002fee8c-0x002feed0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002fee8c-0x002feed0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Logs an item roll: clamps the float argument through Min against a limit, then either logs an empty item (negative ids) or rolls the LCG and, on a hit for kind 14 with no id yet, looks the id up in the container (find helper returns its iterator through a pointer, end test is an inline helper taking an unused empty tag, which materialises the compare as an int and adds the frame slot). Names provisional. */
 struct Tag {};
 struct Pair {

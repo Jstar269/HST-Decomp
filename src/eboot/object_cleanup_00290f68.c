@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00290f68 end=0x00290ff0 symbol=FUN_00290f68 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/player_service.h"
 
 extern char DAT_00309dc0;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004c66c end=0x0004c8d8 symbol=FUN_0004c66c lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 336: 44 bytes of saves (ra, s0-s8), a 64-byte float scratch at sp+64, a 160-byte
    zeroed record at sp+128, 12 unused bytes, and a 36-byte parameter block at sp+300.
    Ten parameters: a0 = source object (words at +0/+4/+8, +4 being a u16 table), a1 = target (floats at +16..+28,

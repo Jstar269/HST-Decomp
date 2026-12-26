@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001705ac end=0x00170658 symbol=FUN_001705ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the two count fields are volatile so their loads are re-evaluated at the bottom of each loop like retail. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the two count fields are volatile so their loads are re-evaluated at the bottom of each loop like retail. */
 #pragma opt_strength_reduction off
 struct Entry { int **data; volatile unsigned count; int pad; };
 struct Obj { int f0; unsigned f4; unsigned f8; int fC; int f10; int f14; Entry *list; volatile unsigned count; };

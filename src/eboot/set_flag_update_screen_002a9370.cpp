@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a9370 end=0x002a9540 symbol=FUN_002a9370 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets the flag byte at +0x30c5 and updates the screen: flag set = hide (slot-1 call with 0 on the object at +0x74,
    ent[1..4] a/b/c f78 = 0.0f, FUN_002a9950, then FUN_002a9540/FUN_002aa910 when `flag`); flag clear = show
    (slot-1 call with 1, FUN_002a9114 re-apply of the mode when `flag`, f3120 = 30, b3114 = 0). Both paths share the

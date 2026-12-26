@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008da9c end=0x0008dba8 symbol=FUN_0008da9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag of the inline resize gives the 16 bytes of frame that retail has and this function does not use. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag of the inline resize gives the 16 bytes of frame that retail has and this function does not use. */
 struct ItemPairTag {};
 struct ItemPairVec4 {
   float x, y, z, w;

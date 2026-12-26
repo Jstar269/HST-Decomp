@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151d68 end=0x00151ea4 symbol=FUN_00151d68 lang=c++ */
-/* Hand-written reconstruction from the disassembly, sibling of equip_item_get_00151acc.c; NOT exact, 11 of 79 words differ; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, sibling of equip_item_get_00151acc.c; NOT exact, 11 of 79 words differ; names and types await human review. */
 
 struct ScriptCtx { int regs; };
 struct ScriptCmd {

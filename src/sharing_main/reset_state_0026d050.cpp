@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026d050 end=0x0026d164 symbol=FUN_0026d050 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/reset_state_0025cba0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/reset_state_0025cba0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/adhoc_menu.h"
 
 /* Virtual slots of the menu object (slot 2 is called here). */

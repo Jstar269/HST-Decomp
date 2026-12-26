@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233cac end=0x00233da4 symbol=FUN_00233cac lang=c99 */
 /* Clone of src/eboot/update_sub_state_00224738.c (hstclone.py tag rh1025): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj {
     char pad_00[0x68];

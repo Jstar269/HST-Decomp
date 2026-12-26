@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012c9e8 end=0x0012c9f8 symbol=FUN_0012c9e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma exceptions off
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a9f70 end=0x002aa06c symbol=FUN_002a9f70 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/mode_switch_resource_step_0029acec.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/mode_switch_resource_step_0029acec.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/net_adhoc.h"
 
 struct Res;

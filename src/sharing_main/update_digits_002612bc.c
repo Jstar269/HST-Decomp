@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002612bc end=0x00261480 symbol=FUN_002612bc lang=c99 */
 /* Clone of src/eboot/update_digits_00250f68.c (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/digit_display.h"
 
 extern DigitConfigRow DAT_003a4fd4[];

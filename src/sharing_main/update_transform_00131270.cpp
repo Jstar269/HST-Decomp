@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131270 end=0x00131538 symbol=FUN_00131270 lang=c++ */
 /* Clone of src/eboot/update_transform_0012603c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rebuilds the two 16-float blocks at self+0x40 and self+0x60 (plus the scalar at self+0x80) from one of
    two parameter records: p->f4c selects the first path, otherwise p->f56/p->f57 drive the second. Each
    path builds a local helper object with a fluent call chain, then copies the two result vectors out.

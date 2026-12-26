@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d688c end=0x001d68b4 symbol=FUN_001d688c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 /* The third argument is an empty class temporary: it reserves retail's 32-byte frame (16 bytes above
    ra at 12(sp)) and materialises as `move v0,zero; seb a2,v0` (an empty class is 1 byte, sign-extended).

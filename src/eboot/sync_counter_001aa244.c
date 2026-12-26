@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa244 end=0x001aa2a4 symbol=FUN_001aa244 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the switch value is read into a local before the pointer temporary is built (that order gives retail's a1/a0 register split); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the switch value is read into a local before the pointer temporary is built (that order gives retail's a1/a0 register split); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_select.h"
 #include "hst/selection_panel.h"

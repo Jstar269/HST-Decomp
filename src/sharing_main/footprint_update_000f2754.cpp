@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f2754 end=0x000f2c7c symbol=FUN_000f2754 lang=c++ */
-/* Hand-written reconstruction: port of footprint_update_000ed08c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of footprint_update_000ed08c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the footprints: while a player is in the running motion, each foot that touches the ground
    leaves a print and a puff that depends on the court surface. */
 #include "hst/footprint_mgr.h"

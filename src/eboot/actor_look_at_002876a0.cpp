@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002876a0 end=0x002878cc symbol=FUN_002876a0 lang=c++ */
-/* Hand-written reconstruction: port of actor_look_at_00298d9c.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of actor_look_at_00298d9c.cpp from the other module, addresses taken from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct AlignFloat4 : Float4 {

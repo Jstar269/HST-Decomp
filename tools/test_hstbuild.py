@@ -23,15 +23,15 @@ import hstreloc as R
 
 
 def make_object(texts: list[bytes], symbols: list[tuple[str, int, int, int, int]], relocs: dict[int, list[tuple[int, int, int]]],
-                rodata: bytes = b"") -> bytes:
-    """A relocatable object: `texts` are .text sections (section index 1..n), `symbols` are
-    (name, value, size, info, shndx), `relocs[section index]` = [(offset, symbol index, type)]."""
+                rodata: bytes = b"", data_name: str = ".rodata") -> bytes:
+    """A relocatable object: `texts` are .text sections (section index 1..n), `rodata` is the section `data_name` after
+    them, `symbols` are (name, value, size, info, shndx), `relocs[section index]` = [(offset, symbol index, type)]."""
     secs = [B.Sec("", 0, 0, 0, 0, 0, 0, 0, 0, 0, b"")]
     for t in texts:
         secs.append(B.Sec(".text", B.SHT_PROGBITS, 6, 0, 0, len(t), 0, 0, 4, 0, t))
     ro_idx = None
     if rodata:
-        secs.append(B.Sec(".rodata", B.SHT_PROGBITS, 2, 0, 0, len(rodata), 0, 0, 8, 0, rodata))
+        secs.append(B.Sec(data_name, B.SHT_PROGBITS, 2, 0, 0, len(rodata), 0, 0, 8, 0, rodata))
         ro_idx = len(secs) - 1
     rel_idx = {}
     for sh, rows in relocs.items():
@@ -55,7 +55,20 @@ def make_object(texts: list[bytes], symbols: list[tuple[str, int, int, int, int]
 
 
 GLOBAL_FUNC = (1 << 4) | 2
+GLOBAL_OBJECT = (1 << 4) | 1
 HEADER = {"module": "EBOOT.BIN", "start": 0x1000, "end": 0x1010, "symbol": "FUN_00001000"}
+
+
+def vtable_object(function: str = "FUN_00001000") -> bytes:
+    """A function that refers to its class's vtable, whose third word is the function's address."""
+    return make_object([b"\xaa" * 16], [(function, 0, 16, GLOBAL_FUNC, 1), ("__vt__4Item", 0, 12, GLOBAL_OBJECT, 2)],
+                       {1: [(4, 2, 4)], 2: [(8, 1, 2)]}, rodata=b"\0" * 12, data_name=".vtables")
+
+
+def data_object(function: str, key: str, data: bytes) -> bytes:
+    """A function that refers to the start of a data section of its own."""
+    return make_object([b"\xaa" * 16], [(function, 0, 16, GLOBAL_FUNC, 1), ("table", 0, len(data), 1, 2)],
+                       {1: [(4, 2, 4)]}, rodata=data, data_name=f".{key}")
 
 
 class RoundTripTests(unittest.TestCase):
@@ -126,10 +139,149 @@ class PrepareTests(unittest.TestCase):
         no_header = B.prepare_object(Path("src/eboot/d.c"), HEADER, obj, "o00004")[0]
         self.assertIsNone(B.parse_elf(no_header).by_name(".hst.rodata"))
 
+    def test_a_placed_vtable_is_kept_with_its_symbol_and_relocations(self) -> None:
+        new, prep = B.prepare_object(Path("src/eboot/v.cpp"), dict(HEADER, vtables="0x2000"), vtable_object(), "o00006")
+        self.assertEqual(B.parse_elf(new).by_name(".hst.vtables").size, 12)
+        self.assertEqual(prep.data, [("vtables", 0x2000, 12)])
+        self.assertEqual(prep.records["vtables"], [(0x2008, 2, "FUN_00001000")])
+        self.assertEqual(prep.globals_defined, {"FUN_00001000", "__vt__4Item"})
+        self.assertEqual(prep.dropped, {})
+
+    def test_a_shared_vtable_is_removed_and_its_symbol_is_defined_by_the_layout(self) -> None:
+        new, prep = B.prepare_object(Path("src/eboot/v.cpp"), dict(HEADER, vtables="0x2000"), vtable_object(), "o00007",
+                                     frozenset({"vtables"}))
+        self.assertIsNone(B.parse_elf(new).by_name(".hst.vtables"))
+        self.assertEqual((prep.data, prep.globals_defined), ([], {"FUN_00001000"}))
+        self.assertEqual(list(prep.dropped.values()), [(0x2000, None)])            # the code still refers to 0x2000
+        self.assertEqual(prep.relocs, [(0x1004, 4)])
+
     def test_a_target_outside_its_span_is_refused(self) -> None:
         obj = make_object([b"\xaa" * 16], [("OTHER", 0, 16, GLOBAL_FUNC, 1)], {})
         with self.assertRaises(B.Excluded):
             B.prepare_object(Path("src/eboot/x.c"), HEADER, obj, "o00005")
+
+
+class PlacedReferenceTests(unittest.TestCase):
+    """hstmatch.target_references: a name that only a placed data section uses must have an address."""
+
+    def test_every_kind_of_placed_data_counts_and_only_when_it_is_placed(self) -> None:
+        for key in ("rodata", "data", "sdata", "vtables"):
+            obj = make_object([b"\xaa" * 16], [("FUN_00001000", 0, 16, GLOBAL_FUNC, 1), ("Elsewhere", 0, 0, 1 << 4, 0)],
+                              {2: [(8, 2, 2)]}, rodata=b"\0" * 12, data_name="." + key)
+            with self.subTest(key):
+                self.assertIn("Elsewhere", M.target_references(obj, dict(HEADER, **{key: "0x2000"}))[0])
+                self.assertNotIn("Elsewhere", M.target_references(obj, HEADER)[0])
+
+
+class SharedDataTests(unittest.TestCase):
+    """Two sources place the same data (a class's vtable, or strings that lie among another function's strings); the
+    build keeps one copy of it and both functions."""
+
+    def build(self, *vtables: str) -> tuple[list[B.Prepared], list[dict], set[str]]:
+        """What build_locked hands to the link for one source per address in `vtables`."""
+        return self.build_of([("vtables", addr, None) for addr in vtables])
+
+    def build_of(self, items: list[tuple[str, str, bytes | None]], files_reversed: bool = False):
+        """The same for one source per (key, address, bytes); None: the vtable. Function addresses follow `items`."""
+        got: list = []
+
+        def link(_module, _retail, prepared, _out_dir, obj_dir, report, _args) -> None:
+            got.extend((list(prepared), list(report["excluded"]), {p.stem for p in obj_dir.iterdir()}))
+            report["identical"] = True
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            args = argparse.Namespace(out_dir=str(root / "out"), report_dir=str(root / "reports"), src_dir=None,
+                                      private=True, reuse_isolation=None, parallel=1, shift=None)
+            sources, rows = [], []
+            for n, (key, addr, data) in enumerate(items):
+                start = 0x1000 + 16 * n
+                src = root / f"item_{start:08x}.cpp"
+                src.write_text(f"/* HSTMATCH module=EBOOT.BIN start=0x{start:08x} end=0x{start + 16:08x} "
+                               f"symbol=FUN_{start:08x} lang=c++ {key}={addr} */\n", encoding="utf-8")
+                obj = root / "build" / "EBOOT.BIN" / src.stem / "obj.o"
+                obj.parent.mkdir(parents=True)
+                name = f"FUN_{start:08x}"
+                obj.write_bytes(vtable_object(name) if data is None else data_object(name, key, data))
+                sources.append(src)
+                rows.append({"source": src.name, "status": "EXACT"})
+            if files_reversed:
+                sources.reverse()
+            with mock.patch.object(B, "ROOT", root), mock.patch.object(B, "collect_sources", return_value=sources), \
+                    mock.patch.object(B, "run_isolation", return_value=rows), \
+                    mock.patch.object(M, "build_key", lambda p: p.stem), \
+                    mock.patch.object(B, "load_retail", return_value=(None, None)), \
+                    mock.patch.object(B, "link_and_compare", link), redirect_stdout(io.StringIO()):
+                self.assertEqual(B.build_locked("EBOOT.BIN", args), 0)
+        return tuple(got)
+
+    def test_an_identical_vtable_is_placed_once_and_no_source_is_left_out(self) -> None:
+        prepared, excluded, objects = self.build("0x2000", "0x2000", "0x2000")
+        self.assertEqual(excluded, [])
+        self.assertEqual([q.data for q in prepared], [[("vtables", 0x2000, 12)], [], []])
+        self.assertEqual([sorted(q.globals_defined) for q in prepared],
+                         [["FUN_00001000", "__vt__4Item"], ["FUN_00001010"], ["FUN_00001020"]])
+        self.assertEqual(objects, {q.uid for q in prepared})
+
+    def test_an_overlap_that_is_not_the_same_section_leaves_the_later_source_out(self) -> None:
+        prepared, excluded, objects = self.build("0x2000", "0x2004")
+        self.assertEqual([q.start for q in prepared], [0x1000])
+        self.assertEqual([e["path"] for e in excluded], ["item_00001010.cpp"])
+        self.assertRegex(excluded[0]["reason"], "its vtables at 0x00002004 overlaps the vtables of item_00001000.cpp")
+        self.assertEqual(objects, {prepared[0].uid})
+
+    TEXT = bytes(range(1, 33))
+
+    def test_a_section_inside_a_larger_one_is_placed_once_whichever_source_comes_first(self) -> None:
+        small, large = ("rodata", "0x2008", self.TEXT[8:20]), ("rodata", "0x2000", self.TEXT)
+        same_start = ("rodata", "0x2000", self.TEXT[:12])                 # _mprec_log10: the larger one comes later
+        for items, owner in (([large, small], 0), ([small, large], 1), ([same_start, large], 1)):
+            for files_reversed in (False, True):
+                with self.subTest(items=items, files_reversed=files_reversed):
+                    prepared, excluded, objects = self.build_of(items, files_reversed)
+                    self.assertEqual(excluded, [])
+                    self.assertEqual([q.start for q in prepared], [0x1000, 0x1010])
+                    self.assertEqual([q.data for q in prepared],
+                                     [[("rodata", 0x2000, 32)] if n == owner else [] for n in range(2)])
+                    self.assertEqual(list(prepared[1 - owner].dropped.values()), [(int(items[1 - owner][1], 16), None)])
+                    self.assertEqual(objects, {q.uid for q in prepared})
+
+    def test_on_a_tie_the_lower_function_address_claims_first_not_the_first_file(self) -> None:
+        item = ("rodata", "0x2000", self.TEXT)
+        for files_reversed in (False, True):
+            prepared, excluded, _objects = self.build_of([item, item], files_reversed)
+            self.assertEqual(excluded, [])
+            self.assertEqual([(q.start, q.data) for q in prepared], [(0x1000, [("rodata", 0x2000, 32)]), (0x1010, [])])
+
+    def test_an_unequal_byte_another_kind_or_a_partial_overlap_leaves_the_smaller_source_out(self) -> None:
+        large = ("rodata", "0x2000", self.TEXT)
+        for small in (("rodata", "0x2008", self.TEXT[8:19] + b"\xff"), ("rodata", "0x2008", b"\xff" + self.TEXT[9:20]),
+                      ("data", "0x2008", self.TEXT[8:20]), ("rodata", "0x2018", self.TEXT[24:] + b"\1" * 4),
+                      ("rodata", "0x1ff8", b"\1" * 8 + self.TEXT[:8])):
+            for items in ([large, small], [small, large]):
+                with self.subTest(small=small, first=items[0][1]):
+                    prepared, excluded, objects = self.build_of(items)
+                    self.assertEqual([q.data for q in prepared], [[("rodata", 0x2000, 32)]])
+                    self.assertEqual(len(excluded), 1)
+                    self.assertRegex(excluded[0]["reason"], f"its {small[0]} at 0x0000{small[1][2:]} overlaps the rodata of")
+                    self.assertEqual(objects, {prepared[0].uid})
+
+    def test_the_relocation_sites_of_the_shared_part_must_agree(self) -> None:
+        q = B.Prepared("b.cpp", "EBOOT.BIN", "o1", 0, 0, 0, 0, data=[("data", 0x2008, 8)], image={"data": bytes(8)},
+                       records={"data": [(0x200c, 2, "f")]})
+        shares = (frozenset({"data"}), "")
+        for sites, expected in (([(0x200c, 2)], True), ([(0x2004, 2), (0x200c, 2), (0x2010, 2)], True),
+                                ([], False), ([(0x2008, 2), (0x200c, 2)], False), ([(0x200c, 5)], False)):
+            with self.subTest(sites=sites):
+                got = B.shared_data(q, [(0x2000, 0x2018, "data", sites, "a.cpp", bytes(24))])
+                self.assertEqual(got, shares if expected else (frozenset(), "its data at 0x00002008 overlaps the data of a.cpp"))
+        q.records["data"] = []                                            # the site is missing in the smaller section
+        self.assertEqual(B.shared_data(q, [(0x2000, 0x2018, "data", [(0x200c, 2)], "a.cpp", bytes(24))])[0], frozenset())
+
+    def test_the_bytes_compared_leave_out_relocated_words(self) -> None:
+        obj = make_object([b"\xaa" * 16], [("FUN_00001000", 0, 16, GLOBAL_FUNC, 1)], {2: [(4, 1, 2)]}, rodata=self.TEXT[:12])
+        _new, prep = B.prepare_object(Path("a.cpp"), dict(HEADER, rodata="0x2000"), obj, "o1")
+        self.assertEqual(prep.image, {"rodata": self.TEXT[:4] + bytes(4) + self.TEXT[8:12]})
+        self.assertEqual(B.data_claims(prep), [(0x2000, 0x200c, "rodata", [(0x2004, 2)], "a.cpp", prep.image["rodata"])])
 
 
 class WordsTests(unittest.TestCase):

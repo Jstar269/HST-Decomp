@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00293194 end=0x002931f0 symbol=FUN_00293194 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed object and float parameters and an unsigned flag; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed object and float parameters and an unsigned flag; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/ctl_obj.h"
 
 extern int DAT_00331b84;

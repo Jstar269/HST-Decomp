@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289330 end=0x00289434 symbol=FUN_00289330 lang=c++ */
-/* Hand-written reconstruction of std::inplace_merge with _Temporary_buffer for 16-byte elements; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent of std::inplace_merge with _Temporary_buffer for 16-byte elements; exact match verified; names and types await human review. */
 
 struct Elem { int d[4]; };
 struct Iter { Elem *p; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ac984 end=0x000acd4c symbol=FUN_000ac984 lang=c++ */
-/* Hand-written reconstruction: port of blend_height_check_000a9f90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of blend_height_check_000a9f90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Same blend-factor arithmetic as src/sharing_main/blend_factor_000aacac.cpp but expanded flat (an inline copy of it gave the wrong FP callee-saved numbering). Locals declared in the order v, y, x ... w2, w1 (earlier-declared float = higher callee-saved register), the comparison stored in a bool before the branch, max/min const-reference helpers as in check_motion_limits_000ac53c.cpp. */
 struct Limits {
     char pad00[0x2c];

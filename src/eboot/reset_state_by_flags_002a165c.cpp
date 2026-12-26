@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a165c end=0x002a1738 symbol=FUN_002a165c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: restructured the flag-state ladder into an if/else chain and regrouped the sum as s + (n*4+0xf) and typed the callee float parameters; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: restructured the flag-state ladder into an if/else chain and regrouped the sum as s + (n*4+0xf) and typed the callee float parameters; readability pass; exact match verified; names and types await human review. */
 #include "hst/anim_host.h"
 
 extern "C" void FUN_002a1398(AnimHost *o, int a, int b);

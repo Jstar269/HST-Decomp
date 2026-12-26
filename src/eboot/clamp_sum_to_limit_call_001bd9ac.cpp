@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bd9ac end=0x001bda24 symbol=FUN_001bd9ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned long long u64;
 
 extern u64 DAT_002e9da8;

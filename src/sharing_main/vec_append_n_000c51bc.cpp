@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c51bc end=0x000c5450 symbol=FUN_000c51bc lang=c++ */
 /* Clone of src/eboot/vec_append_n_000c1b1c.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 80-byte elements: append n copies of x through the split-buffer idiom of
    src/eboot/vec_append_n_002374f4.cpp, with both helpers inlined. Retail's frame only comes out when each inlined
    helper takes a by-value empty `True` (which reserves a never-written 8-byte slot) AND opens with a bare

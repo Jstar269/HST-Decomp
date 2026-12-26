@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00285c14 end=0x00285c78 symbol=FUN_00285c14 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted if/else branch order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted if/else branch order; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { UNIT_SIZE = 0x458 };

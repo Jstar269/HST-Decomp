@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029ace0 end=0x0029adf0 symbol=FUN_0029ace0 lang=c++ */
 /* Clone of src/eboot/list_insert_vertex_00289544.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent_0029ace0 { int pad[3]; void *err; };

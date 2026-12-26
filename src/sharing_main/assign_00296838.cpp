@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00296838 end=0x0029693c symbol=FUN_00296838 lang=c++ */
 /* Clone of src/eboot/assign_00285230.cpp (hstclone.py tag u5fr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct V3s_00099c98 { short x, y, z; };
 struct S_00099c98 {

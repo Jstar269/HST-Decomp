@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002885dc end=0x00288624 symbol=FUN_002885dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Request {
   int *local_20;
   char buffer[4];

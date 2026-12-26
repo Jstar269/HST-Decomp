@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fc228 end=0x001fc2a8 symbol=FUN_001fc228 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/part_holder.h"
 
 extern "C" int FUN_000487f4(PartC *part);

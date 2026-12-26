@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00136094 end=0x001361c0 symbol=FUN_00136094 lang=c++ */
 /* Clone of src/eboot/select_vec_and_negate_0012ac28.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: the goto web is one || chain with the else arm first (c1 || c2 || c3 || !F(G)), the hidden global argument of 0xd75c restored, Vec4 members with a 4-float ctor and an inline operator- (args evaluated right to left, the loads batch like retail), field-by-field float copies; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: the goto web is one || chain with the else arm first (c1 || c2 || c3 || !F(G)), the hidden global argument of 0xd75c restored, Vec4 members with a 4-float ctor and an inline operator- (args evaluated right to left, the loads batch like retail), field-by-field float copies; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c715c end=0x001c71e4 symbol=FUN_001c715c lang=c99 */
 /* Clone of src/eboot/selection_sort_ptr_001b9470.c (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Item {
     short key;
 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021cf48 end=0x0021d02c symbol=FUN_0021cf48 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: typed the four-slot interface and materialized the 64-unit divisor; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: typed the four-slot interface and materialized the 64-unit divisor; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/cell_sprite.h"
 

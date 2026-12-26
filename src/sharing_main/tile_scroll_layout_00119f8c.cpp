@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00119f8c end=0x0011be94 symbol=FUN_00119f8c lang=c++ helpers=SetPos__9FramePartFss@0x0011be94-0x0011bed8,H__9FramePartCFv@0x0011bed8-0x0011beec */
-/* Hand-written reconstruction: port of tile_scroll_layout_00111178.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tile_scroll_layout_00111178.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of a tiled background: the first tile scrolls by one dot per frame over two tiles, the others follow it as a grid of seven rows of six. */
 #include "hst/progress_frame.h"
 #include "hst/sprite_assert.h"

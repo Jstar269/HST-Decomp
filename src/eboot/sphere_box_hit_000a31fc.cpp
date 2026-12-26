@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a31fc end=0x000a3460 symbol=FUN_000a31fc lang=c++ */
 /* Clone of src/eboot/sphere_box_hit_000907fc.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Sphere-vs-oriented-box test: reject when the point is farther than radius + the object's bounding radius
    from its centre; otherwise bring the point into the object's local space (inverse of the matrix at +0x30,

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015a728 end=0x0015a844 symbol=FUN_0015a728 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Searches table entries in DAT_0034040c stepping by (step >= 0 ? 1 : -1) wrapping in 0..255 until FUN_0015cce8 returns a valid entry and count reaches zero; returns index if FUN_0015d16c succeeds or flag is set. */
 
 struct Context {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026ae98 end=0x0026af40 symbol=FUN_0026ae98 lang=c99 */
 /* Clone of src/eboot/clear_items_0025a9e8.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct, delete argument, buffer order, if/else and loop control flow; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct, delete argument, buffer order, if/else and loop control flow; exact match verified; names and types await human review. */
 
 extern void FUN_00000a00(void *p);
 extern void FUN_0026ab28(void *p, void *a, void *b);

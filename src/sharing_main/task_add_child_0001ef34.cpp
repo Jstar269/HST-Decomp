@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001ef34 end=0x0001f054 symbol=FUN_0001ef34 lang=c++ data=0x003752c0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003752c0-0x0037532c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003752c0-0x0037532c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* task.cpp: Task::AddChild(pchild) as the assertion texts name it: three asserts (each prints through the variadic
    stub 0x1ecfc and spins), ListChild.push_back(pchild) through the out-of-line list insert 0x1f784, both child
    iterators reset to ListChild.end(), parent link, and three slot values inherited from the parent. */

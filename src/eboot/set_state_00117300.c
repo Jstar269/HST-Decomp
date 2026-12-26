@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117300 end=0x00117394 symbol=FUN_00117300 lang=c99 */
 /* Clone of src/sharing_main/set_state_001222a4.c (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: both switches list the empty cases 0/1 (old state) and 3 (new state) explicitly; MWCC tests labels in reverse source order. */
 extern void FUN_00117020();
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000da9dc end=0x000dab30 symbol=FUN_000da9dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 struct Reent_000da040 { int pad[3]; void *err; };
 Reent_000da040 *FUN_0000fe3c(void);

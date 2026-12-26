@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00111044 end=0x0011110c symbol=FUN_00111044 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the three indirect calls written as C++ virtual calls (slots 6 float 10.0f, 5 int -256, 1 int 0) on a polymorphic type; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the three indirect calls written as C++ virtual calls (slots 6 float 10.0f, 5 int -256, 1 int 0) on a polymorphic type; exact match verified; readability pass; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002c1174;

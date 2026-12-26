@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b4578 end=0x000b4710 symbol=FUN_000b4578 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Insertion sort of 80-byte records (16 floats + tag, aligned 16) by the float at +0x38, std-style guarded linear insert, same iterator/functor shape as insertion_sort_by_key_001076c8.cpp. Matching idioms: Record has the user copy constructor of swap_records_000b41b8.cpp (unrolled copy for val); the comparator takes the second element BY VALUE as the POD view Item (retail copies it with the 10-pair 80-byte block loop on the stack), reached by (Item *)&*--k; the trailing empty functor parameter gives the 16 extra bytes of frame. */
 struct Item {
     float f[16];

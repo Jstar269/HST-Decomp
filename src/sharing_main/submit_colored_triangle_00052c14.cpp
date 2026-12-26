@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00052c14 end=0x00052f68 symbol=FUN_00052c14 lang=c++ */
 /* Clone of src/eboot/submit_colored_triangle_00052154.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Submit a triangle with one colour per corner and no texture coordinates; see submit_colored_triangle_00051da0.cpp. */
 struct V { float x, y, z, w; };
 struct Self { char pad00[40]; void *f40; };

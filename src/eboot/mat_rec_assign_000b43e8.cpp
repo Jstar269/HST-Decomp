@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b43e8 end=0x000b4478 symbol=FUN_000b43e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Out-of-line memberwise copy assignment of a 68-byte record: a 4x4 float matrix (unscheduled lwc1/swc1
    pairs, one per element) followed by a 4-byte integer field (lw/sw; the C candidate with undefined4
    copied it through $f0 too). The implicit `*d = *s` copies with a block loop instead, and a loop over

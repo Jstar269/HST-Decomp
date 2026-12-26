@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1398 end=0x002a15fc symbol=FUN_002a1398 lang=c++ helpers=FUN_002a0b30@0x002a0b30-0x002a0b5c */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Changes the motion of one track: motions on the same skeleton are blended over a few frames, others are cut. */
 enum { TRACK_BODY = 0, TRACK_UPPER = 1, MOTION_NONE = -1 };
 

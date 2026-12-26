@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00143104 end=0x00145ac4 symbol=FUN_00143104 lang=c++ data=0x002dbb8c helpers=__ct__4Mat4Fv@0x00056098-0x000560a0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the objects of a court (ClassGround.cpp, per the Sharing twin's assert strings). The motion file of the court has
    one node per object: its name says what the object is and which files it has, its matrix where it stands. The nodes are
    loaded in two halves; those for the other number of players are left out. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fb5ec end=0x001fb7d0 symbol=FUN_001fb5ec lang=c++ data=0x00396380 */
 /* Clone of src/eboot/init_items_from_config_001ed27c.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (9 strings, 0x00396380-0x003963d2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: C++ with an inline-constructed `new Res` (matching shape for `beqz v0; move s0,v0`), typed query results as floats, the two-entry item array indexed by the loop counter, first-call argument restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: C++ with an inline-constructed `new Res` (matching shape for `beqz v0; move s0,v0`), typed query results as floats, the two-entry item array indexed by the loop counter, first-call argument restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 
 extern "C" {

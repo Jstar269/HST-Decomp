@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cebb8 end=0x001cee14 symbol=FUN_001cebb8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #pragma inline_depth(8)
 

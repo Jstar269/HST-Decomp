@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00248df8 end=0x00248e90 symbol=FUN_00248df8 lang=c99 */
 /* Clone of src/eboot/key_less_than_00238cc0.c (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Key {
   unsigned short s[6];
   unsigned int w;

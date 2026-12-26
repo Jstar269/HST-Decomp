@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b6274 end=0x002b67d8 symbol=FUN_002b6274 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000df060 end=0x000df444 symbol=FUN_000df060 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the other-player flag is `if (unk61 != 0 && player_index >= 0 && side != players[player_index]->side) b = true; else b = false;` (one && chain with both arms assigned: retail's shared false label), kinds 8/9/10 and 11/12 are switch statements, the A arm is the else of `if (F(..) != 0)`, the 4-float copy is four field assignments; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the other-player flag is `if (unk61 != 0 && player_index >= 0 && side != players[player_index]->side) b = true; else b = false;` (one && chain with both arms assigned: retail's shared false label), kinds 8/9/10 and 11/12 are switch statements, the A arm is the else of `if (F(..) != 0)`, the 4-float copy is four field assignments; names and types await human review. */
 #include "hst/ball.h"
 
 struct Vec4 {

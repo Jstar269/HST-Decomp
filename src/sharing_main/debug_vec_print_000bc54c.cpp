@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bc54c end=0x000bc6e0 symbol=FUN_000bc54c lang=c++ data=0x0037b2a4 */
 /* Clone of src/eboot/debug_vec_print_000b9208.cpp (hstclone.py tag sw1): addresses substituted; exact match verified; names and types await human review. Data: its string literals (5 strings, 0x0037b2a4-0x0037b307) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

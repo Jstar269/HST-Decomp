@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e57c0 end=0x001e5c84 symbol=FUN_001e57c0 lang=c++ */
-/* Hand-written reconstruction: port of wheel_slots_update_001d7a14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wheel_slots_update_001d7a14.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

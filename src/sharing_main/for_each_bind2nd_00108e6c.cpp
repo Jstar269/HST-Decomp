@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108e6c end=0x00108f54 symbol=FUN_00108e6c lang=c++ data=0x0037fa04 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the float at +0x4c, then for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::v6), value)) over the
    vector<Elem *> member at +4 {data, size, cap}, then calls FUN_001091c4(self). The method is virtual slot 6
    taking a float, so the 12-byte pointer-to-member in .data is {0, 32, 0}, called through __ptmf_scall (0x100c).

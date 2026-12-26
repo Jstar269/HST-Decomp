@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2ac0 end=0x001c2cc4 symbol=FUN_001c2ac0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, restarting from wip/anim_state_step_001c2ac0.cpp (lane fm7) with a typed object instead of offset casts; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, restarting from wip/anim_state_step_001c2ac0.cpp (lane fm7) with a typed object instead of offset casts; exact match verified; names and types await human review. */
 /* Once-per-update step of an animation-state object: nothing happens until its time (+0x8) reaches the limit (+0x6c);
    the first pass starts the target (FUN_0018a960) and resets the limit to -1; every pass steps the target (virtual
    slot 2), pushes two flags to the object behind the handle (+0x5c: mode 1 of the target; and that with the host

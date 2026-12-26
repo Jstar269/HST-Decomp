@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001de728 end=0x001df9b4 symbol=FUN_001de728 lang=c++ rodata=0x002d6a7c */
-/* Hand-written reconstruction: port of main_menu_open_page_001d0950.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of main_menu_open_page_001d0950.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Main menu: opens the page of the chosen wheel entry, or goes back to the wheel. The state change is the inlined
    MainMenu::Resource::ChangeState of wheel_menu_input_001d2138.cpp. */
 #include "hst/main_menu.h"

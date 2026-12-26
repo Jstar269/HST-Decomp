@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286e08 end=0x00286f00 symbol=FUN_00286e08 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ virtual calls, boolean flag reuse with xori, Vec4 assignment to parameter; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ virtual calls, boolean flag reuse with xori, Vec4 assignment to parameter; readability pass; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 
 extern "C" {

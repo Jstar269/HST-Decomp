@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f97e0 end=0x001f9a60 symbol=FUN_001f97e0 lang=c++ */
 /* Clone of src/eboot/draw_panel_sprites_001eb504.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: tex pointer (&p->tex) and both panel size fields are loaded into locals before the Rect update; the second pass tests the byte flag again through its own bool temp. */
 struct Rect { unsigned color; short x0, y0, x1, y1, z; };
 struct Sprite { char pad0[0x60]; float px; float py; char pad1[0x78 - 0x68]; float alpha; };

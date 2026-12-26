@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00190f00 end=0x00190f50 symbol=replace__10S_00190880FUiUiRC10S_00190880 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct SLong { unsigned int cap; unsigned int size; unsigned short *data; };

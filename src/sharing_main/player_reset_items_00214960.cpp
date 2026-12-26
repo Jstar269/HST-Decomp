@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00214960 end=0x00214af8 symbol=FUN_00214960 lang=c++ helpers=FUN_00214254@0x00214254-0x00214280 */
 /* Clone of src/eboot/player_reset_items_002060f8.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (derived from the near miss wip/near_miss_00214960.c: Vec clear via inline shrink(n, Alloc()), same-file static log stub FUN_00214254 placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (derived from the near miss: Vec clear via inline shrink(n, Alloc()), same-file static log stub FUN_00214254 placed by helpers=); exact match verified; names and types await human review. */
 extern "C" {
 extern const int DAT_002d9848[6];
 extern const char DAT_003977c8[];

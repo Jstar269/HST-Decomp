@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00197b20 end=0x00197bdc symbol=FUN_00197b20 lang=c99 */
 /* Clone of src/eboot/pair_toggle_0018b3d4.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: flag u8 at +0x6f is unsigned char (lbu), loop index split from the call-result temporary and declared before the pointer (saved-register assignment); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: flag u8 at +0x6f is unsigned char (lbu), loop index split from the call-result temporary and declared before the pointer (saved-register assignment); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_003881c4[];

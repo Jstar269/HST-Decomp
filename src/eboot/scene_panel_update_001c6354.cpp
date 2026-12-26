@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6354 end=0x001c6600 symbol=FUN_001c6354 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from wip/state_update_001c6354.c, lane dsn8); exact match verified; MATCH-PENDING matching idiom: the helper UpdateShown repeats the caller's `shown` test (retail tests it twice); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from wip/state_update_001c6354.c, lane dsn8); exact match verified; MATCH-PENDING matching idiom: the helper UpdateShown repeats the caller's `shown` test (retail tests it twice); names and types await human review. */
 #include "hst/scene_panel.h"
 
 extern int DAT_0034a81c;

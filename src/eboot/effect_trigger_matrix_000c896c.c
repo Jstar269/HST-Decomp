@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c896c end=0x000c8b78 symbol=FUN_000c896c lang=c99 */
 /* Clone of src/sharing_main/effect_trigger_matrix_000cc50c.c (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed structs, one && chain for the guards, float compares with the variable on the left (13.0f bounds), the three motion fields read into locals in order mode, f104, f100 (retail's hoisted loads and FPR numbering), effect offset idx * 0x1b0 computed once and re-added per call, the 64-byte matrix copied row by row into a local (batched lwc1/swc1) with the -0.05f row-3 y; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed structs, one && chain for the guards, float compares with the variable on the left (13.0f bounds), the three motion fields read into locals in order mode, f104, f100 (retail's hoisted loads and FPR numbering), effect offset idx * 0x1b0 computed once and re-added per call, the 64-byte matrix copied row by row into a local (batched lwc1/swc1) with the -0.05f row-3 y; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { Vec4 r0, r1, r2, r3; } Mat4;

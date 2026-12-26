@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0000a448 end=0x0000a568 symbol=FUN_0000a448 lang=c99 cc=gcc171x-O2 rodata=0x002ca14c */
 /* Clone of src/eboot/FUN_0000a430.c (hstclone.py tag a2c3s): addresses substituted; exact match verified; names and types await human review. */
-/* Library source: newlib libm kf_cos.c function __kernel_cosf (fdlibm-derived; Sun Microsystems notice kept below), adapted by hand from the newlib source, newlib version not recorded; exact match verified; names and types await human review. The static const coefficients are macros here: the retail object holds only the literal pool, in first-use order, without the unreferenced static copies GCC 3.3 emits for static const declarations. */
+/* Library source: newlib libm kf_cos.c function __kernel_cosf (fdlibm-derived; Sun Microsystems notice kept below), adapted by an AI agent from the newlib source, newlib version not recorded; exact match verified; names and types await human review. The static const coefficients are macros here: the retail object holds only the literal pool, in first-use order, without the unreferenced static copies GCC 3.3 emits for static const declarations. */
 /* ====================================================
  * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
  *

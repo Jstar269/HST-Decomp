@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e84e0 end=0x001e88c0 symbol=__ct__10C_001e84e0Fv lang=c++ */
 /* Clone of src/sharing_main/score_pane_ctor_001f6728.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Constructor of the in-game score pane (layout inp_score.lay): looks up its eight layers and 187 items, sets the
    colours of the marker sprites and clears the score values. An item named DAT_002ec54c repeats the item before it. */
 #define SCORE_LAYERS 8

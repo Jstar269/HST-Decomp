@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024d8ac end=0x0024dc50 symbol=FUN_0024d8ac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/rows_update_retry_0023d714.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/rows_update_retry_0023d714.cpp); exact match verified; names and types await human review. */
 /* Refresh the rank page: every rank up to the best one reached by a character gets its name and its frame, the others
    are hidden. */
 struct Widget {

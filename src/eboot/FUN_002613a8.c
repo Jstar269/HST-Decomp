@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002613a8 end=0x0026141c symbol=FUN_002613a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/entry_records.h"
 
 /* Sets the entry's tail fields and its default UTF-8 name (13 bytes, ends in 'P'). */

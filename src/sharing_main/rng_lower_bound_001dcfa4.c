@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dcfa4 end=0x001dd048 symbol=FUN_001dcfa4 lang=c99 */
 /* Clone of src/eboot/rng_lower_bound_001ce8c8.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned int DAT_003f3444;
 
 int *FUN_001dcfa4(int *begin, int *end, int unused, int *scale)

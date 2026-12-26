@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023de6c end=0x0023e3c4 symbol=FUN_0023de6c lang=c++ */
-/* Hand-written reconstruction: clone of the source of record_page_update_0024e004.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of record_page_update_0024e004.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Record page refresh: prints the selected record's date ("%d/%d/%d" or "%d.%d.%d" by DAT_003417a4) into a label,
    fills ten list rows from the id list (alternating sprite frames, text via FUN_001fea10) and marks the selected
    cell of the sprite list. Inline helpers: the bounds-checked record lookup (nested ifs, one shared `return 0`,

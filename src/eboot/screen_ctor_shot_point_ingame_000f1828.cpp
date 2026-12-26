@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f1828 end=0x000f19ac symbol=FUN_000f1828 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/ctor_table_float_000f1828.cpp, restructured; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/ctor_table_float_000f1828.cpp, restructured; exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bc544 end=0x001bc66c symbol=FUN_001bc544 lang=c++ */
 /* Clone of src/eboot/apply_mode_offsets_001aee6c.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: both mode tests are switches (case 0/case 4 sharing a body, default else/return), typed structs with the info sub-object addressed through a pointer, shared pointer loads; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: both mode tests are switches (case 0/case 4 sharing a body, default else/return), typed structs with the info sub-object addressed through a pointer, shared pointer loads; exact match verified; names and types await human review. */
 struct Tgt { char pad[0x60]; float v; };
 struct Q { char pad[0x24]; int a; int b; };
 struct Info { Q *p; int val; };

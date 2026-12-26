@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00215b34 end=0x00215c20 symbol=FUN_00215b34 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_member_00237138.cpp with an inline forward copy loop as in src/eboot/vec_append_range_6b_000d9ccc.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_member_00237138.cpp with an inline forward copy loop as in src/eboot/vec_append_range_6b_000d9ccc.cpp); exact match verified; names and types await human review. */
 struct Tag {};
 struct Elem { float x, y; };
 inline void *operator new(unsigned, void *p) { return p; }

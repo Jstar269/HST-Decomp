@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00046148 end=0x000463a0 symbol=FUN_00046148 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p6, Gemini 4 Neon, medium, from an earlier near miss); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p6, Gemini 4 Neon, medium, from an earlier near miss); exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library string of 16-bit characters: reserve storage for at least count characters, switching between inline and heap storage as needed. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1a64 end=0x002a1d7c symbol=FUN_002a1a64 lang=c++ rodata=0x002cbfe0 helpers=FUN_002a0b30@0x002a0b30-0x002a0b5c */
 /* Clone of src/sharing_main/menu_set_voice_002b0e70.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
 /* Starts one of the scripted motions of the character: resets the state, picks the motion and starts it at full speed. */
 struct Actor {
     char pad000[0x1b0];

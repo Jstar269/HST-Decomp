@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00045790 end=0x00045830 symbol=FUN_00045790 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: restructured into an Entry struct with a member-wise operator= and an inline Swap (the temporary lives in a stack slot), min search as an inner loop; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: restructured into an Entry struct with a member-wise operator= and an inline Swap (the temporary lives in a stack slot), min search as an inner loop; exact match verified; names and types await human review. */
 struct Entry {
   unsigned short key;
   unsigned short val;

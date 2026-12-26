@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061a3c end=0x00061cb0 symbol=FUN_00061a3c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds a basis from dir (up = Y unless dir is near-parallel to Y, then Z), rotates it by angle about dir (quaternion 0x1cd04 -> matrix 0x1cdb0, multiply 0x22598) and returns row 1. Mat4 is assigned (implicit trivial operator=: block copy with retail's element-8 lw/sw), not copy-constructed; matching idiom: the r3 self-assignment (m.r3 = m.r3) reproduces retail's reload/store of row 3. Names provisional. */
 struct Vec4 {
     float x, y, z, w;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c4a80 end=0x000c4bd4 symbol=FUN_000c4a80 lang=c99 rodata=0x002d0390 */
 /* Clone of src/eboot/c13e0_dispatch_000c13e0.c (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: restored the missing base object on every scalar access (the decompiler had dropped param_1), used an array form for the two fields whose address CSE otherwise stole t0, and flipped the case-5/6 arms so the non-null path stays inline; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: restored the missing base object on every scalar access (the decompiler had dropped param_1), used an array form for the two fields whose address CSE otherwise stole t0, and flipped the case-5/6 arms so the non-null path stays inline; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001cc60 end=0x0001cd38 symbol=FUN_0001cc60 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag d1) from the lane-ag5 near miss; minimised to two edits: (int) on the stride added to the table pointer and the loop bound spelled rev <= 1023. Exact match verified; names and types await human review. */
 
 struct Entry {

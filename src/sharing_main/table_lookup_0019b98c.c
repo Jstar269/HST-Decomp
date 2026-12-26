@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019b98c end=0x0019ba18 symbol=FUN_0019b98c lang=c99 */
 /* Clone of src/eboot/table_lookup_0018f1ac.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (candidate hstgen.py a1/v0 restructured with structs; row offset written as i * 12 + (int)rows via a local); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; candidate hstgen.py a1/v0 restructured with structs; row offset written as i * 12 + (int)rows via a local); exact match verified; names and types await human review. */
 extern char DAT_002d10cc;
 extern char DAT_002d10d0;
 extern char DAT_002d10d4;

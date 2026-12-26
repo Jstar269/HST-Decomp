@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010d488 end=0x0010d510 symbol=FUN_0010d488 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Insertion sort of a range of object pointers by the float at +0x20, larger keys first (the std-style loop
    `for (k = i; first < j && comp(val, *--k); --j) *j = *k;` with a stateless comparator functor and a one-pointer
    iterator class whose operator!= is written as !(a == b)). The comparator functor is what keeps the shift load

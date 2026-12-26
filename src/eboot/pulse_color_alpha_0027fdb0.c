@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027fdb0 end=0x0027fed8 symbol=FUN_0027fdb0 lang=c99 */
-/* Hand-written reconstruction from the disassembly, built on the exact sibling 0x0027fcbc (same per-channel clamped pulse) plus the top-byte table write of 0x0027fc70 and the wip near miss fade_color_0027fdb0; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, built on the exact sibling 0x0027fcbc (same per-channel clamped pulse) plus the top-byte table write of 0x0027fc70 and the wip near miss fade_color_0027fdb0; exact match verified; names and types await human review. */
 #include "hst/color_pulse.h"
 
 extern unsigned char DAT_002caa58[];

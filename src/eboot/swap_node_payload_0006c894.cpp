@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006c894 end=0x0006c934 symbol=FUN_0006c894 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Exchanges the payload of two node records (the word at +0, the owner pointer at +4, the flag byte
    at +8 and the word at +0xc) and then re-points each owner back-reference at the node it now
    holds: the owner word at +8 keeps its low bit and gets the node address (node + 4), or, when the

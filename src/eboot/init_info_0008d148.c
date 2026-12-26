@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d148 end=0x0008d1ec symbol=FUN_0008d148 lang=c99 helpers=FUN_0008cae8@0x0008cae8-0x0008cb14 */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0008d148.c) corrected by hand: FUN_0008cae8 is the empty variadic log stub, defined static in front and placed by helpers= (this is what moves the shared -1 into v1); the three halfword stores write -1; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: FUN_0008cae8 is the empty variadic log stub, defined static in front and placed by helpers= (this is what moves the shared -1 into v1); the three halfword stores write -1; readability pass; exact match verified; names and types await human review. */
 #include "hst/entry_records.h"
 
 extern char DAT_002beaa8[];

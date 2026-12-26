@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004700c end=0x00047054 symbol=FUN_0004700c lang=c99 */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of src/sharing_main/param_block_init_00047364.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/param_block_init_00047364.c); exact match verified; names and types await human review. */
 typedef struct Rec {
     float f0;
     float f4;

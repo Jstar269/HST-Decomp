@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d9638 end=0x000d9774 symbol=FUN_000d9638 lang=c++ */
 /* Clone of src/eboot/string_copy_ctor_000d5948.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (wip near miss FUN_000d9638 as hint); exact match verified; matching idiom: Vec3 as `float v[3]` so the struct copy is retail's batched lwc1 x3 / swc1 x3, a named `False tag;` for the first callee (`lb t1,44(sp)`), and the vector-copy recipe of 0x001a673c; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss FUN_000d9638 as hint); exact match verified; matching idiom: Vec3 as `float v[3]` so the struct copy is retail's batched lwc1 x3 / swc1 x3, a named `False tag;` for the first callee (`lb t1,44(sp)`), and the vector-copy recipe of 0x001a673c; names and types await human review. */
 struct False {};
 struct IntVec { int *data; int size; int cap; };
 struct Vec3 { float v[3]; };

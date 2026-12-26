@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ede8 end=0x0015ee74 symbol=FUN_0015ede8 lang=c99 */
-/* Hand-written reconstruction from the disassembly (adapted from the EBOOT twin src/eboot/log_object_entry_00152c60.c, Sharing addresses substituted: DAT_003e9630 log flag, FUN_00158b2c, FUN_0015bb68 print, FUN_00157ec0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the EBOOT twin src/eboot/log_object_entry_00152c60.c, Sharing addresses substituted: DAT_003e9630 log flag, FUN_00158b2c, FUN_0015bb68 print, FUN_00157ec0); exact match verified; names and types await human review. */
 extern unsigned char DAT_003e9630;
 extern char DAT_00383a64;
 extern char DAT_00383a68;

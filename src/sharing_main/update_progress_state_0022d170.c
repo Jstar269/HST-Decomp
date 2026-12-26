@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d170 end=0x0022d1f8 symbol=FUN_0022d170 lang=c99 */
 /* Clone of src/eboot/update_progress_state_0021dbfc.c (hstclone.py tag km3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: store the source field before calculating the percentage from that stored value. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: store the source field before calculating the percentage from that stored value. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

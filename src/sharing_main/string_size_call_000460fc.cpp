@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000460fc end=0x00046148 symbol=FUN_000460fc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the string size is a 7-bit bitfield view of the first byte (lbu; sll; srl), the halfword argument is passed by the address of the parameter itself, and the uninitialised char[4] slot is passed by address and by value (matching idiom: uninitialised char buf[4]); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the string size is a 7-bit bitfield view of the first byte (lbu; sll; srl), the halfword argument is passed by the address of the parameter itself, and the uninitialised char[4] slot is passed by address and by value (matching idiom: uninitialised char buf[4]); exact match verified; names and types await human review. */
 struct ShortRep {
   unsigned char isLong : 1;
   unsigned char len : 7;

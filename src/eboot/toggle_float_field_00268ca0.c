@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00268ca0 end=0x00268d3c symbol=FUN_00268ca0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (via the lane od3 near-miss wip; hstgen tag not recorded) corrected by hand: the callee FUN_0005f110 gets its dropped float argument 0.0f (shares the zero with the compare); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (via the lane od3 near-miss wip; hstgen tag not recorded) corrected by an AI agent: the callee FUN_0005f110 gets its dropped float argument 0.0f (shares the zero with the compare); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern void FUN_0005f110(void *, float);
 struct Inner

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002250cc end=0x00225168 symbol=FUN_002250cc lang=c++ data=0x00397e44 */
 /* Clone of src/eboot/vec_reserve_0010984c.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00397e44-0x00397e58) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container reserve for a 8-byte element type: length check against max_size (0xffffffff / 8), allocate
    n elements through an allocator temporary (32-byte frame), report failures on newlib stderr and abort.
    Names provisional. */

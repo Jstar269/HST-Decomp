@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001caee4 end=0x001cb204 symbol=FUN_001caee4 lang=c99 */
-/* Hand-written reconstruction from the pseudocode; near miss, not installed. See the trailing note. */
+/* Reconstruction by an AI agent from the pseudocode; near miss, not installed. See the trailing note. */
 #include "hst/types.h"
 typedef struct { int *begin; int count; int cap; } Vec;
 

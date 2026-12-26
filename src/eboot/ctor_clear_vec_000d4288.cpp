@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4288 end=0x000d42fc symbol=FUN_000d4288 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the trailing `items_size = 0` is an inline `int n = items_size; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d5798 is an empty tag temporary; same recipe as ctor_clear_vec_000d3204; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the trailing `items_size = 0` is an inline `int n = items_size; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d5798 is an empty tag temporary; same recipe as ctor_clear_vec_000d3204; readability pass; exact match verified; names and types await human review. */
 struct Alloc {};
 struct Tag {};
 /* Owner of two vectors: pointers at 0x3c (data, size, capacity) and records at 0x48. */

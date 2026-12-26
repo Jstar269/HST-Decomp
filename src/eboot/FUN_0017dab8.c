@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017dab8 end=0x0017db50 symbol=FUN_0017dab8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a, variant v0) corrected by hand: if/else order inverted and the float product regrouped to the retail evaluation order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a, variant v0) corrected by an AI agent: if/else order inverted and the float product regrouped to the retail evaluation order; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_mgr.h"
 
 extern int FUN_0016bc7c();

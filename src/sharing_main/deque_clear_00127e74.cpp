@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00127e74 end=0x00127f1c symbol=FUN_00127e74 lang=c++ */
 /* Clone of src/eboot/deque_clear_0011c8f0.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque<12-byte T> (42 per block) clear(): destroy [begin(), end()) (0x11e3e8 over iterators made by
    0x11ed04), size = 0, then free all but two blocks and recentre (21), or reset start when at most one block
    remains. Same types as deque_pop_front_0011c998.cpp (its size == 1 path). Names provisional. */

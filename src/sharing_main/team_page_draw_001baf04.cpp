@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001baf04 end=0x001bb56c symbol=FUN_001baf04 lang=c++ */
-/* Hand-written reconstruction: port of team_page_draw_001ad89c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of team_page_draw_001ad89c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the team page: the up/down arrows and the number of each team's row, then the four player names. With
    rules kind 0 or 4 only one name per team is shown. `active` shows the cursor on the chosen team. */
 #include "hst/match_entry_screen.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00091e14 end=0x000920b8 symbol=FUN_00091e14 lang=c++ */
-/* Clone of src/eboot/ball_path_predict_00090214.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
+/* Clone of src/eboot/ball_path_predict_00090214.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
 /* Steps a copy of the ball ahead and records each position until the second bounce; a record also says whether the
    point is inside the court limits. */
 struct Vec4 {

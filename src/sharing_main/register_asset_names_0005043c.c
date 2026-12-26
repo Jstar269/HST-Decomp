@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005043c end=0x000505ac symbol=FUN_0005043c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sharing twin of src/eboot/register_asset_names_0004fb88.c (EBOOT 0x4fb88), the same source with the addresses
    substituted. Iterates the asset bank's name table and registers names missing from the list (lock/assert idiom;
    the object compiled with opt_strength_reduction off). */

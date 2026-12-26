@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d8228 end=0x000d8334 symbol=FUN_000d8228 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restructured as do/while loops, packed signature as an int, rebuilt table lookup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restructured as do/while loops, packed signature as an int, rebuilt table lookup; exact match verified; names and types await human review. */
 
 struct Obj {
   short src[6];

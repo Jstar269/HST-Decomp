@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b9834 end=0x001b9b0c symbol=FUN_001b9834 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from wip/FUN_001b9834_001b9834.cpp, lane km5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from wip/FUN_001b9834_001b9834.cpp, lane km5); exact match verified; names and types await human review. */
 #include "hst/event_cam.h"
 
 extern EvCamHost *DAT_003415ac;

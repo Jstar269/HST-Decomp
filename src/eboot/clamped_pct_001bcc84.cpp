@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bcc84 end=0x001bcd64 symbol=FUN_001bcc84 lang=c++ */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of src/sharing_main/clamped_pct_001caa6c.cpp: ratio of the fields at +0x44/+0x48 (num/den) clamped to [DAT_002e9d70, DAT_002e9d74], 0.0f when the divisor is 0, then 100 * ratio clamped to [DAT_002e9d78, DAT_002e9d7c]; matching idiom: the two zero-initialised `+=` accumulators of the src/eboot/pct_001bca0c.cpp family keep retail's `move aN,zero; addu`; the clamps are the const-reference Clamp of 0x113580); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/clamped_pct_001caa6c.cpp: ratio of the fields at +0x44/+0x48 (num/den) clamped to [DAT_002e9d70, DAT_002e9d74], 0.0f when the divisor is 0, then 100 * ratio clamped to [DAT_002e9d78, DAT_002e9d7c]; matching idiom: the two zero-initialised `+=` accumulators of the src/eboot/pct_001bca0c.cpp family keep retail's `move aN,zero; addu`; the clamps are the const-reference Clamp of 0x113580); exact match verified; names and types await human review. */
 #include "hst/stat_record.h"
 
 extern float DAT_002e9d70;

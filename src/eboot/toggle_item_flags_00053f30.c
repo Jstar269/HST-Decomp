@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053f30 end=0x00054010 symbol=FUN_00053f30 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the two nested lists of a scene object (the list head is the member at +8 plus 0x10) and sets or
    clears bit 0x10 of the flag u8 at +0x33 of every leaf item, depending on the mode argument.
    Names provisional. */

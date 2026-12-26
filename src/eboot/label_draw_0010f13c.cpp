@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f13c end=0x0010f38c symbol=FUN_0010f13c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes fm8 and fm10); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes fm8 and fm10); exact match verified; names and types await human review. */
 /* Draws a text label: scales it by language, centres it on its origin when asked and draws it in black with the
    label's alpha through either of the two text drawers. */
 enum { LANGUAGE_WIDE_FIRST = 9 };

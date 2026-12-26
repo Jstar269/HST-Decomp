@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015e33c end=0x0015e470 symbol=FUN_0015e33c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Alloc {};
 

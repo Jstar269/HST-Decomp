@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00125230 end=0x001252d0 symbol=FUN_00125230 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Returns 1 when none of six state flags (two helper calls and four byte flags) is set. Matching idiom: `int r = ..; if (!r) r = ..; return r ^ 1;`; `return !(a || b ...)` adds a trailing andi 0xff. */
 struct GameA {
   char pad0[0x5e];

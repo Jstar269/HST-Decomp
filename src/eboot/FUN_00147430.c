@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00147430 end=0x001474c0 symbol=FUN_00147430 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the first copied field typed int (the rest are floats); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the first copied field typed int (the rest are floats); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct FloatBlock {

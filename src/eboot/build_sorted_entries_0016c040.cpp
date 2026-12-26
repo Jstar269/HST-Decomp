@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016c040 end=0x0016c574 symbol=FUN_0016c040 lang=c++ */
 /* Clone of src/sharing_main/build_sorted_entries_001782b8.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (structure and helper types taken from the sibling build_sorted_entries_0025fa78.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure and helper types taken from the sibling build_sorted_entries_0025fa78.cpp); exact match verified; names and types await human review. */
 /* Collects entries of a group into a pointer vector (optional sentinel first), reorders it by sorted (score, index) pairs and returns the number of counted items through outCount. Matching idioms (as in the sibling): `#pragma opt_strength_reduction off`; the entry copied into a second pointer (`Entry *m = new Entry; e = m;`); first push_back through back() = at(size - 1), the later ones through data[size - 1]; an unused empty Tag on the inline push_back; loop bound through a const getter; `count = 0` set right before the loop; `shrink(n, Alloc())` before the out-of-line destructor call. New here: the byte flag is tested as plain `if (flagB)` (`!= 0` makes MWCC hoist an andi copy and spill that instead of the parameter's home slot), the 2-bit signed field at +0x65 is a bit-field (lb; sll; sra), and `flagB != 0` is the first arm. */
 #pragma opt_strength_reduction off
 struct Tag {};

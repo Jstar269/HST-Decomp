@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002930c8 end=0x00293194 symbol=FUN_002930c8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/ctl_obj.h"
 
 typedef struct { float x, y, z, w; } Vec4;

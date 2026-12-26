@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00043264 end=0x00043530 symbol=FUN_00043264 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Text layout pass over a Font (the object text_layout_string_001a4184.cpp passes to FUN_0004495c): walks the string, appends the glyph codes to the Font's 2048-entry code buffer (buf, cursor cur) and starts a new line record (recs, cursor rcur) at every newline (code 10), returning the widest line; both arrays are real members, so the end tests are `buf + 2048` / `buf + 2047` (a raw `(char *)f + 0x106a` is hoisted into a saved register). Matching idioms: `switch (code)` with the default written FIRST, then `case 0:`, then `case 10:` (an if/else-if chain lays the newline block out first), the ternary `maxw = linew > maxw ? linew : maxw` (an `if` threads the skip branch past the shared `b`), and `if (*s != 0) for (;;) { ..; if (*s == 0) break; }` (a `while (*s != 0 && ..)` is rotated and gives 141 differing words). */
 struct Rec {
     float x;            /* 0x00 */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aee6c end=0x001aef94 symbol=FUN_001aee6c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: both mode tests are switches (case 0/case 4 sharing a body, default else/return), typed structs with the info sub-object addressed through a pointer, shared pointer loads; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: both mode tests are switches (case 0/case 4 sharing a body, default else/return), typed structs with the info sub-object addressed through a pointer, shared pointer loads; readability pass; exact match verified; names and types await human review. */
 enum { MODE_OFFSET = 0x3f };   /* amount subtracted from the two shorts (63.0f is set as the float value) */
 
 struct Target { char pad[0x60]; float value; };

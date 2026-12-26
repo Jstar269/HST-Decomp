@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00122888 end=0x00122a80 symbol=FUN_00122888 lang=c99 */
-/* Hand-written reconstruction from the disassembly (near miss wip/state_ctor_00122888.c, completed: third argument of FUN_00124bf8 is the state pointer; matching idioms: #pragma opt_strength_reduction off, explicit byte-offset loop variable `off` next to the index `i`, and a char * cast on the first slot store so its address is not CSE'd with the later ones); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/state_ctor_00122888.c, completed: third argument of FUN_00124bf8 is the state pointer; matching idioms: #pragma opt_strength_reduction off, explicit byte-offset loop variable `off` next to the index `i`, and a char * cast on the first slot store so its address is not CSE'd with the later ones); exact match verified; names and types await human review. */
 #include "hst/actor_state.h"
 
 extern void FUN_0001f06c(void);

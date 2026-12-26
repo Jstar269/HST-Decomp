@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bab80 end=0x000bac2c symbol=FUN_000bab80 lang=c++ */
 /* Clone of src/eboot/rotate_records_000b7890.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (std::rotate, forward-iterator form, 80-byte records; matching idiom: first read through `*(It *)&first.p` so it is homed in memory, trailing empty Tag parameter); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (std::rotate, forward-iterator form, 80-byte records; matching idiom: first read through `*(It *)&first.p` so it is homed in memory, trailing empty Tag parameter); exact match verified; names and types await human review. */
 
 struct Rec {
     char data[80];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020fdd4 end=0x0020fef4 symbol=FUN_0020fdd4 lang=c++ */
 /* Clone of src/eboot/state_machine_step_00201604.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct VC {
     virtual void s0();
     virtual void s1(int);

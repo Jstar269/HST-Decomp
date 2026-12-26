@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002306d0 end=0x002307d4 symbol=FUN_002306d0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Follows the sibling src/sharing_main/init_clamped_entries_00230c40.cpp (same entry loop and const-reference Clamp, five entries here); FUN_0023080c takes the object Ghidra dropped; the +0x70 entry is the polymorphic object whose second virtual is called with 0. */
 extern "C" {
 extern unsigned DAT_0039835c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aef94 end=0x001af0d8 symbol=FUN_001aef94 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn6), restructured by hand: p+28 sub-record, Node items accessed through an inline unsigned operator[] (keeps the loop index un-strength-reduced); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn6), restructured by an AI agent: p+28 sub-record, Node items accessed through an inline unsigned operator[] (keeps the loop index un-strength-reduced); exact match verified; names and types await human review. */
 extern int DAT_002e2138;
 extern int DAT_002e213c;
 extern "C" void FUN_001a9e34(int);

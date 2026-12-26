@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bc7e0 end=0x001bca0c symbol=FUN_001bc7e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_record.h"
 struct Stats {
     unsigned char a, b;

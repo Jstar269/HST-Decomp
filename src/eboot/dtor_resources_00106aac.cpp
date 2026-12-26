@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00106aac end=0x00106bb4 symbol=FUN_00106aac lang=c++ */
 /* Clone of src/sharing_main/dtor_resources_0010c634.cpp (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by hand: base destructor inlining and double null checks; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent: base destructor inlining and double null checks; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

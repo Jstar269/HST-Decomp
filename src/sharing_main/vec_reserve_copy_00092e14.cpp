@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00092e14 end=0x00092f18 symbol=FUN_00092e14 lang=c++ */
 /* Clone of src/eboot/vec_reserve_copy_0009117c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_copy_001160a0.cpp with a 32-byte element: int, byte, int, then a 16-aligned Vec4 member whose user memberwise copy ctor gives the interleaved lwc1/swc1 pairs; the destructor clears size through shrink(n, Alloc()) before operator delete); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_copy_001160a0.cpp with a 32-byte element: int, byte, int, then a 16-aligned Vec4 member whose user memberwise copy ctor gives the interleaved lwc1/swc1 pairs; the destructor clears size through shrink(n, Alloc()) before operator delete); exact match verified; names and types await human review. */
 struct Tag {};
 struct Alloc {};
 struct Vec4 {

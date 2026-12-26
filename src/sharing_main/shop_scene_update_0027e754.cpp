@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027e754 end=0x0027f7e4 symbol=FUN_0027e754 lang=c++ rodata=0x002daf6c data=0x003a6ef0 */
-/* Hand-written reconstruction: port of shop_scene_update_0026d714.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shop_scene_update_0026d714.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop: reads the buttons, changes the page or the entry, runs the state's own step and shows the
    notices of new goods. */
 #include "hst/pad_buttons.h"

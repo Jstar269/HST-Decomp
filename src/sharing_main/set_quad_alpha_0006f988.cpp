@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f988 end=0x0006ff9c symbol=FUN_0006f988 lang=c++ */
-/* Hand-written reconstruction: port of set_quad_alpha_0006e28c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of set_quad_alpha_0006e28c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Give the four corners of a quad a grey colour with this alpha, in the next vertex buffer of its batch
    (FUN_0006f80c.c sets the four positions the same way). */
 typedef unsigned char u8;

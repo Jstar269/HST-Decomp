@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b6164 end=0x000b65a8 symbol=FUN_000b6164 lang=c++ */
-/* Hand-written reconstruction: port of key_flag_lookup_000b2fc0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of key_flag_lookup_000b2fc0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 
 extern "C" {

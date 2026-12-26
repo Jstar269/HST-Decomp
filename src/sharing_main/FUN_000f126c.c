@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f126c end=0x000f1354 symbol=FUN_000f126c lang=c99 */
 /* Clone of src/eboot/FUN_000ebd14.c (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag q4, float variant) corrected by hand: the int field and the 1.0f constants typed; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q4, float variant) corrected by an AI agent: the int field and the 1.0f constants typed; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

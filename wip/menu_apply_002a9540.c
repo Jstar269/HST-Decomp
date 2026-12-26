@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a9540 end=0x002a9950 symbol=FUN_002a9540 lang=c99 */
-/* Hand-written reconstruction from the pseudocode; measured draft, see trailing note. */
+/* Reconstruction by an AI agent from the pseudocode; measured draft, see trailing note. */
 #include "hst/types.h"
 typedef int code();
 

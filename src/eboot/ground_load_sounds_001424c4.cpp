@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001424c4 end=0x001428d4 symbol=FUN_001424c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Ground (ClassGround.cpp) sound setup: reads the sound effects of the stage from a CSV file into a vector sorted by
    request number, then the positions that play them from a data file. */
 #pragma inline_depth(8)

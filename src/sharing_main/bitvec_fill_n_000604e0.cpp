@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000604e0 end=0x000605c0 symbol=FUN_000604e0 lang=c++ rodata=0x002c8fb0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct BitIt {
     unsigned *p;
     unsigned mask;

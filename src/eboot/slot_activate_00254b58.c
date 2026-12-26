@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00254b58 end=0x00254bd0 symbol=FUN_00254b58 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: replaced numeric address 0x34179c with &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: replaced numeric address 0x34179c with &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/slot_queue.h"
 

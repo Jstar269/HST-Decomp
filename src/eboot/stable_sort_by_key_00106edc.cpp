@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00106edc end=0x00106ff0 symbol=FUN_00106edc lang=c++ */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of src/sharing_main/stable_sort_by_key_0010cc9c.cpp, identical masked code: addresses substituted); exact match verified (the iterators are a one-pointer class taken by value, which gives retail's prologue: n computed from a0/a1 before the home copies, first in s0 and last in s1; plain pointer parameters swap s0/s1); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/stable_sort_by_key_0010cc9c.cpp, identical masked code: addresses substituted); exact match verified (the iterators are a one-pointer class taken by value, which gives retail's prologue: n computed from a0/a1 before the home copies, first in s0 and last in s1; plain pointer parameters swap s0/s1); names and types await human review. */
 /* MSL-style stable sort of a range of object pointers by the float at +0x20, larger keys first: ranges of two are
    swapped in place, up to 20 elements go to the insertion sort FUN_001076c8, longer ranges get a temporary buffer
    (FUN_0010763c returns {pointer, count}; freed with operator delete[] FUN_000009e4) and the buffered merge sort

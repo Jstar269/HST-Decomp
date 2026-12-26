@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bd514 end=0x000bd580 symbol=FUN_000bd514 lang=c99 */
 /* Clone of src/eboot/FUN_000ba1d0.c (hstclone.py tag s10171846c1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: modeled the 64-byte matrix temporary and copied its fourth row field by field; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: modeled the 64-byte matrix temporary and copied its fourth row field by field; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { Vec4 row[4]; } Mat4;
 extern int DAT_003e19f0;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022fcdc end=0x002300c0 symbol=FUN_0022fcdc lang=c++ data=0x00398fc4 */
-/* Hand-written reconstruction: port of event_item_mode_00220768.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of event_item_mode_00220768.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

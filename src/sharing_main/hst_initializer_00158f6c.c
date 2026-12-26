@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00158f6c end=0x00159024 symbol=FUN_00158f6c lang=c99 */
 /* Clone of src/eboot/hst_initializer_0014d484.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the loop counter is an unsigned local declared before the u8-offset local (counter s1, offset s0, sltiu); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the loop counter is an unsigned local declared before the u8-offset local (counter s1, offset s0, sltiu); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b162c;

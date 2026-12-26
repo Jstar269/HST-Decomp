@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019ee00 end=0x0019f044 symbol=FUN_0019ee00 lang=c++ */
 /* Clone of src/eboot/cdeque_push_back_0011d894.cpp (hstclone.py tag u6fr2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the EBOOT twin near miss wip/cdeque_push_back_0019ee00.cpp: Iter has a user-declared copy constructor, begin() returns a named local and operator< reads x.first once); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the EBOOT twin near miss: Iter has a user-declared copy constructor, begin() returns a named local and operator< reads x.first once); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: push_back(x). Fast path constructs at (start + size) % cap;
    otherwise grow to the capacity from 0x12a6e4 into a temporary cdeque, copy the elements through the
    wrap-aware iterator operator<, construct x, swap, and let the temporary's destructor clear (0x1289b8) and free

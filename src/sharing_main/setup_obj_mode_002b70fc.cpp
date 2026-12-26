@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b70fc end=0x002b718c symbol=FUN_002b70fc lang=c++ */
-/* Hand-written reconstruction from the disassembly (port of the matched EBOOT twin src/eboot/setup_obj_mode_002a796c.c, typed as structs, the lower bound as an inline Max(const T &, const T &) returning a reference, which gives retail's select of the stack-temporary address; the address argument is computed before the two zero stores); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (port of the matched EBOOT twin src/eboot/setup_obj_mode_002a796c.c, typed as structs, the lower bound as an inline Max(const T &, const T &) returning a reference, which gives retail's select of the stack-temporary address; the address argument is computed before the two zero stores); exact match verified; names and types await human review. */
 struct Sub {
   char pad0[0xd8];
   int fd8;

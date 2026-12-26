@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020fef4 end=0x0020ffe0 symbol=FUN_0020fef4 lang=c++ */
 /* Clone of src/eboot/set_sub_floats_00201724.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: virtual slot-1 calls (`lw t9,12(t9)`) as a polymorphic member call s1(1) on all three objects (the first call's a1 = 1 is shared with the constant stored to +0x710, Ghidra drops that argument), float stores of -240.0f/240.0f into a typed Sub60 field, DAT_003f3474 as a byte-addressed table pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: virtual slot-1 calls (`lw t9,12(t9)`) as a polymorphic member call s1(1) on all three objects (the first call's a1 = 1 is shared with the constant stored to +0x710, Ghidra drops that argument), float stores of -240.0f/240.0f into a typed Sub60 field, DAT_003f3474 as a byte-addressed table pointer; exact match verified; names and types await human review. */
 struct Virt { virtual void s0(); virtual void s1(int); };
 struct Sub60 { char pad[0x60]; float f60; };
 struct Obj {

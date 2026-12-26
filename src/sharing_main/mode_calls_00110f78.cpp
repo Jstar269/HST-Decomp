@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110f78 end=0x001112e4 symbol=FUN_00110f78 lang=c++ */
-/* Hand-written reconstruction from src/eboot/mode_calls_0010b150.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/mode_calls_0010b150.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Of the three shown items, clears the flag of the highlighted one (chosen by mode) and sets it on the other two. */
 #include "hst/types.h"
 #include "hst/mode_list.h"

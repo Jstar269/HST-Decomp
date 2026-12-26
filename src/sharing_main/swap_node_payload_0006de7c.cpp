@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006de7c end=0x0006df1c symbol=FUN_0006de7c lang=c++ */
 /* Clone of src/eboot/swap_node_payload_0006c894.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Exchanges the payload of two node records (the word at +0, the owner pointer at +4, the flag byte
    at +8 and the word at +0xc) and then re-points each owner back-reference at the node it now
    holds: the owner word at +8 keeps its low bit and gets the node address (node + 4), or, when the

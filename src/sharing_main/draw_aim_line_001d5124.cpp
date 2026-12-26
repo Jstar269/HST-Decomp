@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d5124 end=0x001d5398 symbol=FUN_001d5124 lang=c++ */
 /* Clone of src/eboot/draw_aim_line_001c6cfc.cpp (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the lane ol1 near miss in wip/); exact match verified; matching idiom: FUN_00022440 and FUN_00048bfc declared both as sret and as pointer-out functions; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the lane ol1 near miss in wip/); exact match verified; matching idiom: FUN_00022440 and FUN_00048bfc declared both as sret and as pointer-out functions; names and types await human review. */
 struct Tag {};
 
 struct Vec4 {

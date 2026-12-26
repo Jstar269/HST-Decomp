@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bd1b0 end=0x001bd2a8 symbol=FUN_001bd1b0 lang=c99 */
 /* Clone of src/eboot/struct_reset_fields_001afad8.c (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct {
     int words[474];
     int f768;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015e5d4 end=0x0015e86c symbol=FUN_0015e5d4 lang=c++ */
-/* Hand-written reconstruction: port of cmd_set_point_0015bc00.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cmd_set_point_0015bc00.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct Vec4 {

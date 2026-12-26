@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fd4f8 end=0x001fd5a8 symbol=FUN_001fd4f8 lang=c99 */
 /* Clone of src/eboot/mode_dispatch_teardown_001ef0fc.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Self {
     char pad0[0x40];
     int mode;

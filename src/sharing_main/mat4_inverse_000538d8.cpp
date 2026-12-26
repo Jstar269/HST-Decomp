@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000538d8 end=0x00054098 symbol=FUN_000538d8 lang=c++ */
-/* Hand-written reconstruction: port of mat4_inverse_00052e18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the elements and their 48 products as locals, defined in the order in which the 16 cofactors use them from the last one to the first. */
+/* Reconstruction by an AI agent: port of mat4_inverse_00052e18.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the elements and their 48 products as locals, defined in the order in which the 16 cofactors use them from the last one to the first. */
 /* Inverse of a 4x4 matrix by cofactors; the zero matrix when the determinant is zero. */
 #include "hst/mat4_rows.h"
 

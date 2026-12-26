@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ca4c end=0x0012cb38 symbol=FUN_0012ca4c lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: Vec4 element, reserve callee 0x12cb38); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: Vec4 element, reserve callee 0x12cb38); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Vec4 { float x, y, z, w; };

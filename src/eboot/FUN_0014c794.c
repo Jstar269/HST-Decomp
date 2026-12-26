@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c794 end=0x0014c820 symbol=FUN_0014c794 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256c) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256c) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/module_ctx.h"
 
 extern void FUN_0014f32c();

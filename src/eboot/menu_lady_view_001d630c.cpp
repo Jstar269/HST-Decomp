@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d630c end=0x001d688c symbol=FUN_001d630c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/view_setup.h"
 
 struct MenuLady {

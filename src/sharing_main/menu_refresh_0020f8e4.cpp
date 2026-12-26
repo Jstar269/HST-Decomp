@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f8e4 end=0x0020f9f8 symbol=FUN_0020f8e4 lang=c++ */
 /* Clone of src/eboot/menu_refresh_00201114.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 void FUN_0019fb6c(int *a, int *b, void *arg);
 void FUN_0020f718(void *self, void *entry, int mode, int idx);

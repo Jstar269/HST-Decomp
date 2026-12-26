@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ee980 end=0x001eec00 symbol=FUN_001ee980 lang=c99 */
 /* Clone of src/eboot/prize_sprite_init_001e075c.c (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Layout Layout;
 typedef struct Panel Panel;
 

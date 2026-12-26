@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa9a8 end=0x001aaab0 symbol=FUN_001aa9a8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/entry_panel.h"
 
 extern void FUN_000ffb3c(EntrySprite *, int);

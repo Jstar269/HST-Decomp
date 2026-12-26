@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4320 end=0x001d4390 symbol=FUN_001d4320 lang=c99 */
 /* Clone of src/eboot/conditional_state_reset_001c5f54.c (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: passed the named module address and two state values to the helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: passed the named module address and two state values to the helper; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

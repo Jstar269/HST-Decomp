@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bfbd8 end=0x001bfc3c symbol=FUN_001bfbd8 lang=c99 */
 /* Clone of src/eboot/FUN_001b1be0.c (hstclone.py tag c160307): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the handle tested first is FUN_00063930's argument (Ghidra dropped it, so retail loads it into a0); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the handle tested first is FUN_00063930's argument (Ghidra dropped it, so retail loads it into a0); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_000637a8();

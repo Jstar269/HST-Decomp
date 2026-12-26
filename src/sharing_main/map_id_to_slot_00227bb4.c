@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00227bb4 end=0x00227d2c symbol=FUN_00227bb4 lang=c99 */
 /* Clone of src/eboot/map_id_to_slot_0021869c.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 void FUN_00227bb4(int *param_1, int *param_2, int param_3)
 {
     if (param_3 == 0x8f) {

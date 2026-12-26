@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00179ad8 end=0x00179c00 symbol=FUN_00179ad8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* vector<vector<int>>::assign(n, x)-style: grow path (recommend FUN_0017a548, reallocate FUN_0017a62c, append n copies
    FUN_00179c00); otherwise copy-assign min(n, size) elements (inner assign FUN_00179fb0), then erase the tail
    (FUN_0017a4b4) or append n - size copies. The grow path is written as the fall-through after an if/else whose

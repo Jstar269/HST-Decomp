@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010c36c end=0x0010c5bc symbol=FUN_0010c36c lang=c++ */
-/* Hand-written reconstruction from src/eboot/FUN_00106958.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/FUN_00106958.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Adds the nodes that take part in the choice to the collection; the last argument marks the last one. */
 #include "hst/types.h"
 #include "hst/ui_node.h"

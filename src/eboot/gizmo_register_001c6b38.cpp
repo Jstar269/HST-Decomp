@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6b38 end=0x001c6bec symbol=FUN_001c6b38 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Registers a gizmo under an index: FUN_001c67e8 (add the gizmo to the list at +0x40 if absent), the warning
    "warning! same gizmo index (%d)\n" when FUN_001c70c0 already finds that index in the list at +0x88, then
    gizmo->index (+0x30) = index, +0x34 = 0 and push_back into the +0x88 pointer vector {data, size, cap}.

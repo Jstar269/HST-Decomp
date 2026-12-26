@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004cee8 end=0x0004cfac symbol=FUN_0004cee8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed prototypes, fd declared before size, the size test kept as the comma expression `(size = F(fd), size < 0)`, `fd >= 0` for the close test (the generated `-1 < fd` gives slti at); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed prototypes, fd declared before size, the size test kept as the comma expression `(size = F(fd), size < 0)`, `fd >= 0` for the close test (the generated `-1 < fd` gives slti at); exact match verified; names and types await human review. */
 extern char DAT_00376208[]; /* format string: LoadFile failed "%s" */
 extern void FUN_0004cd60(const char *fmt, ...);
 extern int FUN_0004cfac(const char *name, int a, int b);

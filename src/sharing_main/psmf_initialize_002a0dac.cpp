@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a0dac end=0x002a130c symbol=FUN_002a0dac lang=c++ helpers=FUN_002a130c@0x002a130c-0x002a1338 */
-/* Hand-written reconstruction: port of psmf_initialize_0028f5e4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of psmf_initialize_0028f5e4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/player_service.h"
 
 extern "C" {

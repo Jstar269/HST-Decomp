@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afa80 end=0x001afad8 symbol=FUN_001afa80 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: if/else order swapped (the flag-set branch first), typed pointers; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: if/else order swapped (the flag-set branch first), typed pointers; readability pass; exact match verified; names and types await human review. */
 #include "hst/game_state.h"
 
 typedef struct Dispatcher {

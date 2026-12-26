@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00123284 end=0x00123318 symbol=FUN_00123284 lang=c++ */
 /* Clone of src/eboot/draw_obj_dispatch_001180b0.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: the packed byte at +0x30 is a signed bitfield struct (1-bit flag, 3-bit selector at bits 3..5), +0x60/+0x61 are unsigned char, branches reordered (mode != 0 first), table pointer typed with the items array; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: the packed byte at +0x30 is a signed bitfield struct (1-bit flag, 3-bit selector at bits 3..5), +0x60/+0x61 are unsigned char, branches reordered (mode != 0 first), table pointer typed with the items array; exact match verified; names and types await human review. */
 struct Obj_00123284 {
     char pad0[0x30];
     signed char flag : 1;

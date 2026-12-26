@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b8bf0 end=0x000b9050 symbol=FUN_000b8bf0 lang=c++ */
-/* Hand-written reconstruction: port of inplace_merge_000b5900.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of inplace_merge_000b5900.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/inplace_merge_000b5900.cpp. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges two sorted neighbouring ranges of 80-byte records in place, with a buffer when it is large enough. */
 #include "hst/draw_sort.h"

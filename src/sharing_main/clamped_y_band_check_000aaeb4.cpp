@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aaeb4 end=0x000aaffc symbol=FUN_000aaeb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Follows the sibling src/sharing_main/clamp_vec4_x_000aaba8.cpp (same x clamp); FUN_0002245c takes the two vectors Ghidra dropped (a1/a2 passed through); y is read into a local before the two context calls, so it stays in $f20. */
 struct Vec4 {
     float x, y, z, w;

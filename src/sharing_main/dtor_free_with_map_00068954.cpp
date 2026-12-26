@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00068954 end=0x00068a00 symbol=FUN_00068954 lang=c++ */
 /* Clone of src/eboot/dtor_free_with_map_00067500.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: installs the derived vtable, calls the seventh virtual (vtable slot at +32),
    feeds the member at +0x3c into FUN_00068d80 with the address of the member at +0x40 and the value
    of the member at +0x44, then calls FUN_0001ed28 and frees the object when the flag is positive.
@@ -8,7 +8,7 @@
    and the three frame locals are declared in the order out / local_8 / local_c but assigned in the
    order local_c / local_8.
    Names provisional. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 struct VC {
   virtual void v0();
   virtual void v1();

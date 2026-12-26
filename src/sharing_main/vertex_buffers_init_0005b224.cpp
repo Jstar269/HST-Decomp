@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005b224 end=0x0005b398 symbol=FUN_0005b224 lang=c++ */
-/* Clone of src/eboot/vertex_buffers_init_0005a500.cpp: addresses substituted, the assertion of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Clone of src/eboot/vertex_buffers_init_0005a500.cpp: addresses substituted, the assertion of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Makes one or two vertex buffers and, unless told to keep them as they are, fills them with grey or white. */
 #pragma inline_depth(8)
 #pragma exceptions off

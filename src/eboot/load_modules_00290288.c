@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00290288 end=0x002903cc symbol=FUN_00290288 lang=c99 data=0x002ff474 */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x00290288.c as a guide): early return for the already-loaded flag, shared fail label placed after the success return, declaration order i, name, id, names, handles for the saved registers; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002ff474-0x002ff4e2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x00290288.c as a guide): early return for the already-loaded flag, shared fail label placed after the success return, declaration order i, name, id, names, handles for the saved registers; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002ff474-0x002ff4e2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #define MODULE_COUNT 2 /* modules loaded and started, in table order */
 
 extern unsigned char DAT_0034a7f8;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c09d0 end=0x000c0ab8 symbol=FUN_000c09d0 lang=c++ data=0x0037bdcc */
 /* Clone of src/eboot/replace_slot_obj_000bd480.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0037bdcc-0x0037be16) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by hand: typed 7-byte entry struct (unsigned char on = lbu) and slot array member addressed as g->slots[idx] at every use (the local-pointer form flips the addu operands), allocation stored with the merged store (beqzl) and o->c written through the new object; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by an AI agent: typed 7-byte entry struct (unsigned char on = lbu) and slot array member addressed as g->slots[idx] at every use (the local-pointer form flips the addu operands), allocation stored with the merged store (beqzl) and o->c written through the new object; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003b06b0;
 extern int FUN_00000a90(...);

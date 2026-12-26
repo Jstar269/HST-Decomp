@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b584 end=0x0001b6b0 symbol=FUN_0001b584 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: strength reduction disabled to preserve the final indexed copy. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: strength reduction disabled to preserve the final indexed copy. */
 
 struct PoolSlot0001b584 {
     unsigned char unknown_00[8];

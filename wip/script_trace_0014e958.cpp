@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e958 end=0x0014ea74 symbol=FUN_0014e958 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (byte-identical apart from the 4 jal targets of the static stub, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (byte-identical apart from the 4 jal targets of the static stub, see trailing comments); names and types await human review. */
 struct Thing { char pad[8]; int kind; };
 struct Node { char pad[0x18]; int depth; Thing *thing; };
 struct Obj {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00203860 end=0x00203f80 symbol=FUN_00203860 lang=c++ */
-/* Hand-written reconstruction: port of save_apply_001f5260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of save_apply_001f5260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/save_record.h"
 
 /* State of a tournament and when it was reached; not plain data, so an assignment copies member by member. */

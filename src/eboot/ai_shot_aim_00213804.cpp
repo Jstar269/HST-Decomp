@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00213804 end=0x00213b78 symbol=FUN_00213804 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `land` points at the returned temporary itself (a named copy or a const reference builds the arguments of the next call in the other order). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `land` points at the returned temporary itself (a named copy or a const reference builds the arguments of the next call in the other order). */
 #include "hst/vec4_math.h"
 
 struct Input {

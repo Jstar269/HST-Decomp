@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001002fc end=0x0010052c symbol=FUN_001002fc lang=c++ */
 /* Clone of src/eboot/virtual_slot3_sweep_000fabc0.cpp (hstclone.py tag s10170158a4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* When the byte at +0x155 is set and the game state word (+0x3c of DAT_003e19f0) is neither 9 nor 2 (or there is no game), calls 0x1ed06c with the pointer at +0x94; otherwise, if bit 0x800 of DAT_0037c440 is set, calls virtual slot 3 (vtable +20) on a run of member objects (some null-checked, two gated on a float at +0x78 of the object at +0x9c / +0xbc), then 0xf293c, 0xf2bf4, slot 2 of the object at +0x88, 0xf6c48 twice, and in state 6 with DAT_003e1e84+0xa0 below 2 calls 0x1eab70. Matching idioms: the else branch holds the long body (retail lays the 0x1ed06c arm out first), the state test is a one-case switch. */
 struct VC {
   virtual void s0();

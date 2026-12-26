@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d71a8 end=0x000d7410 symbol=FUN_000d71a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Red-black tree node teardown (map<string, T>-style: node = left, right, parent, value at +12 whose first
    member is a short-string-optimised string). Retail is the out-of-line copy of a recursive inline

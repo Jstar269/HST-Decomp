@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a0578 end=0x000a0738 symbol=FUN_000a0578 lang=c99 */
 /* Clone of src/sharing_main/FUN_000a2b84.c (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the state reload for the FUN_001b55a0 argument needs a cast to an identical-layout struct view (Self2); a plain self->state is CSE'd with the 0xd0 compare. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the state reload for the FUN_001b55a0 argument needs a cast to an identical-layout struct view (Self2); a plain self->state is CSE'd with the 0xd0 compare. */
 typedef struct Node { char pad[0xf0]; int code; } Node;
 typedef struct Link { char pad[0x58]; Node *node; } Link;
 typedef struct Global95c4 { char pad[0x8c]; int mode; char pad1[0x128 - 0x90]; int target; } Global95c4;

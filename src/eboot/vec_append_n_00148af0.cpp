@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00148af0 end=0x00148cb4 symbol=FUN_00148af0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer, instance whose element (12 bytes, copy
    constructor 0x146b88) keeps the fill and move-in helpers out of line (0x148d5c, 0x148cb4, each taking an
    empty tag by value). Grow the capacity (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ba8a8 end=0x001ba9b4 symbol=FUN_001ba8a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Ent48 {
   unsigned char flag;

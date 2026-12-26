@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001519b4 end=0x00151acc symbol=FUN_001519b4 lang=c++ data=0x002dc568 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc568-0x002dc57b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc568-0x002dc57b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Script command "SetVisible %d %s": optional trace hook and debug print (0x14d044, variadic stub 0x14fd94,
    on/off strings), then resolve the target object by id (-1: the global player converted to its Obj base at
    +0xe0, a derived-to-base null-checked add; negative: the context object, read up front; < 100: manager

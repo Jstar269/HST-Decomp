@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d3574 end=0x001d3d38 symbol=FUN_001d3574 lang=c++ */
-/* Hand-written reconstruction: port of lobby_load_001c51dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_load_001c51dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* First step of the lobby: the first call loads every archive of the lobby, creates the menus and effects, enters the
    first room and opens the result prompt after a match. Later calls wait for the button or the time limit of that
    prompt and then start the lobby itself. */

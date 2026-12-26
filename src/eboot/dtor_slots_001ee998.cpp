@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ee998 end=0x001eed14 symbol=FUN_001ee998 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by hand: types, delete/if nesting, bool helper, camera struct, DAT_ extern arrays; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by an AI agent: types, delete/if nesting, bool helper, camera struct, DAT_ extern arrays; exact match verified; names and types await human review. */
 /* matching idiom: the four repeated `p != 0` tests per member destructor (inlined nested member dtors) and the bool helper with if/else assignment. */
 typedef unsigned int undefined4;
 struct VC { virtual ~VC(); };

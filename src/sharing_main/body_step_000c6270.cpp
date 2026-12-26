@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c6270 end=0x000c6da0 symbol=FUN_000c6270 lang=c++ */
-/* Hand-written reconstruction: port of body_step_000c2aa0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of body_step_000c2aa0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Moves a flying body by one tick: takes its place from the curve of the throw, tests the way against the world and, on a hit, works out how it bounces, slides or stops and starts a new curve from there. */
 #pragma inline_depth(8)
 

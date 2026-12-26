@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c0fb8 end=0x000c13e0 symbol=FUN_000c0fb8 lang=c++ rodata=0x002c0130 data=0x002d59dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the parameter block of the system's savedata dialog for the pack's mode and layout and starts the dialog.
    Returns 0 when it does not start. */
 #include "hst/data_pack.h"

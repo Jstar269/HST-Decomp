@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00269798 end=0x00269ab0 symbol=__ct__12WirelessMenuFv lang=c++ data=0x002fe05c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/wireless_menu.h"
 
 #define COUNT_OF(a) (sizeof(a) / sizeof((a)[0]))

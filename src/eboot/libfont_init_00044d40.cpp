@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044d40 end=0x00044e54 symbol=FUN_00044d40 lang=c++ */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 /* Loads and starts libfont.prx (retrying the load while it fails, sleeping through FUN_0001b880 between attempts),
    then creates the "gf_string_allocator" heap whose handle lives in DAT_0030ff7c. Each failure logs through
    FUN_00042dd8 on the reent stderr stream. Matching idiom: `#pragma opt_common_subs off` (the module path

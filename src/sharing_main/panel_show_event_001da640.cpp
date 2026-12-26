@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001da640 end=0x001da890 symbol=FUN_001da640 lang=c++ */
-/* Hand-written reconstruction from the disassembly, debug-build form of panel_show_event_001cbedc.cpp with the key builder out of line; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, debug-build form of panel_show_event_001cbedc.cpp with the key builder out of line; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/panel_data.h"
 

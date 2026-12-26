@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131e9c end=0x00131f8c symbol=FUN_00131e9c lang=c99 data=0x00381854 */
 /* Clone of src/eboot/FUN_00126c2c.c (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00381854-0x00381870) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag q2) corrected by hand: the member sub-object null test restored (Ghidra folded its offset into the compared constant); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q2) corrected by an AI agent: the member sub-object null test restored (Ghidra folded its offset into the compared constant); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b131c;

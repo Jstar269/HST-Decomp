@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f6690 end=0x000f6730 symbol=FUN_000f6690 lang=c++ */
 /* Clone of src/sharing_main/alloc_init_push_000fbd84.cpp (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates (72 bytes) and constructs an object, initialises it, and push_back()s the pointer onto the pointer vector at +4; the inline push_back stores through back() = at(size - 1) after incrementing size (index scaled before the data load), the full case calls the out-of-line grow helper with an empty tag. Names provisional. */
 struct Tag {};
 struct Obj;

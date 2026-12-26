@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bf660 end=0x001bf768 symbol=FUN_001bf660 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Written as one sequence of independent `if (slot >= 0)` blocks per mode: every test re-reads the member (the reloads sit in the bltzl slots), so retail's repeated `if (b >= 0)` pairs are two separate ifs. */
 struct Self { char pad[0x7ac]; int a; char pad1[4]; int b; char pad2[0x18]; int cur; float t; };
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011e790 end=0x0011ec54 symbol=FUN_0011e790 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reworked from the grow-back draft. The map holds a trailing sentinel after the data blocks.
    Like cdeque push-back and reserve, this container unit inlines nested iterator operations. */
 #pragma inline_depth(8)

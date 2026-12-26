@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018ab04 end=0x0018abec symbol=FUN_0018ab04 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the if/else-if chain on the state rewritten as a switch with cases 0..4 in source order (empty case 4); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the if/else-if chain on the state rewritten as a switch with cases 0..4 in source order (empty case 4); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/phase_screen.h"
 

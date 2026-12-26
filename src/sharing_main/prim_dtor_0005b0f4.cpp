@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005b0f4 end=0x0005b224 symbol=FUN_0005b0f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* primitive.cpp (assert strings): deleting destructor; when the object owns its two buffers, return each to the global free pool (push_back, out-of-line grow 0x5bc3c with an empty tag), asserting that the pool has room. Shape notes: the room check reads the pool size/capacity through separate extern words (DAT_003da6a8/ac, as in vec_reset_elements_0005b024.cpp) so push_back re-reads them; the tag is passed straight to the out-of-line grow. Names provisional. */
 extern const char DAT_00376c9c[];   /* "assertion \"%s\" failed: file \"%s\", line %d\n" */
 extern const char DAT_00376d10[];   /* "false" */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a47a0 end=0x001a47e8 symbol=FUN_001a47a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Obj {
     char pad[0x2ec];
     int f2ec;

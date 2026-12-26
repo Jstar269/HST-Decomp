@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00094978 end=0x00094fa4 symbol=FUN_00094978 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Node look-at controller (PCObject.cpp): while active (pos.w != 0; -1 = fading out) turn the controller's
    angles toward the target direction seen from the parent node (yaw/pitch limited to the DAT_ ranges, step per
    frame), then blend the node's own angles toward them by t and rebuild the node matrix keeping its row scales.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199104 end=0x001991cc symbol=FUN_00199104 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/install_flow.h"
 

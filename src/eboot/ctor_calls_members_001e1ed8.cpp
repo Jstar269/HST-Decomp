@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1ed8 end=0x001e1fb0 symbol=FUN_001e1ed8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_layout.h"
 
 enum { MEMBER_PANES = 5, MEMBER_ITEMS = 8, MEMBER_REFS = 22, MEMBER_PANE_ANIMS = 4 };

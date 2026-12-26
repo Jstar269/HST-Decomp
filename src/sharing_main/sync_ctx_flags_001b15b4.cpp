@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b15b4 end=0x001b174c symbol=FUN_001b15b4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ vector helpers with size() and operator[], separate else-if branches, and #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ vector helpers with size() and operator[], separate else-if branches, and #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
 typedef struct {
     char pad00[0x3c9];
     unsigned char f3c9;

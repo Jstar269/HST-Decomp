@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d934c end=0x000d9420 symbol=FUN_000d934c lang=c++ */
 /* Clone of src/eboot/vec_fill16_000d565c.cpp (hstclone.py tag fm1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the out-of-line append call is sunk below the else block and the else path reaches it through a goto that skips it; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the out-of-line append call is sunk below the else block and the else path reaches it through a goto that skips it; names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Tag_000d934c {};
 struct Elem_000d934c {

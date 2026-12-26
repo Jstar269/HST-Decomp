@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00169a1c end=0x00169e54 symbol=FUN_00169a1c lang=c++ */
-/* Hand-written reconstruction: port of loading_stage_ctor_0015d4bc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of loading_stage_ctor_0015d4bc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the loading stage: creates the background track object if there is none, takes the way to load from the
    kind of the next stage and starts the load, or for the save kinds the save menu. */
 enum { MODE_ANY, MODE_COURT, MODE_LESSON, MODE_LOBBY, MODE_SAVE };

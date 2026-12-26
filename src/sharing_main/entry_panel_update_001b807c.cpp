@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b807c end=0x001b8b34 symbol=FUN_001b807c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* kak_sprite.cpp (from the assert): fills one entry row of a menu panel (sprites in items[ib..ib+9], text
    labels in labels[lb..lb+4]); Sharing twin of EBOOT 0x1aaab0 with the player-name assert enabled. */
 struct TextWidget;

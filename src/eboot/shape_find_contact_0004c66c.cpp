@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004c66c end=0x0004c8d8 symbol=FUN_0004c66c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Walks the tree of a skinned shape for the nearest contact of a moving ball and takes the contact point and its
    normal into world space with the bone matrix. */
 #pragma inline_depth(8)

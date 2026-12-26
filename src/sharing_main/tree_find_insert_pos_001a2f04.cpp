@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a2f04 end=0x001a2fb4 symbol=FUN_001a2f04 lang=c++ */
 /* Clone of src/eboot/tree_find_insert_pos_00066394.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree find-insert-position for C-string keys (strcmp at 0x14934): walk from the root (header at
    tree+4), remember the parent, the last node not greater than the key (j) and the left/leftmost flags.
    The parent must be declared before the cursor (register order). Names provisional. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015c854 end=0x0015cbc4 symbol=FUN_0015c854 lang=c++ data=0x002de514 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the nine message names are a local `const char *names[9]` initialiser (its strings and the pointer table are the anonymous .data placed with data=0x002de514), the directory string is a local pointer kept in s0 for the "%s%s" format, the reload helper is `static inline` with the merged-store form `r = alloc; if (r) r = ctor(r); *slot = r;`; names (from the message strings) and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the nine message names are a local `const char *names[9]` initialiser (its strings and the pointer table are the anonymous .data placed with data=0x002de514), the directory string is a local pointer kept in s0 for the "%s%s" format, the reload helper is `static inline` with the merged-store form `r = alloc; if (r) r = ctor(r); *slot = r;`; names (from the message strings) and types await human review. */
 #include "hst/loadmes_obj.h"
 
 extern "C" {

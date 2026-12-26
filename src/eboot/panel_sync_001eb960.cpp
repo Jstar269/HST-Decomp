@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eb960 end=0x001ebc5c symbol=FUN_001eb960 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: `(int)` on the second Min operand makes it a stack temporary (retail compares two address-taken temps); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: `(int)` on the second Min operand makes it a stack temporary (retail compares two address-taken temps); exact match verified; names and types await human review. */
 struct Game {
     char pad0[0xb4];
     int fb4;                /* 0xb4 */

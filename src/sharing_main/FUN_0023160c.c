@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023160c end=0x002316a8 symbol=FUN_0023160c lang=c99 */
 /* Clone of src/eboot/FUN_00222098.c (hstclone.py tag u5fr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: supplied missing sub->fc float argument to FUN_000f3750, corrected byte flag type and float compare polarity; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: supplied missing sub->fc float argument to FUN_000f3750, corrected byte flag type and float compare polarity; exact match verified; names and types await human review. */
 
 typedef struct Sub {
   char pad[8];

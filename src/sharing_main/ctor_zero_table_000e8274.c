@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e8274 end=0x000e8340 symbol=FUN_000e8274 lang=c99 */
 /* Clone of src/eboot/ctor_zero_table_000e3944.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: pointer local declared and initialised before the counter (swaps the v1/a0 registers of the unrolled clear loop), typed arguments; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: pointer local declared and initialised before the counter (swaps the v1/a0 registers of the unrolled clear loop), typed arguments; exact match verified; names and types await human review. */
 extern char DAT_002d093c[];
 extern char DAT_003b095c[];
 extern void *FUN_0001ec44(void *);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b41c8 end=0x001b4240 symbol=FUN_001b41c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Release the current slot: valid when idx < 474 and slot[idx] != 0, then (if a >= 0) FUN_00062904(slot[idx], a) and a = -1, and idx = 474 (none). The second read of idx is through an inline getter so MWCC reloads it; the flag is copied through a second bool with an else arm (c = b), which is what gives retail's a0/v1 register split. */
 extern "C" void FUN_00062904(void *, int);
 struct Obj {

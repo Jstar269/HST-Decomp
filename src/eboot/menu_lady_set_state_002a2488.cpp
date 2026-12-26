@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a2488 end=0x002a2694 symbol=FUN_002a2488 lang=c++ rodata=0x002cc010 helpers=FUN_002a0b30@0x002a0b30-0x002a0b5c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Log call, empty in this build. */
 extern "C" {
 static void FUN_002a0b30(...)

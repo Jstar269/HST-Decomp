@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022ab44 end=0x0022abdc symbol=FUN_0022ab44 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag fm3 wip near miss) corrected by hand: rewritten with a typed table struct (0x3d00 pad, 20-byte rows); readability pass, full prototype for FUN_0022a9a8 (args passed on), and the column+10 kept in a local; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm3 wip near miss) corrected by an AI agent: rewritten with a typed table struct (0x3d00 pad, 20-byte rows); readability pass, full prototype for FUN_0022a9a8 (args passed on), and the column+10 kept in a local; exact match verified; names and types await human review. */
 #include "hst/side_table.h"
 
 /* Table rows as flat bytes (the four five-byte arrays of SideRow). */

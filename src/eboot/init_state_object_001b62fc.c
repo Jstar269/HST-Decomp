@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b62fc end=0x001b63e0 symbol=FUN_001b62fc lang=c99 */
 /* Clone of src/sharing_main/init_state_object_001c3fbc.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: deferred local_c assignment to call site and used symbol &DAT_0034179c; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: deferred local_c assignment to call site and used symbol &DAT_0034179c; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_0034179c;

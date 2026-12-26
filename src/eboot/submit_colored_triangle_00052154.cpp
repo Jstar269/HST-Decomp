@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00052154 end=0x000524a8 symbol=FUN_00052154 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Submit a triangle with one colour per corner and no texture coordinates; see submit_colored_triangle_00051da0.cpp. */
 struct V { float x, y, z, w; };
 struct Self { char pad00[40]; void *f40; };

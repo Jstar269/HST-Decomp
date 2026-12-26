@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a9114 end=0x002a9370 symbol=FUN_002a9114 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the row index into the 12-byte table is `(unsigned char)((b30c4 != 0) ^ 1)` (retail sltu/xori/andi 0xff); the name buffers at +0x103d are 63-byte names after a flag byte in 64-byte slots. */
 struct W {
     char pad0[0x78];

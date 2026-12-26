@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010c294 end=0x0010c2ec symbol=FUN_0010c294 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Debug build: the sprite.h GetSprite() assertion (line 1014, strings shared with src/sharing_main/sprite_pulse_00112a80.cpp) is
    kept; GetSprite(0) folds the first half of the test away, leaving `bgtzl count`. FUN_002910e4 sets the sprite colour alpha
    from a 30-entry byte table indexed by the counter at +0xd0 and advances the counter by the last argument. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00088388 end=0x00088600 symbol=FUN_00088388 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6, variant v18c) corrected by hand: merged else-branches split back into independent null-checked blocks, the array global read once into a local, the callee prototyped with a float parameter, loop counter declared before the walking pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6, variant v18c) corrected by an AI agent: merged else-branches split back into independent null-checked blocks, the array global read once into a local, the callee prototyped with a float parameter, loop counter declared before the walking pointer; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/scene.h"
 

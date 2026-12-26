@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002890c0 end=0x00289110 symbol=FUN_002890c0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0034179c;

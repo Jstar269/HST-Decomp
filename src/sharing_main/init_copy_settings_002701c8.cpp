@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002701c8 end=0x002702d4 symbol=FUN_002701c8 lang=c++ */
 /* Clone of src/eboot/init_copy_settings_0025f3a0.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ object with a slot-6 virtual call, bool flag built as (f64!=0)^1 then re-tested (as in 0x25f0c4), and the three float runs plus two bytes copied as ONE struct assignment of a nested struct (separate member assignments interleave the loads); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ object with a slot-6 virtual call, bool flag built as (f64!=0)^1 then re-tested (as in 0x25f0c4), and the three float runs plus two bytes copied as ONE struct assignment of a nested struct (separate member assignments interleave the loads); exact match verified; names and types await human review. */
 extern "C" {
 extern unsigned char DAT_003eaaf6;
 extern void FUN_00108e6c(float, void *);

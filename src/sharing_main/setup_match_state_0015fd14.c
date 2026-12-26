@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015fd14 end=0x0015fe00 symbol=FUN_0015fd14 lang=c99 */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/setup_match_state_00153aac.c: global and callee addresses substituted); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/setup_match_state_00153aac.c: global and callee addresses substituted); exact match verified; names and types await human review. */
 extern unsigned char DAT_003e9630;
 extern unsigned char DAT_003eb0b8;
 extern char DAT_00383cb0[];

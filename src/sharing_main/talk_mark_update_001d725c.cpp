@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d725c end=0x001d76b0 symbol=FUN_001d725c lang=c++ */
-/* Hand-written reconstruction: port of talk_mark_update_001c8dc8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of talk_mark_update_001c8dc8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/talk_mark_update_001c8dc8.cpp. */
 /* Shows the talk mark of the nearest person in front of the player who stands within 3, and hides it when there is
    none or while the lobby is busy. */
 #pragma inline_depth(8)

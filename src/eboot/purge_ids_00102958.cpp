@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102958 end=0x00102a88 symbol=FUN_00102958 lang=c++ */
-/* Hand-written reconstruction: port of array_slot_add_00102824.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of array_slot_add_00102824.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { SLOT_COUNT = 50, NAME_SIZE = 65 };

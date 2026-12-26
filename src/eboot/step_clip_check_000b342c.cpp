@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b342c end=0x000b3464 symbol=FUN_000b342c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 struct Animation {
     char pad000[0x124];

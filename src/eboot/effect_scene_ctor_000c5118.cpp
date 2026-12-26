@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c5118 end=0x000c75f4 symbol=__ct__10C_000c5118Fv lang=c++ data=0x002d5b8c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Effect scene constructor: loads the four effect archives, reads the "guts effect" table into per-kind lists, fills
    the name-to-id map of the serve effects and looks up the effect bones of every player's model. */
 #pragma inline_depth(8)

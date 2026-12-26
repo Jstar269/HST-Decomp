@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00273290 end=0x002736d0 symbol=FUN_00273290 lang=c++ */
-/* Hand-written reconstruction: port of team_select_activate_00262468.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of team_select_activate_00262468.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/team_select_screen.h"
 #include "hst/text_bank_lookup.h"

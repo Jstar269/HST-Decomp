@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ba96c end=0x000ba9e0 symbol=FUN_000ba96c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the free call takes the tested member (FUN_000009e4(param_1[2])); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the free call takes the tested member (FUN_000009e4(param_1[2])); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003073e4;

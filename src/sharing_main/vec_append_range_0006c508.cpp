@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006c508 end=0x0006c64c symbol=FUN_0006c508 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 inline void *operator new(unsigned, void *p) { return p; }
 struct Tag_0006c508 {};

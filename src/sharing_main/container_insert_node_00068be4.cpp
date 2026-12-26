@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00068be4 end=0x00068c7c symbol=FUN_00068be4 lang=c++ */
 /* Clone of src/eboot/container_insert_node_00067790.cpp (hstclone.py tag ag56c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma exceptions off
 
 struct Base1 {

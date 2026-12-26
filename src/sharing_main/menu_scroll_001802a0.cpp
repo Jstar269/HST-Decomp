@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001802a0 end=0x00180484 symbol=FUN_001802a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Shop { int kind; int count; };
 struct List { int m0; int type; };
 struct Cursor { int v[5]; void *result; };

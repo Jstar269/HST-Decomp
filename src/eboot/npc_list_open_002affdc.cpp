@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002affdc end=0x002b0640 symbol=FUN_002affdc lang=c++ helpers=FUN_002b0640@0x002b0640-0x002b066c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/npc_list.h"
 
 struct NpcListText {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006de30 end=0x0006df50 symbol=FUN_0006de30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 extern "C" void FUN_0006e978(void *p);
 extern "C" void FUN_0006eb04(void *p, int flag);
 

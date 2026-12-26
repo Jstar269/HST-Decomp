@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aac08 end=0x002aad30 symbol=FUN_002aac08 lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
 /* Clone of src/eboot/send_progress_0029ba20.c (hstclone.py tag a0db26h2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/send_progress_002aac08.c, completed with its same-file static helper FUN_002a9808 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss, completed with its same-file static helper FUN_002a9808 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 typedef struct Bar_002aac08 {
     char pad[0x1c];
     float min_val;

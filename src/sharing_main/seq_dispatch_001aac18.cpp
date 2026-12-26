@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001aac18 end=0x001aafa4 symbol=FUN_001aac18 lang=c++ */
-/* Hand-written reconstruction: port of seq_dispatch_0019d6e0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of seq_dispatch_0019d6e0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Seq {
     int state;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002252e0 end=0x00225aa4 symbol=FUN_002252e0 lang=c++ */
-/* Hand-written reconstruction: port of camera_shake_002162dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_shake_002162dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/camera_shake_002162dc.cpp. */
 #pragma inline_depth(8)
 
 struct Vec4 {

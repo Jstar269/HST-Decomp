@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d3204 end=0x000d3298 symbol=FUN_000d3204 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the trailing `f40 = 0` is an inline `int n = f40; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d564c is an empty tag temporary; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the trailing `f40 = 0` is an inline `int n = f40; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d564c is an empty tag temporary; exact match verified; names and types await human review. */
 struct Alloc {};
 struct Tag {};
 struct Self_000d3204 {

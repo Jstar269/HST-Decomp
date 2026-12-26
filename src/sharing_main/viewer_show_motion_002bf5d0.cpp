@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bf5d0 end=0x002bf720 symbol=FUN_002bf5d0 lang=c++ */
 /* Clone of src/eboot/viewer_show_motion_002afb80.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define FADE_MARGIN 20.0f
 #define MOTION_NONE 0

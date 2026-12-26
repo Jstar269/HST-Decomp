@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d6600 end=0x001d66b0 symbol=FUN_001d6600 lang=c++ */
 /* Clone of src/eboot/destroy_all_ents_001c816c.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Ent {
   virtual void v0();
   virtual void v1();

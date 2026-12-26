@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019cec4 end=0x0019cf80 symbol=FUN_0019cec4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from hstgen.py tag a1/v0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from hstgen.py tag a1/v0); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct PtrVec { int *data; u32 size; u32 capacity; };

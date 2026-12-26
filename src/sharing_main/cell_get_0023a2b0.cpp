@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023a2b0 end=0x0023a3c0 symbol=FUN_0023a2b0 lang=c++ */
-/* Hand-written reconstruction: port of cell_get_0022ab44.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cell_get_0022ab44.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_0039af44[];
 extern const char DAT_0039b058[];
 extern const char DAT_0039afa8[];

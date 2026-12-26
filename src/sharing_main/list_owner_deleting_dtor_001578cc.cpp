@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001578cc end=0x001579b0 symbol=FUN_001578cc lang=c++ */
 /* Clone of src/eboot/list_owner_deleting_dtor_0014befc.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed Link/Node/Obj structs, the virtual deleting-dtor call is `delete` of a polymorphic element, the dropped delete[]/delete arguments restored, the inlined list erase(first, last) call spelled out with its three locals; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed Link/Node/Obj structs, the virtual deleting-dtor call is `delete` of a polymorphic element, the dropped delete[]/delete arguments restored, the inlined list erase(first, last) call spelled out with its three locals; exact match verified; names and types await human review. */
 struct Elem { virtual ~Elem(); };
 struct Link { Link *prev; Link *next; };
 struct Node : Link { Elem *e; };

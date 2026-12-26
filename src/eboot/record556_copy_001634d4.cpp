@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001634d4 end=0x001639c0 symbol=FUN_001634d4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The body is one memberwise copy of a 556-byte record (the stride 0x22c is confirmed by its accessor
    src/eboot/FUN_001639c0.c). The record layout is read straight off the retail copy sequence: a
    `short` at 0x00, a 16-byte char array at 0x02 (copied as a 2-byte-per-iteration loop), three chars at

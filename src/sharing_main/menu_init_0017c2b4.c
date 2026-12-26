@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c2b4 end=0x0017c590 symbol=FUN_0017c2b4 lang=c99 */
-/* Hand-written reconstruction: clone of the source of menu_init_00170068.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent: clone of the source of menu_init_00170068.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the two 4-short copies are `struct { short a,b,c,d; }` assignments (retail emits 4x lh hoisted
    then 4x sh), and the type must be declared at FILE scope so both copies share it; four separate u16 stores
    instead give lhu/sh pairs, and a `short s[4]` struct gives 2x lw/sw. */

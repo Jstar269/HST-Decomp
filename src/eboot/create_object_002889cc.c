@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002889cc end=0x00288a84 symbol=FUN_002889cc lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: reuse the allocated object pointer as the constructor result; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: reuse the allocated object pointer as the constructor result; exact match verified; names and types await human review. */
 #define OBJECT_SIZE 0x90 /* bytes allocated for the new object */
 
 extern void *DAT_0034a114;

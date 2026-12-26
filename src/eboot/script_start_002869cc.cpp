@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002869cc end=0x00286acc symbol=FUN_002869cc lang=c++ */
-/* Hand-written reconstruction: port of script_start_002980f8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of script_start_002980f8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct Node {
     int pad;
     int sub;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f1ea8 end=0x001f20d8 symbol=FUN_001f1ea8 lang=c++ data=0x002ee864 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ee864-0x002ee883) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ee864-0x002ee883) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/prize_screen.h"
 
 

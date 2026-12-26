@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020e214 end=0x0020e510 symbol=FUN_0020e214 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Picks a randomised scale (two clamped max terms, a random fraction, then a clamp) to turn an index into a grid record, builds two offset vectors through inline wrappers of the out-of-line vector helpers (Sub/Scale/Add/Op, each wrapper local copied once into its result object) and returns whether the final distance test is within the limit. Matching idioms: Vec4 has a user default constructor, Sub result is a named local, q is copied componentwise, ternary Max/Clamp helpers on const references reload their globals, the bool result is materialised and tested with !cc. Names provisional. */
 struct Vec4 {
   float x, y, z, w;

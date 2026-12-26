@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002573cc end=0x00257684 symbol=__dt__10C_002573ccFv lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Destructor: the last instance deletes the shared items of both lists and gives the memory of the lists back. */
 #pragma exceptions off
 #pragma opt_strength_reduction off

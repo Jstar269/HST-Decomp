@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00207a94 end=0x00207b5c symbol=FUN_00207a94 lang=c99 */
 /* Clone of src/eboot/reset_sub_object_001f93dc.c (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sub {
   char pad[0x10];
   float f10;

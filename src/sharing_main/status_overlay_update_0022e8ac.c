@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022e8ac end=0x0022eb10 symbol=FUN_0022e8ac lang=c99 */
 /* Clone of src/eboot/status_overlay_update_0021f338.c (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag km4 near miss, wip/near_0022e8ac.cpp) corrected by hand: FUN_001c0010 takes the sound handle (self->sound) as a second argument (retail loads it into a1); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag km4 near miss) corrected by an AI agent: FUN_001c0010 takes the sound handle (self->sound) as a second argument (retail loads it into a1); readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction on
 #include "hst/types.h"
 #include "hst/status_overlay.h"

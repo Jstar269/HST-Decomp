@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001064bc end=0x0010665c symbol=FUN_001064bc lang=c++ data=0x0037f83c */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_00100bb4.cpp: addresses, PTMF data and member names substituted); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_00100bb4.cpp: addresses, PTMF data and member names substituted); exact match verified; names and types await human review. */
 /* for_each over two vector<Elem *> members: vector at +0x10 with mem_fun(&Elem::f_00105694) (no bound arg),
    then vector at +4 with bind2nd(mem_fun(&Elem::f_0010665c), self). PTMFs {0, -1, func} at
    data=0x0037f83c relocate against the two non-virtual member functions. */

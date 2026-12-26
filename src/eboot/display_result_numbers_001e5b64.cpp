@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e5b64 end=0x001e5da0 symbol=FUN_001e5b64 lang=c++ rodata=0x002c8d0c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_widgets.h"
 struct Widget { virtual void d0(); virtual void m(int); };
 struct Icon { char pad[36]; int frame, base; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002be970 end=0x002bea30 symbol=FUN_002be970 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 
 struct HistoryEntry {
     char pad000[0x124];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b1820 end=0x002b1b64 symbol=FUN_002b1820 rodata=0x002dc0b0 lang=c++ helpers=FUN_002aff58@0x002aff58-0x002aff84 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Row { int head[3]; int stamp; };
 extern "C" {
 static void FUN_002aff58(...) {}

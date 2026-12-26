@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026bda4 end=0x0026beb8 symbol=__dt__10C_0026bda4Fv */
 /* Clone of src/sharing_main/dtor_0027cd7c.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class B_00102ea4 {
 public:
     virtual void key_b();

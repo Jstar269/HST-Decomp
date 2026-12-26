@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00107a84 end=0x00107c00 symbol=FUN_00107a84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* For every item of the vector at +0x10: clamp the carried mode to [DAT_0037f900, 1] (inline clamp taking the
    lower bound by const reference gives retail's doubled global load), set the 0x200/0x400 flag in item+0xe,
    store four shorts into the second clamp's record (DAT_0037f758 bound) and forward everything to the item's

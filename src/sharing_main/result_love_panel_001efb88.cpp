@@ -1,8 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001efb88 end=0x001efe64 symbol=FUN_001efb88 lang=c++ */
 /* Clone of src/eboot/result_love_panel_001e1964.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* steer=pragma:opt_lifetimes (off, scoped to FUN_001efb88 by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
-/* Hand-written reconstruction from the disassembly; EXACT with #pragma opt_lifetimes off for this function; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; EXACT with #pragma opt_lifetimes off for this function; names and types await human review. */
 struct Entry { char pad[24]; short v; char pad2[0x120 - 26]; };
 struct Game { char pad[0x3cc]; int f3cc; int f3d0; };
 struct Tmp { int a, b; };

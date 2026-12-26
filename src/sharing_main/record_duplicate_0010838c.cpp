@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010838c end=0x00108558 symbol=FUN_0010838c lang=c++ */
 /* Clone of src/eboot/record_duplicate_00102a88.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane lnm2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane lnm2); exact match verified; names and types await human review. */
 /* Makes a copy of the record with the given name and puts it into the list, at pos or at the end. */
 extern "C" {
     extern int FUN_00014934(const char *, const char *);

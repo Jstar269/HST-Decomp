@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019cc68 end=0x0019cdc8 symbol=FUN_0019cc68 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_slots_00190458.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 
 extern void *DAT_003b2444;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb880 end=0x000fba28 symbol=FUN_000fb880 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: symbolized global references and expressed mode dispatch with switches; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: symbolized global references and expressed mode dispatch with switches; exact match verified; names and types await human review. */
 #include "hst/mode_screen.h"
 #include "hst/game_mode_state.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00102058 end=0x001022b8 symbol=FUN_00102058 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/page_textures_000fc91c.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen-side ram dump) corrected by hand: the four texture selections are written out once per slot (a loop is not unrolled by MWCC here because each block calls out), the shared flag is a plain `char` (lb), the registered callback is FUN_001022b8 (0x10 << 16 with the sign-extended -13444), and the fallback strings are the empty names at 0x2d10cc/1c/20; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/page_textures_000fc91c.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen-side ram dump) corrected by an AI agent: the four texture selections are written out once per slot (a loop is not unrolled by MWCC here because each block calls out), the shared flag is a plain `char` (lb), the registered callback is FUN_001022b8 (0x10 << 16 with the sign-extended -13444), and the fallback strings are the empty names at 0x2d10cc/1c/20; exact match verified; names and types await human review. */
 extern char DAT_003e3380;
 extern unsigned char DAT_003e3390;
 extern int DAT_003e3394;

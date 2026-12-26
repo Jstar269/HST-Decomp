@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00063088 end=0x00063478 symbol=FUN_00063088 lang=c++ */
 /* Clone of src/sharing_main/draw_screen_tint_00063f4c.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 union Color { struct { unsigned char r, g, b, a; } c; unsigned int u; };

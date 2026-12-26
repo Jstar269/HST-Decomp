@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00058d1c end=0x00058ddc symbol=FUN_00058d1c lang=c99 */
 /* Clone of src/sharing_main/copy_float4_or_unit_00059a00.c (hstclone.py tag u6cr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Object {
   char pad_0[0x8c];
   int state;

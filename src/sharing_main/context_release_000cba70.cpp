@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cba70 end=0x000cbb60 symbol=FUN_000cba70 lang=c++ */
 /* Clone of src/eboot/context_release_000c7ed0.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj {
     virtual ~Obj();

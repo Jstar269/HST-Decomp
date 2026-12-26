@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c1984 end=0x001c1a28 symbol=FUN_001c1984 lang=c99 */
-/* Hand-written reconstruction from the disassembly (matching idiom: `#pragma opt_propagation off`, which keeps the constant slot index 0x5a in a register as retail's unfolded `li a0,90; slti v1,a0,474` and recomputed slot address; no source spelling found folds less without it); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idiom: `#pragma opt_propagation off`, which keeps the constant slot index 0x5a in a register as retail's unfolded `li a0,90; slti v1,a0,474` and recomputed slot address; no source spelling found folds less without it); exact match verified; names and types await human review. */
 #pragma opt_propagation off
 typedef struct Obj {
   int slot[0x1da];

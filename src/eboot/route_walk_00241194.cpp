@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00241194 end=0x00241dbc symbol=FUN_00241194 lang=c++ */
-/* Hand-written reconstruction from the disassembly (types and helpers as in camera_transform_00243928.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types and helpers as in camera_transform_00243928.cpp); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/path_walker.h"
 

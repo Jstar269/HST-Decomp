@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002109a4 end=0x00210e9c symbol=FUN_002109a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* lensflare.cpp (assert strings of FUN_00211238 "m_nCount < MAX_FLARE" and FUN_00211324 "nAngle <= MAX_STREAK"):
    initialises the flare object: streak count 20, colours, a 41-entry cos/sin table over 2*pi/40 steps
    (double division through the soft-float helpers), the twelve flare keys when the flag is set, then the

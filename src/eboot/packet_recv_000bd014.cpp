@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bd014 end=0x000bd378 symbol=FUN_000bd014 lang=c++ helpers=FUN_000ba3ac@0x000ba3ac-0x000ba3d8 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 /* Reads and dispatches the packets waiting in the receive queue. */
 
 struct Hdr {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013bf24 end=0x0013c0c8 symbol=FUN_0013bf24 lang=c++ data=0x0038239c */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: typed the list and object structs, restored the dropped second argument of FUN_001c0010 (the tested handle), wrote the flag as !p2 and swapped the Ghidra if/else arms; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0038239c-0x003823a9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: typed the list and object structs, restored the dropped second argument of FUN_001c0010 (the tested handle), wrote the flag as !p2 and swapped the Ghidra if/else arms; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0038239c-0x003823a9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Ent;
 struct List { char pad[0xa8]; Ent *fa8; };
 struct Obj { char pad[0x120]; int f120; int f124; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00161b58 end=0x00161c3c symbol=FUN_00161b58 lang=c++ data=0x00383fe8 */
 /* Clone of src/eboot/command_factory_with_settings_00155688.cpp (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383fe8-0x00384000) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Ctx_00161b58;
 struct Mgr_00161b58;
 struct Settings_00161b58 { int pad[2]; int id; };

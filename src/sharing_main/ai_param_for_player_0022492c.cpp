@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022492c end=0x00224a48 symbol=FUN_0022492c lang=c++ */
-/* Hand-written reconstruction from src/eboot/compute_node_address_00215a58.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/compute_node_address_00215a58.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Gives the parameters of the computer player for its play style and rank. */
 
 struct AIParam {

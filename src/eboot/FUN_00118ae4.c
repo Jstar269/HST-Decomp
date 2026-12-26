@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118ae4 end=0x00118b4c symbol=FUN_00118ae4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p1) corrected by hand: readability pass (names, structs, constants), earlier refined by hstperm.py random mutation (perm-p1/r00/f0276_00118ae4_m00.c); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p1) corrected by an AI agent: readability pass (names, structs, constants), earlier refined by hstperm.py random mutation (perm-p1/r00/f0276_00118ae4_m00.c); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/deque_owner.h"
 

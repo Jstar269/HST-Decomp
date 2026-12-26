@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00204708 end=0x00204b00 symbol=FUN_00204708 lang=c++ */
-/* Hand-written reconstruction: port of hole_advance_001f6108.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hole_advance_001f6108.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_003963d4[];
 extern const char DAT_00396950[];
 extern const char DAT_00396428[];

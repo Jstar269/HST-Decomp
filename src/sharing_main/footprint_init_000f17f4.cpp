@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f17f4 end=0x000f1c54 symbol=FUN_000f17f4 lang=c++ data=0x0037d9e0 */
-/* Hand-written reconstruction: port of footprint_init_000ec204.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of footprint_init_000ec204.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Creates the footprint sprites: a player whose outfit has its own print gets that picture instead of the standard
    one. Then adds one record per player with the toe bones, the front foot first. */
 #define FOOT_RECORDS_GROW FUN_000f2f44

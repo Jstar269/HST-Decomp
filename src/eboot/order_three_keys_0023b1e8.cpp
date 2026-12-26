@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023b1e8 end=0x0023b43c symbol=FUN_0023b1e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Key {
     unsigned short s[6];

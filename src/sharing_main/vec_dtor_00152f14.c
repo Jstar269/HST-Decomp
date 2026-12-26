@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00152f14 end=0x0015300c symbol=FUN_00152f14 lang=c99 */
 /* Clone of src/eboot/vec_dtor_0014762c.c (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: the three calls to the delete function (0xa00) take their arguments (element field +8, the buffer pointer *param_1, and the object itself); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: the three calls to the delete function (0xa00) take their arguments (element field +8, the buffer pointer *param_1, and the object itself); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00000a00(void *);

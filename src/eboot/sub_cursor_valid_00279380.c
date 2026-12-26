@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00279380 end=0x002793b0 symbol=FUN_00279380 lang=c99 */
-/* Hand-written reconstruction from the disassembly (the predicate inlined into 0x002793b0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the predicate inlined into 0x002793b0); exact match verified; names and types await human review. */
 typedef struct Sub {
   char pad0[0xdc];
   int cursor;

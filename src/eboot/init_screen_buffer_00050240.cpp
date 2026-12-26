@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050240 end=0x00050370 symbol=FUN_00050240 lang=c++ data=0x002d0e7c */
 /* Clone of src/sharing_main/init_screen_buffer_00050b1c.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d0e7c-0x002d0e8f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by hand: typed owner struct with the mode byte and object pointer past 0x1a000 (lui/addu access), new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem);`, flipped ternary polarity; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by an AI agent: typed owner struct with the mode byte and object pointer past 0x1a000 (lui/addu access), new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem);`, flipped ternary polarity; exact match verified; names and types await human review. */
 struct Obj {
   char pad00[0x22];
   unsigned char b22;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00247e54 end=0x00248018 symbol=FUN_00247e54 lang=c++ */
 /* Clone of src/eboot/vec_append_n_00237d1c.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_append_n_002374f4.cpp / vec_append_n_00215c9c.cpp with the 72-byte element, max_size 0x38e38e3 and growth bounds 0x12f684b / 0x25ed096, out-of-line fill 0x237ff4 / move 0x237ee0 / buffer dtor 0x238704); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_append_n_002374f4.cpp / vec_append_n_00215c9c.cpp with the 72-byte element, max_size 0x38e38e3 and growth bounds 0x12f684b / 0x25ed096, out-of-line fill 0x237ff4 / move 0x237ee0 / buffer dtor 0x238704); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
 struct Flag { char v; Flag(char x) : v(x) {} };

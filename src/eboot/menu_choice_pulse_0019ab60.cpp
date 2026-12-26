@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019ab60 end=0x0019b460 symbol=FUN_0019ab60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame step of a three-item choice: the chosen item grows and pulses in brightness while the two others shrink;
    after the confirmation only the chosen one flashes, and at last all three disappear. */
 enum { STATE_CHOOSE, STATE_FLASH, STATE_DONE };

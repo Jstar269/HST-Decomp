@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002178ac end=0x002178d4 symbol=FUN_002178ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/animator.h"
 
 /* Start the pair block: two target values, duration `duration`, current = first target. */

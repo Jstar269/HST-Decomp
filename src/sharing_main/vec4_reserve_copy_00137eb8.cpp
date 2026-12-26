@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00137eb8 end=0x00137fa4 symbol=FUN_00137eb8 lang=c++ */
 /* Clone of src/eboot/vec4_reserve_copy_0012ca4c.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: Vec4 element, reserve callee 0x12cb38); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling src/eboot/vec3_reserve_copy_00115f68.cpp: Vec4 element, reserve callee 0x12cb38); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Vec4 { float x, y, z, w; };

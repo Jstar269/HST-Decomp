@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f7f64 end=0x001f8858 symbol=FUN_001f7f64 lang=c++ rodata=0x002c9130 helpers=FUN_0013b394@0x0013b394-0x0013b868,FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Result of a match: which player won and how clearly (CalcWin), and the points out of 100 for both players (CalcScore).
    The points lie between two rows of the settings table, at a place that the values of the single games give. */
 #include "hst/ground_dim.h"

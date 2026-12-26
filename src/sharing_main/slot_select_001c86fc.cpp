@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c86fc end=0x001c8808 symbol=FUN_001c86fc lang=c++ */
 /* Clone of src/eboot/slot_select_001ba9b4.cpp (hstclone.py tag r28b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction: port of slot_select_001c85f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_select_001c85f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Ent48 {
   unsigned char flag;

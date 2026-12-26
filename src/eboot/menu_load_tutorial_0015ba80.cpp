@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015ba80 end=0x0015bc5c symbol=FUN_0015ba80 lang=c++ data=0x002de29c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002de29c-0x002de2f5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002de29c-0x002de2f5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/loadmes_obj.h"
 
 extern "C" {

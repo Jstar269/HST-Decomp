@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f2e60 end=0x001f2f7c symbol=FUN_001f2e60 lang=c++ */
 /* Clone of src/eboot/panel_setup_001e4c48.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the table row is read through a local `Row *r = &DAT_003eaaf0[idx]` (a direct `DAT_003eaaf0[idx].s18` folds the +0x18 into the lui/addiu base); the float parameter is declared before the int that is forwarded to 0x1e4d64 (callee prototyped (Obj *, float, int)); `&o->f248` / `&o->f25c` are held in locals (retail keeps both addresses in s4/s3 across the getter call). Names provisional. */
 struct VC {
     virtual void s0();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a57c end=0x0011a7d8 symbol=FUN_0011a57c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; earlier declaration order int other_side, side_now assigns other_side=$17 and side_now=$16; int index_bytes=cur_player*4, players_base=(int)DAT_003386b0 gives addu v1, a0, v1; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; earlier declaration order int other_side, side_now assigns other_side=$17 and side_now=$16; int index_bytes=cur_player*4, players_base=(int)DAT_003386b0 gives addu v1, a0, v1; names and types await human review. */
 
 #include "hst/action_pair_obj.h"
 

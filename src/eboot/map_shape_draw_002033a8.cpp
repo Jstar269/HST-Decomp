@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002033a8 end=0x00203680 symbol=FUN_002033a8 lang=c++ */
 /* Clone of src/sharing_main/map_shape_draw_00211c10.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/draw_poly_overlay_002033a8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/draw_poly_overlay_002033a8.cpp); exact match verified; names and types await human review. */
 /* Draw the filled outline of a map shape as a fan of triangles around its centre, when any part of it is on screen. */
 union Color {
     struct { unsigned char r, g, b, a; } c;

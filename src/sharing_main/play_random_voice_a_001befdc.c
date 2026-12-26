@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001befdc end=0x001bf13c symbol=FUN_001befdc lang=c99 */
-/* Hand-written reconstruction: port of play_random_voice_001bf13c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of play_random_voice_001bf13c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

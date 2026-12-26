@@ -297,6 +297,46 @@ class PrCheckTests(unittest.TestCase):
         self.assertEqual([r.split()[0] + " " + r.split()[1] for r in got], ["offset-cast src/eboot/cast.c:"])
         self.assertIn("(int *)(p + 0x14)", got[0])
 
+    def test_a_note_says_who_wrote_the_source_and_names_only_files_of_the_tree(self) -> None:
+        new = lambda note: HEADER + f"/* {note}; exact match verified. */\nint FUN_00010000(void) {{ return 0; }}\n"
+        self.write("src/eboot/agent.c", new("Reconstruction by an AI agent from the disassembly"))
+        self.write("src/eboot/port.c", new("Reconstruction by an AI agent: port of FUN_00010000.c"))
+        self.commit("agent\n\nAssisted-by: Tool (model)")
+        self.write("src/eboot/person.c", GOOD)
+        self.commit("a person's own work")
+        self.write("src/eboot/applied.c", GOOD)
+        self.commit("a contributor's source, applied by an agent\n\nContributed-by: A Person\nAssisted-by: Tool (model)")
+        self.write("src/eboot/FUN_00010000.c", GOOD + "\n")          # an older source: changed, not added
+        self.commit("touch\n\nAssisted-by: Tool (model)")
+        self.assertEqual(self.refusals(), [])
+        self.write("src/eboot/claim.c", GOOD)
+        self.write("src/eboot/gone.c", new("Reconstruction by an AI agent, from wip/gone_00010000.c"))
+        self.commit("wrong\n\nAssisted-by: Tool (model)")
+        got = self.refusals()
+        self.assertEqual([r.split()[0] + " " + r.split()[1] for r in got],
+                         ["note src/eboot/claim.c:", "note src/eboot/gone.c:"])
+        self.assertIn("Assisted-by", got[0])
+        self.assertIn("wip/gone_00010000.c", got[1])
+
+    def test_a_steering_trick_needs_its_marker(self) -> None:
+        idiom = " MATCH-PENDING matching idiom: volatile limit. */\n"
+        body = "".join(f"int v{i};\n" for i in range(20)) + "extern volatile int limit;\nint f(void) { return limit; }\n"
+        note = "/* Hand-written reconstruction{}; exact match verified."
+        self.write("src/eboot/original_00010000.c", HEADER + note.format("") + idiom + body)
+        self.write("src/eboot/copy_ok.c", HEADER + note.format(": port of original_00010000.c") + idiom + body)
+        self.write("src/eboot/thread.c", HEADER + NOTE + "/* a\n   b */\nvolatile int run;   /* the threads read it */\n")
+        self.write("src/eboot/asm.c", HEADER + NOTE + 'void f(void) { __asm__ volatile ("nop"); }\n/* volatile */\n')
+        self.write("src/eboot/other.c", HEADER + note.format(": see original_00010000.c") + " */\nint other;\n")
+        self.commit("ok")
+        self.assertEqual([r for r in self.refusals() if r.startswith("marker")], [])
+        self.write("src/eboot/plain.c", HEADER + NOTE + body)
+        self.write("src/eboot/copy_bad.c", HEADER + note.format(": port of original_00010000.c") + " */\n"
+                   + body.replace("volatile ", ""))
+        self.commit("bad")
+        got = [r for r in self.refusals() if r.startswith("marker")]
+        self.assertEqual([r.split()[1] for r in got], ["src/eboot/copy_bad.c:", "src/eboot/plain.c:"])
+        self.assertIn("src/eboot/original_00010000.c", got[0])
+
     def test_the_sdk_units_are_the_bases_not_the_pull_requests(self) -> None:
         units = lambda *ranges: ('{"modules": {"EBOOT.BIN": [' + ", ".join(
             f'{{"start": "0x{lo:08x}", "end": "0x{hi:08x}"}}' for lo, hi in ranges) + "]}}\n")

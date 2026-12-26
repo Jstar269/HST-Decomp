@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026e73c end=0x0026e800 symbol=FUN_0026e73c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 
 extern "C" {
 extern void *DAT_003751d4;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e7f94 end=0x001e818c symbol=FUN_001e7f94 lang=c++ */
 /* Clone of src/eboot/npc_pick_unseen_001d9eb0.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define MAX_NPCS 20
 #define COLLECT_MATCHING 1

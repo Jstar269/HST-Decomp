@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a53f8 end=0x000a54fc symbol=FUN_000a53f8 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (via the EBOOT twin src/eboot/scale_by_state_000a2cb4.c, no hstgen tag) corrected by hand: twin source with Sharing addresses and the debug-build default ASSERT(false) (Player.cpp line 6693) as a real assert; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (via the EBOOT twin src/eboot/scale_by_state_000a2cb4.c, no hstgen tag) corrected by an AI agent: twin source with Sharing addresses and the debug-build default ASSERT(false) (Player.cpp line 6693) as a real assert; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern float DAT_003ea508;

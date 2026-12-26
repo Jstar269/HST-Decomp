@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d0b4 end=0x0014d14c symbol=FUN_0014d0b4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag t0) corrected by hand: readability pass (names, structs, constants), earlier refined by hstperm.py random mutation from try/gen-s256b/v0c/FUN_0014d0b4.c; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag t0) corrected by an AI agent: readability pass (names, structs, constants), earlier refined by hstperm.py random mutation from a generated candidate; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 #include "hst/stream_cursor.h"

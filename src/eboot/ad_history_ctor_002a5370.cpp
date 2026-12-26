@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a5370 end=0x002a55f8 symbol=__ct__10C_002a5370Fv lang=c++ */
 /* Clone of src/sharing_main/ad_history_ctor_002b4b00.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Ad hoc match history screen: loads the two layouts, looks up its panels and picks the background of the current court. */
 struct Element {
     virtual void s0();

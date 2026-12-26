@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002aa910 end=0x002aae5c symbol=FUN_002aa910 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { HISTORY_ROWS = 5, HISTORY_CELLS = 26, HISTORY_PLAYERS = 4, HISTORY_FIRST_PLAYER_CELL = 20 };

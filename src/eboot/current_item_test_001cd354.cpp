@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd354 end=0x001cd3d0 symbol=FUN_001cd354 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* True when the object has a current item (index 0xe8 in range of the item array at 0x4c/0x50 and the slot
    non-null) and FUN_00287418 accepts that item. Current() is the getter retail also emits out of line just before
    this function (FUN_001cd30c, same body); here it is inlined as a const member, which is why retail re-reads the

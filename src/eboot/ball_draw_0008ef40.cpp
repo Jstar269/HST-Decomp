@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ef40 end=0x0008f948 symbol=FUN_0008ef40 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the ball: keeps it at least a few pixels wide on the screen, lays its shadow on the ground below it (or on what a ray down from it hits) and adds the glow that says whether the ball is in or out. */
 #pragma inline_depth(8)
 

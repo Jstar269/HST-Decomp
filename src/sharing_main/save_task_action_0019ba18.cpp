@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019ba18 end=0x0019c784 symbol=FUN_0019ba18 lang=c++ rodata=0x002d2b28 helpers=FUN_00199570@0x00199570-0x0019959c */
-/* Hand-written reconstruction: port of save_task_action_0018f238.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of save_task_action_0018f238.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* SaveTaskBody::Action (named by its messages): per-frame step of the save task. Every state waits for the save utility
    or for the message window and then chooses the next state from the result and from the running request. */
 #define TaskSetState FUN_0019959c

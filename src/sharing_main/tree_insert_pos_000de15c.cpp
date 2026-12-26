@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000de15c end=0x000de254 symbol=FUN_000de15c lang=c++ */
 /* Clone of src/eboot/tree_insert_pos_000da19c.cpp (hstclone.py tag u4r1-3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" int FUN_00003c74(const void *self, unsigned int pos, unsigned int n1, const char *s, unsigned int n2);
 

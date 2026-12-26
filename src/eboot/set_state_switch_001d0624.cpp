@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d0624 end=0x001d08f0 symbol=FUN_001d0624 lang=c++ rodata=0x002c6510 */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: const Width() getter plus MoveX computing the delta from w->x before the store, so the two x loads are not CSE-d); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: const Width() getter plus MoveX computing the delta from w->x before the store, so the two x loads are not CSE-d); names and types await human review. */
 struct Widget {
     char pad0[4];
     short x;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e8534 end=0x000e8668 symbol=FUN_000e8534 lang=c99 */
-/* Hand-written reconstruction from the disassembly; two-function run (0xe8534 ends in a tail call `j` to the next function 0xe861c, defined in the same file); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; two-function run (0xe8534 ends in a tail call `j` to the next function 0xe861c, defined in the same file); exact match verified; names and types await human review. */
 
 extern void FUN_00051d38(float, void *);
 extern void FUN_00051d40(void *, int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ba78c end=0x001ba8a8 symbol=FUN_001ba78c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/item_owner.h"
 
 extern int FUN_0016b1dc(int id);

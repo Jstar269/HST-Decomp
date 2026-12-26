@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001607a4 end=0x00160998 symbol=FUN_001607a4 lang=c++ data=0x002de894 */
 /* LoadGradeParam: data/common/parameter/grade.csv; see docs/DATA-TABLES.md Data: its string literals (1 strings, 0x002de894-0x002de8b4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Clone of src/sharing_main/table_records_load_0016cd30.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reads a table through a local reader object (derived class of the FUN_000649c0 base, two sub-objects built with
    FUN_0008c230 and torn down with FUN_00066338) and appends one 20-byte record of five floats per row to a
    vector (inline push_back; the empty Tag argument of the out-of-line grow call is passed by value).

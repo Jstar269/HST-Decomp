@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ad6e8 end=0x001ae17c symbol=FUN_001ad6e8 lang=c++ rodata=0x002d333c data=0x00389498 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* kak_manager.cpp (from the assert): "LastConfirm" menu setup; Sharing twin of EBOOT 0x1a0148 with the
    m_binderBuffer assert enabled. Setup (loads the lastconfirm layouts and parameter tables, fills the option vectors). The
    two pragmas reproduce retail's loops (index*4 recomputed per iteration, constant-count loops kept rolled); the

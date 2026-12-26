@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000144b8 end=0x00014540 symbol=FUN_000144b8 lang=c99 cc=gcc171-O2 */
-/* Library source: newlib libc stdio sscanf.c function _sscanf_r (BSD-derived; Regents of the University of California, BSD licence), adapted by hand from the newlib source, newlib version not recorded; exact match verified; names and types await human review. */
+/* Library source: newlib libc stdio sscanf.c function _sscanf_r (BSD-derived; Regents of the University of California, BSD licence), adapted by an AI agent from the newlib source, newlib version not recorded; exact match verified; names and types await human review. */
 #include <stdarg.h>
 struct sbuf { unsigned char *_base; int _size; }; typedef struct sFILE { unsigned char *_p; int _r; int _w; short _flags; short _file; struct sbuf _bf; int _lbfsize; void *_cookie; int (*_read)(); int (*_write)(); int (*_seek)(); int (*_close)(); struct sbuf _ub; unsigned char *_up; int _ur; unsigned char _ubuf[3]; unsigned char _nbuf[1]; struct sbuf _lb; int _blksize; int _offset; void *_data; } FILE;
 extern int FUN_00014a40(const char *s); extern int FUN_00014430(); extern int FUN_00019be8(void *r, FILE *fp, const char *fmt, va_list ap);

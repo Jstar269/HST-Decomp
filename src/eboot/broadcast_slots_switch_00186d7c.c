@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186d7c end=0x00186ea4 symbol=FUN_00186d7c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: Ghidra's if/else-if chain over mode is a switch (case 0, 1, 2+3, 4 in source order; retail tests 4,3,2,1,0), with the sub-object call repeated per case; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: Ghidra's if/else-if chain over mode is a switch (case 0, 1, 2+3, 4 in source order; retail tests 4,3,2,1,0), with the sub-object call repeated per case; readability pass; exact match verified; names and types await human review. */
 #include "hst/slide_screen.h"
 
 extern void FUN_00217548(char *, int, int, int);

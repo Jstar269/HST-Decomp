@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c482c end=0x001c4a70 symbol=FUN_001c482c lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/FUN_001b6b6c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_001b6b6c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct G_001c482c {
     char pad00[0x5d];
     unsigned char f5d;

@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00120e84 end=0x00120f78 symbol=FUN_00120e84 lang=c++ */
 /* Clone of src/eboot/vec3_reserve_copy_00115f68.cpp (hstclone.py tag c211507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (wip/vec3_reserve_copy_00120e84.cpp) corrected by hand: fixed tail swap/clear order and tmp.size reset as c - (int)c; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (an earlier draft) corrected by an AI agent: fixed tail swap/clear order and tmp.size reset as c - (int)c; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Vec3 { float axis[3]; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127870 end=0x00127a20 symbol=FUN_00127870 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag q2) corrected by hand: the return type is int, not bool (no 0xff mask in retail); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q2) corrected by an AI agent: the return type is int, not bool (no 0xff mask in retail); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/motion_obj.h"
 

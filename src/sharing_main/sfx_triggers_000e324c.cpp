@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e324c end=0x000e3630 symbol=FUN_000e324c lang=c++ */
 /* Clone of src/eboot/sfx_triggers_000df060.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the other-player flag is `if (f61 != 0 && f98 >= 0 && f9c != players[f98]->f144) b = true; else b = false;` (one && chain with both arms assigned: retail's shared false label), kinds 8/9/10 and 11/12 are switch statements, the A arm is the else of `if (F(..) != 0)`, the 4-float copy is four field assignments; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the other-player flag is `if (f61 != 0 && f98 >= 0 && f9c != players[f98]->f144) b = true; else b = false;` (one && chain with both arms assigned: retail's shared false label), kinds 8/9/10 and 11/12 are switch statements, the A arm is the else of `if (F(..) != 0)`, the 4-float copy is four field assignments; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

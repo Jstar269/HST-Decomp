@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028c4c0 end=0x0028c5e0 symbol=FUN_0028c4c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the loop condition is a functor temporary carrying the comparison (`NotAtEnd()(p, end)`),
    which is what reserves retail's 16-byte frame slot and materialises the compare as an int; the result
    variable is declared before the cursor; the mode test is a 4-case switch rather than an || chain (an

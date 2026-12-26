@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00211270 end=0x00212098 symbol=FUN_00211270 lang=c++ */
-/* Hand-written reconstruction from the disassembly (types of ai_poach_decide_00214044.cpp, depth key of depth_key_00212098.c); exact match verified; matching idiom: place has five entries for the stack frame, four are used; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types of ai_poach_decide_00214044.cpp, depth key of depth_key_00212098.c); exact match verified; matching idiom: place has five entries for the stack frame, four are used; names and types await human review. */
 #define FLT_MAX 3.40282347e+38f
 
 struct Vec4 {

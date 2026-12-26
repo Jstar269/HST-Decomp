@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00293b94 end=0x00293bd4 symbol=FUN_00293b94 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/shop_items.h"
 
 /* Returns the record at index of the category's vector, or null for an unused record. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d3564 end=0x001d4058 symbol=FUN_001d3564 lang=c++ */
-/* Hand-written reconstruction from the disassembly (layout from hst/wheel_slots.h; the three ways of moving the slots are the ones of wheel_gather_001d8854 and wheel_spread_001d806c); exact match verified; matching idiom: the cast to float in SetAlpha2 keeps the factor behind the value; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (layout from hst/wheel_slots.h; the three ways of moving the slots are the ones of wheel_gather_001d8854 and wheel_spread_001d806c); exact match verified; matching idiom: the cast to float in SetAlpha2 keeps the factor behind the value; names and types await human review. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

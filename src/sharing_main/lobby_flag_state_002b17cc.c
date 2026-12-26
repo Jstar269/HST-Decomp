@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b17cc end=0x002b1820 symbol=FUN_002b17cc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Picks a menu state from two lobby flags: state 5 when lobby 7 is flagged and lobby 8 is not, else 0.
    FUN_0023c5e0 is the lobby_helper.cpp flag query (asserts `0 <= lobbyID && lobbyID < BULK_OF(LSD()->lobbyStat)`),
    FUN_002b1820 the menu_lady.cpp state setter (stores the state at +0x1b0 and switches on it). */

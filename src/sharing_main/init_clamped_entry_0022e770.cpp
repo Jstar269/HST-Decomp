@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022e770 end=0x0022e848 symbol=FUN_0022e770 lang=c++ */
-/* Hand-written reconstruction from the disassembly (same shape as the matched siblings src/sharing_main/init_clamped_entries_00230c40.cpp and apply_float_range_0022f7ac.cpp: the clamp is an inline helper taking value and bounds by const reference, which gives retail's double loads of each bound and of the value); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same shape as the matched siblings src/sharing_main/init_clamped_entries_00230c40.cpp and apply_float_range_0022f7ac.cpp: the clamp is an inline helper taking value and bounds by const reference, which gives retail's double loads of each bound and of the value); exact match verified; names and types await human review. */
 #include "hst/status_overlay.h"
 
 extern "C" {

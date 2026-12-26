@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00068c84 end=0x00068cec symbol=FUN_00068c84 lang=c++ */
 /* Clone of src/eboot/create_object_00067830.cpp (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates a 20-byte object and initialises it: the vtable pointer at +0 is the class vtable
    DAT_003b045c (symbol __vt__10C_00067640 in symbols/EBOOT.BIN.txt), +4 takes the second
    argument, +8 copies the +4 field of the first argument (0 when that argument is null),

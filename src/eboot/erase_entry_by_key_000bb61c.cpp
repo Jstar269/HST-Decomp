@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb61c end=0x000bb780 symbol=FUN_000bb61c lang=c++ data=0x002d52a0 */
 /* Clone of src/sharing_main/erase_entry_by_key_000bea90.cpp (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d52a0-0x002d52d4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Removes the entry whose first 6 bytes (memcmp 0x1100c) equal the key from the pointer vector at +0x54: frees its sub-object (+8) and itself, erases the slot (0xc1e90), reports 0xbd6f0 and returns 1. Matching idioms: the iterator is a one-pointer class with a free operator!= written !(a == b) (materialised xor/sltiu/xori) and a const begin(); the vector class has an out-of-line destructor (0xc1ff4, symbol __dt__10C_000c1ff4Fv) under two empty inline derived layers, which gives retail's three nested null tests around dtor(w, 0) + operator delete; the emptiness test goes through a const Size() so size is reloaded. When no entry is left the vector itself is deleted. Names provisional. */
 struct Tag {};
 struct Sub { int x; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00241348 end=0x00241380 symbol=FUN_00241348 lang=c++ */
 /* Clone of src/eboot/vcall_if_zero_00231248.cpp (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Store a new value and, when it is zero, ask the object's virtual slot +0xc to react.  The store
    happens on both paths (retail keeps it in the branch delay slot).

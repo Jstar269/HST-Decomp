@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017db50 end=0x0017dc14 symbol=FUN_0017db50 lang=c99 */
 /* Clone of src/sharing_main/sync_sub_state_0018a244.c (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Sub {
     int f0;
     unsigned char f4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157e68 end=0x00157ec0 symbol=FUN_00157e68 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* script_command.cpp line 382: bounds-checked slot of a 32-entry static table (debug build keeps the assert). */
 extern "C" {
 extern char DAT_003834cc[]; /* "assertion \"%s\" failed: file \"%s\", line %d\n" */

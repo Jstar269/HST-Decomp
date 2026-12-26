@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00090254 end=0x000903c8 symbol=FUN_00090254 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Event switch: events 0 and 1 do nothing; 4/6 and 8/0xe forward a mode to the helper at 0x903c8; 0xc also sets
    field +4 to 3; 0x12 resets the pool at +0x26c and clears three entries of the sub-object at +0x1e0; 0x18 grows
    the two pools to 600 and 2 when smaller and sets the same three entries. Cases are written in ascending

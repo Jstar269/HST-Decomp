@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012855c end=0x00128764 symbol=FUN_0012855c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` so that the by-value Vec4 parameter copies of the inline Combine/Add are expanded (their copy ctor otherwise stays an out-of-line call), by-value inline parameters (Combine(Vec4,Vec4), Vec4::Add(Vec4)) give the retail slot layout; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` so that the by-value Vec4 parameter copies of the inline Combine/Add are expanded (their copy ctor otherwise stays an out-of-line call), by-value inline parameters (Combine(Vec4,Vec4), Vec4::Add(Vec4)) give the retail slot layout; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4 {
     float x, y, z, w;

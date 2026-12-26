@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00193664 end=0x00193708 symbol=FUN_00193664 lang=c++ */
 /* Clone of src/eboot/step_toward_target_00186f18.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed struct, step held in a non-const float local (value-first add.s), min(step, |target-start|) as a single-sided if, separate locals for the clamp and the sign flip; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed struct, step held in a non-const float local (value-first add.s), min(step, |target-start|) as a single-sided if, separate locals for the clamp and the sign flip; exact match verified; names and types await human review. */
 struct Tgt { char pad[0x60]; float v; };
 struct Obj {
   char pad0[0x28];

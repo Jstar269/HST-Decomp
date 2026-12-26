@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002392dc end=0x002395f8 symbol=FUN_002392dc lang=c++ */
 /* Clone of src/sharing_main/status_init_00249474.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/status_init_002392dc.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/status_init_002392dc.cpp); exact match verified; names and types await human review. */
 /* Status screen: load its parameter tables and build the lists of characters, unlocked items and sort keys. */
 struct Tag {};
 

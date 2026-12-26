@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093954 end=0x00093a28 symbol=FUN_00093954 lang=c99 */
 /* Clone of src/eboot/float_row_fill_00091cbc.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: the 7-float table as float pointer, the three float arguments of FUN_0006f75c (EABI float regs), the >= 0 test, and the local order (pointer before offset) for the saved registers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: the 7-float table as float pointer, the three float arguments of FUN_0006f75c (EABI float regs), the >= 0 test, and the local order (pointer before offset) for the saved registers; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef int code();
 extern float DAT_00378ad4;

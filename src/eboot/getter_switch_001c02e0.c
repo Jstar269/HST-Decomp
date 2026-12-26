@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c02e0 end=0x001c062c symbol=FUN_001c02e0 lang=c99 rodata=0x002c62e8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: kinds 0..6 are inline byte getters (`static inline` with `unsigned char r = 0; ... if (p != 0) r = *p; return r;`, called as `return Gk(self, idx)`), which is what leaves their branch delay slots unfilled in retail (`lbu v0,0(v1); b END; nop`); kinds 7.. are written directly in the switch (`r = *p; break;`, delay slot filled). The jump table sits at rodata 0x2c62e8. */
 static inline unsigned char G0(char *self, int idx)
 {

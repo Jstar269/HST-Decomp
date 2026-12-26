@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011acfc end=0x0011ae7c symbol=FUN_0011acfc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define ELEMS_PER_BLOCK 0x2a  /* queue elements per block */

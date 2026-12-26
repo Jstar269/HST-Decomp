@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00261480 end=0x00261768 symbol=FUN_00261480 lang=c99 rodata=0x002dac14 */
-/* Hand-written reconstruction: clone of the source of FUN_0025112c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of FUN_0025112c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: `unk318_zero = !(v318 != 0)` for the sltu+xori+andi byte test, and the if/else arm order in the 2-or-3 state picks. */
 #include "hst/types.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006a104 end=0x0006a2a8 symbol=FUN_0006a104 lang=c++ */
 /* Clone of src/eboot/destroy_resource_trees_00068cb0.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Object { virtual ~Object(); };
 struct Link { Link *left, *right; unsigned parent; int key; };

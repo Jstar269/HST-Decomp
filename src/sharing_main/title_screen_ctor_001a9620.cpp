@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a9620 end=0x001a9bf8 symbol=FUN_001a9620 lang=c++ */
-/* Hand-written reconstruction: port of title_screen_ctor_0019c3b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_screen_ctor_0019c3b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the title screen: clears the match state but keeps the last chosen course, loads the title archive,
    creates the title resource (textures, menu, camera) in its logo state and loads the logo model. */
 #define TITLE_SCREEN_VTABLE DAT_003b2498

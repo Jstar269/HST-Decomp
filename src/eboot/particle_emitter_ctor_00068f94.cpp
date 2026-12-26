@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00068f94 end=0x00069270 symbol=FUN_00068f94 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); MATCH-PENDING matching idiom: PrimMap::Init writes through a local reference to itself, as in ctor_00238740.cpp.; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); MATCH-PENDING matching idiom: PrimMap::Init writes through a local reference to itself, as in ctor_00238740.cpp.; exact match verified; names and types await human review. */
 /* Constructor of the particle emitter that particle_emitter_update_0006a894.cpp moves: take a model from the effect
    manager's pool, look the emitter data up by type number, start the model's animation and make one primitive buffer
    for each texture that the emitter uses. */

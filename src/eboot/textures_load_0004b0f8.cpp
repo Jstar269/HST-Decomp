@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004b0f8 end=0x0004b25c symbol=FUN_0004b0f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Loads the textures that a model file names, each from the common folder or, for a name with an at sign, as a
    bitmap from the folder of the character. */
 #pragma inline_depth(8)

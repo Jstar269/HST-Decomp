@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b413c end=0x001b41c8 symbol=FUN_001b413c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: fixed parameter types, helper prototype and call arguments, and the early-return flow; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: fixed parameter types, helper prototype and call arguments, and the early-return flow; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_fade.h"
 
 extern void FUN_000628e4();

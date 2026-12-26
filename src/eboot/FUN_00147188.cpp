@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00147188 end=0x00147274 symbol=FUN_00147188 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(3)
 struct Tag {};
 struct Elem { int flags; int pad[9]; };

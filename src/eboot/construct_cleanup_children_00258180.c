@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00258180 end=0x00258294 symbol=FUN_00258180 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed the pointer walk and ordered the cursor and count locals to match the loop registers; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed the pointer walk and ordered the cursor and count locals to match the loop registers; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define CHILD_COUNT 4

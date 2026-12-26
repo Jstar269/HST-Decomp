@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cb408 end=0x000cb870 symbol=FUN_000cb408 lang=c++ data=0x0037c9d4 */
-/* Hand-written reconstruction: port of footprint_effects_init_000c7928.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of footprint_effects_init_000c7928.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_0037c690[];
 extern const char DAT_0037cbe4[];
 extern const char DAT_0037c6c8[];

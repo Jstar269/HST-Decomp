@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b68c4 end=0x001b6a7c symbol=FUN_001b68c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/state_obj.h"
 

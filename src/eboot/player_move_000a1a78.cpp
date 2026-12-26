@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a1a78 end=0x000a2c58 symbol=FUN_000a1a78 lang=c++ rodata=0x002bfeb4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Moves a player for one step: reads the direction from the stick or the buttons, starts, keeps up or stops the run, turns
    the player to the ball and chooses the two motions the model blends. */
 #pragma inline_depth(8)

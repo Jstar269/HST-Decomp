@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286d08 end=0x00286db0 symbol=FUN_00286d08 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed struct, merged alloc/ctor pattern, deletion order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed struct, merged alloc/ctor pattern, deletion order; readability pass; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 
 extern void *FUN_00000bcc(unsigned int size);

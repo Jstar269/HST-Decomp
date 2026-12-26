@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The clean-match rules of 2026-11-23 (AGENTS.md "Typed struct members", "No steering tricks presented as code").
 
-    python tools/hstclean.py [--list offset-cast|match-pending] [--new]
+    python tools/hstclean.py [--list offset-cast|match-pending|original-assembly] [--new]
 
-A source is CLEAN when it has no fixed-offset pointer cast and its note comments carry no steering marker. The clean
-figure (tools/hstprogress.py) counts only clean sources; the byte-match figure counts every exact source and never
+A source is CLEAN when it has no fixed-offset pointer cast, its note comments carry no steering marker and it is not one of
+the functions that are assembly (is_assembly: the five of tools/hstgate.py ORIGINAL_ASSEMBLY). The clean figure (tools/hstprogress.py) counts only clean sources; the byte-match figure counts every exact source and never
 drops. tools/hstlint.py (refused_offset_casts) and tools/hstprcheck.py (a source the pull request adds) refuse a NEW
 source with a fixed-offset cast.
 
@@ -43,6 +43,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import hstgate
+
 CUTOFF = "2026-11-23"
 ROOT = Path(__file__).resolve().parents[1]
 PENDING = re.compile(r"matching idiom:")
@@ -51,6 +53,8 @@ CAST = re.compile(r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum|
 INT_LIT = re.compile(r"\(*\s*[-+]?\s*(?:0[xX][0-9a-fA-F]+|\d+)[uUlL]*\s*\)*")
 _STRIP = re.compile(r"/\*.*?\*/|//[^\n]*|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
 _LEADING = re.compile(r"\s*(?:/\*(.*?)\*/|//([^\n]*))", re.S)
+_HEADER = re.compile(r"/\*\s*HSTMATCH\s+(.*?)\*/", re.S)
+_FIELD = re.compile(r"(\w+)=(\S+)")
 _CLONE_OF = re.compile(r"Clone of (src/\S+) \(hstclone\.py tag ")
 
 
@@ -140,13 +144,23 @@ def note_comments(text: str) -> list[str]:
     return out
 
 
+def is_assembly(text: str) -> bool:
+    """Does the source hold assembly that tools/hstgate.py allows only for the functions of ORIGINAL_ASSEMBLY?"""
+    m = _HEADER.search(text[:2000])
+    header = dict(_FIELD.findall(m.group(1))) if m else None
+    return hstgate.original_assembly(header) is not None and any(
+        f.kind == "original-assembly" for f in hstgate.check_text(text, header))
+
+
 def unclean_reasons(text: str) -> list[str]:
-    """Why a source is not clean ([] when it is): "offset-cast" and/or "match-pending"."""
+    """Why a source is not clean ([] when it is): "offset-cast", "match-pending" and/or "original-assembly"."""
     out = []
     if offset_casts(text):
         out.append("offset-cast")
     if any(pending_marker(c) for c in note_comments(text)):
         out.append("match-pending")
+    if is_assembly(text):
+        out.append("original-assembly")
     return out
 
 
@@ -217,11 +231,11 @@ def new_sources(root: Path = ROOT, cutoff: str = CUTOFF) -> set[str] | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--list", choices=("offset-cast", "match-pending"), help="print the sources with this reason")
+    ap.add_argument("--list", choices=("offset-cast", "match-pending", "original-assembly"), help="print the sources with this reason")
     ap.add_argument("--new", action="store_true", help="only the sources that are new (after the cutoff)")
     args = ap.parse_args()
     new = new_sources() if args.new else None
-    counts = {"offset-cast": 0, "match-pending": 0, "sources": 0, "clean": 0}
+    counts = {"offset-cast": 0, "match-pending": 0, "original-assembly": 0, "sources": 0, "clean": 0}
     for p in sorted((ROOT / "src").rglob("*")):
         if p.suffix not in (".c", ".cpp"):
             continue

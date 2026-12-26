@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa558 end=0x001aa770 symbol=FUN_001aa558 lang=c++ */
-/* Hand-written reconstruction from the disassembly (sibling of ui_state_enter_001aa450.cpp and update_slots_001aa770.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of ui_state_enter_001aa450.cpp and update_slots_001aa770.cpp); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 #include "hst/slot_select.h"

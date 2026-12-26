@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002702d4 end=0x00270484 symbol=FUN_002702d4 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/update_state_0025f4ac.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/update_state_0025f4ac.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Matching idiom: the 2-bit mode test is written `(mode != 0) ^ 1` (retail materialises sltu/xori before the branch); the bitfield sits at bits 5:4 of the byte at +0x8b. */
 struct Info {  /* record behind Self::info */
     char pad0[0xdc];

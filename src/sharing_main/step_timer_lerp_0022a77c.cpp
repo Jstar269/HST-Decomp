@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a77c end=0x0022a868 symbol=FUN_0022a77c lang=c++ */
 /* Clone of src/eboot/step_timer_lerp_0021b208.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: non-const float DAT globals, inline const-ref Clamp, Obj/Inner structs; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: non-const float DAT globals, inline const-ref Clamp, Obj/Inner structs; exact match verified; names and types await human review. */
 
 extern float DAT_003983f4;
 extern float DAT_003983f8;

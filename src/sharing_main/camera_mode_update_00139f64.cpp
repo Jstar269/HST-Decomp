@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00139f64 end=0x0013a348 symbol=FUN_00139f64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Camera mode update (mode global DAT_003e48b8): mode 0 nudges the float at +0xe8 by two 2-bit pad fields, resets
    the camera globals (DAT_00381f44 is the value build_basis copies into the basis' angle slot) and clamps +0xe8;
    modes 3/4 clamp the globals into their [lo, hi] pairs. Matching idioms: the "neither field pressed" test is the

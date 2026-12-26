@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011f440 end=0x0011f510 symbol=FUN_0011f440 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) growth helper: new capacity for n elements (called by push_back at
    0x11df6c). max_size() is the guarded function-local static of cdeque_reserve_0011dad8 (guard byte 0x33b492,
    value 0x2c1330; store-then-decrement keeps 0x3fffffff - 1 unfolded); start from capacity (1 when empty)

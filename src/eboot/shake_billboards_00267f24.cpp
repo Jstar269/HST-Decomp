@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00267f24 end=0x00268454 symbol=FUN_00267f24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/gallery.h"
 #include "hst/mode_screen.h"
 struct Ball { char pad[752]; BillboardVector pos; };

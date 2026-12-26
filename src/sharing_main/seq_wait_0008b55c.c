@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008b55c end=0x0008b870 symbol=FUN_0008b55c lang=c99 */
-/* Hand-written reconstruction: port of seq_wait_00089e9c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of seq_wait_00089e9c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Cfg {
     char pad[0xa0];

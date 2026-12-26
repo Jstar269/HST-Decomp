@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a45d8 end=0x002a4938 symbol=FUN_002a45d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The two mode tables are declared const so their loads schedule ahead of the o->prev store. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The two mode tables are declared const so their loads schedule ahead of the o->prev store. */
 
 struct Slot {
     unsigned char state;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b3d2c end=0x000b42c4 symbol=FUN_000b3d2c lang=c++ */
-/* Hand-written reconstruction: port of shot_event_run_000b0d40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_event_run_000b0d40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Plays a recorded shot of a player: takes the shot over into the player, starts the ball with it, lets the rules know,
    requests the sounds of the shot and runs the ball forward by the frames that have passed. */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d9fc end=0x0014dc3c symbol=FUN_0014d9fc lang=c++ rodata=0x002c19d8 helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction: port of flag_set_print_0014d7fc.cpp from the same module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; the log stub FUN_0014c610 is a same-file static helper placed by helpers=; names and types await human review. */
+/* Reconstruction by an AI agent: port of flag_set_print_0014d7fc.cpp from the same module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; the log stub FUN_0014c610 is a same-file static helper placed by helpers=; names and types await human review. */
 #include "hst/script_node.h"
 extern "C" {
 extern int *FUN_0022a940(int);

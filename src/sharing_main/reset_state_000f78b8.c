@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f78b8 end=0x000f78e8 symbol=FUN_000f78b8 lang=c99 */
 /* Clone of src/eboot/reset_state_000f21f0.c (hstclone.py tag dsn67): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Obj_000f78b8 {

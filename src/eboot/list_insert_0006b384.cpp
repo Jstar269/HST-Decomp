@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006b384 end=0x0006b480 symbol=FUN_0006b384 lang=c++ */
 /* Clone of src/sharing_main/list_insert_0006c96c.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling list insert src/sharing_main/list_insert_0028b678.cpp: 192-byte node whose 16-aligned 176-byte payload is built through the out-of-line placement new FUN_00002f60 and the out-of-line copy constructor FUN_0006b480, so the guard node is re-read after those calls); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling list insert src/sharing_main/list_insert_0028b678.cpp: 192-byte node whose 16-aligned 176-byte payload is built through the out-of-line placement new FUN_00002f60 and the out-of-line copy constructor FUN_0006b480, so the guard node is re-read after those calls); exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent_0006b384 { int pad[3]; void *err; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1898 end=0x002a1a4c symbol=FUN_002a1898 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct views and prototypes (the float-argument calls FUN_00057bc0/FUN_00057b58/FUN_00058ec4 and the float-returning clamp); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct views and prototypes (the float-argument calls FUN_00057bc0/FUN_00057b58/FUN_00058ec4 and the float-returning clamp); readability pass; exact match verified; names and types await human review. */
 #include "hst/anim_host.h"
 
 /* Setup request: entry id, animation state and mode. */

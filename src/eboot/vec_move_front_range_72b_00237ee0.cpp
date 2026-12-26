@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00237ee0 end=0x00237ff4 symbol=FUN_00237ee0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (backward range copy into the front of a split buffer; recipe of src/eboot/vec_move_front_range_00165c30.cpp with the 72-byte element and inline placement new of src/eboot/vec_append_range_72b_002371e0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (backward range copy into the front of a split buffer; recipe of src/eboot/vec_move_front_range_00165c30.cpp with the 72-byte element and inline placement new of src/eboot/vec_append_range_72b_002371e0.cpp); exact match verified; names and types await human review. */
 struct Rgb { unsigned char r, g, b; };
 struct Elem_00237ee0 {
     int id;

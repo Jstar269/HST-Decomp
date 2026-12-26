@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013739c end=0x00137630 symbol=FUN_0013739c lang=c++ */
 /* Clone of src/eboot/read_camera_axes_0012bf30.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cfg {
     char pad[0x89];
     signed char a:2, b:2, c:2, d:2;

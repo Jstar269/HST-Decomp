@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d7eb8 end=0x000d8160 symbol=FUN_000d7eb8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Works out the rank, 0 to 3, of the five abilities of a character from the items it wears. Each item counts with the
    values of its level, which comes from the experience the character has with such items. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b07f0 end=0x000b0974 symbol=FUN_000b07f0 lang=c++ */
 /* Clone of src/eboot/clamp_index_000adb10.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Direction clamp/quantise: four SIGNED 2-bit bitfields at +0x89 (read in the order f3, f1, f0, f2) override the
    x/y direction, then atan2 -> +pi/8 -> mod 2pi -> /(pi/4) picks a table index through the pair of extern bounds.
    `pick_index` takes its bounds by const reference so the two global loads are not CSE-ed, and the high clamp is

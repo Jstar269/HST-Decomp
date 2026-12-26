@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e00c end=0x0014e11c symbol=__dt__10C_0014e00cFv lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6; rewritten as a class destructor by Claude Opus 5.6) from the earlier draft wip/cleanup_self_0014e00c.c; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6; rewritten as a class destructor by Claude Opus 5.6) from the earlier draft wip/cleanup_self_0014e00c.c; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 
 /* An object the list owns. */

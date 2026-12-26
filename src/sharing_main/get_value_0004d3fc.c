@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004d3fc end=0x0004d4b8 symbol=FUN_0004d3fc lang=c99 */
 /* Clone of src/eboot/get_value_0004d084.c (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Reads a two-step value from FUN_002c7578: mode 1 first, then mode 2; a negative first answer is an
    error and returns 0, a negative second answer is clamped to 0 before mode 0 commits the first value.
    The two 0 values are the middle (64-bit) argument of FUN_002c7578, so a1 is never written.

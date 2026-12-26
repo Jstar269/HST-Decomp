@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027d17c end=0x0027d34c symbol=FUN_0027d17c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s27d17c) corrected by hand: the null arm stores the pointer value
+/* Ghidra pseudocode (hstgen.py tag s27d17c) corrected by an AI agent: the null arm stores the pointer value
    instead of 0 (`self->sub = offset; sub = offset;`), which keeps the zero already live in v0 so
    MWCC needs no `move v0,zero` and can share the store in the beqzl delay slot; the two loop
    counters are declared (count) before (offset); readability pass (names, structs, constants); exact match verified; names and types await human review. */

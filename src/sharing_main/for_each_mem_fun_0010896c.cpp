@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010896c end=0x00108a2c symbol=FUN_0010896c lang=c++ data=0x0037f984 */
-/* Hand-written reconstruction from the disassembly (cloned by hand from src/eboot/for_each_mem_fun_00103068.cpp, header retargeted, data= pointing at the Sharing .data constant); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (cloned by an AI agent from src/eboot/for_each_mem_fun_00103068.cpp, header retargeted, data= pointing at the Sharing .data constant); exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), mem_fun(&Elem::method)) over a vector<Elem *> member at +4 {data, size, cap}:
    wrapped-pointer iterators (copied with lwc1/swc1), operator!= as !(a == b), mem_fun_t holding a 12-byte
    MWCC pointer-to-member {this_delta, vtbl_offset, func} emitted in .data and called through the runtime

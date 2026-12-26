@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ed1c4 end=0x000ed394 symbol=FUN_000ed1c4 lang=c++ */
 /* Clone of src/eboot/compose_object_matrix_000e80f0.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: locals declared b, m, v, a (the translation matrix a completed by its 4th row stores); m = self->mat as an assignment (row-batched lwc1/swc1); the double expression (double)self->f310 + 0.2 * (double)self->f318 written with the field read three times (a local k keeps k in f20 across the helper calls); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: locals declared b, m, v, a (the translation matrix a completed by its 4th row stores); m = self->mat as an assignment (row-batched lwc1/swc1); the double expression (double)self->f310 + 0.2 * (double)self->f318 written with the field read three times (a local k keeps k in f20 across the helper calls); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

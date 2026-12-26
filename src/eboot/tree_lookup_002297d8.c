@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002297d8 end=0x00229868 symbol=FUN_002297d8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed sentinel ternaries and local array dimensions for 48-byte frame; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed sentinel ternaries and local array dimensions for 48-byte frame; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tree_map.h"
 

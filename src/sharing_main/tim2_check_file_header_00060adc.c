@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00060adc end=0x00060bc0 symbol=FUN_00060adc lang=c99 */
 /* Clone of src/eboot/tim2_check_file_header_0005fcec.c (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00376e18[];
 extern const char DAT_00376e50[];
 extern int FUN_00012ad0(const char *format, ...);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057f30 end=0x00058594 symbol=FUN_00057f30 lang=c++ rodata=0x002bc490 bss=0x00331300 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Hang the object on the bones of another one: every bone whose name holds a '9' follows the bone of the parent object
    that has the name in front of the '9' (motionobject.cpp, by the asserts of the debug build). */
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00212e50 end=0x00212fbc symbol=FUN_00212e50 lang=c++ helpers=__ct__10S_00099c98FRC10S_00099c98@0x00212fbc-0x002131f4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rebuilds a 200-byte record state from the 0x9c-byte table entry `id` (0x19fc84) when there is one - a temporary
    built by the inline ctor (implicit copy ctor of the record, five flag bytes cleared, 0xdbb60 resets the rest) and
    assigned with the implicit copy assignment (the record part through its out-of-line operator= 0x99c98, then the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f1570 end=0x000f175c symbol=FUN_000f1570 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls virtual slot 1 on the two objects of the side array at +0x54 (arguments 0 and 1) and on the object at +0x60, stores the value, then for each decimal digit of the three-digit value (hundreds, tens, units) either sets the words at +0x24/+0x28 of the matching item to digit + a per-side table entry or, for a leading zero, calls 0xffb3c on the item. Matching idioms: the sum is its own local stored twice (no reload after the first store), computed before the item pointer is read; the digits live in an address-taken int[3]. */
 struct VC {
   virtual void s0();

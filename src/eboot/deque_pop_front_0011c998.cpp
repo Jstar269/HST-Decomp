@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011c998 end=0x0011caa0 symbol=FUN_0011c998 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque<12-byte T> (42 per block) pop_front(): {map (circular deque of block pointers, pop_front
    0x11d864), start offset, size}. The last element: destroy [begin(), end()) (0x11e3e8 over iterators made by
    0x11ed04), then free all but two blocks and recentre (21), or reset start when at most one block remains;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00131db8 end=0x00131e00 symbol=FUN_00131db8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: the unused leading parameter (a0) is what retail's signature has (its index arrives in a1). */
 
 extern unsigned long long DAT_002db298[8];

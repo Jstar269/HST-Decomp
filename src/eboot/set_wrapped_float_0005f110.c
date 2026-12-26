@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005f110 end=0x0005f1e8 symbol=FUN_0005f110 lang=c99 */
 /* Clone of src/sharing_main/set_wrapped_float_0005ff00.c (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v10) corrected by hand: float parameter and struct layout with wrap/clamp loops; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v10) corrected by an AI agent: float parameter and struct layout with wrap/clamp loops; exact match verified; names and types await human review. */
 typedef struct {
     char pad[0x10];
     float f10;

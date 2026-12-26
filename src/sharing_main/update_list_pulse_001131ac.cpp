@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001131ac end=0x0011340c symbol=FUN_001131ac lang=c++ */
-/* Hand-written reconstruction: port of update_list_pulse_0010cd24.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of update_list_pulse_0010cd24.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/mode_list.h"
 #include "hst/pad_state.h"
 #include "hst/slot_lookup.h"

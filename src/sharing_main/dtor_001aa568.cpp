@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001aa568 end=0x001aa678 symbol=__dt__10C_001aa568Fv */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Real C++ destructor: the class (vtable 0x3b24fc) derives from B_001087a8 and owns an array of
    polymorphic 0x48-byte objects (delete[] -> __destroy_new_array with their dtor 0x519d4), a polymorphic
    object at +0x8c (virtual deleting dtor), a member at +0x68 (base with dtor 0x4138 plus a member with

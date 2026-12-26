@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b2cd0 end=0x001b2d88 symbol=FUN_001b2cd0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: matched the status return type and branch polarity; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: matched the status return type and branch polarity; readability pass; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `cur` is volatile in the header, so each use reads it again. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

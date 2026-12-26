@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288414 end=0x00288470 symbol=FUN_00288414 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed Request struct layout with aligned(16) and float parameter; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed Request struct layout with aligned(16) and float parameter; readability pass; exact match verified; names and types await human review. */
 #include "hst/mode_obj.h"
 
 /* Frame of the queue call: list position, out-iterator slot and the queued record (tag, count, f, value). */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eadb0 end=0x001eb000 symbol=FUN_001eadb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, neighbour of player_card_fill_001eb000.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, neighbour of player_card_fill_001eb000.cpp; exact match verified; names and types await human review. */
 enum { CARD_PLAYERS = 4, CARD_PANES = 7, SINGLES_PLAYERS = 2, LAST_SINGLES_PANE = 2, FIRST_DOUBLES_PANE = 3, LAST_DOUBLES_PANE = 6 };
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));

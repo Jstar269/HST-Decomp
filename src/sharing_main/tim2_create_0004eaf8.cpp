@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004eaf8 end=0x0004efe0 symbol=FUN_0004eaf8 lang=c++ */
-/* Clone of src/eboot/tim2_create_0004e780.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/eboot/tim2_create_0004e780.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates an empty TIM2 file for one picture of the given format and size, fills in its headers and gives the
    places of the image and of the colour table. */
 typedef unsigned long long u64;

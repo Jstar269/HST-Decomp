@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ff4a0 end=0x001ff554 symbol=FUN_001ff4a0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of check_id_match_001ff3dc.c: tests the two global managers, calls FUN_000be7b4 with the
    second one and then looks at the record the first one points at (base pointer at +0x40, selected by
    the flag byte at +0x178 of the second global: +0x1aa0 for the flag clear, +0x1ef8 for it set).

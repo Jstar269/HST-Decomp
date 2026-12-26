@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020d3d0 end=0x0020d484 symbol=FUN_0020d3d0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* String for n rounded down to a multiple of ten from the table of resource 0x12 (FUN_001991d4): one of three
    distinct empty strings when the resource is not loaded (f4 == 0), its header value at +8 is below 26, or the
    index is out of range. Retail has three separate "" objects in reverse use order (MWCC pools identical

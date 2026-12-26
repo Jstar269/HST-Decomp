@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cdbac end=0x000cdc3c symbol=FUN_000cdbac lang=c99 */
 /* Clone of src/sharing_main/copy_float_block_000d17a8.c (hstclone.py tag u6cr5e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed both 16-word buffers as float pointers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed both 16-word buffers as float pointers; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_000cdbac(u32 param_1,float *param_2,float *param_3)

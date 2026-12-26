@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bcaa8 end=0x001bcb44 symbol=FUN_001bcaa8 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Twin of pct_001bca0c.cpp with the ratio taken from the object's fields at +0x30/+0x34 instead of
    the +0x28/+0x2c globals pair; same inlined clamp (upper test spelled !(v > hi) for c.ngt.s/bc1tl)
    and the same `int num = 0; num += ...;` zeroed accumulators that make MWCC emit `move a1,zero;

@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ff8a8 end=0x001ff9d4 symbol=FUN_001ff8a8 lang=c99 */
 /* Clone of src/eboot/hud_state_update_001f14a4.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: typed high-offset struct access, single-case switch dispatch, and helper call arguments; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: typed high-offset struct access, single-case switch dispatch, and helper call arguments; exact match verified; names and types await human review. */
 
 typedef struct Inner Inner;
 typedef struct Node Node;

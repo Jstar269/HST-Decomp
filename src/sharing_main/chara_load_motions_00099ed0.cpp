@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00099ed0 end=0x0009aa88 symbol=FUN_00099ed0 lang=c++ data=0x0037a800 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (10 strings, 0x0037a800-0x0037a8b7) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (10 strings, 0x0037a800-0x0037a8b7) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 
 struct Motion { int data; int pad[3]; };
 

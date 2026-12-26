@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00092790 end=0x00092c38 symbol=FUN_00092790 lang=c++ data=0x002d2964 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Puts model `key` into item slot `slot`: nothing happens when the slot already holds it, a negative key empties the
    slot. A new item is created and its file requested; then the parts that belong to the slot are set up (face textures,
    body mesh, bone lookups, the racket and the extra animation). Returns true when a new item was made. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001c104 end=0x0001c1fc symbol=FUN_0001c104 lang=c++ helpers=FUN_0001b918@0x0001b918-0x0001b944 */
-/* Hand-written reconstruction from the disassembly, with the same-file empty debug print placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with the same-file empty debug print placed by helpers=; exact match verified; names and types await human review. */
 enum { FILE_MODE_NONE = 4 };
 
 struct Archive {

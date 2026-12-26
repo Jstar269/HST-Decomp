@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00247810 end=0x00247a7c symbol=FUN_00247810 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/posed_obj.h"
 
 typedef ObjVec4 Vec4;

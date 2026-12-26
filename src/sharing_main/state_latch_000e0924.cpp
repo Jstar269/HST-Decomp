@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e0924 end=0x000e0a10 symbol=FUN_000e0924 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the table scan is a static inline helper returning 0/1 (a preset flag local keeps the flag in a separate register). */
 
 struct Pl {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001514cc end=0x001516e4 symbol=FUN_001514cc lang=c++ */
 /* Clone of src/eboot/ground_step_00145cfc.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 /* The two slots start at 0xf0 in each part. lo and hi are inclusive. */
 struct GroundSlot {

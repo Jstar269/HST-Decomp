@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00292368 end=0x002923dc symbol=FUN_00292368 lang=c99 helpers=FUN_002918a8@0x002918a8-0x002918d4 */
-/* Hand-written reconstruction from the disassembly (the same source as its EBOOT twin src/eboot/FUN_00280ff0.c with the Sharing addresses: the same-file static log stub FUN_002918a8 is defined in front of it and placed at its own retail address by helpers=; the field store sits in front of the FUN_002c7638 call); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the same source as its EBOOT twin src/eboot/FUN_00280ff0.c with the Sharing addresses: the same-file static log stub FUN_002918a8 is defined in front of it and placed at its own retail address by helpers=; the field store sits in front of the FUN_002c7638 call); exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern u32 DAT_003e1e04;
 extern char DAT_003a780c[];

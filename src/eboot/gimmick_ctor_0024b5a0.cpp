@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024b5a0 end=0x0024b8e8 symbol=__ct__10C_0024b5a0Fi lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The model list is an STL-style vector (data/size/cap) whose grow helper takes an empty tag struct by value. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The model list is an STL-style vector (data/size/cap) whose grow helper takes an empty tag struct by value. */
 
 struct Vec4 {
     float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021d0e4 end=0x0021d614 symbol=FUN_0021d0e4 lang=c++ helpers=FUN_002164c4@0x002164c4-0x002164f0 */
-/* Hand-written reconstruction from the disassembly (same-file static debug-print stub FUN_002164c4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static debug-print stub FUN_002164c4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 /* PlayerAI.cpp: refresh the shot target (FUN_0021d614 in singles, FUN_0021ff70 otherwise), pull its x back onto
    the court half width (4.1148 m singles / 5.4864 m doubles) when FUN_000e1f50 rejects it twice ("Adjust
    ShotTargetAI.x"), pick a random offset in [-n, n] from the AI parameter sums (FUN_0022492c base + FUN_002248ac

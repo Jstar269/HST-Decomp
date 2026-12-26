@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146d44 end=0x00146dd8 symbol=FUN_00146d44 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Destroy the last n elements of a vector of 12-byte containers: shrink the size, then walk back over
    the removed elements; destroy(p) checks p, and the inline derived and base destructors each add a
    null check before the container body (the 0xfc2ec pattern); a separate loop counter copied from n. Needs inline_depth(8). Names provisional. */

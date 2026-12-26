@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bafd0 end=0x000bb034 symbol=FUN_000bafd0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; near miss (7 of 25 words differ). */
+/* Reconstruction by an AI agent from the disassembly; near miss (7 of 25 words differ). */
 /* Copies the six target bytes (a MAC address) into a local buffer, hands the buffer to the
    adhoc-matching call FUN_002b7dc8 together with the manager pointer at +0x16c of the object and
    reports the result: a negative result is logged with FUN_000ba3ac(DAT_002d51e0, code) and the

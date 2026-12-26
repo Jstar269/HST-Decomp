@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00050cac end=0x00050e10 symbol=FUN_00050cac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x503d0. Records a GE block transfer of a 480x272 image into a display list: a 24-byte descriptor
    (first field f, rest zero-initialised: the bytewise zeroing loop) selects the list state through FUN_0003cca8 /
    FUN_0003ca90, FUN_0003cc70(ctx, 0.0f) returns the command pointer, then TEXSYNC (0xcc), TRANSFERSIZE (0xee,

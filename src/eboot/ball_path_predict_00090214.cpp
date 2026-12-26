@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00090214 end=0x0009044c symbol=FUN_00090214 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm7); exact match verified; names and types await human review. */
 /* Steps a copy of the ball ahead and records each position until the second bounce; a record also says whether the
    point is inside the court limits. */
 struct Vec4 {

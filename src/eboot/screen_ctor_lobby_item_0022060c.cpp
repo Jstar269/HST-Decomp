@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022060c end=0x00220704 symbol=FUN_0022060c lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/near_miss_0022060c.c, restructured; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/near_miss_0022060c.c, restructured; exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

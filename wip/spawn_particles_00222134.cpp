@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222134 end=0x002223fc symbol=FUN_00222134 lang=c++ */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 
 typedef unsigned int uint;
 

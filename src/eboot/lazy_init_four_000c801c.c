@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c801c end=0x000c80e0 symbol=FUN_000c801c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/effect_scene.h"
 
 extern void *FUN_00000bcc(int size);

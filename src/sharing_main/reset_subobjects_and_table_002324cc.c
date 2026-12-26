@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002324cc end=0x002325d0 symbol=FUN_002324cc lang=c99 */
 /* Clone of src/eboot/reset_subobjects_and_table_00222f58.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed subobject access in loop, block-scoped counter/pointer in clear loops; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed subobject access in loop, block-scoped counter/pointer in clear loops; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

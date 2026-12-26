@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cbccc end=0x001cbedc symbol=FUN_001cbccc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The table lookup is one inline helper used by both branches (retail's per-branch return joins), and the slot pointer is read once after the if/else. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The table lookup is one inline helper used by both branches (retail's per-branch return joins), and the slot pointer is read once after the if/else. */
 #include "hst/types.h"
 #include "hst/panel_data.h"
 

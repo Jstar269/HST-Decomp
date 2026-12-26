@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013cd74 end=0x0013ce94 symbol=FUN_0013cd74 lang=c99 */
-/* Hand-written reconstruction: clone of the source of mode_slot_pick_001317bc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of mode_slot_pick_001317bc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Self { char pad[0x128]; int unk128; int unk12c; int unk130; };

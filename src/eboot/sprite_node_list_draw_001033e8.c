@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001033e8 end=0x00103474 symbol=FUN_001033e8 lang=c99 data=0x002d8be8 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_001033e8.c) corrected by hand: replaced the absolute address literal with DAT_0033a680; exact match verified; readability pass; names and types await human review. Data: its string literals (1 strings, 0x002d8be8-0x002d8c22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: replaced the absolute address literal with DAT_0033a680; exact match verified; readability pass; names and types await human review. Data: its string literals (1 strings, 0x002d8be8-0x002d8c22) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 /* Sprite node list: a texture-id list (data pointer, element count) at +0x40. */

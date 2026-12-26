@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152a58 end=0x00152b88 symbol=FUN_00152a58 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 #include "hst/stream_record.h"
 struct State {

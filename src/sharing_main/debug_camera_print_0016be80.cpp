@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016be80 end=0x0016c3c8 symbol=FUN_0016be80 lang=c++ data=0x00385d38 helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Hand-written reconstruction: port of debug_camera_print_0015f8f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of debug_camera_print_0015f8f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Prints the debug camera on the debug console: the speed, the list of targets of the open menu node, the lock and
    the numbers of the camera (position, target, objects, angle, distance and clip planes). */
 #pragma inline_depth(8)

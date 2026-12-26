@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f870c end=0x001f8878 symbol=FUN_001f870c lang=c99 */
 /* Clone of src/eboot/ramp_sub_floats_001ea468.c (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed structs, branch order swapped (flag set first), the first sub-object's float read before the flag test, loops over the 8 sub-objects; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed structs, branch order swapped (flag set first), the first sub-object's float read before the flag test, loops over the 8 sub-objects; exact match verified; names and types await human review. */
 typedef struct Sub { char pad[0x78]; float f78; } Sub;
 typedef struct Obj {
   char pad[0x5c];

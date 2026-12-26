@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a33d0 end=0x001a3590 symbol=FUN_001a33d0 lang=c99 */
 /* Clone of src/eboot/add_sprite_pair_00196aac.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sprite {
   char pad0[4];
   short x0;

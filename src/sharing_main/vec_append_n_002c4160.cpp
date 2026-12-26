@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c4160 end=0x002c4588 symbol=FUN_002c4160 lang=c++ */
 /* Clone of src/eboot/vec_append_n_002b46a0.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 100-byte
    element (int, two 32-byte character blocks, eight signed/unsigned bytes, two ints, a 16-byte block); max_size
    0x028f5c28 = 0xffffffff/100. An explicit copy ctor with the blocks as sub-structs is what keeps the copy

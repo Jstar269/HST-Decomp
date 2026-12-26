@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019cf74 end=0x0019d040 symbol=FUN_0019cf74 lang=c99 */
 /* Clone of src/eboot/FUN_00190764.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned char DAT_003eaab1;
 
 typedef struct {

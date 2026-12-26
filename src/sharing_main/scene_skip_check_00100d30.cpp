@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100d30 end=0x00100e70 symbol=FUN_00100d30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Checks whether the current scene/mode can be skipped or advances the state flag / invokes state transition 30. */
 struct SubA0 {
     char pad[0x514];

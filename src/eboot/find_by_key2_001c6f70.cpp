@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6f70 end=0x001c70c0 symbol=FUN_001c6f70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: same by-value one-word iterator/key classes as find_by_key_001c70c0.cpp; the two search arms share one trailing return 0. */
 struct Elem { char pad[0x30]; int f30; int f34; };
 struct Owner { char pad[0x70]; Elem **beg; int count; };

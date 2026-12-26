@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00166244 end=0x001664c8 symbol=FUN_00166244 lang=c++ */
 /* Clone of src/sharing_main/vec_append_n_00172408.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 20-byte elements (five floats): append n copies of x through the split-buffer idiom of
    src/sharing_main/vec_append_n_000eda20.cpp, line for line with the element type changed. The grow policy is the
    family's: max_size 0x0ccccccc = 0xffffffff/20, thirds at 0x04444444/0x08888888, +3/5 then +1/2. Retail copies

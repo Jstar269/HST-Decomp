@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f7680 end=0x000f78ac symbol=FUN_000f7680 lang=c++ */
 /* Clone of src/sharing_main/init_manager_items_000fcd74.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct Obj;
 struct Vec3 { float x, y, z; };

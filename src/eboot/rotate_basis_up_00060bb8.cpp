@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00060bb8 end=0x00060e2c symbol=FUN_00060bb8 lang=c++ */
 /* Clone of src/sharing_main/rotate_basis_up_00061a3c.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds a basis from dir (up = Y unless dir is near-parallel to Y, then Z), rotates it by angle about dir (quaternion 0x1cd04 -> matrix 0x1cdb0, multiply 0x22598) and returns row 1. Mat4 is assigned (implicit trivial operator=: block copy with retail's element-8 lw/sw), not copy-constructed; matching idiom: the r3 self-assignment (m.r3 = m.r3) reproduces retail's reload/store of row 3. Names provisional. */
 struct Vec4 {
     float x, y, z, w;

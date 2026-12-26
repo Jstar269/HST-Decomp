@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001cbf0 end=0x0001cd04 symbol=FUN_0001cbf0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x1cfa4. Recursive quicksort of (key, index) pairs by signed key (middle element as pivot,
    Hoare partition, recurse into both halves). The pair needs a user constructor: as a non-POD class its
    implicit copies are memberwise lw/sw (a POD copy goes through an FPU stack temporary), and the swap

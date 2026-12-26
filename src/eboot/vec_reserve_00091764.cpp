@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091764 end=0x00091800 symbol=FUN_00091764 lang=c++ data=0x002d2828 */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d2828-0x002d283c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d2828-0x002d283c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Container reserve for a 32-byte element type: length check against max_size (0xffffffff / 32), allocate
    n elements through an allocator temporary (32-byte frame), report failures on newlib stderr and abort.
    Names provisional. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b788 end=0x0001b880 symbol=FUN_0001b788 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: masked rotate-left-3 hash, real wrap-around scan. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: masked rotate-left-3 hash, real wrap-around scan. */
 extern "C" int FUN_00014934(char *name, void *record);
 
 struct Entry

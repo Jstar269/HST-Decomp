@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00154854 end=0x001548e0 symbol=FUN_00154854 lang=c++ */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of Sharing 0x00160c0c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of Sharing 0x00160c0c); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct LobbySelfAnimCmd {

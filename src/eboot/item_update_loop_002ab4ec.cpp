@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002ab4ec end=0x002ab5ac symbol=FUN_002ab4ec lang=c++ */
 /* Clone of src/sharing_main/item_update_loop_002baca8.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* After FUN_001031e8, when enabled: in mode +0x3114 hand +0x311c (if set) and +0x3124 to FUN_0005f1e8, otherwise
    pass args[i] to virtual slot 2 of each item's object. The hidden byte is tested by the loop and again inside
    the inline Item::Update, which is retail's second (redundant) `bnez` with the argument load in its slot. */

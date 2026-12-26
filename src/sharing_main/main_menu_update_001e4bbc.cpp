@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e4bbc end=0x001e543c symbol=FUN_001e4bbc lang=c++ rodata=0x002d6ebc */
-/* Hand-written reconstruction: port of main_menu_update_001d6dcc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of main_menu_update_001d6dcc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/wheel_slots.h"
 #include "hst/text_bank_lookup.h"

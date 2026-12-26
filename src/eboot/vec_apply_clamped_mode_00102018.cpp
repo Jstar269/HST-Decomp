@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102018 end=0x00102194 symbol=FUN_00102018 lang=c++ */
 /* Clone of src/sharing_main/vec_apply_clamped_mode_00107a84.cpp (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* For every item of the vector at +0x10: clamp the carried mode to [DAT_002d8b34, 1] (inline clamp taking the
    lower bound by const reference gives retail's doubled global load), set the 0x200/0x400 flag in item+0xe,
    store four shorts into the second clamp's record (DAT_002d8a24 bound) and forward everything to the item's

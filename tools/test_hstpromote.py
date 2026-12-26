@@ -45,6 +45,46 @@ NEW_BIG = "src/eboot/obj_report_001550c0.cpp"             # genuine, 132 bytes, 
 ASM_ADDR = 0x10                                           # an EBOOT function the asm mutation reproduces with .word
 HELPED = "src/eboot/power_callback_00291434.cpp"          # helpers=: a static stub at 0x28fb44 placed apart from the target
 HELPER_OWN = "src/eboot/FUN_0028fb44.cpp"                 # the same stub as its own one-function source
+THUNK = "src/eboot/bar_number_thunk_00116e7c.cpp"         # a compiler-made thunk, its target and the class's vtable
+THUNK_NAME = "@128@208@__dt__9BarNumberFv"
+# the names its vtable and its destructor use (retail's vtables at 0x30779c and 0x307cf0)
+THUNK_SYMBOLS = {
+    "__dt__8PaneRootFv": 0x00100b24,
+    "__vt__10SpritePane": 0x0030779c,
+    "Virtual1__10SpritePaneFv": 0x00101c18,
+    "Virtual2__10SpritePaneFv": 0x00101ce8,
+    "Virtual3__10SpritePaneFv": 0x00101db8,
+    "Virtual4__10SpritePaneFv": 0x00101e78,
+    "Virtual5__10SpritePaneFv": 0x00101f48,
+    "Virtual6__10SpritePaneFv": 0x00102230,
+    "Virtual7__10SpritePaneFv": 0x001022d0,
+    "Virtual8__10SpritePaneFv": 0x00102018,
+    "Virtual9__10SpritePaneFv": 0x00102194,
+    "Setup__10SpritePaneFv": 0x00102370,
+    "Update__10SpritePaneFv": 0x00102400,
+    "Virtual12__10SpritePaneFv": 0x00102490,
+    "Virtual13__10SpritePaneFv": 0x000fc0ec,
+    "Virtual14__10SpritePaneFv": 0x000fc0e0,
+}
+# a class whose vtable (0x0030840c) has a pure virtual function in its second slot, where retail has 0
+ABSTRACT = "src/eboot/reader_dtor_0014bfe0.cpp"
+ABSTRACT_TEXT = """\
+/* HSTMATCH module=EBOOT.BIN start=0x0014bfe0 end=0x0014c028 symbol=__dt__6ReaderFv lang=c++ vtables=0x0030840c */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+#pragma RTTI off
+class Reader {
+public:
+    virtual ~Reader();
+    virtual void Run() = 0;
+    virtual void Virtual2();
+    virtual void Virtual3();
+    virtual void Virtual4();
+};
+
+Reader::~Reader() {}
+"""
+ABSTRACT_SYMBOLS = {"Virtual2__6ReaderFv": 0x0014ccf0, "Virtual3__6ReaderFv": 0x0014cce8,
+                    "Virtual4__6ReaderFv": 0x0014cce0}
 
 # RUN owns the INNER functions' bytes, so the real tree keeps no separate sources for them (ff11391): the test
 # copies them from tools/testdata/hstpromote/ to their src/ paths.
@@ -52,8 +92,8 @@ FIXTURES = REAL / "tools" / "testdata" / "hstpromote"
 
 
 def real_source(rel: str) -> Path:
-    """The source file a sandbox path is copied from: the real tree, or the fixture copy for an INNER source."""
-    return FIXTURES / Path(rel).name if rel in INNER else REAL / rel
+    """The source file a sandbox path is copied from: the real tree, or the fixture copy (an INNER source, THUNK)."""
+    return FIXTURES / Path(rel).name if rel in (*INNER, THUNK) else REAL / rel
 
 
 def _rmtree(path: Path) -> None:
@@ -877,6 +917,126 @@ class HelperPlacement(GateCase):
         self.assertEqual(self.sb.state(), self.before)
 
 
+class VirtualTables(GateCase):
+    """`vtables=` and the thunk of a virtual base as a helper: placed and compared like the other sections and helpers."""
+
+    SWAPPED = ("    virtual void Virtual4();\n    virtual void Virtual5();\n",
+               "    virtual void Virtual5();\n    virtual void Virtual4();\n")
+
+    def setUp(self) -> None:
+        super().setUp()
+        shutil.copyfile(real_source(THUNK), self.dir / THUNK)
+        with (self.dir / "symbols" / "EBOOT.BIN.txt").open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write("".join(f"{name} = 0x{addr:08x};   # test\n"
+                             for name, addr in (THUNK_SYMBOLS | ABSTRACT_SYMBOLS).items()))
+        self.sb.write(ABSTRACT, ABSTRACT_TEXT)
+
+    def lie(self, *more: tuple[str, str]) -> None:
+        for old, new in (('        summary.append({"source": rel,',
+                          '        status, detail = "EXACT", ""\n        summary.append({"source": rel,'), *more):
+            self.sb.edit("tools/hstmatch.py", old, new)
+        r = self.sb.gate("migrate-toolchain", "--reason", "test: a matcher that always says EXACT")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.before = self.sb.state()
+
+    def test_thunk_and_vtable_are_promoted(self) -> None:
+        r = self.sb.promote(THUNK)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        p = {q["source"]: q for q in self.sb.proofs()}[THUNK]
+        self.assertEqual((p["symbol"], p["start"], p["end"]), (THUNK_NAME, "0x00116e7c", "0x00116e8c"))
+        self.assertEqual((p["compared"][".vtables"]["addr"], p["compared"][".vtables"]["size"]), ("0x00307cf0", 80))
+        self.assertEqual(p["compared"][".text:__dt__9BarNumberFv"]["size"], 148)
+        self.assertEqual(self.sb.check().returncode, 0)
+
+    def test_the_thunk_as_the_helper_of_its_target(self) -> None:
+        self.sb.edit(THUNK, f"start=0x00116e7c end=0x00116e8c symbol={THUNK_NAME}",
+                     "start=0x00113314 end=0x001133a8 symbol=__dt__9BarNumberFv")
+        self.sb.edit(THUNK, "helpers=__dt__9BarNumberFv@0x00113314-0x001133a8",
+                     f"helpers={THUNK_NAME}@0x00116e7c-0x00116e8c")
+        r = self.sb.promote(THUNK)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        p = {q["source"]: q for q in self.sb.proofs()}[THUNK]
+        self.assertEqual(p["compared"][f".text:{THUNK_NAME}"]["size"], 16)
+
+    def test_wrong_vtable_is_refused(self) -> None:
+        """Two virtual functions swapped: the code is equal, only the vtable differs."""
+        self.sb.edit(THUNK, *self.SWAPPED)
+        m = self.sb.run("hstmatch.py", THUNK)
+        self.assertRegex(m.stdout, r"SECTION_MISMATCH .*\.vtables \(80 bytes at 0x00307cf0\) differs from retail")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, r"SECTION_MISMATCH")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_lying_matcher_cannot_pass_a_wrong_vtable(self) -> None:
+        self.lie()
+        self.sb.edit(THUNK, *self.SWAPPED)
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, r"\.vtables \(80 bytes at 0x00307cf0\) differs")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_wrong_offset_is_refused(self) -> None:
+        """The base sits 16 bytes further on: the thunk and its name change with it."""
+        self.sb.edit(THUNK, "    char pad04[0x7c - 4];\n", "    char pad04[0x7c - 4];\n    char more[16];\n")
+        self.sb.edit(THUNK, "@128@208@", "@144@208@")
+        m = self.sb.run("hstmatch.py", THUNK)
+        self.assertRegex(m.stdout, r"MISMATCH .* 4/4 words; 1 differ")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, "MISMATCH")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_lying_matcher_cannot_pass_a_wrong_offset(self) -> None:
+        self.lie()
+        self.sb.edit(THUNK, "    char pad04[0x7c - 4];\n", "    char pad04[0x7c - 4];\n    char more[16];\n")
+        self.sb.edit(THUNK, "@128@208@", "@144@208@")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, "independent comparison: 1 of 4 words differ")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_wrong_vtable_address_is_refused(self) -> None:
+        self.sb.edit(THUNK, "vtables=0x00307cf0", "vtables=0x00307cec")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, r"helper __dt__9BarNumberFv@0x00113314: .* differ")
+
+    def test_a_vtable_linked_elsewhere_than_its_header_says_is_refused(self) -> None:
+        """A matcher that puts the table 4 bytes after the header's address: there it is right, and so is the code."""
+        self.lie(("{sec}=0x{int(h[key], 16):08x}", "{sec}=0x{int(h[key], 16) + 4 * (key == 'vtables'):08x}"))
+        self.sb.edit(THUNK, "vtables=0x00307cf0", "vtables=0x00307cec")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, r"\.vtables is not linked at 0x00307cec")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_a_pure_virtual_function_is_a_zero_slot(self) -> None:
+        r = self.sb.promote(ABSTRACT)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        p = {q["source"]: q for q in self.sb.proofs()}[ABSTRACT]
+        self.assertEqual((p["compared"][".vtables"]["addr"], p["compared"][".vtables"]["size"]), ("0x0030840c", 28))
+
+    def test_an_unknown_virtual_function_is_refused(self) -> None:
+        """Only the vtable names it: as the placeholder 0 it would equal retail's slot of the pure function."""
+        self.sb.edit(ABSTRACT, "virtual void Run() = 0;", "virtual void Run();")
+        m = self.sb.run("hstmatch.py", ABSTRACT)
+        self.assertRegex(m.stdout, r"MISSING_SYMBOLS .*Run__6ReaderFv")
+        self.assertCandidateRefused(self.sb.promote(ABSTRACT), ABSTRACT, "MISSING_SYMBOLS")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_lying_matcher_cannot_pass_an_unknown_virtual_function(self) -> None:
+        """A matcher that counts only the names the code uses, as it did before."""
+        self.lie(("if n in PLACED_WITH_CONTENTS and n.strip(\".\") in h}", "if False}"))
+        self.sb.edit(ABSTRACT, "virtual void Run() = 0;", "virtual void Run();")
+        self.assertCandidateRefused(self.sb.promote(ABSTRACT), ABSTRACT, "Run__6ReaderFv")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_lying_matcher_cannot_pass_an_unknown_virtual_function_beside_a_helper(self) -> None:
+        """The same with a helper in the file: then the promoter compares through compare_placed."""
+        self.lie(("if n in PLACED_WITH_CONTENTS and n.strip(\".\") in h}", "if False}"))
+        self.sb.edit(ABSTRACT, "vtables=0x0030840c", "vtables=0x0030840c helpers=Virtual4__6ReaderFv@0x0014cce0-0x0014cce8")
+        self.sb.edit(ABSTRACT, "virtual void Virtual4();", "virtual int Virtual4();")
+        self.sb.edit(ABSTRACT, "Reader::~Reader() {}", "Reader::~Reader() {}\nint Reader::Virtual4() { return 0; }")
+        self.sb.edit(ABSTRACT, "virtual void Run() = 0;", "virtual void Run();")
+        self.assertCandidateRefused(self.sb.promote(ABSTRACT), ABSTRACT, "Run__6ReaderFv")
+        self.assertEqual(self.sb.state(), self.before)
+
+    def test_vtable_without_an_address_is_refused(self) -> None:
+        self.sb.edit(THUNK, " vtables=0x00307cf0", "")
+        m = self.sb.run("hstmatch.py", THUNK)
+        self.assertRegex(m.stdout, r"UNPLACED_SECTION .*\.vtables \(80 bytes\) needs vtables=0x")
+        self.assertCandidateRefused(self.sb.promote(THUNK), THUNK, "UNPLACED_SECTION")
+
+
 class Migrations(GateCase):
     def test_gate_only_change_reruns_the_gate_without_recompiling(self) -> None:
         with (self.dir / "tools" / "hstgate.py").open("a", encoding="utf-8") as fh:
@@ -988,6 +1148,7 @@ class ToolchainMutations(GateCase):
     def test_replace_the_compiler_binary(self) -> None:
         original = json.loads((self.dir / "hst-config.json").read_text())["mwcc_native"]
         d = self.wsl("d=$(mktemp -d /tmp/hstmut.XXXXXX); mkdir -p $d/builds/219; cp $HOME/hst-mwcc/wibo $d/; "
+                     "cp -r $HOME/hst-mwcc/builds/205 $d/builds/; "
                      "cp $HOME/hst-mwcc/builds/210/mwccpsp.exe $HOME/hst-mwcc/builds/210/LMGR8C.DLL $d/builds/219/; echo $d").strip()
         try:
             self.sb.config(mwcc_native=d)

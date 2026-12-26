@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000507b0 end=0x00050824 symbol=FUN_000507b0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); names and types await human review. */
 
 extern char DAT_002d0e90[];
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ee5c end=0x0005ef18 symbol=FUN_0005ee5c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // release_indexed_item from retail 0x0005ee5c (188 bytes)
 
 struct El;

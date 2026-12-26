@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013a450 end=0x0013a7a0 symbol=FUN_0013a450 lang=c++ */
 /* Clone of src/eboot/key_spline_interp_0012eef8.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4;
 extern "C" {
 Vec4 *FUN_00057f98(Vec4 *);

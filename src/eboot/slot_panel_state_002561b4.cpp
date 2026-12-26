@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002561b4 end=0x00257be0 symbol=FUN_002561b4 lang=c++ rodata=0x002ca738 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Shows one slot of the member list in a new state: which of the slot's 41 cells are seen, the team mark, the number and
    the three items beside the cells. */
 #include "hst/cell_grid.h"

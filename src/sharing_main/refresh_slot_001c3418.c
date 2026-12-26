@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3418 end=0x001c34e4 symbol=FUN_001c3418 lang=c99 */
-/* Hand-written reconstruction: port of refresh_slot_001b5764.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of refresh_slot_001b5764.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_handles.h"
 
 extern int DAT_003eaad8[];

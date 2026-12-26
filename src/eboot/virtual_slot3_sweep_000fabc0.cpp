@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fabc0 end=0x000fadf0 symbol=FUN_000fabc0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* When the byte at +0x155 is set and the game state word (+0x3c of DAT_003386b0) is neither 9 nor 2 (or there is no game), calls 0x1ed06c with the pointer at +0x94; otherwise, if bit 0x800 of DAT_002d5ab0 is set, calls virtual slot 3 (vtable +20) on a run of member objects (some null-checked, two gated on a float at +0x78 of the object at +0x9c / +0xbc), then 0xf293c, 0xf2bf4, slot 2 of the object at +0x88, 0xf6c48 twice, and in state 6 with DAT_00338b44+0xa0 below 2 calls 0x1eab70. Matching idioms: the else branch holds the long body (retail lays the 0x1ed06c arm out first), the state test is a one-case switch. */
 #include "hst/hud_scene.h"
 

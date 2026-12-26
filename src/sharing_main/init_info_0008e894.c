@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008e894 end=0x0008e93c symbol=FUN_0008e894 lang=c99 helpers=FUN_0008d950@0x0008d950-0x0008d97c */
-/* Hand-written reconstruction from the disassembly (debug twin of EBOOT 0x0008d148); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (debug twin of EBOOT 0x0008d148); exact match verified; names and types await human review. */
 #include "hst/entry_records.h"
 
 extern char DAT_002ce9e0[];

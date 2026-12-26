@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ab7dc end=0x000aba20 symbol=FUN_000ab7dc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed Ctx/Self structs, the FUN_000b6e80 getter takes the object (Ghidra dropped it) and is called INSIDE the first comparison (so the member load follows the product), fabsf intrinsic, the divide placed in each branch, the clamp as an inline MinF(const float&, const float&) (retail reloads the global), the final bool kept in a local with a separate limit local; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed Ctx/Self structs, the FUN_000b6e80 getter takes the object (Ghidra dropped it) and is called INSIDE the first comparison (so the member load follows the product), fabsf intrinsic, the divide placed in each branch, the clamp as an inline MinF(const float&, const float&) (retail reloads the global), the final bool kept in a local with a separate limit local; exact match verified; names and types await human review. */
 /* Matching idioms: MinF with const& parameters (double load of DAT_0037acb4), `float b; float a;` declared in that order (decides f21/f22), named `lim` and `bool lt` locals (decide the constant temp registers and the materialised bool). */
 extern "C" float fabsf(float);
 

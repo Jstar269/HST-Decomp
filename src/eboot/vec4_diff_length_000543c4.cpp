@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000543c4 end=0x00054464 symbol=FUN_000543c4 lang=c++ */
 /* Clone of src/sharing_main/vec4_diff_length_00054f10.cpp (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

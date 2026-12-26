@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00294564 end=0x00294684 symbol=FUN_00294564 lang=c99 */
-/* Hand-written reconstruction (external matching lane). Notes: Ghidra's `buf = 0;` in the null arm of
+/* Reconstruction by an AI agent (external matching lane). Notes: Ghidra's `buf = 0;` in the null arm of
    the 0x14-byte allocation does NOT exist in retail - dropping it is what removes the extra block
    (retail happily falls through to `*(int *)(buf + 0x10) = 0` with a null buf). Both allocation
    guards are written with the non-null arm first (`if (job != 0)`) so the null case is the

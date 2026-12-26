@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029b014 end=0x0029b05c symbol=FUN_0029b014 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/net_adhoc.h"
 
 extern "C" {

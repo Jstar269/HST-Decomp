@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b0958 end=0x001b0ef8 symbol=FUN_001b0958 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the gallery's voices for a singles match: one random cheer of a man, one of a woman, and one random gasp. */
 struct Match {
     char pad00[0x45];

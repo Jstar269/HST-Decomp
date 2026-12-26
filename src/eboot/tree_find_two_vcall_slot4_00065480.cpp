@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065480 end=0x00065554 symbol=FUN_00065480 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Two-key sibling of the 0x65554 family: two tree_find_cstr_00065c60 lookups - the trees hang at self+16 and
    self+32, their sentinel roots at self+20 and self+36, and the found index (entry+16) of each bounds-checks
    the record that the other indexes; the surviving record's virtual at vtable slot 4 is returned as a float,

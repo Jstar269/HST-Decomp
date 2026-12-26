@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001522b4 end=0x001523fc symbol=FUN_001522b4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed Vec4Path/Float4 structs, float reads (swc1) from the stream helper, (h >> 12) & 0xf field extract (ext), unsigned h for the sltiu range test with -1 as the then value, indexed loop over the point array; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed Vec4Path/Float4 structs, float reads (swc1) from the stream helper, (h >> 12) & 0xf field extract (ext), unsigned h for the sltiu range test with -1 as the then value, indexed loop over the point array; readability pass; exact match verified; names and types await human review. */
 #include "hst/vec4_path.h"
 
 /* Point-count field of the header word: bits 12..15. */

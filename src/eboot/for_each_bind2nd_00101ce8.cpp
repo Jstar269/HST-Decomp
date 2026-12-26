@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101ce8 end=0x00101db8 symbol=FUN_00101ce8 lang=c++ data=0x002d8b04 */
-/* Hand-written reconstruction: clone of the source of for_each_bind2nd_00107754.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction: clone of the source of for_each_bind2nd_00101c18.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of for_each_bind2nd_00107754.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of for_each_bind2nd_00101c18.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::SetFlag), flag)) over a vector<Elem *> member at +0x10
    {data, size, cap}; the method is the NON-virtual member 0xffb8c (sets/clears bit 0 of the halfword at +14),
    so the 12-byte pointer-to-member in .data {0, -1, func} relocates against a mangled member name.

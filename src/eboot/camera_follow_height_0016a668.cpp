@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016a668 end=0x0016a93c symbol=FUN_0016a668 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the three Vec4 sret helpers return into plain temporaries that are copied (`d = t1; e = t2;`, t2 declared before t1 so the 32(sp) slot is the sub temp), `fy = f.y` is read before `y0 = self->unk80` so the f.y load fills the beqz slot, the clamp is `v < lo ? lo : (v > hi ? hi : v)` (c.ngt) on plain globals (double global load), every config float is read into a local in offset order before the `== 3` test (scale_a0 = c->scale_a_alt; scale_a1 = scale_a0 in that order); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the three Vec4 sret helpers return into plain temporaries that are copied (`d = t1; e = t2;`, t2 declared before t1 so the 32(sp) slot is the sub temp), `fy = f.y` is read before `y0 = self->unk80` so the f.y load fills the beqz slot, the clamp is `v < lo ? lo : (v > hi ? hi : v)` (c.ngt) on plain globals (double global load), every config float is read into a local in offset order before the `== 3` test (scale_a0 = c->scale_a_alt; scale_a1 = scale_a0 in that order); names and types await human review. */
 struct V4 {
     float x, y, z, w;
 };

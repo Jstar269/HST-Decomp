@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e7cdc end=0x000e7df0 symbol=FUN_000e7cdc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/seg_ring.h"
 
 /* If an entry is pending, appends (a, b) to the ring and advances head (wrapping) and the total; then re-arms pending from unk24. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb06c end=0x000bb0f4 symbol=FUN_000bb06c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: 7-byte entries as a typed struct array with an unsigned char flag (lbu), for-loop index declared first (s1/s0 order), typed pointer arguments; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: 7-byte entries as a typed struct array with an unsigned char flag (lbu), for-loop index declared first (s1/s0 order), typed pointer arguments; exact match verified; readability pass; names and types await human review. */
 #include "hst/peer_slots.h"
 
 extern char DAT_002d5258[];

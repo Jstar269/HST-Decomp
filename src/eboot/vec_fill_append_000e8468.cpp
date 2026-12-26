@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e8468 end=0x000e855c symbol=FUN_000e8468 lang=c++ */
-/* Hand-written reconstruction from the disassembly, by the recipe of 0x00091090; exact match verified; matching idiom: `goto done` after the in-place fill loop; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, by the recipe of 0x00091090; exact match verified; matching idiom: `goto done` after the in-place fill loop; names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Elem_000e8468 {
     float a, b, c, d, e, f, g, h;

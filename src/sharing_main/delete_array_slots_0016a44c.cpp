@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016a44c end=0x0016a4b4 symbol=FUN_0016a44c lang=c++ */
 /* Clone of src/eboot/delete_array_slots_0015dec0.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: loop index declared before the walking pointer (s-register order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: loop index declared before the walking pointer (s-register order); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00139580 end=0x00139708 symbol=FUN_00139580 lang=c++ */
 /* Clone of src/eboot/clamp_position_offset_0012e028.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the position is clamped with an inline by-value Clamp (v < lo ? lo : (v > hi ? hi : v)); Mat and Vec4 are both aligned(16) so the locals take the slots d (top), m, r in declaration order; the final Vec4 is produced by an inline Add returning by value (retail's scheduled four-float copy). */
 struct Vec4 {
   float x, y, z, w;

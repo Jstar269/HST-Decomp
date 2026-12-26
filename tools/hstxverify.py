@@ -671,6 +671,8 @@ def gcc_profiles(home: str, gcc4_home: str | None = None) -> dict[str, dict[str,
                               "flags": "-O2 -G0 -fno-merge-constants -gstabs -fno-builtin"}
     profiles["gcc171n-O2"] = {"driver": driver, "prefix": prefix171,   # the sound library
                               "flags": "-O2 -G0 -fno-merge-constants -fno-strict-aliasing"}
+    profiles["gcc171a-O2"] = {"driver": driver, "prefix": prefix171,   # memcpy only
+                              "flags": "-O2 -G0 -fno-merge-constants -Wa,-march=allegrex2"}
     if gcc4_home:  # secondary profile (owner decision 2026-10-27): GCC 4.0.2 + pspdev patch + Allegrex tuning
         g4 = shell_config_path(gcc4_home)
         for optimization in ("O0",) + GCC_OPTIMIZATIONS:
@@ -734,11 +736,13 @@ def compile_command(
 ) -> str:
     profile = str(header["profile"])
     lang = str(header["lang"])
-    if profile == "mwcc219":
+    # build 205 is for CodeWarrior's C++ runtime only (owner decision 2026-12-25; tools/hstgate.py refuses it elsewhere)
+    mwcc_build = {"mwcc219": "219", "mwcc205": "205"}.get(profile)
+    if mwcc_build:
         return (
             f"cd {shlex.quote(wsl_path(source.parent))} && "
             f"MWCIncludes={shlex.quote(wsl_path(include))} "
-            f"{shell_config_path(native)}/wibo {shell_config_path(native)}/builds/219/mwccpsp.exe -c -O4,p -sdatathreshold 0 "
+            f"{shell_config_path(native)}/wibo {shell_config_path(native)}/builds/{mwcc_build}/mwccpsp.exe -c -O4,p -sdatathreshold 0 "
             f"-lang {shlex.quote(lang)} -o {shlex.quote(wsl_path(obj))} {shlex.quote(source.name)} "
             f"> {shlex.quote(wsl_path(log))} 2>&1"
         )

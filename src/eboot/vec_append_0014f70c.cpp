@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014f70c end=0x0014f948 symbol=FUN_0014f70c lang=c++ */
-/* Hand-written reconstruction: port of vec_append_0029ebd4.cpp from the other module to an 8-byte element, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of vec_append_0029ebd4.cpp from the other module to an 8-byte element, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Container append of n copies of *value through a local split buffer: grow, reserve, fill, move the old
    elements in front, clear the old storage, swap buffers; the buffer's destructor (0x14fa2c) frees the old

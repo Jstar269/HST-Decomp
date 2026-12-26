@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bed48 end=0x001bee20 symbol=FUN_001bed48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* For each of the 640 kind-2 objects of the manager DAT_00338b08 (FUN_000d8c24 lookup): clear the object's mark byte
    (marks2[index]), then, for an existing object with a non-negative state byte, call FUN_001bf980(self, index, 5) when
    `all` is set, when the state is 1, or when FUN_001bb944(self, 2, index) accepts it. Names provisional. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026330c end=0x0026348c symbol=FUN_0026330c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Virtual slot 8 gates the update: advance the 32-entry ring index at +0x1864 (signed % RING_SIZE), store base + index into the record at +0x1860, and when FUN_00262c14 returns 0 run the follow-up calls, show the string chosen from table entry 18 and bump the counter at +0x1858. */
 #include "hst/screen_obj.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024d808 end=0x0024d8dc symbol=FUN_0024d808 lang=c99 */
 /* AityakuTable ctor: data/common/aityaku/aityaku.csv; see docs/DATA-TABLES.md */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/aityaku_table.h"
 
 extern u8 DAT_002fbdbc;

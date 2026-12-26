@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019d810 end=0x0019d9a4 symbol=FUN_0019d810 lang=c++ */
 /* Clone of src/eboot/deque_destroy_range_00191000.cpp (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per block, block pointers in a cdeque): destroy(first, last) for a
    trivially destructible element type, so only the per-block walk survives. Called from clear() (0x190cc8)
    and the destructor (0x190b1c). The iterators are taken by value; their user-defined copy constructor makes

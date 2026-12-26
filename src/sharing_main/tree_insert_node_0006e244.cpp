@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006e244 end=0x0006e39c symbol=FUN_0006e244 lang=c++ */
 /* Clone of src/eboot/tree_insert_node_0006cc5c.cpp (hstclone.py tag h1025s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006c3b0.cpp; 60-byte node, out-of-line 48-byte value copy ctor); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the same MSL tree-insert code as src/eboot/tree_insert_node_0006c3b0.cpp; 60-byte node, out-of-line 48-byte value copy ctor); exact match verified; names and types await human review. */
 extern "C" {
 struct Reent_0006e244 { int pad[3]; void *err; };
 Reent_0006e244 *FUN_0000fe3c(void);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005daf4 end=0x0005dbe0 symbol=FUN_0005daf4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Hand-written experiment. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Experiment. */
 typedef struct { char pad[0x20]; int count; float *data; } FloatTable;
 void FUN_0005daf4(FloatTable *self, int index, float *out0, float *out1, float *out2, float *out3, float *out4)
 {

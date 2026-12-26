@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170038 end=0x001701e0 symbol=FUN_00170038 lang=c99 */
-/* Hand-written reconstruction: port of clamp_first_00163aac.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of clamp_first_00163aac.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_calc.h"
 
 #define MOD_ID_NO_LIMIT 0x32 /* id / 10 value that returns the limit table's minimum directly */

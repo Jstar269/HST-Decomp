@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001158f8 end=0x00115a44 symbol=FUN_001158f8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: formed relative pointers from field addresses before subtracting nested bases and corrected a nested offset; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: formed relative pointers from field addresses before subtracting nested bases and corrected a nested offset; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0030779c;

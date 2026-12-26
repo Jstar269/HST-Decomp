@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b56a8 end=0x002b59ec symbol=FUN_002b56a8 lang=c++ */
 /* Clone of src/eboot/screen_setup_texts_002a5f18.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Model {
   char pad[0x24];
   int f24, f28;

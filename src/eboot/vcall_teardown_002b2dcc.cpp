@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b2dcc end=0x002b2e3c symbol=FUN_002b2dcc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class Base {
 public:
     virtual void v0();

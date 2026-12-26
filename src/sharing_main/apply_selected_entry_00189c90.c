@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00189c90 end=0x00189e1c symbol=FUN_00189c90 lang=c99 */
 /* Clone of src/eboot/apply_selected_entry_0017d59c.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: flag local is unsigned char (lbu) and the conditional param_2 reassignment is a ternary; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: flag local is unsigned char (lbu) and the conditional param_2 reassignment is a ternary; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_000962f4();

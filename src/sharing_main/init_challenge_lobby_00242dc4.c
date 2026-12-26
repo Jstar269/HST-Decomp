@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00242dc4 end=0x00242f2c symbol=FUN_00242dc4 lang=c99 */
 /* Clone of src/eboot/init_challenge_lobby_00232cc4.c (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured Obj/Inner, unified alloc/ctor idiom, loop typing; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured Obj/Inner, unified alloc/ctor idiom, loop typing; exact match verified; names and types await human review. */
 
 extern char DAT_003b7ebc;
 extern char DAT_0039c6e8[];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00268980 end=0x00268ab8 symbol=FUN_00268980 lang=c99 */
 /* Clone of src/eboot/transform_rect_coords_002584d0.c (hstclone.py tag s10172123g4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured Obj/Vec4 types, matrix transform branch order, scalar load order; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured Obj/Vec4 types, matrix transform branch order, scalar load order; exact match verified; names and types await human review. */
 
 struct Vec4 {
   float x;

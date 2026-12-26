@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012dc44 end=0x0012dc4c symbol=FUN_0012dc44 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/lobby_stage.h"
 

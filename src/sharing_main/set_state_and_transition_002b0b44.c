@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0b44 end=0x002b0bec symbol=FUN_002b0b44 lang=c99 */
 /* Clone of src/eboot/set_state_and_transition_002a1738.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: corrected callee prototype argument orders for float parameters; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: corrected callee prototype argument orders for float parameters; exact match verified; names and types await human review. */
 extern void FUN_00058814(void *self, float f1, int a, int b, float f2, float f3);
 extern void FUN_000587ac(void *self, int a, int b, float f);
 extern void FUN_002b07a4(void *self, int a, int b);

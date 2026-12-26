@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00136b98 end=0x00136bcc symbol=FUN_00136b98 lang=c99 */
 /* Clone of src/eboot/mode_byte_select_0012b72c.c (hstclone.py tag c180307): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct S { char pad[868]; unsigned char f364, pad2[1]; unsigned char f366, f367; };
 
 /* Map a mode to a state byte. The explicit `default: break;` is load-bearing: without it mwcc builds an

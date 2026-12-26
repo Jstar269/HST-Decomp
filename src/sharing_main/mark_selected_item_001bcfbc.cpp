@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bcfbc end=0x001bd0cc symbol=FUN_001bcfbc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Same shape as mark_selected_item_001bcddc.cpp (loop, clamp by const reference, `Sub *sub = &o->sub;` kept in a local); only the tail differs.
 #pragma opt_strength_reduction off
 struct List { char pad[0x10]; int **data; int count; };

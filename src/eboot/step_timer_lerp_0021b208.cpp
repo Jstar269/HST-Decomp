@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b208 end=0x0021b2f4 symbol=FUN_0021b208 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: non-const float DAT globals, inline const-ref Clamp, Obj/Inner structs; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: non-const float DAT globals, inline const-ref Clamp, Obj/Inner structs; readability pass; exact match verified; names and types await human review. */
 
 extern float DAT_002f0028;
 extern float DAT_002f002c;

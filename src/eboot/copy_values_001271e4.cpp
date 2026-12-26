@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001271e4 end=0x00127240 symbol=FUN_001271e4 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 class Unit {
 public:
     virtual void v0();

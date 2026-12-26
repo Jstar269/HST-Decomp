@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f130 end=0x0004f374 symbol=FUN_0004f130 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Sets up the 3D library: checks the structure sizes, starts the renderer, allocates the display lists inside one
    16 MB segment and puts one free block over the video memory. */
 #pragma inline_depth(8)

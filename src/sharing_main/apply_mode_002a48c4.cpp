@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a48c4 end=0x002a4a08 symbol=FUN_002a48c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Mode 5 re-initialises the DAT_003daec8 object (FUN_00064bcc(obj, (int)DAT_003a8a98, 65535.0f, 300000.0f)); any
    other mode calls virtual slot 1 and resets the state bytes, then a mode 0..6 picks the table entry and the f44 flag.
    The flag switch lists its labels ascending (retail tests 4, 3, 2, 1, 0) with ONE shared `case 0: case 1:` body:

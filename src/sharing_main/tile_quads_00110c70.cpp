@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110c70 end=0x00110e2c symbol=FUN_00110c70 lang=c++ */
 /* Clone of src/eboot/tile_quads_0010aeb0.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane wf20261026); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane wf20261026); exact match verified; names and types await human review. */
 /* Fills the tile's rectangle with copies of its texture and submits them as one batch of quads. */
 enum { MAX_QUADS = 128 };
 struct Texture {

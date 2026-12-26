@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e25c end=0x0021e2d4 symbol=FUN_0021e25c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/digit_panel.h"
 
 extern void FUN_00103480();

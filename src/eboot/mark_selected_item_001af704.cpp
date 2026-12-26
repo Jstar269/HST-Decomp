@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001af704 end=0x001af80c symbol=FUN_001af704 lang=c++ */
 /* Clone of src/sharing_main/mark_selected_item_001bcddc.cpp (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: `Sub *sub = &o->sub;` kept in a local (used only at the end) is what keeps retail's `addiu s1,s0,28` and the later `lw v1,4(s1)`; reading o->sub.list directly at the end gives 36 words off. `opt_strength_reduction off` keeps the per-pass `sll i,2` of the loop; the clamp takes lo/hi by const reference (retail reloads the globals, cf. clamped_index_00164c60.cpp). */
 #pragma opt_strength_reduction off
 struct List { char pad[0x10]; int **data; int count; };

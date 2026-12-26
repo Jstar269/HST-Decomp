@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018e070 end=0x0018e2ec symbol=FUN_0018e070 lang=c++ */
 /* Clone of src/eboot/scene_activate_0018197c.cpp (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 class Widget {
 public:

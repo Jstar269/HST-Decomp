@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe178 end=0x001fe1f4 symbol=__ct__10C_001fe178Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a 0x144-byte table (embedded twice in the object built by 0x0017b3bc): ten 32-byte entries
    {int = 0x7fffffff, four zero bytes, six ints = 0x7fffffff} built by the compiler's array-ctor loop
    (`do { ctor(p); p += 32; } while (p < end)`), then count = 0 and FUN_001fe1f4 (src/eboot/FUN_001fe1f4.c),

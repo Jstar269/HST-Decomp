@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00269ab0 end=0x0026a0bc symbol=FUN_00269ab0 lang=c++ rodata=0x2ca8d8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0r. Matching idioms: the centring helper reads the width through an inline getter (so x0 is loaded twice, as in retail) and keeps the shift delta in a short local; the jump table is placed with rodata=0x2ca8d8; modes 1, 3 and 8 fall out of the switch. */
 struct VC {
   virtual void v0(); virtual void v1(int); virtual void v2(); virtual void v3();

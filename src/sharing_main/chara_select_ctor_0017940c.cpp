@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017940c end=0x0017a970 symbol=__ct__11CharaSelectFv lang=c++ rodata=0x002d2360 data=0x00387ae8 */
-/* Hand-written reconstruction: port of chara_select_ctor_0016d194.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chara_select_ctor_0016d194.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the character select screen: works out from the game mode which options, shares and guests the screen
    offers, creates its page and hangs the screen into the running scene. */
 #define HST_SHARING_MAIN

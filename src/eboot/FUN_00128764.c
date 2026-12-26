@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00128764 end=0x0012883c symbol=FUN_00128764 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane cx5, unreviewed) corrected by hand: the w clamp is a ternary assignment followed by the z load (the if/else form duplicated the z load into both arms in the wrong order); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane cx5, unreviewed) corrected by an AI agent: the w clamp is a ternary assignment followed by the z load (the if/else form duplicated the z load into both arms in the wrong order); readability pass; exact match verified; names and types await human review. */
 #include "hst/avatar_move.h"
 
 extern float DAT_002da3d4;

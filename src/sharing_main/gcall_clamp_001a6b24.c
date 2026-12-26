@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6b24 end=0x001a6b98 symbol=FUN_001a6b24 lang=c99 */
 /* Clone of src/eboot/gcall_clamp_0019a19c.c (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: u8 field at +0xea read as unsigned char (lbu) instead of char; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: u8 field at +0xea read as unsigned char (lbu) instead of char; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003eaad8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105470 end=0x001054c0 symbol=FUN_00105470 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Sets or clears bit 0 of the halfword at +0xe, then calls virtual slot 1 (vtable +0xc) of the object at +0x20 if present. */
 struct VC {
   virtual void s0();

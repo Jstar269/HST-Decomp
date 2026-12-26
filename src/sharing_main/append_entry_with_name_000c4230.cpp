@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c4230 end=0x000c43b4 symbol=FUN_000c4230 lang=c++ data=0x0037c320 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037c320-0x0037c32b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037c320-0x0037c32b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 // Builds an 80-byte entry in a local (64-byte name from strlen/memmove or a formatted counter, then a kind switch 0/1/2 for the data block) and push_back()s it into the vector at +0x770; the inline push_back uses placement new (its null check merges with the size reload in the likely-branch slot; an explicit `if (p)` in front of it does not).
 inline void *operator new(unsigned, void *p) { return p; }
 struct Tag {};

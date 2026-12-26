@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287c60 end=0x00287de4 symbol=FUN_00287c60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Effect-spawn helper: with n < 1 it builds the 0x70-byte effect object (base ctor 0xce8e8, vptr 0x307564 restored to 0x30753c, matrix copy 0x58694) at the position of the mode 2/3/4 owner and submits it through 0x67790; otherwise it queues a 24-byte record through 0x289544 (circular list with the sentinel at +0x68, as in 0x288208). Same Fx layout as 0x28a3f4. The float is declared last (any position after the first int gives the retail prologue; first gives mov.s before the int moves). */
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r0, r1, r2, r3; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ddd44 end=0x000dddb8 symbol=FUN_000ddd44 lang=c99 */
 /* Clone of src/eboot/tree_lower_bound_find_000d9d84.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Node { struct Node *left; struct Node *right; int pad; short key; };
 struct Tree { int pad; struct Node header; };
 

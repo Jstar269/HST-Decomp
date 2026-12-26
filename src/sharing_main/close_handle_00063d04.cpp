@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00063d04 end=0x00063dac symbol=FUN_00063d04 lang=c++ */
 /* Clone of src/eboot/close_handle_00062e40.cpp (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Closes the handle (when it is not negative), clears the cached handle at +0xc when it still
    matches, then spins up to 30 times calling FUN_00062fd4(30.0f)/FUN_002c7818() until the global
    counter DAT_003daec0 has changed from the value saved on entry. */

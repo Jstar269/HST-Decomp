@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199f78 end=0x0019a19c symbol=FUN_00199f78 lang=c++ */
-/* Hand-written reconstruction from the disassembly (callee of obj_setup_vcalls_00199e0c.cpp and caller of VFPU matrix multiply); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (callee of obj_setup_vcalls_00199e0c.cpp and caller of VFPU matrix multiply); exact match verified; names and types await human review. */
 struct V4 {
     float x, y, z, w;
     V4() {}

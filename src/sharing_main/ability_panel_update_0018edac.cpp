@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018edac end=0x0018f1bc symbol=FUN_0018edac lang=c++ */
-/* Hand-written reconstruction: port of ability_panel_update_001826b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ability_panel_update_001826b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills the ability panel of the select screen for character `id` in the given outfit: the five ability gauges (plain
    value, gain at the present level, gain of the outfit, both) with their marks, and the names of the four skills. */
 enum {

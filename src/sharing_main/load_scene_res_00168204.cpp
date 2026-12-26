@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00168204 end=0x0016841c symbol=FUN_00168204 lang=c++ data=0x003858b4 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct layout, virtual deleting destructors, and null-checked allocations; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x003858b4-0x00385908) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct layout, virtual deleting destructors, and null-checked allocations; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x003858b4-0x00385908) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Obj_0010873c {
     virtual ~Obj_0010873c();
 };

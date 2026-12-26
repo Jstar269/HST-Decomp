@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00098564 end=0x000986c0 symbol=FUN_00098564 lang=c99 */
 /* Clone of src/eboot/slot_counter_check_0009642c.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: for/guard loop shapes with the 4-or-2 count as if (flag != 0) 2 else 4, ints for the char temporaries, gate flag as int ((byte != 0) ^ 1) with the player pointer loaded first, sums written iVar6 + FUN(...) with the call inside the expression, the compared byte read into a temporary first; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: for/guard loop shapes with the 4-or-2 count as if (flag != 0) 2 else 4, ints for the char temporaries, gate flag as int ((byte != 0) ^ 1) with the player pointer loaded first, sums written iVar6 + FUN(...) with the call inside the expression, the compared byte read into a temporary first; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char * DAT_003e19f0;

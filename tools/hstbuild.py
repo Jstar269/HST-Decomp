@@ -67,7 +67,7 @@ ROOT = M.ROOT
 _CLASSES: dict[str, str] = {}
 SHN_UNDEF, SHN_ABS, SHN_COMMON = 0, 0xFFF1, 0xFFF2
 SHT_PROGBITS, SHT_SYMTAB, SHT_STRTAB, SHT_REL, SHT_NOBITS = 1, 2, 3, 9, 8
-PLACED_KEYS = ("rodata", "data", "sdata", "sbss", "bss")
+PLACED_KEYS = ("rodata", "data", "sdata", "vtables", "sbss", "bss")
 CONTAINER_NOTE = ("ELF header, program header, section header table, relocation tables (.rel.*), .shstrtab and "
                   ".comment are taken from the retail file")
 
@@ -195,6 +195,9 @@ class Prepared:
     # the object's relocation records per claim ("text", or a placed data key), in the object's own order:
     # [(module address, relocation type, symbol name)]
     records: dict[str, list[tuple[int, int, str]]] = field(default_factory=dict)
+    # the bytes of each placed data key, with zeros in the padding and in the words a relocation covers (what the object
+    # holds there depends on its own symbols)
+    image: dict[str, bytes] = field(default_factory=dict)
     # symbols of removed parts, now undefined in the object and defined by the link from the layout:
     # name -> (address in the isolated link, address of the tile to anchor it to, or None for the tile containing it)
     dropped: dict[str, tuple[int, int | None]] = field(default_factory=dict)
@@ -204,12 +207,14 @@ class Excluded(Exception):
     pass
 
 
-def prepare_object(path: Path, h: dict, obj_bytes: bytes, uid: str) -> tuple[bytes, Prepared]:
+def prepare_object(path: Path, h: dict, obj_bytes: bytes, uid: str, shared: frozenset[str] = frozenset()) -> tuple[bytes, Prepared]:
     """Reduce one hstmatch object to what the isolated link compared: the text of the function span (a section that
     only partly lies in the span is sliced, relocations and symbols with it) and the data sections the header places.
     Everything else is removed; the symbols of removed parts become unique undefined symbols, recorded in
     Prepared.dropped with the address they had in the isolated link; the link defines each as the tile containing that
-    address + offset, so a reference still resolves to the same value and moves with the layout."""
+    address + offset, so a reference still resolves to the same value and moves with the layout.
+    `shared`: keys of placed data sections that another source of the build gives (shared_data): they are
+    removed too, and what refers to them resolves to that source's copy."""
     elf = parse_elf(obj_bytes)
     symtab_idx, syms = parse_symbols(elf)
     strtab = bytearray(elf.secs[elf.secs[symtab_idx].link].data)
@@ -236,11 +241,15 @@ def prepare_object(path: Path, h: dict, obj_bytes: bytes, uid: str) -> tuple[byt
     if kept != text[text.index(kept[0]):text.index(kept[0]) + len(kept)]:
         raise Excluded("the kept text sections are not contiguous in the object")
     placed: list[tuple[str, int, int, list[int]]] = []
+    moved = dict(abs0)               # every section with a module address that may be removed: text, and shared data
     for key in PLACED_KEYS:
         if key in h:
             idxs = [i for i, s in enumerate(elf.secs) if s.name == f".{key}" and s.size]
             if idxs:
                 lay = aligned_layout([(elf.secs[i].size, elf.secs[i].align) for i in idxs])
+                if key in shared:
+                    moved |= {i: int(h[key], 16) + lay[n] for n, i in enumerate(idxs)}
+                    continue
                 placed.append((key, int(h[key], 16), lay[-1] + elf.secs[idxs[-1]].size, idxs))
     data_keep = {i: f".hst.{key}" for key, _a, _n, idxs in placed for i in idxs}
     # --- slice the partly covered text sections
@@ -305,13 +314,13 @@ def prepare_object(path: Path, h: dict, obj_bytes: bytes, uid: str) -> tuple[byt
             # a symbol of a removed part, or the section symbol of a sliced/removed section, under a unique name. A
             # removed text part becomes an undefined symbol that the link defines from the layout (so it moves with
             # its tile under --shift); the section symbol of a sliced section is anchored to this source's own tile
-            # (the section starts before the slice). A removed data section that the header does not place has no
-            # module address: it stays absolute at 0, as before.
+            # (the section starts before the slice). A shared data section is treated like a removed text part. One that
+            # the header does not place has no module address: it stays absolute at 0, as before.
             name = f"__hst_dropped_{uid}_{k}"
             sy[0] = len(strtab)
             strtab += name.encode() + b"\0"
-            if shndx in abs0:
-                value = abs0[shndx] + (0 if typ == 3 else sy[1])
+            if shndx in moved:
+                value = moved[shndx] + (0 if typ == 3 else sy[1])
                 dropped[name] = (value, h["start"] if (typ == 3 and shndx in sliced) else None)
                 sy[1], sy[2], sy[5], sy[3] = 0, 0, SHN_UNDEF, (1 << 4) | (typ if typ != 3 else 0)
             else:
@@ -336,16 +345,61 @@ def prepare_object(path: Path, h: dict, obj_bytes: bytes, uid: str) -> tuple[byt
         hi = sliced[i][1] if i in sliced else elf.secs[i].size
         for rows in rel_of.get(i, []):
             records["text"] += [(abs0[i] + off, info & 0xFF, names[info >> 8]) for off, info in rows if lo <= off < hi]
-    for key, addr, _size, idxs in placed:
+    image: dict[str, bytes] = {}
+    for key, addr, size, idxs in placed:
         lay = aligned_layout([(elf.secs[i].size, elf.secs[i].align) for i in idxs])
         records[key] = [(addr + lay[n] + off, info & 0xFF, names[info >> 8])
                         for n, i in enumerate(idxs) for rows in rel_of.get(i, []) for off, info in rows]
+        buf = bytearray(size)
+        for n, i in enumerate(idxs):
+            buf[lay[n]:lay[n] + elf.secs[i].size] = elf.secs[i].data or bytes(elf.secs[i].size)      # .bss has no data
+        for a, _t, _n in records[key]:
+            buf[a - addr:a - addr + 4] = bytes(4)
+        image[key] = bytes(buf)
     relocs = [(a, t) for recs in records.values() for a, t, _n in recs]
     prep = Prepared(path=path.as_posix(), module=h["module"], uid=uid, start=h["start"], end=h["end"],
                     text_addr=text_addr, text_size=text_end - text_addr,
                     data=[(k, a, sz) for k, a, sz, _ in placed], globals_defined=defined, undefined=undefined,
-                    relocs=sorted(relocs), records=records, dropped=dropped)
+                    relocs=sorted(relocs), records=records, image=image, dropped=dropped)
     return build_elf(Elf(tuple(ehdr), new_secs)), prep
+
+
+Claim = tuple[int, int, str, list, str, bytes]        # start, end, key, relocation sites, path of the source, bytes
+
+
+def shared_data(q: Prepared, claims: list[Claim]) -> tuple[frozenset[str], str]:
+    """(the keys of q's placed data that another source gives, '') or (empty, why q has no place in the layout).
+
+    The sources of one retail file can place the same data: the functions of a class each compile its virtual function
+    table, and one function's strings can lie among those of another. The source that comes first in claim_order keeps
+    its copy; a later one shares a section only when all of it is there (`gives`). `claims`: the data of the sources
+    kept so far, as data_claims gives it."""
+    mine = data_claims(q)
+    same = frozenset(m[2] for m in mine if any(gives(c, m) for c in claims))
+    for m in mine:
+        other = next((c for c in claims if m[0] < c[1] and c[0] < m[1]), None)
+        if m[2] not in same and other is not None:
+            return frozenset(), f"its {m[2]} at 0x{m[0]:08x} overlaps the {other[2]} of {other[4]}"
+    return same, ""
+
+
+def gives(c: Claim, m: Claim) -> bool:
+    """Whether claim c holds all of claim m: the same kind, no byte of m outside c, and equal bytes and relocation sites
+    there."""
+    return (c[2] == m[2] and c[0] <= m[0] and m[1] <= c[1]
+            and [site for site in c[3] if m[0] <= site[0] < m[1]] == m[3]
+            and c[5][m[0] - c[0]:m[1] - c[0]] == m[5])
+
+
+def data_claims(q: Prepared) -> list[Claim]:
+    """The data sections the source places."""
+    return [(a, a + n, k, [(x, t) for x, t, _name in q.records[k]], q.path, q.image[k]) for k, a, n in q.data]
+
+
+def claim_order(q: Prepared) -> tuple[int, int]:
+    """Sources claim their data in this order: the largest section first, because a smaller one can lie inside it but
+    not the other way round; equal sizes by the function's address, so the order of the files never matters."""
+    return -max((n for _k, _a, n in q.data), default=0), q.start
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -513,6 +567,7 @@ def build_locked(module: str, args: argparse.Namespace) -> int:
     report: dict = {"module": module, "schema": "hst-decomp.build-report.v1", "excluded": [], "differs_in_link": [],
                     "build_mode": "public" if public else "private", "owner_supplied_sources": []}
     prepared: list[Prepared] = []
+    inputs: dict[str, tuple[dict, bytes]] = {}           # uid -> (header, isolation object)
     owner_supplied = 0
     for n, p in enumerate(sources):
         rel = p.resolve().relative_to(ROOT).as_posix()
@@ -542,6 +597,7 @@ def build_locked(module: str, args: argparse.Namespace) -> int:
             continue
         (obj_dir / f"{uid}.o").write_bytes(new_obj)
         prepared.append(prep)
+        inputs[uid] = (h, obj_bytes)
     # overlaps between sources (a later source that overlaps an earlier one is left out)
     prepared.sort(key=lambda q: q.start)
     kept: list[Prepared] = []
@@ -551,17 +607,26 @@ def build_locked(module: str, args: argparse.Namespace) -> int:
             continue
         kept.append(q)
     prepared = kept
-    # duplicate global definitions
+    # data sections that several sources place, and duplicate global definitions
     seen: dict[str, str] = {}
-    for q in list(prepared):
-        dup = [n for n in q.globals_defined if n in seen]
-        if dup:
-            report["excluded"].append({"path": q.path, "reason": f"global {dup[0]} also defined by {seen[dup[0]]}"})
-            prepared.remove(q)
+    claims: list[Claim] = []
+    kept = []
+    for q in sorted(prepared, key=claim_order):
+        shared, reason = shared_data(q, claims)
+        if shared:                                       # prepared again without the sections another source gives
+            new_obj, q = prepare_object(Path(q.path), *inputs[q.uid], q.uid, shared)
+            (obj_dir / f"{q.uid}.o").write_bytes(new_obj)
+        dup = next((n for n in q.globals_defined if n in seen), None)
+        if dup and not reason:
+            reason = f"global {dup} also defined by {seen[dup]}"
+        if reason:
+            report["excluded"].append({"path": q.path, "reason": reason})
             (obj_dir / f"{q.uid}.o").unlink()
             continue
-        for n in q.globals_defined:
-            seen[n] = q.path
+        claims += data_claims(q)
+        seen |= dict.fromkeys(q.globals_defined, q.path)
+        kept.append(q)
+    prepared = sorted(kept, key=lambda q: q.start)
     print(f"  {len(prepared)} sources prepared, {len(report['excluded'])} excluded")
     link_and_compare(module, retail, prepared, out_dir, obj_dir, report, args)
     report["seconds"] = round(time.time() - t0, 1)

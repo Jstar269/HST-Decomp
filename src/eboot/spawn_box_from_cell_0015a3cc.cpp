@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015a3cc end=0x0015a4c8 symbol=FUN_0015a3cc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: `off + (int)base` (named offset, int cast) for retail's index-first `addu v0,v0,a0`; the trailing float argument is 65533.0f. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: `off + (int)base` (named offset, int cast) for retail's index-first `addu v0,v0,a0`; the trailing float argument is 65533.0f. */
 
 struct Tag4 { unsigned char c[4]; };
 

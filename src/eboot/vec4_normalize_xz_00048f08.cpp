@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00048f08 end=0x00048f64 symbol=FUN_00048f08 lang=c++ */
 /* Clone of src/sharing_main/vec4_normalize_xz_00048bfc.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" float sqrtf(float);
 
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029f92c end=0x0029febc symbol=FUN_0029f92c lang=c++ helpers=FUN_0029e3cc@0x0029e3cc-0x0029e3f8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_0029e3cc is a same-file static placed by helpers=. Matching idiom: retail inlines the function into itself once; the copy is the helper EnterState here, whose own helpers are calls; both copies switch on the just-stored member. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The empty log stub FUN_0029e3cc is a same-file static placed by helpers=. Matching idiom: retail inlines the function into itself once; the copy is the helper EnterState here, whose own helpers are calls; both copies switch on the just-stored member. */
 #pragma inline_depth(8)
 #include "hst/net_receive.h"
 #include "hst/text_bank_lookup.h"

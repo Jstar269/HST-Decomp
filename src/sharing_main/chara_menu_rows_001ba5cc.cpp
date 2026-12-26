@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ba5cc end=0x001ba9b8 symbol=FUN_001ba5cc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Refreshes the character list page of the menu: portrait, the two star rows, the six name rows and the scroll arrows. */
 struct Sprite {
     char pad00[0x24];

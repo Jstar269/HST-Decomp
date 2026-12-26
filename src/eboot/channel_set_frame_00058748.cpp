@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00058748 end=0x00058b78 symbol=FUN_00058748 lang=c++ data=0x002d0f48 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Put one motion channel of an object at a frame: wrap or clamp the frame, evaluate the motion (blended into the next
    one, which takes over when the blend is complete) and refresh the bone matrices after the last channel
    (motionobject.cpp, by the asserts of the debug build). */

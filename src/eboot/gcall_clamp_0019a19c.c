@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019a19c end=0x0019a210 symbol=FUN_0019a19c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: byte field at +0xea read as unsigned char (lbu) instead of char; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: byte field at +0xea read as unsigned char (lbu) instead of char; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0034179c;

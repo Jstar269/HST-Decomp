@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00066714 end=0x000667bc symbol=FUN_00066714 lang=c++ */
 /* Clone of src/eboot/vec_move_front_00148d5c.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct False {};
 struct Elem { int w[3]; };
 extern "C" void *FUN_00002f60(unsigned, void *);

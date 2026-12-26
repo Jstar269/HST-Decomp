@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d0e1c end=0x001d1050 symbol=FUN_001d0e1c lang=c++ */
-/* Hand-written reconstruction: port of anim_state_step_001c2ac0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of anim_state_step_001c2ac0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00391f58[];
 extern const char DAT_00392004[];
 extern const char DAT_00391fac[];

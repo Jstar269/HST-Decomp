@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e521c end=0x001e532c symbol=FUN_001e521c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 enum { PANEL_COUNT = 4 };
 

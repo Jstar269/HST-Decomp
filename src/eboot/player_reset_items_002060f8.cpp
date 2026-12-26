@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002060f8 end=0x00206290 symbol=FUN_002060f8 lang=c++ helpers=FUN_002059ec@0x002059ec-0x00205a18 */
-/* Hand-written reconstruction from the disassembly (derived from the near miss wip/near_miss_002060f8.c: Vec clear via inline shrink(n, Alloc()), same-file static log stub FUN_002059ec placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (derived from the near miss wip/near_miss_002060f8.c: Vec clear via inline shrink(n, Alloc()), same-file static log stub FUN_002059ec placed by helpers=); exact match verified; names and types await human review. */
 extern "C" {
 extern const int DAT_002c93b0[6];
 extern const char DAT_002ef6d4[];

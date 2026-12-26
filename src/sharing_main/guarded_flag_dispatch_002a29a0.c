@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a29a0 end=0x002a2a40 symbol=FUN_002a29a0 lang=c99 */
 /* Clone of src/eboot/guarded_flag_dispatch_00291298.c (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: typed object struct with the two flag bytes and two pointers, the first `if` kept as a nested test with a re-read flag, and the dropped argument of FUN_00051df0 (the +0x30 member, loaded into a0) restored; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: typed object struct with the two flag bytes and two pointers, the first `if` kept as a nested test with a re-read flag, and the dropped argument of FUN_00051df0 (the +0x30 member, loaded into a0) restored; exact match verified; names and types await human review. */
 extern void FUN_002a1338(void *);
 extern void *FUN_00051df0(void *);
 extern void FUN_00022a70(void *, void *, int);

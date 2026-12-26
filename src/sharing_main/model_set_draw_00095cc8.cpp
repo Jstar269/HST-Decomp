@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095cc8 end=0x000962f4 symbol=FUN_00095cc8 lang=c++ */
-/* Hand-written reconstruction: port of model_set_draw_00093da4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of model_set_draw_00093da4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the shadows of a model set (one long shadow between the feet, or one blob for each of seven bones, projected along the light) and then the visible models. */
 #pragma inline_depth(8)
 

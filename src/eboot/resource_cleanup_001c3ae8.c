@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c3ae8 end=0x001c3b64 symbol=FUN_001c3ae8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: preserved the nested null check and field reset form that matches the cleanup tail; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: preserved the nested null check and field reset form that matches the cleanup tail; readability pass; exact match verified; names and types await human review. */
 
 extern void FUN_00000a00();
 extern void FUN_000104e0();

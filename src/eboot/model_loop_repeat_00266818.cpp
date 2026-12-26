@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00266818 end=0x0026694c symbol=FUN_00266818 lang=c++ */
 /* Clone of src/sharing_main/model_loop_repeat_00277794.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* When the model's animation has ended (IsEnd: the same track scan as the particle emitter 0x6a894) and the repeat
    count at +0x1f8 is positive, decrement it, rewind the model (frame 0 on every track, time 0) and step it once,
    then do the same for the optional second model at +0x74. Names provisional. */

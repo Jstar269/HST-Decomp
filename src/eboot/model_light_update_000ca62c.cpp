@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ca62c end=0x000ca9c8 symbol=FUN_000ca62c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the effect element is reached through an inline Get(unsigned) so the i*0x1b0 product is not strength-reduced; the duplicated effects/enabled null tests are kept as retail has them); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the effect element is reached through an inline Get(unsigned) so the i*0x1b0 product is not strength-reduced; the duplicated effects/enabled null tests are kept as retail has them); names and types await human review. */
 #define ANIM_COUNT 10     /* animation slots updated each frame */
 #define PLAYER_COUNT 4    /* players with an effect element */
 

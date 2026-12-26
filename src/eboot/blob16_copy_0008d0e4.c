@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d0e4 end=0x0008d114 symbol=FUN_0008d0e4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 typedef struct Blob16 {
   char b[16];

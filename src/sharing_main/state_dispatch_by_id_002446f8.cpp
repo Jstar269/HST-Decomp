@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002446f8 end=0x0024476c symbol=FUN_002446f8 lang=c++ data=0x0039d18c */
 /* Clone of src/eboot/state_dispatch_by_id_002345f8.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0039d18c-0x0039d19f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Tab { int k; int x; };
 struct Obj { int id; };
 extern Tab DAT_002da1e0[];

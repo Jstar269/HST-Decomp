@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028ae30 end=0x0028aeb4 symbol=FUN_0028ae30 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: added empty Tag temporary parameter to sub-object init calls; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: added empty Tag temporary parameter to sub-object init calls; readability pass; exact match verified; names and types await human review. */
 #include "hst/vec_triple.h"
 
 struct Tag {};

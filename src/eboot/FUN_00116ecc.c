@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00116ecc end=0x00116f98 symbol=FUN_00116ecc lang=c99 data=0x002d9384 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002d9384-0x002d93e1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002d9384-0x002d93e1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 #define REPLAY_SHOT_COUNT 9 /* 9 * 0x70 bytes = the 0x3f0 printed for sizeof(m_Shot) */

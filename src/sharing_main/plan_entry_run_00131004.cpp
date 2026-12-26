@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00131004 end=0x00131270 symbol=FUN_00131004 lang=c++ */
 /* Clone of src/eboot/plan_entry_run_00125dd0.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane terraflex); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Runs the action of the current plan entry when the player's level is high enough for it (or the entry is always
    allowed), then goes on to the next entry when asked to. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b1404 end=0x000b150c symbol=FUN_000b1404 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: unused leading int parameter (a0 is dead on entry) so the two pointer arguments arrive in a1/a2. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: unused leading int parameter (a0 is dead on entry) so the two pointer arguments arrive in a1/a2. */
 
 int FUN_000b1404(int unused, int *a, int *b)
 {

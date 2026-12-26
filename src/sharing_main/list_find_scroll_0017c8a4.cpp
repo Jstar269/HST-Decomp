@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c8a4 end=0x0017c9bc symbol=FUN_0017c8a4 lang=c++ */
-/* Hand-written reconstruction: port of list_find_scroll_00170658.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of list_find_scroll_00170658.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Elem {
   int id;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ffac end=0x00130074 symbol=FUN_0012ffac lang=c++ data=0x002db028 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002db028-0x002db066) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002db028-0x002db066) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Map an interpolation-type name to an id with strstr (0x14d64): NORMALLINEAR 1, NORMALSECOND 2,
    VALUELINEAR 3, INSTANT 4, CROSSFADE 5, else 0; a null name gives 0 through the same if/else-if chain
    (an early return or an enclosing if(name) changes the layout). The first argument is unused. */

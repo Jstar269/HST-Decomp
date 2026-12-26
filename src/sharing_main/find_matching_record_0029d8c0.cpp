@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d8c0 end=0x0029d9cc symbol=FUN_0029d8c0 lang=c++ */
 /* Clone of src/eboot/find_matching_record_0028c0f8.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the config constants (g->fcc + 1, g->fd0 + 1) and the end pointer are read into locals before the loop; spelled inside the loop condition they are not hoisted (73 words). The empty Tag passed by value to AtEnd gives retail's 16-byte frame slot. */
 
 struct Rec {

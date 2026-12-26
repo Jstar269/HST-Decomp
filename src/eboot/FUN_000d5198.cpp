@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d5198 end=0x000d5200 symbol=FUN_000d5198 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* The same object seen through two virtual interfaces: the first calls slot 7 (three ints), the second slot 10 (two ints). */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002296a0 end=0x00229774 symbol=FUN_002296a0 lang=c++ */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft wip/voice_table_load_002296a0.cpp of lane big; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reader is peeked and skipped separately, the sub-key is read inside the key expression and the key is held in a local until the value is stored (a Read() that advances, or a sub-key local of its own, gives 10 differing words). */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft of lane big; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reader is peeked and skipped separately, the sub-key is read inside the key expression and the key is held in a local until the value is stored (a Read() that advances, or a sub-key local of its own, gives 10 differing words). */
 /* Loads the (id, sub-key) pairs of a text set from a file of packed records: id (u16), sub-key (u16), value (u32). */
 #include "hst/types.h"
 #include "hst/tree_map.h"

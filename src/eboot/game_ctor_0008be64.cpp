@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008be64 end=0x0008c230 symbol=__ct__9MenuSceneFv lang=c++ */
-/* Hand-written reconstruction from the disassembly (structs from the far draft of lane ol2; retyped as a real constructor by Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structs from the far draft of lane ol2; retyped as a real constructor by Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
 struct LoadingModel {
     LoadingModel();
     ~LoadingModel();

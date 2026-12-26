@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018d978 end=0x0018da94 symbol=FUN_0018d978 lang=c99 */
 /* Clone of src/eboot/FUN_00181284.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { char pad[4]; short x0; short x1; short y0; short y1; } Rect;
 typedef struct { char pad[0x10d4]; Rect *rect; } Object;

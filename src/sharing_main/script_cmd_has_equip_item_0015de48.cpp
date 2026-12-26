@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015de48 end=0x0015df84 symbol=FUN_0015de48 lang=c++ */
 /* Clone of src/eboot/script_cmd_has_equip_item_00151d68.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/equip_item_is_00151d68.c, rewritten against the disassembly and the exact twin 0x00151acc; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/equip_item_is_00151d68.c, rewritten against the disassembly and the exact twin 0x00151acc; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 /* The command record as this command reads it: a result register, a part number and an item. */

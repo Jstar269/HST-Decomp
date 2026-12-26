@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00190764 end=0x00190830 symbol=FUN_00190764 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #define SCREEN_WIDTH 480
 #define SCREEN_HEIGHT 272
 #define OVERLAY_COLOR 0x50000000 /* translucent black */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004cad0 end=0x0004cc18 symbol=FUN_0004cad0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Loads a whole file into a new block. A texture file (.i3r) gets a second block when the first one crosses a 16
    MB border. Returns 0 on any error. */
 #pragma inline_depth(8)

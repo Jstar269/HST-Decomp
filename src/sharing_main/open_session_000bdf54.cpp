@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bdf54 end=0x000be1f4 symbol=FUN_000bdf54 lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
-/* Hand-written reconstruction from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s1, Sonnet 5.6); exact match verified; names and types await human review. */
 extern "C" {
 static void FUN_000bd6f0(...) {}
 }

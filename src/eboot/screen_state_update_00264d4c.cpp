@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00264d4c end=0x00265d00 symbol=FUN_00264d4c lang=c++ rodata=0x002ca894 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/screen_mgr.h"
 #pragma inline_depth(8)
 

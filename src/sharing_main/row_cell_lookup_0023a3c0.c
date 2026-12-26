@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023a3c0 end=0x0023a4d4 symbol=FUN_0023a3c0 lang=c99 */
-/* Hand-written reconstruction: port of row_cell_lookup_0022abdc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of row_cell_lookup_0022abdc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef struct S { char pad[0x3d00]; unsigned char tab[1][20]; } S;
 extern S *DAT_003ea8e8;
 extern const char DAT_0039af44[];

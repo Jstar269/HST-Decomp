@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00236614 end=0x0023697c symbol=FUN_00236614 lang=c++ */
 /* Clone of src/eboot/motion_state_setup_002270a0.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the by-value Vec4 parameter is a plain aligned struct so the callee copies it, the scaled vector comes from an inline Scale() returning by value, the (float)func((double)x) round trips go through __extendsfdf2/__truncdfsf2, the identity matrix is copied from an extern const Mat4 with a memberwise copy constructor); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the by-value Vec4 parameter is a plain aligned struct so the callee copies it, the scaled vector comes from an inline Scale() returning by value, the (float)func((double)x) round trips go through __extendsfdf2/__truncdfsf2, the identity matrix is copied from an extern const Mat4 with a memberwise copy constructor); names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
 } __attribute__((aligned(16)));

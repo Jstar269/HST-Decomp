@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c8dc8 end=0x001c921c symbol=FUN_001c8dc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. */
 /* Shows the talk mark of the nearest person in front of the player who stands within 3, and hides it when there is
    none or while the lobby is busy. */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4758 end=0x000d4918 symbol=FUN_000d4758 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane km4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane km4); exact match verified; names and types await human review. */
 /* Rebuilds the effect object of one player: frees the old one and, when the player type wants it, creates a new one
    at the positions of seven bones. */
 #define SPARK_SIZE 0x11e0

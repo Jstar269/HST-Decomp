@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00242fc4 end=0x0024312c symbol=FUN_00242fc4 lang=c++ */
 /* Clone of src/eboot/process_state_00232ec4.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Hand-decompiled: virtual member calls on subobject, &DAT_003eaad8 symbol reference, switch case ordering; exact match verified. */
 
 extern "C" {

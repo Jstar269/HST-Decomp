@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005dfec end=0x0005e30c symbol=FUN_0005dfec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Bind a texture animation to a model: load the textures of its frames, then find the materials whose texture has the
    animation's name, optionally only in the meshes named before a colon, and keep each with its original texture. */
 struct Alloc {};

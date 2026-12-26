@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f0850 end=0x001f0fb4 symbol=FUN_001f0850 lang=c++ rodata=0x002c8fa8 */
-/* Hand-written reconstruction from the disassembly (row record of rating_change_001f5980.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (row record of rating_change_001f5980.cpp); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Bits {

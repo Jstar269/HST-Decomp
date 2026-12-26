@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002002ac end=0x002004dc symbol=FUN_002002ac lang=c++ data=0x0039680c */
 /* Clone of src/eboot/reset_obj_001f1ea8.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0039680c-0x0039682b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int uint;

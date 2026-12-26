@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023ced0 end=0x0023d350 symbol=FUN_0023ced0 lang=c++ */
-/* Hand-written reconstruction: clone of the source of option_layouter_ctor_0022cdd0.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Matching idiom: byte-offset table loops written as (unsigned int)self + off + DISP with an (unsigned long) re-spelling after the call, so they keep self+off per pass with strength reduction on. */
+/* Reconstruction by an AI agent: clone of the source of option_layouter_ctor_0022cdd0.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Matching idiom: byte-offset table loops written as (unsigned int)self + off + DISP with an (unsigned long) re-spelling after the call, so they keep self+off per pass with strength reduction on. */
 enum { PANE_COUNT = 3, ITEM_COUNT = 70, SUB_COUNT = 12, TABLE_COUNT = 15 };
 
 class VObj {

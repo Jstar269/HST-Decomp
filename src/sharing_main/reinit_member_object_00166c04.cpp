@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166c04 end=0x00166d00 symbol=FUN_00166c04 lang=c++ */
 /* Clone of src/eboot/reinit_member_object_0015a62c.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem); m = mem;` (no zero-initialised temp), so the ctor result stays in v0 at the join; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem); m = mem;` (no zero-initialised temp), so the ctor result stays in v0 at the join; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

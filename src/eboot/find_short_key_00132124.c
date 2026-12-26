@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00132124 end=0x00132180 symbol=FUN_00132124 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: initialized result pointer and key on the left of the short comparison; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: initialized result pointer and key on the left of the short comparison; exact match verified; names and types await human review. */
 extern char DAT_0033b584[];
 
 char *FUN_00132124(int key, int *out)

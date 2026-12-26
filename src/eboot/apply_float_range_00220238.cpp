@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00220238 end=0x00220338 symbol=FUN_00220238 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: typed nested float fields and used a const-reference clamp helper; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: typed nested float fields and used a const-reference clamp helper; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/fade_pane.h"
 

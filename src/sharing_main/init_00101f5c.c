@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00101f5c end=0x00102058 symbol=FUN_00101f5c lang=c99 */
 /* Clone of src/eboot/init_000fc820.c (hstclone.py tag c41): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: sum written as `iVar2 + FUN_00004b74()`, buffer address as &DAT_003e1f80 (lui/addiu), the two globals loaded into locals in retail order (DAT_003d4584 before DAT_003d458c); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: sum written as `iVar2 + FUN_00004b74()`, buffer address as &DAT_003e1f80 (lui/addiu), the two globals loaded into locals in retail order (DAT_003d4584 before DAT_003d458c); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003e1f80;

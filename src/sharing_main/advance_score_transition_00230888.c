@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00230888 end=0x00230b04 symbol=FUN_00230888 lang=c99 */
 /* Clone of src/eboot/advance_score_transition_00221314.c (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: typed float globals, preserved the shared input load, and matched the state/limit branch layout; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: typed float globals, preserved the shared input load, and matched the state/limit branch layout; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/lay_pane.h"
 

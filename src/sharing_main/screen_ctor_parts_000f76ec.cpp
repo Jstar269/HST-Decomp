@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f76ec end=0x000f786c symbol=FUN_000f76ec lang=c++ */
 /* Clone of src/eboot/screen_ctor_parts_000f2024.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

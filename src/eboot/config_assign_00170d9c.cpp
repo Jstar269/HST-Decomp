@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170d9c end=0x00170ebc symbol=FUN_00170d9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct V3s_00097b2c { short x, y, z; };
 struct S_00097b2c {

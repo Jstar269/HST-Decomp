@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000446f4 end=0x0004495c symbol=FUN_000446f4 lang=c++ */
 /* Clone of src/eboot/text_letter_draw_00044550.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Draws one letter of a text line: fits it into the fixed width when there is one, sets the clip rectangle, draws
    it and moves the pen on. */
 #pragma inline_depth(8)

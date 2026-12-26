@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c97b0 end=0x001c9d7c symbol=FUN_001c97b0 lang=c++ data=0x002eaa38 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Takes the named challenge as the current match: copies its record to the match profile, notes who the player talks to
    and who the partner is, works out whether the court was already played and goes to the next lobby step. */
 #define PrepareLobby FUN_001c9e1c

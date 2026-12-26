@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002261ec end=0x00226298 symbol=FUN_002261ec lang=c99 */
 /* Clone of src/eboot/tab_lookup_fill_002171e8.c (hstclone.py tag u5fr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed Out/Ent/Res structs and indexed loop over out[i]/ent[i] with child array lookup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed Out/Ent/Res structs and indexed loop over out[i]/ent[i] with child array lookup; exact match verified; names and types await human review. */
 
 typedef struct ResChild {
   char pad[0x24];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001dfa0 end=0x0001dfe8 symbol=FUN_0001dfa0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (Sharing twin 0x0001dbec) corrected by hand: the object is a plain `char *` and only the comparison
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (Sharing twin 0x0001dbec) corrected by an AI agent: the object is a plain `char *` and only the comparison
    casts it to `unsigned char`, so the byte store keeps the raw parameter register (`sb a1,0(a0)`) instead of the masked
    copy of the compare; exact match verified; names and types await human review. */
 extern void FUN_0001dd58();

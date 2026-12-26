@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe0f4 end=0x001fe178 symbol=FUN_001fe0f4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: type the callback result as int and preserve its negated condition through the polling loop; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: type the callback result as int and preserve its negated condition through the polling loop; readability pass; exact match verified; names and types await human review. */
 #define POLL_DELAY 100000
 #define POLL_MAX_TRIES 100
 

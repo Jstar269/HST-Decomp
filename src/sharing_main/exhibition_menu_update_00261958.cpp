@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00261958 end=0x00262568 symbol=FUN_00261958 lang=c++ */
-/* Hand-written reconstruction: port of exhibition_menu_update_00251604.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of exhibition_menu_update_00251604.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/exhibition_menu.h"
 #include "hst/pad_state.h"
 

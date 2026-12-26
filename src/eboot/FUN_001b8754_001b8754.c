@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8754 end=0x001b87e8 symbol=FUN_001b8754 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/toggle_obj.h"
 
 extern int DAT_0034179c;

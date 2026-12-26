@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010b980 end=0x0010ba20 symbol=FUN_0010b980 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inline Clamp with const ref bounds and ternary flag; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inline Clamp with const ref bounds and ternary flag; exact match verified; names and types await human review. */
 
 extern const int DAT_002d921c;
 

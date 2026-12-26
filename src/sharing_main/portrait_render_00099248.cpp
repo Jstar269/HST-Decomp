@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00099248 end=0x00099658 symbol=FUN_00099248 lang=c++ */
-/* Hand-written reconstruction: port of portrait_render_00097110.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of portrait_render_00097110.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the player's portrait once: poses the model at the origin, renders it off screen, cuts a disc out of the
    picture into the portrait texture (the alpha bit comes from the mask buffer) and restores the old pose. */
 

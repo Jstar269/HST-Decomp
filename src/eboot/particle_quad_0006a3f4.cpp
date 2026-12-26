@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006a3f4 end=0x0006ab24 symbol=FUN_0006a3f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Add one particle (see particle_emitter_draw_00069d48.cpp) to a vertex buffer as two triangles, from vertex `first`
    on. The particle turns to the viewer or stands in the plane of its model; colour, rotation and size follow the
    easing functions it names. Returns the number of vertices in the buffer. */

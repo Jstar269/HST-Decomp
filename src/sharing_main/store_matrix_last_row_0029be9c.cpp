@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029be9c end=0x0029bf74 symbol=FUN_0029be9c lang=c++ */
 /* Clone of src/eboot/store_matrix_last_row_0028a6a8.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Mat4 {
     float m00, m01, m02, m03;

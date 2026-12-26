@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027c328 end=0x0027c750 symbol=FUN_0027c328 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` (without it the vector built inside the target sum is an out-of-line call), the distance is stored in a local that nothing reads; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: `#pragma inline_depth(8)` (without it the vector built inside the target sum is an out-of-line call), the distance is stored in a local that nothing reads; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/blend_obj.h"
 #include "hst/entry_pool.h"

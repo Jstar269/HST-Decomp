@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000029f0 end=0x00002a14 symbol=FUN_000029f0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: `opt_common_subs off` — the 3rd and 4th arguments are the SAME address (0x0030a010),
    which mwcc otherwise CSEs into `move a3,a2` (7 words instead of retail's 9). */
 #pragma opt_common_subs off

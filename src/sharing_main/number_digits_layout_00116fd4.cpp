@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00116fd4 end=0x001177b4 symbol=FUN_00116fd4 lang=c++ */
-/* Hand-written reconstruction: port of number_digits_layout_0010f5d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the lowest number, so that it is read again. */
+/* Reconstruction by an AI agent: port of number_digits_layout_0010f5d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the lowest number, so that it is read again. */
 #pragma opt_strength_reduction off
 extern "C" {
 void FUN_00110f4c(const char *, ...);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c038c end=0x000c0634 symbol=FUN_000c038c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/ptp_link.h"
 
 struct MacAddr {

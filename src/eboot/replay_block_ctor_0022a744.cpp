@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022a744 end=0x0022a930 symbol=FUN_0022a744 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* Constructor of the 0x1250-byte replay block that ctor_state_block_0022a4b8.cpp embeds: builds the 48 entries,
    clears the block and gives every entry its empty value. The block type has no owning header yet. */
 struct Vec4 {

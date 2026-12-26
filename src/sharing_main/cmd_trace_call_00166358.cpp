@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166358 end=0x001663d8 symbol=FUN_00166358 lang=c++ data=0x00384164 */
 /* Clone of src/eboot/cmd_trace_call_00159ce0.cpp (hstclone.py tag c32): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00384164-0x00384171) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Command handler: optional trace hook (0x14d044) when the debug flag is set, call 0x63b20 with 65535.0f, a global
    and the object field at +8, then a debug print (empty variadic stub 0x14fd94) using the flag value read before
    the call. The flag copy must be unsigned char (no andi) and the callee needs a float prototype. Names provisional. */

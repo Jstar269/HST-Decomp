@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004490c end=0x00044974 symbol=FUN_0004490c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Asks FUN_00043f38 for a hit and turns it into a scale factor: zero when there is no hit, the
    byte of the configuration at +0x1c converted to float when that byte is set, otherwise the
    float the helper wrote at +4 of its third result multiplied by the configuration float at +0x10.

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002138e4 end=0x00213b20 symbol=FUN_002138e4 lang=c++ */
-/* Hand-written reconstruction: clone of the source of menu_motion_load_0020507c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the container-grow call takes an empty Tag by value (move v0,zero; seb a2,v0 in the likely slot) and the 6th parameter of FUN_00094ce4 is unsigned char (orders the owner load before the lbu); names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of menu_motion_load_0020507c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the container-grow call takes an empty Tag by value (move v0,zero; seb a2,v0 in the likely slot) and the 6th parameter of FUN_00094ce4 is unsigned char (orders the owner load before the lbu); names and types await human review. */
 extern "C" void FUN_0001c5f4(int *, char *, int);
 extern "C" void FUN_00214ea8(void *, int);
 extern "C" void FUN_000143b0(char *, char *, ...);

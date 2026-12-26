@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ada38 end=0x000ade4c symbol=FUN_000ada38 lang=c++ */
 /* Clone of src/eboot/blend_band_check_000ab044.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip of the Sharing twin hstp_trans_main 0x000ada38 (unreviewed) restructured by hand: the blend test is a static inline bool Inside() ending in an if/else-assigned bool r, the second part a nested inline Second() (inline_depth(8)) with an if/else-assigned bool r, joined with ||; matching idiom: if/else bool r in both helpers; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip of the Sharing twin hstp_trans_main 0x000ada38 (unreviewed) restructured by an AI agent: the blend test is a static inline bool Inside() ending in an if/else-assigned bool r, the second part a nested inline Second() (inline_depth(8)) with an if/else-assigned bool r, joined with ||; matching idiom: if/else bool r in both helpers; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 extern float DAT_0037acb4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00198eb4 end=0x00199104 symbol=FUN_00198eb4 lang=c99 rodata=0x002c2a80 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/vec.h"
 
 /* A default vector, copied word by word from the settings and as floats to the block. */

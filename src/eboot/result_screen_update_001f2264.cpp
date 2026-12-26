@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f2264 end=0x001f25a4 symbol=FUN_001f2264 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Slot {
     unsigned char done;
     char pad[0x120 - 1];

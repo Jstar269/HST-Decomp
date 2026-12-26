@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b53d0 end=0x000b5760 symbol=FUN_000b53d0 lang=c99 */
 /* Clone of src/eboot/player_motion_wrapper_000b237c.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct CVec CVec;
 typedef struct Mat16 Mat16;
 typedef struct Row Row;

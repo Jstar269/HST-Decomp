@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057648 end=0x00057730 symbol=FUN_00057648 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag c2): the seed differed only in the tail; the one change that makes it exact is the (int) on the array index of the load, which makes MWCC compute idx*4 again after the call as retail does. Exact match verified; names and types await human review. */
 struct Node {
   char pad[0xf0];

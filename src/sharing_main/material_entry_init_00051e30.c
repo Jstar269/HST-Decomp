@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051e30 end=0x00051f80 symbol=FUN_00051e30 lang=c99 */
-/* Hand-written reconstruction: port of FUN_00051490.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_00051490.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef struct S { float f; int *pp; int cnt; int a, b, c; } S;
 typedef struct Material {
     int m00;

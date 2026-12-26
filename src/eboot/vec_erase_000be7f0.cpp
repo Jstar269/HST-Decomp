@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000be7f0 end=0x000be864 symbol=FUN_000be7f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: erase(pos). Block-move the tail down one slot (0x111c0) through an inline helper
    taking an empty tag by value (that gives the 32-byte frame), shrink, return pos. The count must be written
    `end - pos - 1` (an element count scaled inside the helper); `(end - (pos + 1)) * 4` folds differently.

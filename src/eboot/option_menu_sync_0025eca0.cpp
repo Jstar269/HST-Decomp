@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025eca0 end=0x0025efd4 symbol=FUN_0025eca0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Option-menu refresh (6 rows). Matching idioms: rows are `items[i + 1]` of a 7-entry array that starts at 0xc8 (items[0].value is the cursor at 0xe0);
    the inline bit test `Bits32::test` aborts through FUN_0025efd4 (fprintf) / FUN_0000d518 when pos >= 32; the third kind dispatch passes the kind as the
    (ignored) argument of FUN_00253a68, which is what puts it in a0; `bool ok` is set to false in the else arm of `if (i != LAST_ROW)` so the last-row flag test is out of line. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fdbb4 end=0x001fdd50 symbol=FUN_001fdbb4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Two-bit state of four pad buttons packed in one byte. */

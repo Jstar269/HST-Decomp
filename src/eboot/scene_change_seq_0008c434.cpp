@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008c434 end=0x0008cae8 symbol=FUN_0008c434 lang=c++ rodata=0x002be944 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Scene change on a pending sequence id: case bodies in retail layout order (jump table follows the values);
    twin: src/sharing_main/scene_change_seq_0008db80.cpp. */
 

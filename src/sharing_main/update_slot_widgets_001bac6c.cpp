@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bac6c end=0x001baf04 symbol=FUN_001bac6c lang=c++ */
 /* Clone of src/eboot/update_slot_widgets_001ad604.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Two rows of three cells: for each (row, col) the slot object at +0x86c + 12*(3*row+col+1) and the holder at +0x24 + 20*(3*row+col+82) are handled.
    When the nested vector at +0x390 of the 0x19d474 block has an element for the cell: virtual slot 1 with 0, 0xffb3c with 0, the slot object's
    fields +0xf8/+0x138 are set and 0x10d4a8 called, then 0xffc70 with the holder's widget and either 0x216e00(g5+0x18) or the holder's +0x10 field

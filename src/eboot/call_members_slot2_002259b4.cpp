@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002259b4 end=0x00225ab0 symbol=FUN_002259b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls virtual slot 2 (vtable +0x10) on the objects (+0, +4, +8, +0xc, +0x10, +0x18..+0x24) held in the context at +0x3c (the first pair only when the +0x28 member's kind is 11, otherwise FUN_0021acb4 on it), then FUN_000f6b7c on the word at +0x30. */
 struct VC {
   virtual void s0();

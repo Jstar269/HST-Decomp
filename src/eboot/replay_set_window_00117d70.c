@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117d70 end=0x00117dd0 symbol=FUN_00117d70 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/replay_buf.h"
 
 void FUN_00117d70(ReplayState *self, int a1, int a2, int a3)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000426c0 end=0x000429c0 symbol=FUN_000426c0 lang=c++ */
 /* Twin of src/eboot/text_surface_init_00042698.cpp with the Sharing module's addresses (lane p3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, after the style of src/eboot/gfx_text_init_00042a90.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, after the style of src/eboot/gfx_text_init_00042a90.cpp; exact match verified; names and types await human review. */
 
 union Color {
     struct { unsigned char r, g, b, a; } part;

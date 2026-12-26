@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005b540 end=0x0005b6bc symbol=FUN_0005b540 lang=c++ */
-/* Hand-written reconstruction: port of primitive_draw_0005a770.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of primitive_draw_0005a770.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { SCREEN_WIDTH = 480, SCREEN_HEIGHT = 272 };
 
 struct Context;

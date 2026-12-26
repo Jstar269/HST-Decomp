@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e12dc end=0x001e1614 symbol=FUN_001e12dc lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane fm10), restructured by hand; exact match verified; matching idiom: the 21-slot walk keeps a char* induction variable (p += 4) next to the counter, as retail; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane fm10), restructured by an AI agent; exact match verified; matching idiom: the 21-slot walk keeps a char* induction variable (p += 4) next to the counter, as retail; names and types await human review. */
 struct VC { virtual ~VC(); };
 
 extern int *DAT_0034a130;

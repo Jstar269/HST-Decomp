@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a2024 end=0x002a2214 symbol=FUN_002a2024 lang=c++ helpers=FUN_002a130c@0x002a130c-0x002a1338 */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
 
 #define PSMF_STATUS_NONE 0
 #define PSMF_STATUS_INIT 1

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b34cc end=0x002b34fc symbol=FUN_002b34cc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
    Two-state predicate over the int at +0x400: returns 0 for state 2 or state 1, else 1.
    Matching idiom: the guards must be NESTED NEGATIVE tests with a single trailing `return 0;`

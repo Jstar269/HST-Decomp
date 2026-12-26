@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027aa2c end=0x0027b038 symbol=FUN_0027aa2c lang=c++ rodata=0x002dae98 */
 /* Clone of src/eboot/set_mode_layout_00269ab0.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0r. Matching idioms: the centring helper reads the width through an inline getter (so x0 is loaded twice, as in retail) and keeps the shift delta in a short local; the jump table is placed with rodata=0x2dae98; modes 1, 3 and 8 fall out of the switch. */
 struct VC {
   virtual void v0(); virtual void v1(int); virtual void v2(); virtual void v3();

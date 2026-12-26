@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00142074 end=0x001421a8 symbol=FUN_00142074 lang=c++ */
 /* Clone of src/eboot/spawn_00134414.cpp (hstclone.py tag c24): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 /* Spawn loop: for each 0x24-byte spawn record, construct a 0x330-byte object from the record's id,
    configure it (two float parameters), optionally set three flags, append it to an object vector and

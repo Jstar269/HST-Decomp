@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00207be0 end=0x00207fa8 symbol=FUN_00207be0 lang=c++ helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/FUN_001f9528_001f9528.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/FUN_001f9528_001f9528.cpp); exact match verified; names and types await human review. */
 /* Put both players of the match into their slots and log their profiles. The log function is empty in this build. */
 struct Profile {
     short parts[6];           /* 0x00 */

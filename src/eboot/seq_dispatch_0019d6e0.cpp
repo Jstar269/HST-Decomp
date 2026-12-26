@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019d6e0 end=0x0019da6c symbol=FUN_0019d6e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Seq {
     int state;

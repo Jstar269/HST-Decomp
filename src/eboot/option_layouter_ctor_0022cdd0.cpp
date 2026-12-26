@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022cdd0 end=0x0022d250 symbol=FUN_0022cdd0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Matching idiom: byte-offset table loops written as (unsigned int)self + off + DISP with an (unsigned long) re-spelling after the call, so they keep self+off per pass with strength reduction on. */
+/* Reconstruction by an AI agent from the disassembly (lane ol3 near miss reworked); exact match verified; names and types await human review. Matching idiom: byte-offset table loops written as (unsigned int)self + off + DISP with an (unsigned long) re-spelling after the call, so they keep self+off per pass with strength reduction on. */
 enum { PANE_COUNT = 3, ITEM_COUNT = 70, SUB_COUNT = 12, TABLE_COUNT = 15 };
 
 class VObj {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067790 end=0x00067828 symbol=FUN_00067790 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma exceptions off
 
 struct Base1 {

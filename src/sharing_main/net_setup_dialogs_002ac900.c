@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ac900 end=0x002ad158 symbol=FUN_002ac900 lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction: port of net_setup_dialogs_0029d72c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of net_setup_dialogs_0029d72c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/net_xfer.h"
 
 #define POLL_USEC 1000000

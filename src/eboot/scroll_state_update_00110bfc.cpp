@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00110bfc end=0x00111010 symbol=FUN_00110bfc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/messe_layout.h"
 
 struct GlobalState {

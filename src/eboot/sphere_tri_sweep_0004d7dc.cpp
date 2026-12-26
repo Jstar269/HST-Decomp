@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004d7dc end=0x0004e780 symbol=FUN_0004d7dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* A sphere that moves by vel in this step against a triangle: first its face, then its three edges, then its three
    corners. Returns 1 and fills in hit (where the ball is, the point it touches, the normal and the part of the step
    that is done) when the contact comes before the one that hit already has. */

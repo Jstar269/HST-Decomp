@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00052354 end=0x000524d0 symbol=FUN_00052354 lang=c++ */
 /* Clone of src/eboot/quad_color_color_00051894.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V { float x, y, z, w; };
 struct Self { char pad00[40]; void *f40; };
 extern "C" void *FUN_000380a4(void *obj, const V *a, const V *b, const V *c, const V *d, const V *col);

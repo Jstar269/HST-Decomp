@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f8124 end=0x001f86b0 symbol=FUN_001f8124 lang=c++ */
-/* Hand-written reconstruction: port of name_panel_update_001e9e80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of name_panel_update_001e9e80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/name_panel.h"
 
 extern "C" {

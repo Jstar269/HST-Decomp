@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00154288 end=0x001542dc symbol=FUN_00154288 data=0x002dc88c */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc88c-0x002dc89d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc88c-0x002dc89d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 typedef struct LoadKomonoCmd {
     char pad00[8];
     void *obj;  /* 0x08 */

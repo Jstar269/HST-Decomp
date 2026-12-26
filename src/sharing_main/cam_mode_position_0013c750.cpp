@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013c750 end=0x0013cd74 symbol=FUN_0013c750 rodata=0x002d1964 bss=0x003e95c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Position for a camera mode (switch over kind, jump table at rodata=0x002d1964; mode 15 reads the "gimmick_cam01"
    node matrix); modes 1/2 keep the last position in a function-local static (bss=0x003e95c8: guard byte, then the
    Vec4). The by-value GetPos() getters give retail's batched copies, member/pointer copies are memberwise pairs. */

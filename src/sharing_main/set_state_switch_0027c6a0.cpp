@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027c6a0 end=0x0027c7cc symbol=FUN_0027c6a0 lang=c++ */
 /* Clone of src/eboot/set_state_switch_0026b724.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct SubObj {
     virtual void v0();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00180a78 end=0x00181384 symbol=FUN_00180a78 lang=c++ */
-/* Hand-written reconstruction: port of random_outfit_00174634.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of random_outfit_00174634.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Picks a random outfit from the owned rackets, shoes and accessories (ten tries each, then the character's own
    item), marks new items as seen and shows the outfit. Unless `forLobby` is set it also stores the outfit, plays the
    level-up sound and redraws the item page. */

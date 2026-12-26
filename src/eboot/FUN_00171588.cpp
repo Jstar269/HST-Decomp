@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00171588 end=0x0017168c symbol=FUN_00171588 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn5 near miss wip/FUN_00171588_near.cpp, finished by lane pn4: the two sentinel ids are one `id != 0x7fff && id != 0x7ffe` test with the call in the then-arm and `sub = 0` in the else-arm); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn5 near miss wip/FUN_00171588_near.cpp, finished by lane pn4: the two sentinel ids are one `id != 0x7fff && id != 0x7ffe` test with the call in the then-arm and `sub = 0` in the else-arm); exact match verified; names and types await human review. */
 extern "C" int FUN_0024dd40(void *p, float f);
 extern "C" void FUN_000d7d80(void *p);
 extern "C" void FUN_002045e8(void *p, int a, int b, int c, int d, int e, int f, int g, int h);

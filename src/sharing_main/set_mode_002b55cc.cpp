@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b55cc end=0x002b56a8 symbol=FUN_002b55cc lang=c++ */
-/* Hand-written reconstruction from the disassembly (stores the mode, then a two-case switch written case 0, case 1 (MWCC tests the labels in reverse); slot-1 virtual calls on the two parts; FUN_002b6160 takes the new state as its second argument, which Ghidra dropped); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (stores the mode, then a two-case switch written case 0, case 1 (MWCC tests the labels in reverse); slot-1 virtual calls on the two parts; FUN_002b6160 takes the new state as its second argument, which Ghidra dropped); exact match verified; names and types await human review. */
 struct Part_002b55cc {
   virtual void v0();
   virtual void m1(int on);

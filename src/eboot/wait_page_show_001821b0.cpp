@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001821b0 end=0x00182480 symbol=FUN_001821b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane lib); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the language number is read through an inline that takes a const reference, once into a local and once at the first use; with the plain parameter the saved registers come out in another order. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane lib); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the language number is read through an inline that takes a const reference, once into a local and once at the first use; with the plain parameter the saved registers come out in another order. */
 /* Switches the lobby scene to its wait page: hides the old widgets, writes the note text and shows the five player marks. */
 enum { MARKS = 5, FIRST_MARK = 53, NO_PLAYER = 0x7fffffff, NOTE_TEXT = 12 };
 

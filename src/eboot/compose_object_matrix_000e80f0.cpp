@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e80f0 end=0x000e82c0 symbol=FUN_000e80f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: locals declared b, m, v, a (the translation matrix a completed by its 4th row stores); m = self->mat as an assignment (row-batched lwc1/swc1); the double expression (double)self->scale + 0.2 * (double)self->ticks written with the field read three times (a local k keeps k in f20 across the helper calls); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: locals declared b, m, v, a (the translation matrix a completed by its 4th row stores); m = self->mat as an assignment (row-batched lwc1/swc1); the double expression (double)self->scale + 0.2 * (double)self->ticks written with the field read three times (a local k keeps k in f20 across the helper calls); names and types await human review. */
 #include "hst/spin_obj.h"
 
 typedef SpinVec4 Vec4;

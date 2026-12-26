@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015a118 end=0x0015a2b0 symbol=FUN_0015a118 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: rewritten with early returns, the 'state == 8 || (unsigned)(state - 3) <= 2' guard as one ||, the two arms swapped (unk1c != 0 && bits == 0 first) and the 2-bit field read as a signed bitfield; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: rewritten with early returns, the 'state == 8 || (unsigned)(state - 3) <= 2' guard as one ||, the two arms swapped (unk1c != 0 && bits == 0 first) and the 2-bit field read as a signed bitfield; readability pass; exact match verified; names and types await human review. */
 #include "hst/panel_host.h"
 #include "hst/pad_state.h"
 

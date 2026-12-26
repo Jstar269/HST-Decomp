@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00197208 end=0x001972d0 symbol=FUN_00197208 lang=c++ data=0x002e1608 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 30 strings, 0x002e1608-0x002e17a8) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 30 strings, 0x002e1608-0x002e17a8) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
 #include "hst/text_ctx.h"
 
 struct TextLayoutObj {

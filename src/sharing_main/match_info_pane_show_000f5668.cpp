@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f5668 end=0x000f59e4 symbol=FUN_000f5668 lang=c++ data=0x0037e198 */
-/* Hand-written reconstruction: port of match_info_pane_show_000effa0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of match_info_pane_show_000effa0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills the pane that tells the match before a set starts: the number of the set, the format of the match and the names
    of up to two special rules. */
 #include "hst/rule_obj.h"

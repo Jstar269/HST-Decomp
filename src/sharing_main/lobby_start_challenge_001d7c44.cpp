@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d7c44 end=0x001d823c symbol=FUN_001d7c44 lang=c++ data=0x0039279c */
-/* Hand-written reconstruction: port of lobby_start_challenge_001c97b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_start_challenge_001c97b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Takes the named challenge as the current match: copies its record to the match profile, notes who the player talks to
    and who the partner is, works out whether the court was already played and goes to the next lobby step. */
 #define PrepareLobby FUN_001d8310

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009f31c end=0x0009f640 symbol=FUN_0009f31c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: FUN_00056008 returns a 64-byte Mat4 of which only r0 is read (gives the 128-byte frame, sret at sp+64); the second `ctx->body` is read through the identical-layout Ctx2 so MWCC does not CSE it with q; Height(q) and b->TopY() are named locals to fix evaluation order; `x >= y` / `y > x` spellings pick c.nge.s / c.ngt.s. */
 struct Vec4 {
   float x, y, z, w;

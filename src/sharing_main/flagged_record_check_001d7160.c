@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d7160 end=0x001d725c symbol=FUN_001d7160 lang=c99 */
 /* Clone of src/eboot/flagged_record_check_001c8ccc.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: one result variable that the loop sets to 0 and leaves with `break`, no else branch (earlier early `return 0` and `else { r = 0; }` forms moved the joins); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: one result variable that the loop sets to 0 and leaves with `break`, no else branch (earlier early `return 0` and `else { r = 0; }` forms moved the joins); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 * DAT_003e48b4;

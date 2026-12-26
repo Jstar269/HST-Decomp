@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012cc7c end=0x0012d098 symbol=FUN_0012cc7c lang=c++ */
 /* Clone of src/eboot/cdeque_erase_00120cc8.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Adapted from the hand-written range-erase seed in wip/cdeque_erase_0012cc7c.cpp. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Adapted from the range-erase seed. */
 #include "hst/block_deque.h"
 
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00229c5c end=0x00229f34 symbol=FUN_00229c5c lang=c++ */
-/* Hand-written reconstruction: port of update_selection_0021a744.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of update_selection_0021a744.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d0090[];
 extern const char DAT_002d005c[];
 extern const char DAT_002d0050[];

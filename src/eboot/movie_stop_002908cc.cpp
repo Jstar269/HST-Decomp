@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002908cc end=0x00290b0c symbol=FUN_002908cc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define PSMF_STATUS_NONE 0
 #define PSMF_STATUS_INIT 1

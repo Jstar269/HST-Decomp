@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa770 end=0x001aa850 symbol=FUN_001aa770 lang=c++ */
 /* Clone of src/sharing_main/update_slots_001b7d3c.cpp (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Node {
   char pad[0x24];
   int f24;

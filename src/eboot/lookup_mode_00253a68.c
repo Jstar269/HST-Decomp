@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00253a68 end=0x00253afc symbol=FUN_00253a68 lang=c99 helpers=FUN_0018c9f4@0x0018c9f4-0x0018ca94 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: volatile offset read preserves the helper-returned base in v0 until the first indexed field load. */
 #include "hst/types.h"
 #include "hst/text_bank_lookup.h"

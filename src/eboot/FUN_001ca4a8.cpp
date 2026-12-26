@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ca4a8 end=0x001ca60c symbol=FUN_001ca4a8 lang=c++ data=0x002eaa48 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002eaa48-0x002eaa50) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002eaa48-0x002eaa50) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/event_owner.h"
 
 extern "C" {

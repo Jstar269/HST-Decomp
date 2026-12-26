@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cb794 end=0x001cb80c symbol=FUN_001cb794 lang=c++ */
 /* Clone of src/eboot/clamp_sum_to_limit_call_001bd9ac.cpp (hstclone.py tag c034907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned long long u64;
 
 extern u64 DAT_003919e0;

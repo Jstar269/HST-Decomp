@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00153f54 end=0x0015405c symbol=FUN_00153f54 lang=c++ data=0x002dc838 */
-/* Hand-written reconstruction from the disassembly; exact match verified (id->object lookup in an inline helper with early returns, as in 0x0014fbd4/0x001543d0; names and types await human review). Data: its string literals (1 strings, 0x002dc838-0x002dc84e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (id->object lookup in an inline helper with early returns, as in 0x0014fbd4/0x001543d0; names and types await human review). Data: its string literals (1 strings, 0x002dc838-0x002dc84e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 
 /* Ids below TARGET_TABLE_END index the host's object table; larger ones are looked up. */
 enum {

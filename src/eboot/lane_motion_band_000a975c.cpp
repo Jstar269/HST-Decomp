@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a975c end=0x000a9b48 symbol=FUN_000a975c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/lane_motion_band_000a975c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/lane_motion_band_000a975c.cpp); exact match verified; names and types await human review. */
 extern "C" {
 extern const float DAT_002d46a4;
 extern const float DAT_002d46a8;

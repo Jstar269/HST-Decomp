@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005cffc end=0x0005d3f4 symbol=FUN_0005cffc lang=c++ */
 /* Clone of src/eboot/frustum_planes_0005c374.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly of the retail function; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly of the retail function; names and types await human review. */
 /* Frustum clip planes of the camera: four side planes through the near-plane corners (half-width near * tan(fov/2)
    from the FOV in degrees at +0x200, half-height scaled by height/width; symmetric, unlike the projection frustum
    of 0x5bc58), rotated by the view basis and offset by the eye; stored as columns (x, y, z, d of the four planes

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001821b0 end=0x00182480 symbol=FUN_001821b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); near miss, see the end; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); near miss, see the end; names and types await human review. */
 /* Switches the lobby scene to its wait page: hides the old widgets, writes the note text and shows the five player marks. */
 enum { MARKS = 5, FIRST_MARK = 53, NO_PLAYER = 0x7fffffff, NOTE_TEXT = 12 };
 

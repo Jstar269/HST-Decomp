@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001339d4 end=0x00133aac symbol=FUN_001339d4 lang=c99 */
 /* Clone of src/eboot/FUN_00128764.c (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip (lane cx5, unreviewed) corrected by hand: the w clamp is a ternary assignment followed by the z load (the if/else form duplicated the z load into both arms in the wrong order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Near-miss wip (lane cx5, unreviewed) corrected by an AI agent: the w clamp is a ternary assignment followed by the z load (the if/else form duplicated the z load into both arms in the wrong order); exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { char pad[0x1a0]; Vec4 v; Vec4 out; } Object;
 extern float DAT_00381454;

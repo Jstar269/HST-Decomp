@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00242760 end=0x00242c24 symbol=FUN_00242760 lang=c++ */
-/* Hand-written reconstruction: port of challenge_menu_update_00232660.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of challenge_menu_update_00232660.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define SLOT_COUNT 10
 
 struct Rect { char pad00[4]; short x0, y0, x1, y1; };

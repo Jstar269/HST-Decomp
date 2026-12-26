@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fae98 end=0x000fb29c symbol=FUN_000fae98 lang=c++ */
-/* Hand-written reconstruction: port of hud_shade_draw_000f57a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_shade_draw_000f57a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the players' name plates of the match display: the user's side first and, in a doubles match, the partners' plates. */
 #pragma inline_depth(8)
 

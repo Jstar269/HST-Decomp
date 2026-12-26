@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011fc88 end=0x0011fce4 symbol=FUN_0011fc88 lang=c99 */
-/* Hand-written reconstruction from the disassembly (sprite.h checked accessor per the assert strings); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sprite.h checked accessor per the assert strings); exact match verified; names and types await human review. */
 typedef struct Sprite Sprite;
 
 typedef struct SpriteList {

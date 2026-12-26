@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017a970 end=0x0017b6a8 symbol=FUN_0017a970 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/deleting_dtor_0016e724.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/deleting_dtor_0016e724.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Deleting destructor (short flag) of a menu/scene object: state switch on +0x78, eleven owned pointer vectors emptied with operator delete, owned table slots in DAT_003f468c released when state 2, then member and base destruction written out explicitly. Matching idioms: `#pragma opt_strength_reduction off`; the nested null checks of inlined member destructors spelled as repeated `p != 0` tests; IsTwo() and Idle() as bool-temp inlines; the excluded-mode test is a switch with an empty case list and a default call. */
 #pragma opt_strength_reduction off
 extern "C" {

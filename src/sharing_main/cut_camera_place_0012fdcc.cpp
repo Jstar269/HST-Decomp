@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012fdcc end=0x001303d4 symbol=FUN_0012fdcc lang=c++ */
-/* Hand-written reconstruction: port of cut_camera_place_00124bf8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cut_camera_place_00124bf8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Places the camera of a slot after a row of the cut table: eye and target follow two camera points, the yaw of the row
    is turned towards the player or the ball, and the row gives the field of view. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f0ed8 end=0x001f0ffc symbol=FUN_001f0ed8 lang=c++ */
-/* Hand-written reconstruction: clone of the source of teardown_scene_001e2c84.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane). Notes: a virtual call to retail's slot 0xc
+/* Reconstruction by an AI agent: clone of the source of teardown_scene_001e2c84.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane). Notes: a virtual call to retail's slot 0xc
    must be written as the SECOND declared virtual (mwcc puts declared virtual #0 at vtable offset 8
    and #1 at 0xc in this build), and the C++ TU needs every extern inside `extern "C" { }` or hstmatch
    reports MISSING_SYMBOLS with the mangled names. FUN_001f2d64's second argument is a float 0.0f

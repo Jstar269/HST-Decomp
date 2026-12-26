@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00258630 end=0x00258a68 symbol=FUN_00258630 lang=c++ rodata=0x002ca760 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Entry {
     unsigned char used;
     char pad0[3];

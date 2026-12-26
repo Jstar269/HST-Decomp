@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002778c8 end=0x002779a0 symbol=FUN_002778c8 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/step_state_vector_0026694c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/step_state_vector_0026694c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Copies the 4-float vector at +0x130 to +0x140, then for state (+0x1f0) == 1 runs 0x12c530 on the sub-object at +0x80, passes (+0x130 - +0x140)
    by value to 0x266a24, stores the byte result of 0x12c5ac at +0x120 and, when it is set, moves the state to +0x1f4 and clears it; otherwise 0x266a9c.
    Matching idiom: `switch (state) { case 1: ...; default: ... }` (the if/else form lays out a bne). Names provisional. */

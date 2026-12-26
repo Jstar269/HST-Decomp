@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018cc90 end=0x0018cfb8 symbol=FUN_0018cc90 lang=c++ */
 /* Clone of src/eboot/release_resources_0018059c.cpp (hstclone.py tag c060607): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: one polymorphic VC class with virtual deleting dtor for the object pointers, an element class with a constructor for the eight delete[] members (16-byte cookie, FUN_000009e4(p - 16)) and a POD pointer for the global array (plain FUN_000009e4(p)), the if/else flipped to if (f1f48 != 0) with its explicit inner null test (three tests in retail), each member released as if (p != 0) { delete p; p = 0; }; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: one polymorphic VC class with virtual deleting dtor for the object pointers, an element class with a constructor for the eight delete[] members (16-byte cookie, FUN_000009e4(p - 16)) and a POD pointer for the global array (plain FUN_000009e4(p)), the if/else flipped to if (f1f48 != 0) with its explicit inner null test (three tests in retail), each member released as if (p != 0) { delete p; p = 0; }; exact match verified; names and types await human review. */
 struct VC { virtual ~VC(); };
 struct E { int x; E() {} };
 struct Obj {

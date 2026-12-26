@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012441c end=0x00124610 symbol=FUN_0012441c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane hst-camera-near); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane hst-camera-near); exact match verified; names and types await human review. */
 /* Per-frame check whether the character reacts while a point is held: picks a reaction code, then starts it by
    chance and waits HOLD_FRAMES frames before the next try. */
 #define HOLD_FRAMES 60.0f

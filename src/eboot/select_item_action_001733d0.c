@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001733d0 end=0x001734b8 symbol=FUN_001733d0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed structs (entry byte flags unsigned char), Ghidra's bool block written as if (f8 != 0 || fb != 0 || fc != 0) free = 0; else free = 1; then if (free == 0) {release} else {indirect call + FUN_0017d1f8}; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed structs (entry byte flags unsigned char), Ghidra's bool block written as if (f8 != 0 || fb != 0 || fc != 0) free = 0; else free = 1; then if (free == 0) {release} else {indirect call + FUN_0017d1f8}; exact match verified; names and types await human review. */
 typedef struct Entry {
   char pad[8];
   unsigned char f8;

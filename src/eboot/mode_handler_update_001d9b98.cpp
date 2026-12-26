@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d9b98 end=0x001d9c64 symbol=FUN_001d9b98 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/FUN_001d9b98.cpp, corrected against the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/FUN_001d9b98.cpp, corrected against the disassembly; exact match verified; names and types await human review. */
 
 /* A mode object: a ready flag, the current mode and a handle; virtual slot 8 asks whether the default update should run. */
 struct ModeHandler {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029ef70 end=0x0029f70c symbol=FUN_0029ef70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/net_receive.h"
 #include "hst/text_bank_lookup.h"

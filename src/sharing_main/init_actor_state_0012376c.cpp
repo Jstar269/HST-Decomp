@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012376c end=0x00123a9c symbol=FUN_0012376c lang=c++ */
 /* Clone of src/eboot/init_actor_state_00118598.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (replaces the fm10 Ghidra draft: the compiler's own unroll of the 27-element int and byte loops and the 2x11 int matrix loop, block-scoped loop counters, the sub object read once per float group, an if/else-if chain for the two special modes); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (replaces the fm10 Ghidra draft: the compiler's own unroll of the 27-element int and byte loops and the 2x11 int matrix loop, block-scoped loop counters, the sub object read once per float group, an if/else-if chain for the two special modes); exact match verified; names and types await human review. */
 struct V4 {
   float x, y, z, w;
 };

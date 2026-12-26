@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00111178 end=0x00112674 symbol=FUN_00111178 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR miss, 6 words of 1343: retail reads x0 before x1 and y0 before y1 for the size of the first tile; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR miss, 6 words of 1343: retail reads x0 before x1 and y0 before y1 for the size of the first tile; names and types await human review. */
 /* Moves the tiled background of a menu by one step: the first tile runs through two tile sizes, every other tile stands
    to the right of the one before it, and the first tile of a row below the first tile of the row above. */
 #include "hst/progress_frame.h"

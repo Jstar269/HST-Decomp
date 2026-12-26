@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00058b78 end=0x00058d1c symbol=FUN_00058b78 lang=c++ */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 /* Rebuilds the 0x40-byte rows of the object at 0x160 from the Vec4 list at 0x16c: each row is the source
    vector scaled by x, y and z in turn, and rows whose element at 0x16c-elements index (the short at the front
    of the element's node) is valid are additionally multiplied by the component-wise reciprocal of the

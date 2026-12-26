@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009c7d4 end=0x0009ca18 symbol=FUN_0009c7d4 lang=c99 */
 /* Clone of src/eboot/set_mode_0009a548.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Mode setter: clears DAT_003e1aac, returns when the mode is unchanged, otherwise stores it, clears +0x40
 // and runs the per-mode setup. The compare chain 6,5,4,3,0 is the switch with labels 0,3,4,5,6 (tested in
 // reverse source order); typed members keep `sw a1,60(s0)` (int casts CSE the +0x3c address into a2).

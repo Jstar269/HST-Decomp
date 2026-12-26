@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e193c end=0x000e1984 symbol=FUN_000e193c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: replaced the four loose undefined4 locals with a float v[4] array the callee fills, and stored it as four indexed float member writes; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: replaced the four loose undefined4 locals with a float v[4] array the callee fills, and stored it as four indexed float member writes; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct VecOwner {

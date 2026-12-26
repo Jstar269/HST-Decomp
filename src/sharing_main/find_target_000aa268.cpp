@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aa268 end=0x000aa494 symbol=FUN_000aa268 lang=c++ */
-/* Hand-written reconstruction: port of find_target_000a7874.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of find_target_000a7874.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 typedef PrizeVec4 Vec4;
 struct Entry {

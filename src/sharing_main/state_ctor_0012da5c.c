@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012da5c end=0x0012dc54 symbol=FUN_0012da5c lang=c99 */
-/* Hand-written reconstruction: clone of the source of state_ctor_00122888.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (near miss wip/state_ctor_00122888.c, completed: third argument of FUN_0012fdcc is the state pointer; matching idioms: #pragma opt_strength_reduction off, explicit byte-offset loop variable `off` next to the index `i`, and a char * cast on the first slot store so its address is not CSE'd with the later ones); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of state_ctor_00122888.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/state_ctor_00122888.c, completed: third argument of FUN_0012fdcc is the state pointer; matching idioms: #pragma opt_strength_reduction off, explicit byte-offset loop variable `off` next to the index `i`, and a char * cast on the first slot store so its address is not CSE'd with the later ones); exact match verified; names and types await human review. */
 #include "hst/actor_state.h"
 
 extern void FUN_0001ec44(void);

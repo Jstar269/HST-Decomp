@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096e18 end=0x00097110 symbol=FUN_00096e18 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* The recursion MWCC unrolled 7 levels deep is spelled out as static inline levels VisitLevel1..VisitLevel7 (inline_depth 8), each with its own loop index and child node. */
 #pragma inline_depth(8)
 typedef struct Node Node;

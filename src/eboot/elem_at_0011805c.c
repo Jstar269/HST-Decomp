@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011805c end=0x001180b0 symbol=FUN_0011805c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Row {
   int count;                  /* 0x00 */
   unsigned char pad04[0x6c];

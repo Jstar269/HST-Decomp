@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd0e4 end=0x001cd13c symbol=FUN_001cd0e4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reused the allocation result for the conditional copy and return; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reused the allocation result for the conditional copy and return; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/flow_state.h"
 

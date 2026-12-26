@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00113800 end=0x0011398c symbol=FUN_00113800 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct SpriteItem {
     int unk00;

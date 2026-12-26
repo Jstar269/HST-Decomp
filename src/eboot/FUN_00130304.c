@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00130304 end=0x00130654 symbol=FUN_00130304 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen mechanical draft) corrected by hand: flipped the strcmp-equality chain to the positive if/else-if form, an accumulator per digit field, and the loop increment order; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen mechanical draft) corrected by an AI agent: flipped the strcmp-equality chain to the positive if/else-if form, an accumulator per digit field, and the loop increment order; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002db130;

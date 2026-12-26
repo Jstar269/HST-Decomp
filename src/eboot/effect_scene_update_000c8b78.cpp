@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c8b78 end=0x000ca4a4 symbol=FUN_000c8b78 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the effect scene: keeps the shot effects at the ball, runs the charge effect and the per-player effects,
    and sends the ground marks for the frames of a motion on which a foot or a hand touches the court. */
 #define MARK_VEC_ADD FUN_00022418

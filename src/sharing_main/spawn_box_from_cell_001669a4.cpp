@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001669a4 end=0x00166aa0 symbol=FUN_001669a4 lang=c++ */
 /* Clone of src/eboot/spawn_box_from_cell_0015a3cc.cpp (hstclone.py tag s10181937g6r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: `off + (int)base` (named offset, int cast) for retail's index-first `addu v0,v0,a0`; the trailing float argument is 65533.0f. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: `off + (int)base` (named offset, int cast) for retail's index-first `addu v0,v0,a0`; the trailing float argument is 65533.0f. */
 
 struct Tag4 { unsigned char c[4]; };
 

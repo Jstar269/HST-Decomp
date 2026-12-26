@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002796b4 end=0x0027977c symbol=FUN_002796b4 lang=c99 helpers=FUN_0026f7f4@0x0026f7f4-0x0026f820 */
-/* Hand-written reconstruction from the disassembly (near miss wip/dbg_add_mode_value_002796b4.c, completed with its same-file static helper FUN_0026f7f4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/dbg_add_mode_value_002796b4.c, completed with its same-file static helper FUN_0026f7f4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 #include "hst/mode_menu.h"
 
 extern char DAT_002fe648[]; /* "Error, GetScroll(%d)\n" */

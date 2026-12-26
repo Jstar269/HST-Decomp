@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028b5f4 end=0x0028b654 symbol=FUN_0028b5f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct VecA; struct VecB; struct VecC;
 extern "C" void FUN_0028c860(VecC *v, int n, Tag t);

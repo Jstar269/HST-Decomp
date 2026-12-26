@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00123b54 end=0x00123c30 symbol=FUN_00123b54 lang=c99 */
 /* Clone of src/eboot/reset_state_and_containers_00118980.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_00127ac4(void *);
 extern void FUN_00123ecc(void *, void *);
 extern void FUN_00123ec4(void *, void *);

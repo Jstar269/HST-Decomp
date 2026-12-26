@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020afdc end=0x0020b508 symbol=FUN_0020afdc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* State update of an object whose state word is at +0x4c (FUN_0020ae30 sets it): states 2-5 are handled
    first and return; the remaining states move the +0x3c node's index at +0x8c between the bounds
    DAT_0039707c..DAT_00397088. The trailing `return;` of those cases (not `break;`) is what puts MWCC's branch

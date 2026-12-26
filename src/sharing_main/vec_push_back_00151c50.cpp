@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151c50 end=0x00151ce0 symbol=FUN_00151c50 lang=c++ */
 /* Clone of src/eboot/vec_push_back_00064f40.cpp (hstclone.py tag c41): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style vector of 12-byte vectors (of 4-byte elements): push_back(const value_type &x). With spare
    capacity, construct a copy in place through an allocator temporary (placement new: null-checked) whose
    inlined copy constructor zeroes the three fields and calls range init vec_init_range_00151de8 with a

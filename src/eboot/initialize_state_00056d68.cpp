@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00056d68 end=0x00056e58 symbol=FUN_00056d68 lang=c++ */
 /* Clone of src/sharing_main/initialize_state_000579bc.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: used a by-value empty tag for the third helper argument and a typed member address; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: used a by-value empty tag for the third helper argument and a typed member address; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct EmptyTag_00056d68 {};

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bf5b0 end=0x000bf720 symbol=FUN_000bf5b0 lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
 /* Clone of src/eboot/add_child_000bc13c.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, with the same-file helper placed by helpers=; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with the same-file helper placed by helpers=; exact match verified; names and types await human review. */
 
 #include "hst/child_event.h"
 

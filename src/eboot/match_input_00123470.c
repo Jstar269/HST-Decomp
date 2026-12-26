@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00123470 end=0x001237e0 symbol=FUN_00123470 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/match_input.h"
 
 /* Global match object: two words are read. */

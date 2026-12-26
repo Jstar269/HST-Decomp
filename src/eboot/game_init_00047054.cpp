@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00047054 end=0x00047620 symbol=FUN_00047054 lang=c++ data=0x002d05d0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Start of the game: loads the common archives one after the other and makes the objects and tables that live as long
    as the program runs. */
 

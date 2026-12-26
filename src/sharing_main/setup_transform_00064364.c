@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00064364 end=0x00064418 symbol=FUN_00064364 lang=c99 */
 /* Clone of src/eboot/setup_transform_000634a0.c (hstclone.py tag c24op1b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
   Matching idiom: the pointer/integer parameters are declared before the floats. EABI gives int and float
   parameters independent registers, so the mapping is unchanged, but the prologue copies are emitted in

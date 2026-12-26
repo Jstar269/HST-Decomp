@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002400e4 end=0x0024038c symbol=FUN_002400e4 lang=c++ rodata=0x002da1e0 */
 /* Clone of src/eboot/state_switch_0022ffe4.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed object and virtual classes, FUN_00048984 returns int (no andi), 0x3eaad8 is the symbol DAT_003eaad8, `if (g) { delete g; g = 0; }` instead of the doubled null test, the range test as `>= 0x28 && < 0x32`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed object and virtual classes, FUN_00048984 returns int (no andi), 0x3eaad8 is the symbol DAT_003eaad8, `if (g) { delete g; g = 0; }` instead of the doubled null test, the range test as `>= 0x28 && < 0x32`; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003eaad8[];
 extern void FUN_00108f54(void *, int);

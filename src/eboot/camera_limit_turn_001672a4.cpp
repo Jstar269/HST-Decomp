@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001672a4 end=0x001677b4 symbol=FUN_001672a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Keeps a camera that looks at a target from a distance inside its view: when the yaw or the pitch is further from the
    wanted angle than a part of the angle of view, it is set to that limit and the eye is moved to the new direction. */
 struct Vec4 {

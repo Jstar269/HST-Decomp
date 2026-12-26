@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299f90 end=0x0029a168 symbol=FUN_00299f90 lang=c++ helpers=FUN_00297e90@0x00297e90-0x00297ebc */
-/* Hand-written reconstruction: port of create_npc_from_pc_00288828.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of create_npc_from_pc_00288828.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_002d20e8[], DAT_002d20d0[], DAT_002d20b8[];
 
 struct Game { char pad[0x3c]; int unk3c; char pad40[12]; int *npc; unsigned count; char pad54[0x78]; int unkcc; };

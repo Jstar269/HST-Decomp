@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f374 end=0x0004f52c symbol=FUN_0004f374 lang=c99 */
-/* Hand-written reconstruction from the disassembly (structured like the matched siblings 0x0004f52c/0x0004f5f0; the `return;` closing the success arm reproduces retail's dead delay-slot originals); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structured like the matched siblings 0x0004f52c/0x0004f5f0; the `return;` closing the success arm reproduces retail's dead delay-slot originals); exact match verified; names and types await human review. */
 extern char DAT_002d0d40[];
 extern char DAT_002d0d44[]; /* "I3rRoot__Get_nTex failed.\n" */
 extern char DAT_002d0d60[]; /* "I3rRoot__GetTexName failed.\n" */

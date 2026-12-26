@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00235734 end=0x00235b50 symbol=FUN_00235734 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_00235734.c (tag: a1, hand-written C++ reconstruction) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1, C++ reconstruction) */
 struct Vec4 {
     float x, y, z, w;
 };

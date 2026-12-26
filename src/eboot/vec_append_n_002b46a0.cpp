@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b46a0 end=0x002b4ac8 symbol=FUN_002b46a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 100-byte
    element (int, two 32-byte character blocks, eight signed/unsigned bytes, two ints, a 16-byte block); max_size
    0x028f5c28 = 0xffffffff/100. An explicit copy ctor with the blocks as sub-structs is what keeps the copy

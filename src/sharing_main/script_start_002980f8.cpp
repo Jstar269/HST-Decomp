@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002980f8 end=0x002981f4 symbol=FUN_002980f8 lang=c++ helpers=FUN_00297e90@0x00297e90-0x00297ebc */
-/* Hand-written reconstruction: port of forward_patrol_0029a5ec.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; helpers=FUN_00297e90@0x00297e90-0x00297ebc (same-file static log stub); names and types await human review. */
+/* Reconstruction by an AI agent: port of forward_patrol_0029a5ec.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; helpers=FUN_00297e90@0x00297e90-0x00297ebc (same-file static log stub); names and types await human review. */
 struct Node {
     int pad;
     int sub;

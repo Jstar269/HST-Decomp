@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d4e34 end=0x000d5014 symbol=FUN_000d4e34 lang=c++ */
-/* Hand-written reconstruction: port of init_effects_000d1238.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of init_effects_000d1238.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_0037c690[];
 extern const char DAT_0037d128[];
 extern const char DAT_0037c6c8[];

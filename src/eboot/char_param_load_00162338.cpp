@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00162338 end=0x0016342c symbol=FUN_00162338 lang=c++ */
-/* Hand-written reconstruction from the disassembly (same CSV reader/record recipe as ai_param_load_00234898.cpp; field names from the CSV column strings); exact match verified; the main table also loads the racket table (same class, DAT_0034150c) and the grade table (DAT_00341510, FUN_001607a4) when its path names character.csv; the new[1] arrays are spelled as explicit FUN_00000a90/FUN_000008d8 calls; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same CSV reader/record recipe as ai_param_load_00234898.cpp; field names from the CSV column strings); exact match verified; the main table also loads the racket table (same class, DAT_0034150c) and the grade table (DAT_00341510, FUN_001607a4) when its path names character.csv; the new[1] arrays are spelled as explicit FUN_00000a90/FUN_000008d8 calls; names and types await human review. */
 struct Tag {};
 
 extern "C" {

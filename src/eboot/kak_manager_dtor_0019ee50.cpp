@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019ee50 end=0x001a0148 symbol=__dt__10KakManagerFv lang=c++ rodata=0x002c2e18 data=0x002e1bbc helpers=FUN_0019ee24@0x0019ee24-0x0019ee50 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the slot is indexed with the int in FillPeer/FillNpc and with the enum copy in FillFirstPeer/FillFirstNpc, which are otherwise the same. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the slot is indexed with the int in FillPeer/FillNpc and with the enum copy in FillFirstPeer/FillFirstNpc, which are otherwise the same. */
 /* Leaves the confirmation screen: when the match starts, hands the chosen characters and rules to the match work area;
    otherwise goes back to the scene before it. Then frees the models and the lists. */
 #include "hst/kak_manager.h"

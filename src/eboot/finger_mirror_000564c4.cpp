@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000564c4 end=0x0005691c symbol=FUN_000564c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Offsets between the two hands of a model: where each finger bone lies relative to the other one, once the pose
    is mirrored. */
 /* the exception tables of new[] are off, as in the retail build */

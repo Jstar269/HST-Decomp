@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00163bec end=0x00163d68 symbol=FUN_00163bec lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified (95/95 words).
+/* Reconstruction by an AI agent from the disassembly; exact match verified (95/95 words).
    Large sibling of 0x00163e60/0x00163d68: same table lookup (record table, 0x22c stride)
    but the base value is at +0x4c, the per-entry term at +0xf4 and FUN_000d8334's second
    argument is 1; the float parameter is the FOURTH formal, ahead of the last int, which is

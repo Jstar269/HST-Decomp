@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e5c84 end=0x001e5e00 symbol=FUN_001e5c84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Cubic curve segment evaluation: picks segment i = (int)t (clamped to count/stride - 1) of a key-row table, builds a
    4x4 basis from its four Vec4 rows (by-value constructor arguments: the four batch-copied stack temporaries; the
    out-of-line Vec4 default constructor and operator= are FUN_00057f98/FUN_00054e7c, as in the sibling

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00283874 end=0x00283c14 symbol=FUN_00283874 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. players[i] = work is the implicit memberwise operator= of Player (S_002831c0 sub-records through their out-of-line operator=, symbol appended); each loop has its own block-scope index. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. players[i] = work is the implicit memberwise operator= of Player (S_002831c0 sub-records through their out-of-line operator=, symbol appended); each loop has its own block-scope index. */
 
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00096924 end=0x00096fb0 symbol=FUN_00096924 lang=c++ data=0x00378db8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00378db8-0x00378dc9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00378db8-0x00378dc9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Debug-build twin of EBOOT 0x94978 (node_look_at_update_00094978.cpp) with its two asserts kept; node look-at controller (PCObject.cpp): while active (pos.w != 0; -1 = fading out) turn the controller's
    angles toward the target direction seen from the parent node (yaw/pitch limited to the DAT_ ranges, step per
    frame), then blend the node's own angles toward them by t and rebuild the node matrix keeping its row scales.

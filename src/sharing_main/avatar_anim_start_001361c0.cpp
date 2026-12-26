@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001361c0 end=0x0013671c symbol=FUN_001361c0 lang=c++ data=0x00381a70 */
-/* Hand-written reconstruction: port of avatar_anim_start_0012ad54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of avatar_anim_start_0012ad54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts an avatar motion on the base layer (blended with the running one when both use the same clip set) or on the overlay layer, and works out the playing speed of the running and walking motions. */
 #include "hst/avatar_obj.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004b9a4 end=0x0004be54 symbol=FUN_0004b9a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* collision.cpp (per the Sharing twin's assert strings): contact callback for one triangle that a ray crosses, the
    sibling of coll_tri_contact_0004be54.cpp with the same types and shape notes. A contact farther than the one already
    kept is dropped; the triangle key and the attribute id go through the same two ignore lists. */

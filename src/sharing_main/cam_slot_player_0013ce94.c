@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013ce94 end=0x0013d030 symbol=FUN_0013ce94 lang=c99 data=0x003823c8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cam { char pad[0x128]; int a, b, c; };
 struct Ent { char pad[0xf0]; int id; };
 struct Sub { char pad[0x58]; struct Ent *e; };

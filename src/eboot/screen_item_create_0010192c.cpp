@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010192c end=0x00101c18 symbol=FUN_0010192c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 /* Creates one screen item, attaches its texture and parent, sets the option bits named in the option string and appends it to the item list. */
 struct Tag {};
 

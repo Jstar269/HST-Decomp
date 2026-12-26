@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004b2d4 end=0x0004b438 symbol=FUN_0004b2d4 lang=c++ */
 /* Clone of src/eboot/textures_load_0004b0f8.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Loads the textures that a model file names, each from the common folder or, for a name with an at sign, as a
    bitmap from the folder of the character. */
 #pragma inline_depth(8)

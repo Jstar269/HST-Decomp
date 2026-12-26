@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00231c28 end=0x00231f74 symbol=__ct__10C_00231c28Fb lang=c++ */
-/* Hand-written reconstruction: port of deco_menu_ctor_002226b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of deco_menu_ctor_002226b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the prize display (hst/prize_display.h shows the same object as a plain record): loads the layout,
    makes the two star effects and looks up the panes and items. */
 enum { STARS = 16, PANES = 2, ITEMS = 11 };

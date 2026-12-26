@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010061c end=0x001006b0 symbol=FUN_0010061c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: the result is one variable `value = r; if (r == 0 || count <= 0) value = 0;` stored once (the if/else-with-two-stores form threads the jumps differently); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: the result is one variable `value = r; if (r == 0 || count <= 0) value = 0;` stored once (the if/else-with-two-stores form threads the jumps differently); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00014788(void *param_1, int *param_2);

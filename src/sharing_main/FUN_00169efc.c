@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00169efc end=0x0016a148 symbol=FUN_00169efc lang=c99 */
-/* Hand-written reconstruction: port of FUN_0015d960_0015d960.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0015d960_0015d960.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_00384184;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024e004 end=0x0024e55c symbol=FUN_0024e004 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Record page refresh: prints the selected record's date ("%d/%d/%d" or "%d.%d.%d" by DAT_003eaae0) into a label,
    fills ten list rows from the id list (alternating sprite frames, text via FUN_0020d1e0) and marks the selected
    cell of the sprite list. Inline helpers: the bounds-checked record lookup (nested ifs, one shared `return 0`,

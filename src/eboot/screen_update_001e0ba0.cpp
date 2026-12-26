@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e0ba0 end=0x001e1084 symbol=FUN_001e0ba0 lang=c++ data=0x002ebb34 */
-/* Hand-written reconstruction from the disassembly (structured after the hstgen.py tag a7 candidate's Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structured after the hstgen.py tag a7 candidate's Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Per-frame update of a screen object: each optional part (a virtual-call object at +0x3c.. and the 0x8c-byte sub-objects updated by 0x217940 beside it) is updated when present; two pulse counters (+0x28b4/+0x28b8) and one (+0x2354) step a 5-entry grey table (0x80,0xc0,0xff,0xc0,0x80; anonymous .data at 0x2ebb34, local copy loop) into colour words; the countdown at +0x2528 calls 0x1e7cf0 when it runs out. Matching idioms: the first guard is a one-case `switch (s->mode) { case 0: ... }` (an `if (s->mode == 0)` lays the block out with bnezl and without retail's `beqzl ...; b` pair and its unfilled inner slot); the table is a local `const unsigned char tab[5]` initialiser; `Gray(c)` = (c << 24) | (c << 16) | (c << 8) | c; the third counter block re-reads tab[0] when the decremented value is 0. Names provisional. */
 #include "hst/result_scene.h"
 

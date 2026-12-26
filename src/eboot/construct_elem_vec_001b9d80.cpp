@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b9d80 end=0x001b9f78 symbol=FUN_001b9d80 lang=c++ */
 /* Clone of src/sharing_main/construct_elem_vec_001c7ac8.cpp (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned char DAT_00309314;
 extern int DAT_0034a678;
 

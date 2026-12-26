@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001cff8 end=0x0001d1e0 symbol=FUN_0001cff8 lang=c++ */
 /* Clone of src/eboot/quat_from_matrix_0001d3ac.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lanes fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Turns the rotation part of a matrix into a quaternion, by its trace or by the largest diagonal element. */
 extern "C" float sqrtf(float);
 struct Quat {

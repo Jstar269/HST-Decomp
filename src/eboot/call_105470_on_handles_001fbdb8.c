@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fbdb8 end=0x001fbebc symbol=FUN_001fbdb8 lang=c99 */
 /* Clone of src/sharing_main/call_105470_on_handles_0020a4d0.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x1fbdb8. Sets the bit-0 flag of six handles through FUN_000ffb3c (the handle setter the
    neighbouring 0x20a5d4 also calls): all four first handles on while the global config byte +0x4c is set,
    otherwise handles 0-1 off and 2-5 on for mode 0, the reverse for any other mode. Names provisional. */

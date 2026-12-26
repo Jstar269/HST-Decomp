@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cbedc end=0x001cc190 symbol=FUN_001cbedc lang=c++ */
-/* Hand-written reconstruction from the disassembly, sibling of panel_pick_text_001cb980.cpp and print_object_name_001cb5ec.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, sibling of panel_pick_text_001cb980.cpp and print_object_name_001cb5ec.cpp; exact match verified; names and types await human review. */
 #include "hst/panel_data.h"
 
 struct Speaker {

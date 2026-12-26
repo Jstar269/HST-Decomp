@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029398c end=0x00293a24 symbol=FUN_0029398c lang=c99 */
-/* Hand-written reconstruction: port of FUN_002665dc.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_002665dc.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/FUN_002665dc.c. */
 #include "hst/mover.h"
 
 typedef struct MoverHolder {

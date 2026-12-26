@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c63c end=0x0014c780 symbol=FUN_0014c63c lang=c++ */
 /* Clone of src/sharing_main/read_stream_node_00158124.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct with SubList::end() and SubList::insert(), and null-checked allocation before reading stream header; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct with SubList::end() and SubList::insert(), and null-checked allocation before reading stream header; exact match verified; names and types await human review. */
 struct Stream {
     virtual void *v0(char **);
 };

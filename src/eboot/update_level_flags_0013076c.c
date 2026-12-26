@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0013076c end=0x0013086c symbol=FUN_0013076c lang=c99 */
 /* Clone of src/sharing_main/update_level_flags_0013bd24.c (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Inner {
   char pad0[0x268];
   int f268;

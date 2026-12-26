@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c48ec end=0x000c4a0c symbol=FUN_000c48ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: goto next skips the odd/even probe after the (i+2)%4 hit; Free() is an inline helper (gives the three base-pointer copies). */struct Slot {
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: goto next skips the odd/even probe after the (i+2)%4 hit; Free() is an inline helper (gives the three base-pointer copies). */struct Slot {
     unsigned char mode;
     char pad[0xdf];
     unsigned char busy;

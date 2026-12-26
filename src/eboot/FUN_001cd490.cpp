@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd490 end=0x001cd55c symbol=FUN_001cd490 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: preserve the positive guard and type the global manager virtual dispatch; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: preserve the positive guard and type the global manager virtual dispatch; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/flow_state.h"
 

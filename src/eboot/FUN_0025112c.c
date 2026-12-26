@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025112c end=0x00251414 symbol=FUN_0025112c lang=c99 rodata=0x002ca654 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: `unk318_zero = !(v318 != 0)` for the sltu+xori+andi byte test, and the if/else arm order in the 2-or-3 state picks. */
 #include "hst/types.h"
 

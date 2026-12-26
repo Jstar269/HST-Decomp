@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00185adc end=0x00185b70 symbol=FUN_00185adc lang=c++ rodata=0x002d24a0 */
 /* Clone of src/eboot/stat_value_001793e8.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Matching idiom: `#pragma opt_strength_reduction off` keeps the loop index multiply (retail recomputes i*0xc each pass). */
 #pragma opt_strength_reduction off
 extern "C" int FUN_00185adc(int param_1, int param_2)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a3590 end=0x001a3818 symbol=FUN_001a3590 lang=c++ data=0x00388f58 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Places sprites for a panel: one sprite of the first group (< 6) and, depending on kind (10: four, 9: none, else one), sprites of the second group (< 12) whose two colour words get the per-slot base plus the offset; every placed sprite gets its rectangle from the info block (x, y - 3, then x/y plus size * 20). Matching idioms: the slot index `*b + 18` is held in a local (one shared base pointer for the sprite and value arrays, which are 30 entries each), the rectangle size is added without a (short) cast (a cast adds seh), and the per-slot offset is passed as `const int &` so tab[i] is loaded after the visibility call rather than kept in a saved register. Names provisional. */
 struct Sprite {
   int f0;

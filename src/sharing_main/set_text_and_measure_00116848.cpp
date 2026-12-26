@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00116848 end=0x00116a78 symbol=FUN_00116848 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the string copy is written out in both arms of the `p5 == 0` test, the float accumulators use `+=` and the lower clamp goes through an inline const-reference Max); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the string copy is written out in both arms of the `p5 == 0` test, the float accumulators use `+=` and the lower clamp goes through an inline const-reference Max); names and types await human review. */
 struct Obj {
     char pad0[0xf8];
     char *f0f8;

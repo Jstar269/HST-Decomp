@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bbc1c end=0x000bbe00 symbol=FUN_000bbc1c lang=c++ data=0x002d5310 */
 /* Clone of src/sharing_main/table_set_entry_000bf090.cpp (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d5310-0x002d531d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Table update by key: when the length equals the stored one (+0x174), find the entry whose 6-byte name
    (+4, memcmp 0x1100c) matches in the pointer vector at +0x50 and overwrite its buffer (+0xc) with the data,
    resetting +0x10 to 600; otherwise create the vector on demand, build a new 20-byte entry (vptr, copied name,

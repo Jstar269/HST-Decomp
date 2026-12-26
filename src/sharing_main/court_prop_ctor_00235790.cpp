@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00235790 end=0x00236064 symbol=__ct__9CourtPropFii lang=c++ */
-/* Hand-written reconstruction: port of court_prop_ctor_0022621c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_prop_ctor_0022621c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026a9f8 end=0x0026ab28 symbol=FUN_0026a9f8 lang=c++ data=0x003a63c8 */
 /* Clone of src/eboot/deque_push_back_001909ec.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a63c8-0x003a63e6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per 512-byte block, block pointers held in a cdeque with a
    trailing spare slot): push_back. When the back block is full: length check against max_size() (inline
    function with a guarded static local: guard 0x3f3af0, value 0x2dad70), grow the block map by one

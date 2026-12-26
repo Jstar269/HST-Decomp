@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004fe04 end=0x0004ff14 symbol=FUN_0004fe04 lang=c99 */
-/* Hand-written reconstruction: port of i3d_texture_release_000506b8.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of i3d_texture_release_000506b8.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d0e60[];
 void FUN_0004ea98(const char *, ...);
 void FUN_00050d8c(void *, int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b590 end=0x0026b674 symbol=FUN_0026b590 lang=c++ data=0x002fe0d4 */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002fe0d4-0x002fe12e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002fe0d4-0x002fe12e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/sharing_screen.h"
 

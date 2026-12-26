@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00213330 end=0x002134e8 symbol=FUN_00213330 lang=c++ */
 /* Clone of src/eboot/obj_slot_release_00204ac8.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the member-destructor null test is written twice (two nested inlined destructor layers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the member-destructor null test is written twice (two nested inlined destructor layers); names and types await human review. */
 extern "C" {
 extern void *DAT_003f468c[];
 extern void FUN_00000a00(...);

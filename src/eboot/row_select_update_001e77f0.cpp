@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e77f0 end=0x001e7af4 symbol=FUN_001e77f0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Type note: Elem value/base are unsigned (with int fields the implicit int->unsigned conversion is missing and the sum colours v1/a0 the other way round; a no-op (int) cast on the table value also matches). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Type note: Elem value/base are unsigned (with int fields the implicit int->unsigned conversion is missing and the sum colours v1/a0 the other way round; a no-op (int) cast on the table value also matches). */
 struct Elem_001e77f0;
 struct Text_001e77f0;
 struct Game_001e77f0;

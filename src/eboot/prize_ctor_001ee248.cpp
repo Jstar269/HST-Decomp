@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ee248 end=0x001ee834 symbol=__ct__5PrizeFv lang=c++ */
-/* Hand-written reconstruction from the disassembly (sizes and tables of functions from the destructor, dtor_slots_001ee998.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sizes and tables of functions from the destructor, dtor_slots_001ee998.cpp); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { PLAYER_COUNT = 4, RANK_COUNT = 10, TEXT_COUNT = 1280, NAME_COUNT = 128 };

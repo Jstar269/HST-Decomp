@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001bd34 end=0x0001c090 symbol=FUN_0001bd34 lang=c++ helpers=FUN_0001b6b4@0x0001b6b4-0x0001b6e0 */
-/* Hand-written reconstruction: port of archive_find_name_0001c204.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the count that another thread changes. */
+/* Reconstruction by an AI agent: port of archive_find_name_0001c204.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the count that another thread changes. */
 /* Index of a named entry of an archive, or -1. The first call waits until the packed table of names has been read and
    unpacks it. The search first tries the entry after the one that was found last. */
 enum { FILE_MODE_STREAM_A = 2, FILE_MODE_STREAM_B = 3 };

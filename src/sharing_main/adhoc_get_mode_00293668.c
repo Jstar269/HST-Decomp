@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00293668 end=0x00293700 symbol=FUN_00293668 lang=c99 */
-/* Hand-written reconstruction from the disassembly (debug twin of EBOOT 0x002821a0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (debug twin of EBOOT 0x002821a0); exact match verified; names and types await human review. */
 
 extern char DAT_003a7734;
 extern char DAT_003a7774;

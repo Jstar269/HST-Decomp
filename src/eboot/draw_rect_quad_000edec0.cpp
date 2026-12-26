@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000edec0 end=0x000ee088 symbol=FUN_000edec0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Color { unsigned char r, g, b, a; };
 struct Rect { unsigned color; short x0, y0, x1, y1, z; };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d910 end=0x0017dab8 symbol=FUN_0017d910 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define SLOT_COUNT 4
 #define ITEM_COUNT 15

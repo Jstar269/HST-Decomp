@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a320c end=0x002a32e8 symbol=FUN_002a320c lang=c++ */
 /* Clone of src/eboot/create_slot_object_00291c00.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern float DAT_003a89c8;
 extern float DAT_003a89cc;
 extern float DAT_003a89d0;

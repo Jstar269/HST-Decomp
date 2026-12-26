@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a228 end=0x0022a3fc symbol=FUN_0022a228 lang=c++ rodata=0x002d9f14 */
-/* Hand-written reconstruction (port of src/eboot/state_switch_0021acb4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/state_switch_0021acb4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/state_switch_0021acb4.cpp. */
 #include "hst/selection_menu.h"
 
 /* Virtual interface of the selection menu. */

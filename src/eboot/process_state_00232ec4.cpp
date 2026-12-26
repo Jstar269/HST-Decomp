@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00232ec4 end=0x0023302c symbol=FUN_00232ec4 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Hand-decompiled: virtual member calls on subobject, &DAT_0034179c symbol reference, switch case ordering; exact match verified. */
 #include "hst/challenge_lobby.h"
 

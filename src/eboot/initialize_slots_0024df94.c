@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024df94 end=0x0024e064 symbol=FUN_0024df94 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reordered nested-loop counters and isolated the final record cursor; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters and isolated the final record cursor; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Slot grid dimensions: two sides, 16 rows, 6 slots per row. */

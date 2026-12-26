@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027f3cc end=0x0027f480 symbol=FUN_0027f3cc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the deleting virtual call and modeled count clearing through an allocator-tagged shrink; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the deleting virtual call and modeled count clearing through an allocator-tagged shrink; readability pass; exact match verified; names and types await human review. */
 
 #define ITEM_SIZE 0x28 /* bytes per stored item */
 

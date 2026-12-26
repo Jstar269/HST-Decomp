@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089868 end=0x00089974 symbol=FUN_00089868 lang=c99 */
 /* Clone of src/sharing_main/mode_transition_0008af28.c (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by hand: early return in state 3 and split else-if structure; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by an AI agent: early return in state 3 and split else-if structure; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003386b8;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010b8cc end=0x0010b980 symbol=FUN_0010b8cc lang=c++ */
 /* Clone of src/sharing_main/set_clamped_index_00111aa4.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" int DAT_002d9218;
 
 struct Rec {

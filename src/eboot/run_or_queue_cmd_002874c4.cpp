@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002874c4 end=0x002875f8 symbol=FUN_002874c4 lang=c++ */
 /* Clone of src/sharing_main/run_or_queue_cmd_00298bc0.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Runs command 0x24 at once when `delay` <= 0, otherwise appends {0x24, delay, a, b, c, d} to the owner's message list
    (FUN_00289544 is the out-of-line list insert: sret iterator in a0, list in a1, position iterator by reference in
    a2, element in a3; the position is end(), the list header node at +4). FUN_00288a84 returns the owner's player

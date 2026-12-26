@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bd71c end=0x000bd7d0 symbol=FUN_000bd71c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Hand-adapted clone of src/eboot/FUN_000ba3d8.c (EXACT EBOOT sibling, same instruction shape; that source corrected the Ghidra pseudocode by passing the tested field to the sema-delete call, typing the variadic log helper and reversing the result branch): addresses substituted; exact match verified; names and types await human review. */
 #include "hst/types.h"
 

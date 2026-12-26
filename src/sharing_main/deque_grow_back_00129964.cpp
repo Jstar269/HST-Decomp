@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00129964 end=0x00129e28 symbol=FUN_00129964 lang=c++ */
-/* Hand-written reconstruction: port of src/eboot/deque_grow_back_0011ede8.cpp from the other module (addresses by hstclone.py, abort declared by hand); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of src/eboot/deque_grow_back_0011ede8.cpp from the other module (addresses by hstclone.py, abort declared by an AI agent); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reworked from the grow-back draft. The map holds a trailing sentinel after the data blocks.
    Like cdeque push-back and reserve, this container unit inlines nested iterator operations. */
 #pragma inline_depth(8)

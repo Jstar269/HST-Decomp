@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002269e8 end=0x00227150 symbol=FUN_002269e8 lang=c++ data=0x00397edc */
-/* Hand-written reconstruction: port of animator_update_00217940.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of animator_update_00217940.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/animator.h"
 
 #define HALF_PI 1.5707964f

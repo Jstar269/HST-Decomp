@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b6098 end=0x001b61bc symbol=FUN_001b6098 lang=c99 */
 /* Clone of src/sharing_main/cam_player_notify_001c3d58.c (hstclone.py tag s10170158a4r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms: `switch (mode) { case 1: ...; break; }` (a plain `if (mode == 1)` lays the blocks out differently); the two f4d9 arms are written nonzero-first; player table read from a char * base at +0x70 for the index-first addu.
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { char pad[0x20]; float f20, f24, f28, f2c; char pad1[0x234 - 0x30]; int f234; } Cam;

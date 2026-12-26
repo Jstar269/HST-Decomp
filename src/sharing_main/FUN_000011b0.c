@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000011b0 end=0x00001314 symbol=FUN_000011b0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: unsigned char read pointer for the 32-bit little-endian load, redundant first store of info.b before the ternary; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: unsigned char read pointer for the 32-bit little-endian load, redundant first store of info.b before the ternary; names and types await human review. */
 struct Ctx {
     int a;
     int b;

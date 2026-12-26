@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151a24 end=0x00151c50 symbol=FUN_00151a24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reloads the groups table (a vector of 12-byte pointer vectors at +0x7bc) from a file: free and clear every
    old group (the table is re-read after each delete), shrink the outer vector, copy the file name into +0x7c8,
    load the file (0x4cd8c) and, for each stored group, build 32-byte items (id, three floats, 1.0f) into a

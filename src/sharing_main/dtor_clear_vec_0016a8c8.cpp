@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016a8c8 end=0x0016a9fc symbol=FUN_0016a8c8 lang=c++ */
 /* Clone of src/eboot/dtor_clear_vec_0015e33c.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Alloc {};
 

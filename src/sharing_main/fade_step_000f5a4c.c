@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f5a4c end=0x000f5ba4 symbol=FUN_000f5a4c lang=c99 */
 /* Clone of src/eboot/fade_step_000f0384.c (hstclone.py tag sw1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sub { char pad0[0x64]; float a; char pad1[0x78 - 0x68]; float b; } Sub;
 typedef struct Obj {
   char pad0[0x54]; unsigned char off;

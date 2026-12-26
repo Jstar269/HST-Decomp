@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002628b4 end=0x00262c14 symbol=FUN_002628b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Menu {
     virtual void v1();
     virtual void SetActive(int);

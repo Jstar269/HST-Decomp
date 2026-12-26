@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f5cd8 end=0x000f5dcc symbol=FUN_000f5cd8 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" {
 struct Vec4 {
     float x, y, z, w;

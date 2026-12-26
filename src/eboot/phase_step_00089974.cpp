@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089974 end=0x00089a44 symbol=FUN_00089974 lang=c++ */
 /* Clone of src/sharing_main/phase_step_0008b034.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Flags {
     signed char b01 : 2;
     signed char b23 : 2;

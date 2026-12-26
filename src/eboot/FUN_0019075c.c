@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019075c end=0x00190764 symbol=FUN_0019075c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Object whose pointer at 0x3c is the target of the forwarding call. */

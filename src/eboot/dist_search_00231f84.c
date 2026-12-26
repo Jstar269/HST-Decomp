@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231f84 end=0x00232084 symbol=FUN_00231f84 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/challenge_menu.h"
 
 extern float FUN_0000ce3c(float base, float exponent);

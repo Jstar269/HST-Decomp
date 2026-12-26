@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000593fc end=0x0005982c symbol=FUN_000593fc lang=c++ data=0x00376c70 */
-/* Hand-written reconstruction: port of channel_set_frame_00058748.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of channel_set_frame_00058748.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Put one motion channel of an object at a frame: wrap or clamp the frame, evaluate the motion (blended into the next
    one, which takes over when the blend is complete) and refresh the bone matrices after the last channel
    (motionobject.cpp, by the asserts of the debug build). */

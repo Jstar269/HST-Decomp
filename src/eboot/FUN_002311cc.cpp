@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002311cc end=0x00231214 symbol=FUN_002311cc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/singleton_holder.h"
 
 struct Target { virtual ~Target(); };

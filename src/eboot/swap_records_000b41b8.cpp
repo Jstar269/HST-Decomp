@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b41b8 end=0x000b42ac symbol=FUN_000b41b8 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Record {
     float f[16];
     int tag;

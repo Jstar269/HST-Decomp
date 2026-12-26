@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166e1c end=0x00166ff4 symbol=FUN_00166e1c lang=c99 */
 /* Clone of src/eboot/flag_scan_0015a844.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: positive `if (bit && F(..) == 0)` else-if chain instead of the inverted nests, signed char flag byte, unsigned char global, int-returning F; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: positive `if (bit && F(..) == 0)` else-if chain instead of the inverted nests, signed char flag byte, unsigned char global, int-returning F; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017f918 end=0x0017fd40 symbol=FUN_0017f918 lang=c++ */
-/* Hand-written reconstruction: port of item_lists_rebuild_0017358c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_lists_rebuild_0017358c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Rebuilds the racket and shoe lists for the chosen character: the first cell becomes the character's own item, the
    other cells are copied without that item (shoes also without the ones for the other sex), and the string list is
    picked by the character's level. */

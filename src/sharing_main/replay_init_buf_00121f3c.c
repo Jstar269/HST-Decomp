@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00121f3c end=0x001220cc symbol=FUN_00121f3c lang=c99 helpers=FUN_00121eb4@0x00121eb4-0x00121ee0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/replay_buf.h"
 
 extern char DAT_00380230;

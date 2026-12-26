@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026f820 end=0x0026f998 symbol=FUN_0026f820 lang=c++ */
-/* Hand-written reconstruction (port of src/sharing_main/any_flagged_entry_00280860.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/any_flagged_entry_00280860.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x26f820. Returns 1 when any 48-byte entry of the vector selected by kind (4: +0x90, 1: +0xb4,
    2: +0xa8, 3: +0xc0; the vectors processed by the neighbouring FUN_0026f998) has its flag byte +0 set, else 0.
    The int index compared with the unsigned size() keeps retail's loop: index * 48 recomputed and the bound re-read

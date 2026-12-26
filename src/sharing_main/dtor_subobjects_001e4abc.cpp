@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e4abc end=0x001e4ba8 symbol=FUN_001e4abc lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/dtor_subobjects_001d6ccc.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/dtor_subobjects_001d6ccc.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Object reached through the DAT_003e1a08 handle; only a flag word is cleared. */
 struct Inner { char pad00[100]; int unk64; };
 struct Handle { char pad00[4]; Inner **ref; /* 0x04 */ };

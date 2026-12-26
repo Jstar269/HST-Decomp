@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002528ac end=0x00252c84 symbol=FUN_002528ac lang=c++ rodata=0x002ca68c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/disp_ctx.h"
 struct DispVt {
     virtual void fn0();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020fca8 end=0x0020fdd4 symbol=FUN_0020fca8 lang=c++ */
 /* Clone of src/eboot/update_two_panels_002014d8.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Widget {
   virtual void m0();
   virtual void SetVisible(int);

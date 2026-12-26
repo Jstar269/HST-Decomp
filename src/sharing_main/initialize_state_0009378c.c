@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009378c end=0x00093860 symbol=FUN_0009378c lang=c99 data=0x00378af0 */
 /* Clone of src/eboot/initialize_state_00091af4.c (hstclone.py tag u2r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x00378af0-0x00378b06) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003e1a30;

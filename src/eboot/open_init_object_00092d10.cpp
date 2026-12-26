@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00092d10 end=0x00092dc8 symbol=FUN_00092d10 lang=c++ data=0x002d2a0c */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed Obj struct, new-with-ctor store through one local, dropped call arguments restored (FUN_0004cfd0 receives the open result, FUN_00057034 receives the two tested members); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d2a0c-0x002d2a3a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed Obj struct, new-with-ctor store through one local, dropped call arguments restored (FUN_0004cfd0 receives the open result, FUN_00057034 receives the two tested members); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d2a0c-0x002d2a3a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/char_model.h"
 
 enum { MESH_OBJ_SIZE = 0x10 };

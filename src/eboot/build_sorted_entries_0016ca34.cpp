@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016ca34 end=0x0016cf60 symbol=FUN_0016ca34 lang=c++ rodata=0x002c1e40 */
 /* Clone of src/sharing_main/build_sorted_entries_00178cac.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (structure and helper types taken from the sibling build_sorted_entries_001782b8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure and helper types taken from the sibling build_sorted_entries_001782b8.cpp); exact match verified; names and types await human review. */
 /* Collects the table entries 0..14 (15 + 1 with the trailing sentinel) into a pointer vector, flags entries whose
    properties fail one of the two filter kinds, appends the sentinel, reorders the vector by sorted (score, index)
    pairs and returns the number of counted items through outCount. Matching idioms (as in the sibling): the entry

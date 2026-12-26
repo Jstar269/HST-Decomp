@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005922c end=0x00059544 symbol=FUN_0005922c lang=c++ */
 /* Clone of src/sharing_main/copy_pose_matrices_00059f10.cpp (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: Vec4 is aligned(16) (the 1/scale vector sits at sp+32, the 16-byte scale query result at sp+48, so the query out-parameter is a Vec4 although only x,y,z are read); `#pragma opt_strength_reduction off` keeps the per-pass i*144 / i*72 recomputation; the loop counters are declared and zeroed BEFORE the `if (count != 0)` guard so `move s4,zero` fills the guard's delay slot; Mat4 = four Vec4 members (row-batched lwc1/swc1 copies for the implicit assignment). */
 #pragma opt_strength_reduction off
 struct Vec3 { float x, y, z; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051440 end=0x000514cc symbol=FUN_00051440 lang=c++ */
 /* Clone of src/eboot/clear_state_fields_00050b2c.cpp (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Asks FUN_00039d84 for a mode and, when it is not zero, reports it with FUN_0004f864; then it clears
    the five counters at +0x1a00c of the object.
    Matching idiom: the counters are at +0x1a00c, so MWCC addresses them through the 0x20000 page

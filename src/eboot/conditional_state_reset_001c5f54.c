@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c5f54 end=0x001c5fc4 symbol=FUN_001c5f54 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: passed the named module address and two state values to the helper; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: passed the named module address and two state values to the helper; readability pass; exact match verified; names and types await human review. */
 #include "hst/phase_obj.h"
 
 enum { PHASE_RESET = 2 };

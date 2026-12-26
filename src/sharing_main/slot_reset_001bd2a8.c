@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bd2a8 end=0x001bd3ac symbol=FUN_001bd2a8 lang=c99 */
 /* Clone of src/eboot/slot_reset_001afbd0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the two small clear loops written with block-scoped counter and pointer, with opt_unroll_loops and opt_strength_reduction off (rolled loops); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the two small clear loops written with block-scoped counter and pointer, with opt_unroll_loops and opt_strength_reduction off (rolled loops); exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
 #include "hst/types.h"

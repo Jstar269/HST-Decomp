@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00093484 end=0x00093524 symbol=FUN_00093484 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: local declaration order changed (uVar3, pfVar2, iVar1) to fix the saved-register assignment; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: local declaration order changed (uVar3, pfVar2, iVar1) to fix the saved-register assignment; readability pass; exact match verified; names and types await human review. */
 #include "hst/model_set.h"
 
 #define SCALE_COUNT 7 /* entries in the scale table and in the unk24 table */

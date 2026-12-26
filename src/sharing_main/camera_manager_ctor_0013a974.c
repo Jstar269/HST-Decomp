@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013a974 end=0x0013ac24 symbol=FUN_0013a974 lang=c99 */
-/* Hand-written reconstruction: port of FUN_0012f41c_0012f41c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0012f41c_0012f41c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/camera_obj.h"
 
 /* Number of entries in the record table, each starting zeroed with unk40 = 1. */

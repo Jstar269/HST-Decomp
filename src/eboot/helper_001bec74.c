@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bec74 end=0x001bed48 symbol=FUN_001bec74 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: used a direct signed-byte guard and the retail nested likely-branch ordering; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: used a direct signed-byte guard and the retail nested likely-branch ordering; readability pass; exact match verified; names and types await human review. */
 #include "hst/flag_tables.h"
 
 extern u32 DAT_00338b08;

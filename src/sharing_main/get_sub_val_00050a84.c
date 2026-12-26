@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00050a84 end=0x00050ae4 symbol=FUN_00050a84 lang=c99 */
 /* Clone of src/eboot/get_sub_val_000501a8.c (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern void *FUN_00050aec(void);
 extern void *FUN_00023a28(void *);

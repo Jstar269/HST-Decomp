@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002295f4 end=0x002296a0 symbol=FUN_002295f4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: structured do-while loop with post-decrement skip check; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: structured do-while loop with post-decrement skip check; exact match verified; names and types await human review. */
 
 extern char *FUN_00014d64(const char *haystack, const char *needle);
 extern void FUN_000643e8(void **it);

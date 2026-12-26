@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00227d2c end=0x00227f3c symbol=FUN_00227d2c lang=c99 */
 /* Clone of src/eboot/param_decode_00218814.c (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_00227d2c(int *param_1, u32 *param_2, u32 param_3)

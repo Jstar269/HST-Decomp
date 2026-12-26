@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dc95c end=0x001dc9f4 symbol=FUN_001dc95c lang=c++ */
 /* Clone of src/eboot/range_check_001ce280.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" float fabsf(float);
 
 struct Vec4 { float x, y, z, w; };

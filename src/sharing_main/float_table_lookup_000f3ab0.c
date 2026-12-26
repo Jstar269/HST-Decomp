@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f3ab0 end=0x000f3b14 symbol=FUN_000f3ab0 lang=c99 */
 /* Clone of src/eboot/float_table_lookup_000ee3e8.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the six float constants as one float[6] local (retail frame, lw of the int-typed return); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the six float constants as one float[6] local (retail frame, lw of the int-typed return); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern float DAT_0037da7c;

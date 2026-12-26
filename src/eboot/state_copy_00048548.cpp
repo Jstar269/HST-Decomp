@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00048548 end=0x000487bc symbol=FUN_00048548 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane fm11 near miss reworked by lane wf20261026-e01-03: record copy is the implicit memberwise assignment of a non-POD sub-struct with array-member Vec2/Vec4, the control block at 0x311060 is one struct, the dropped callee arguments are the tested globals); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane fm11 near miss reworked by lane wf20261026-e01-03: record copy is the implicit memberwise assignment of a non-POD sub-struct with array-member Vec2/Vec4, the control block at 0x311060 is one struct, the dropped callee arguments are the tested globals); exact match verified; names and types await human review. */
 struct Vec2 { float v[2]; };
 struct Vec4 { float v[4]; };
 

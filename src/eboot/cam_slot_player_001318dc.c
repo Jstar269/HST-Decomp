@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001318dc end=0x00131a78 symbol=FUN_001318dc lang=c99 data=0x002db1bc */
-/* Hand-written reconstruction: clone of the source of cam_slot_player_0013ce94.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of cam_slot_player_0013ce94.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Cam { char pad[0x128]; int a, b, c; };
 struct Ent { char pad[0xf0]; int id; };
 struct Sub { char pad[0x58]; struct Ent *e; };

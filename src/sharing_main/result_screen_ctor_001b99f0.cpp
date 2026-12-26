@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b99f0 end=0x001b9fd8 symbol=__ct__12ResultScreenFv lang=c++ */
-/* Hand-written reconstruction: port of result_screen_ctor_001ac388.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_screen_ctor_001ac388.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a result screen: every item slot of the four member arrays starts out empty, then the 84-byte
    helper object is created. */
 struct Handle {

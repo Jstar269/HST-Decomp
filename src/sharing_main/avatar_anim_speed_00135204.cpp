@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00135204 end=0x001354c4 symbol=FUN_00135204 lang=c++ */
-/* Hand-written reconstruction: port of avatar_anim_speed_00129f94.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of avatar_anim_speed_00129f94.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_SHARING_MAIN
 #include "hst/vec4_math.h"
 

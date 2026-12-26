@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a57f4 end=0x001a58b8 symbol=FUN_001a57f4 lang=c99 */
 /* Clone of src/eboot/globals_into_vec4_block_00198df0.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } V4;
 
 struct S {

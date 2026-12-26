@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cad08 end=0x001caee4 symbol=FUN_001cad08 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from wip/screen_state_update_001cad08.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from an earlier draft); exact match verified; names and types await human review. */
 struct VC {
   virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
   virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bc66c end=0x001bc7b0 symbol=FUN_001bc66c lang=c++ */
 /* Clone of src/eboot/select_slot_highlight_001aef94.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn6), restructured by hand: p+28 sub-record, Node items accessed through an inline unsigned operator[] (keeps the loop index un-strength-reduced); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn6), restructured by an AI agent: p+28 sub-record, Node items accessed through an inline unsigned operator[] (keeps the loop index un-strength-reduced); exact match verified; names and types await human review. */
 extern int DAT_00389a68;
 extern int DAT_00389a6c;
 extern "C" void FUN_001b7400(int);

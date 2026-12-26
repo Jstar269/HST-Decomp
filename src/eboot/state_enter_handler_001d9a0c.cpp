@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d9a0c end=0x001d9b98 symbol=FUN_001d9a0c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the three-way flag is a materialised bool chain 'flag = a; if (!flag) flag = b; if (!flag) flag = c;', and the repeated state==3 test is left unthreaded); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the three-way flag is a materialised bool chain 'flag = a; if (!flag) flag = b; if (!flag) flag = c;', and the repeated state==3 test is left unthreaded); names and types await human review. */
 #include "hst/handler_obj.h"
 
 /* Virtual interface of the embedded helper at unk1110. */

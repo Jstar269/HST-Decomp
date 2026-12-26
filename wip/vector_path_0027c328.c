@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027c328 end=0x0027c728 symbol=FUN_0027c328 lang=c99 */
-/* Hand-written from the pseudocode; straight-line vector path builder, one named 16-byte temporary per vector. */
+/* Written by an AI agent from the pseudocode; straight-line vector path builder, one named 16-byte temporary per vector. */
 
 typedef float Vec4[4];
 

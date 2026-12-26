@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117ff8 end=0x0011805c symbol=FUN_00117ff8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Grp { int count; char pad[0x6c]; };
 struct Row { int ptrs[9]; };

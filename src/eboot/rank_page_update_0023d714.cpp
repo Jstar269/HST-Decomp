@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023d714 end=0x0023dab8 symbol=FUN_0023d714 lang=c++ */
 /* Clone of src/sharing_main/rank_page_update_0024d8ac.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/rows_update_retry_0023d714.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/rows_update_retry_0023d714.cpp); exact match verified; names and types await human review. */
 /* Refresh the rank page: every rank up to the best one reached by a character gets its name and its frame, the others
    are hidden. */
 struct Widget {

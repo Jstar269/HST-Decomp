@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b523c end=0x001b5354 symbol=FUN_001b523c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Delayed sound start: wait delay frames, and for the sound in *waitFor to stop playing, then start sound key. */
 struct Entry { int key; int delay; int *handleOut; int *waitFor; };
 struct Node { Node *prev; Node *next; Entry value; };

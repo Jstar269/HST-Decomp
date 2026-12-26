@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4a70 end=0x001b4b64 symbol=FUN_001b4a70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_002e7700[];
 struct Owner { char pad[0x768]; int slots[8]; };
 struct Rec { int kind; unsigned char cnt[4]; int items[1]; };

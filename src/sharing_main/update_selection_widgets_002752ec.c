@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002752ec end=0x002753cc symbol=FUN_002752ec lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Two selections (ints at +0x74 and +0x78 of the object at +0x640, each 0..2) drive six widgets
    through FUN_00105470(widget, on) (sets or clears bit 0 of the widget's halfword at +0xe, then
    calls a virtual method of the widget's +0x20 object when there is one): every widget whose index

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010d340 end=0x0010d3e4 symbol=FUN_0010d340 lang=c99 */
-/* Hand-written reconstruction from the disassembly (the two field stores go through a block-scoped pointer so it dies at the second call and is reloaded for the last store; `opt_strength_reduction off` keeps the per-iteration `i * 4`); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the two field stores go through a block-scoped pointer so it dies at the second call and is reloaded for the last store; `opt_strength_reduction off` keeps the per-iteration `i * 4`); exact match verified; names and types await human review. */
 #include "hst/ui_node.h"
 
 typedef struct SlotHost {

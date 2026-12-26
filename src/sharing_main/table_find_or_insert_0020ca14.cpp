@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020ca14 end=0x0020cd54 symbol=FUN_0020ca14 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/table_find_or_insert_001fe244.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/table_find_or_insert_001fe244.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Find-or-insert in a table of 10 32-byte entries (id, four byte fields, six int values at +8): looks for an entry with
    the same id and tag byte (b7); a hit at index 0 waits on FUN_00048e38 (or sets DAT_003f3478 when `noMove`), sets the
    out flag and refreshes id/b4/b5 and every value that is not the 0x7fffffff "unset" marker; otherwise the first free

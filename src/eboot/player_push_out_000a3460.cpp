@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a3460 end=0x000a4098 symbol=FUN_000a3460 lang=c++ data=0x002d45ac */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Where a player ends up who wants to walk from one place to another: keeps them on their part of the court, lets them slide along the walls and props in the way and, when they stand on a prop they can set off, sets it off with the fitting motion. */
 #pragma inline_depth(8)
 

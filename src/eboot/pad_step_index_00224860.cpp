@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00224860 end=0x002249dc symbol=FUN_00224860 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: pad flags as signed 2-bit fields, the two clamps as an inline Clamp(v, const lo&, const hi&), virtual hook call; matching idiom: hi = count-1 is computed into a local before v = cursor+-1; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: pad flags as signed 2-bit fields, the two clamps as an inline Clamp(v, const lo&, const hi&), virtual hook call; matching idiom: hi = count-1 is computed into a local before v = cursor+-1; readability pass; exact match verified; names and types await human review. */
 #include "hst/page_menu.h"
 #include "hst/pad_state.h"
 

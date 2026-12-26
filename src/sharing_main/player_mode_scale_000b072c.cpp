@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b072c end=0x000b07f0 symbol=FUN_000b072c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Player.cpp (debug build, real ASSERT): scales x - f580*f5a0 by a mode-dependent percentage global. The
    switch lists its labels 0,1 / 2 / 3,4 / default so MWCC tests 4,3,2,1,0 with the bodies in source order. */
 struct Player {

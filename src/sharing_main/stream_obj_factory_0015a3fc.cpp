@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015a3fc end=0x0015a5e0 symbol=FUN_0015a3fc lang=c++ rodata=0x002d1e30 */
-/* Hand-written reconstruction: port of stream_obj_factory_0014e4a8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of stream_obj_factory_0014e4a8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_003834cc[];
 extern const char DAT_003834f8[];
 extern const char DAT_0038350c[];

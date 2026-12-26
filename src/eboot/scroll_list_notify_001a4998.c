@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a4998 end=0x001a49dc symbol=FUN_001a4998 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: struct view with the two list cursor words and the item count, typed prototypes (matching idiom: the item count member is `volatile int`; with a plain int MWCC sinks the load behind the address arithmetic of the first two arguments, retail loads a2 from a0 before `move s0,a0`); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: struct view with the two list cursor words and the item count, typed prototypes (matching idiom: the item count member is `volatile int`; with a plain int MWCC sinks the load behind the address arithmetic of the first two arguments, retail loads a2 from a0 before `move s0,a0`); exact match verified; names and types await human review. */
 typedef struct Obj_001a4998 {
   char pad000[0x68];
   char sub068[0x294];

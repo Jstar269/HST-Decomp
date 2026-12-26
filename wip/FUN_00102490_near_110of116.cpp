@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102490 end=0x00102660 symbol=FUN_00102490 lang=c++ data=0x002d8b38 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each over vector<Elem*> at +0x10 with bind2nd(mem_fun(&Elem::f_00102660), flag):
    flag != 0 walks a reverse iterator (end down to begin), flag == 0 walks forward. Two separate
    non-virtual PTMF constants {0, -1, 0x00102660} are emitted in .data. */

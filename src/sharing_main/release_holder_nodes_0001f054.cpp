@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001f054 end=0x0001f0f0 symbol=FUN_0001f054 lang=c++ */
-/* Hand-written reconstruction: port of release_holder_nodes_0001f294.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of release_holder_nodes_0001f294.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Tag
 {
 };

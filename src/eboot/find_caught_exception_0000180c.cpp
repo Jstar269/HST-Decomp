@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000180c end=0x00001960 symbol=FUN_0000180c lang=c++ rodata=0x002b914c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/eh_runtime.h"
 
 /* For a rethrow: steps a copy of the unwind state to the enclosing active catch (action 13) and takes the thrown

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ae7e8 end=0x001ae974 symbol=FUN_001ae7e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of deleting_dtor_slots_00199a0c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of deleting_dtor_slots_00199a0c.cpp); exact match verified; names and types await human review. */
 /* Deleting destructor: four members each point to a Holder with a user destructor that deletes its virtual-dtor pointee; `delete self->mN` inlines it and gives the doubled null tests (outer `if`, delete's own test, and the holder's `if (obj != 0)` around `delete obj`). Names provisional. */
 extern "C" {
 extern char DAT_003092b4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a13a0 end=0x001a1798 symbol=FUN_001a13a0 lang=c++ data=0x002e1cec */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the grid of the character choice: the two shown characters in the two versus modes, otherwise every character that
    is unlocked, three to a row; then gives the grid of the menu the same size and copies the numbers. */
 #define IsUnlocked FUN_00065104

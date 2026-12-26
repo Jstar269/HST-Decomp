@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fd198 end=0x001fd4f8 symbol=FUN_001fd198 lang=c++ rodata=0x002d93bc */
 /* Clone of src/eboot/process_state_001eed9c.cpp (hstclone.py tag om2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Link {
   char pad[0x10];
   float f10, f14, f18, f1c;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118f84 end=0x00119040 symbol=FUN_00118f84 lang=c99 */
 /* Clone of src/sharing_main/all_limits_ok_00124158.c (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { char pad[8]; float v; } Inner;
 typedef struct { Inner *inner; } Holder;
 typedef struct {

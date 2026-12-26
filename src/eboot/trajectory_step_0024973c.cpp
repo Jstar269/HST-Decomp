@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024973c end=0x002499c0 symbol=FUN_0024973c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct V4 {
     float x, y, z, w;

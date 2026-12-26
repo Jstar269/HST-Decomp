@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009834c end=0x00098564 symbol=FUN_0009834c lang=c++ */
 /* Clone of src/eboot/replay_pose_record_00096214.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
 /* Records the pose of this player for the replay: frame, motion, turn and position, and the face, side and hand
    states packed into bit fields. */
 #pragma inline_depth(8)

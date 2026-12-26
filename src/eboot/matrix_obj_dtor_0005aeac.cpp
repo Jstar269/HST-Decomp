@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005aeac end=0x0005afac symbol=FUN_0005aeac lang=c++ */
 /* Clone of src/eboot/matrix_obj_dtor_0005ada4.cpp (hstclone.py tag c1222d): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct RecycleObject0005aeac {
     const void *vtable;

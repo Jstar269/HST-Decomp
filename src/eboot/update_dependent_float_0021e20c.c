@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e20c end=0x0021e25c symbol=FUN_0021e20c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Child {
   char pad[0x78];
   float value;

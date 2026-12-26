@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019487c end=0x0019494c symbol=FUN_0019487c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p1) corrected by hand: refined by hstperm.py random mutation (perm-p1/r00/f0460_0019487c_m01.c); readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p1) corrected by an AI agent: refined by hstperm.py random mutation (perm-p1/r00/f0460_0019487c_m01.c); readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct RecordTarget {

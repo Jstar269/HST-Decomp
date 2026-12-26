@@ -1,6 +1,6 @@
 # GCC 3.3.3 with an Allegrex patch
 
-`psp-gcc-3.3.3x`, the compiler of the SDK-only profiles `gcc333x-*`, `gcc333xl-O2`, `gcc333xb-O2`, `gcc333xa-O2` and
+`psp-gcc-3.3.3x`, the compiler of the profiles for the C library and SDK code `gcc333x-*`, `gcc333xl-O2`, `gcc333xb-O2`, `gcc333xa-O2` and
 `gcc333xn-O2` (owner decision 2026-12-25; which source may use them: [docs/GUIDE.md](../../docs/GUIDE.md), "Source conventions").
 
 **Why.** Part of the Sony SDK code in the game was built by a GCC 3.3 newer than the 1.7.1 kit: it clears a run of bits

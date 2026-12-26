@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fa9d4 end=0x000fab94 symbol=FUN_000fa9d4 lang=c99 */
 /* Clone of src/sharing_main/init_records_00100110.c (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: typed structs, rolled 16-iteration record init (opt_unroll_loops off, pointer walked by 0x40; same recipe as init_state_records_000fffc0.cpp), the f4e8 == 1 flag hoisted before the loop, float product kept in one local, unsigned char gate ok = (b != 0) ^ 1, index as nested ternary (flag != 0 ? (p == 0 ? 0 : p->f198) : 0); matching idiom: the two arms of the final compare repeat the same `if (ok)` store block, the object pointer is loaded before the ok test; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed structs, rolled 16-iteration record init (opt_unroll_loops off, pointer walked by 0x40; same recipe as init_state_records_000fffc0.cpp), the f4e8 == 1 flag hoisted before the loop, float product kept in one local, unsigned char gate ok = (b != 0) ^ 1, index as nested ternary (flag != 0 ? (p == 0 ? 0 : p->f198) : 0); matching idiom: the two arms of the final compare repeat the same `if (ok)` store block, the object pointer is loaded before the ok test; exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
 #include "hst/types.h"
 typedef struct { float x, y, z, w; } Vec4;

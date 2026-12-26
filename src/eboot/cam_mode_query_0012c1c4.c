@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012c1c4 end=0x0012c2dc symbol=FUN_0012c1c4 lang=c99 */
-/* Hand-written reconstruction: clone of the source of cam_mode_query_00137630.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of cam_mode_query_00137630.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int FUN_0012d76c(int);
 extern void FUN_00126d1c();
 extern char DAT_002da9f4[];

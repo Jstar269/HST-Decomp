@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023028c end=0x002310d0 symbol=FUN_0023028c lang=c++ data=0x002f3640 */
-/* Hand-written reconstruction from the disassembly (screen of option_rows_step_0022e020.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (screen of option_rows_step_0022e020.cpp); exact match verified; names and types await human review. */
 #include "hst/option_rows.h"
 
 struct Vec4 {

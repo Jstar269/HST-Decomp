@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065e64 end=0x00065f04 symbol=FUN_00065e64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 typedef struct {
   int f0;
   int f4;

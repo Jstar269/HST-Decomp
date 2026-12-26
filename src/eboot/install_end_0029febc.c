@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029febc end=0x0029ff1c symbol=FUN_0029febc lang=c99 helpers=FUN_0029e3cc@0x0029e3cc-0x0029e3f8 */
-/* Hand-written reconstruction from the disassembly (same source as the Sharing twin src/sharing_main/install_end_002af200.c, addresses substituted; same-file static log stub FUN_0029e3cc defined in front and placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same source as the Sharing twin src/sharing_main/install_end_002af200.c, addresses substituted; same-file static log stub FUN_0029e3cc defined in front and placed by helpers=); exact match verified; names and types await human review. */
 #include "hst/install_thread.h"
 
 extern int FUN_002b79a8(int thid);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00253da0 end=0x00253f38 symbol=FUN_00253da0 lang=c99 data=0x002fcc78 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: declared the loop index before the byte offset to match the retail saved-register allocation; readability pass; exact match verified; names and types await human review. Data: its string literals (6 strings, 0x002fcc78-0x002fcd87) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: declared the loop index before the byte offset to match the retail saved-register allocation; readability pass; exact match verified; names and types await human review. Data: its string literals (6 strings, 0x002fcc78-0x002fcd87) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 #define CHARACTER_COUNT 0xf     /* characters with a menu motion each in variants _00 and _01 */

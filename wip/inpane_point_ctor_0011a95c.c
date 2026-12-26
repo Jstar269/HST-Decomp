@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a95c end=0x0011aa84 symbol=FUN_0011a95c lang=c99 */
-/* Hand-written reconstruction from the Ghidra pseudocode; NEAR MISS (sn3): not exact, see the trailing comment; names and types await human review. */
+/* Reconstruction by an AI agent from the Ghidra pseudocode; NEAR MISS (sn3): not exact, see the trailing comment; names and types await human review. */
 extern char DAT_002d9c5c[];
 extern char DAT_002c12ec[];
 extern char *DAT_002da0ac;

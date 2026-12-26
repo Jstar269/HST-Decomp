@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cabe0 end=0x000cb5dc symbol=FUN_000cabe0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct V { virtual ~V(); };          /* objects owned through a virtual deleting destructor (slot 0) */
 struct Eff { char _00[0xd0]; int md0; };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008fcd8 end=0x0008ff48 symbol=FUN_0008fcd8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the local config object is a copy construction written out as explicit calls to the member copy constructors (0x4c644, 0x58694, 0x8fcc8, 0x8fbc8) with the vtable store first; FUN_000c24f0's declared parameter order is (Self*,Vec4*,Vec4*,float,float,float,int*,float), which orders the argument setup like retail. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));

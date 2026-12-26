@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00088880 end=0x000888dc symbol=FUN_00088880 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003386b8 is unsigned char, slots addressed through a typed struct, else branch re-reads slot 0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003386b8 is unsigned char, slots addressed through a typed struct, else branch re-reads slot 0; readability pass; exact match verified; names and types await human review. */
 #include "hst/net_slots.h"
 
 extern unsigned char DAT_003386b8;

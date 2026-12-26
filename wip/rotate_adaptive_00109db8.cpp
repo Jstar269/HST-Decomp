@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00109db8 end=0x0010a058 symbol=FUN_00109db8 lang=c++ */
-/* Hand-written near miss for SGI/MSL STL __rotate_adaptive: 168/168 words generated (exact size).
+/* Near miss written by an AI agent for SGI/MSL STL __rotate_adaptive: 168/168 words generated (exact size).
    All control flow, branches, comparisons, memcpy and fallback calls match retail 100%.
    Remaining diffs are stack frame size (96 vs retail 112) and s1/s2 register allocation. */
 

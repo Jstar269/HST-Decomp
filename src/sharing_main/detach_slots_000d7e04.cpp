@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d7e04 end=0x000d7f4c symbol=FUN_000d7e04 lang=c++ */
 /* Clone of src/eboot/detach_slots_000d4140.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  - `Slot *slots` is a POINTER member (offset 0x48), not an array.  Retail reloads it every pass
 //    (`lw v0,72(s0); sll v1,i,4; addu s1,v0,v1`) because the virtual call can modify it; as an array

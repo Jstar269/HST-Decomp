@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000db7f4 end=0x000db868 symbol=FUN_000db7f4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: the two odd-address globals typed as bytes; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: the two odd-address globals typed as bytes; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/rule_obj.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0013b868 end=0x0013bc20 symbol=FUN_0013b868 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: NOTE is a macro (an inline function hoists `move a0,s1` above the null test), the three list walks fetch their element through static inline accessors taking an unsigned index while the counter is a plain int (keeps retail's per-pass `sll`, no strength reduction), Ready() is the inline scan on the embedded Anim object at +0x1d0 (plain `last`), the player branch is `A && !Ready ... else if (f3d8 != 0 && !Ready && kind in {6,1,7,8}) ... else if (flag) ...`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: NOTE is a macro (an inline function hoists `move a0,s1` above the null test), the three list walks fetch their element through static inline accessors taking an unsigned index while the counter is a plain int (keeps retail's per-pass `sll`, no strength reduction), Ready() is the inline scan on the embedded Anim object at +0x1d0 (plain `last`), the player branch is `A && !Ready ... else if (f3d8 != 0 && !Ready && kind in {6,1,7,8}) ... else if (flag) ...`; names and types await human review. */
 struct Obj8 {
     char pad[8];
     float f8;

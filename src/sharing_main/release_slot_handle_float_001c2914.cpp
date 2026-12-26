@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c2914 end=0x001c2988 symbol=FUN_001c2914 lang=c++ */
 /* Clone of src/eboot/release_slot_handle_float_001b48b8.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the float parameter passed through (mov.s $f12,$f13 in the call delay slot; Ghidra misread the register parameters), the slot test as an inline early-return HasSlot() and the reload of idx forced through an identical-layout struct view, as in release_slot_handle_001b4848.c; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the float parameter passed through (mov.s $f12,$f13 in the call delay slot; Ghidra misread the register parameters), the slot test as an inline early-return HasSlot() and the reload of idx forced through an identical-layout struct view, as in release_slot_handle_001b4848.c; exact match verified; names and types await human review. */
 extern "C" void FUN_00063810(int, int, float);
 
 struct Obj {

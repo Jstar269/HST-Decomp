@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001180b0 end=0x00118144 symbol=FUN_001180b0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: readability pass; the packed byte at +0x30 is a signed bitfield struct (1-bit flag, 3-bit selector at bits 3..5), +0x60/+0x61 are unsigned char, branches reordered (mode != 0 first), table pointer typed with the items array; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: readability pass; the packed byte at +0x30 is a signed bitfield struct (1-bit flag, 3-bit selector at bits 3..5), +0x60/+0x61 are unsigned char, branches reordered (mode != 0 first), table pointer typed with the items array; exact match verified; names and types await human review. */
 struct Obj_001180b0 {
     char pad0[0x30];
     signed char flag : 1;

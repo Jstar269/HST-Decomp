@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291868 end=0x002918f0 symbol=FUN_00291868 lang=c99 data=0x002ff9bc */
-/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by hand: replaced raw offsets with a struct and recovered the dropped argument of FUN_002b79a8; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ff9bc-0x002ff9db) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by an AI agent: replaced raw offsets with a struct and recovered the dropped argument of FUN_002b79a8; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ff9bc-0x002ff9db) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/thread_task.h"
 
 extern char DAT_002ff9dc[];

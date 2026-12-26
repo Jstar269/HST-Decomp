@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b2dd4 end=0x001b2fe8 symbol=FUN_001b2dd4 lang=c++ */
-/* Hand-written reconstruction: port of find_filled_row_001a5808.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of find_filled_row_001a5808.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Row {
     int *elems;

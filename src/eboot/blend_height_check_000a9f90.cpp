@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a9f90 end=0x000aa358 symbol=FUN_000a9f90 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6), after blend_range_check_000a8880.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6), after blend_range_check_000a8880.cpp; exact match verified; names and types await human review. */
 /* Same blend-factor arithmetic as src/sharing_main/blend_factor_000aacac.cpp but expanded flat (an inline copy of it gave the wrong FP callee-saved numbering). Locals declared in the order v, y, x ... w2, w1 (earlier-declared float = higher callee-saved register), the comparison stored in a bool before the branch, max/min const-reference helpers as in check_motion_limits_000ac53c.cpp. */
 struct Limits {
     char pad00[0x2c];

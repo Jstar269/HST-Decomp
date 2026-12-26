@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001f4a0 end=0x0001f65c symbol=FUN_0001f4a0 lang=c++ */
-/* Hand-written reconstruction from src/eboot/node_dispatch_0001f558.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/node_dispatch_0001f558.cpp and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Hands a message to the task and then to its children; a child may remove itself while it is handled. */
 struct Obj_0001f4a0;
 struct ListNode_0001f4a0 {

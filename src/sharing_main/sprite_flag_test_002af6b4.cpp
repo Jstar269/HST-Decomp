@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002af6b4 end=0x002af710 symbol=FUN_002af6b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Tests bits 0-1 of the first sprite's flags through the sprite.h GetSprite() accessor (its line-1019 assertion is kept in this debug build; the index 0 folds the `>= 0` half), the same accessor as src/sharing_main/menu_state_update_0017d1d4.cpp with this file's stub FUN_002ad710. */
 extern "C" void FUN_002ad710(...);
 extern const char DAT_002d0090[];   /* "assertion \"%s\" failed: file \"%s\", line %d\n" */

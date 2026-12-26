@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d7a14 end=0x001d7ed8 symbol=FUN_001d7a14 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f5778 end=0x000f57a4 symbol=FUN_000f5778 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag probe2) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag probe2) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct FlaggedObj {

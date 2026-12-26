@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f10ec end=0x000f13a8 symbol=FUN_000f10ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The three items of the pane ease to their places: shown with alpha 1, hidden with alpha 0. */
 enum { ITEM_COUNT = 3 };
 

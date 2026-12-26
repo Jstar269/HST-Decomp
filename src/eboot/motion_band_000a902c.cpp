@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a902c end=0x000a938c symbol=FUN_000a902c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/motion_band_000a902c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/motion_band_000a902c.cpp); exact match verified; names and types await human review. */
 /* Stroke check: the ball is in reach sideways but outside the depth-blended band, and in the height band of the stroke. */
 struct Vec4;
 extern "C" {

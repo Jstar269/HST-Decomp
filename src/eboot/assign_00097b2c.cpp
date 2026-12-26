@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00097b2c end=0x00097d64 symbol=FUN_00097b2c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Implicit (memberwise) copy assignment of a 0x9c-byte record: the class is non-POD (user-declared
    constructor), so MWCC copies member by member and copies each array as an aligned block (count-down
    loops, two elements per iteration when the count is even). The three shorts at +0x8a are a small struct

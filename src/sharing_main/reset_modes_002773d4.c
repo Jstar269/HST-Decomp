@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002773d4 end=0x002774e4 symbol=FUN_002773d4 lang=c99 */
 /* Clone of src/eboot/reset_modes_002664cc.c (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_000587ac(void *p, int a1, int a2, float f);
 extern void FUN_00059ac0(void *p, int a1, int a2);
 extern void FUN_00059c1c(void *p, int a1, float f);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00239cb8 end=0x00239ea4 symbol=FUN_00239cb8 lang=c++ */
 /* Clone of src/eboot/replay_block_ctor_0022a744.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* Constructor of the 0x1250-byte replay block that ctor_state_block_0022a4b8.cpp embeds: builds the 48 entries,
    clears the block and gives every entry its empty value. The block type has no owning header yet. */
 struct Vec4 {

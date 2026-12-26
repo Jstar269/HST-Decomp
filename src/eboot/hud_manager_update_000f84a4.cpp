@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f84a4 end=0x000f9290 symbol=FUN_000f84a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the match display: slides the gauges out of the way during a rally, shows, hides and feeds the panes for the state of the match, and updates each of them. */
 #pragma inline_depth(8)
 #pragma opt_unroll_loops off

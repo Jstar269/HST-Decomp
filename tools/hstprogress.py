@@ -33,8 +33,11 @@ TIERS (each a share of `scope_bytes`):
 
 CLEAN FIGURE (owner decision 2026-11-23). Beside the T1 code figure (the byte-match figure, which never drops): the code
 bytes of the same functions counted only when a CLEAN source covers them (tools/hstclean.py: no fixed-offset pointer
-cast, no `MATCH-PENDING matching idiom:` or pre-2026-11-23 `matching idiom:` in the note comments). Same denominator as
-the byte-match figure, so clean <= byte-match; the gap is the retyping lane's queue.
+cast, no `MATCH-PENDING matching idiom:` or pre-2026-11-23 `matching idiom:` in the note comments, no assembly). Same
+denominator as the byte-match figure, so clean <= byte-match; the gap is the retyping lane's queue.
+
+ASSEMBLY (owner decision 2026-12-25). The five functions that tools/hstgate.py allows as assembly (ORIGINAL_ASSEMBLY) count
+as matched, never as C or C++ and never as clean: README.md and docs/PROGRESS.md give their number and bytes.
 
 GENERATED FIGURE BLOCKS. The published figures in README.md (the progress table and the line above it),
 docs/COMPLETION.md (the measured date and the T1-T4 figures), docs/GUIDE.md (the source-kind breakdown, from the
@@ -63,6 +66,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstattempts as A
 import hstclean
+import hstgate
 import hstmatch as M
 import hstorigin
 import hstpublish
@@ -78,6 +82,9 @@ COLUMNS = ["date", "source", "matched_functions", "total_functions", "matched_co
            "scope_bytes", "t1_public_bytes", "t1_public_percent", "t2_bytes", "t3_bytes", "t4_bytes", "strict_percent",
            "clean_code_bytes", "clean_percent"]
 AWAITING = re.compile(r"await human review", re.I)
+
+
+ASSEMBLY_STARTS = {entry[0] for entry in hstgate.ORIGINAL_ASSEMBLY.values()}
 
 
 def share(part: int, whole: int, digits: int = 3) -> float:
@@ -207,11 +214,13 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
                    for p in hstproof.accepted_proofs(root=root)
                    if p["module"] in modules and p["source"] in classes and not keep(classes[p["source"]])}
     clean = {k: v for k, v in src.items() if hstclean.is_clean(root / v["path"])}
+    assembly = {k for k, v in src.items() if k[1] in ASSEMBLY_STARTS and (root / v["path"]).is_file()
+                and hstclean.is_assembly((root / v["path"]).read_text(encoding="utf-8", errors="replace"))}
     blocked = A.load_blocked(root / "data" / "blocked_functions.json")
     per_module = {}
     total = {"functions": 0, "matched_functions": 0, "code_bytes": 0, "matched_code_bytes": 0,
              "blocked_functions": 0, "blocked_code_bytes": 0, "publishable_functions": 0, "publishable_code_bytes": 0,
-             "clean_functions": 0, "clean_code_bytes": 0}
+             "clean_functions": 0, "clean_code_bytes": 0, "assembly_functions": 0, "assembly_code_bytes": 0}
     for m in led["modules"]:
         if m["name"] not in modules:
             continue
@@ -224,7 +233,8 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
         sgx = hstorigin.SGX_BLOCKS.get(m["name"])
         row = {"functions": 0, "matched_functions": 0, "code_bytes": 0, "matched_code_bytes": 0,
                "blocked_functions": 0, "blocked_code_bytes": 0, "blocked_matched": 0,
-               "publishable_functions": 0, "publishable_code_bytes": 0, "clean_functions": 0, "clean_code_bytes": 0}
+               "publishable_functions": 0, "publishable_code_bytes": 0, "clean_functions": 0, "clean_code_bytes": 0,
+               "assembly_functions": 0, "assembly_code_bytes": 0}
         for f in m["functions"]:
             size = f["end"] - f["start"]
             hit = f["start"] in exact_starts or A.covered_by_span(starts, maxend, f["start"], f["end"])
@@ -239,6 +249,9 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
                 if f["start"] in clean_starts or A.covered_by_span(*clean_spans, f["start"], f["end"]):
                     row["clean_functions"] += 1
                     row["clean_code_bytes"] += size
+                if (m["name"], f["start"]) in assembly:
+                    row["assembly_functions"] += 1
+                    row["assembly_code_bytes"] += size
             if (m["name"], f["start"]) in blocked:
                 if hit:
                     row["blocked_matched"] += 1     # a blocked entry that has a source: the list is stale
@@ -533,14 +546,17 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
     # The publishable-scope share leaves Sony SDK code out of the total, so it is not comparable with other projects'
     # figures: docs/PROGRESS.md shows it, labelled so, and the glance does not.
     built = ladder.get("t2_built")
+    assembly, assembly_bytes = t.get("assembly_functions", 0), t.get("assembly_code_bytes", 0)
+    counted = ("whose C or C++ source compiles, function by function, to the game's exact bytes. |" if not assembly else
+               "whose source compiles, function by function, to the game's exact bytes. The source is C or C++, except in "
+               f"{assembly} functions ({assembly_bytes:,} bytes) that are assembly because the original is. |")
     (code_name, code_share), (functions_name, functions_share) = headline(t)
     glance = "\n".join([
         "| | Progress | What it counts |",
         "|---|---|---|",
         f"| **{code_name}** (T1) | **{code_share}** | "
         f"{t['matched_code_bytes']:,} of the {t['code_bytes']:,} code bytes of the game's two program files "
-        "(`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose C or C++ source "
-        "compiles, function by function, to the game's exact bytes. |",
+        "(`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions " + counted,
         f"| **{functions_name}** (T1) | **{functions_share}** | "
         f"{t['matched_functions']:,} of the {t['functions']:,} functions of the same two files. |",
         f"| **Built from source** (T2) | **{shown(ladder['t2_percent'], ladder['t2_bytes'] >= ladder['scope_bytes'])}%** | "
@@ -557,13 +573,14 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         "private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger"
         + (f"; built from source by the whole-module build of {built}." if built and built != date else ".")])
     k, c = kinds["kinds"], kinds["classes"]
+    by_people = f", {k['hand']:,} by a person" if k.get("hand") else ""
     unknown = f", and {k['unknown']:,} have no known note kind" if k.get("unknown") else ""
     breakdown = wrap(
         f"Of the {kinds['sources']:,} sources (measured {date}), {k.get('clone', 0):,} are address-substituted "
         f"**clones** of another matched source (retail contains the same code many times), {k.get('generated', 0):,} "
-        f"are mechanical translations of Ghidra pseudocode, {k.get('corrected', 0):,} are such translations corrected "
-        f"by hand, {k.get('hand', 0):,} are hand-written, {k.get('template', 0):,} are instances of container "
-        f"templates, and {k.get('library', 0):,} are newlib library functions translated from newlib sources "
+        f"are mechanical translations of Ghidra pseudocode, {k.get('corrected', 0):,} are such translations "
+        f"corrected afterwards, {k.get('agent', 0):,} were written by AI agents from the disassembly{by_people}, "
+        f"{k.get('template', 0):,} are instances of container templates, and {k.get('library', 0):,} are newlib library functions translated from newlib sources "
         f"({kinds['newlib_clones']:,} more are clones of them, counted among the clones){unknown}.")
     others = {cls: n for cls, n in sorted(c.items()) if cls not in ("game", "newlib")}
     rest = ("all others are game code compiled with Metrowerks `mwccpsp`" if not others else
@@ -590,7 +607,11 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         f"| Code matched, both game modules | {t['matched_code_bytes']:,} B ({t['matched_functions']:,} functions) | "
         f"{t['code_bytes']:,} B ({t['functions']:,} functions) | {t['percent_code_bytes']:.3f}% |",
         *module_rows,
-        f"| Clean code matched, both game modules (no fixed-offset casts, no MATCH-PENDING) | "
+        *([f"| Code matched as C or C++, both game modules (without the {assembly} functions that are assembly because the "
+           f"original is) | {t['matched_code_bytes'] - assembly_bytes:,} B ({t['matched_functions'] - assembly:,} "
+           f"functions) | {t['code_bytes']:,} B ({t['functions']:,} functions) | "
+           f"{share(t['matched_code_bytes'] - assembly_bytes, t['code_bytes']):.3f}% |"] if assembly else []),
+        f"| Clean code matched, both game modules (no fixed-offset casts, no MATCH-PENDING{', no assembly' if assembly else ''}) | "
         f"{t['clean_code_bytes']:,} B ({t['clean_functions']:,} functions) | {t['code_bytes']:,} B "
         f"({t['functions']:,} functions) | {t['percent_clean']:.3f}% |",
         f"| Code matched, publishable scope (known Sony SDK and SGX code left out of the total; not comparable with "

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d164 end=0x0021d340 symbol=FUN_0021d164 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/parts_pane.h"
 
 /* 8-byte entry of the table at DAT_0034b5d4; the low nibble (signed) picks the variant. */

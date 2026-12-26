@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f9954 end=0x000fa390 symbol=FUN_000f9954 lang=c++ data=0x0037ef04 */
-/* Hand-written reconstruction: port of score_flip_update_000f4260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference `digit` in SetGames (it only sets the order of two loads). */
+/* Reconstruction by an AI agent: port of score_flip_update_000f4260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference `digit` in SetGames (it only sets the order of two loads). */
 /* One frame of the score board: slides the board in, turns the digits that changed over like the leaves of a flip clock and lights the lamp next to them. */
 #pragma inline_depth(8)
 extern "C" float fabsf(float);

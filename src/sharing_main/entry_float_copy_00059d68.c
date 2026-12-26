@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00059d68 end=0x00059de4 symbol=FUN_00059d68 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed copied fields as float, scoped loop locals, and formed the direct-path offset before adding the object base; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed copied fields as float, scoped loop locals, and formed the direct-path offset before adding the object base; exact match verified; names and types await human review. */
 
 void FUN_00059d68(int param_1,int param_2)
 {

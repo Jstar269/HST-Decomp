@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002468b4 end=0x0024696c symbol=FUN_002468b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (range initialisation of a vector of 2-byte elements, called by src/sharing_main/vec_pair_copy_ctor_00245c7c.cpp; the same body as src/eboot/vec_init_range_000d5304.cpp with the reserve tag: `int n = bytes / 2` for the test and the reserve argument, `(long)bytes / (long)sizeof` for the size update keeps the byte difference in s0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (range initialisation of a vector of 2-byte elements, called by src/sharing_main/vec_pair_copy_ctor_00245c7c.cpp; the same body as src/eboot/vec_init_range_000d5304.cpp with the reserve tag: `int n = bytes / 2` for the test and the reserve argument, `(long)bytes / (long)sizeof` for the size update keeps the byte difference in s0); exact match verified; names and types await human review. */
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned n);
 struct Tag_002468b4 {};
 typedef short Elem_002468b4;

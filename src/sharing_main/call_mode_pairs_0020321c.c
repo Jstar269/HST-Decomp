@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020321c end=0x0020330c symbol=FUN_0020321c lang=c99 rodata=0x002d9524 */
 /* Clone of src/eboot/call_mode_pairs_001f4c54.c (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct { unsigned char pad[0xa8]; char *obj; } Global;
 typedef struct { unsigned char pad[0x524]; unsigned int mode; } Self;
 

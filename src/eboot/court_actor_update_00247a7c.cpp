@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00247a7c end=0x002491e4 symbol=FUN_00247a7c lang=c++ rodata=0x002ca56c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
 /* One frame of a court onlooker (fisherman, ninja, snowman ...): waits, reacts when the ball hits it, is knocked away
    or plays its own act, and disappears at the end. */
 

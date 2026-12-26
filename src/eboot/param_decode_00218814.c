@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00218814 end=0x00218a24 symbol=FUN_00218814 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Ids 0..299 are group*ID_PAGE_SIZE+index; later bands start a new group. */

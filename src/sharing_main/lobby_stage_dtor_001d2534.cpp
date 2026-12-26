@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d2534 end=0x001d2ac8 symbol=FUN_001d2534 lang=c++ */
-/* Hand-written reconstruction: port of lobby_stage_dtor_001c4170.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_stage_dtor_001c4170.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Destructor of the lobby stage. When a match starts from here it first keeps copies of the models of the player, of
    the opponent and of the partner for the match, then deletes the objects of the stage, last one first. */
 #pragma inline_depth(8)

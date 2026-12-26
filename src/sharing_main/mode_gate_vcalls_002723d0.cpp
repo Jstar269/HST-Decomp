@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002723d0 end=0x00272498 symbol=FUN_002723d0 lang=c++ */
 /* Clone of src/eboot/mode_gate_vcalls_002615a8.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class G {
 public:
     virtual void g0();

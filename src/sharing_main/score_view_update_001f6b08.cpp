@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f6b08 end=0x001f6e3c symbol=FUN_001f6b08 lang=c++ */
-/* Hand-written reconstruction: port of score_view_update_001e88c0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of score_view_update_001e88c0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/score_view_update_001e88c0.cpp. */
 #include "hst/rule_obj.h"
 
 /* Score display copied from the match rule object (DAT_003e1e84). */

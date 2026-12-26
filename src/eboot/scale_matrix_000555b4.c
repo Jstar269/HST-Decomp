@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000555b4 end=0x000556b0 symbol=FUN_000555b4 lang=c99 */
 /* Clone of src/sharing_main/scale_matrix_00056160.c (hstclone.py tag ag56e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

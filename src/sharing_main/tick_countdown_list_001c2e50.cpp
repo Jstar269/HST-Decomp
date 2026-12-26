@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c2e50 end=0x001c2f68 symbol=FUN_001c2e50 lang=c++ */
 /* Clone of src/eboot/tick_countdown_list_001b523c.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Entry { int key; int count; int *out; int *dep; };
 struct Node { Node *prev; Node *next; Entry value; };
 struct It {

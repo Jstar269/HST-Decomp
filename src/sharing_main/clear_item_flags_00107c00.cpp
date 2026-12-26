@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00107c00 end=0x00107c9c symbol=FUN_00107c00 lang=c++ */
 /* Clone of src/eboot/clear_item_flags_00102194.cpp (hstclone.py tag u2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class Sub {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

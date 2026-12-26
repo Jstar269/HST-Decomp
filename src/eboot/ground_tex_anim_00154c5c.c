@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00154c5c end=0x00154cc0 symbol=FUN_00154c5c lang=c99 data=0x002dc9d0 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed FUN_00020f5c float->long long, FUN_0012d868 float parameter; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc9d0-0x002dc9e8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed FUN_00020f5c float->long long, FUN_0012d868 float parameter; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc9d0-0x002dc9e8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct GroundTexAnimCmd {

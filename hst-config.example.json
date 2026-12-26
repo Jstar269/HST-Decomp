@@ -7,7 +7,7 @@
   "_pspdev_bin": "wsl. Directory inside WSL with the PSPDEV binutils psp-ld, psp-objcopy and psp-objdump. hstmatch links and extracts with them; hstdiff disassembles with them.",
   "pspdev_bin": "/mnt/c/hst/toolchain/pspdev/bin",
 
-  "_mwcc_native": "wsl. Directory inside WSL, on the native Linux filesystem (not /mnt/c), holding the wibo binary and builds/<build>/mwccpsp.exe (mwccpsp 3.0.1 build 219 is builds/219/mwccpsp.exe).",
+  "_mwcc_native": "wsl. Directory inside WSL, on the native Linux filesystem (not /mnt/c), holding the wibo binary and builds/<build>/mwccpsp.exe (mwccpsp 3.0.1 build 219 is builds/219/mwccpsp.exe; the C++ runtime also needs builds/205/mwccpsp.exe).",
   "mwcc_native": "$HOME/hst-mwcc",
 
   "_gcc_home": "wsl. Directory inside WSL with the decomp.me Sony psp-gcc kits: psp-gcc-1.3.1/ and psp-gcc-1.7.1/ (needed by sources whose header says cc=gcc131-* or cc=gcc171-*; the kits are 32-bit Linux programs and need libc6-i386).",

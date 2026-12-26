@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f1b6c end=0x000f1c7c symbol=FUN_000f1b6c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: float tests written with the parameter on the left (`p > 2.0f`, `p >= x`), which MWCC compiles to c.ngt.s/c.nge.s + bc1t where Ghidra's `2.0f < p` / `x <= p` gave c.lt.s/c.le.s + bc1f; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: float tests written with the parameter on the left (`p > 2.0f`, `p >= x`), which MWCC compiles to c.ngt.s/c.nge.s + bc1t where Ghidra's `2.0f < p` / `x <= p` gave c.lt.s/c.le.s + bc1f; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

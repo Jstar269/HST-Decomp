@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fbf24 end=0x001fbfa8 symbol=FUN_001fbf24 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed the callback argument order across the integer and floating register banks and corrected the byte and short accesses; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed the callback argument order across the integer and floating register banks and corrected the byte and short accesses; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Descriptor record: only the halfword of flag bits is read. */

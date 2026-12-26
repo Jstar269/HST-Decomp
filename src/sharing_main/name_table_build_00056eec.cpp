@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056eec end=0x000570d8 symbol=FUN_00056eec lang=c++ */
 /* Clone of src/eboot/name_table_build_000562d8.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

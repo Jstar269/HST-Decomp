@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bc3b4 end=0x002bc4e4 symbol=FUN_002bc3b4 lang=c99 */
 /* Clone of src/eboot/allocate_object_002acbf8.c (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: assigned the allocation result in the null-check expression and shared its return path; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: assigned the allocation result in the null-check expression and shared its return path; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002cc260;

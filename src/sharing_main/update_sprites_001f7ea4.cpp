@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f7ea4 end=0x001f7f5c symbol=FUN_001f7ea4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sets the panel's 8 sprites to (m54, m58), 14 less in sprite 2's f64 when DAT_003e1e84->doubles is clear, then
    refreshes the panel: the loop of set_m54_update_sprites_001f8bd4.cpp (same file) without the setter. Names provisional. */
 struct Sprite {

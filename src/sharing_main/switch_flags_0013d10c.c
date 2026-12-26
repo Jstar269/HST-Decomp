@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013d10c end=0x0013d2b0 symbol=FUN_0013d10c lang=c99 rodata=0x002d19c4 */
-/* Hand-written reconstruction (port of src/eboot/switch_flags_00131b54.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/switch_flags_00131b54.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 typedef struct Cfg { char pad[0x1364]; unsigned unk1364; } Cfg;
 struct Inner { char pad[0x67]; unsigned char unk67; };
 typedef struct Slot { char pad[0x154]; struct Inner *unk154; } Slot;

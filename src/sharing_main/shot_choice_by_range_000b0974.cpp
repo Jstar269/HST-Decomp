@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b0974 end=0x000b0d78 symbol=FUN_000b0974 lang=c++ */
-/* Hand-written reconstruction: port of shot_choice_by_range_000adc94.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_choice_by_range_000adc94.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_0037a6cc[];
 extern const char DAT_0037a8b8[];
 extern const char DAT_0037a704[];

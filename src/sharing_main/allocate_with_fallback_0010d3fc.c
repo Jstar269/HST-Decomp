@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010d3fc end=0x0010d488 symbol=FUN_0010d3fc lang=c99 */
 /* Clone of src/eboot/allocate_with_fallback_0010763c.c (hstclone.py tag km3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: initialize the allocation before the positive-size retry loop. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: initialize the allocation before the positive-size retry loop. */
 
 extern int DAT_0037fb8c;
 extern unsigned char DAT_003b3308;

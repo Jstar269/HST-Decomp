@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca7f4 end=0x001ca890 symbol=FUN_001ca7f4 lang=c++ */
 /* Clone of src/eboot/pct_001bca0c.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inlined float clamp helper with the upper bound test spelled !(v > hi) so MWCC emits c.ngt.s/bc1tl; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inlined float clamp helper with the upper bound test spelled !(v > hi) so MWCC emits c.ngt.s/bc1tl; exact match verified; names and types await human review. */
 extern float DAT_00391988;
 extern float DAT_0039198c;
 

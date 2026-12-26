@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00272498 end=0x002726ac symbol=FUN_00272498 lang=c++ */
-/* Hand-written reconstruction: port of title_panels_setup_00261670.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_panels_setup_00261670.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 enum { PANELS = 3 };
 

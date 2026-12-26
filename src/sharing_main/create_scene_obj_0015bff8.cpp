@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015bff8 end=0x0015c0f0 symbol=FUN_0015bff8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (same code as the EBOOT sibling src/eboot/create_scene_obj_0014ffc0.cpp with this module's addresses substituted); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same code as the EBOOT sibling src/eboot/create_scene_obj_0014ffc0.cpp with this module's addresses substituted); exact match verified; names and types await human review. */
 extern "C" {
 extern unsigned char DAT_003e9630;
 extern unsigned char DAT_003e9734;

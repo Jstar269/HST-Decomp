@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000038c4 end=0x00003900 symbol=FUN_000038c4 lang=c++ */
-/* Hand-written reconstruction: port of set_long_flag_000038c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of set_long_flag_000038c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Library string: note whether the text is in a block of its own. */
 struct CharAllocator {
     typedef unsigned size_type;

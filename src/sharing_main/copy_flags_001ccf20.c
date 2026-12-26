@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ccf20 end=0x001cd380 symbol=FUN_001ccf20 lang=c99 */
 /* Clone of src/eboot/copy_flags_001bf1cc.c (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char Byte;
 typedef struct Entry {
     Byte flag;

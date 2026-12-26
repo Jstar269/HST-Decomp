@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002273b8 end=0x00227bb4 symbol=FUN_002273b8 lang=c++ */
-/* Clone of src/eboot/chara_skill_icons_002182a0.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/eboot/chara_skill_icons_002182a0.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { ICONS = 4, NO_ICON = 255 };
 
 /* One ability of a character: 1 is good, -1 is bad, 0 is ordinary. */

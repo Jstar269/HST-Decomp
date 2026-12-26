@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ee148 end=0x000ee39c symbol=FUN_000ee148 lang=c++ */
 /* Clone of src/eboot/vector8_grow_append_000e9074.cpp (hstclone.py tag c22rt2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen candidate, ds1 wip) corrected by hand: the copy-back loop is `q = dst; while (first < end) { --q; --end; if (q) per-field copy; --saved; ++count; }` and `end = first + p->count`; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen candidate, ds1 wip) corrected by an AI agent: the copy-back loop is `q = dst; while (first < end) { --q; --end; if (q) per-field copy; --saved; ++count; }` and `end = first + p->count`; exact match verified; names and types await human review. */
 // PRAGMAS: `opt_common_subs off` (+ `opt_propagation off` for 0x14f70c) are required by the bytes --
 // with the defaults MWCC copies the 2nd argument at its first use and the whole prefix is 100+ words off.
 // Recipe: work area (cand2, cand, need, pad[4], t, base, saved); the grow helper's third argument is a

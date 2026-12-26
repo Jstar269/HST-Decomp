@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ebdfc end=0x000ec0ec symbol=FUN_000ebdfc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Constructor of the owner of the fading quads (see sprite_quad_emit_000ecbf0.cpp): 16 entries, each with its own
    vertex batch filled with one 128-grey quad. */
 #pragma inline_depth(8)

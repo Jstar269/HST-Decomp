@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00097520 end=0x00097b2c symbol=FUN_00097520 lang=c++ data=0x002d43dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Dresses a player after a character record: copies the record, looks up the parameters of the character, loads the parts
    that changed (in the order of the part table), puts the pose back and asks for a new portrait. */
 #include "hst/char_model.h"

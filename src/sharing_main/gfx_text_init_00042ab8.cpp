@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00042ab8 end=0x00042c40 symbol=FUN_00042ab8 lang=c++ */
-/* Hand-written reconstruction: port of gfx_text_init_00042a90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gfx_text_init_00042a90.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Size {
     int w;
     int h;

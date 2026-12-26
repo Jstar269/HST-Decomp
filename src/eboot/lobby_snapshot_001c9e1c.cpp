@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c9e1c end=0x001ca1bc symbol=FUN_001c9e1c lang=c++ */
 /* Clone of src/sharing_main/lobby_snapshot_001d8310.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Lobby script manager: stores the state of every lobby object, the camera and the selection in the saved game. */
 struct Vec4 {
     float x, y, z, w;

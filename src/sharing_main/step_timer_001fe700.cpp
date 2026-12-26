@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fe700 end=0x001fe964 symbol=FUN_001fe700 lang=c++ */
-/* Hand-written reconstruction: port of step_timer_001f02fc.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of step_timer_001f02fc.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/result_page.h"
 #include "hst/prize_screen.h"

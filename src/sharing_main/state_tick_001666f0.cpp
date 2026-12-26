@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001666f0 end=0x00166888 symbol=FUN_001666f0 lang=c++ */
 /* Clone of src/eboot/state_tick_0015a118.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: rewritten with early returns, the 'f14 == 8 || (unsigned)(f14 - 3) <= 2' guard as one ||, the two arms swapped (f1c != 0 && bits == 0 first) and the 2-bit field read as a signed bitfield; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: rewritten with early returns, the 'f14 == 8 || (unsigned)(f14 - 3) <= 2' guard as one ||, the two arms swapped (f1c != 0 && bits == 0 first) and the 2-bit field read as a signed bitfield; exact match verified; names and types await human review. */
 struct Child {
   virtual void m0();
   virtual void m1();

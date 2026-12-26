@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ccd0 end=0x0012cde8 symbol=FUN_0012ccd0 lang=c++ */
 /* Clone of src/sharing_main/deleting_dtor_ptr_array_0013813c.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: two vtable stores (main object, sub-object at +0x1320), delete of ten owned pointers whose class has a
    4-byte non-polymorphic base (vptr at +4), release of a global and of the +0x1398 member, then the sub-object and base
    destructors (flag 0) and operator delete for flag > 0. The ten deletes go through an inline for_each with an empty

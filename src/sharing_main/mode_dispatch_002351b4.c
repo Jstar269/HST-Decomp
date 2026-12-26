@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002351b4 end=0x002352b4 symbol=FUN_002351b4 lang=c99 */
 /* Clone of src/eboot/mode_dispatch_00225c40.c (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { char pad[0x60]; float f60; float f64; } Link;
 typedef struct { char pad[0x68]; Link *links[2]; char pad70[0xb4 - 0x70]; float fb4; float fb8; } Inner;

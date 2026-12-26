@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025dc80 end=0x0025df78 symbol=FUN_0025dc80 lang=c99 rodata=0x002dab90 */
-/* Hand-written reconstruction: port of score_scale_0024da48.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of score_scale_0024da48.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern char DAT_003a481c[], DAT_003a4828[], DAT_003a4830[], DAT_003a483c[], DAT_003a4844[], DAT_003a4850[];
 extern char DAT_003a4858[], DAT_003a4864[], DAT_003a4870[], DAT_003a487c[], DAT_003a4884[], DAT_003a488c[];
 extern char DAT_003a4894[], DAT_003a489c[], DAT_003a48a4[], DAT_003a48b0[], DAT_003a48bc[], DAT_003a48c4[];

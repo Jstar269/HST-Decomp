@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aa6e0 end=0x000aa8d4 symbol=FUN_000aa6e0 lang=c++ */
 /* Clone of src/eboot/nearest_flagged_entry_000a7cec.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 typedef PrizeVec4 Vec4;
 struct Entry {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d018 end=0x0017d1f0 symbol=FUN_0017d018 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed structs, loop index/idx declaration order, unk54-flag block as store-then-test (unk54 = 1; if (unk54 != 0) { unk50 = 1; unk54 = 0; }) in an if (unk50 != 1) / else, vector clear as shrink(n, Alloc()) through a Vec cast; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed structs, loop index/idx declaration order, unk54-flag block as store-then-test (unk54 = 1; if (unk54 != 0) { unk50 = 1; unk54 = 0; }) in an if (unk50 != 1) / else, vector clear as shrink(n, Alloc()) through a Vec cast; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_mgr.h"
 
 struct Alloc {};

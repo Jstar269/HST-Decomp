@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00195b08 end=0x00195b90 symbol=FUN_00195b08 lang=c99 data=0x002e15b0 */
 /* LoadPartsSetTable: data/common/parts/Parts_P_Set.txt; see docs/DATA-TABLES.md Data: its string literals (2 strings, 0x002e15b0-0x002e15d6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_0034174c;
 extern int DAT_003070bc;
 extern void *FUN_00000bcc(int size);

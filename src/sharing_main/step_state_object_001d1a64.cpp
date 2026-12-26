@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d1a64 end=0x001d1c4c symbol=FUN_001d1a64 lang=c++ */
 /* Clone of src/eboot/step_state_object_001c36d8.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* When the counter at +8 is zero it calls 0x6391c, 0x1b3ea4 and 0x1b4848; once the counter reaches the limit at +0xfc it creates the 0x48-byte
    global object DAT_003f3b4c (constructed through 0x2914c0) if missing and, when the byte poll 0x2911c0 returns zero, calls 0x2911cc, deletes
    the object (virtual deleting dtor), calls 0x6391c and 0x1cd88c. Matching idiom: `(f() != 0) ^ 1` for the negated byte-returning poll.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d17a8 end=0x000d1838 symbol=FUN_000d17a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed both 16-word buffers as float pointers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed both 16-word buffers as float pointers; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_000d17a8(u32 param_1,float *param_2,float *param_3)

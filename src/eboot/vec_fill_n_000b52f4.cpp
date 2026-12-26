@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b52f4 end=0x000b539c symbol=FUN_000b52f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Split buffer of 80-byte elements: append n copies of x after the current contents (placement new 0x2f60 +
    copy constructor 0xb43e8); same shape as src/eboot/vec_fill_n_00148cb4.cpp. Names provisional. */
 struct False_000b52f4 {};

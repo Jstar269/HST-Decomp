@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025de54 end=0x0025e500 symbol=__ct__17WirelessStartMenuFv lang=c++ data=0x002fdabc */
-/* Hand-written reconstruction from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/wireless_start_menu.h"
 

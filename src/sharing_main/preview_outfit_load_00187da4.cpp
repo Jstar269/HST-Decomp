@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00187da4 end=0x00188354 symbol=FUN_00187da4 lang=c++ */
-/* Hand-written reconstruction: port of preview_outfit_load_0017b6b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of preview_outfit_load_0017b6b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the outfit of the preview character in `slot`: takes over a preloaded model when one is ready, loads the six
    part archives that changed, the body type, the face motions and the face pictures. Sets *done when nothing
    cancelled the load. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006ff9c end=0x00070030 symbol=FUN_0006ff9c lang=c++ */
-/* Hand-written reconstruction from the disassembly (Mat4 of four Vec4 rows, Vec4 with a user constructor gives the row-batched lwc1/swc1 copy); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Mat4 of four Vec4 rows, Vec4 with a user constructor gives the row-batched lwc1/swc1 copy); exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

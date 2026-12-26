@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012239c end=0x001228c0 symbol=FUN_0012239c lang=c++ helpers=FUN_00121eb4@0x00121eb4-0x00121ee0 */
-/* Hand-written reconstruction: port of FUN_001173f8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_001173f8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #pragma exceptions off
 
 typedef unsigned char u8;

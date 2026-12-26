@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b9b0c end=0x001b9d10 symbol=FUN_001b9b0c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the camera is a class with a virtual destructor on a 4-byte non-polymorphic base (vptr at +4, deleting dtor via lw t9,8(t9)); DAT_0030ebf4 is passed as an array to const char * parameters, which keeps retail's lui/addiu at both call sites; the success branch is `cam != 0 && F() != 0`. */
 extern "C" {
 void FUN_00000020(char *);

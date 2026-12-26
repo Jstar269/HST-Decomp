@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105eb8 end=0x00105f48 symbol=FUN_00105eb8 lang=c99 */
 /* Clone of src/eboot/emit_guest_command_00100584.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: preserved the narrowed flag and typed row indexing; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: preserved the narrowed flag and typed row indexing; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct Row8 { char bytes[8]; } Row8;
 

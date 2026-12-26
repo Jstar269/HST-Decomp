@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000651b8 end=0x000652e8 symbol=FUN_000651b8 lang=c++ */
-/* Hand-written reconstruction: port of csv_reader_read_indexed_00066260.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of csv_reader_read_indexed_00066260.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 struct Cell { virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual const char *Text(); };

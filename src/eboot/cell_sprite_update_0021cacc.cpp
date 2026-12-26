@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021cacc end=0x0021cf48 symbol=FUN_0021cacc lang=c++ */
-/* Hand-written reconstruction from the disassembly (sibling of ease_widgets_update_0021b800.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of ease_widgets_update_0021b800.cpp); exact match verified; names and types await human review. */
 #include "hst/cell_sprite.h"
 #include "hst/pad_state.h"
 

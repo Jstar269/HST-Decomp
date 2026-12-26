@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008e01c end=0x0008e810 symbol=FUN_0008e01c lang=c++ rodata=0x002beae0 bss=0x003386d0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Makes the two quads of the ball (its glow and its shade): one colour each, texture corners and a square of two units. */
 #include "hst/ball.h"
 #include "hst/fade_quads.h"

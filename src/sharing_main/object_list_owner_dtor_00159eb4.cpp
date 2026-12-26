@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159eb4 end=0x00159fc4 symbol=__dt__10C_00159eb4Fv lang=c++ */
 /* Twin of src/eboot/object_list_owner_dtor_0014e00c.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6; rewritten by Claude Opus 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6; rewritten as a class destructor by Claude Opus 5.6) from the earlier draft wip/cleanup_self_0014e00c.c; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6; rewritten as a class destructor by Claude Opus 5.6) from the earlier draft wip/cleanup_self_0014e00c.c; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 
 /* An object the list owns. */

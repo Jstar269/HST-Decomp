@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021dc84 end=0x0021dd0c symbol=FUN_0021dc84 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct TimerInfo_0021dc84 {
     char pad00[0x78];
     float remaining;

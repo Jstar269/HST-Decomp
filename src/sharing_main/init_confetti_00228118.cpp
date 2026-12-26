@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00228118 end=0x002285fc symbol=FUN_00228118 lang=c++ */
 /* Clone of src/eboot/init_confetti_00218c00.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 #include "hst/fade_quads.h"
 struct Particle {

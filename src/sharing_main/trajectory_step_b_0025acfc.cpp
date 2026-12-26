@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025acfc end=0x0025af3c symbol=FUN_0025acfc lang=c++ */
 /* Clone of src/eboot/trajectory_step_b_0024aaf4.cpp (hstclone.py tag fm4c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
 };

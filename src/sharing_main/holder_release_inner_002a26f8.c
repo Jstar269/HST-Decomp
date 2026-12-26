@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a26f8 end=0x002a2860 symbol=FUN_002a26f8 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/holder_release_inner_00290ff0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/holder_release_inner_00290ff0.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Deleting-destructor-style wrapper: the held object's inlined destructor resets three 0x1c-byte members (vtable store, close the handle like FUN_002a2670) and frees it, then the holder itself is freed when release > 0. Matching idiom: the held pointer is tested twice (`if (o) { if (o) {...free...} self->service = 0; }`), as retail does; the member addresses are tested with `&o->m != 0` (inlined member destructors). */
 #include "hst/player_service.h"
 

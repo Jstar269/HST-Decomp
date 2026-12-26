@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a8694 end=0x002a8de4 symbol=__ct__11HistoryPageFv lang=c++ */
-/* Hand-written reconstruction from the disassembly (page layout from history_row_fill_002aa910.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (page layout from history_row_fill_002aa910.cpp); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum {

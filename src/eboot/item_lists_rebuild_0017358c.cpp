@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017358c end=0x001739b4 symbol=FUN_0017358c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rebuilds the racket and shoe lists for the chosen character: the first cell becomes the character's own item, the
    other cells are copied without that item (shoes also without the ones for the other sex), and the string list is
    picked by the character's level. */

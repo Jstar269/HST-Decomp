@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006a894 end=0x0006b16c symbol=FUN_0006a894 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Particle emitter update (effect_particle.cpp, per the Sharing twin's assert strings): run the base update
    (0x68850), advance the attached model, look its emitter data up in the effect manager's map by type number,
    and while the model's animation is still running spawn one particle per emit entry whose phase

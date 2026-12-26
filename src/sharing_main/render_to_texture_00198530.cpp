@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00198530 end=0x00198b4c symbol=FUN_00198530 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Creates a camera, draws the character, reads the framebuffer region back and copies it into the locked texture,
    setting bit 15 where the depth buffer seen through the VRAM mirror at +0x288000 is non-zero; the character
    state touched for the draw is saved first and restored after. Matching idioms: `int i;` declared before the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00136d54 end=0x0013739c symbol=FUN_00136d54 lang=c++ */
-/* Hand-written reconstruction: port of avatar_update_0012b8e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of avatar_update_0012b8e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the avatar: reads the stick, takes the camera's axes, moves, turns within the step limit, places the model, blinks and handles the idle time-out. */
 #define MODE_IDLE 0
 #define MODE_ROUTE 12

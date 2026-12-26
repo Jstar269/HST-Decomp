@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001819fc end=0x00185728 symbol=FUN_001819fc lang=c++ data=0x00387c4c */
-/* Hand-written reconstruction: port of character_menu_select_001755b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of character_menu_select_001755b8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* The buttons of the character select menu: the list of characters, the items of the chosen one, the start of the match
    and the pages of the outfit. Each button leads to the next state, which 0x00171714 carries out. */
 #define HST_SHARING_MAIN

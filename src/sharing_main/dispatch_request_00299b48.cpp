@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299b48 end=0x00299ba4 symbol=FUN_00299b48 lang=c++ */
 /* Clone of src/eboot/dispatch_request_00288414.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed Request struct layout with aligned(16) and float parameter; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed Request struct layout with aligned(16) and float parameter; exact match verified; names and types await human review. */
 struct Request {
   int *local_20;
   char buffer[4];

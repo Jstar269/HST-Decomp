@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a2370 end=0x001a2450 symbol=FUN_001a2370 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: invert the state gates and combine the probe comparisons; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: invert the state gates and combine the probe comparisons; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_00338ac4;

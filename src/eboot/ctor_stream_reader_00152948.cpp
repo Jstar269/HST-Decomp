@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152948 end=0x00152a58 symbol=FUN_00152948 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: typed struct instead of pointer arithmetic, the mode is an unsigned int (masked ushort result) tested by `switch (m) { case 2: ...; case 0: ... }` (case 2 body first), goto removed; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: typed struct instead of pointer arithmetic, the mode is an unsigned int (masked ushort result) tested by `switch (m) { case 2: ...; case 0: ... }` (case 2 body first), goto removed; readability pass; exact match verified; names and types await human review. */
 #include "hst/stream_cursor.h"
 #include "hst/stream_record.h"
 

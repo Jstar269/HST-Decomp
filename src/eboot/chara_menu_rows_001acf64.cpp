@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001acf64 end=0x001ad350 symbol=FUN_001acf64 lang=c++ */
 /* Clone of src/sharing_main/chara_menu_rows_001ba5cc.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Refreshes the character list page of the menu: portrait, the two star rows, the six name rows and the scroll arrows. */
 struct Sprite {
     char pad00[0x24];

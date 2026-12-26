@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021abe0 end=0x0021acb4 symbol=FUN_0021abe0 lang=c++ rodata=0x002c9908 */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the slot-3 call is a C++ virtual method (dispatch at vtable +0x0c, so the class declares two virtuals) and the switch lists all 19 states, which is what makes MWCC emit retail's jump table; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the slot-3 call is a C++ virtual method (dispatch at vtable +0x0c, so the class declares two virtuals) and the switch lists all 19 states, which is what makes MWCC emit retail's jump table; readability pass; exact match verified; names and types await human review. */
 #include "hst/selection_menu.h"
 
 /* Record reached from the global at DAT_003415ac; the word its pointer at 0x58 leads to is passed to FUN_0010b8cc. */

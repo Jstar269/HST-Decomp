@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027b8c4 end=0x0027b8cc symbol=FUN_0027b8c4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define BASE_OFFSET 0x3c /* the embedded object sits this far into the full object */

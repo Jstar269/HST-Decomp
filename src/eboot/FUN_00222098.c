@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222098 end=0x00222134 symbol=FUN_00222098 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: supplied missing sub->fc float argument to FUN_000ee088, corrected byte flag type and float compare polarity; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: supplied missing sub->fc float argument to FUN_000ee088, corrected byte flag type and float compare polarity; readability pass; exact match verified; names and types await human review. */
 
 #define CELL_COUNT 16
 #define CELL_STRIDE 0x30

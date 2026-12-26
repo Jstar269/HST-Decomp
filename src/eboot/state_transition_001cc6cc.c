@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cc6cc end=0x001cc77c symbol=FUN_001cc6cc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: expressed the three cases in retail test order with a switch; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: expressed the three cases in retail test order with a switch; readability pass; exact match verified; names and types await human review. */
 
 #define STATE_SPECIAL 6 /* state entered by this function; the previous state is remembered */
 

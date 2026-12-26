@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118980 end=0x00118a5c symbol=FUN_00118980 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/deque_owner.h"
 
 extern void FUN_0011c8f0(void *);

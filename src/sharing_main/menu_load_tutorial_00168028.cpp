@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00168028 end=0x00168204 symbol=FUN_00168028 lang=c++ data=0x00385858 */
 /* Clone of src/eboot/menu_load_tutorial_0015ba80.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00385858-0x003858b1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj_00051ad8 {
     virtual ~Obj_00051ad8();

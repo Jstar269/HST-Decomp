@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0e94 end=0x000f1090 symbol=FUN_000f0e94 lang=c++ */
-/* Hand-written reconstruction from the disassembly, starting from an earlier near-miss draft (lane km4, retyped); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(self->unka0 != 0) ^ 1` for the last set_hidden argument (`== 0`, `!x`, a bool local and `? 0 : 1` all give other words). */
+/* Reconstruction by an AI agent from the disassembly, starting from an earlier near-miss draft (lane km4, retyped); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(self->unka0 != 0) ^ 1` for the last set_hidden argument (`== 0`, `!x`, a bool local and `? 0 : 1` all give other words). */
 #include "hst/hud_icon_pane.h"
 #include "hst/match_cfg.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019791c end=0x00197a08 symbol=FUN_0019791c lang=c++ data=0x00388220 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: typed the object and config structs (signed 2-bit mode bitfield), swapped the Ghidra if/else arms to the retail layout, passed the two string/data addresses by address; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00388220-0x0038822e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: typed the object and config structs (signed 2-bit mode bitfield), swapped the Ghidra if/else arms to the retail layout, passed the two string/data addresses by address; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00388220-0x0038822e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Cfg { char pad[0x8b]; signed char lo : 2; signed char mode : 2; };
 struct Obj {
     char pad0[0x54];

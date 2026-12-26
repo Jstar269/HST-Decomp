@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c9bc end=0x0017ca98 symbol=FUN_0017c9bc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Two input-driven adjustments of the object at +0x178, selected by 2-bit signed fields of the config bytes at
    +0x88/+0x8c (LSB-first bitfields give retail's sll/sra pairs): FUN_0018a308 gets +/-f2bc (only when flag is 0;
    the value is read before the tests, as retail loads it into $f12 ahead of the first branch), FUN_0018a524 gets

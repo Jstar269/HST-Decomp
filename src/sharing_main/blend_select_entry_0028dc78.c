@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028dc78 end=0x0028de10 symbol=FUN_0028dc78 lang=c99 */
 /* Clone of src/eboot/blend_select_entry_0027c908.c (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/blend_obj.h"
 #include "hst/entry_pool.h"
 

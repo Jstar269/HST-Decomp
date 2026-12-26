@@ -42,10 +42,34 @@ class PatternTests(unittest.TestCase):
             "library": "/* Library source: newlib */",
             "template": "/* (template instance, hsttmpl.py tag 1.0) */",
             "hand": "/* Hand-written reconstruction */",
+            "agent": "/* Reconstruction by an AI agent */",
         }
         for kind, text in samples.items():
             matched_kind = next((k for k, rx in L.NOTE_KINDS if rx.search(text)), None)
             self.assertEqual(matched_kind, kind, f"Failed for kind {kind}")
+        for note in ("(hstgen.py tag a1) corrected by an AI agent: a loop.", "(hstgen.py tag a1) refined by hstperm.py random mutation.",
+                     "(hstgen.py tag a1), refined by hstperm.py tag p4 random mutation."):
+            self.assertEqual(L.note_kind(" Ghidra pseudocode " + note), "corrected", note)
+        self.assertIsNone(L.note_kind(" Ghidra pseudocode (hstgen.py tag a1) corrected by a script"))
+        self.assertEqual(L.note_kind(" AI-assisted reconstruction from the disassembly; exact match verified. "), "agent")
+
+    def test_a_note_after_an_annotation_is_found_with_either_line_ending(self) -> None:
+        text = "/* HSTMATCH x */\n/* f: data/a.csv */\n/* Hand-written reconstruction; exact match verified. */\nint x;\n"
+        for source in (text, text.replace("\n", "\r\n")):
+            self.assertEqual(L.provenance_note(source)[0], "hand")
+
+    def test_a_note_names_only_files_of_the_tree(self) -> None:
+        tree = {"src/eboot/walk_00010000.c", "wip/walk_near_00010000.c"}
+        names = L.file_names(tree)
+        self.assertEqual(names, {"walk_00010000.c", "walk_near_00010000.c"})
+        source = lambda note: f"/* HSTMATCH x */\n/* Hand-written reconstruction: {note} */\nint x;   /* wip/code.c */\n"
+        for note in ("port of walk_00010000.c", "port of src/eboot/walk_00010000.c", "from wip/walk_near_00010000.c",
+                     "asserts of collision.cpp"):          # the last one is the game's own file
+            self.assertEqual(L.missing_note_files(source(note), tree, names), [], note)
+        self.assertEqual(L.missing_note_files(source("from wip/gone.c, port of gone_00020000.cpp"), tree, names),
+                         ["wip/gone.c", "gone_00020000.cpp"])
+        library = "/* HSTMATCH x */\n/* Library source: newlib 1.13.0 src/strtol.c function f */\nint x;\n"
+        self.assertEqual(L.missing_note_files(library, tree, names), [])
 
     def test_dupcond_regex(self) -> None:
         self.assertTrue(L.DUPCOND.search("if (x > 0) {\n  if (x > 0) {\n    foo();\n  }\n}"))

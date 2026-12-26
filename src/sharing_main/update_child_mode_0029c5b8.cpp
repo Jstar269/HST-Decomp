@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029c5b8 end=0x0029c624 symbol=FUN_0029c5b8 lang=c++ */
 /* Clone of src/eboot/update_child_mode_0028adc4.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct ModeChild_0029c5b8 {
   virtual void d0();
   virtual void m(int);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006c96c end=0x0006ca68 symbol=FUN_0006c96c lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling list insert src/sharing_main/list_insert_0028b678.cpp: 192-byte node whose 16-aligned 176-byte payload is built through the out-of-line placement new FUN_00002f60 and the out-of-line copy constructor FUN_0006ca68, so the guard node is re-read after those calls); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling list insert src/sharing_main/list_insert_0028b678.cpp: 192-byte node whose 16-aligned 176-byte payload is built through the out-of-line placement new FUN_00002f60 and the out-of-line copy constructor FUN_0006ca68, so the guard node is re-read after those calls); exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent_0006c96c { int pad[3]; void *err; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00236ce4 end=0x00236db4 symbol=FUN_00236ce4 lang=c++ */
 /* Clone of src/sharing_main/vec_copy_ctor_00246e48.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (copy constructor of a vector of 2-byte elements: zero the three fields, then the range initialisation of src/sharing_main/vec_init_range_002468b4.cpp inlined; the size update divides the byte difference as `long`, the src/eboot/vec_init_range_000d5304.cpp idiom that keeps the byte difference in s0); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (copy constructor of a vector of 2-byte elements: zero the three fields, then the range initialisation of src/sharing_main/vec_init_range_002468b4.cpp inlined; the size update divides the byte difference as `long`, the src/eboot/vec_init_range_000d5304.cpp idiom that keeps the byte difference in s0); exact match verified; names and types await human review. */
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned n);
 struct Tag_00236ce4 {};
 typedef short Elem_00236ce4;

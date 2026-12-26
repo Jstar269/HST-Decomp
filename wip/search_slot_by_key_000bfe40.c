@@ -60,7 +60,7 @@ void FUN_000bfe40(Obj *o, char *src)
     o->found = n;
   }
 }
-// Near miss, 2 words differ (from try/agent-snSB-00/c_bfe40.c, hand-written): everything matches (16-iteration init loop unrolled 8x by the compiler with 6-byte struct copies, hoisted `key` in s3, char-pointer search loop with unsigned char p, index in s2 / cursor in s0) except the final
+// Near miss, 2 words differ (from try/agent-snSB-00/c_bfe40.c, written by an AI agent): everything matches (16-iteration init loop unrolled 8x by the compiler with 6-byte struct copies, hoisted `key` in s3, char-pointer search loop with unsigned char p, index in s2 / cursor in s0) except the final
 //   retail: li s2,-1 ; sw s2,408(s1)        ours: li v1,-1 ; sw v1,408(s1)
 // i.e. retail keeps the -1 in the loop counter's register. Ruled out: `n = -1; o->found = n;`, `o->found = (n = -1)`, inline SetFound(o,-1), `n = n - 17` (compiler knows n == 16), `~0`, unsigned n, a separate `last = -1`,
 // sharing the earlier `i` for the search counter (swaps s0/s2), all 6 declaration orders of key/p/i, goto-merged single store (gets li s2,-1 but lays out `beqzl v0,END; sw` instead of retail's `bnez v0; nop; b END; sw`).

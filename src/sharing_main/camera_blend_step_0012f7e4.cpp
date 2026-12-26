@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012f7e4 end=0x0012fd6c symbol=FUN_0012f7e4 lang=c++ */
-/* Hand-written reconstruction: port of camera_blend_step_00124610.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_blend_step_00124610.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the change from one cut camera to the next: before the end of the blend time the view between both cameras
    (after the blend kind of the state row) goes to the game camera, afterwards the new camera itself. */
 #include "hst/actor_state.h"

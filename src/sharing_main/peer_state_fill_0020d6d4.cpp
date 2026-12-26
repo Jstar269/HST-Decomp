@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020d6d4 end=0x0020dbac symbol=FUN_0020d6d4 lang=c++ */
-/* Hand-written reconstruction: port of peer_state_fill_001fef04.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of peer_state_fill_001fef04.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/peer_state.h"
 

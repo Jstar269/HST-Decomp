@@ -12,13 +12,13 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 15,932 sources (measured 2026-12-25), 7,585 are address-substituted **clones** of another matched source
-  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,875 are such
-  translations corrected by hand, 5,041 are hand-written, 136 are instances of container templates, and 232 are newlib
-  library functions translated from newlib sources (62 more are clones of them, counted among the clones), and 10 have
-  no known note kind.
-- 294 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,636 are game code compiled
-  with Metrowerks `mwccpsp`, and 2 are of origin class `mw-runtime`.
+- Of the 15,968 sources (measured 2026-12-26), 7,585 are address-substituted **clones** of another matched source
+  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,885 are such
+  translations corrected afterwards, 5,073 were written by AI agents from the disassembly, 136 are instances of
+  container templates, and 236 are newlib library functions translated from newlib sources (62 more are clones of
+  them, counted among the clones).
+- 298 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,658 are game code compiled
+  with Metrowerks `mwccpsp`, and 12 are of origin class `mw-runtime`.
   <!-- hstprogress:end -->
 - Some SDK functions use the Allegrex `ins rd,$zero,...` instruction, which neither published Sony `psp-gcc` kit
   emits (nor does a current GCC in the same way); they cannot be matched until a later kit is available (see
@@ -39,7 +39,7 @@ The tools run on a **Windows host and drive the compilers inside WSL** (they cal
 - WSL with an Ubuntu distribution.
 - `libc6-i386` in WSL (`sudo apt install libc6-i386`): the Sony `psp-gcc` kits are 32-bit Linux programs.
 - [wibo](https://github.com/decompals/wibo) 1.2.0, to run the Windows compiler under Linux.
-- `mwccpsp.exe` 3.0.1 build 219 (the decomp.me build `219`).
+- `mwccpsp.exe` 3.0.1 build 219 (the decomp.me build `219`), and build 205 for the C++ runtime.
 - The decomp.me Sony `psp-gcc` 1.3.1 and 1.7.1 kits.
 - PSPDEV binutils (`psp-ld`, `psp-objcopy`, `psp-objdump`) for linking at the retail address and for disassembly.
 - Your own decrypted copies of the two executables (see [Setup](#setup)); `tools/hstbootstrap.py` turns them into the
@@ -56,6 +56,7 @@ Optional: newlib source trees (library reconstruction, `hstnewlib.py`), and Ghid
    ```text
    <mwcc_native>/wibo
    <mwcc_native>/builds/219/mwccpsp.exe
+   <mwcc_native>/builds/205/mwccpsp.exe
    <gcc_home>/psp-gcc-1.3.1/bin/psp-gcc
    <gcc_home>/psp-gcc-1.7.1/bin/psp-gcc
    <pspdev_bin>/psp-ld   (and psp-objcopy, psp-objdump)
@@ -127,7 +128,7 @@ status is 0 only when everything is EXACT. Statuses: `EXACT`, `MISMATCH` (with t
 `COMPILE_FAILED`, `LINK_FAILED`, `MISSING_SYMBOLS`, `UNPLACED_SECTION`, `SECTION_MISMATCH`, `NO_SYMBOL`,
 `MISPLACED`, `EXACT_EXTRA_FLAGS` (an experiment with `--flags` or a header `extra=`, which never counts as a
 match) and `EXACT_FAILS_GATE` (the bytes match but the source fails the fake-match gate of `hstgate.py`: `asm` that emits
-instructions (other than VFPU-only inline asm under the `asm=vfpu` rule), `.word`/`.byte`/`.incbin`, code-emitting pragmas, or `extra=` in `src/`; it never counts either), and `UNPLACED_FUNCTION` (a `helpers=` source defines a function its header does not place). `--json out.json` writes the results (with `words_differ` per source). A source whose target depends on a `static` helper defined earlier in the same file lists it in the header, `helpers=NAME@0xSTART-0xEND[,...]`: mwccpsp emits every function in its own `.text` section, so each function is linked and compared at its own retail address, and the file is EXACT only when all of them match ([CONTRIBUTING.md](../CONTRIBUTING.md#same-file-static-helpers), "Same-file static helpers"); the source claims only the target's range. Build products go to `build/<module>/<dir>__<stem>__<digest>/` (the digest is a short hash of the source's path, so equally named sources in different trees never share them); a full rebuild
+instructions (other than VFPU-only inline asm under the `asm=vfpu` rule, and the five functions of `ORIGINAL_ASSEMBLY`), `.word`/`.byte`/`.incbin`, code-emitting pragmas, or `extra=` in `src/`; it never counts either), and `UNPLACED_FUNCTION` (a `helpers=` source defines a function its header does not place). `--json out.json` writes the results (with `words_differ` per source). A source whose target depends on a `static` helper defined earlier in the same file lists it in the header, `helpers=NAME@0xSTART-0xEND[,...]`: mwccpsp emits every function in its own `.text` section, so each function is linked and compared at its own retail address, and the file is EXACT only when all of them match ([CONTRIBUTING.md](../CONTRIBUTING.md#same-file-static-helpers), "Same-file static helpers"); the source claims only the target's range. Build products go to `build/<module>/<dir>__<stem>__<digest>/` (the digest is a short hash of the source's path, so equally named sources in different trees never share them); a full rebuild
 shares `build/` with any concurrent run, so run one at a time.
 
 ### Verify a pushed pull-request commit
@@ -167,6 +168,12 @@ keep their retail container and format-B relocation table. The format and the or
 [RELOCATION.md](RELOCATION.md). `hstbuild.py` runs `hstmatch.py` on the sources first (`--reuse-isolation
 hstmatch.json` reuses a `hstmatch.py --json` run and its `build/` directories); one run per module at a time
 (`try/build/<module>.lock`).
+
+Several sources may place the same data: each function of a class compiles the class's vtable, and a function's strings
+can lie among those of another. The source with the largest section claims its data first (on a tie, the lower function
+address). Another source's section that lies wholly inside a claimed one of the same kind, with equal bytes and
+relocation sites, is not placed again; that source refers to the claimed copy, so each function still counts. Any other
+overlap leaves the later source out (`excluded` in the report).
 
 ```text
 python tools/hstbuild.py EBOOT.BIN                  # one module
@@ -294,6 +301,10 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   defines for the function. All four are required.
 - `lang=c99|c++` (default from the file extension).
 - `cc=<profile>` selects the compiler: absent means `mwcc219` (mwccpsp build 219, `-c -O4,p -sdatathreshold 0`);
+  `mwcc205` (owner decision 2026-12-25) is build 205 of the same kit with the same flags, only for a function of
+  CodeWarrior's C++ runtime (0x6e8-0x3000 in both game modules, origin class `mw-runtime`) that build 219 does not
+  reproduce, and the gate refuses it everywhere else; a function of that block that is near with build 219 is tried with
+  every `mwccpsp` build of the kit (`tools/hstflagsweep.py`) before anybody works on it by hand.
   `gcc131-` or `gcc171-` plus `O1`, `O2`, `O3` or `Os` select a Sony `psp-gcc` kit (`gcc171x-*` adds `-mext`);
   `gcc131-O0` and `gcc171-O0` select the unoptimized builds (Sony SDK objects with a `move s8,sp` frame pointer).
   `gcc171l-O2` is for newlib sources only: it builds them as Sony built the C library of the 1.7.1 kit that the game
@@ -301,6 +312,9 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   slot with an instruction of another line, and library functions that call each other instead of a built-in. Use it
   only for a function whose source `gcc171-O2` does not reproduce. Evidence (2026-12-24): with these two flags unchanged
   newlib 1.12.0 gives the retail words of `pow`, `powf`, `acosf`, `expf`, `fmodf` and `fread` in both modules.
+  `gcc171a-O2` is for `memcpy` only (0x11090 in both game modules), and the gate refuses it for any other function. It is
+  `gcc171-O2` with one option for the assembler, `-Wa,-march=allegrex2`, which gives retail's words for the two assembly
+  statements in newlib's `memcpy.c`.
   `gcc171n-O2` and `gcc333xn-O2` add `-fno-strict-aliasing`. They are for the sound library only (EBOOT.BIN
   0x74840-0x86868, Sharing module 0x76000-0x88028); the gate refuses them outside the `no_strict_aliasing` ranges of
   `data/sdk-gcc4-units.json`. Evidence (2026-12-25): Sharing 0x819cc and 0x82424 match only with the flag, and no
@@ -349,21 +363,24 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`-fno-builtin -falign-loops=64`) is for the two C library functions that start on a 64-byte boundary and hold a run
   of `nop` before a label on one, `exit` (0xef40) and `__getreent` (0x11600); they match only with the option.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-25, the public sources use `mwcc219` (15,638 sources), `gcc171-O2` (150 sources), `gcc333xb-O2` (94
-  sources), `gcc171x-O2` (24 sources), `gcc171l-O2` (16 sources), `gcc333xl-O2` (6 sources), `gcc171x-O1` (2 sources)
-  and `gcc333xa-O2` (2 sources).
+  Measured 2026-12-26, the public sources use `mwcc219` (15,666 sources), `gcc171-O2` (152 sources), `gcc333xb-O2` (94
+  sources), `gcc171x-O2` (24 sources), `gcc171l-O2` (16 sources), `gcc333xl-O2` (6 sources), `mwcc205` (4 sources),
+  `gcc171a-O2` (2 sources), `gcc171x-O1` (2 sources) and `gcc333xa-O2` (2 sources).
   <!-- hstprogress:end -->
-- `rodata=0xADDR`, `data=`, `sdata=`, `bss=`, `sbss=`: where the object's sections go when the function refers to
-  them; the matcher then also requires the placed `.rodata`/`.data`/`.sdata` bytes to equal retail.
+- `rodata=0xADDR`, `data=`, `sdata=`, `vtables=`, `bss=`, `sbss=`: where the object's sections go when the function
+  refers to them; the matcher then also requires the placed `.rodata`/`.data`/`.sdata`/`.vtables` bytes to equal retail
+  (`.vtables` holds the virtual function tables of the classes the source defines; retail's have no type information, so
+  such a source needs `#pragma RTTI off`).
 - `extra="..."`: experimental extra compiler flags; such a source is never counted as a match (none are installed).
 
 **Note line (line 2)** records where the source came from. Exactly one of:
 
 | Kind | Starts with | Meaning |
 |---|---|---|
-| hand-written | `Hand-written reconstruction from the disassembly;` | Written by a person or agent from the disassembly. |
+| hand-written | `Hand-written reconstruction from the disassembly;` | Written by a contributor from the disassembly, without an AI tool. |
+| agent | `Reconstruction by an AI agent from the disassembly;` | Written by an AI agent from the disassembly; the brackets name the tool, or say that it was not recorded. `AI-assisted reconstruction ...`: a contributor and an AI tool wrote it together. |
 | generated | `Mechanical translation of Ghidra pseudocode (hstgen.py tag X);` | Output of `hstgen.py`, kept only because it matched. |
-| corrected | `Ghidra pseudocode (hstgen.py tag X) corrected by hand: ...` | A generated source with small, listed corrections. |
+| corrected | `Ghidra pseudocode (hstgen.py tag X) corrected by an AI agent: ...` | A generated source with small, listed corrections; `by hand` instead when a contributor made them, `refined by hstperm.py ...` when random mutation found them. |
 | clone | `Clone of src/... (hstclone.py tag X);` | An exemplar with addresses substituted, for code that is identical apart from addresses. |
 | template | `... (template instance, hsttmpl.py tag X)` | An instance of a project-authored container template (element size and offsets read from retail). |
 | library | `Library source: newlib <release> <dir>/<file>.c function <name>, ...` | Upstream newlib source, preprocessed with its comments (licence headers) kept. |
@@ -395,7 +412,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstconfig.py` | Load, list and check `hst-config.json`; the other tools read their paths through it. |
 | `hstcov.py` | Exact-match coverage per module against the campaign ledger. |
 | `hstobjdiff.py` | Generate an [objdiff](https://github.com/encounter/objdiff) project (`objdiff.json`, objects under `build/objdiff/`) for per-function diffs against retail and a progress report; `check` verifies it against `hstmatch.py` and `hstcov.py` (see `docs/OBJDIFF.md`). |
-| `hstgate.py` | The fake-match gate (`docs/COMPLETION.md`, gate 2): refuses a source with `asm`/`__asm__` that emits instructions, assembler data directives, `#pragma asm`, hand-steered `.text` data or a non-header `#include`. It reads the source as the compiler does: line splices (backslash-newline) are applied first, and a backslash followed only by spaces or tabs before the line end is refused (`loose-line-splice`), because compilers disagree on whether it splices; a `##` paste in a `#define` whose two sides could spell `asm`, `_asm`, `__asm` or `__asm__` is refused (`asm-paste`); and every header the source includes from the repository is checked too, its refusals reported on the source's `#include` line. A `register T x asm("$N")` binding, an empty barrier and VFPU-only inline asm under the project rule (header `asm=vfpu`, an `Original inline VFPU asm:` reason line, VFPU instructions only; owner decision 2026-10-27) are allowed and tagged as idioms. `hstmatch.py`, `hstlint.py` and the maintainer's `hstlane.py harvest` (not in the public tree) all call it. |
+| `hstgate.py` | The fake-match gate (`docs/COMPLETION.md`, gate 2): refuses a source with `asm`/`__asm__` that emits instructions, assembler data directives, `#pragma asm`, hand-steered `.text` data or a non-header `#include`. It reads the source as the compiler does: line splices (backslash-newline) are applied first, and a backslash followed only by spaces or tabs before the line end is refused (`loose-line-splice`), because compilers disagree on whether it splices; a `##` paste in a `#define` whose two sides could spell `asm`, `_asm`, `__asm` or `__asm__` is refused (`asm-paste`); and every header the source includes from the repository is checked too, its refusals reported on the source's `#include` line. A `register T x asm("$N")` binding, an empty barrier and VFPU-only inline asm under the project rule (header `asm=vfpu`, an `Original inline VFPU asm:` reason line, VFPU instructions only; owner decision 2026-10-27) are allowed and tagged as idioms, and so is assembly in the five functions of its list `ORIGINAL_ASSEMBLY`, which were assembly in the original (owner decision 2026-12-25). `hstmatch.py`, `hstlint.py` and the maintainer's `hstlane.py harvest` (not in the public tree) all call it. |
 | `hstlint.py` | Quality report over `src/` (note kinds, matching idioms, fixed-offset casts, conflicting declarations); exits 1 when a source fails the gate, is a new source with a fixed-offset cast (`hstclean.py`), or holds a word that `hstmatch.py` reads as a compiler crash when a warning quotes it. |
 | `hstclean.py` | The clean-match rules (`docs/COMPLETION.md`, "Byte-match and clean figures"): which sources reach a field through a fixed-offset pointer cast or mark a steering trick in their note comments, and which sources are new since the rule; `--list offset-cast` or `--list match-pending` names them, `--new` only the new ones. `hstprogress.py` computes the clean figure from it; `hstlint.py` and `hstprcheck.py` refuse new sources with a fixed-offset cast. |
 | `hstread.py` | Readability work: `rank` (least readable sources and address pages), `tidy` (Ghidra typedef block to `hst/types.h`), `twins` and `harvest` (port a readability edit to the source's twins; copy a lane's edits back). |
@@ -418,14 +435,14 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstsample.py` | Write the reference-function sample manifest (digests of sources, targets and toolchain). |
 | `hstorigin.py` | Classify every source by origin (`game`, `newlib`, `mw-runtime`, `sony-prx`, `sony-middleware-sgx`, `gcc-unattributed`) and write `ORIGINS.json`; prints counts and bytes per class. |
 | `hstbootstrap.py` | `--out DIR --eboot FILE --sharing FILE`: check your decrypted executables against `data/modules.json` and write the campaign directory (ledger and input selection) the other tools read. |
-| `hstpublish.py` | `--out DIR`: copy the would-be public tree, without the Sony SDK classes and without anything gitignored, and print what was left out. Never touches a git remote. |
+| `hstpublish.py` | `--out DIR`: copy the would-be public tree, without the Sony SDK classes and without anything gitignored, and print what was left out, the rows of held-back sources in `REUSE.toml` (an annotation that loses all its rows goes with its comment) and in `third_party/newlib/README.md` included. A tracked source that is missing from the work tree stops the export. Never touches a git remote. |
 | `hstpublic.py` | Maintainers: `sync` mirrors the `hstpublish.py` tree into the public-branch worktree and commits it; `check COMMIT` (run by the pre-push hook) refuses a commit that contains a non-publishable source; `check-figures` (run by the hook for a push to main) refuses a pushed tip whose figures are lower than the main it replaces; `install-hook` installs the versioned hook. |
 | `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, the README badges (`docs/progress-badge.svg`, `docs/license-badge.svg`, `docs/platform-badge.svg`, drawn by `hstbadge.py`), `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block and badge. |
 | `hstrelease.py` | Maintainers: the whole publish in one command. Dry run by default; `--apply -m MSG` runs push preparation and commits on `full`, refreshes the figures in a clean worktree (with the git-ignored build and port reports copied in), refuses if any published figure would go down, unless a recorded correction (`data/figure-corrections.json`, [docs/COMPLETION.md "Corrections"](COMPLETION.md#corrections)) covers exactly that drop and `docs/PROGRESS.md` lists it, syncs the public worktree and re-matches its new sources; `--push` also pushes and verifies the remote. |
 | `hsttu.py` | Recovers the game's translation units (its original source files) into `data/translation-units.json`: a function that loads a file-name string (the Sharing module is a debug build whose assertions name their file), its EBOOT.BIN twin (unique signatures in the same order in both modules), the functions between two of the same unit (link order), and the functions of a C++ class whose other known functions are in one unit (its exclusive virtuals and the constructors and destructors that store its vtable; never across another unit). SDK library functions never join a unit; a unit split by another refuses the write. `--check` compares the committed file. Needs your decrypted modules. |
 | `hstreport.py` | Writes `docs/objdiff-report.json`, an objdiff progress report (`report.proto` version 2, JSON form) of the two game modules, from the same figures as the README table; `--check` compares it with the figures measured now. `.github/workflows/progress-report.yml` uploads it as the artifact `UCUS98701_report` for bytematch.dev and recomp.fyi. Units, in this order: the game's own source files recovered by `hsttu.py` (`<module>/<file>.cpp`, all their functions, complete when every one is matched); one unit per published source for its other matched functions (with `source_path`); one `<module>/not-yet-recovered/FUN_<address>` unit per remaining function; and one `<module>/sdk-library-not-published` unit per module that counts the SDK library code without listing it. Every function of `data/functions-<module>.txt` is in exactly one unit, so the units add up to the module figures. It carries what the tree already publishes (addresses, sizes, source paths, header names, the recovered file names), never game bytes or disassembly; data is reported per module, as unmatched. |
 | `hstport.py` | `python tools/hstport.py` compiles each EBOOT and Sharing source for Windows x64/x86 and Android arm64/armv7/x64 with a host ABI overlay; writes public/private byte-weighted reports under `try/`. `--targets` narrows iteration, `--parallel` sets compiler concurrency, and `--json` prints a summary. |
-| `hstreuse.py` | `check`: every tracked file is covered by exactly one effective `REUSE.toml` annotation, and the README's licence badge names the licences of the map; `newlib [--write]`: regenerate the newlib annotations and the table in `third_party/newlib/README.md`. |
+| `hstreuse.py` | `check`: every tracked file is covered by exactly one effective `REUSE.toml` annotation, and the README's licence badge names the licences of the map; `newlib [--write]`: regenerate the newlib annotations and the table in `third_party/newlib/README.md`. A private source (`gcc-unattributed`) that holds parts of newlib beside other code is `mixed`: its comment before the code says both `From newlib <version>: <parts>.` and `Not from newlib: <parts>.`, and it keeps every newlib notice in full, the default one (Red Hat) included; otherwise `check` refuses it. |
 
 Tools that install sources (`hstgen`, `hstclone`, `hsttmpl`, `hstperm`, `hstnewlib`) write into `src/`, and `hstqueue`
 prepares batches for automated agents. A tool installs a source only after the matcher reports EXACT. The maintainers
@@ -520,7 +537,7 @@ sides of it have that class; a draft with another class keeps it.
 |---|---|
 | `game` | built with `mwccpsp`, not a runtime helper: the game's own code |
 | `newlib` | a newlib library function (`Library source: newlib ...` note), under newlib's own terms |
-| `mw-runtime` | built with `mwccpsp`, but the symbol is a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`) |
+| `mw-runtime` | built with `mwccpsp`, but the symbol is a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`, `__nw__FUi`); also the three runtime helpers that are assembly (0x100c, 0x25a8, 0x260c) |
 | `sony-prx` | code of a Sony system-library module (`libfont`, `scePsmf`, `scePsmfP`), kept in `src/libfont`, `src/psmf`, `src/psmfp` and `src/sharing_font` in the maintainers' tree |
 | `sony-middleware-sgx` | the SGX sound library, Sony middleware linked into both modules as one block: treated like the Sony SDK |
 | `gcc-unattributed` | `psp-gcc`-built code of `EBOOT.BIN` or the Sharing module that is not newlib: treated as Sony SDK until it is attributed |

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c31b4 end=0x001c328c symbol=FUN_001c31b4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* sound_controller.cpp (file name and assert text from the strings): per-player sound restart; releases the player's live
    handle through FUN_001c00d4 (release_slot_handle) with the module float DAT_00391480, starts a new one via the
    FUN_001c29f0 wrapper (a1/a2 passed through) and records the flag byte. Debug build: the pcNo range assertion is kept. */

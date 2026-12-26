@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029ae94 end=0x0029b2ec symbol=FUN_0029ae94 lang=c++ */
-/* Hand-written reconstruction: port of rotate_with_scratch_002896f8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: only the second CopyOut takes an empty tag, and it copies the scratch position member by member. */
+/* Reconstruction by an AI agent: port of rotate_with_scratch_002896f8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: only the second CopyOut takes an empty tag, and it copies the scratch position member by member. */
 #include "hst/vec.h"
 
 /* Position in an array of records. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c0ab8 end=0x000c0bf4 symbol=FUN_000c0ab8 lang=c99 */
 /* Clone of src/eboot/FUN_000bd568.c (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 void *memcpy(void *dst, const void *src, unsigned int n);
 int FUN_000c1090(void *, void *, void *, int, void *, int, int, int);
 void FUN_000bd6f0(const void *, ...);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f98f0 end=0x001f9f70 symbol=FUN_001f98f0 lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly (lanes big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers of the two characters are read a second time as numbers, because retail loads them again for the last argument; the difficulty is a reference to a constant, because retail keeps the 3 in a register. */
+/* Reconstruction by an AI agent from the disassembly (lanes big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers of the two characters are read a second time as numbers, because retail loads them again for the last argument; the difficulty is a reference to a constant, because retail keeps the 3 in a register. */
 #include "hst/match_profile.h"
 
 struct Prize {

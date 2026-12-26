@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00050b1c end=0x00050c4c symbol=FUN_00050b1c lang=c++ data=0x00376980 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by hand: typed owner struct with the mode byte and object pointer past 0x1a000 (lui/addu access), new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem);`, flipped ternary polarity; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00376980-0x00376993) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0c) corrected by an AI agent: typed owner struct with the mode byte and object pointer past 0x1a000 (lui/addu access), new-then-construct as `mem = alloc(); if (mem) mem = ctor(mem);`, flipped ternary polarity; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00376980-0x00376993) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Obj {
   char pad00[0x22];
   unsigned char b22;

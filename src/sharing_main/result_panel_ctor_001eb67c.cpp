@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001eb67c end=0x001ee644 symbol=__ct__11ResultPanelFv lang=c++ */
-/* Hand-written reconstruction: port of result_panel_ctor_001dd458.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_panel_ctor_001dd458.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the result scene (include/hst/result_scene.h is its C view): every animator is cleared by its own
    constructor and every slot of the member arrays starts out empty; the scene starts in mode 2, before the first
    update. */

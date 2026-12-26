@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ac3f0 end=0x001ad6e8 symbol=__dt__10KakManagerFv lang=c++ rodata=0x002d3324 data=0x0038947c helpers=FUN_001aabec@0x001aabec-0x001aac18 */
-/* Hand-written reconstruction: port of kak_manager_dtor_0019ee50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of kak_manager_dtor_0019ee50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/kak_manager_dtor_0019ee50.cpp. */
 /* Leaves the confirmation screen: when the match starts, hands the chosen characters and rules to the match work area;
    otherwise goes back to the scene before it. Then frees the models and the lists. */
 #define HST_SHARING_MAIN

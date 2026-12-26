@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025b7a8 end=0x0025baf0 symbol=__ct__10C_0025b7a8Fi lang=c++ */
-/* Hand-written reconstruction: port of gimmick_ctor_0024b5a0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gimmick_ctor_0024b5a0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

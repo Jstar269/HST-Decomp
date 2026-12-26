@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023930c end=0x00239530 symbol=FUN_0023930c lang=c++ */
 /* Clone of src/eboot/tree_destroy_00066cc8.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Tree teardown: free the left and right subtrees, then the node. Retail is a recursive member whose
    recursion was inlined two levels deep: at the first inlined level the allocator accessors stay out of
    line (0x196954 value allocator = this, 0x19694c node allocator = this+4) with their results unused, at

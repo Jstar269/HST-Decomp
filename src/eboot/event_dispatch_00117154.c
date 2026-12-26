@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117154 end=0x00117300 symbol=FUN_00117154 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The case order is inverted relative to the retail chain: MWCC lays switch bodies out in reverse source
    order, so the cases are listed ascending here to emit retail's descending compare chain. */
 #include "hst/wheel_state.h"

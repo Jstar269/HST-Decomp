@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6900 end=0x001a6b24 symbol=FUN_001a6900 lang=c++ */
 /* Clone of src/eboot/setup_subobj_matrix_00199f78.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (callee of obj_setup_vcalls_00199e0c.cpp and caller of VFPU matrix multiply); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (callee of obj_setup_vcalls_00199e0c.cpp and caller of VFPU matrix multiply); exact match verified; names and types await human review. */
 struct V4 {
     float x, y, z, w;
     V4() {}

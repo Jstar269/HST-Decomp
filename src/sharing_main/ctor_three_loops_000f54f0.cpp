@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f54f0 end=0x000f5660 symbol=FUN_000f54f0 lang=c++ */
 /* Clone of src/eboot/ctor_three_loops_000efe28.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003b0ba0;
 extern int DAT_0037e158;
 extern int DAT_0037e08c;

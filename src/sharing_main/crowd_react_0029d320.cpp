@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d320 end=0x0029d550 symbol=FUN_0029d320 lang=c++ */
 /* Clone of src/eboot/crowd_react_0028bb2c.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Reaction of the audience characters near the given object: each one that is registered for the current stage and
    stands within the radius starts its reaction motion. */
 enum { ACTOR_CHARACTER = 5, STATE_HIDDEN = 0, STATE_IDLE = 1, STATE_WAIT = 2 };

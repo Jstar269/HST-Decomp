@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bb5f8 end=0x001bb6b0 symbol=FUN_001bb5f8 lang=c99 rodata=0x002c6260 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Run of FUN_001bb5f8 (maps x to 0..3, tail-calls the next function) and FUN_001bb640 (code lookup); the retail range 0x1bb5f8-0x1bb6b0 holds both. Matching idiom: `case 1: v = 0;` (retail's case 1 body is a dead block and its test goes straight to the join). */
 extern int DAT_003417a4;
 extern void FUN_002b7e70(int, int);

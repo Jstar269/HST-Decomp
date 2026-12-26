@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017c968 end=0x0017ce84 symbol=FUN_0017c968 lang=c++ */
-/* Hand-written reconstruction: clone of the source of update_item_ring_0018905c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of update_item_ring_0018905c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the item ring owner (same TU as FUN_0017c39c/FUN_0017c6d4/FUN_00189578): while the
    current item is in state 2/3 the ring angle ry advances by speed*20 degrees until it crosses zero (then the
    item gets 5 or 4); the yaw/pitch/roll matrix built from the identity DAT_002bc410 plus the position row is

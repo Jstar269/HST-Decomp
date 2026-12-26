@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00275bc8 end=0x00276bdc symbol=FUN_00275bc8 lang=c++ rodata=0x002dae54 */
-/* Hand-written reconstruction: port of screen_state_update_00264d4c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of screen_state_update_00264d4c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d0090[];
 extern const char DAT_002d005c[];
 extern const char DAT_002d0050[];

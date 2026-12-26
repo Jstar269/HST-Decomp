@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f394 end=0x0010f5d4 symbol=FUN_0010f394 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand (lane fm7/sn7 near miss wip/formation_init_0010f394.cpp, finished by lane pn4: the record's last field is a pointer, `f20 = &DAT_002d9210`, which colours the loop-invariant address before the loop temporaries like retail); exact match verified; matching idioms: the order of the nine `in->` loads and `y += (short)(q / 2)` (see the near-miss history); names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent (lane fm7/sn7 near miss wip/formation_init_0010f394.cpp, finished by lane pn4: the record's last field is a pointer, `f20 = &DAT_002d9210`, which colours the loop-invariant address before the loop temporaries like retail); exact match verified; matching idioms: the order of the nine `in->` loads and `y += (short)(q / 2)` (see the near-miss history); names and types await human review. */
 extern "C" int DAT_002d9210;
 
 extern "C" void FUN_00101630(void *, void *, int);

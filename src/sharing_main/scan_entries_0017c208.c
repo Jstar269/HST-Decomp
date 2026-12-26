@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c208 end=0x0017c2b4 symbol=FUN_0017c208 lang=c99 */
 /* Clone of src/eboot/scan_entries_0016ffbc.c (hstclone.py tag km3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: hold the call context and table base in locals before indexed access. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: hold the call context and table base in locals before indexed access. */
 #include "hst/types.h"
 
 extern void *DAT_003e1e48;

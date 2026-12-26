@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024ffa0 end=0x00250190 symbol=FUN_0024ffa0 lang=c++ */
-/* Hand-written reconstruction: port of route_setup_0023fe08.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of route_setup_0023fe08.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_003a0d74[];
 extern const char DAT_003a0de0[];
 extern const char DAT_003a0dac[];

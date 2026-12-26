@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d7740 end=0x001d7b54 symbol=FUN_001d7740 lang=c++ */
-/* Hand-written reconstruction: port of lobby_near_target_update_001c92ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_near_target_update_001c92ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/lobby_near_target_update_001c92ac.cpp. */
 /* Looks for the nearest target in front of the player and shows or hides its name display: the display opens when
    the target is within 1.5 (and the caller allows it) and closes when no target is left. */
 #pragma inline_depth(8)

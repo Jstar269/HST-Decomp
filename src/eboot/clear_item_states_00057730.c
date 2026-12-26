@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057730 end=0x00057838 symbol=FUN_00057730 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Clears the two per-item records of every entry of the item array (id set to -1, speed 0.0f) and
    destroys the entry's buffer object.  Layout: 0xe0 = item pointer array, 0xe4 = entry count,
    0xf0 + k*0x34 = the two records of an item (0x00 = id, 0x20 = state id). */

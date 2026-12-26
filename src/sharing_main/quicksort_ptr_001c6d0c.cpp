@@ -1,8 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c6d0c end=0x001c7050 symbol=FUN_001c6d0c lang=c++ */
 /* Clone of src/eboot/quicksort_ptr_001b9020.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* steer=pragma:opt_dead_assignments (off, scoped to FUN_001c6d0c by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
-/* Hand-written reconstruction from the disassembly; EXACT with #pragma opt_dead_assignments off for this function. Randomised-pivot quicksort over an array of pointers to records
+/* Reconstruction by an AI agent from the disassembly; EXACT with #pragma opt_dead_assignments off for this function. Randomised-pivot quicksort over an array of pointers to records
    whose first member is a short key (descending order): ranges below 21 elements go to the insertion sort 0x1b9470, the pivot is chosen with
    0x1b9364 (median of three) at first + n/4 and first + 3n/4, each shifted by a static counter cycling -4..4 (DAT_00391638 % 5, bumped after each
    use), the partition scans from both ends, an i == first case swaps the pivot to the front and skips equal keys, and the smaller side is

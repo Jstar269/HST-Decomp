@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b7198 end=0x002b72cc symbol=FUN_002b7198 lang=c++ */
 /* Clone of src/eboot/pulse_update_002a7a08.cpp (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rec { char pad0[4]; short h4; short pad6; short h8; };
 struct Thing { char pad[224]; float f224; };
 struct Obj {

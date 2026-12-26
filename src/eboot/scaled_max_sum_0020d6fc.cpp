@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020d6fc end=0x0020d82c symbol=FUN_0020d6fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Self { char pad[0x8a5]; unsigned char flag; };
 struct Cfg { char pad[0x45]; unsigned char unk45; };
 struct A { char pad[0x1c]; float unk1c; char pad2[0x38]; float unk58; float unk5c; };

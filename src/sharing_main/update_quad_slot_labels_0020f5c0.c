@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f5c0 end=0x0020f718 symbol=FUN_0020f5c0 lang=c99 */
 /* Clone of src/eboot/update_quad_slot_labels_00200df0.c (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_0020f5c0.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 extern unsigned char *DAT_003f3474;
 extern void FUN_00105470(int, int);
 extern void FUN_00111aa4(int, int, int);

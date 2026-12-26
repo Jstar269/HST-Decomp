@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000010dc end=0x00001178 symbol=FUN_000010dc lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" char *FUN_000010dc(char *p, unsigned *out)
 {
   int v = *p;

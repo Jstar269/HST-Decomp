@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a0e88 end=0x002a1000 symbol=FUN_002a0e88 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: member pointers released in reverse order (inline user dtors give the doubled null checks), base dtor FUN_00056cb0(this, 0), then operator delete(this) when delete_flag > 0. Names provisional. */
 extern "C" {
 extern char DAT_00309e9c[];

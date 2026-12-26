@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d1fe0 end=0x001d2088 symbol=FUN_001d1fe0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed the object layout, wrote the min as `(float)(w96+1) > b ? b : (float)(w96+1)` (the repeated expression is what puts the computed value in $f0 and the bound in $f1) and kept the trunc/div lerp; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed the object layout, wrote the min as `(float)(w96+1) > b ? b : (float)(w96+1)` (the repeated expression is what puts the computed value in $f0 and the bound in $f1) and kept the trunc/div lerp; exact match verified; names and types await human review. */
 
 struct Obj {
     char pad_00[0x60];

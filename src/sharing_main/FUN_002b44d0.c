@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b44d0 end=0x002b4648 symbol=FUN_002b44d0 lang=c99 data=0x003a9850 */
-/* Hand-written reconstruction (port of src/eboot/FUN_002a4d40_002a4d40.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003a9850-0x003a988e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_002a4d40_002a4d40.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003a9850-0x003a988e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/savedata_screen.h"
 
 extern unsigned char DAT_003b8ec6;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b7fe4 end=0x001b8050 symbol=FUN_001b7fe4 lang=c99 */
 /* Clone of src/sharing_main/decrement_countdown_001c5ca4.c (hstclone.py tag u6cr5e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed the fields and retained state as the second helper argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed the fields and retained state as the second helper argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_0034179c;

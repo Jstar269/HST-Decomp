@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011d3d0 end=0x0011d550 symbol=FUN_0011d3d0 lang=c99 helpers=FUN_0011cc90@0x0011cc90-0x0011cde0 */
-/* Hand-written reconstruction (port of src/eboot/vbase_ctor_00113194.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/vbase_ctor_00113194.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002cc260;

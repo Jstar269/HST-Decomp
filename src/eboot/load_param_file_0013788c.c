@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0013788c end=0x00137940 symbol=FUN_0013788c lang=c99 data=0x002db9bc */
-/* Ghidra pseudocode (hstgen.py tag s256c) corrected by hand: typed char buffers, variadic sprintf-style prototype, do/while with unsigned counter; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002db9bc-0x002db9e1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag s256c) corrected by an AI agent: typed char buffers, variadic sprintf-style prototype, do/while with unsigned counter; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002db9bc-0x002db9e1) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern int DAT_003313c4;
 extern int DAT_003402a4;
 extern int FUN_000143b0(char *, const char *, ...);

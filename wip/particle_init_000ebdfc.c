@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ebdfc end=0x000ec0ec symbol=FUN_000ebdfc lang=c99 */
-/* Hand-written reconstruction from the disassembly; near miss, not installed. See the trailing note. */
+/* Reconstruction by an AI agent from the disassembly; near miss, not installed. See the trailing note. */
 #include "hst/types.h"
 
 extern void *DAT_00307728;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a3818 end=0x001a3b2c symbol=FUN_001a3818 lang=c++ rodata=0x002d2da0 */
 /* Clone of src/eboot/process_entry_queue_00196ef4.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idioms: dense 0..13 switch (rodata=0x2d2da0) with case 0 ending in 'continue' (the others 'break'), counter n declared before the loop counter, the sprite slot read as self->spr[n] with 'n++' as the LAST statement of case 7, int (not short) arithmetic in the rect stores; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: dense 0..13 switch (rodata=0x2d2da0) with case 0 ending in 'continue' (the others 'break'), counter n declared before the loop counter, the sprite slot read as self->spr[n] with 'n++' as the LAST statement of case 7, int (not short) arithmetic in the rect stores; exact match verified; names and types await human review. */
 struct Dev {
   virtual void v0();
   virtual void v1();

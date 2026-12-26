@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00166b7c end=0x00166ba0 symbol=FUN_00166b7c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/vec_block.h"
 
 /* Store a 4-float vector at +0x20. */

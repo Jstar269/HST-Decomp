@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dd048 end=0x001dd10c symbol=FUN_001dd048 lang=c++ */
 /* Clone of src/eboot/copy_if_001ce96c.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* remove_copy_if over a range of object pointers with a negated predicate (i.e. copy_if): the 80-byte
    predicate functor arrives by value (pointer in t0, copied into the frame), its operator() is 0x1cef8c and
    returns int; the not1-style wrapper returns `!p(x)` as bool (retail's sltu/xori pair). Iterators are a

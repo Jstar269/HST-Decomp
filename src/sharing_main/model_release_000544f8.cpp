@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000544f8 end=0x000545c4 symbol=FUN_000544f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Releases what a model (the object of model.cpp: loader 0x0005427c, destructor 0x000541d8 call this) holds: the object at +0x10 through its
    deleting destructor FUN_0004afe4(p, 1), the buffer at +0x0c (FUN_000104e0), the i3d handle at +0x08 (FUN_0005043c with the
    texture-name vector at +0x24, FUN_00054954 = release_items_00054954.cpp, lock/unlock pair around FUN_0004f404), the array

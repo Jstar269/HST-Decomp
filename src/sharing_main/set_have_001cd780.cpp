@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cd780 end=0x001cd7f8 symbol=FUN_001cd780 lang=c++ */
-/* Hand-written reconstruction: clone of the source of set_have_001cd7f8.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of set_have_001cd7f8.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* menuglobal.cpp (debug build, line 2005): stores the "have" state of item idx (0..639, byte table at +0xd4c,
    the inline range-checked accessor of the EBOOT indexed_slot_address_0016b390 family) after asserting
    0 <= p_have < eDAT_HAVE_NUM (7). FUN_001c9440 is the module's empty variadic assert printer. Names provisional. */

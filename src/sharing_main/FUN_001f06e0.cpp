@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f06e0 end=0x001f077c symbol=FUN_001f06e0 lang=c++ */
 /* Clone of src/eboot/FUN_001e248c.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Hand-written from the disassembly; exact match verified. Names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Written by an AI agent from the disassembly; exact match verified. Names and types await human review. */
 /* Matching idiom: the seventh call's second argument is the VALUE of the pointer field at +0x2468
    (the earlier calls take its address), which is what makes the last argument setup `lw a1,9320(s0)` +
    `addiu a0,s0,9344` in the jal delay slot. */

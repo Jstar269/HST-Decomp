@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170a08 end=0x00170b30 symbol=FUN_00170a08 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/step_index_00170a08.c, rewritten against the disassembly; MATCH-PENDING matching idiom: current is a long only so that it gets its own register beside index; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/step_index_00170a08.c, rewritten against the disassembly; MATCH-PENDING matching idiom: current is a long only so that it gets its own register beside index; exact match verified; names and types await human review. */
 
 struct Player;
 

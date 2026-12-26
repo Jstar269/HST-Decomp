@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00198aa8 end=0x00198cb8 symbol=FUN_00198aa8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Measures the pixel height of a text string (sibling of text_layout_string_00197834.cpp and copy_string_tokens_00198098.cpp; called in set_text_and_measure_0010ef0c.cpp to compute o->f904): initializes the style with default values (scales 1, unk22=-32, unk24=16) or copies the one passed in; walks string tokens with FUN_000447b8; control codes 7,8,11,12 skipped via FUN_00198cb8; '*Y' adds single-digit vertical skip; newline adds line height and resets line height to 0; other glyphs query FUN_0004490c and update line height. */
 #include "hst/text_draw.h"
 #include "hst/glyph_style.h"

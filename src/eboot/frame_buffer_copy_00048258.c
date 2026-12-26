@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00048258 end=0x000483d0 symbol=FUN_00048258 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 /* The frame buffer is 512 pixels wide at two bytes per pixel. */
 enum { FRAME_ROW_BYTES = 1024 };

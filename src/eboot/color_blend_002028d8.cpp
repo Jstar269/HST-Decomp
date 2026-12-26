@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002028d8 end=0x00202a68 symbol=FUN_002028d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* A phase value f10 is scaled by 512/pi into an integer blend factor k (double multiply, truncated by __fixdfsi) and by 2/pi into a float blend factor s (double divide by pi/2, truncated to float); k blends three colour bytes from 0xec.. towards 0xe8.. into 0xf0.., s blends two float pairs, the second result goes to every item whose state is 6. Item array length is a guess (only count items are walked). */
 struct Item {
     int state;

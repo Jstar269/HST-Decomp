@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d848 end=0x0022da30 symbol=FUN_0022d848 lang=c++ */
-/* Hand-written reconstruction from the disassembly; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; readability pass; exact match verified; names and types await human review. */
 /* Matching idiom: the 12-byte second part of a temporary is zeroed through an int pointer (`int *p = &r.a; p[0..2] = 0`);
    direct member stores, an array member, an inline Clear() member or a member-init list schedule the stores after the
    argument set-up of the following assignment call. */

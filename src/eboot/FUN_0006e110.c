@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006e110 end=0x0006e28c symbol=FUN_0006e110 lang=c99 */
 /* Clone of src/sharing_main/FUN_0006f80c.c (hstclone.py tag u1ae): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v15) corrected by hand: typed the float global and destinations and factored the indexed offset into Lookup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v15) corrected by an AI agent: typed the float global and destinations and factored the indexed offset into Lookup; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern float DAT_00331c30;

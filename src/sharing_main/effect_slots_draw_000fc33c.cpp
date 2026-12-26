@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fc33c end=0x000fcc4c symbol=FUN_000fc33c lang=c++ */
-/* Hand-written reconstruction: port of effect_slots_draw_000f6c48.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of effect_slots_draw_000f6c48.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the short-lived pictures that hang on a bone or stand at a point: projects each one, fades it in and out, sizes it by distance, shakes it, and draws it through the layout or as a cell of a sheet. */
 #pragma inline_depth(8)
 

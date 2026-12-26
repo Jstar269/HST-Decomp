@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023d948 end=0x0023db30 symbol=FUN_0023d948 lang=c++ */
 /* Clone of src/eboot/assign_string_pairs_0022d848.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the 12-byte second part of a temporary is zeroed through an int pointer (`int *p = &r.a; p[0..2] = 0`);
    direct member stores, an array member, an inline Clear() member or a member-init list schedule the stores after the
    argument set-up of the following assignment call. */

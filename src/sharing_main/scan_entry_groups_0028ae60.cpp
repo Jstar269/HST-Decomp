@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028ae60 end=0x0028b248 symbol=FUN_0028ae60 lang=c++ */
-/* Hand-written reconstruction: port of scan_entry_groups_00279b7c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scan_entry_groups_00279b7c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Entry {
   char pad[0x60];

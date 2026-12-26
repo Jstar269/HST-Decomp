@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00212d94 end=0x00212dd8 symbol=FUN_00212d94 lang=c99 */
 /* Clone of src/eboot/is_slot_kind_0020452c.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Tests whether the "kind" argument is one of 2..5 (the same set the neighbouring
    format_slot_kind_002044b4.c formats as 99). Ghidra's pseudocode claims the default case returns 0,
    but retail's default path falls through the branch-likely delay slot that holds "li v0,1", so retail

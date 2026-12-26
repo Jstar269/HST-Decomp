@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001056e8 end=0x00105e28 symbol=FUN_001056e8 lang=c++ data=0x0037f7d0 */
-/* Hand-written reconstruction: port of chip_draw_000ffdb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of chip_draw_000ffdb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws one chip of a sheet: transforms its two corners, tints it, looks up its texture rectangle (a missing chip is reported once and hidden), applies the flips and quarter turns, and emits it into the shared or the sheet's own list, clipped if asked. */
 
 typedef unsigned char u8;

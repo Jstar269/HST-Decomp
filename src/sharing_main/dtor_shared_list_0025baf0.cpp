@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025baf0 end=0x0025bc70 symbol=__dt__10C_0024b5a0Fv lang=c++ */
 /* Clone of src/eboot/dtor_shared_list_0024b8e8.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Destructor: the last instance deletes the shared items and gives the memory of the list back. */
 #pragma exceptions off
 #pragma opt_strength_reduction off

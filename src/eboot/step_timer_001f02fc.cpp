@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f02fc end=0x001f0560 symbol=FUN_001f02fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/result_page.h"
 #include "hst/prize_screen.h"

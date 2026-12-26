@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001caee4 end=0x001cb204 symbol=FUN_001caee4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The node lists are 16-byte holders (an empty allocator slot in front of begin/count/cap) and are released with explicit calls on each exit path, as in retail. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The node lists are 16-byte holders (an empty allocator slot in front of begin/count/cap) and are released with explicit calls on each exit path, as in retail. */
 
 struct Vec4 {
     float x, y, z, w;

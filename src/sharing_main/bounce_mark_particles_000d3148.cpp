@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d3148 end=0x000d35bc symbol=FUN_000d3148 lang=c++ */
-/* Hand-written reconstruction: port of bounce_mark_particles_000cf54c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bounce_mark_particles_000cf54c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts the particle effect of the bounce mark: 28 for a serve, otherwise (rally mode only) the number that belongs
    to the ball speed, the ball kind and the stage. */
 #include "hst/bounce_mark.h"

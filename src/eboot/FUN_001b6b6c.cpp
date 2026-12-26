@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b6b6c end=0x001b6db0 symbol=FUN_001b6b6c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-a7/v21) corrected by hand: rewrote the inverted if/else chain into the natural if/else-if order and used unsigned temps so the pointer parameter colours into s1; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a7/v21) corrected by an AI agent: rewrote the inverted if/else chain into the natural if/else-if order and used unsigned temps so the pointer parameter colours into s1; readability pass; exact match verified; names and types await human review. */
 #include "hst/state_obj.h"
 
 struct Obj144_001b6b6c {

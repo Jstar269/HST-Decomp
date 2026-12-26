@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00045af8 end=0x00045b90 symbol=FUN_00045af8 lang=c++ */
 /* Clone of src/eboot/replace_wide_string_000459f8.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma exceptions off
 struct Str {
     union {

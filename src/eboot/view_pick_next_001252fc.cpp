@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001252fc end=0x00125514 symbol=FUN_001252fc lang=c++ */
-/* Hand-written reconstruction from the disassembly, same scheme as FUN_0027c774; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, same scheme as FUN_0027c774; exact match verified; names and types await human review. */
 #include "hst/scan_slot.h"
 
 enum { SCAN_SLOTS = 224, CANDIDATES = 16 };

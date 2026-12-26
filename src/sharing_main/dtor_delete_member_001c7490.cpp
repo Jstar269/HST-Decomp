@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c7490 end=0x001c7518 symbol=FUN_001c7490 lang=c++ */
 /* Clone of src/eboot/dtor_delete_member_001b97a4.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ virtual deleting-destructor call (struct with a 4-byte non-polymorphic base so the vptr is at +4), delete of the member; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ virtual deleting-destructor call (struct with a 4-byte non-polymorphic base so the vptr is at +4), delete of the member; exact match verified; names and types await human review. */
 extern char DAT_003b25c4;
 extern "C" void FUN_00000a00(void *);
 extern "C" void FUN_0001ed28(void *, int);

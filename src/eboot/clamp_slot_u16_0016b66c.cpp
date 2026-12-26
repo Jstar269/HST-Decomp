@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b66c end=0x0016b6c8 symbol=FUN_0016b66c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Blk { unsigned char pad[0x410]; short v; };
 extern Blk DAT_00341ccc;
 extern int DAT_002e04c0;

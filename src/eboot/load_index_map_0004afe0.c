@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004afe0 end=0x0004b0f8 symbol=FUN_0004afe0 lang=c99 data=0x002d08cc */
 /* Clone of src/sharing_main/load_index_map_0004b1bc.c (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d08cc-0x002d08f4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 typedef struct {
     void *f0;

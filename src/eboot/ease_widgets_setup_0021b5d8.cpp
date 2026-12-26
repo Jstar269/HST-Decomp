@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b5d8 end=0x0021b79c symbol=FUN_0021b5d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the f84 sub-object pointer is read once into a local; the three-widget loop clamps DAT_0034a170 with an inline `Clamp(const float &v, const float &lo, const float &hi)` returning `v < lo ? lo : (!(v > hi) ? v : hi)` by value (retail reloads lo/hi in the branch slots). */
 
 #pragma inline_depth(8)

@@ -560,8 +560,9 @@ def _kit_relative(path: str, home: str) -> str:
 
 
 def live_profiles() -> dict:
-    profiles = {DEFAULT_CC: {"compiler": "mwcc", "build": M.PROFILE["build"], "flags": M.PROFILE["flags"],
-                             "lang_option": "-lang", "include_env": "MWCIncludes=<repository>/include"}}
+    profiles = {name: {"compiler": "mwcc", "build": M.mwcc_build(name), "flags": M.PROFILE["flags"],
+                       "lang_option": "-lang", "include_env": "MWCIncludes=<repository>/include"}
+                for name in (DEFAULT_CC, *M.OLDER_MWCC_BUILDS)}
     home = M.gcc_home()
     for name, g in sorted(M.gcc_profiles().items()):
         if g.get("kit"):            # a secondary kit (gcc402x-*): paths relative to its own directory setting
@@ -695,9 +696,9 @@ def live_toolchain(root: Path = ROOT, workdir: Path | None = None) -> dict:
     if gcc4 is None:
         raise ProofError("toolchain", "the gcc4_home setting is not configured (the gcc402x, gcc404x, gcc404d and "
                                       "gcc333x kits are part of the lock)")
-    build = M.PROFILE["build"]
+    builds = [f"builds/{b}" for b in (M.PROFILE["build"], *M.OLDER_MWCC_BUILDS.values())]
     groups, env_lines = wsl_groups([
-        ("mwcc", native, ["wibo", f"builds/{build}"]),
+        ("mwcc", native, ["wibo", *builds]),
         ("psp-gcc-1.3.1", f"{home}/psp-gcc-1.3.1", ["."]),
         ("psp-gcc-1.7.1", f"{home}/psp-gcc-1.7.1", ["."]),
         ("psp-gcc-4.0.2x", gcc4, ["psp-gcc-4.0.2x", "sony-as"]),
@@ -717,7 +718,7 @@ def live_toolchain(root: Path = ROOT, workdir: Path | None = None) -> dict:
     for g, rec in groups.items():
         rec["sha256"] = digest({"files": rec["files"], "links": rec["links"], "missing": rec["missing"],
                                 "present": rec["present"]})
-    must = {"mwcc": ["wibo", f"builds/{build}/mwccpsp.exe"], "binutils": ["psp-ld", "psp-objcopy", "psp-objdump"],
+    must = {"mwcc": ["wibo", *(f"{b}/mwccpsp.exe" for b in builds)], "binutils": ["psp-ld", "psp-objcopy", "psp-objdump"],
             "psp-gcc-1.3.1": ["bin/psp-gcc"],
             "psp-gcc-1.7.1": ["lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1"],    # an empty folder is no kit
             "psp-gcc-4.0.2x": ["psp-gcc-4.0.2x/bin/psp-gcc", "psp-gcc-4.0.2x/libexec/gcc/psp/4.0.2/cc1", "sony-as"],

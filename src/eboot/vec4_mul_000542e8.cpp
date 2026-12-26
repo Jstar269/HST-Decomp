@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000542e8 end=0x00054330 symbol=FUN_000542e8 lang=c++ */
 /* Clone of src/eboot/vec4_mul_00192c98.cpp (hstclone.py tag c46): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

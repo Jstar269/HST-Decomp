@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018dcb0 end=0x0018dcf4 symbol=FUN_0018dcb0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by hand: early return guard, prototyped callee with float parameter; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by an AI agent: early return guard, prototyped callee with float parameter; exact match verified; names and types await human review. */
 typedef struct Child Child;
 typedef struct Parent {
   int pad;

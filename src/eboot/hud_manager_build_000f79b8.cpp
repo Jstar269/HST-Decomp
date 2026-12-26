@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f79b8 end=0x000f7e30 symbol=FUN_000f79b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly, starting from an earlier Ghidra-shaped near-miss draft (lane fm11), retyped; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(HudMainPane *)operator new(sizeof(HudMainPane))` then `if (main) main = ctor(main, 0)`: the pane class is polymorphic with an out-of-line constructor, and `new HudMainPane(0)` gives a saved-register form instead. */
+/* Reconstruction by an AI agent from the disassembly, starting from an earlier Ghidra-shaped near-miss draft (lane fm11), retyped; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(HudMainPane *)operator new(sizeof(HudMainPane))` then `if (main) main = ctor(main, 0)`: the pane class is polymorphic with an out-of-line constructor, and `new HudMainPane(0)` gives a saved-register form instead. */
 #include "hst/hud_manager.h"
 
 #pragma opt_unroll_loops off

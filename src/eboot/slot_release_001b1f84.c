@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1f84 end=0x001b2040 symbol=FUN_001b1f84 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Earlier near miss wip/slot_release_001b1f84.c (registers only) fixed by the inline early-return HasSlot() form with the identical-layout SlotViewAlias for the reload, see release_slot_handle_001b4848.c. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
+/* Earlier near miss (registers only) fixed by the inline early-return HasSlot() form with the identical-layout SlotViewAlias for the reload, see release_slot_handle_001b4848.c. */
 #include "hst/slot_table.h"
 
 #define VIEW_WORDS 0x1eb /* words before the two fields (SlotTable.unk7ac / unk7b0) */

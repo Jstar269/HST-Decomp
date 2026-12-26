@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019d4d8 end=0x0019d66c symbol=FUN_0019d4d8 lang=c++ */
 /* Clone of src/eboot/deque_clear_00190cc8.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (sibling of deque_clear_0011c8f0.cpp, deque_clear_0011cca0.cpp, and deque_pop_front_0019095c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of deque_clear_0011c8f0.cpp, deque_clear_0011cca0.cpp, and deque_pop_front_0019095c.cpp); exact match verified; names and types await human review. */
 typedef void *Elem;
 typedef Elem *Block;
 

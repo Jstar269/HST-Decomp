@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118a64 end=0x00118ad4 symbol=FUN_00118a64 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 12-byte elements (42 per block): copy constructor, same shape as cdeque_copy_ctor_00118b8c.cpp.
    Base constructor 0x118ae4 takes the allocator returned by get_allocator() 0x118ce8; the elements are copied by
    init(x.begin(), x.end(), forward_iterator_tag()) 0x11c440 (deque_init_range_0011c440.cpp), with the 24-byte

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ea50 end=0x0008ef40 symbol=FUN_0008ea50 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ball: takes over the ground of the court when it changes, moves the ball along its route, reports a
    bounce in or out of the court, and shows the trail once the rally is long enough. */
 #include "hst/avatar_route.h"

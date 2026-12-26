@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000665a4 end=0x00066700 symbol=FUN_000665a4 lang=c++ */
-/* Hand-written reconstruction: clone of the source of csv_reader_get_by_keys_00066448.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of csv_reader_get_by_keys_00066448.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp: look a cell up by row key and column key (two C-string map finds 0x670b4, -1 when absent),
    assert both are valid ("false", line 289), and return the cell through its second virtual (slot 1; return
    type unknown, int assumed). Twin of csv_reader_get_by_row_key_00066bb0. */

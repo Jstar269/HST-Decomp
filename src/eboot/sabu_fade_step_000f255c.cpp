@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f255c end=0x000f27a0 symbol=FUN_000f255c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/sabu_pane.h"
 #include "hst/adhoc_net.h"
 #include "hst/scene.h"

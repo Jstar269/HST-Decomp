@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c0214 end=0x002c1e5c symbol=FUN_002c0214 lang=c++ helpers=FUN_002c0090@0x002c0090-0x002c00bc */
-/* Hand-written reconstruction: port of npc_list_update_002b07c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of npc_list_update_002b07c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the NPC list: the buttons, the question before a jump to a character's place, the seal and the message of a
    cleared lobby, then the numbers, the key guide and the cards, which slide while the list scrolls. */
 #include "hst/npc_list_screen.h"

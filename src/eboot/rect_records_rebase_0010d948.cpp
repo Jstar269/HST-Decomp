@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010d948 end=0x0010db54 symbol=FUN_0010d948 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Copies n 36-byte records into a local buffer (memberwise copy: the user constructor makes MWCC copy field by field, ints with lw, shorts with lh), reads the first record's rectangle, rebases every record's rectangle to (0, 0, w, h), then passes the buffer on. Matching idiom: `Elem() {}` for the memberwise copy; the statement order fx, w, h, fy fixes the register choice. */
 struct Elem {
     int a;

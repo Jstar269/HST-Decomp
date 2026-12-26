@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aad30 end=0x002aaf94 symbol=FUN_002aad30 lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. The local logger is placed by helpers=. */
 #include "hst/net_xfer.h"
 
 extern const char DAT_002db9d4[];

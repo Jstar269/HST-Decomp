@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164c60 end=0x00164d00 symbol=FUN_00164c60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Map the normalised position from 0x1646a0 (inverted, 1 - t) onto an index of the table behind 0x341510
    (count at +4) and clamp it to [global minimum 0x2e03b0, count - 2]. The clamp must take lo/hi by const
    reference (inline): that gives retail's second, separate load of the minimum for the return value.

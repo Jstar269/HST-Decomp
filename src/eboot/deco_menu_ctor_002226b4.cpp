@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002226b4 end=0x00222a00 symbol=__ct__10C_002226b4Fb lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the prize display (hst/prize_display.h shows the same object as a plain record): loads the layout,
    makes the two star effects and looks up the panes and items. */
 enum { STARS = 16, PANES = 2, ITEMS = 11 };

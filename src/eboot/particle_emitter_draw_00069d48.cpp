@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00069d48 end=0x0006a044 symbol=FUN_00069d48 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Draw the particles of an emitter (see particle_emitter_ctor_0006a3e8.cpp): collect the primitives in the buffer of
    the current texture, send the buffer whenever the texture or the blend mode changes, and stop when a buffer is
    full. With the debug hook set, also show the joint of every emit entry. */

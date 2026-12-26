@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00232660 end=0x00232b24 symbol=FUN_00232660 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #define SLOT_COUNT 10
 
 struct Rect { char pad00[4]; short x0, y0, x1, y1; };

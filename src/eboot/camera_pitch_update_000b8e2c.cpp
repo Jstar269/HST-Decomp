@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b8e2c end=0x000b91fc symbol=FUN_000b8e2c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the player query is ONE && expression into a bool; the old f78 is loaded in both arms (`pos.y = self->f78`, the register Ghidra shares with the player y); the second f78 read goes through an identical-layout ObjB alias and the body re-reads `target` through a volatile view so neither is CSE'd with the compare (retail reloads both); `float s = F(..) * K; (c = G)->f200 = s;` keeps the multiply before the pointer load; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the player query is ONE && expression into a bool; the old f78 is loaded in both arms (`pos.y = self->f78`, the register Ghidra shares with the player y); the second f78 read goes through an identical-layout ObjB alias and the body re-reads `target` through a volatile view so neither is CSE'd with the compare (retail reloads both); `float s = F(..) * K; (c = G)->f200 = s;` keeps the multiply before the pointer load; names and types await human review. */
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r0, r1, r2, r3; };
 

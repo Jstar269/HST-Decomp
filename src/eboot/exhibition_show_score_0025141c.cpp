@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025141c end=0x00251604 symbol=FUN_0025141c lang=c++ data=0x002fcbd0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the two readers of the score table add up the address in their parameters (`score[!single][who]` puts the address of the table last), and they take the table at different places. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the two readers of the score table add up the address in their parameters (`score[!single][who]` puts the address of the table last), and they take the table at different places. */
 #include "hst/exhibition_menu.h"
 
 /* Results of one character: [3] is the best score, [4] is negative while the fourth level is closed. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002af480 end=0x002af5b0 symbol=FUN_002af480 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* EXACT. Three findings, the first two general:
    * LOCAL DECLARATION ORDER SETS THE s/t REGISTERS IN REVERSE. Declaring `struct Elem *src;` before
      `dst` (assigning src on a separate line afterwards) is what flips dst=v1 into retail's dst=t2 and

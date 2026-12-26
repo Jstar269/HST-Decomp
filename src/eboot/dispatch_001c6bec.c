@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6bec end=0x001c6cac symbol=FUN_001c6bec lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: used a direct nonnegative signed guard; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: used a direct nonnegative signed guard; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/gimmick_mgr.h"
 

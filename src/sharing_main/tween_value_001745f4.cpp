@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001745f4 end=0x00175fd4 symbol=FUN_001745f4 lang=c++ rodata=0x002d22c0 */
-/* Hand-written reconstruction: port of tween_value_00168430.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tween_value_00168430.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Value of a tween between two numbers at its present time. The kind says how the way from the first to the last value is
    covered: straight, slower or faster at one end, there and back, or running down. */
 #define TweenValue FUN_001745f4

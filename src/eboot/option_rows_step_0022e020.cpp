@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022e020 end=0x0022e64c symbol=FUN_0022e020 lang=c++ rodata=0x002c9b74 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/option_rows.h"
 #include "hst/pad_state.h"
 

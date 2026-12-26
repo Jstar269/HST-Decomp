@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00265d00 end=0x00265d68 symbol=FUN_00265d00 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: reconstructed C++ virtual method calls on the object and subobject, supplied the missing DAT_003386c8 argument to FUN_0008d994; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: reconstructed C++ virtual method calls on the object and subobject, supplied the missing DAT_003386c8 argument to FUN_0008d994; exact match verified; names and types await human review. */
 
 extern "C" {
 extern void *DAT_003386c8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fbfa8 end=0x000fc08c symbol=FUN_000fbfa8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: rebuilt with a 32-entry slot table struct (64-byte stride starting at +0x30), first-free-slot search with break-free loop, and the quotient/remainder computed before the free-slot test; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: rebuilt with a 32-entry slot table struct (64-byte stride starting at +0x30), first-free-slot search with break-free loop, and the quotient/remainder computed before the free-slot test; exact match verified; names and types await human review. */
 extern "C" unsigned FUN_0001342c();
 
 struct Slot {

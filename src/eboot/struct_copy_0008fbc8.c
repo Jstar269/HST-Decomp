@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008fbc8 end=0x0008fcc8 symbol=FUN_0008fbc8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restructured as a struct whose words at +0x38..0x40 and +0x80/+0x84 are int (lw/sw) while the rest are float (lwc1/swc1); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restructured as a struct whose words at +0x38..0x40 and +0x80/+0x84 are int (lw/sw) while the rest are float (lwc1/swc1); exact match verified; names and types await human review. */
 typedef struct S {
   float a[14];
   int b[3];

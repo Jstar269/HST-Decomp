@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006d518 end=0x0006d574 symbol=FUN_0006d518 lang=c99 */
 /* Clone of src/eboot/tree_insert_pos_0006bed4.c (hstclone.py tag a0db26hsEB): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Node {
     struct Node *left;
     struct Node *right;

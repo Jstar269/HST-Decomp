@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000cc718 end=0x000ce044 symbol=FUN_000cc718 lang=c++ */
-/* Hand-written reconstruction: port of effect_scene_update_000c8b78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of effect_scene_update_000c8b78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the effect scene: keeps the shot effects at the ball, runs the charge effect and the per-player effects,
    and sends the ground marks for the frames of a motion on which a foot or a hand touches the court. */
 #define MARK_VEC_ADD FUN_00022440

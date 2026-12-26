@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00236f44 end=0x00236fe8 symbol=FUN_00236f44 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct False {};
 struct Elem { int w[140]; };

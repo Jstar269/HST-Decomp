@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001beb1c end=0x001bee24 symbol=FUN_001beb1c lang=c++ */
-/* Hand-written reconstruction: port of gallery_voice_play_001b10b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gallery_voice_play_001b10b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct SoundPlayer;
 

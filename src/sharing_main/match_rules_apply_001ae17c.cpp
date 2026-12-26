@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ae17c end=0x001ae344 symbol=FUN_001ae17c lang=c++ */
-/* Hand-written reconstruction: port of match_rules_apply_001a0bb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of match_rules_apply_001a0bb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Settings {
     char pad0000[0x1038];

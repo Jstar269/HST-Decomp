@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00131e00 end=0x00132124 symbol=FUN_00131e00 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Set up the camera move of a shot: the camera's own first point, the first ball point and the ball point it ends at,
    with their times, the player it follows and whether that player is the opponent. */
 struct Vec4 {

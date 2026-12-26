@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018f598 end=0x0018fae8 symbol=FUN_0018f598 lang=c++ */
-/* Hand-written reconstruction: port of character_card_update_00182ea4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of character_card_update_00182ea4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Refreshes the character card of the select screen for character `id`: portrait frame, name, handedness icons,
    new/known caption and level. A locked entry shows blanks, the two "no character" ids hide the card. */
 struct ColorWords {

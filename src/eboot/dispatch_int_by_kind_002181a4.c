@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002181a4 end=0x002182a0 symbol=FUN_002181a4 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (inputs/pseudocode/ram-0x002181a4.c, no hstgen tag) corrected by hand: the if-chain rewritten as a switch with cases in source order and the result initialised after the pointer computation; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (a generated draft, no hstgen tag) corrected by an AI agent: the if-chain rewritten as a switch with cases in source order and the result initialised after the pointer computation; readability pass; exact match verified; names and types await human review. */
 #include "hst/row_tables.h"
 
 extern RowTables *DAT_00341508;

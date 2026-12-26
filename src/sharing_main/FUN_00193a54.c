@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00193a54 end=0x00193b70 symbol=FUN_00193a54 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512b) corrected by hand: the object parameter typed char * (pointer arithmetic, as struct member addresses compile); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512b) corrected by an AI agent: the object parameter typed char * (pointer arithmetic, as struct member addresses compile); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_00388048;

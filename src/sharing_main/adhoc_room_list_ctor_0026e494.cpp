@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026e494 end=0x0026e5f8 symbol=FUN_0026e494 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 struct SpriteItem {
     char pad[0x48];
 };

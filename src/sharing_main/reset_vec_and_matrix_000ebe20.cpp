@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ebe20 end=0x000ebfc0 symbol=FUN_000ebe20 lang=c++ */
 /* Clone of src/eboot/reset_vec_and_matrix_000e6e24.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V4 { float x, y, z, w; V4() {} } __attribute__((aligned(16)));
 struct M4 { V4 r0, r1, r2, r3; };
 struct EmptyTag {};

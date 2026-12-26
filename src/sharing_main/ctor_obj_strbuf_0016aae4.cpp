@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016aae4 end=0x0016abec symbol=FUN_0016aae4 lang=c++ data=0x00385d04 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00385d04-0x00385d09) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00385d04-0x00385d09) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Constructor of an object (base ctor FUN_00061cb0, vptr DAT_003b2348) that owns a string buffer allocated in the ctor: the StrBuf body is the inline ctor of src/sharing_main/ctor_string_buf_0016a838.cpp with the constant string DAT_00385d04. Matching idioms: `p = alloc(32); if (p) p->init(..); self->buf = p;` (an inline `new StrBuf(..)` gives a plain beqz instead of the shared-store beqzl), the buffer pointer zeroed first, and the trailing pair cleared by `unsigned k = 0; do { a[k] = 0; } while (++k < 2);` (a for loop unrolls). Names provisional. */
 struct Alloc {};
 extern "C" {

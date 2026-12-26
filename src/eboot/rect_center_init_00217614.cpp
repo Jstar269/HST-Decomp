@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00217614 end=0x00217704 symbol=FUN_00217614 lang=c++ */
 /* Clone of src/sharing_main/rect_center_init_002266bc.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rect {
     int id;
     short x0, y0, x1, y1;

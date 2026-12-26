@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b9208 end=0x000b939c symbol=FUN_000b9208 lang=c++ data=0x002d49dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002d49dc-0x002d4a3f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (5 strings, 0x002d49dc-0x002d4a3f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

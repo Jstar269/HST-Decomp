@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aeb5c end=0x002aec70 symbol=FUN_002aeb5c lang=c99 */
 /* Clone of src/eboot/stream_buffer_advance_0029f818.c (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 extern void *FUN_00011090(void *dest, const void *src, int n);

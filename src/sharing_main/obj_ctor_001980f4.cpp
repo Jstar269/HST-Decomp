@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001980f4 end=0x00198190 symbol=FUN_001980f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (statement order as in the EBOOT twin src/eboot/obj_ctor_0018b944.cpp, here with a typed layout); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (statement order as in the EBOOT twin src/eboot/obj_ctor_0018b944.cpp, here with a typed layout); exact match verified; names and types await human review. */
 /* Constructor: base init FUN_0001ec44, vtable DAT_003b2428, registers itself in DAT_003ea86c, clears its
    state, keeps the two arguments at +0x48/+0x4c, runs FUN_00198c8c and installs three callbacks. */
 typedef void (*Callback)();

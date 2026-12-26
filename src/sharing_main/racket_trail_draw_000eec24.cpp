@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000eec24 end=0x000ef600 symbol=FUN_000eec24 lang=c++ rodata=0x002cc5bc */
-/* Hand-written reconstruction: port of racket_trail_draw_000e9b50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of racket_trail_draw_000e9b50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws a racket trail: a smooth ribbon through the recorded racket lines, sixteen steps to a segment, that fades in
    towards the newest line. */
 #pragma inline_depth(8)

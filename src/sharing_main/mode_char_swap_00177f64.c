@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00177f64 end=0x0017803c symbol=FUN_00177f64 lang=c99 */
-/* Hand-written reconstruction from the disassembly (same source as the EBOOT sibling src/eboot/mode_char_swap_0016bcec.c, addresses substituted); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same source as the EBOOT sibling src/eboot/mode_char_swap_0016bcec.c, addresses substituted); exact match verified; names and types await human review. */
 extern int DAT_003f39a8;
 extern void FUN_002446f8(int *);
 extern void FUN_0024476c(int *);

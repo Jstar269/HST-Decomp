@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d0f0 end=0x0015d16c symbol=FUN_0015d0f0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: indexed the global destination array instead of walking a local output pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: indexed the global destination array instead of walking a local output pointer; readability pass; exact match verified; names and types await human review. */
 #include "hst/profile_data.h"
 
 #define TABLE_SIZE 256 /* entries in the flag table */

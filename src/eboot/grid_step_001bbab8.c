@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bbab8 end=0x001bbc58 symbol=FUN_001bbab8 lang=c99 */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_001bbab8.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_001bbab8.c); exact match verified; names and types await human review. */
 typedef struct Ent { unsigned char st; char pad; } Ent;
 typedef struct Sub { char pad[0x34c]; Ent tab[640]; } Sub;
 typedef struct Grid { char pad[0x80]; Sub sub; } Grid;

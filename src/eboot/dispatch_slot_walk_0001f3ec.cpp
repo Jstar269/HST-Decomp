@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001f3ec end=0x0001f540 symbol=FUN_0001f3ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (rebuilt as C++ with real virtual calls from the dsn2 near miss); matching idiom: the three virtual notifies go through static inline helpers taking an unused empty Tag by value, which reserves the retail frame's 16 spare bytes at no instruction cost; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (rebuilt as C++ with real virtual calls from the dsn2 near miss); matching idiom: the three virtual notifies go through static inline helpers taking an unused empty Tag by value, which reserves the retail frame's 16 spare bytes at no instruction cost; exact match verified; names and types await human review. */
 struct Tag {};
 
 struct Obj;

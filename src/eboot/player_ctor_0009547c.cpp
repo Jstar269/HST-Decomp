@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009547c end=0x00095d0c symbol=__ct__10C_0009547cFiii lang=c++ data=0x002d4368 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d4368-0x002d4377) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d4368-0x002d4377) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Player constructor (Player.cpp per the Sharing twin's assert): base ctor 0x1f06c, own vtable 0x30729c, then
    members in declaration order - inline scalar initialisers, two identity matrices copied memberwise from
    the global identity (unscheduled lwc1/swc1 pairs), a sub-object at 0x1b0 whose members have out-of-line

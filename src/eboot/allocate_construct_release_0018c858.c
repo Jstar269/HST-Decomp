@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018c858 end=0x0018c8b8 symbol=FUN_0018c858 lang=c99 */
 /* Clone of src/sharing_main/allocate_construct_release_00199038.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: reused the allocation result through construction, copy, and release; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: reused the allocation result through construction, copy, and release; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_003415a8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d4e0 end=0x0022d604 symbol=FUN_0022d4e0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x21df6c. Updates three two-digit counters: stores value + 1 unless n is -1, then for each
    counter shows the tens sprite (hidden for the selected one once the value reaches 10) and sets the
    tens/ones sprite cells from the per-counter base table DAT_00398a60 (72-byte rows); n == -1 shows the

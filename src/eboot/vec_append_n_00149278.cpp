@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00149278 end=0x0014943c symbol=FUN_00149278 lang=c++ */
 /* Clone of src/sharing_main/vec_append_n_00154b60.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer, instance whose element is 40 bytes
    (modelled as int w[10]). Same retail code as src/sharing_main/vec_append_n_000678fc.cpp (12-byte
    element); this file was adapted from it: only sizeof(Elem), the derived max_size() constants and the

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001938d8 end=0x00193a28 symbol=FUN_001938d8 lang=c++ data=0x002e1424 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x002e1424-0x002e1458) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x002e1424-0x002e1458) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
 /* One-time loader of the challenge table (path pointer at 0x2e1454, "data/menu/challenge/Challenge Ma..."):
    read the file through 0x4cad0, check its size against a leading 108-byte-record count, create the table
    object (count + record array; the array comes from operator new[] 0xa90 and the array constructor helper

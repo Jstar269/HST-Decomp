@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cf7dc end=0x001cf8c4 symbol=FUN_001cf7dc lang=c99 */
 /* Clone of src/eboot/reset_state_001c15c8.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed struct offsets and loop without unrolling; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed struct offsets and loop without unrolling; exact match verified; names and types await human review. */
 
 extern char DAT_003f39a8;
 extern void FUN_001cf558(void);

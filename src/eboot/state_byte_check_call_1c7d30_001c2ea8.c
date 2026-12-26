@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2ea8 end=0x001c2f90 symbol=FUN_001c2ea8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed the two DAT pointers as structs, FUN_002afcd0 as int and &DAT_0034179c as the address; kept the byte read as a uchar local and the second pointer in a local (matching idioms for register colours); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed the two DAT pointers as structs, FUN_002afcd0 as int and &DAT_0034179c as the address; kept the byte read as a uchar local and the second pointer in a local (matching idioms for register colours); readability pass; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 
 typedef struct Pick { char pad[0x169]; unsigned char active; unsigned char col; unsigned char row; } Pick;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110120 end=0x0011016c symbol=FUN_00110120 lang=c++ */
 /* Clone of src/eboot/rotate_fwd_0010a360.cpp (hstclone.py tag lnmc): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: one-pointer Cursor wrapper for the middle iterator; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: one-pointer Cursor wrapper for the middle iterator; exact match verified; names and types await human review. */
 struct Cursor {
   int *p;
   Cursor(int *value) : p(value) {}

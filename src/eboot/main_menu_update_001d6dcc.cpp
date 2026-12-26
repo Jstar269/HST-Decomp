@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d6dcc end=0x001d764c symbol=FUN_001d6dcc lang=c++ rodata=0x002c6974 */
-/* Hand-written reconstruction from the disassembly (layout from hst/wheel_slots.h, states as in wheel_change_state_001d57f0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (layout from hst/wheel_slots.h, states as in wheel_change_state_001d57f0.cpp); exact match verified; names and types await human review. */
 #include "hst/wheel_slots.h"
 #include "hst/text_bank_lookup.h"
 

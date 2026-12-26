@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186d64 end=0x00186d7c symbol=FUN_00186d64 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/slide_screen.h"
 
 extern void FUN_0010b980();

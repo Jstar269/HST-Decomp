@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00216fb0 end=0x0021704c symbol=FUN_00216fb0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1) corrected by hand: typed Out/Ent/Res structs and indexed loop over out[i]/ent[i]; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1) corrected by an AI agent: typed Out/Ent/Res structs and indexed loop over out[i]/ent[i]; exact match verified; names and types await human review. */
 typedef struct Res { int a; int pad[7]; int b; } Res;
 typedef struct Ent { unsigned char id; char name[32]; } Ent;
 typedef struct Out { Res *r; int b; int a; } Out;

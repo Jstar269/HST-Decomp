@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00294b88 end=0x00294d9c symbol=FUN_00294b88 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/init_slots_00283660.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/init_slots_00283660.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 #include "hst/adhoc_net.h"

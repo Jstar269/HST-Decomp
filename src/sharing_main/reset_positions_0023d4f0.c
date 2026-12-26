@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023d4f0 end=0x0023d59c symbol=FUN_0023d4f0 lang=c99 */
 /* Clone of src/eboot/reset_positions_0022d3f0.c (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (the two position globals are extern const, so retail's loads schedule above the frame save and the first store); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the two position globals are extern const, so retail's loads schedule above the frame save and the first store); names and types await human review. */
 extern float DAT_0039bd6c;
 extern const float DAT_003f3684;
 extern const float DAT_003f3688;

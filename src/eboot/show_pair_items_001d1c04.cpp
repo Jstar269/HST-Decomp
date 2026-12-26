@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d1c04 end=0x001d1e6c symbol=FUN_001d1c04 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pair_items_obj.h"
 struct Helper {
     virtual void m0();

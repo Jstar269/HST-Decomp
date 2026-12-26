@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00042bec end=0x00042dd8 symbol=FUN_00042bec lang=c++ rodata=0x002bc148 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Info {
     char pad0[0x50];
     unsigned short w;

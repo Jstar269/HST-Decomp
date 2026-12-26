@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002afa48 end=0x002afaf8 symbol=FUN_002afa48 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the table cursor and comparison, preserved the fixed-point value types, and reversed the zero-flag arm; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the table cursor and comparison, preserved the fixed-point value types, and reversed the zero-flag arm; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Less { int operator()(int a, int b) const { return a < b; } };
 extern unsigned char *DAT_0034b5d4;

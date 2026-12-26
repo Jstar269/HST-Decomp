@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d6ffc end=0x000d70c4 symbol=FUN_000d6ffc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Split buffer of 64-byte elements: append n copies of x after the current contents (inlined placement new + memberwise float copy). Names provisional. */
 struct Elem { float f[16]; };
 class Buf {

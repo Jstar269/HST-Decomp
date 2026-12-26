@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006e28c end=0x0006e7dc symbol=FUN_0006e28c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Give the four corners of a quad a grey colour with this alpha, in the next vertex buffer of its batch
    (FUN_0006e110.c sets the four positions the same way). */
 typedef unsigned char u8;

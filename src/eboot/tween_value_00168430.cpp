@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00168430 end=0x00169e10 symbol=FUN_00168430 lang=c++ rodata=0x002c1dc8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Value of a tween between two numbers at its present time. The kind says how the way from the first to the last value is
    covered: straight, slower or faster at one end, there and back, or running down. */
 #define TweenValue FUN_00168430

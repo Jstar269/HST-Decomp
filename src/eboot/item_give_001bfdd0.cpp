@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bfdd0 end=0x001c02e0 symbol=FUN_001bfdd0 lang=c++ rodata=0x002c62a4 helpers=FUN_001be424@0x001be424-0x001be450 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Gives the player an item: sets the "have" state of one entry of the table the kind names, or adds to the invitation
    and money counters within their limits. */
 enum {

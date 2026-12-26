@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f3bd8 end=0x000f3d9c symbol=FUN_000f3bd8 lang=c++ */
-/* Hand-written reconstruction: port of vertex_color_pack_000ee510.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: DAT_0037da94 is declared volatile, because retail loads each scale again after a store that cannot change it; FUN_000f3b14, which writes the table, is also exact with it. */
+/* Reconstruction by an AI agent: port of vertex_color_pack_000ee510.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: DAT_0037da94 is declared volatile, because retail loads each scale again after a store that cannot change it; FUN_000f3b14, which writes the table, is also exact with it. */
 enum { ROWS = 3, LAST_ROW = 2 };
 
 struct Rect {

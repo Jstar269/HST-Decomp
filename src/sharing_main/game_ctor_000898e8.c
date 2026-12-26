@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000898e8 end=0x00089ab4 symbol=FUN_000898e8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Game.cpp (from the assert strings): Game constructor, debug build of EBOOT 0x00088258 with the g_pGame / Player::s_pScene / Ball::s_pScene asserts compiled in. */
 typedef struct Game {
     void *vptr;                 /* 0x00 */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00250f68 end=0x0025112c symbol=FUN_00250f68 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/digit_display.h"
 
 extern DigitConfigRow DAT_002fc4e0[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00216d60 end=0x00216de0 symbol=FUN_00216d60 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: placed the nonzero dispatch arm first to match the target branch layout; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: placed the nonzero dispatch arm first to match the target branch layout; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_002c983c;

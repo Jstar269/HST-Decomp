@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000570d8 end=0x00057530 symbol=FUN_000570d8 lang=c++ */
-/* Hand-written reconstruction: port of finger_mirror_000564c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of finger_mirror_000564c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Offsets between the two hands of a model: where each finger bone lies relative to the other one, once the pose
    is mirrored. */
 /* the exception tables of new[] are off, as in the retail build */

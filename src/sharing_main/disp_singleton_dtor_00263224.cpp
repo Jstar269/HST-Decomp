@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00263224 end=0x00263310 symbol=FUN_00263224 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor of the class whose constructor is FUN_00262fd8 (disp_singleton_init_00262fd8.cpp): it
    releases the DAT_003f3ac4 singleton through `delete` (inline destructor, hence the second null test) before
    the base destructor FUN_0001ed28. */

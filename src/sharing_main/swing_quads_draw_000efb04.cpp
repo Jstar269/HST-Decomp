@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000efb04 end=0x000f126c symbol=FUN_000efb04 lang=c++ */
-/* Hand-written reconstruction: port of swing_quads_draw_000ea8f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of swing_quads_draw_000ea8f4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the two quads between the sixth last and the last record of the ring: one stretched forward from the recorded
    line, one stretched back. */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c1534 end=0x000c15e0 symbol=FUN_000c1534 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { TEXT_SIZE = 0x80, PAIR_COUNT = 4 };

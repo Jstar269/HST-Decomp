@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002469f4 end=0x00246e48 symbol=FUN_002469f4 lang=c++ */
 /* Clone of src/eboot/copy_record_00236890.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (started from wip/copy_record_pending_002469f4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from an earlier draft); exact match verified; names and types await human review. */
 typedef unsigned char uchar;
 #include "hst/vec.h"
 struct Pre {

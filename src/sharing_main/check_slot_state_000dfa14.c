@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dfa14 end=0x000dfb00 symbol=FUN_000dfa14 lang=c99 */
 /* Clone of src/eboot/check_slot_state_000db9f4.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 typedef struct Rec { char pad[0xe3]; unsigned char v; char pad2[0x120 - 0xe4]; } Rec;
 extern Rec DAT_003eaaf0[2];
 extern int FUN_000e30f8(void *);

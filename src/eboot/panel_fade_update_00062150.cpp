@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00062150 end=0x000622d4 symbol=FUN_00062150 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: 32-record fade loop with per-slot scale, compare chain as a switch; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: 32-record fade loop with per-slot scale, compare chain as a switch; readability pass; exact match verified; names and types await human review. */
 extern "C" unsigned char DAT_00331878;
 extern "C" float DAT_00331880[];
 extern "C" int DAT_002d105c;

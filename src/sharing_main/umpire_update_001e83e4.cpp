@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e83e4 end=0x001e8e6c symbol=FUN_001e83e4 lang=c++ rodata=0x002d73e0 */
-/* Hand-written reconstruction: port of umpire_update_001da300.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of umpire_update_001da300.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define UMPIRE_POINT C_0004c898
 #include "hst/umpire.h"
 

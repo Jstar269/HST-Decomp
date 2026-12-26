@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019d710 end=0x0019d760 symbol=replace__10S_00190880FUiUiRC10S_00190880 lang=c++ */
 /* Clone of src/eboot/replace_00190f00.cpp (hstclone.py tag s10200333g2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct SLong { unsigned int cap; unsigned int size; unsigned short *data; };

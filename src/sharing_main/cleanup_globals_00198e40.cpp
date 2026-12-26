@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00198e40 end=0x00198ee4 symbol=FUN_00198e40 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ virtual delete and pointer walk over global arrays (matching idiom: nested non-null guard); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ virtual delete and pointer walk over global arrays (matching idiom: nested non-null guard); exact match verified; names and types await human review. */
 struct VC {
     virtual ~VC();
 };

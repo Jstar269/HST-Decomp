@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b6e14 end=0x001b7400 symbol=__ct__10MenuScreenFv lang=c++ */
-/* Hand-written reconstruction: port of menu_screen_ctor_001a9848.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_screen_ctor_001a9848.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a menu screen: every item slot of the four member arrays starts out empty, then the 84-byte
    helper object is created. */
 struct Handle {

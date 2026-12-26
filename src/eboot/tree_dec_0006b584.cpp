@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006b584 end=0x0006b5f8 symbol=FUN_0006b584 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct TreeNode0006b584 {
     TreeNode0006b584 *left;

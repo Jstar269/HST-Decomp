@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f443c end=0x000f4528 symbol=FUN_000f443c lang=c++ */
 /* Clone of src/eboot/FUN_000eed74.cpp (hstclone.py tag c25unfold): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { int idx; char *name; int out; } Ent;
 
 extern "C" Ent DAT_0037de2c[];

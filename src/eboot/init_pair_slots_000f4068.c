@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f4068 end=0x000f4100 symbol=FUN_000f4068 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: declaration order reversed (iVar6 first), pointer inits in reverse order, uVar2 loaded before iVar1 in the last two blocks; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: declaration order reversed (iVar6 first), pointer inits in reverse order, uVar2 loaded before iVar1 in the last two blocks; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/inp_panes.h"
 

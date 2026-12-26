@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00237ff4 end=0x0023810c symbol=FUN_00237ff4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Appends `count` copies of a 72-byte record to the ring buffer of the object: the write slot is
    base[f16] + f4, every record is copied field by field, the slot advances by one record and the
    write index f4 is bumped (the index is re-read after the copy because the copy may alias it).

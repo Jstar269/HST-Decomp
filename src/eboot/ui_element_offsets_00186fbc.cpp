@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186fbc end=0x00187114 symbol=FUN_00186fbc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane ds10 near miss reworked, layout shared with 0x00187114); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane ds10 near miss reworked, layout shared with 0x00187114); exact match verified; names and types await human review. */
 #include "hst/slide_screen.h"
 
 struct Cfg {

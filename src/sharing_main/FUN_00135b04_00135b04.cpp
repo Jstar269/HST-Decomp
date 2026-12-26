@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00135b04 end=0x00135e88 symbol=FUN_00135b04 lang=c++ */
 /* Clone of src/eboot/FUN_0012a698_0012a698.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane w4f1 and Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane w4f1 and Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
 /* In mode 4 or 5 (in mode 12 the area id chooses the side), when the area covers one of the two positions of that side: starts a named effect, or, without the flag at 0x254, starts another one and attaches it to the object. */
 #define V(n) virtual void v##n();
 struct VObj {

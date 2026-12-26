@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00255674 end=0x00255824 symbol=FUN_00255674 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a/v2) corrected by hand: typed Obj/Item/Sub structs and float-argument prototypes, the duplicated else arms merged, flags as ints with `(x != 0) ^ 1` (matching idiom) and fire declared before active (register colours); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a/v2) corrected by an AI agent: typed Obj/Item/Sub structs and float-argument prototypes, the duplicated else arms merged, flags as ints with `(x != 0) ^ 1` (matching idiom) and fire declared before active (register colours); exact match verified; names and types await human review. */
 /* Effect object: two float fields are written. */
 typedef struct Sub {
   char pad[0xc4];

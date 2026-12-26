@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005ff00 end=0x0005ffd8 symbol=FUN_0005ff00 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v10) corrected by hand: float parameter and struct layout with wrap/clamp loops; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v10) corrected by an AI agent: float parameter and struct layout with wrap/clamp loops; exact match verified; names and types await human review. */
 typedef struct {
     char pad[0x10];
     float f10;

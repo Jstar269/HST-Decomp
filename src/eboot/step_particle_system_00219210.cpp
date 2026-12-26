@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00219210 end=0x0021986c symbol=FUN_00219210 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Step and particle types adapted from particle_set_mode_00219a50.
 #include "hst/particle_sys.h"
 

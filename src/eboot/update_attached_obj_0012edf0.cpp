@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012edf0 end=0x0012eebc symbol=FUN_0012edf0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: unsigned char flag (lbu), nested bit tests merged into one && condition, virtual call at slot 1 through a struct with a dummy virtual; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: unsigned char flag (lbu), nested bit tests merged into one && condition, virtual call at slot 1 through a struct with a dummy virtual; readability pass; exact match verified; names and types await human review. */
 /* Object attached to the camera; the second virtual slot is called with the camera object. */
 struct AttachedObj { virtual void d0(); virtual void update(int); };
 struct Settings { char pad[0x8b]; char bits; };  /* bits 2-3 and 4-5 hold two small mode fields */

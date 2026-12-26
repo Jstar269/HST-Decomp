@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1084 end=0x001e12dc symbol=FUN_001e1084 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls virtual slot 3 on each non-null widget of the screen, including a 21-entry array walked in a loop;
    the mode selects an extra call (case 0: the object at unk40 and the overall layout, case 1: a helper on a field of the host object);
    a helper then runs on the host object and a final call is made last. Names provisional. */

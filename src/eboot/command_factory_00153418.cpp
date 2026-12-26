@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00153418 end=0x00153500 symbol=FUN_00153418 lang=c++ data=0x002dc74c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc74c-0x002dc75d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc74c-0x002dc75d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 struct Mgr_00153418;

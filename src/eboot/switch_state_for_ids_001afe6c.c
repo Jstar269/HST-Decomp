@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afe6c end=0x001afef4 symbol=FUN_001afe6c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed object with a volatile state field read into a local before the table entry (retail loads it first), loop index declared before the walking pointer (s1/s0 order); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed object with a volatile state field read into a local before the table entry (retail loads it first), loop index declared before the walking pointer (s1/s0 order); readability pass; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `cur` is volatile in the header, so each use reads it again. */
 #include "hst/slot_table.h"
 
 extern int DAT_002e5970[];

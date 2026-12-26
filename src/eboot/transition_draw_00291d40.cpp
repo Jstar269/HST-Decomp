@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291d40 end=0x00292e38 symbol=FUN_00291d40 lang=c++ bss=0x0034a824 */
-/* Hand-written reconstruction from the disassembly (first draft by lane own2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (first draft by lane own2); exact match verified; names and types await human review. */
 #include "hst/slot_list_obj.h"
 
 /* The two halves of the transition: the mask closes, then opens again. */

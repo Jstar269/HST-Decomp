@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00263808 end=0x0026396c symbol=FUN_00263808 lang=c99 */
-/* Hand-written reconstruction: port of lane_sync_002534b4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lane_sync_002534b4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/info_rec.h"
 

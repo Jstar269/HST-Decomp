@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005aff8 end=0x0005b0ec symbol=FUN_0005aff8 lang=c++ */
 /* Clone of src/sharing_main/vec_reserve_move_0005bc80.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (twin of src/eboot/vec_reserve_member_00050dd8.cpp, here with the out-of-line destructor 0x5c10c and the empty tag temporaries of the sibling vec_append_0005bd74.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (twin of src/eboot/vec_reserve_member_00050dd8.cpp, here with the out-of-line destructor 0x5c10c and the empty tag temporaries of the sibling vec_append_0005bd74.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n): allocate a temporary vector of capacity n, move the old elements into it, clear the old
    storage, swap, and let the temporary's destructor (0x5c10c, called out of line) free the old block.
    Matching idiom: the empty tag arguments E_0005aff8 of the inline Move/Clear helpers (and of the out-of-line

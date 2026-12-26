@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118e90 end=0x00118ef0 symbol=FUN_00118e90 lang=c++ */
 /* Clone of src/eboot/cdeque_end_00118bfc.cpp (hstclone.py tag c36): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: end() const, returned by value through the hidden
    pointer. The iterator constructor initialises first_ from the beg_ register and end_ by re-reading the
    stored beg_ member (`end_(beg_ + d->cap_)`), which gives retail's reload from the result. Names provisional. */

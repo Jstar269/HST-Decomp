@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e1cc end=0x0025e29c symbol=FUN_0025e1cc lang=c99 */
 /* Clone of src/eboot/initialize_slots_0024df94.c (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reordered nested-loop counters and isolated the final record cursor; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters and isolated the final record cursor; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_0025e430();

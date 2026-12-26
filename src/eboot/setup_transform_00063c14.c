@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00063c14 end=0x00063d08 symbol=FUN_00063c14 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
   Same shape as setup_transform_00063b20.c: the object pointer is a type-converted local (deferring its
   callee-saved copy past the parameter copies) and the parameters are declared int,int,float, which is

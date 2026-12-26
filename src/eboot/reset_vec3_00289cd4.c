@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289cd4 end=0x00289cf4 symbol=FUN_00289cd4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Vec3_00289cd4 {

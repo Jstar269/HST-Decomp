@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f4394 end=0x001f443c symbol=FUN_001f4394 lang=c++ */
 /* Clone of src/eboot/apply_offsets_001e617c.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Virtual slot-1 call on the object held at +0x1ab0, its fields +0xf8/+0x138 set (0x10d4a8 takes the object), then two
    widget offsets updated (+0x24 = +0x28 + b / c). Matching idiom: the sub-object addresses hp = &self->h and wp = &self->w1a5c are
    locals used twice each (declared at the call that precedes the second use), which keeps them in a saved register. Names provisional. */

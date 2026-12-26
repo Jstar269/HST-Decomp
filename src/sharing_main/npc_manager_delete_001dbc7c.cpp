@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dbc7c end=0x001dbdc4 symbol=DeleteNpc__10NpcManagerFP3Npc lang=c++ */
 /* Twin of src/eboot/npc_manager_delete_001cd5a0.cpp with the Sharing module's addresses; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane p4, Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the erase tag comes first by reference, the clearing is split into two inline helpers */
+/* Reconstruction by an AI agent from the disassembly (lane p4, Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the erase tag comes first by reference, the clearing is split into two inline helpers */
 
 /* the vector helpers are expanded into the caller */
 #pragma inline_depth(8)

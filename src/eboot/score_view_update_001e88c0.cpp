@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e88c0 end=0x001e8bc4 symbol=FUN_001e88c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: second side's set count read into a local through a const-reference accessor; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: second side's set count read into a local through a const-reference accessor; exact match verified; names and types await human review. */
 #include "hst/rule_obj.h"
 
 /* Score display copied from the match rule object (DAT_00338b44). */

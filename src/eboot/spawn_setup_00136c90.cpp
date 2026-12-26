@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00136c90 end=0x00136e94 symbol=FUN_00136c90 lang=c++ */
-/* Hand-written reconstruction from the disassembly; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 #include "hst/court_spawn.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00088a44 end=0x00089648 symbol=FUN_00088a44 lang=c++ rodata=0x002be804 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 #include "hst/scene.h"
 

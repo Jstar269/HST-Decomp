@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a105c end=0x002a10a0 symbol=FUN_002a105c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/anim_host.h"
 
 extern u32 FUN_0001342c(); /* random number */

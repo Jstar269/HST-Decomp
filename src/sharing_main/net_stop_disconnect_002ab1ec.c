@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ab1ec end=0x002ab9d0 symbol=FUN_002ab1ec lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction: port of net_stop_disconnect_0029bf68.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of net_stop_disconnect_0029bf68.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/net_xfer.h"
 #include "hst/text_bank_lookup.h"
 

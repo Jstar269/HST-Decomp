@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bd5ec end=0x000bd6f0 symbol=FUN_000bd5ec lang=c99 */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_000ba2a8.c, same instruction shape: Sharing addresses substituted; its corrections kept: inverted create-result branch, block-scoped cursor and count for the array-clear loop); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/FUN_000ba2a8.c, same instruction shape: Sharing addresses substituted; its corrections kept: inverted create-result branch, block-scoped cursor and count for the array-clear loop); exact match verified; names and types await human review. */
 /* Ad-hoc networking object constructor: vtable DAT_003b06bc, field resets, sceKernelCreateSema("AdhocSema", 0, 1, 1, 0) through FUN_002c7630 with the success/failure log through the next function FUN_000bd6f0. */
 #include "hst/types.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00003978 end=0x00003994 symbol=FUN_00003978 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Allocates a block of size bytes: self is not used. */
 extern "C" void *FUN_00000bcc(unsigned int size);
 

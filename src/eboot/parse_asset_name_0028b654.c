@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028b654 end=0x0028b93c symbol=FUN_0028b654 lang=c99 data=0x002fedd8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the digit scan is a for loop with an EMPTY body, `for (p = us + 1; (*p < '0' || *p > '9') && *p != 0; p++) {}`; names and types await human review. Data: its string literals (15 strings, 0x002fedd8-0x002fee72) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the digit scan is a for loop with an EMPTY body, `for (p = us + 1; (*p < '0' || *p > '9') && *p != 0; p++) {}`; names and types await human review. Data: its string literals (15 strings, 0x002fedd8-0x002fee72) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Asset kind ids, taken from the name prefixes compared below. */
 enum {
     ASSET_KIND_NONE = -1,

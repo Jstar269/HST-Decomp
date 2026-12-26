@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00000f08 end=0x00000f24 symbol=FUN_00000f08 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The function called is abort(). */
 extern "C" void FUN_0000d518();
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001daa88 end=0x001dac44 symbol=FUN_001daa88 lang=c++ */
 /* Clone of src/eboot/appeal_show_001cc354.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/types.h"
 #include "hst/panel_data.h"

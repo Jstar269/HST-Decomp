@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bfba0 end=0x000bfc74 symbol=FUN_000bfba0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ iterator loop with !(a == b) and two-level vector destructor hierarchy calling __dt__10V_000c214cFv; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ iterator loop with !(a == b) and two-level vector destructor hierarchy calling __dt__10V_000c214cFv; exact match verified; names and types await human review. */
 struct Elem {
     int x;
 };

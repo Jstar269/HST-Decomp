@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f4334 end=0x001f4394 symbol=FUN_001f4334 lang=c++ */
 /* Clone of src/eboot/set_two_widgets_flag_001e611c.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the two member addresses are taken into locals before the branch; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the two member addresses are taken into locals before the branch; names and types await human review. */
 extern "C" void FUN_00105470(void *p, int v);
 struct Holder {
     void *w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ba2ec end=0x000ba7c4 symbol=FUN_000ba2ec lang=c++ */
-/* Hand-written reconstruction: port of merge_buffered_000b6ffc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of merge_buffered_000b6ffc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/merge_buffered_000b6ffc.cpp. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges a buffered range of 80-byte records with the range behind the gap, front to back; returns the end of the output. */
 #include "hst/draw_sort.h"

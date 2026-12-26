@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00145f14 end=0x00145f94 symbol=FUN_00145f14 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: volatile size reload and error-first return branch; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: volatile size reload and error-first return branch; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern int DAT_003402c0;
 struct Self

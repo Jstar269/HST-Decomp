@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00128298 end=0x0012855c symbol=FUN_00128298 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: same Vec4 helpers as 0x12855c (`#pragma inline_depth(8)`, aligned(16) Vec4 with copy ctor, by-value inline Scale/Combine/Add; arguments of Combine evaluate right to left), the two state tests that retail compiles as compare chains are one-case and two-case `switch`es (`switch (state) { case 4: case 5: ... }`, `switch (state) { case 0: ... }`), the final branch is `if (FUN_0012c1c4(1) != 0) {5} else {4}`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: same Vec4 helpers as 0x12855c (`#pragma inline_depth(8)`, aligned(16) Vec4 with copy ctor, by-value inline Scale/Combine/Add; arguments of Combine evaluate right to left), the two state tests that retail compiles as compare chains are one-case and two-case `switch`es (`switch (state) { case 4: case 5: ... }`, `switch (state) { case 0: ... }`), the final branch is `if (FUN_0012c1c4(1) != 0) {5} else {4}`; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4 {
     float x, y, z, w;

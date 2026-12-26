@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000be418 end=0x000be47c symbol=FUN_000be418 lang=c++ */
 /* Clone of src/eboot/copy_target_000bafd0.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the callee FUN_002c7b50 takes four arguments and the incoming a2/a3 are forwarded untouched (Ghidra shows two),
    which keeps a2/a3 live so the six-byte memberwise copy loop takes t0/t1. */
 struct Target { unsigned char id[6]; Target() {} };

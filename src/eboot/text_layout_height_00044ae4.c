@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044ae4 end=0x00044c3c symbol=FUN_00044ae4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct TextStyle {
     char pad_00[16];

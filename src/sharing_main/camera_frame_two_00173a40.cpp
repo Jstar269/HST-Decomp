@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00173a40 end=0x0017454c symbol=FUN_00173a40 lang=c++ */
-/* Hand-written reconstruction: port of camera_frame_two_0016787c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_frame_two_0016787c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Finds the eye and the target of a camera that shows two points at wanted places of the view: bisects the angle
    around the first point until the points are far enough apart sideways, then the distance until their heights fit. */
 #pragma inline_depth(8)

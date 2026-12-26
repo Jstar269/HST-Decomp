@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151764 end=0x00151a24 symbol=FUN_00151764 lang=c99 */
-/* Hand-written reconstruction: port of pc_locator_flags_00145f94.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pc_locator_flags_00145f94.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern char *FUN_00014d64(char *, char *);
 extern int FUN_0000fe64(char);
 extern void FUN_000149a8(char *, char *);

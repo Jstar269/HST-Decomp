@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027fed8 end=0x0027fef0 symbol=FUN_0027fed8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 typedef struct Source {
   char pad0[4];
   short unk4;   /* 0x04 */

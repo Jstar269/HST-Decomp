@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f7e68 end=0x000f8004 symbol=FUN_000f7e68 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/calc_sub_positions_000f27a0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/calc_sub_positions_000f27a0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/sabu_pane.h"
 
 struct Vec3 {

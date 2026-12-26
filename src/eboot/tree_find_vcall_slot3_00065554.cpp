@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065554 end=0x000655f8 symbol=FUN_00065554 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Tree lookup by C-string key (tree_find_cstr_00065c60 on the tree at self+32, end = its root at self+36),
    then a virtual call on the record it found. Siblings with the identical body: tree_find_vcall_slot4_000655f8.cpp
    (float, vtable slot 4) and tree_find_vcall_slot5_0006569c.cpp (int, slot 5); only the slot and return type differ.

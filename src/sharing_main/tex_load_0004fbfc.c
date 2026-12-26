@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004fbfc end=0x0004fdb4 symbol=FUN_0004fbfc lang=c99 */
 /* Clone of src/eboot/tex_load_0004f374.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (structured like the matched siblings 0x0004f52c/0x0004f5f0; the `return;` closing the success arm reproduces retail's dead delay-slot originals); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structured like the matched siblings 0x0004f52c/0x0004f5f0; the `return;` closing the success arm reproduces retail's dead delay-slot originals); exact match verified; names and types await human review. */
 extern char DAT_003767fc[];
 extern char DAT_00376800[]; /* "I3rRoot__Get_nTex failed.\n" */
 extern char DAT_0037681c[]; /* "I3rRoot__GetTexName failed.\n" */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010d698 end=0x0010d6e4 symbol=FUN_0010d698 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: declared rect shorts in standard order and computed w, h before float assignments; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: declared rect shorts in standard order and computed w, h before float assignments; exact match verified; names and types await human review. */
 
 struct RectSrc {
     char pad[16];

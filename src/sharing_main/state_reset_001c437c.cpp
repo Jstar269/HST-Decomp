@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c437c end=0x001c4528 symbol=FUN_001c437c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the gate keeps retail's materialised flag as `(DAT_003e1e84->b45 != 0) ^ 1` (a plain `|| b45 != 0` folds into branches); the 18-entry cell reset is a plain for loop that MWCC unrolls 6x. Same object layout as src/sharing_main/FUN_001c41bc.cpp. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the gate keeps retail's materialised flag as `(DAT_003e1e84->b45 != 0) ^ 1` (a plain `|| b45 != 0` folds into branches); the 18-entry cell reset is a plain for loop that MWCC unrolls 6x. Same object layout as src/sharing_main/FUN_001c41bc.cpp. */
 struct Cell {
     short a;
     short b;

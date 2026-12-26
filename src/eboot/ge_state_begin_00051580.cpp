@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00051580 end=0x00051714 symbol=FUN_00051580 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
 /* Writes the GE commands that open a 2D batch: texture, scissor rectangle, alpha test, texture function, depth
    mask and blending. */
 struct Renderer {

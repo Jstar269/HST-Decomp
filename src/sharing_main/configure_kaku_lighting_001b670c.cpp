@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b670c end=0x001b6c7c symbol=FUN_001b670c lang=c++ */
 /* Clone of src/eboot/configure_kaku_lighting_001a9140.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}

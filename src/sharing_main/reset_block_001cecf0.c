@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cecf0 end=0x001cede0 symbol=FUN_001cecf0 lang=c99 */
 /* Clone of src/eboot/reset_block_001c0adc.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: opt_loop_invariants off and opt_unroll_loops off, nested memset and ctor-clear loops; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: opt_loop_invariants off and opt_unroll_loops off, nested memset and ctor-clear loops; exact match verified; names and types await human review. */
 
 #pragma opt_unroll_loops off
 #pragma opt_loop_invariants off

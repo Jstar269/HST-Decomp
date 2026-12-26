@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000612dc end=0x000613ec symbol=FUN_000612dc lang=c99 */
 /* Clone of src/sharing_main/copy_float_state_00062160.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct { float x,y,z,w; } Vec4_000612dc;
 typedef struct {

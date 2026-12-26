@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ecbc4 end=0x001ed06c symbol=FUN_001ecbc4 lang=c++ rodata=0x002c8dac */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 /* Pad state of the frame: four two-bit fields per byte, 0 when the button counts as pressed. */
 struct Bits {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001af8e4 end=0x001af9f4 symbol=FUN_001af8e4 lang=c++ */
 /* Clone of src/sharing_main/mark_selected_item_001bcfbc.cpp (hstclone.py tag s10170158a4r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Same shape as mark_selected_item_001bcddc.cpp (loop, clamp by const reference, `Sub *sub = &o->sub;` kept in a local); only the tail differs.
 #pragma opt_strength_reduction off
 struct List { char pad[0x10]; int **data; int count; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00049d34 end=0x00049da4 symbol=FUN_00049d34 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Inner
 {
     virtual void v0();

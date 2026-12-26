@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00218a24 end=0x00218ab0 symbol=FUN_00218a24 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Splits a signed value into a page number (*p1) and an offset (*p2): values >= 600/400/300 give the
    page 5/4/3 and the value minus the page base, everything below 300 is divided by 64 with a
    floor-division remainder (the remainder of a negative value is negative).

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f298 end=0x0025f3a0 symbol=FUN_0025f298 lang=c++ */
 /* Clone of src/sharing_main/FUN_002700c0.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Sub {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();

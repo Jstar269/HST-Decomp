@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00198c8c end=0x00198e40 symbol=FUN_00198c8c lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: explicit cursors pcg/pobj over the two 15-entry global tables, stepped in the for-increment and declared in the order i, j, tex, obj, pcg, src, dst, pobj (the assert text shows the original indexed g_pDefCGData[i]; the indexed form leaves the table induction pointer in s0, 9 words off); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: explicit cursors pcg/pobj over the two 15-entry global tables, stepped in the for-increment and declared in the order i, j, tex, obj, pcg, src, dst, pobj (the assert text shows the original indexed g_pDefCGData[i]; the indexed form leaves the table induction pointer in s0, 9 words off); exact match verified; names and types await human review. */
 /* prerender.cpp (Sharing debug build): load data/menu/chrselect/def_NN.bin for NN = 0..14 into g_pDefCGData[NN]
    (DAT_003ea870, assert at line 764) and copy each 64x128-byte image into a new 0x48-byte object "PreDNN"
    (table DAT_003ea8ac), bracketed by FUN_0001c5f4/FUN_0001c73c(&DAT_003b7ebc, "menu/chrsel_020_prerender.xb"). */

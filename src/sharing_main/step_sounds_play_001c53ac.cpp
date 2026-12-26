@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c53ac end=0x001c5800 symbol=FUN_001c53ac lang=c++ */
-/* Hand-written reconstruction: port of step_sounds_play_001b76ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of step_sounds_play_001b76ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Plays a player's step sounds: when the running animation passes a foot-contact frame, the cue starts at that foot
    (walk and, more quietly, slow walk) or at the player's position (the three slides). */
 struct Vec4 {

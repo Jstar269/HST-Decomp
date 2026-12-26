@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00062fd4 end=0x00063190 symbol=FUN_00062fd4 lang=c++ */
-/* Hand-written reconstruction: port of panel_fade_update_00062150.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of panel_fade_update_00062150.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern unsigned char DAT_003dabb8;
 extern float DAT_003dabc0[];

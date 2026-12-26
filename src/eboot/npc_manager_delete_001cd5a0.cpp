@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd5a0 end=0x001cd6e8 symbol=DeleteNpc__10NpcManagerFP3Npc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane p4, Claude Sonnet 5.6), started from an earlier draft; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the erase tag comes first by reference, the clearing is split into two inline helpers */
+/* Reconstruction by an AI agent from the disassembly (lane p4, Claude Sonnet 5.6), started from an earlier draft; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the erase tag comes first by reference, the clearing is split into two inline helpers */
 
 /* the vector helpers are expanded into the caller */
 #pragma inline_depth(8)

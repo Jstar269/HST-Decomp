@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022589c end=0x002258f8 symbol=FUN_0022589c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: merged allocation and constructor store pattern for sub-object; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: merged allocation and constructor store pattern for sub-object; readability pass; exact match verified; names and types await human review. */
 #include "hst/mode_parts.h"
 
 extern void *DAT_00309608;

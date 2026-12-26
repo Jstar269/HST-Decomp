@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015d7c4 end=0x0015d874 symbol=FUN_0015d7c4 lang=c99 data=0x00383a0c */
 /* Clone of src/eboot/ctx_check_hit_0015171c.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383a0c-0x00383a27) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Inner { char pad0[0x34]; int a; int b; char pad1[0x20]; unsigned char hit; };
 struct Ctx { int key; int pad[2]; struct Inner *in; };
 

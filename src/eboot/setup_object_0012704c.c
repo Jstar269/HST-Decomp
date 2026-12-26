@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012704c end=0x001270a8 symbol=FUN_0012704c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: parameter typed as a pointer (not int) so the base copy goes to a0 before the jal and the +0x1d0 address in the delay slot; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: parameter typed as a pointer (not int) so the base copy goes to a0 before the jal and the +0x1d0 address in the delay slot; readability pass; exact match verified; names and types await human review. */
 #include "hst/motion_obj.h"
 
 extern void FUN_00093cc8(MotionObj *);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017f75c end=0x0017f844 symbol=FUN_0017f75c lang=c99 */
 /* Clone of src/eboot/select_item_action_001733d0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed structs (entry byte flags unsigned char), Ghidra's bool block written as if (f8 != 0 || fb != 0 || fc != 0) free = 0; else free = 1; then if (free == 0) {release} else {indirect call + FUN_001898ec}; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed structs (entry byte flags unsigned char), Ghidra's bool block written as if (f8 != 0 || fb != 0 || fc != 0) free = 0; else free = 1; then if (free == 0) {release} else {indirect call + FUN_001898ec}; exact match verified; names and types await human review. */
 typedef struct Entry {
   char pad[8];
   unsigned char f8;

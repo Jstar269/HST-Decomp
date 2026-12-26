@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00260c08 end=0x0026100c symbol=FUN_00260c08 lang=c++ */
-/* Hand-written reconstruction: port of scroll_list_refresh_002508b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scroll_list_refresh_002508b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/digit_display.h"
 #include "hst/scroll_list_obj.h"
 

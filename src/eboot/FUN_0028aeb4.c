@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028aeb4 end=0x0028af58 symbol=FUN_0028aeb4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/vec_triple.h"
 
 extern void FUN_00000a00();

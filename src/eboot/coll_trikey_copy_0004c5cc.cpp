@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004c5cc end=0x0004c644 symbol=__ct__10C_0004c5ccFRC10C_0004c5cc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Out-of-line copy constructor of the collision triangle key (three Vec4 vertices, type, id; 64 bytes with
    padding), emitted by MWCC right after FUN_0004be54 which calls it; the Vec4 copies are inlined. Names provisional. */
 

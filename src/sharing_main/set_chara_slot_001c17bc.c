@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c17bc end=0x001c189c symbol=FUN_001c17bc lang=c99 */
-/* Hand-written reconstruction from the disassembly (sound_manager.cpp per the assert strings; the inlined Release() is the body of FUN_001c189c, src/sharing_main/slot_release_001c189c.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sound_manager.cpp per the assert strings; the inlined Release() is the body of FUN_001c189c, src/sharing_main/slot_release_001c189c.c); exact match verified; names and types await human review. */
 typedef struct Obj {
   char pad[0x7a8];
   int idx;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ecfbc end=0x000ed08c symbol=FUN_000ecfbc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: iterator loops over (data,size) vectors with a const begin() and non-const end() (otherwise the entry test folds to size*stride==0) and !(a==b) free operator!=; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: iterator loops over (data,size) vectors with a const begin() and non-const end() (otherwise the entry test folds to size*stride==0) and !(a==b) free operator!=; names and types await human review. */
 struct Slot {
   char pad[0x44];
   int state;

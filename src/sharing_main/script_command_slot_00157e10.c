@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157e10 end=0x00157e68 symbol=FUN_00157e10 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* script_command.cpp (debug build): asserts "0 <= index && index < 32" (line 375, empty variadic
    stub 0x157280, then the endless loop) and returns the address of the index-th int of the table at
    0x3e9634. The assert strings are the pooled module strings. */

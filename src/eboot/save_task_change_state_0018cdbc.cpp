@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018cdbc end=0x0018f14c symbol=FUN_0018cdbc lang=c++ rodata=0x002c2554 helpers=FUN_0018cd90@0x0018cd90-0x0018cdbc,__dt__7StrPairFv@0x0018f14c-0x0018f1ac */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* SaveTaskBody::ChangeState (named by its message): enters a state of the save task. A state starts the save utility,
    shows a message or its question, or opens the keyboard for the user's name; the idle state takes the next request. */
 #include "hst/text_bank_lookup.h"

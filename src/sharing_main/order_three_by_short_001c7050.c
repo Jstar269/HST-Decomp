@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c7050 end=0x001c70fc symbol=FUN_001c7050 lang=c99 */
-/* Hand-written reconstruction from the disassembly (matching idiom: the pointer slots are swapped through an int-typed view so the compare loads are not reused); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idiom: the pointer slots are swapped through an int-typed view so the compare loads are not reused); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef short *Elem;

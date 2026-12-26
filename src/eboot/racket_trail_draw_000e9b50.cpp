@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e9b50 end=0x000ea41c symbol=FUN_000e9b50 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws a racket trail: a smooth ribbon through the recorded racket lines, sixteen steps to a segment, that fades in
    towards the newest line. */
 #pragma inline_depth(8)

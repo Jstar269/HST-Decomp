@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00176fbc end=0x00177234 symbol=FUN_00176fbc lang=c++ */
 /* Clone of src/eboot/pose_lerp_0016adf8.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Vec4 {
     float x, y, z, w;

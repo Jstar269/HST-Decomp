@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020e490 end=0x0020e58c symbol=FUN_0020e490 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_001ffcc0.cpp (hstclone.py tag c160307): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the global tested before FUN_000009e4 is that call's argument (Ghidra dropped it, so retail loads it into a0); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the global tested before FUN_000009e4 is that call's argument (Ghidra dropped it, so retail loads it into a0); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

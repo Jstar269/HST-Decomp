@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164290 end=0x0016442c symbol=FUN_00164290 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Member of the 0x163xxx/0x164xxx clamp family (cf. action_speed_001644bc.c): the value at +0x58
 // plus the record-table term and FUN_000d8334(target, 4), clamped to the first/last row of
 // the curve table, then clamped to DAT_002e0380/384 and lerped between DAT_00341298 and DAT_00341294

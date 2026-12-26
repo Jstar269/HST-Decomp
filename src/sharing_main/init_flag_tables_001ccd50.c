@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ccd50 end=0x001ccf20 symbol=FUN_001ccd50 lang=c99 */
 /* Clone of src/eboot/init_flag_tables_001beffc.c (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: raw offsets replaced by a typed object (byte tables at +0xfcc, +0xfe1, +0x1025, five-byte cells at +0x3444), the dropped extra arguments of FUN_001cc6bc and FUN_001cc904 restored; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: raw offsets replaced by a typed object (byte tables at +0xfcc, +0xfe1, +0x1025, five-byte cells at +0x3444), the dropped extra arguments of FUN_001cc6bc and FUN_001cc904 restored; exact match verified; names and types await human review. */
 /* Matching idioms: the five-byte cell loop uses its own counter j (a shared i swaps s3/s4) and tests `enable` twice (kind, then the four flags), as retail does. */
 extern int DAT_003f3b1c;
 extern void FUN_000114c0(void *, int, int);

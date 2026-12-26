@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cdc60 end=0x000ce180 symbol=FUN_000cdc60 lang=c++ */
 /* Clone of src/sharing_main/FUN_000d185c.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: `volatile int last` (loop bound reloaded per pass), by-value getter `GetV10()` (batched Vec4 copy), byte-offset accumulation `off = idx * 16; off += (int)self` (index-first addu), by-value inline setter `SetV60(Vec4)` called with a Vec4(...) temporary (two stack copies), chained ifs for the 0/1/2 mappings, unsigned range test `k - 4U < 2`; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: `volatile int last` (loop bound reloaded per pass), by-value getter `GetV10()` (batched Vec4 copy), byte-offset accumulation `off = idx * 16; off += (int)self` (index-first addu), by-value inline setter `SetV60(Vec4)` called with a Vec4(...) temporary (two stack copies), chained ifs for the 0/1/2 mappings, unsigned range test `k - 4U < 2`; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

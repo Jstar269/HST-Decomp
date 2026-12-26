@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b7d6c end=0x000b7dd8 symbol=__dt__10C_000b7d6cFv */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Three-level polymorphic hierarchy with empty virtual destructors: each level restores its own vtable
    (0x30731c, 0x307388, 0x3073ac) before the deleting tail. The key functions keep the vtables out of this
    unit. Names provisional. */

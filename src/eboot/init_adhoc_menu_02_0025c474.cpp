@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025c474 end=0x0025cba0 symbol=FUN_0025c474 lang=c++ data=0x002fd910 */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: separate byte-offset IVs in loops without loop-invariant base hoisting, signed short loads, and local temp scoping; readability pass; exact match verified; names and types await human review. Data: its string literals (37 strings, 0x002fd910-0x002fdab5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: separate byte-offset IVs in loops without loop-invariant base hoisting, signed short loads, and local temp scoping; readability pass; exact match verified; names and types await human review. Data: its string literals (37 strings, 0x002fd910-0x002fdab5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/adhoc_menu.h"
 

@@ -14,7 +14,8 @@ do not have the `reuse` tool installed. `check` does what `reuse lint` is meant 
     generic src/** one and carry precedence = "override");
   * every licence named by an effective annotation has a text in LICENSES/<id>.txt (warns about unused texts);
   * the generated newlib block of REUSE.toml and the table in third_party/newlib/README.md are current, and the
-    paths they cover are exactly the sources tools/hstorigin.py classifies as `newlib`.
+    paths they cover are exactly the sources tools/hstorigin.py classifies as `newlib` and the mixed ones
+    (mixed_problems): private sources that hold parts of newlib beside code that is not newlib's.
 
 Files REUSE itself does not annotate are skipped as the tool does: LICENSES/, licence files named LICENSE* or
 COPYING* and *.license files.
@@ -23,7 +24,7 @@ The newlib annotations are derived from the sources themselves: each newlib-deri
 file preprocessed with its comments kept, so the notices that appear in the file (from the upstream file and from
 the newlib headers it includes) say which licences apply. A source whose upstream file has no notice of its own
 (NO_OWN_NOTICE) falls under newlib's default copyright, "Red Hat Incorporated" in COPYING.NEWLIB. A source adapted
-by hand (its note names no release) takes the notices of its upstream file from ADAPTED_NOTICES, which
+by an agent (its note names no release) takes the notices of its upstream file from ADAPTED_NOTICES, which
 `python tools/hstreuse.py adapted` derives from the newlib trees; a clone without a note of its own takes its
 exemplar's.
 """
@@ -56,7 +57,7 @@ TARBALLS = {
 # of the tarballs for "copyright", "permission to use" and "redistribution"). They fall under the default
 # copyright of newlib's COPYING.NEWLIB: Red Hat Incorporated.
 NO_OWN_NOTICE = {
-    ("1.12.0", "libc/reent/reent.c"), ("1.12.0", "libc/signal/signal.c"),
+    ("1.12.0", "libc/machine/mips/memcpy.c"), ("1.12.0", "libc/reent/reent.c"), ("1.12.0", "libc/signal/signal.c"),
     ("1.13.0", "libc/string/strcasecmp.c"),
     ("1.14.0", "libc/search/bsearch.c"), ("1.14.0", "libc/stdlib/abort.c"), ("1.14.0", "libc/stdlib/mbrtowc.c"),
     ("1.14.0", "libc/stdlib/mbtowc_r.c"), ("1.14.0", "libc/stdlib/wcrtomb.c"), ("1.14.0", "libc/stdlib/wcsrtombs.c"),
@@ -80,12 +81,12 @@ ID_ORDER = ["LicenseRef-Newlib-UCB-BSD-4-Clause", "LicenseRef-Newlib-UCB-BSD-3-C
 PROJECT_LICENCE = "CC0-1.0"
 
 LIB_NOTE = re.compile(r"Library source: newlib (?P<ver>\d+\.\d+\.\d+) (?P<dir>\w+)/(?P<file>\w+)\.c function (?P<fn>\w+)")
-# Hand-adapted sources name no release: "newlib libm <file>.c" or "newlib libc <directory> <file>.c".
+# Adapted sources name no release: "newlib libm <file>.c" or "newlib libc <directory> <file>.c".
 ADAPTED_NOTE = re.compile(r"Library source: newlib (?P<dir>libm|libc \w+) (?P<file>\w+)\.c function (?P<fn>\w+)")
 IDENTIFIED_NOTE = re.compile(r"Identified as newlib (?P<dir>libm) (?P<file>\w+)\.c \((?P<fn>\w+)")
 NEWLIB_RELEASES = ("1.13.0", "1.14.0", "1.15.0")
 RED_HAT_DEFAULT_1_15 = "Copyright (c) 1994-2006 Red Hat, Inc."   # COPYING.NEWLIB of 1.15.0, notice (1)
-# The notices of the upstream file of each hand-adapted source. These sources were adapted by hand without
+# The notices of the upstream file of each adapted source. These sources were adapted by an agent without
 # recording the newlib release and most do not repeat the upstream notice, so the notice comes from the upstream
 # file itself, read in all three releases: the licence is the same in each, and the copyright statements are the
 # union over the releases (fflush.c added a year in 1.15.0; s_isinf.c and s_isnan.c moved from libm/math to
@@ -146,8 +147,9 @@ def families(text: str) -> dict[str, set[str]]:
             found["LicenseRef-Newlib-OAR"].add("Copyright (c) 1989-2000 On-Line Applications Research Corporation (OAR)")
         elif "David M. Gay" in flat:
             found["LicenseRef-Newlib-Gay-AT-T"].add("Copyright (c) 1991 by AT&T")
-        elif "Copyright (c) 2001 Red Hat, Inc." in flat and "The authors hereby grant permission" in flat:
-            found["LicenseRef-Newlib-Red-Hat-2001"].add("Copyright (c) 2001 Red Hat, Inc.")
+        elif ("The authors hereby grant permission" in flat
+              and (own := re.search(r"Copyright \(c\) 2001(?:, 2002)? Red Hat, Inc\.", flat))):
+            found["LicenseRef-Newlib-Red-Hat-2001"].add(own.group(0))
         elif "Sun Microsystems" in flat:
             found["LicenseRef-Newlib-Sun-fdlibm"].add("Copyright (C) 1993 by Sun Microsystems, Inc.")
         elif "Regents of the University of California" in flat and "Copyright" in flat:
@@ -213,18 +215,18 @@ class Entry:
                                      "is not a source here")
                 source = Entry(exemplar)
                 self.ver, self.function, self.upstream = source.ver, source.function, source.upstream
-                self.ids, self.copyrights, self.in_src = source.ids, source.copyrights, self.rel.startswith("src/")
+                self.ids, self.copyrights, self.project_part = source.ids, source.copyrights, not self.rel.startswith("src/")
                 return
             if m is None:
                 raise SystemExit(f"{self.rel}: cannot read the newlib note")
             key = m["dir"].replace(" ", "/") + "/" + m["file"]
             if key not in ADAPTED_NOTICES:
-                raise SystemExit(f"{self.rel}: hand-adapted newlib source {key}.c has no ADAPTED_NOTICES entry "
+                raise SystemExit(f"{self.rel}: adapted newlib source {key}.c has no ADAPTED_NOTICES entry "
                                  "(run: hstreuse.py adapted)")
             adapted = ADAPTED_NOTICES[key]
             self.ver, self.function, self.upstream = None, m["fn"], adapted[0]
             if not clone:
-                self.kind = "hand-adapted" if self.rel.startswith("src/") else "near miss"
+                self.kind = "adapted" if self.rel.startswith("src/") else "near miss"
         found = families(self.text)
         copyrights = {c for cs in found.values() for c in cs}
         ids = set(found)
@@ -238,15 +240,93 @@ class Entry:
         self.copyrights = sorted(copyrights)
         if set(ids) - set(ID_ORDER) or not self.ids:
             raise SystemExit(f"{self.rel}: no recognised newlib notice")
-        self.in_src = self.rel.startswith("src/")
+        self.project_part = not self.rel.startswith("src/")      # a near miss is partly the project's own work
 
     @property
     def expression(self) -> str:
-        return " AND ".join(self.ids + ([] if self.in_src else [PROJECT_LICENCE]))
+        return " AND ".join(self.ids + ([PROJECT_LICENCE] if self.project_part else []))
 
     @property
     def statements(self) -> list[str]:
-        return self.copyrights + ([] if self.in_src else [PROJECT_COPYRIGHT])
+        return self.copyrights + ([PROJECT_COPYRIGHT] if self.project_part else [])
+
+
+# ---- mixed sources -----------------------------------------------------------------------------------------------
+# One retail object file can hold parts of newlib (types, a macro) beside code that is not newlib's. hstorigin gives such
+# a source the class of the other code; it is accepted only in this class, which hstpublish keeps out of the public tree.
+MIXED_CLASS = "gcc-unattributed"
+RED_HAT = "LicenseRef-Newlib-Red-Hat"
+_NO_LIST = r"(?!(?:[Nn]ot f|F)rom newlib\b|(?i:none|nothing)\b)"        # an empty list, or the next sentence after one
+FROM_NEWLIB = re.compile(r"(?<!\w)From newlib (?P<ver>\d+\.\d+\.\d+): " + _NO_LIST + r"(?P<parts>[\w`].*?)\.(?=\s|$)")
+NOT_FROM_NEWLIB = re.compile(r"(?<!\w)Not from newlib: " + _NO_LIST + r"[\w`].*?\.(?=\s|$)")
+UPSTREAM_FILE = re.compile(r"(?<![\w./-])(?:newlib/)?(?P<file>[\w/.-]*\w\.[chS])\b")
+LEADING_COMMENTS = re.compile(r"(?:\s*/\*.*?\*/)*", re.S)
+YEARS = r"\d{4}(?:(?:, ?|-)\d{4})*"
+
+
+def comment_words(text: str) -> list[str]:
+    """Each comment of a text without its decoration, on one line."""
+    plain = (re.sub(r"(?m)^[ \t]*\*+(?=\s|$)", "", c[2:-2].lstrip("*")) for c in COMMENT.findall(text))
+    return [" ".join(c.split()) for c in plain]
+
+
+def whole_notice(licence: str) -> re.Pattern:
+    """The full text of LICENSES/<licence>.txt with any copyright years: each file states its own."""
+    words = " ".join((LICENSES / f"{licence}.txt").read_text(encoding="utf-8").split())
+    return re.compile(YEARS.join(re.escape(part) for part in re.split(rf"(?<=\([cC]\) ){YEARS}", words)))
+
+
+def newlib_parts(text: str) -> re.Match | None:
+    """The sentence `From newlib <version>: <parts>.` of a comment before the code that also has a sentence
+    `Not from newlib: <parts>.`."""
+    leading = comment_words(LEADING_COMMENTS.match(text).group())
+    return next((m for c in leading if NOT_FROM_NEWLIB.search(c) and (m := FROM_NEWLIB.search(c))), None)
+
+
+def mixed_problems(text: str) -> list[str]:
+    """Why a source of MIXED_CLASS is not a mixed source with complete terms; empty when it is one. Its comment before
+    the code says which parts are newlib's and which are not, and it keeps every newlib notice in full: those it carries,
+    and newlib's default notice (Red Hat), which covers the files that have none of their own."""
+    parts, notices = newlib_parts(text), third_party_notices(text)
+    problems = [f"it carries another notice ({n})" for n in notices if n not in ID_ORDER]
+    if parts is None:
+        problems.append("no comment before the code has both `From newlib <version>: <parts>.` and "
+                        "`Not from newlib: <parts>.`")
+    elif parts["ver"] not in RED_HAT_DEFAULT:
+        problems.append(f"no default notice is recorded for newlib {parts['ver']} (RED_HAT_DEFAULT)")
+    elif not UPSTREAM_FILE.search(parts["parts"]):
+        problems.append("`From newlib` names no upstream file")
+    comments = comment_words(text)
+    for licence in [i for i in ID_ORDER if i in {*notices, RED_HAT}]:
+        if not (LICENSES / f"{licence}.txt").is_file():
+            problems.append(f"LICENSES/{licence}.txt is missing")
+            continue
+        whole = [m.group() for c in comments for m in whole_notice(licence).finditer(c)]
+        if licence == RED_HAT and parts and parts["ver"] in RED_HAT_DEFAULT:      # the years are the release's own
+            whole = [w for w in whole if w.startswith(RED_HAT_DEFAULT[parts["ver"]] + ".")]
+        if not whole:
+            problems.append(f"the notice {licence} is not there in full")
+    return problems
+
+
+def has_newlib_parts(text: str) -> bool:
+    """Whether a source of MIXED_CLASS claims or shows parts of newlib, so that mixed_problems applies."""
+    leading = comment_words(LEADING_COMMENTS.match(text).group())
+    return any(n in ID_ORDER for n in third_party_notices(text)) or any(FROM_NEWLIB.search(c) for c in leading)
+
+
+class MixedEntry(Entry):
+    """A source of MIXED_CLASS without mixed_problems."""
+
+    def __init__(self, path: Path):
+        self.rel = hstorigin.rel(path)
+        self.text = path.read_text(encoding="utf-8", errors="replace")
+        self.kind, self.exemplar, self.function, self.project_part = "mixed", None, None, True
+        parts = newlib_parts(self.text)
+        self.ver, self.upstream = parts["ver"], UPSTREAM_FILE.search(parts["parts"])["file"]
+        found = families(self.text)
+        self.ids = [i for i in ID_ORDER if i in {*found, RED_HAT}]
+        self.copyrights = sorted({c for cs in found.values() for c in cs} | {RED_HAT_DEFAULT[self.ver]})
 
 
 def tracked_classes() -> dict[str, str]:
@@ -257,8 +337,17 @@ def tracked_classes() -> dict[str, str]:
     return {p: c for p, c in classes.items() if p in tracked}
 
 
-def newlib_entries() -> list[Entry]:
-    return [Entry(ROOT / p) for p, c in tracked_classes().items() if c == "newlib"]
+def newlib_entries(classes: dict[str, str] | None = None) -> list[Entry]:
+    """The sources the generated parts cover: class newlib, and the mixed ones."""
+    entries = []
+    for p, c in (tracked_classes() if classes is None else classes).items():
+        if c == "newlib":
+            entries.append(Entry(ROOT / p))
+        elif c == MIXED_CLASS:
+            text = (ROOT / p).read_text(encoding="utf-8", errors="replace")
+            if has_newlib_parts(text) and not mixed_problems(text):
+                entries.append(MixedEntry(ROOT / p))
+    return entries
 
 
 def render_toml(entries: list[Entry]) -> str:
@@ -282,10 +371,11 @@ def render_table(entries: list[Entry]) -> str:
     for e in sorted(entries, key=lambda e: e.rel):
         if e.ver:
             version, sha = e.ver, TARBALLS[e.ver]
-        else:   # hand-adapted: release not recorded; the notices are those of the file in all three (ADAPTED_NOTICES)
+        else:   # adapted: release not recorded; the notices are those of the file in all three (ADAPTED_NOTICES)
             version, sha = "not recorded (notices of 1.13.0, 1.14.0, 1.15.0)", "all three"
         terms = ", ".join(i.removeprefix("LicenseRef-Newlib-") for i in e.ids)
-        rows.append(f"| `{e.rel}` | {e.kind} | {version} | `newlib/{e.upstream}` | `{e.function}` | {terms} | "
+        function = f"`{e.function}`" if e.kind != "mixed" else "only the parts its comment names"
+        rows.append(f"| `{e.rel}` | {e.kind} | {version} | `newlib/{e.upstream}` | {function} | {terms} | "
                     f"{'`' + sha + '`' if sha != 'all three' else sha} |")
     return "\n".join(rows) + "\n"
 
@@ -428,7 +518,8 @@ def check_command() -> int:
     for lid in sorted(present - used):
         print(f"warning: LICENSES/{lid}.txt is not used by any effective annotation")
     # the newlib block must be current and cover exactly the sources hstorigin calls newlib
-    entries = newlib_entries()
+    classes = tracked_classes()
+    entries = newlib_entries(classes)
     toml_text = REUSE_TOML.read_text(encoding="utf-8")
     if BEGIN_TOML not in toml_text or splice(toml_text, BEGIN_TOML, END_TOML, render_toml(entries)) != toml_text:
         problems.append("the generated newlib block of REUSE.toml is stale (run: hstreuse.py newlib --write)")
@@ -453,12 +544,15 @@ def check_command() -> int:
         if (path in newlib_expected or path.split("/", 1)[0] not in ("src", "wip", "include")
                 or not path.endswith((".c", ".cpp", ".h"))):
             continue
-        notices = third_party_notices((ROOT / path).read_text(encoding="utf-8", errors="replace"))
+        text = (ROOT / path).read_text(encoding="utf-8", errors="replace")
+        notices = third_party_notices(text)
         if notices and set(notices) <= GNU_NOTICES and any(i.startswith("GPL-") for i in license_ids(expression(n))):
             continue   # GCC runtime text (libgcc) under an annotation that gives it the GPL
         if notices:
             problems.append(f"{path} carries a third-party notice ({', '.join(notices)}) but hstorigin does not "
                             f"classify it newlib, so REUSE.toml gives it {expression(n)}")
+        if classes.get(path) == MIXED_CLASS and has_newlib_parts(text):
+            problems.append(f"{path} is not accepted as a source with parts of newlib: {'; '.join(mixed_problems(text))}")
     by_expr: dict[str, int] = defaultdict(int)
     for n in effective.values():
         by_expr[expression(n)] += 1
@@ -480,7 +574,7 @@ def check_command() -> int:
 
 
 def adapted_command() -> int:
-    """Print, for every hand-adapted newlib source, the notices of its upstream file in each release (the input of
+    """Print, for every adapted newlib source, the notices of its upstream file in each release (the input of
     ADAPTED_NOTICES). Reads the newlib trees under newlib_home through WSL."""
     import hstconfig
     home = hstconfig.wsl_path("newlib_home")
@@ -516,7 +610,7 @@ def main() -> int:
     sub.add_parser("check")
     n = sub.add_parser("newlib")
     n.add_argument("--write", action="store_true")
-    sub.add_parser("adapted", help="print the upstream notices of the hand-adapted sources (needs newlib_home)")
+    sub.add_parser("adapted", help="print the upstream notices of the adapted sources (needs newlib_home)")
     args = ap.parse_args()
     if args.cmd == "adapted":
         return adapted_command()

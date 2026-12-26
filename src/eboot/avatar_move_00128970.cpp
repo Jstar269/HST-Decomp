@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00128970 end=0x00128c94 symbol=FUN_00128970 lang=c++ rodata=0x002c146c */
-/* Hand-written reconstruction from the disassembly and the Ghidra pseudocode (the error string says Avatar::Move); matching idioms: all eight Vec4 locals declared at the top (four copies c1..c4 above four out-pointer results d1..d4), the unk404 != 0 arm written first, the unk254 == 0 path as a single-case switch (beql + b), the default error print takes the mode as its dropped second argument, and the final reset copies field by field from a non-const global so every load is repeated; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode (the error string says Avatar::Move); matching idioms: all eight Vec4 locals declared at the top (four copies c1..c4 above four out-pointer results d1..d4), the unk404 != 0 arm written first, the unk254 == 0 path as a single-case switch (beql + b), the default error print takes the mode as its dropped second argument, and the final reset copies field by field from a non-const global so every load is repeated; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

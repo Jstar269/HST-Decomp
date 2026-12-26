@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016bc9c end=0x0016bcec symbol=FUN_0016bc9c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_0016bc9c.c) corrected by hand: expressed the final status result with explicit 1/0 branches and the positive branch first; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: expressed the final status result with explicit 1/0 branches and the positive branch first; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define INSTANCE_SIZE 0xdbc   /* bytes of the object the constructor builds */

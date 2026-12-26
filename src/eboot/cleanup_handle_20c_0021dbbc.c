@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021dbbc end=0x0021dbfc symbol=FUN_0021dbbc lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_0021dbbc.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #include "hst/lobby_gauge.h"
 
 extern unsigned int DAT_0034179c;

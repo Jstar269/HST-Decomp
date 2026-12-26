@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001091c4 end=0x00109304 symbol=FUN_001091c4 lang=c++ */
 /* Clone of src/eboot/collect_unique_keys_00103898.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/FUN_001091c4_near.c); exact match verified; matching idioms: the push helper takes the item by const reference plus an unused empty Tag (frame slots), grows with `size += 1; data[size - 1] = e`, and the final sort call takes a Tag(); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; matching idioms: the push helper takes the item by const reference plus an unused empty Tag (frame slots), grows with `size += 1; data[size - 1] = e`, and the final sort call takes a Tag(); names and types await human review. */
 struct Tag { char c; };
 struct Entry { char pad[0x20]; float key; };
 struct Item { char pad[0x20]; Entry *entry; };

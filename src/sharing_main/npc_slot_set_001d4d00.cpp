@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4d00 end=0x001d4dd0 symbol=FUN_001d4d00 lang=c++ helpers=FUN_001d0468@0x001d0468-0x001d0494 */
-/* Hand-written reconstruction from the disassembly; exact match verified; the empty variadic log stub FUN_001d0468 is defined static in front of the target (retail keeps idx*4 in a2 across its call) and placed by helpers=; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; the empty variadic log stub FUN_001d0468 is defined static in front of the target (retail keeps idx*4 in a2 across its call) and placed by helpers=; names and types await human review. */
 /* Store an npc pointer at slot idx of the vector at +0x4c after FUN_001d4be0(self, npc): grow it to idx + 1
    entries first (inline resize: out-of-line fill FUN_001dcc74 with a zero int and an empty tag, or shrink),
    and log "warning! same npc index %d" when the slot is already taken. */

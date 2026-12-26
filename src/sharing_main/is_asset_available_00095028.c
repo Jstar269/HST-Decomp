@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095028 end=0x00095080 symbol=FUN_00095028 lang=c99 data=0x00378d28 */
 /* Clone of src/eboot/is_asset_available_00093194.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00378d28-0x00378d33) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1/v2) corrected by hand: used an integer result and the retail early return layout; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v2) corrected by an AI agent: used an integer result and the retail early return layout; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

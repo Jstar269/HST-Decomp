@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067e54 end=0x00068a54 symbol=FUN_00067e54 lang=c++ data=0x002d122c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review; MATCH-PENDING matching idiom: StoredData gives the stored copy of EmitterData a type of its own so that it is a call; unused Tag parameter of CountTree::copy. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review; MATCH-PENDING matching idiom: StoredData gives the stored copy of EmitterData a type of its own so that it is a call; unused Tag parameter of CountTree::copy. */
 /* Load the effects: one list file names the textures, a second one the models with their motions. A model holds its
    emitters as joints whose names begin with "effect_"; the rest of such a name is a row of letters with numbers that
    sets up the emitter, as "effect_t3b10i2pu50x100". "loop" and "size<percent>" set up the whole effect. With `append`

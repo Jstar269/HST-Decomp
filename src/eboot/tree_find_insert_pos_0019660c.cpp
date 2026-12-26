@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019660c end=0x001966bc symbol=FUN_0019660c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree find-insert-position for C-string keys (strcmp at 0x14934): walk from the root (header at
    tree+4), remember the parent, the last node not greater than the key (j) and the left/leftmost flags.
    The parent must be declared before the cursor (register order). Names provisional. */

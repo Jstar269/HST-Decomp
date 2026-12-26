@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000db93c end=0x000db9f4 symbol=FUN_000db93c lang=c99 */
 /* Clone of src/sharing_main/FUN_000df95c_000df95c.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: volatile state-field read preserves post-call load order; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: volatile state-field read preserves post-call load order; names and types await human review. */
 extern unsigned char DAT_003417b8;
 extern int FUN_000def0c(int);
 int FUN_000db93c(int self)

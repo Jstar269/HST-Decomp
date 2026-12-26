@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ed87c end=0x001ede70 symbol=FUN_001ed87c lang=c++ */
-/* Hand-written reconstruction from the disassembly (sibling of camera_set_view_001ed4a8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of camera_set_view_001ed4a8.cpp); exact match verified; names and types await human review. */
 #include "hst/prize_camera.h"
 
 typedef PrizeVec4 V4;

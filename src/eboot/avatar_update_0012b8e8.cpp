@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012b8e8 end=0x0012bf30 symbol=FUN_0012b8e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the avatar: reads the stick, takes the camera's axes, moves, turns within the step limit, places the model, blinks and handles the idle time-out. */
 #define MODE_IDLE 0
 #define MODE_ROUTE 12

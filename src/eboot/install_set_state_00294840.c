@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00294840 end=0x00294f8c symbol=FUN_00294840 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: the self-recursive SetState(self, 2) that MWCC inlined one level is spelled out as the static inline SetStateInner calling the out-of-line helpers; both levels switch on the just-stored member (self->state); #pragma inline_depth(8) keeps the table lookup inline under ShowMsg. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: the self-recursive SetState(self, 2) that MWCC inlined one level is spelled out as the static inline SetStateInner calling the out-of-line helpers; both levels switch on the just-stored member (self->state); #pragma inline_depth(8) keeps the table lookup inline under ShowMsg. */
 extern char DAT_002c0e18;
 extern char DAT_002c0e1c;
 extern char DAT_002c0e20;

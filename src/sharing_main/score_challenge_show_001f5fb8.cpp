@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f5fb8 end=0x001f666c symbol=FUN_001f5fb8 lang=c++ */
-/* Hand-written reconstruction: port of score_challenge_show_001e7d70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of score_challenge_show_001e7d70.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/layout_list.h"
 

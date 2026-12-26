@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ecec4 end=0x000ecfe0 symbol=FUN_000ecec4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by hand: C++ struct with virtual slot 5, Vec4 value copies, and null-checked subobject allocation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0c) corrected by an AI agent: C++ struct with virtual slot 5, Vec4 value copies, and null-checked subobject allocation; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 };

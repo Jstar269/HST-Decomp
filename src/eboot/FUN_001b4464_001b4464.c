@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4464 end=0x001b4528 symbol=FUN_001b4464 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: typed helper calls include their float and mode arguments, with an explicit negative early return; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: typed helper calls include their float and mode arguments, with an explicit negative early return; exact match verified; names and types await human review. */
 #include "hst/slot_fade.h"
 
 extern void FUN_000628e4(int handle,int arg);

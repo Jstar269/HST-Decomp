@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194ba4 end=0x00194e20 symbol=FUN_00194ba4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Dresses a character model with the costume that the player has chosen for the character; `without` leaves out some of the parts. */
 enum { CHARACTERS = 15, COSTUMES = 4, PART_KINDS = 6, PART_NONE = 0x7fffffff, WITHOUT_C = 8, WITHOUT_D = 0x10, WITHOUT_E = 0x20, HANDICAP_SPECIAL = 2 };
 

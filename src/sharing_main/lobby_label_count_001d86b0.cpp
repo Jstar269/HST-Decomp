@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d86b0 end=0x001d8764 symbol=FUN_001d86b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lobby_script_manager.cpp per the assert strings); matching idiom: `b` declared before `a` for their stack slots and the item id read into a local before the Max() argument; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lobby_script_manager.cpp per the assert strings); matching idiom: `b` declared before `a` for their stack slots and the item id read into a local before the Max() argument; exact match verified; names and types await human review. */
 struct Item {
     char pad[0x10];
     unsigned short id;

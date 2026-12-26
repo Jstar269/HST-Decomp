@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029c624 end=0x0029c6a8 symbol=FUN_0029c624 lang=c++ */
 /* Clone of src/eboot/ctor_0028ae30.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: added empty Tag temporary parameter to sub-object init calls; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: added empty Tag temporary parameter to sub-object init calls; exact match verified; names and types await human review. */
 
 struct Tag {};
 

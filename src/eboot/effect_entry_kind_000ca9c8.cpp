@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ca9c8 end=0x000cabe0 symbol=FUN_000ca9c8 lang=c++ rodata=0x002c0400 */
-/* Hand-written reconstruction: port of effect_entry_kind_000ce568.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of effect_entry_kind_000ce568.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Player {
   char pad0[0x3c];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004c8c0 end=0x0004cb5c symbol=FUN_0004c8c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Shoot a ray through a posed collision model: run the tree query with a result record, then bring the hit point and
    normal into world space with the matrix of the node that was hit. */
 struct Vec4 {

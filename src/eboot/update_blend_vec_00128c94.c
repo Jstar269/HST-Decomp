@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00128c94 end=0x00128d0c symbol=FUN_00128c94 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a/v2) corrected by hand: used a four-word float output local with an explicit pad; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a/v2) corrected by an AI agent: used a four-word float output local with an explicit pad; readability pass; exact match verified; names and types await human review. */
 #include "hst/avatar_move.h"
 
 extern float FUN_0000c6dc(float x, float z); /* heading from a horizontal direction */

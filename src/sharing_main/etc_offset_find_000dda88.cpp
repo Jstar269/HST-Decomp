@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dda88 end=0x000ddc0c symbol=FUN_000dda88 lang=c++ helpers=FUN_001469e0@0x001469e0-0x00146eb4,FUN_000dd96c@0x000dd96c-0x000dd998 */
-/* Hand-written reconstruction from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Looks up a model and part name in the two EtcOffset maps; if the entry is not unset (0x7fff), writes the scaled x/y/z offset (times 0.1f) to out, logs it, and returns true. */
 #include "hst/ground_dim.h"
 

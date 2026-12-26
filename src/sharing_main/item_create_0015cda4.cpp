@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015cda4 end=0x0015cf08 symbol=FUN_0015cda4 lang=c++ */
-/* Hand-written reconstruction: clone of the source of item_create_00150d6c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of item_create_00150d6c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 #define ITEM_ID_MAX 0x11    /* item ids at or above this are rejected */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00107824 end=0x001078e4 symbol=FUN_00107824 lang=c++ data=0x0037f8dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), mem_fun(&Elem::f_00105510)) over a vector<Elem *> member at +0x10.
    PTMF {0, -1, 0x00105510} at data=0x0037f8dc relocates against f_00105510__13Elem_00107824Fv. */
 

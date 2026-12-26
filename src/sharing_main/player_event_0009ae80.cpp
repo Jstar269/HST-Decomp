@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009ae80 end=0x0009c7d4 symbol=FUN_0009ae80 lang=c++ rodata=0x002cfcd8 */
-/* Hand-written reconstruction: port of player_event_00098c3c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_event_00098c3c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Tells a player about an event of the match: a new match or point, a save and its return, the end of a rally. */
 #pragma inline_depth(8)
 #include "hst/step_input.h"

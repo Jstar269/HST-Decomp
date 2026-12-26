@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150f54 end=0x00151074 symbol=FUN_00150f54 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 extern "C" {

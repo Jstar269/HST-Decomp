@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023bcb0 end=0x0023be14 symbol=FUN_0023bcb0 lang=c99 */
-/* Hand-written reconstruction: port of adhoc_clear_check_0022c1fc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of adhoc_clear_check_0022c1fc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned int undefined4;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00132ae0 end=0x00132c90 symbol=FUN_00132ae0 lang=c99 */
 /* Clone of src/eboot/FUN_00127870.c (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag q2) corrected by hand: the return type is int, not bool (no 0xff mask in retail); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q2) corrected by an AI agent: the return type is int, not bool (no 0xff mask in retail); exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

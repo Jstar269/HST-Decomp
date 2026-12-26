@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bd154 end=0x002bd1a4 symbol=FUN_002bd154 lang=c99 */
 /* Clone of src/eboot/global_mode_route_002ad998.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: expressed the four accepted values with a single switch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: expressed the four accepted values with a single switch; exact match verified; names and types await human review. */
 
 extern int DAT_003f39a8;
 extern void FUN_002bcf14(int, int, int);

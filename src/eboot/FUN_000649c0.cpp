@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000649c0 end=0x00064a08 symbol=FUN_000649c0 lang=c++ */
 /* Clone of src/sharing_main/FUN_00065884.cpp (hstclone.py tag u1ae): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: expressed virtual slot +0x0c as a C++ method call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: expressed virtual slot +0x0c as a C++ method call; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003070cc;

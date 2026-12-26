@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00193118 end=0x0019319c symbol=FUN_00193118 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: store the argument into the outgoing stack slot before the null guard (fills the beqz delay slot) and share a `goto ret0` for the two early returns. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: store the argument into the outgoing stack slot before the null guard (fills the beqz delay slot) and share a `goto ret0` for the two early returns. */
 #include "hst/challenge_tables.h"
 
 extern ChallengeTableSmall *DAT_00341734;

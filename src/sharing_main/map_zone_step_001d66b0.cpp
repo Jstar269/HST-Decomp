@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d66b0 end=0x001d6a3c symbol=FUN_001d66b0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/zone_check_001c821c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/zone_check_001c821c.cpp); exact match verified; names and types await human review. */
 /* Test the player's position against the zones of the map: a door zone opens the map menu or asks for the move, an
    area zone starts the script "areain". */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029a474 end=0x0029a584 symbol=FUN_0029a474 lang=c99 */
 /* Clone of src/sharing_main/net_event_002a96f8.c (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern void FUN_0029a584(const char *fmt, ...);
 extern char DAT_002ffd1c[];

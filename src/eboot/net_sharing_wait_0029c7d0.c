@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029c7d0 end=0x0029ce64 symbol=FUN_0029c7d0 lang=c99 helpers=FUN_0029a584@0x0029a584-0x0029a5b0 */
-/* Hand-written reconstruction from the disassembly (SetState as in net_setup_dialogs_0029d72c.c); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
+/* Reconstruction by an AI agent from the disassembly (SetState as in net_setup_dialogs_0029d72c.c); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
 #include "hst/net_xfer.h"
 
 #define DRIVE_READY_BIT 0x20 /* drive-status bit polled until set */

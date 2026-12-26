@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095080 end=0x00095358 symbol=FUN_00095080 lang=c++ */
-/* Clone of src/eboot/chara_items_place_000931ec.cpp: addresses substituted, the preset offsets of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
+/* Clone of src/eboot/chara_items_place_000931ec.cpp: addresses substituted, the preset offsets of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
 /* Places the six items of a character: mirrors the two accessories when asked, looks up where an accessory sits on
    the body, the head or the face, and hangs every item on the body. */
 #pragma inline_depth(8)

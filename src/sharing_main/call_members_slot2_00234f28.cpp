@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00234f28 end=0x00235024 symbol=FUN_00234f28 lang=c++ */
 /* Clone of src/eboot/call_members_slot2_002259b4.cpp (hstclone.py tag c034907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls virtual slot 2 (vtable +0x10) on the objects (+0, +4, +8, +0xc, +0x10, +0x18..+0x24) held in the context at +0x3c (the first pair only when the +0x28 member's kind is 11, otherwise FUN_0022a228 on it), then FUN_000fc270 on the word at +0x30. */
 struct VC {
   virtual void s0();

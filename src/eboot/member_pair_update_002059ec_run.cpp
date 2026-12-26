@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002059ec end=0x00205bc0 symbol=FUN_002059ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; three-function run 0x2059ec..0x205bc0: the empty variadic stub 0x2059ec is a `static` helper defined earlier in the same file (MWCC then keeps `this` in a3 across the call), 0x205a18 and 0x205b4c are the installed wrap_angles_00205a18.cpp / FUN_00205b4c.c bodies; matching idiom: the call passes o->f50 (not v) as its dropped third argument; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; three-function run 0x2059ec..0x205bc0: the empty variadic stub 0x2059ec is a `static` helper defined earlier in the same file (MWCC then keeps `this` in a3 across the call), 0x205a18 and 0x205b4c are the bodies that were matched on their own before; matching idiom: the call passes o->f50 (not v) as its dropped third argument; exact match verified; names and types await human review. */
 extern "C" {
 static void FUN_002059ec(...)
 {

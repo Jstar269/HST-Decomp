@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001baac0 end=0x001bab98 symbol=FUN_001baac0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the flag byte is set with `if (b) 1 else 0` (truthy test; the `== 0` order puts the store in the other branch-likely slot); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the flag byte is set with `if (b) 1 else 0` (truthy test; the `== 0` order puts the store in the other branch-likely slot); readability pass; exact match verified; names and types await human review. */
 #include "hst/item_owner.h"
 
 extern u8 FUN_001baf80();

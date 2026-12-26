@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001d0b8 end=0x0001d164 symbol=FUN_0001d0b8 lang=c99 */
 /* Clone of src/sharing_main/vec4_from_half_angle_0001cd04.c (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (matching idioms: float locals declared z, y, x; stores through an inline setter that takes the four floats); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: float locals declared z, y, x; stores through an inline setter that takes the four floats); exact match verified; names and types await human review. */
 
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 

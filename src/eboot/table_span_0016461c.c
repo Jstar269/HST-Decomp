@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016461c end=0x001646a0 symbol=FUN_0016461c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_curve.h"
 
 extern StatTable *DAT_00341510; /* curve rows */

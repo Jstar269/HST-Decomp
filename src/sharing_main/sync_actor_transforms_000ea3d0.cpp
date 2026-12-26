@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ea3d0 end=0x000ea55c symbol=FUN_000ea3d0 lang=c++ */
 /* Clone of src/eboot/sync_actor_transforms_000e57bc.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7/v20) corrected by hand: typed the copied transform fields and count member; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v20) corrected by an AI agent: typed the copied transform fields and count member; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

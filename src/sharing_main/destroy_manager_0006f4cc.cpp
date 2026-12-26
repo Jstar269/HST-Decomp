@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f4cc end=0x0006f5ec symbol=FUN_0006f4cc lang=c++ */
 /* Clone of src/eboot/destroy_manager_0006de30.cpp (hstclone.py tag r25b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 extern "C" void FUN_00070138(void *p);
 extern "C" void FUN_000702c4(void *p, int flag);
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00197464 end=0x00197504 symbol=FUN_00197464 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Hand-written from the disassembly; exact match verified. Names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Written by an AI agent from the disassembly; exact match verified. Names and types await human review. */
 /* Matching idiom: a 16-byte `V4 v = *src;` local stages the vector through sp+16..31 (frame 32) for
    both the memberwise p->v copy and the four products into p->t. */
 struct V4 {

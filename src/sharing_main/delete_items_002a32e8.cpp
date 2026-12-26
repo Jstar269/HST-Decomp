@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a32e8 end=0x002a334c symbol=FUN_002a32e8 lang=c++ */
 /* Clone of src/eboot/delete_items_00291cdc.cpp (hstclone.py tag u5fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: declaration order and loop pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: declaration order and loop pointer; exact match verified; names and types await human review. */
 
 struct VC_0 { virtual ~VC_0(); };
 

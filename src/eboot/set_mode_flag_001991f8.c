@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001991f8 end=0x00199244 symbol=FUN_001991f8 lang=c99 */
-/* Hand-written reconstruction (external matching lane): the flag global is written with a literal 1/0
+/* Reconstruction by an AI agent (external matching lane): the flag global is written with a literal 1/0
    in each arm of an inverted if (mode != 1), which is what puts the zero-store on the fallthrough
    and the body out of line; writing `DAT = mode == 1` after the if instead re-derives the
    comparison (xori/sltiu) and keeps mode alive in s0 across the call. Exact match verified; names

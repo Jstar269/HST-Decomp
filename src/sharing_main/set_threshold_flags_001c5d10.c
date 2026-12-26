@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5d10 end=0x001c5ee4 symbol=FUN_001c5d10 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/set_threshold_flags_001b8050.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/set_threshold_flags_001b8050.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/threshold_flags.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010aae4 end=0x0010abe8 symbol=FUN_0010aae4 lang=c99 data=0x002d90b4 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: the function returns int (the stripped print call is declared int and its result is stored back into the checked value, which is returned: `if (r) r = print(fmt, r); return r;`), which keeps r in v0 and gives retail beqzl/move a1,v0 shape; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d90b4-0x002d90e9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: the function returns int (the stripped print call is declared int and its result is stored back into the checked value, which is returned: `if (r) r = print(fmt, r); return r;`), which keeps r in v0 and gives retail beqzl/move a1,v0 shape; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d90b4-0x002d90e9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/utility_dialog_objs.h"
 

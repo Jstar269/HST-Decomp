@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005f230 end=0x0005f300 symbol=FUN_0005f230 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Bit-vector storage reserve: allocate ((n - 1) / 32 + 1) words, report allocation failure on newlib stderr
    and abort, move the words in use (size counts bits) into the new block, free the old one. Names provisional. */
 #include "hst/vec_reserve.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002ab724 end=0x002ab8fc symbol=FUN_002ab724 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/vshistory.h"
 

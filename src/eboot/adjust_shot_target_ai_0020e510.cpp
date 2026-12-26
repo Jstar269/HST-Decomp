@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020e510 end=0x0020ea40 symbol=FUN_0020e510 lang=c++ helpers=FUN_0020b600@0x0020b600-0x0020b62c */
 /* Clone of src/sharing_main/adjust_shot_target_ai_0021d0e4.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (same-file static debug-print stub FUN_0020b600 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static debug-print stub FUN_0020b600 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 /* PlayerAI.cpp: refresh the shot target (FUN_0020ea40 in singles, FUN_00211270 otherwise), pull its x back onto
    the court half width (4.1148 m singles / 5.4864 m doubles) when FUN_000ddd64 rejects it twice ("Adjust
    ShotTargetAI.x"), pick a random offset in [-n, n] from the AI parameter sums (FUN_00215a58 base + FUN_00215a20

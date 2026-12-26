@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021acb4 end=0x0021ae88 symbol=FUN_0021acb4 lang=c++ rodata=0x002c9954 */
-/* Hand-written reconstruction from the disassembly (continued from lane sn1 near-miss wip/state_switch_0021acb4.cpp); exact match verified; matching idiom: `return;` after the inner if/else of cases 6/7/13/18 (keeps retail's unthreaded branch cleanup); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (continued from lane sn1 near-miss wip/state_switch_0021acb4.cpp); exact match verified; matching idiom: `return;` after the inner if/else of cases 6/7/13/18 (keeps retail's unthreaded branch cleanup); names and types await human review. */
 #include "hst/selection_menu.h"
 
 /* Virtual interface of the selection menu. */

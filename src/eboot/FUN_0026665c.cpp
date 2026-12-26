@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026665c end=0x002666d4 symbol=FUN_0026665c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mover.h"
 
 struct Vec4 {

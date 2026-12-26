@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b67dc end=0x000b680c symbol=FUN_000b67dc */
 /* Clone of src/eboot/is_id_in_range_000b35c4.c (hstclone.py tag dsn67): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Inner {
     char pad[0xf0];

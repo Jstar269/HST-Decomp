@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000de77c end=0x000de99c symbol=FUN_000de77c lang=c++ */
 /* Clone of src/eboot/vec_append_zeros_grow_000da7bc.cpp (hstclone.py tag ds1018ar1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling split-buffer append recipe vec_append_000d8e34.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling split-buffer append recipe vec_append_000d8e34.cpp); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 void FUN_000043b4(void);

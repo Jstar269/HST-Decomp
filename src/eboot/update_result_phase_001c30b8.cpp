@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c30b8 end=0x001c3280 symbol=FUN_001c30b8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the time < 16 arm ends in an early return (the nested if/else form leaves retail's duplicated lw a0,84(s0) out); the flag is int b = (f60 < 0); if (b == 0) { b = 1; if (!(x <= 0.0f)) b = 0; } (c.le.s + bc1t with the preset in the slot); the 0x2879e0 call declares its float after the pointer (F(void *, float, int, int, int, int)), which puts addiu a0 before li a2. */
 /* Object whose float at 0x78 decides when the target is finished. */
 struct Inner {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012cde8 end=0x0012ce50 symbol=FUN_0012cde8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Size of the object created when none exists yet. */
 #define OBJECT_SIZE 0x250
 

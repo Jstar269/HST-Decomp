@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c251c end=0x001c2670 symbol=FUN_001c251c lang=c++ */
-/* Hand-written reconstruction: port of slot_play_001b4530.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_play_001b4530.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00390e3c[];
 extern const char DAT_003912c0[];
 extern const char DAT_00390e78[];

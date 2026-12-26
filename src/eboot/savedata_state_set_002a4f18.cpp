@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a4f18 end=0x002a51ec symbol=FUN_002a4f18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified. State setter of a save/load style screen: state 1 resolves one message string and queues it, state 2 builds a 6-field parameter block (game id and directory name strings from the .data globals, three message handles) and passes it to FUN_0010aae4, falling through to state 3 on success. Matching idioms: switch with empty case 0/3 (tests emitted in reverse source order), two inline string pickers (PickA/PickB) whose limit compares and list bounds follow the retail slti/bgtz forms. Names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified. State setter of a save/load style screen: state 1 resolves one message string and queues it, state 2 builds a 6-field parameter block (game id and directory name strings from the .data globals, three message handles) and passes it to FUN_0010aae4, falling through to state 3 on success. Matching idioms: switch with empty case 0/3 (tests emitted in reverse source order), two inline string pickers (PickA/PickB) whose limit compares and list bounds follow the retail slti/bgtz forms. Names and types await human review. */
 #include "hst/savedata_screen.h"
 
 /* Limits record that the info object points at. */

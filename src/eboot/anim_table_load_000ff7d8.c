@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ff7d8 end=0x000ff98c symbol=FUN_000ff7d8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: DAT_0033a6dc is an unsigned char (lbu), and iVar6 declared before iVar5 so the loop index gets s1 and the byte offset s0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: DAT_0033a6dc is an unsigned char (lbu), and iVar6 declared before iVar5 so the loop index gets s1 and the byte offset s0; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/table_reader.h"
 

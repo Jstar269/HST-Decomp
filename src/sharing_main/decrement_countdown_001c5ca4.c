@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5ca4 end=0x001c5d10 symbol=FUN_001c5ca4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed the fields and retained state as the second helper argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed the fields and retained state as the second helper argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_003eaad8;

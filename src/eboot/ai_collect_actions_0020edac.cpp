@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020edac end=0x0020f048 symbol=FUN_0020edac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. */
 /* Collects the actions of one mode that the AI player may choose now. An excluded action is left out; one that its level
    allows counts once, and once more for every time it is in the extra list. Returns how many there are. */
 struct Action {

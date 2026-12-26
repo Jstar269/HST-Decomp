@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b4c1c end=0x000b4d00 symbol=FUN_000b4c1c lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container growth policy: new capacity for n more elements (length error past max_size 0x3fffffff).
    max() returns a const reference, so n and the computed sizes live on the stack. Names provisional. */
 extern "C" void FUN_000043b4(void);

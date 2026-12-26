@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018593c end=0x00185a08 symbol=FUN_0018593c lang=c++ rodata=0x002d2470 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* chr_manager.cpp (file name and the m_pGearIdxList member name from the assert strings): returns the first word of the
    idx-th entry of the list selected by kind. Six labels 0..5 (case 0 shares the default body) give the retail jump table
    at 0x002d2470; without the explicit case 0 MWCC emits a compare chain. Debug build: the m_pGearIdxList assertion is kept. */

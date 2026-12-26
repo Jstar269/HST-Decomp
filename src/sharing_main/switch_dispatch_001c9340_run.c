@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c9340 end=0x001c9440 symbol=FUN_001c9340 lang=c99 rodata=0x002d6770 */
-/* Hand-written reconstruction: port of switch_dispatch_001bb5f8_run.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of switch_dispatch_001bb5f8_run.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003eaae0;
 extern const char DAT_00391910[];
 extern const char DAT_0039193c[];

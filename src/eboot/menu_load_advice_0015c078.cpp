@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015c078 end=0x0015c1a0 symbol=FUN_0015c078 lang=c++ data=0x002de3a4 */
 /* Clone of src/eboot/menu_load_advice_0015b958.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002de3a4-0x002de3e4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Menu "load message advice" setup: format two resource paths into the object's path buffer, and when no
    model is loaded yet (or the resource check 0x14934 says so) replace the model: virtual delete, new 0x48-byte
    object (ctor 0x50fc0), load from path, set a 3000.0 parameter, register, reset a 4-float block. Names provisional. */

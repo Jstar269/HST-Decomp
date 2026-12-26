@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a3054 end=0x000a31b4 symbol=FUN_000a3054 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: clamp macro, angle scaling, componentwise matrix translation and copy; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: clamp macro, angle scaling, componentwise matrix translation and copy; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/rig_obj.h"
 

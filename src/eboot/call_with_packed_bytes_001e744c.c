@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e744c end=0x001e74d4 symbol=FUN_001e744c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/fx_page.h"
 
 extern int FUN_001ee224();

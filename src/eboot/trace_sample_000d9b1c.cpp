@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9b1c end=0x000d9c4c symbol=FUN_000d9b1c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct TriShort_000d9b1c {
     short x;
     short y;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fa810 end=0x000fae6c symbol=FUN_000fa810 lang=c++ */
-/* Hand-written reconstruction: port of score_flip_update_000f511c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of score_flip_update_000f511c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Score pane of the match: keeps the numbers of the wide and the narrow layout in step and plays the key frames that flip both sides' numbers. */
 #define SIDE_COUNT 2
 #define FLIP_ROWS 3

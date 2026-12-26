@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024e6cc end=0x0024f714 symbol=FUN_0024e6cc lang=c++ data=0x002fbfbc helpers=FUN_0024e6a0@0x0024e6a0-0x0024e6cc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
 /* Picks the opponent of an exhibition match, and the partner in doubles: a random character that is free, and one of the
    records of its level, weighted by the progress so far. Then it fills the match record. */
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c3c54 end=0x002c3d38 symbol=FUN_002c3c54 lang=c++ */
 /* Clone of src/eboot/assign_002b40b0.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Implicit (memberwise) copy assignment of a 0x64-byte record, same shape as assign_00097b2c.cpp: the class is
    non-POD (user-declared constructor), so each char array is a count-down block copy (two elements per
    iteration) and the scalar bytes/words are copied one by one (lb = char, lbu = unsigned char). Field names are

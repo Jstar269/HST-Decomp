@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a410 end=0x0029a490 symbol=FUN_0029a410 lang=c++ data=0x003a7a48 */
 /* Clone of src/eboot/init_sub_from_buffer_00288c74.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a7a48-0x003a7a56) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ mode, struct member access and virtual method call on slot 11; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 11; exact match verified; names and types await human review. */
 
 struct Sub2 {
     char pad[0x40];

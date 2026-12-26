@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288c74 end=0x00288cf4 symbol=FUN_00288c74 lang=c++ data=0x002feb20 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ mode, struct member access and virtual method call on slot 11; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002feb20-0x002feb2e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 11; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002feb20-0x002feb2e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/npc_obj.h"
 
 enum { NAME_BUFFER_SIZE = 64 };

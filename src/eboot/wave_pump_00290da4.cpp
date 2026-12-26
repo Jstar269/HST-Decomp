@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00290da4 end=0x00290f68 symbol=FUN_00290da4 lang=c++ helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_0028fb44 defined in front and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_0028fb44 defined in front and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 struct Pump {
   char pad[0xd4];
   void *buf[2];

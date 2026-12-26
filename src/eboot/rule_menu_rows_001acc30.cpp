@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001acc30 end=0x001acf64 symbol=FUN_001acc30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6, from a draft of the lanes lib, big and p6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `tiebreak = Value(tiebreak);` does nothing in the program; it only moves the stack slot of the tie-break. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6, from a draft of the lanes lib, big and p6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `tiebreak = Value(tiebreak);` does nothing in the program; it only moves the stack slot of the tie-break. */
 /* The assignment of the tie-break to itself has no effect, and the order in which the four settings are declared is chosen for the stack slots; the original source probably said something else here. */
 /* Refreshes the rule page of the menu: the values of its three rows and the arrows beside the chosen one. */
 struct Sprite {

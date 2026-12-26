@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001af500 end=0x001af600 symbol=FUN_001af500 lang=c++ */
 /* Clone of src/sharing_main/refresh_slot_selection_001bcbd8.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: twin of 0x001bcad8 with updated field offsets and mode arguments; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: twin of 0x001bcad8 with updated field offsets and mode arguments; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

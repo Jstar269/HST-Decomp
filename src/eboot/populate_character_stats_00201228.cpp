@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201228 end=0x002014d8 symbol=FUN_00201228 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a5/v18c/FUN_00201228.cpp (tag: a5) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a5) */
 #include "hst/entry_records.h"
 #include "hst/menu_rec.h"
 #include "hst/game.h"

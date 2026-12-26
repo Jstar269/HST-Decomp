@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00153a18 end=0x00153aac symbol=FUN_00153a18 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: keep status as int and put success work inside the zero-status arm. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: keep status as int and put success work inside the zero-status arm. */
 #include "hst/types.h"
 #include "hst/script_cmd.h"
 

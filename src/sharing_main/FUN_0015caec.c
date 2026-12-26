@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015caec end=0x0015cba4 symbol=FUN_0015caec lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: the store to DAT_003f344c+0xfd comes before `uVar2 = 1;` (the order Ghidra printed was 2 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: the store to DAT_003f344c+0xfd comes before `uVar2 = 1;` (the order Ghidra printed was 2 words off); found with hstnearperm.py and reduced to this one change; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 * DAT_003f344c;

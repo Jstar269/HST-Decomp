@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2cc4 end=0x001c2e3c symbol=FUN_001c2cc4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by hand: guard written as the mirrored relational operator so the 0x94 load leads, FUN_001c38e0 declared int with typed pointer parameters (NOTES 0xd9d84: typed pointer args fix the argument-setup order and leave addiu a3 in the jal delay), and the iVar2 3/2/1 chain rewritten as a switch whose cases are listed in reverse; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by an AI agent: guard written as the mirrored relational operator so the 0x94 load leads, FUN_001c38e0 declared int with typed pointer parameters (NOTES 0xd9d84: typed pointer args fix the argument-setup order and leave addiu a3 in the jal delay), and the iVar2 3/2/1 chain rewritten as a switch whose cases are listed in reverse; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

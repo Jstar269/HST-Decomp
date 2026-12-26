@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00255ec8 end=0x0025604c symbol=FUN_00255ec8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the slot base is formed offset-first from a named `off = slot * 4`; the first slot pointer is
    taken before the first test and the second inside the first `if` (nested ifs, not `&&`). */
 extern char DAT_002c0e18[];

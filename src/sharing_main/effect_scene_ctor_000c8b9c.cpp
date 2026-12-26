@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c8b9c end=0x000cb0a8 symbol=__ct__10C_000c8b9cFv lang=c++ data=0x0037c5d0 */
-/* Hand-written reconstruction: port of effect_scene_ctor_000c5118.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of effect_scene_ctor_000c5118.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Effect scene constructor: loads the four effect archives, reads the "guts effect" table into per-kind lists, fills
    the name-to-id map of the serve effects and looks up the effect bones of every player's model. */
 #pragma inline_depth(8)

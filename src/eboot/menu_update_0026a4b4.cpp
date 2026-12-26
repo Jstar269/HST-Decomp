@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026a4b4 end=0x0026b25c symbol=FUN_0026a4b4 lang=c++ rodata=0x2ca904 */
-/* Hand-written reconstruction from the disassembly (from the near miss of lane big-20261224; `c += rate * (target - c)` on a short closed it; matching idiom: #pragma opt_strength_reduction off keeps the index arithmetic in the loops); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224; `c += rate * (target - c)` on a short closed it; matching idiom: #pragma opt_strength_reduction off keeps the index arithmetic in the loops); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Rect {
   char pad[4];

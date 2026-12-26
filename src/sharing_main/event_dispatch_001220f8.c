@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001220f8 end=0x001222a4 symbol=FUN_001220f8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same shape as src/eboot/event_dispatch_00117154.c (EBOOT 0x00117154, only addresses differ): an event
    switch whose labels are written in the reverse of retail's compare order (MWCC tests the labels in
    reverse source order and lays the bodies out in source order). */

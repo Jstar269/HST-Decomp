@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ba618 end=0x002ba7fc symbol=FUN_002ba618 lang=c++ */
 /* Clone of src/eboot/menu_grid_init_002aae5c.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Lays out the menu: makes the missing page slots and gives every cell of the 5 x 26 grid its text buffer. */
 void *operator new(unsigned size);

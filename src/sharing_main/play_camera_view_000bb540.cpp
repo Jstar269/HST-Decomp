@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bb540 end=0x000bc144 symbol=FUN_000bb540 lang=c++ data=0x0037b258 */
-/* Hand-written reconstruction: port of play_camera_view_000b8250.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of play_camera_view_000b8250.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* View matrix of the camera behind the player: follows the player and the ball, tilts and pulls back when either is near the base line, moves sideways towards a wide ball, and puts the camera on the player's own half. */
 #pragma inline_depth(8)
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b55a0 end=0x000b5900 symbol=FUN_000b55a0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (216/216 words, 19 differ, all in the tail after the merge loop); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (216/216 words, 19 differ, all in the tail after the merge loop); names and types await human review. */
 #pragma inline_depth(8)
 struct Base {
     float f[16];

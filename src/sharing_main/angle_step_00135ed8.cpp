@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00135ed8 end=0x00136094 symbol=FUN_00135ed8 lang=c++ */
 /* Clone of src/eboot/angle_step_0012aa6c.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, revising the sw1 angle-step draft; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the sw1 angle-step draft; exact match verified; names and types await human review. */
 #include "hst/player_slot.h"
 
 struct MotionTransform;

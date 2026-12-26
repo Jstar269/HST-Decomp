@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00058588 end=0x0005875c symbol=FUN_00058588 lang=c++ */
 /* Clone of src/eboot/slot_update_00057934.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void FUN_00059b34(void *, int, float);
 extern "C" void FUN_00058b84(void *, int);
 

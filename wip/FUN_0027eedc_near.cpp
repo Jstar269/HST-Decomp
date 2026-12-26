@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027eedc end=0x0027f04c symbol=FUN_0027eedc lang=c++ */
-/* Hand-written reconstruction from the disassembly; near miss (41 words differ). */
+/* Reconstruction by an AI agent from the disassembly; near miss (41 words differ). */
 
 inline void *operator new(unsigned int, void *p) { return p; }
 

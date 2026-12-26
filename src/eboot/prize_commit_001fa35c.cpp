@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa35c end=0x001faa10 symbol=FUN_001fa35c lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Hand-written reconstruction from the disassembly; the inlined helpers follow the out-of-line copies in front of it (0x1f9f70, 0x1fa018, 0x1fa0e4, 0x1fa23c, 0x1fa2b4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; the inlined helpers follow the out-of-line copies in front of it (0x1f9f70, 0x1fa018, 0x1fa0e4, 0x1fa23c, 0x1fa2b4); exact match verified; names and types await human review. */
 
 #define ITEM_COUNT 40
 #define ITEM_NONE (-1)

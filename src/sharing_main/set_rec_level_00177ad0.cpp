@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00177ad0 end=0x00177b5c symbol=FUN_00177ad0 lang=c++ */
 /* Clone of src/eboot/set_rec_level_0016b90c.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (from the ds4 near miss, now with an inline Clamp(const&) and a hoisted base local); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the ds4 near miss, now with an inline Clamp(const&) and a hoisted base local); exact match verified; names and types await human review. */
 struct Rec {
   unsigned char pad00[1];
   unsigned char level;        /* 0x01 */

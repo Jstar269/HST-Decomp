@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c7284 end=0x000c7774 symbol=FUN_000c7284 lang=c++ */
-/* Hand-written reconstruction: port of court_wall_hit_000c3a1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_wall_hit_000c3a1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Tests a hit against the two extra triangles of the court (another pair when the court's flag is clear), each from both sides, and marks a contact with attribute 26. */
 
 #define ATTRIBUTE_EXTRA 26

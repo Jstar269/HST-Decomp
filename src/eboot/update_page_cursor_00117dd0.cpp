@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117dd0 end=0x00117ff8 symbol=FUN_00117dd0 lang=c++ */
 /* Clone of src/sharing_main/update_page_cursor_00122e94.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: locals n, lim, w declared ahead of their first use in that order (lim before w gives the retail registers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: locals n, lim, w declared ahead of their first use in that order (lim before w gives the retail registers); names and types await human review. */
 template <class T> inline const T &Min(const T &a, const T &b) { return (b < a) ? b : a; }
 template <class T> inline const T &Max(const T &a, const T &b) { return (a < b) ? b : a; }
 

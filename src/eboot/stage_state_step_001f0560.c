@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f0560 end=0x001f0850 symbol=FUN_001f0560 lang=c99 rodata=0x002c8f8c */
-/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by hand: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
 typedef struct Stage {
   char pad00[0x44];
   int init;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3008 end=0x001c318c symbol=FUN_001c3008 lang=c99 rodata=0x002d66b8 */
 /* Clone of src/eboot/dispatch_event_001b53f4.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: case 0 leaves through a goto to the final return 0 (a plain return 0 there puts move v0,zero ahead of lw ra in the shared epilogue); rodata=0x2d66b8 is the 26-entry jump table; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: case 0 leaves through a goto to the final return 0 (a plain return 0 there puts move v0,zero ahead of lw ra in the shared epilogue); rodata=0x2d66b8 is the 26-entry jump table; names and types await human review. */
 extern void FUN_001c41bc(void *, int);
 extern void FUN_001c437c(void *);
 extern void FUN_001c4528(void *);

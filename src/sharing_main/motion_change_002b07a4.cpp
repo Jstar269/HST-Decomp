@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b07a4 end=0x002b0a08 symbol=FUN_002b07a4 lang=c++ helpers=FUN_002aff58@0x002aff58-0x002aff84 */
 /* Clone of src/eboot/motion_change_002a1398.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Changes the motion of one track: motions on the same skeleton are blended over a few frames, others are cut. */
 enum { TRACK_BODY = 0, TRACK_UPPER = 1, MOTION_NONE = -1 };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028797c end=0x002879e0 symbol=FUN_0028797c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: callee-analyzed 24-byte record layout, branch polarity, stack frame alignment; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: callee-analyzed 24-byte record layout, branch polarity, stack frame alignment; readability pass; exact match verified; names and types await human review. */
 #include "hst/request_queue.h"
 
 extern char DAT_0034179c[];

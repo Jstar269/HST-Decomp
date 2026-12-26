@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f31e0 end=0x000f355c symbol=FUN_000f31e0 lang=c++ */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly: the form of src/sharing_main/ingame_pane_ctor_000f88a8.cpp for this module; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly: the form of src/sharing_main/ingame_pane_ctor_000f88a8.cpp for this module; exact match verified; names and types await human review. */
 
 /* The object behind a part of the layout; slot 5 of its virtual interface takes a priority. */
 struct PartWidget {

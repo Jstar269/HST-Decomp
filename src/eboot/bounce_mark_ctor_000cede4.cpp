@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000cede4 end=0x000cf474 symbol=__ct__10C_000cede4Fi lang=c++ data=0x002d6384 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor (a real C++ one) of the bounce mark: loads the effects of every stage and those of the current one, the
    mole of the country stage, and the colour of the mark from ballmark.csv. */
 #pragma exceptions off

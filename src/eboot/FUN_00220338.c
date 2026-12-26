@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00220338 end=0x00220370 symbol=FUN_00220338 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/fade_pane.h"
 

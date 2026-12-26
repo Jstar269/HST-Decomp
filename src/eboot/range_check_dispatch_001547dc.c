@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001547dc end=0x00154854 symbol=FUN_001547dc lang=c99 data=0x002dc928 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: flag global typed as a byte, range test as one || condition with >= 0x11 (the compare lands in v0), explicit int return; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc928-0x002dc93b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: flag global typed as a byte, range test as one || condition with >= 0x11 (the compare lands in v0), explicit int return; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc928-0x002dc93b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Number of shop items; item numbers at or above this are ignored. */
 #define SHOP_ITEM_COUNT 0x11
 

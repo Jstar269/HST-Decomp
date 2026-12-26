@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000def58 end=0x000defb4 symbol=FUN_000def58 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: shared bool result with an inner >= half branch; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: shared bool result with an inner >= half branch; exact match verified; names and types await human review. */
 extern unsigned char DAT_00338b48;
 #include "hst/types.h"
 #include "hst/rule_obj.h"

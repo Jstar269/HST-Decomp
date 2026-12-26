@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00250cec end=0x00250f48 symbol=FUN_00250cec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* Selects a list entry: stores its id in the global of the list's kind and, for the character lists, ranks
    the scores of the entry. The arena view only names the field that is read here. */
 #include "hst/scroll_list_obj.h"

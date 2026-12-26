@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c6a94 end=0x001c6b58 symbol=FUN_001c6a94 lang=c99 */
 /* Clone of src/eboot/dtor_scalar_delete_001b8da8.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: restored the dropped delete argument (FUN_00000a00(param_1)) and passed &DAT_003eaad8 (lui/addiu) instead of the numeric address; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: restored the dropped delete argument (FUN_00000a00(param_1)) and passed &DAT_003eaad8 (lui/addiu) instead of the numeric address; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b258c;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c3a2c end=0x000c3cd4 symbol=FUN_000c3a2c lang=c++ */
 /* Clone of src/eboot/init_adhoc_ptp_000c038c.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct MacAddr {
     unsigned char addr[6];
 };

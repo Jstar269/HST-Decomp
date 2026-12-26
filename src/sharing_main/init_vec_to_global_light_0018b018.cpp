@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018b018 end=0x0018b0a4 symbol=FUN_0018b018 lang=c++ */
 /* Clone of src/eboot/init_vec_to_global_light_0017e924.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Obj_0018b018 {
     char pad0[0x10];
     char sub[0x590];

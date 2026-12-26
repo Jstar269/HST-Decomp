@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194438 end=0x0019485c symbol=FUN_00194438 lang=c99 */
-/* Hand-written from the pseudocode; six-part validator with a 128-byte message buffer and a 24-byte part table. */
+/* Written by an AI agent from the pseudocode; six-part validator with a 128-byte message buffer and a 24-byte part table. */
 
 extern void FUN_000114c0(void *dst, int value, int size);
 extern void FUN_0001cb88(char *buf, ...);

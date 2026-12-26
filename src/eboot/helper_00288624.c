@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288624 end=0x0028867c symbol=FUN_00288624 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: modelled adjacent call fields as a 16-byte-aligned record (matching idiom: aligned local record); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: modelled adjacent call fields as a 16-byte-aligned record (matching idiom: aligned local record); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* The object carries a request list header at +0x64 whose sentinel node is at +0x68. */

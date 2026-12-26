@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b7a1c end=0x001b7b24 symbol=FUN_001b7a1c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review (matching idiom: each live range is its own local with a typed struct view, no variable reuse as in Ghidra, and the widget member read twice through `void **pp = &o->f84;`). */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review (matching idiom: each live range is its own local with a typed struct view, no variable reuse as in Ghidra, and the widget member read twice through `void **pp = &o->f84;`). */
 /* Looks up an item id through the context getter (field +0x300), stores a value computed from it into the object at +0x3e8 (fields +0xf8, +0x138) and updates +0x24 of the object at +0xfc; then calls FUN_00105470(widget at +0x84, 1) and, when FUN_001b2140(ctx, 3) holds and the context field +0x388 is greater than 1, FUN_00105470(widget, 0). */
 struct Sub_001b7a1c {
   char pad0[0xf8];

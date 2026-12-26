@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e248c end=0x001e2528 symbol=FUN_001e248c lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Hand-written from the disassembly; exact match verified. Names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Written by an AI agent from the disassembly; exact match verified. Names and types await human review. */
 /* Matching idiom: the seventh call's second argument is the VALUE of the pointer field at +0x2468
    (the earlier calls take its address), which is what makes the last argument setup `lw a1,9320(s0)` +
    `addiu a0,s0,9344` in the jal delay slot. */

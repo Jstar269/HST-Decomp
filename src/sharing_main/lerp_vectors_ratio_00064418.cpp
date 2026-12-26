@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00064418 end=0x00064540 symbol=FUN_00064418 lang=c++ */
 /* Clone of src/eboot/lerp_vectors_ratio_00063554.cpp (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Blends two vectors of the object: out = f20 + (f30 - f20) * s with s = 1 - num/den, where den is
    max(DAT_003770f4, f8) and num is max(f0c, DAT_003770f0); the three out-of-line vector helpers
    (0x22434 subtract, 0x22498 scale, 0x22418 add) write into plain stack temporaries that are copied

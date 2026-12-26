@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00054f4c end=0x00054fb0 symbol=FUN_00054f4c lang=c++ */
 /* Clone of src/sharing_main/vtable_call_00055a6c.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: modeled the indirect dispatch as a typed virtual call and retained C linkage for the delete helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: modeled the indirect dispatch as a typed virtual call and retained C linkage for the delete helper; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_00306fd4;

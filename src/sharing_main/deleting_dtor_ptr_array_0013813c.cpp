@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013813c end=0x00138254 symbol=FUN_0013813c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: two vtable stores (main object, sub-object at +0x1320), delete of ten owned pointers whose class has a
    4-byte non-polymorphic base (vptr at +4), release of a global and of the +0x1398 member, then the sub-object and base
    destructors (flag 0) and operator delete for flag > 0. The ten deletes go through an inline for_each with an empty

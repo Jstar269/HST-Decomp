@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cc1a4 end=0x001cc47c symbol=__ct__10C_001cc1a4Fv lang=c++ */
 /* Clone of src/eboot/ctor_001be450.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified. Constructor of a 59872-byte object whose members are built by compiler-generated do/while loops: tiny memset-wrapper classes (B1 1 byte, S2 2 bytes, V12 12 bytes, Rec 56 bytes = V12[4] + memset(this)), the 0x2000-byte block Y at +0x1378 (Z m + Z arr[50], body FUN_001ca5c8(this,0)), and the 0xb460-byte block W at +0x3480 (FUN_00239a2c); then the plain field stores, memset of the trailing 256 bytes and FUN_001ccd50(this,0). Names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified. Constructor of a 59872-byte object whose members are built by compiler-generated do/while loops: tiny memset-wrapper classes (B1 1 byte, S2 2 bytes, V12 12 bytes, Rec 56 bytes = V12[4] + memset(this)), the 0x2000-byte block Y at +0x1378 (Z m + Z arr[50], body FUN_001ca5c8(this,0)), and the 0xb460-byte block W at +0x3480 (FUN_00239a2c); then the plain field stores, memset of the trailing 256 bytes and FUN_001ccd50(this,0). Names and types await human review. */
 extern "C" {
 void FUN_000114c0(void *, int, int);
 void FUN_001ca530(void *, int);

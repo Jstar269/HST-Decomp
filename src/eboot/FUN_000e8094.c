@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e8094 end=0x000e80f0 symbol=FUN_000e8094 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/spin_obj.h"
 
 enum { ANGLE_STEP = 10, FULL_TURN = 360 };

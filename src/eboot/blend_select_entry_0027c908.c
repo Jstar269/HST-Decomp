@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027c908 end=0x0027caa0 symbol=FUN_0027c908 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/blend_obj.h"
 #include "hst/entry_pool.h"
 

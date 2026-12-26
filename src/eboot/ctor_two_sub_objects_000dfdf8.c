@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dfdf8 end=0x000dfec0 symbol=FUN_000dfdf8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: sub-object allocation is 'p = alloc(); if (p) p = ctor(p, 1, 4, 1, 1, 0); m = p;' with the dropped sixth argument; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: sub-object allocation is 'p = alloc(); if (p) p = ctor(p, 1, 4, 1, 1, 0); m = p;' with the dropped sixth argument; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/two_sub_obj.h"
 

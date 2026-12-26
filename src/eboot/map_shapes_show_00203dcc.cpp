@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00203dcc end=0x00204110 symbol=FUN_00203dcc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Projects one mark of the map to the screen and draws it as a filled shape, an outline or an icon. */
 struct Vec4 {
     float x, y, z, w;

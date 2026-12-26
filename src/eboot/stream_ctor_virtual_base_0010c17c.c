@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010c17c end=0x0010c228 symbol=FUN_0010c17c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the virtual-base constructor argument is the base sub-object pointer plus 0x120 (not this+400), and the vbase back-pointer store is the pointer difference (this+0x70)-*this; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the virtual-base constructor argument is the base sub-object pointer plus 0x120 (not this+400), and the vbase back-pointer store is the pointer difference (this+0x70)-*this; exact match verified; readability pass; names and types await human review. */
 #include "hst/types.h"
 #include "hst/stream_obj.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000954d4 end=0x00095578 symbol=FUN_000954d4 lang=c99 */
 /* Clone of src/eboot/release_scene_resources_000935b0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by hand: restored the float parameter and typed both helper calls; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by an AI agent: restored the float parameter and typed both helper calls; exact match verified; names and types await human review. */
 
 extern void FUN_00059c1c(int, float, int);
 extern void FUN_0005ff00(int, float);

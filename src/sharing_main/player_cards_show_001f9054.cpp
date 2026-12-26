@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f9054 end=0x001f92a4 symbol=FUN_001f9054 lang=c++ */
-/* Hand-written reconstruction: port of player_cards_show_001eadb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_cards_show_001eadb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 enum { CARD_PLAYERS = 4, CARD_PANES = 7, SINGLES_PLAYERS = 2, LAST_SINGLES_PANE = 2, FIRST_DOUBLES_PANE = 3, LAST_DOUBLES_PANE = 6 };
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));

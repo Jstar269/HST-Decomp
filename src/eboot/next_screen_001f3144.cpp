@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f3144 end=0x001f3770 symbol=FUN_001f3144 lang=c++ rodata=0x002c9000 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 #define SCREEN_COUNT 13

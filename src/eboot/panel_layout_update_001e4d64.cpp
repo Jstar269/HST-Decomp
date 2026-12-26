@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e4d64 end=0x001e5050 symbol=FUN_001e4d64 lang=c++ rodata=0x002c8c98 */
-/* Hand-written reconstruction from the disassembly; matching idioms: the 20-byte UiSlot{item,val} array (here slots 5..11 of the array at +0x248) addressed as pointer locals &self->slot[k], float t first parameter (f12) passed to both lookup helpers, the non-zero mode arm written first, int sum computed before the item pointer is loaded; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: the 20-byte UiSlot{item,val} array (here slots 5..11 of the array at +0x248) addressed as pointer locals &self->slot[k], float t first parameter (f12) passed to both lookup helpers, the non-zero mode arm written first, int sum computed before the item pointer is loaded; exact match verified; names and types await human review. */
 #include "hst/ui_panel.h"
 
 /* Virtual interface of the object at unk204. */

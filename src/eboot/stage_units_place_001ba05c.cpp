@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ba05c end=0x001ba644 symbol=FUN_001ba05c lang=c++ rodata=0x002c622c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Places the characters of the player screen: position and angle of each unit from the camera table, by the number of
    players on each side (two players, three or four). */
 struct Vec4 {

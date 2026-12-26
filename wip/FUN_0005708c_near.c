@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005708c end=0x00057344 symbol=FUN_0005708c lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 80 (ra, s0-s7, f20/f21). a0 = the object. Two early outs (the pointer at +0x8c and the
    handle at +0x168), then the old array at +0x16c is released, the handle is re-registered through 0x562d8, and two
    arrays are built with operator new[] + __construct_new_array (16-byte elements from ctor 0x57344, 64-byte elements

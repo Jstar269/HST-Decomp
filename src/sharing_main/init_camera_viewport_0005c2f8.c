@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005c2f8 end=0x0005c658 symbol=FUN_0005c2f8 lang=c99 */
-/* Hand-written reconstruction from disassembly and pseudocode; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from disassembly and pseudocode; exact match verified; names and types await human review. */
 
 extern float FUN_0000c018(float f);
 extern void FUN_0005c85c(void *self, float f0, float f1, float f2, float f3, float f4, float f5);

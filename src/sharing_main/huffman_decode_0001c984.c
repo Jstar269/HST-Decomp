@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c984 end=0x0001ca74 symbol=FUN_0001c984 lang=c99 */
 /* Clone of src/eboot/huffman_decode_0001cd38.c: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224m1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224m1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Decodes `size` bytes of Huffman-coded data: a table looked up with 10 bits, and codes that carry the byte itself. Written new from the
    disassembly, without a look at the earlier source. */
 typedef struct {

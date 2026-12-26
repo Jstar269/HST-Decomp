@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012dc4c end=0x0012ddd0 symbol=FUN_0012dc4c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v17c) corrected by hand: the 16 copied words are float (DAT globals declared float -> lwc1/swc1, 1.0f literals), typed object with float arrays, virtual slot 7 takes a float pointer (changes the argument setup order); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v17c) corrected by an AI agent: the 16 copied words are float (DAT globals declared float -> lwc1/swc1, 1.0f literals), typed object with float arrays, virtual slot 7 takes a float pointer (changes the argument setup order); readability pass; exact match verified; names and types await human review. */
 #include "hst/stage_obj.h"
 
 extern "C" {

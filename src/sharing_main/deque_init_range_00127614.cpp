@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00127614 end=0x001279fc symbol=FUN_00127614 lang=c++ */
 /* Clone of src/eboot/deque_init_range_0011be88.cpp (hstclone.py tag c28): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 12-byte elements (42 per 504-byte block, block pointers held in a cdeque with a
    trailing null slot): range initialisation from a pair of deque iterators (forward-iterator overload).
    distance() takes the iterators by value; max_size() is an inline function with a guarded static local

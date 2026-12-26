@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100c80 end=0x00100ccc symbol=FUN_00100c80 lang=c99 */
 /* Clone of src/eboot/clear_group_slots_000fb544.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: struct views (node-pointer array and 12-byte record array of one group), the two walking pointers turned into a counted for loop over g->nodes[i] / g->recs[i]; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: struct views (node-pointer array and 12-byte record array of one group), the two walking pointers turned into a counted for loop over g->nodes[i] / g->recs[i]; exact match verified; names and types await human review. */
 typedef struct Node_00100c80 {
   char pad000[0x60];
   int f60;

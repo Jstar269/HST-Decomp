@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b6dac end=0x002b70fc symbol=FUN_002b6dac lang=c++ */
 /* Clone of src/eboot/format_panel_text_002a761c.cpp (hstclone.py tag c180307): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: real panel/record struct layouts instead of global offsets, real call signatures (0x20f5c takes only the float and overwrites a0 itself), the 38-row text-pointer pass, and the `rec = f(base = ...)` assignment-in-argument spelling that fixes the base/record register colouring; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: real panel/record struct layouts instead of global offsets, real call signatures (0x20f5c takes only the float and overwrites a0 itself), the 38-row text-pointer pass, and the `rec = f(base = ...)` assignment-in-argument spelling that fixes the base/record register colouring; exact match verified; names and types await human review. */
 
 struct Entry_002b6dac {
     char pad_000[0x24];

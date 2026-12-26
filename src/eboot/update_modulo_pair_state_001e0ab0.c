@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e0ab0 end=0x001e0ba0 symbol=FUN_001e0ab0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_001e0ab0.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #include "hst/result_scene.h"
 #include "hst/adhoc_net.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016787c end=0x00168388 symbol=FUN_0016787c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Finds the eye and the target of a camera that shows two points at wanted places of the view: bisects the angle
    around the first point until the points are far enough apart sideways, then the distance until their heights fit. */
 #pragma inline_depth(8)

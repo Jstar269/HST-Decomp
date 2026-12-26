@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c092c end=0x000c0b5c symbol=FUN_000c092c lang=c++ data=0x002d598c */
 /* Clone of src/sharing_main/net_state_update_000c3fcc.cpp (hstclone.py tag c034920): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002d598c-0x002d59d0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame network state handler: switch on the state import (0x2c7a10); in state 3 it checks the second import (0x2c7a30, result passed on to the debug print stub), mirrors the status word, and unless the current mode is 3 or 4 finishes the front record of the 0x50-byte record vector at +0x770 (copy its payload, or pick a status code, release its buffers, erase it) before the final unsigned-compare status check. Matching idioms: the discarded iterator goes through an inline erase(RecIter) that copies its by-value parameter (that is what gives retail's lwc1/swc1 slot copy of the 4-byte iterator), and the 64-bit field at +0x788 is what the second debug print passes in a2:a3. Names provisional. */
 struct Tag {};
 struct Rec {

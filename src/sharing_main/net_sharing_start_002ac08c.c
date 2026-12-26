@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ac08c end=0x002ac4b4 symbol=FUN_002ac08c lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction from the disassembly (SetState as in net_setup_dialogs_002ac900.c); exact match verified; names and types await human review. The empty log stub FUN_002a9808 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
+/* Reconstruction by an AI agent from the disassembly (SetState as in net_setup_dialogs_002ac900.c); exact match verified; names and types await human review. The empty log stub FUN_002a9808 is a same-file static placed by helpers=. Matching idiom: the inlined SetState switches on the just-stored member (self->state). */
 #include "hst/net_xfer.h"
 
 #define POLL_USEC 1000000

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00246514 end=0x002471c4 symbol=__ct__10C_002471c4Fi lang=c++ */
-/* Hand-written reconstruction from the disassembly (same helpers as gimmick_ctor_0024b5a0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same helpers as gimmick_ctor_0024b5a0.cpp); exact match verified; names and types await human review. */
 /* Constructor of a thing beside a court that breaks when a ball hits it (basket, surfboard, snowman ...): takes its whole and its
    broken model and its collision model from the lists that all of them share, loads what is missing, looks up the bones of
    its effects, and loads the one extra figure that some of the courts have. */

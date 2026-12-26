@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056490 end=0x00056700 symbol=FUN_00056490 lang=c++ */
-/* Hand-written reconstruction: port of body_ray_hit_000558e4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of body_ray_hit_000558e4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 {
     float x, y, z, w;

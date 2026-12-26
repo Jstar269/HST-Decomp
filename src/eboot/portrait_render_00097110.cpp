@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00097110 end=0x00097520 symbol=FUN_00097110 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the player's portrait once: poses the model at the origin, renders it off screen, cuts a disc out of the
    picture into the portrait texture (the alpha bit comes from the mask buffer) and restores the old pose. */
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d0580 end=0x000d09a8 symbol=FUN_000d0580 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the whole selection is one if / else-if ladder (early returns leave dead copies of the delay-slot
    instructions); the tracker limit is the left operand (`tracker->f58 > F(tracker)`) so it is loaded before the call;
    the in-range test `d <= 376.36f && d >= 225.0f` has two identical arms, as in retail. */

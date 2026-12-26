@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023de04 end=0x0023e120 symbol=FUN_0023de04 lang=c99 data=0x0039be00 */
 /* Clone of src/eboot/state_change_0022dd04.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0039be00-0x0039be4b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed object and address symbols (lui/addiu), if/else-if on the new value rewritten as a range test plus a one-case-group switch (cases 0x22, 0x23, 0x25), table index as an int array, header typedefs dropped; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed object and address symbols (lui/addiu), if/else-if on the new value rewritten as a range test plus a one-case-group switch (cases 0x22, 0x23, 0x25), table index as an int array, header typedefs dropped; exact match verified; names and types await human review. */
 extern char DAT_003eaad8[];
 extern char DAT_003b3e6c[];
 extern char DAT_003b7ebc[];

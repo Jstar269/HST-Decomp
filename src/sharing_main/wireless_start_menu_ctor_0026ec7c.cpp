@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026ec7c end=0x0026f328 symbol=__ct__17WirelessStartMenuFv lang=c++ data=0x003a66cc */
-/* Hand-written reconstruction: port of wireless_start_menu_ctor_0025de54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wireless_start_menu_ctor_0025de54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define MENU_PAGE B_0010873c
 #define CURSOR_PAGE M_003b264c
 #include "hst/types.h"

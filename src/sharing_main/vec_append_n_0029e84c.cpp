@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029e84c end=0x0029eaf0 symbol=FUN_0029e84c lang=c++ */
 /* Clone of src/eboot/vec_append_n_0028d084.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 28-byte element (seven floats, implicit copy ctor -> lwc1/swc1); max_size 0x09249249.
    The frame only comes out with a by-value empty `True` on each inlined helper (8-byte slot) plus a bare
    `Alloc();` opening it (the 4-byte slot that moves the Max() temporaries to retail's 0x38/0x34/0x30).

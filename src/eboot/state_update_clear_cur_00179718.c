@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00179718 end=0x001797b4 symbol=FUN_00179718 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the table symbol passed as &DAT_0034179c (addiu, not ori), the callee 0x1b1f7c takes the tested member as its dropped second argument, and the sign test is >= 0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the table symbol passed as &DAT_0034179c (addiu, not ori), the callee 0x1b1f7c takes the tested member as its dropped second argument, and the sign test is >= 0; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/list_host.h"
 

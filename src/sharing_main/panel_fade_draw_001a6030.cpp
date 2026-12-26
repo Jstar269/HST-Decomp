@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6030 end=0x001a6248 symbol=FUN_001a6030 lang=c++ */
-/* Hand-written reconstruction: port of panel_fade_draw_0019953c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the FADE_HIDDEN test below the size choice has no effect and leaves no code; it only keeps the constant alive, as retail's registers show. */
+/* Reconstruction by an AI agent: port of panel_fade_draw_0019953c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the FADE_HIDDEN test below the size choice has no effect and leaves no code; it only keeps the constant alive, as retail's registers show. */
 /* Origin unknown: the original must use the hidden state a second time in a way that leaves no code, such as a check that was compiled out. */
 
 /* Color as four bytes, passed by value in one register. */

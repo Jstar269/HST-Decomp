@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e894c end=0x000e8be0 symbol=FUN_000e894c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer (template instance): grow the capacity
    (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less than needed), reserve through an
    inline chain that builds the char flag one level below reserve() (so its slot follows the growth

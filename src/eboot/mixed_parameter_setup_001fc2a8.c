@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fc2a8 end=0x001fc31c symbol=FUN_001fc2a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: interleaved integer and float arguments and materialized the scaled index before adding the object base; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: interleaved integer and float arguments and materialized the scaled index before adding the object base; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/part_holder.h"
 

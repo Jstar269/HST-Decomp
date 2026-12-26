@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a761c end=0x002a796c symbol=FUN_002a761c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: real panel/record struct layouts instead of global offsets, real call signatures (0x20f5c takes only the float and overwrites a0 itself), the 38-row text-pointer pass, and the `rec = f(base = ...)` assignment-in-argument spelling that fixes the base/record register colouring; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: real panel/record struct layouts instead of global offsets, real call signatures (0x20f5c takes only the float and overwrites a0 itself), the 38-row text-pointer pass, and the `rec = f(base = ...)` assignment-in-argument spelling that fixes the base/record register colouring; exact match verified; names and types await human review. */
 
 struct Entry_002a761c {
     char pad_000[0x24];

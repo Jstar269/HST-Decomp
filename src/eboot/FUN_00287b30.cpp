@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287b30 end=0x00287c60 symbol=FUN_00287b30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (tag a1 candidate used only for the pseudocode shape); matching idioms: Fx is 16-byte aligned through its Vec4 member, and the container call takes its position by const reference to an rvalue so the return slot and the position temp are call temporaries below the named record; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tag a1 candidate used only for the pseudocode shape); matching idioms: Fx is 16-byte aligned through its Vec4 member, and the container call takes its position by const reference to an rvalue so the return slot and the position temp are call temporaries below the named record; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

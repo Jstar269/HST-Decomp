@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a1338 end=0x002a16b0 symbol=FUN_002a1338 lang=c++ helpers=FUN_002a130c@0x002a130c-0x002a1338 */
-/* Hand-written reconstruction: port of psmf_finalize_for_suspend_0028fb70.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of psmf_finalize_for_suspend_0028fb70.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Sock {
     unsigned int vtable;
     char pad04[16];

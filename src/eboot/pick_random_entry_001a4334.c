@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a4334 end=0x001a444c symbol=FUN_001a4334 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the volatile unsigned count member (retail reloads 904(s1) every iteration) and
    #pragma opt_strength_reduction off (retail recomputes the element address with sll+addu); the
    comparisons are written cur == v and r == j so the beq/bnel operand order is retail's. */

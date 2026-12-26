@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00166c28 end=0x00166ec0 symbol=FUN_00166c28 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft target_interpolation_00166c28.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft target_interpolation_00166c28.cpp); exact match verified; names and types await human review. */
 /* Aim point between the start position and the goal, and the angles from it to the goal and to the ball; the blend
    factor is dropped when the target moves away. */
 #pragma inline_depth(8)

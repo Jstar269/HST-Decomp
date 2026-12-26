@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b9d7c end=0x000ba2ec symbol=FUN_000b9d7c lang=c++ */
-/* Hand-written reconstruction: port of rotate_buffered_000b6a8c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of rotate_buffered_000b6a8c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/rotate_buffered_000b6a8c.cpp. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: swaps two neighbouring ranges of 80-byte records, through a buffer when the shorter one fits into it; returns the new middle. */
 #include "hst/draw_sort.h"

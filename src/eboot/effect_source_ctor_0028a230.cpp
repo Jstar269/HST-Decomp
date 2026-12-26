@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a230 end=0x0028a328 symbol=FUN_0028a230 lang=c++ data=0x002fed44 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fed44-0x002fed4c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (generated draft FUN_0028a230.c, no tag) corrected by hand: the two new/ctor pairs
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fed44-0x002fed4c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (generated draft effect_source_ctor_0028a230.cpp, no tag) corrected by an AI agent: the two new/ctor pairs
    use the null-case-else shape (`if (p != 0) modelA = ctor(p); else modelA = p;`), the stream choice is the
    ternary `init->stream2 ? init->stream2 : init->stream0` and the effect handle is the ternary
    `x ? FUN_0002fe80(x, str) : -1`; readability pass (names, structs, constants); exact match verified; names and types await human review. */

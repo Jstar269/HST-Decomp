@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dbfb8 end=0x001dc04c symbol=FUN_001dbfb8 lang=c++ */
 /* Clone of src/eboot/vec_erase_range_001cd8dc.cpp (hstclone.py tag c160307): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the function takes a trailing empty by-value tag parameter that Ghidra omits (it adds 16 bytes of frame); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the function takes a trailing empty by-value tag parameter that Ghidra omits (it adds 16 bytes of frame); exact match verified; names and types await human review. */
 struct False {};
 extern "C" void *FUN_000111c0(void *, const void *, unsigned int);
 

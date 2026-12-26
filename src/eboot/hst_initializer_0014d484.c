@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d484 end=0x0014d53c symbol=FUN_0014d484 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the loop counter is an unsigned local declared before the byte-offset local (counter s1, offset s0, sltiu); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the loop counter is an unsigned local declared before the byte-offset local (counter s1, offset s0, sltiu); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 #include "hst/stream_cursor.h"

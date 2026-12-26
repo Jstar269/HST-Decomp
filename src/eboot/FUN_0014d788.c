@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d788 end=0x0014d7fc symbol=FUN_0014d788 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag q4) corrected by hand: the 4-bit field extracted as (x >> 12) & 0xf; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag q4) corrected by an AI agent: the 4-bit field extracted as (x >> 12) & 0xf; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 #include "hst/stream_cursor.h"

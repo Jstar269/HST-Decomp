@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c590 end=0x0017c6e8 symbol=FUN_0017c590 lang=c99 */
-/* Hand-written reconstruction: inverted if/else, 6-int stack array with 0x7fffffff bounds, struct assignment for the 4-short payload, &DAT_003eaad8 symbol reference; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: inverted if/else, 6-int stack array with 0x7fffffff bounds, struct assignment for the 4-short payload, &DAT_003eaad8 symbol reference; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef int code();
 

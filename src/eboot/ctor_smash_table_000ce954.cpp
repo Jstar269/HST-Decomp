@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ce954 end=0x000ceaa4 symbol=__ct__10C_000ce954Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // The constructor builds three slots. Only the first has a name in the resource table.
 struct B_0001f06c {
     B_0001f06c();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00283c14 end=0x00284f04 symbol=FUN_00283c14 lang=c++ rodata=0x002caad0 data=0x002fe988 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the room of a wireless match: leaves it when a dialog says so, reports a network error, and otherwise
    follows the state of the network object: opens or searches a room, seats the players who ask to enter, joins the
    room under the cursor and hands the records over when the match starts. */

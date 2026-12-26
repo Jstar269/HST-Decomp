@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00003a44 end=0x00003ab0 symbol=FUN_00003a44 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a class whose vtable is at +0x306f40: the member at +4 is built with the flag -1, the
    object is registered through FUN_000a3c and a positive flag deletes the object afterwards.
    Names provisional. */

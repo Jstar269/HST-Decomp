@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00000e9c end=0x00000ec0 symbol=FUN_00000e9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/eh_runtime.h"
 
 /* Calls the second of the two installed handlers. */

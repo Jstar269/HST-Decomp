@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299cc8 end=0x00299d10 symbol=FUN_00299cc8 lang=c++ */
 /* Clone of src/eboot/dispatch_request_00288594.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Request {
   int *local_20;
   char buffer[4];

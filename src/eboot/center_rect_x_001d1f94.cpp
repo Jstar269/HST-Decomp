@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d1f94 end=0x001d1fe0 symbol=FUN_001d1f94 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: inline Width(const Rect *) and SetLeft(Rect *, short) helpers (matching recenter_rects_0026b2f0.cpp); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: inline Width(const Rect *) and SetLeft(Rect *, short) helpers (matching recenter_rects_0026b2f0.cpp); exact match verified; names and types await human review. */
 struct Rect_001d1f94 {
     char pad[4];
     short x0;

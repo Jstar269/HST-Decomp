@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000574c4 end=0x000575fc symbol=FUN_000574c4 lang=c++ */
 /* Clone of src/sharing_main/set_holder_item_00058118.cpp (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 struct Sub_000574c4 {
     int f0;

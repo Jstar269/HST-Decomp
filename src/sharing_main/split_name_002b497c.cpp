@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b497c end=0x002b4b00 symbol=FUN_002b497c lang=c++ */
-/* Hand-written reconstruction: port of split_name_002a51ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of split_name_002a51ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 enum { LINE_CHARS = 12, LINE_BYTES = 128 };
 

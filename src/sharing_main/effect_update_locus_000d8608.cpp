@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d8608 end=0x000d887c symbol=FUN_000d8608 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: the entry array is indexed `[(unsigned)i]` so MWCC recomputes i*32 each pass instead of adding an induction register; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the entry array is indexed `[(unsigned)i]` so MWCC recomputes i*32 each pass instead of adding an induction register; exact match verified; names and types await human review. */
 /* Effect.cpp (same file as FUN_000d841c, assert "p.locus"): for each of the four players with a record,
    records seven bone translation rows (FUN_00055d60 bone matrices) into the player's locus ring
    (FUN_000ef83c), deleting the locus when FUN_000b6770 says the player no longer qualifies or when the

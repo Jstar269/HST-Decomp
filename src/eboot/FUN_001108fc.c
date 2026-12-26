@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001108fc end=0x00110a78 symbol=FUN_001108fc lang=c99 data=0x002d9264 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_001108fc.c) corrected by hand: used float member copies, volatile flag rereads, and a shared post-cleanup object load; readability pass; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002d9264-0x002d92b0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: used float member copies, volatile flag rereads, and a shared post-cleanup object load; readability pass; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `flag` is volatile in the header, so each use reads it again. Data: its string literals (4 strings, 0x002d9264-0x002d92b0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/messe_layout.h"
 

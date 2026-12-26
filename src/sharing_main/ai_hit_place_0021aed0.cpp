@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021aed0 end=0x0021c298 symbol=FUN_0021aed0 lang=c++ rodata=0x002d9900 */
-/* Hand-written reconstruction: port of ai_hit_place_0020c360.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_hit_place_0020c360.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* PlayerAI: chooses the place where the computer player meets the ball. Tries a smash first, then draws one of nine ways
    to choose the place from the weights of the AI parameters until one works, and at last moves the place to the side of
    the forehand and adds a random error. */

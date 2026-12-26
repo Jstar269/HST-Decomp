@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d5304 end=0x000d53bc symbol=FUN_000d5304 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: range initialisation from a pointer range (0xc4450 allocates; no tag parameter; same body as vec_init_range_00146500
    but retail keeps the BYTE difference in s0 and divides it again for the size update). MWCC CSEs every
    repeated `bytes / 4` of one type (even through inline helpers, casts to unsigned and reassignments); only

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c334 end=0x0022c484 symbol=FUN_0022c334 lang=c99 */
-/* Hand-written reconstruction: port of FUN_0023be14.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0023be14.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef struct Rec { char pad0[16]; unsigned short id; char pad1[29]; signed char lvl; char pad2[6]; short x; short y; } Rec;
 extern Rec *FUN_00193118(int a);
 extern int FUN_0019319c(void);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00068cb0 end=0x00068e54 symbol=FUN_00068cb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 struct Object { virtual ~Object(); };
 struct Link { Link *left, *right; unsigned parent; int key; };

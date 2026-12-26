@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013b82c end=0x0013b8bc symbol=FUN_0013b82c lang=c99 data=0x003822f0 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: tested each string match as the nonzero path with one shared result; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003822f0-0x0038230b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: tested each string match as the nonzero path with one shared result; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003822f0-0x0038230b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 
 extern char * FUN_00014d64();

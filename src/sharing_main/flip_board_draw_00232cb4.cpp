@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00232cb4 end=0x00232f60 symbol=FUN_00232cb4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/near_00223740.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/near_00223740.c); exact match verified; names and types await human review. */
 /* Draw a flip board: the panel turns by the cosine of its angle, its rows shrink with it, and the animated picture is
    drawn on the front side. */
 struct Panel {

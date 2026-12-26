@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00243e54 end=0x0024403c symbol=FUN_00243e54 lang=c++ */
 /* Clone of src/eboot/singleton_ctor_challenge_00233d54.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (structure taken from singleton_ctor_002313c8.cpp); exact match verified (matching idioms: the allocation is tested inside the condition 'DAT == 0 && (h = operator new(20)) != 0' so the pointer copy lands in the beqz slot, each of the first two owned objects is 'if (m != 0) h->x = Init(m); else h->x = m;', and the table loop walks a char pointer declared after the counter); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from singleton_ctor_002313c8.cpp); exact match verified (matching idioms: the allocation is tested inside the condition 'DAT == 0 && (h = operator new(20)) != 0' so the pointer copy lands in the beqz slot, each of the first two owned objects is 'if (m != 0) h->x = Init(m); else h->x = m;', and the table loop walks a char pointer declared after the counter); names and types await human review. */
 struct Holder {
     void *a;
     void *b;

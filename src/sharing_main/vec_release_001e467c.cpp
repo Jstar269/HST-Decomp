@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e467c end=0x001e46a4 symbol=FUN_001e467c lang=c++ */
 /* Clone of src/eboot/vec_release_001d688c.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 /* The third argument is an empty class temporary: it reserves retail's 32-byte frame (16 bytes above
    ra at 12(sp)) and materialises as `move v0,zero; seb a2,v0` (an empty class is 1 byte, sign-extended).

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00132d30 end=0x00132fcc symbol=FUN_00132d30 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the byte flag at +0x338 when it changes. Cleared: a slot index at +0x334 inside [DAT_003e48a4,
    DAT_003e48b0] is released (-1) and 0x13671c(self, 1, 1, -1.0f) runs when the target at +0x58 sits on the
    current slot, its first index is in range with the second negative, or its second index is in range. Set: an unset slot index is

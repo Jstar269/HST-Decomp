@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004401c end=0x000446f4 symbol=FUN_0004401c lang=c++ rodata=0x002cbf0c */
-/* Hand-written reconstruction: port of get_glyph_00043f38.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of get_glyph_00043f38.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* gf_string.cpp (per the Sharing twin's assert strings): place of a character in the font texture. A character that
    is not in the texture is drawn into the cell of one that the current frame does not use. Two sorted tables lead to
    the cells: by character code and by use. Returns false when every cell is in use. */

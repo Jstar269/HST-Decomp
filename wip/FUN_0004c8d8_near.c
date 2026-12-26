@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004c8d8 end=0x0004caa4 symbol=FUN_0004c8d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 272: ra 44, s8 40, s7 36, s6 32, s5 28, s4 24, s3 20, s2 16, s1 12, s0 8, t3 56,
    t2 60, a 160-byte query record at 64 (field 0 = -1, float at +92, -1 at +112, then arg slots at +120..+152)
    and a 36-byte descriptor at 236. Ten parameters: a0 = table object (f0/f4/f8), a1 = float source (f30),

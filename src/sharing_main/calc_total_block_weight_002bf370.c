@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bf370 end=0x002bf498 symbol=FUN_002bf370 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/calc_total_block_weight_002af920.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/calc_total_block_weight_002af920.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define BLOCK_COUNT 640   /* state bytes per block kind */

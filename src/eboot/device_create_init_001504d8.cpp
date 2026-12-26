@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001504d8 end=0x001505c4 symbol=FUN_001504d8 lang=c++ data=0x002dc3e0 */
-/* Hand-written reconstruction from the disassembly (started from the Sharing-twin wip of lane u6cr2-0, wip/device_init_0015c510.cpp); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc3e0-0x002dc3f8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (started from the Sharing-twin wip of lane u6cr2-0, wip/device_init_0015c510.cpp); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc3e0-0x002dc3f8) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 extern "C" unsigned char DAT_003402f0; /* script trace flag */

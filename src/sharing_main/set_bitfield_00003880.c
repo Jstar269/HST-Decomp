@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00003880 end=0x000038c4 symbol=FUN_00003880 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: replaced bitwise shift and mask on word with 31-bit bitfield member assignment; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: replaced bitwise shift and mask on word with 31-bit bitfield member assignment; exact match verified; names and types await human review. */
 
 struct Bitfield {
     unsigned int a : 1;

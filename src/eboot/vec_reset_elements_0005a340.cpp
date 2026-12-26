@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005a340 end=0x0005a410 symbol=FUN_0005a340 lang=c++ */
 /* Clone of src/sharing_main/vec_reset_elements_0005b024.cpp (hstclone.py tag u6fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #pragma opt_strength_reduction off
 

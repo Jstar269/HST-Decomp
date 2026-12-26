@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008e4e4 end=0x0008e5ec symbol=FUN_0008e4e4 lang=c99 helpers=FUN_0008d950@0x0008d950-0x0008d97c */
-/* Hand-written reconstruction (port of src/eboot/reset_names_0008cd9c.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/reset_names_0008cd9c.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/room_block.h"
 
 typedef unsigned char uchar;

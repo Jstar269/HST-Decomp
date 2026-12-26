@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020a190 end=0x0020a274 symbol=FUN_0020a190 lang=c++ */
 /* Clone of src/eboot/wrapper_ctor_001fba78.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct PartObj_0020a190 {
     virtual void m0();
     virtual void m1();

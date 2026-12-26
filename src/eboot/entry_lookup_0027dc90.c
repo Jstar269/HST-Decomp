@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027dc90 end=0x0027dcd8 symbol=FUN_0027dc90 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/entry_pool.h"
 
 extern PoolEntry *DAT_0034a7e4;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186378 end=0x0018659c symbol=FUN_00186378 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: 3-way mode switch with case-scoped loop induction variables, Table5 struct copy, pragma opt_strength_reduction off for indexed access; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: 3-way mode switch with case-scoped loop induction variables, Table5 struct copy, pragma opt_strength_reduction off for indexed access; readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 #include "hst/types.h"

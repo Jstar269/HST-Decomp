@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b1e34 end=0x000b2144 symbol=FUN_000b1e34 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Chooses what the character of a player says to a shot from the timing of the hit, tells an online game about it and
    starts the voice when the player is the one on screen. */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025ff04 end=0x00260668 symbol=__ct__14ExhibitionMenuFv lang=c++ data=0x003a5604 */
-/* Hand-written reconstruction: port of exhibition_menu_ctor_0024fbb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of exhibition_menu_ctor_0024fbb0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 #define MENU_PAGE B_0010873c

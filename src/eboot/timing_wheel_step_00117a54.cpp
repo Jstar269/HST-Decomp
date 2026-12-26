@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117a54 end=0x00117c24 symbol=FUN_00117a54 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The nine-slot expiry is a real C++ virtual call (a function-pointer call compiles to `lw v0,slot; jalr v0`,
    retail has `lw t9`), the latch test is written as one condition (`f < 0 && -f <= unk58`) which is what puts the
    negation before the field load, and the two stack temporaries must be declared `b` before `a` to land in

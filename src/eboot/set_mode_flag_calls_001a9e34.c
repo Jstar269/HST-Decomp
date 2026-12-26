@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a9e34 end=0x001a9f74 symbol=FUN_001a9e34 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: Ghidra's goto structure rewritten as nested if/else (A != 0 && B == 0 outer, C == 0 && D != 0 inner, three call-pair copies), byte flags unsigned char; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: Ghidra's goto structure rewritten as nested if/else (A != 0 && B == 0 outer, C == 0 && D != 0 inner, three call-pair copies), byte flags unsigned char; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/adhoc_net.h"
 

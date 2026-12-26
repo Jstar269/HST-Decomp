@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095a24 end=0x00095b04 symbol=FUN_00095a24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: the range bound is read through the const getter Last() (re-loaded every pass, as in update_range_items_00059c1c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the range bound is read through the const getter Last() (re-loaded every pass, as in update_range_items_00059c1c.cpp); exact match verified; names and types await human review. */
 /* True when the object's motion (+0x58) is missing, or when track idx (idx >= 0) / every track first..last
    (idx < 0) has f14 >= the float at +8 of its key (a track without a key compares against 0.0f). The tracks
    are the two 52-byte records FUN_000579bc clears at +0xf0. The result-variable block with its own

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00196e34 end=0x0019709c symbol=FUN_00196e34 lang=c++ data=0x00388188 bss=0x003ea868 */
-/* Hand-written reconstruction: port of lobby_message_window_init_0018a6e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_message_window_init_0018a6e8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Sets up the message window of the lobby: finds the name and the two lines of its layout, colours them and gives them
    the shadow and the font size. */
 #define TEXT_COUNT 3                /* the name and two lines */

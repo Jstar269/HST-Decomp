@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001196d8 end=0x0011988c symbol=FUN_001196d8 lang=c99 data=0x00380090 */
-/* Hand-written reconstruction: port of FUN_001108fc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_001108fc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `flag` is volatile in the header, so each use reads it again. */
 extern const char DAT_00380024[];
 extern const char DAT_003800dc[];
 extern const char DAT_00380060[];

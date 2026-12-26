@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001da890 end=0x001daa88 symbol=FUN_001da890 lang=c++ */
-/* Hand-written reconstruction: port of slot_name_apply_001cc190.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_name_apply_001cc190.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct ItemList { char pad[0x50]; unsigned count; };
 extern const char DAT_00391f58[];
 extern const char DAT_00392974[];

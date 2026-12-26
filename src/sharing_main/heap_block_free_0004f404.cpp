@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004f404 end=0x0004f5f0 symbol=FUN_0004f404 lang=c++ */
-/* Clone of src/eboot/heap_block_free_0004ecbc.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Clone of src/eboot/heap_block_free_0004ecbc.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Frees a block of the fixed memory area: marks it as free and joins it with free neighbours. An address outside
    the area goes to the ordinary free. */
 #pragma inline_depth(8)

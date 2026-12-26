@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00169e54 end=0x00169efc symbol=FUN_00169e54 lang=c++ */
 /* Clone of src/eboot/dtor_release_global_0015d8b8.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: global virtual-deleting-destructor call written as C++ delete on a struct with virtual ~V(); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: global virtual-deleting-destructor call written as C++ delete on a struct with virtual ~V(); exact match verified; names and types await human review. */
 struct V { virtual ~V(); };
 struct Obj { void *vptr; };
 extern char DAT_003b2320;

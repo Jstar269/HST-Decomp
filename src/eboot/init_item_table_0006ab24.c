@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006ab24 end=0x0006abcc symbol=FUN_0006ab24 lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 typedef struct Item_0006ab24 {
     unsigned char unk0[432];
 } Item_0006ab24;

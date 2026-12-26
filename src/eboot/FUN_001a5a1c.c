@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a5a1c end=0x001a5b14 symbol=FUN_001a5a1c lang=c99 */
-/* Hand-written reconstruction from the disassembly and pseudocode; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly and pseudocode; exact match verified; names and types await human review. */
 void FUN_001a5a1c(int *pos, int *slot, int dir, int n, int wrap, int *tbl, int thr)
 {
   int base, i, idx;

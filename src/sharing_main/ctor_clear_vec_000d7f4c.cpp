@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d7f4c end=0x000d7fc0 symbol=FUN_000d7f4c lang=c++ */
 /* Clone of src/eboot/ctor_clear_vec_000d4288.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the trailing `f40 = 0` is an inline `int n = f40; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d9488 is an empty tag temporary; same recipe as ctor_clear_vec_000d3204; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the trailing `f40 = 0` is an inline `int n = f40; shrink(n, Alloc())` (unfolded lw/subu/sw, 16-byte allocator-temporary frame slot) and the 0 argument of FUN_000d9488 is an empty tag temporary; same recipe as ctor_clear_vec_000d3204; exact match verified; names and types await human review. */
 struct Alloc {};
 struct Tag {};
 struct Self_000d7f4c {

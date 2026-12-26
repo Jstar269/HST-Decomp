@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00025f48 end=0x00025f54 symbol=FUN_00025f48 lang=c99 */
 /* Clone of src/eboot/FUN_00025f20.c (hstclone.py tag hb4): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;

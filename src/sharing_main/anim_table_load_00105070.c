@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105070 end=0x00105224 symbol=FUN_00105070 lang=c99 */
 /* Clone of src/eboot/anim_table_load_000ff7d8.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: DAT_003e3a1c is an unsigned char (lbu), and iVar6 declared before iVar5 so the loop index gets s1 and the u8 offset s0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: DAT_003e3a1c is an unsigned char (lbu), and iVar6 declared before iVar5 so the loop index gets s1 and the u8 offset s0; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern unsigned char DAT_003e3a1c;

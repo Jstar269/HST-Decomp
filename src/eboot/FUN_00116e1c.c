@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00116e1c end=0x00116e2c symbol=FUN_00116e1c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag probe2) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag probe2) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/vec_reserve.h"
 
 /* Drop count elements from the end of the vector (size only). */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00201ef0 end=0x002025e0 symbol=FUN_00201ef0 lang=c++ helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of prize_place_charas_001f3a30.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_place_charas_001f3a30.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017cef0 end=0x0017d068 symbol=FUN_0017cef0 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/copy_profile_defaults_00170c24.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/copy_profile_defaults_00170c24.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef int code();
 typedef struct Vec4 { float x, y, z, w; } Vec4;

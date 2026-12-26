@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee7f8 end=0x000ee860 symbol=FUN_000ee7f8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: FUN_001036f8 call regained its dropped second argument (0); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: FUN_001036f8 call regained its dropped second argument (0); readability pass; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 
 extern void FUN_000ee890(ReplayPane *);

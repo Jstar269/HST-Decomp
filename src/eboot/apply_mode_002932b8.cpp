@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002932b8 end=0x002933fc symbol=FUN_002932b8 lang=c++ */
 /* Clone of src/sharing_main/apply_mode_002a48c4.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Mode 5 re-initialises the DAT_00331b88 object (FUN_00063d08(obj, (int)DAT_002ffb8c, 65535.0f, 300000.0f)); any
    other mode calls virtual slot 1 and resets the state bytes, then a mode 0..6 picks the table entry and the f44 flag.
    The flag switch lists its labels ascending (retail tests 4, 3, 2, 1, 0) with ONE shared `case 0: case 1:` body:

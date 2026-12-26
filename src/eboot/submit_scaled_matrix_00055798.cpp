@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00055798 end=0x000558dc symbol=FUN_00055798 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 struct Mat4 { Vec4 r0, r1, r2, r3; } __attribute__((aligned(16)));
 struct Params { int mode; float a, b, c, d, e; };

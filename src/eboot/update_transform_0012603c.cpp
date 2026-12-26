@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012603c end=0x00126304 symbol=FUN_0012603c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Rebuilds the two 16-float blocks at self+0x40 and self+0x60 (plus the scalar at self+0x80) from one of
    two parameter records: p->f4c selects the first path, otherwise p->f56/p->f57 drive the second. Each
    path builds a local helper object with a fluent call chain, then copies the two result vectors out.

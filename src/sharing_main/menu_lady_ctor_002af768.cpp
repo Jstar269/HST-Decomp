@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002af768 end=0x002aff3c symbol=FUN_002af768 lang=c++ */
-/* Hand-written reconstruction: port of menu_lady_ctor_002a03c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_lady_ctor_002a03c0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Mat4;

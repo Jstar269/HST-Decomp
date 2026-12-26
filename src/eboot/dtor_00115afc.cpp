@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00115afc end=0x00115b78 symbol=__dt__10C_00115afcFv */
 /* Clone of src/eboot/dtor_00115800.cpp (hstclone.py tag c36): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Deleting destructor of a polymorphic class three levels above B_00100b24: C (vtable 0x307df4) :
    X (vtable 0x307a08) : M (vtable 0x30779c) : B (out-of-line destructor 0x100b24). Each inlined implicit
    base destructor stores its vtable behind its own `if (this)`; the key_* virtuals keep the vtables out

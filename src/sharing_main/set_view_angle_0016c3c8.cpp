@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016c3c8 end=0x0016c5e4 symbol=FUN_0016c3c8 lang=c++ */
 /* Clone of src/eboot/set_view_angle_0015fe3c.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes wf20261026 and sx3); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes wf20261026 and sx3); exact match verified; names and types await human review. */
 /* Sets the camera's view angle (degrees, clamped) and moves the camera along its view direction so that the
    subject keeps its size: distance * tan(old / 2) / tan(new / 2). */
 struct Vec4 {

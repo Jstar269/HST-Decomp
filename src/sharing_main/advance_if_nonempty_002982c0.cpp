@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002982c0 end=0x00298368 symbol=FUN_002982c0 lang=c++ */
 /* Clone of src/eboot/advance_if_nonempty_00286bc4.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the null test of the head node is materialised as a flag (`e = (n != 0) ^ 1; if (e == 0) b = (f14 == &n->sub) ^ 1; else b = e ^ 1;`)
    inside the outer `if (n != 0)`; typed Node pointers (not int + 4) give retail's register pair for the address compare. */
 struct Node {

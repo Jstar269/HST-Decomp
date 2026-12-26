@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002adb98 end=0x002adc74 symbol=FUN_002adb98 lang=c99 data=0x00302c98 */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* 0x80-byte record: an id block, a tick value and a short name ending in 'P'. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000da59c end=0x000da65c symbol=FUN_000da59c lang=c++ */
 /* Clone of src/eboot/vec_destroy_at_end_000d68ac.cpp (hstclone.py tag c37): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Vector of 24-byte elements {short-string-optimised string, vector of words}: destroy the last n elements
    (size -= n first, then walk back from the old end). Each element's implicit destructor keeps its own

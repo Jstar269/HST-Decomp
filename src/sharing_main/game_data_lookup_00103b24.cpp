@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00103b24 end=0x00103cc8 symbol=FUN_00103b24 lang=c++ helpers=FUN_00102388@0x00102388-0x001023b4 */
-/* Hand-written reconstruction from the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Looks a file name up in the index, without regard to case; -1 when it is not there. */
 #include "hst/game_data.h"
 

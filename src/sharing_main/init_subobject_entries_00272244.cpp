@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00272244 end=0x002723d0 symbol=FUN_00272244 lang=c++ */
 /* Clone of src/eboot/init_subobject_entries_0026141c.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a7/v21/FUN_00272244.c (tag: a7) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a7) */
 struct Sub {
     virtual void s0();
     virtual void s1();

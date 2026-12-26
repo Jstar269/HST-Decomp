@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008c400 end=0x0008c498 symbol=FUN_0008c400 lang=c99 */
 /* Clone of src/eboot/obj_update_slots_0008ad40.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a3/v10) corrected by hand: the u8 flag at +0x4c is unsigned char (lbu) and the loop counter is declared before the pointer for the s-register assignment; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a3/v10) corrected by an AI agent: the u8 flag at +0x4c is unsigned char (lbu) and the loop counter is declared before the pointer for the s-register assignment; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003e19f8;

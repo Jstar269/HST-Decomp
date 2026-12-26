@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014df40 end=0x0014e00c symbol=FUN_0014df40 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: the loop end is a fresh variable (`end = pos + count`, which gives retail's `addu s2,v0,s2` operand order); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: the loop end is a fresh variable (`end = pos + count`, which gives retail's `addu s2,v0,s2` operand order); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 #include "hst/stream_cursor.h"

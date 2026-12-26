@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023d59c end=0x0023d77c symbol=FUN_0023d59c lang=c++ */
-/* Hand-written reconstruction: clone of the source of pad_cursor_step_0022d49c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of pad_cursor_step_0022d49c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); readability pass; exact match verified; names and types await human review. */
 /* Pad cursor step: reads four held-button tests (left, right, L and R trigger), builds a small range container from
    the pad-state array at +0x374, and turns whichever test kept its value (the container
    keeps only the entries still held when it holds fewer than two) into a +/-1 or +/-10

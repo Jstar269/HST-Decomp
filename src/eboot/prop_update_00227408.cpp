@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00227408 end=0x00228600 symbol=FUN_00227408 lang=c++ rodata=0x002c9a30 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of a court prop: waits for the ball (or the end of the serve), then flies off or plays its motion with a
    burst of particles, and comes back at the next serve. */
 #include "hst/court_prop_update.h"

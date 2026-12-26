@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b3b90 end=0x000b3c68 symbol=FUN_000b3b90 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003386b8 and the flag at +0x1b4 typed as bytes, the gate split into gate = DAT != 0 then gate = (flag1b4 != 0) ^ 1 with an int gate; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003386b8 and the flag at +0x1b4 typed as bytes, the gate split into gate = DAT != 0 then gate = (flag1b4 != 0) ^ 1 with an int gate; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/chara_player.h"
 

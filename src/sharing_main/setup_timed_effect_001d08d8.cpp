@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d08d8 end=0x001d0a3c symbol=FUN_001d08d8 lang=c++ */
 /* Clone of src/eboot/setup_timed_effect_001c25b0.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane near-miss source revised by Codex using the matched callee signature and retail disassembly); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane near-miss source revised by Codex using the matched callee signature and retail disassembly); exact match verified; names and types await human review. */
 #include "hst/lobby_stage.h"
 #include "hst/menu_state.h"
 

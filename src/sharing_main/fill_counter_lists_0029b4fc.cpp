@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029b4fc end=0x0029b620 symbol=FUN_0029b4fc lang=c++ */
 /* Clone of src/eboot/fill_counter_lists_00289d60.cpp (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the counter at +4 up to 1000 (FUN_0029e0a0), clamps it to 1000 when it is larger, and then
    collects two lists into the array at +0: FUN_0029b720 is called with the index 1..899 (ascending,
    with the third argument taken from the fourth parameter) and then with the index 999..901

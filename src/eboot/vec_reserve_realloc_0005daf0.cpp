@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005daf0 end=0x0005dbf4 symbol=FUN_0005daf0 lang=c++ */
 /* Clone of src/sharing_main/vec_reserve_realloc_0005e90c.cpp (hstclone.py tag s10170158a3r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector reallocation for a 12-byte element type: a local buffer object (zeroed ctor, inline dtor = shrink through FUN_0005e04c(this, size, tag) + null-checked delete, the element type has a dtor) is reserved through FUN_0005e3a4(&buf, n, tag), the old elements are copy-constructed into it with a user memberwise copy ctor (lw/sw pairs; the implicit copy gives lwc1/swc1), then data/size/capacity are swapped. The for-increment list `++first, ++buf.size, ++dst` gives retail's increment order. Names provisional. */
 struct Alloc {};
 inline void *operator new(unsigned, void *p) { return p; }

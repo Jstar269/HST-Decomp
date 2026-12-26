@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005848c end=0x000584d0 symbol=FUN_0005848c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct SlotTable {
     char pad[0xe0];
     void **slots;       /* 0xe0 */

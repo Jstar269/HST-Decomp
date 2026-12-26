@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029b148 end=0x0029ba08 symbol=FUN_0029b148 lang=c++ helpers=FUN_0029a584@0x0029a584-0x0029a5b0 */
-/* Hand-written reconstruction from the disassembly (SetState copied from src/eboot/bundle_read_0029ade8.c, close sequence from src/eboot/net_match_teardown_0029ab94.cpp); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idioms: inlined SetState switches on the just-stored member; the "still sending" test is a const inline helper (IsSending) so x->done is reloaded later. */
+/* Reconstruction by an AI agent from the disassembly (SetState copied from src/eboot/bundle_read_0029ade8.c, close sequence from src/eboot/net_match_teardown_0029ab94.cpp); exact match verified; names and types await human review. The empty log stub FUN_0029a584 is a same-file static placed by helpers=. Matching idioms: inlined SetState switches on the just-stored member; the "still sending" test is a const inline helper (IsSending) so x->done is reloaded later. */
 #include "hst/net_xfer.h"
 #include "hst/text_bank_lookup.h"
 

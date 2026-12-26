@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089724 end=0x00089868 symbol=FUN_00089724 lang=c++ rodata=0x002be8bc */
 /* Clone of src/sharing_main/scene_update_0008ade4.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
-/* Per-frame scene update: applies a pending state change (FUN_00088a44(self, 0), src/sharing_main/scene_set_state_00088a44.cpp), runs the per-state handler through the 10-entry jump table (rodata=), clears the HUD at DAT_00331b88 when its timer is zero, and on the +0x5a request flag starts transition 25 and sets the next state to 9. Field names follow the Scene struct of 0x8a19c. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Per-frame scene update: applies a pending state change (FUN_00088a44(self, 0), an earlier draft), runs the per-state handler through the 10-entry jump table (rodata=), clears the HUD at DAT_00331b88 when its timer is zero, and on the +0x5a request flag starts transition 25 and sets the next state to 9. Field names follow the Scene struct of 0x8a19c. */
 struct Obj;
 struct Score { char pad0[0x1e0]; int value; };
 struct Hud { char pad0[0xc]; float time; char pad10[0x52 - 0x10]; unsigned char shown; };

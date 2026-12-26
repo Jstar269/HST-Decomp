@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3fbc end=0x001c40a0 symbol=FUN_001c3fbc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: deferred local_c assignment to call site and used symbol &DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: deferred local_c assignment to call site and used symbol &DAT_003eaad8; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_003eaad8;

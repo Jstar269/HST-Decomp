@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e7db4 end=0x001e7f94 symbol=FUN_001e7db4 lang=c99 */
-/* Hand-written reconstruction: port of npc_id_collect_001d9cfc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of npc_id_collect_001d9cfc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern int DAT_003f3b1c;
 extern int DAT_003eb004;
 extern const char DAT_00392bc0[];

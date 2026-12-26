@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000597a0 end=0x000598b8 symbol=FUN_000597a0 lang=c99 */
 /* Clone of src/sharing_main/copy_float32_record_0005a484.c (hstclone.py tag c025720): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v1) corrected by hand: typed the 0x84-byte record as float[32] plus two chars and kept the 32 explicit element assignments (a loop or whole-struct assignment compiles to a copy loop); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v1) corrected by an AI agent: typed the 0x84-byte record as float[32] plus two chars and kept the 32 explicit element assignments (a loop or whole-struct assignment compiles to a copy loop); exact match verified; names and types await human review. */
 typedef struct S { float f[32]; char a; char b; } S;
 
 S *FUN_000597a0(S *d, const S *s)

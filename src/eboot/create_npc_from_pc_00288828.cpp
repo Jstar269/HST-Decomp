@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288828 end=0x002889cc symbol=FUN_00288828 lang=c++ helpers=FUN_00286acc@0x00286acc-0x00286af8 */
-/* Hand-written reconstruction from the disassembly (lane fm8 near miss wip/create_npc_from_pc_00288828.cpp, finished by lane pn4); exact match verified; the empty variadic log stub FUN_00286acc is a same-file static helper placed by helpers= (it fixes the v1/a0 colouring of the table test); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane fm8 near miss wip/create_npc_from_pc_00288828.cpp, finished by lane pn4); exact match verified; the empty variadic log stub FUN_00286acc is a same-file static helper placed by helpers= (it fixes the v1/a0 colouring of the table test); names and types await human review. */
 struct Game { char pad[0x4c]; int *npc; };
 extern "C" Game *DAT_0034a114;
 extern "C" char DAT_002feac8[];

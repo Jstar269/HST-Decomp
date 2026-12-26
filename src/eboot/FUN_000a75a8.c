@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a75a8 end=0x000a7664 symbol=FUN_000a75a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: copied the four float fields through a typed array, aligned the vector result buffer, and typed the matrix-member argument to preserve the call setup; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: copied the four float fields through a typed array, aligned the vector result buffer, and typed the matrix-member argument to preserve the call setup; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Unit {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261884 end=0x00261a18 symbol=FUN_00261884 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Hand-decompiled: declaration order vy/vx/t, 4x4 float matrix copy from DAT_002bc410 with null-checked offset, -240.0f translation store, 3-iteration do-while loop; exact match verified. */
 #include "hst/target_items.h"
 

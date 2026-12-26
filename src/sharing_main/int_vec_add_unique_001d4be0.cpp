@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d4be0 end=0x001d4ca0 symbol=FUN_001d4be0 lang=c++ */
 /* Clone of src/eboot/int_vec_add_unique_001c67e8.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: the inline Tag-taking grow() that drops its Tag and rebuilds Tag() for the out-of-line call; Ne()/Eq() helpers keep the iterator reload and the bnel operand order. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: the inline Tag-taking grow() that drops its Tag and rebuilds Tag() for the out-of-line call; Ne()/Eq() helpers keep the iterator reload and the bnel operand order. */
 
 struct Tag {};
 struct IntVec;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00045574 end=0x00045690 symbol=FUN_00045574 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Entry {
   unsigned short key;
   unsigned short val;

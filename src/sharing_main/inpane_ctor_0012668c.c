@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012668c end=0x00126798 symbol=FUN_0012668c lang=c99 */
 /* Clone of src/eboot/inpane_ctor_0011b4b8.c (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction: port of inpane_point_ctor_0011a95c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of inpane_point_ctor_0011a95c.c from the same module, addresses and asserts taken from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 typedef struct ModelRes {
     char pad00[0x24];
     int unk24;

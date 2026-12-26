@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bf834 end=0x001bfb44 symbol=FUN_001bf834 lang=c++ */
-/* Hand-written reconstruction: port of sound_volume_load_001b1810.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sound_volume_load_001b1810.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 #define SOUND_COUNT 474
 #define MOVIE_COUNT 4

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c454 end=0x0014c610 symbol=FUN_0014c454 lang=c++ data=0x002dc174 */
-/* Hand-written reconstruction: C++ Table with inline constructor, unrolled loops off, and inline push_back with empty tag temporary for frame size; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002dc174-0x002dc208) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent: C++ Table with inline constructor, unrolled loops off, and inline push_back with empty tag temporary for frame size; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x002dc174-0x002dc208) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 
 #pragma opt_unroll_loops off
 

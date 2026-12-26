@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00108dc0 end=0x001091d4 symbol=FUN_00108dc0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges two sorted neighbouring ranges of object pointers (largest key first) in place, with a buffer when it is large enough. */
 #pragma inline_depth(8)

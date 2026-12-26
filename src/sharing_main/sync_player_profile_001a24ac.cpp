@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a24ac end=0x001a2d70 symbol=FUN_001a24ac lang=c++ helpers=FUN_001a2288@0x001a2288-0x001a22b4 */
-/* Hand-written reconstruction from the disassembly (near miss wip/sync_player_profile_001a24ac.cpp, completed with its same-file static helper FUN_001a2288 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/sync_player_profile_001a24ac.cpp, completed with its same-file static helper FUN_001a2288 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 /* Copy the active player's profile (+0x464) into the global profile (0x3eb048) and, on the host side, push the
    player's two character records (+0x27c, +0x370) into the record table entries found by name (map<const char*,
    int> find 0x1a2d70; the second only for types 1/3/5), renaming each entry after the copy (0x149a8); on the

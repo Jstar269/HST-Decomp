@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00202778 end=0x00202a7c symbol=FUN_00202778 lang=c++ */
 /* Clone of src/eboot/update_pelvis_mats_001f41e8.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the else-call of FUN_00066bb0 passes a literal 1 that Ghidra drops (retail shares the compare constant in a2), Vec4 and the temp matrix copied field by field while the stored matrix is a struct assignment (row batches), the loop body indexes self->obj[i] / self->mat[i] (self-based induction pointers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the else-call of FUN_00066bb0 passes a literal 1 that Ghidra drops (retail shares the compare constant in a2), Vec4 and the temp matrix copied field by field while the stored matrix is a struct assignment (row batches), the loop body indexes self->obj[i] / self->mat[i] (self-based induction pointers); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

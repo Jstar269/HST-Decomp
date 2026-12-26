@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009f648 end=0x0009ffbc symbol=FUN_0009f648 lang=c++ data=0x0037aa80 */
-/* Hand-written reconstruction: port of title_pose_update_0009d11c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_pose_update_0009d11c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Idle motions of a player who stands or sits: picks the first motion at random, waits, plays a weighted random variation, returns to the base motion, and blinks. */
 
 #define MODE_IDLE 23

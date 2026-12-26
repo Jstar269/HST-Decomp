@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d59c end=0x0017d728 symbol=FUN_0017d59c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: flag local is unsigned char (lbu) and the conditional param_2 reassignment is a ternary; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: flag local is unsigned char (lbu) and the conditional param_2 reassignment is a ternary; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_mgr.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002345f8 end=0x0023466c symbol=FUN_002345f8 lang=c++ data=0x002f48c8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f48c8-0x002f48db) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f48c8-0x002f48db) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Tab { int k; int x; };
 struct Obj { int id; };
 extern Tab DAT_002c9c20[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010fa68 end=0x0010faf0 symbol=FUN_0010fa68 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* upper_bound over a range of object pointers ordered by the float at +0x20 (largest first, comparator functor
    `Greater`); the result iterator is returned through the hidden pointer in a0 and the empty comparator is passed by
    value (retail's 32-byte frame). Matching idiom: Distance() takes its first iterator as the plain-struct

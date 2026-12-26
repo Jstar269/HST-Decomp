@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170550 end=0x001706b0 symbol=FUN_00170550 lang=c99 */
-/* Hand-written reconstruction: port of clamp_value_00163e60.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of clamp_value_00163e60.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_calc.h"
 
 struct RankBonusRow {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a1b24 end=0x002a1bb4 symbol=FUN_002a1b24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Unloads the modules FUN_002a19e0 loaded ("LoadModule(): %s"): when the loaded flag DAT_003f3b28 is set, each
    module id in DAT_003f3b2c[] goes to FUN_002a1bb4 (stop + unload, logging sceKernelStopModule/UnloadModule
    errors) until one fails, and every slot is cleared. Retail's loop bound is the id table itself (`i < ids[i]`,

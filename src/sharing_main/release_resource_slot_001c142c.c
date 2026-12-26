@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c142c end=0x001c14ac symbol=FUN_001c142c lang=c99 */
 /* Clone of src/eboot/release_resource_slot_001b31ac.c (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed structs, bool flag computed as slti then re-tested, one shared join store instead of the duplicated else branch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed structs, bool flag computed as slti then re-tested, one shared join store instead of the duplicated else branch; exact match verified; names and types await human review. */
 typedef struct Res { int x; } Res;
 typedef struct Obj {
   char pad[0x58];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002289a4 end=0x00228be4 symbol=FUN_002289a4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/court_prop.h"
 
 /* Linear congruential generator constants (the rand() recurrence) and the degree-to-radian factor. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002baca8 end=0x002bad68 symbol=FUN_002baca8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* After FUN_00108aec, when enabled: in mode +0x3114 hand +0x311c (if set) and +0x3124 to FUN_0005ffd8, otherwise
    pass args[i] to virtual slot 2 of each item's object. The hidden byte is tested by the loop and again inside
    the inline Item::Update, which is retail's second (redundant) `bnez` with the argument load in its slot. */

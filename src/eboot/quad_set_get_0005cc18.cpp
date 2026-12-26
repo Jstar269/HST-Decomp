@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005cc18 end=0x0005ccac symbol=FUN_0005cc18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reads slot idx of a quad set: the first quad (stored negated by the setters 0x5c7a4 and 0x5c854) is copied out and negated back, the second is copied out unchanged; either destination may be null. */
 #include "hst/quad_set.h"
 

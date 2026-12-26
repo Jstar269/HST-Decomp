@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002565b0 end=0x0025668c symbol=FUN_002565b0 lang=c++ */
 /* Clone of src/eboot/vec_append_range12_002463a8.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: reconstructed 12-byte float array element, derived fwd_tag local, and batched lwc1/swc1 copies; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: reconstructed 12-byte float array element, derived fwd_tag local, and batched lwc1/swc1 copies; exact match verified; names and types await human review. */
 
 struct in_tag {};
 struct fwd_tag : in_tag {};

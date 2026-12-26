@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f7344 end=0x000f76c4 symbol=FUN_000f7344 lang=c++ */
 /* Clone of src/eboot/gauge_pane_update_000f1c7c.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from an earlier near-miss draft, lane terraflex-20261205); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from an earlier near-miss draft, lane terraflex-20261205); exact match verified; names and types await human review. */
 #include "hst/gauge_pane.h"
 
 extern "C" {

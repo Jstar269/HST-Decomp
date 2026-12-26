@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00092f80 end=0x00093204 symbol=FUN_00092f80 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same template as src/sharing_main/vec_append_n_000eda20.cpp with this instance's 32-byte element
    {int, unsigned char, int, 16-aligned Vec4}. Container append of n copies of x through a local split buffer (template instance): grow the capacity
    (1.6x below max/3, 1.5x below 2*max/3, else max_size; never less than needed), reserve through an

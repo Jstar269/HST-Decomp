@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00199b48 end=0x00199c44 symbol=FUN_00199b48 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: base constructor takes the object, 16 floats typed as a Mat4 of four Vec4 rows copied row by row (r0 = G.r0; ... four loads then four stores per row; a whole-struct assignment becomes a copy loop), vtable pointer stored from the symbol address; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: base constructor takes the object, 16 floats typed as a Mat4 of four Vec4 rows copied row by row (r0 = G.r0; ... four loads then four stores per row; a whole-struct assignment becomes a copy loop), vtable pointer stored from the symbol address; readability pass; exact match verified; names and types await human review. */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Mat4 { Vec4 r0, r1, r2, r3; } Mat4;
 typedef struct BgObj {

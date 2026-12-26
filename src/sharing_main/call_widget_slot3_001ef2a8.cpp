@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ef2a8 end=0x001ef500 symbol=FUN_001ef2a8 lang=c++ */
 /* Clone of src/eboot/call_widget_slot3_001e1084.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Calls virtual slot 3 (`lw t9,20(t9)`) on a list of widget pointers of the object when non-null (a 21-entry array at +0x1adc is walked in a loop);
    the mode at +0x44 selects an extra call (case 0: object +0x40 and +0xd4, case 1: 0x1eab70 on the field at +0x8c of the object at +0x3c);
    0x1031e8 runs on the object at +0x3c and 0x42ff4 is called last. Names provisional. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e9328 end=0x001e9990 symbol=FUN_001e9328 lang=c++ data=0x00392c74 */
-/* Hand-written reconstruction from the disassembly, after the node look-at controller node_look_at_update_00096924.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, after the node look-at controller node_look_at_update_00096924.cpp; exact match verified; names and types await human review. */
 /* Umpire.cpp (debug build): while a look target is set, turn the umpire's two look angles toward it as seen from the
    neck node, then blend the head node's own angles toward them and rebuild the head matrix keeping its row scales. */
 

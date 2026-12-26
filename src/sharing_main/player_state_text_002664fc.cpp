@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002664fc end=0x00266664 symbol=FUN_002664fc lang=c++ */
-/* Hand-written reconstruction: port of player_state_text_0025604c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_state_text_0025604c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 extern const char DAT_003a6240[];   /* "%d " */
 extern const char DAT_003a6244[];   /* "%d" */

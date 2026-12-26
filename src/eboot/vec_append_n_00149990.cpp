@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00149990 end=0x00149c44 symbol=FUN_00149990 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 48-byte element (int id, 12-byte alignment gap, seven floats, 4-byte tail; explicit copy ctor copies only id and the floats, which is why retail's copy skips +4..+0xc and +0x2c); max_size 0x05555555.
    The frame only comes out with a by-value empty `True` on each inlined helper (8-byte slot) plus a bare
    `Alloc();` opening it (the 4-byte slot that moves the Max() temporaries to retail's 0x38/0x34/0x30).

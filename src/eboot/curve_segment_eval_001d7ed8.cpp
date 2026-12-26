@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d7ed8 end=0x001d8054 symbol=FUN_001d7ed8 lang=c++ */
 /* Clone of src/sharing_main/curve_segment_eval_001e5c84.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Cubic curve segment evaluation: picks segment i = (int)t (clamped to count/stride - 1) of a key-row table, builds a
    4x4 basis from its four Vec4 rows (by-value constructor arguments: the four batch-copied stack temporaries; the
    out-of-line Vec4 default constructor and operator= are FUN_00057344/FUN_00054330, as in the sibling

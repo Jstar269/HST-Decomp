@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057034 end=0x0005708c symbol=FUN_00057034 lang=c99 */
 /* Clone of src/sharing_main/reinit_member_00057c88.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: restored param_1 passed to FUN_0005734c and simplified object allocation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: restored param_1 passed to FUN_0005734c and simplified object allocation; exact match verified; names and types await human review. */
 
 extern void FUN_0005734c(void *param_1);
 extern void *FUN_00000bcc(int size);

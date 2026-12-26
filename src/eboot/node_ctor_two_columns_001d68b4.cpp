@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d68b4 end=0x001d6a44 symbol=FUN_001d68b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (structure taken from the sibling constructor src/eboot/FUN_0026b590.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from the sibling constructor src/eboot/FUN_0026b590.cpp); exact match verified; names and types await human review. */
 /* Matching idiom: the per-index fields are addressed as `base + off4/off2 + const` with a separate local `int base = (int)self` and explicit byte-offset counters `off4 += 4; off2 += 2` next to the unsigned counter `i`; array members indexed by i, `(char *)self + off`, `(int)self + off` and `base + i * 4` all fold into pointer induction variables that start at self, while retail's two offset counters start at 0. The slot is re-read after the short store (aliasing); the shorts are signed `/ 2`. */
 extern "C" {
 extern char DAT_00309380;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d02c end=0x0021d15c symbol=FUN_0021d02c lang=c99 data=0x002f05f8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f05f8-0x002f0615) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002f05f8-0x002f0615) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Same shape as src/eboot/ctor_models_002215b8.c (used as the template): base ctor, vtable-ish pointer, layout load, 3 widget lookups and 9 model lookups with byte-offset induction variables. */
 #include "hst/parts_pane.h"
 

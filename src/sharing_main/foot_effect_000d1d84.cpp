@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d1d84 end=0x000d1ff4 symbol=FUN_000d1d84 lang=c++ */
 /* Clone of src/eboot/foot_effect_000ce188.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sy1 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sy1 and terraflex); exact match verified; names and types await human review. */
 /* Plays the hit effect of one shoe: at the foot bone, moved a little towards the camera. */
 #pragma inline_depth(8)
 struct Vec4;

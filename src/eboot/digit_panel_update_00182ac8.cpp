@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00182ac8 end=0x00182ea4 symbol=FUN_00182ac8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane ol3), restructured by hand; exact match verified; matching idiom: the first reset loop keeps byte-offset induction variables (`(char *)self + (off20 + 0xd98)`) so the group bases are not folded into displacements; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane ol3), restructured by an AI agent; exact match verified; matching idiom: the first reset loop keeps byte-offset induction variables (`(char *)self + (off20 + 0xd98)`) so the group bases are not folded into displacements; names and types await human review. */
 struct Widget {
     virtual void m0();
     virtual void SetVisible(int);

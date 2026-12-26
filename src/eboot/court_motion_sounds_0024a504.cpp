@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024a504 end=0x0024aaf4 symbol=FUN_0024a504 lang=c++ rodata=0x002ca584 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vec.h"
 struct Obj {
     char pad0[0x40];

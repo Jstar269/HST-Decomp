@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231168 end=0x002311cc symbol=FUN_00231168 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed struct, shared assignment join; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed struct, shared assignment join; readability pass; exact match verified; names and types await human review. */
 #include "hst/singleton_holder.h"
 
 #define TARGET_SIZE 0x418 /* size of the object the holder creates */

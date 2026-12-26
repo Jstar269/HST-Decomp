@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002019fc end=0x00201a44 symbol=FUN_002019fc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/match_players.h"
 
 /* Resets the setup object: clears the fields and sets the two float slots to 1.0f. */

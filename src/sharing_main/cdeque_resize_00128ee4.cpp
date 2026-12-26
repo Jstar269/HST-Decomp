@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00128ee4 end=0x00129090 symbol=FUN_00128ee4 lang=c++ */
 /* Clone of src/eboot/cdeque_resize_0011d638.cpp (hstclone.py tag s10170049c1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the iterator constructor reads the container fields through a non-const Cdeque pointer, and Iter has a user-declared copy constructor so it is passed by invisible reference); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the iterator constructor reads the container fields through a non-const Cdeque pointer, and Iter has a user-declared copy constructor so it is passed by invisible reference); names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: resize(n). Growing inserts n - size() default
    elements at end() (0x12c2b8), shrinking to zero clears (0x1289b8), otherwise erases [begin() + n, end())
    (0x12be9c). The iterators {ptr, beg, first, end} are built in the caller's frame and passed by reference.

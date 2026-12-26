@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015d54c end=0x0015d730 symbol=FUN_0015d54c lang=c++ */
-/* Hand-written reconstruction: port of wait_link_done_001514dc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wait_link_done_001514dc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 enum { OBJ_ID_PLAYER = -1, OBJ_ID_TABLE_LIMIT = 100, OBJ_ID_LOOKUP_LIMIT = 1000 };
 
 struct Obj {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002501bc end=0x0025136c symbol=FUN_002501bc lang=c++ */
-/* Hand-written reconstruction: port of court_obj_update_0023ffb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_obj_update_0023ffb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Runs an object of the court for one frame: its animation, its sounds and, when a ball hits it, its flight. */
 #pragma inline_depth(8)
 struct V4 {

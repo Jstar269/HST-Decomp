@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013a348 end=0x0013a414 symbol=FUN_0013a348 lang=c++ */
 /* Clone of src/eboot/update_attached_obj_0012edf0.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: unsigned char flag (lbu), nested bit tests merged into one && condition, virtual call at slot 1 through a struct with a dummy virtual; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: unsigned char flag (lbu), nested bit tests merged into one && condition, virtual call at slot 1 through a struct with a dummy virtual; exact match verified; names and types await human review. */
 struct C { virtual void d0(); virtual void m(int); };
 struct G { char pad[0x8b]; char bits; };
 struct Obj {

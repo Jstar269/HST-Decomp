@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006b6f8 end=0x0006b888 symbol=FUN_0006b6f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Replaces a red-black tree by a copy of another one: copies the root, then both subtrees, swaps the copy in and
    frees the old nodes. */

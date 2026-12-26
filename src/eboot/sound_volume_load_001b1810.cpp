@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1810 end=0x001b1b20 symbol=FUN_001b1810 lang=c++ */
-/* Hand-written reconstruction from the disassembly (CSV reader recipe of ai_param_load_00234898.cpp); exact match verified; the 1.0f fills are written as count-first do/while loops (a plain for loop is unrolled), and the movie volume goes through a float& to the table slot; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (CSV reader recipe of ai_param_load_00234898.cpp); exact match verified; the 1.0f fills are written as count-first do/while loops (a plain for loop is unrolled), and the movie volume goes through a float& to the table slot; names and types await human review. */
 
 #define SOUND_COUNT 474
 #define MOVIE_COUNT 4

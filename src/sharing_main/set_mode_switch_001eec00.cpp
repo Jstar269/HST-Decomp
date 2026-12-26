@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001eec00 end=0x001eecd4 symbol=FUN_001eec00 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the mode, then for mode 0 / 1 resets the screen (FUN_001f08e8), calls virtual slot 1 of the page object
    at +0x40 / +0x3c and runs the matching setup helpers; any other mode only calls FUN_00108f54(fd4, 1). A switch
    with labels 0, 1 written in that order gives retail's `beq 1; beqz` tests. Names provisional. */

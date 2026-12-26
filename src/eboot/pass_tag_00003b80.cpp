@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00003b80 end=0x00003b9c symbol=FUN_00003b80 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/string_runtime.h"
 
 extern "C" void *FUN_00003b9c(void *a, void *b, EmptyTag tag);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b5fc end=0x0016b66c symbol=FUN_0016b5fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/settings_block.h"
 
 extern int DAT_002e0490;   /* lower bound */

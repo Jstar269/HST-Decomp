@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011bc2c end=0x0011bcb8 symbol=FUN_0011bc2c lang=c99 */
 /* Clone of src/eboot/deleting_dtor_0011bba0.c (hstclone.py tag c40): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the cleared flag global DAT_0033b480 typed as a u8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the cleared flag global DAT_0033b480 typed as a u8; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0030702c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c2118 end=0x001c2250 symbol=FUN_001c2118 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 /* Record with a 200-byte base (cleared first), six slots set by FUN_0008d640 and a default name. */
 typedef struct NameRec {

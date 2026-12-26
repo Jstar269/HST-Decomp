@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026c47c end=0x0026cbac symbol=FUN_0026c47c lang=c++ rodata=0x002ca96c */
-/* Hand-written reconstruction from the disassembly (types from src/eboot/FUN_0026bf18.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types from src/eboot/FUN_0026bf18.cpp); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 typedef unsigned char u8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bd92c end=0x000bd97c symbol=FUN_000bd92c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by hand: made the indexed flag loop and count explicit; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v3) corrected by an AI agent: made the indexed flag loop and count explicit; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/member_session.h"
 

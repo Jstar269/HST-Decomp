@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f6c48 end=0x000f7558 symbol=FUN_000f6c48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the short-lived pictures that hang on a bone or stand at a point: projects each one, fades it in and out, sizes it by distance, shakes it, and draws it through the layout or as a cell of a sheet. */
 #pragma inline_depth(8)
 

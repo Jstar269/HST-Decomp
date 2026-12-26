@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c40a8 end=0x001c412c symbol=FUN_001c40a8 lang=c99 */
 /* Clone of src/eboot/sound_update_001b63e8.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: switch on DAT_003f39a8, struct member access, symbol address DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: switch on DAT_003f39a8, struct member access, symbol address DAT_003eaad8; exact match verified; names and types await human review. */
 
 struct Obj {
     char pad[0x90];

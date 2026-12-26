@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00134494 end=0x00134624 symbol=FUN_00134494 lang=c++ */
 /* Clone of src/eboot/FUN_00129224.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (tag a1 candidate used only for the pseudocode shape); the manager pointer tested first is FUN_00138c5c's argument (Ghidra dropped it, retail loads it into a0); the hit record is 144 bytes and the dead first store to *id is kept as retail has it; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tag a1 candidate used only for the pseudocode shape); the manager pointer tested first is FUN_00138c5c's argument (Ghidra dropped it, retail loads it into a0); the hit record is 144 bytes and the dead first store to *id is kept as retail has it; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

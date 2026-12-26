@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016a364 end=0x0016a47c symbol=FUN_0016a364 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idioms: a Vec4 with a four-float constructor (arguments evaluated right to left, so side.x/side.z are re-stored from the transformed vector), a local float zero kept in a variable so MWCC does not fold x - 0.0f, and x/y/z of the result read into locals before the stores; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: a Vec4 with a four-float constructor (arguments evaluated right to left, so side.x/side.z are re-stored from the transformed vector), a local float zero kept in a variable so MWCC does not fold x - 0.0f, and x/y/z of the result read into locals before the stores; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

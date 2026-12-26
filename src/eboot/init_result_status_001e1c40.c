@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1c40 end=0x001e1d70 symbol=FUN_001e1c40 lang=c99 data=0x002ebd78 */
 /* ResultStatus_LoadUnitList: result_status_unitlist.txt; see docs/DATA-TABLES.md Data: its string literals (2 strings, 0x002ebd78-0x002ebde5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_layout.h"
 
 enum { STATUS_PANES = 5, STATUS_UNITS = 123, STATUS_REFS_A = 4, STATUS_REFS_B = 60 };

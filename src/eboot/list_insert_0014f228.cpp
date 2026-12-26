@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014f228 end=0x0014f314 symbol=FUN_0014f228 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Doubly-linked list insert(pos, x) for a 4-byte value (sibling of the erase at 0x14f188): allocate a 12-byte
    node into a holder referencing the allocator (empty, at list+4), copy-construct the value through the raw
    node pointer (constructing through the holder's get() swaps s4/s5), release, link before pos, ++size and

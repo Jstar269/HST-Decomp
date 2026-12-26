@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00122e94 end=0x001230bc symbol=FUN_00122e94 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: locals n, lim, w declared ahead of their first use in that order (lim before w gives the retail registers); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: locals n, lim, w declared ahead of their first use in that order (lim before w gives the retail registers); names and types await human review. */
 template <class T> inline const T &Min(const T &a, const T &b) { return (b < a) ? b : a; }
 template <class T> inline const T &Max(const T &a, const T &b) { return (a < b) ? b : a; }
 

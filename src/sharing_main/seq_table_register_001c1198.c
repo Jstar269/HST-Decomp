@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c1198 end=0x001c1260 symbol=FUN_001c1198 lang=c99 data=0x00390db8 */
 /* Clone of src/eboot/seq_table_register_001b3068.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00390db8-0x00390e3b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the module address 0x3b7ebc is the symbol &DAT_003b7ebc (lui/addiu, not lui/ori); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the module address 0x3b7ebc is the symbol &DAT_003b7ebc (lui/addiu, not lui/ori); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_0038d2a0;

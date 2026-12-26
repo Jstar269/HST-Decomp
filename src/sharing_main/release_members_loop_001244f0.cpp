@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001244f0 end=0x00124590 symbol=FUN_001244f0 lang=c++ */
 /* Clone of src/eboot/release_members_loop_0011931c.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: loop index declared before the member pointer (s-register order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: loop index declared before the member pointer (s-register order); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

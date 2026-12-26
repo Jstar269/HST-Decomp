@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00066f0c end=0x0006705c symbol=FUN_00066f0c lang=c++ data=0x002d11d4 */
 /* Clone of src/eboot/tree_insert_node_0019695c.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d11d4-0x002d11ee) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree insert-at: length check ("tree::insert length_error"), allocate a 20-byte node into a
    holder that references the allocator (an empty member at tree+4), copy-construct the 8-byte value,
    release, link under the parent, ++size, rebalance (0x6445c), update leftmost. Names provisional. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00049380 end=0x000495f8 symbol=FUN_00049380 lang=c++ */
 /* Clone of src/eboot/camera_motion_start_000494d0.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
 /* Starts a camera motion and looks up the nodes of the numbered camera by name, two spellings for each; fails when
    a node is missing. */
 #pragma inline_depth(8)

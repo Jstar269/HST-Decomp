@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d57f0 end=0x001d61e4 symbol=FUN_001d57f0 lang=c++ rodata=0x002c6904 helpers=FUN_001d08f0@0x001d08f0-0x001d091c */
-/* Hand-written reconstruction from the disassembly (state change from wheel_menu_input_001d2138.cpp, layout from hst/wheel_slots.h); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (state change from wheel_menu_input_001d2138.cpp, layout from hst/wheel_slots.h); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/wheel_slots.h"
 

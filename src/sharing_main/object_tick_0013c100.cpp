@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013c100 end=0x0013c2b0 symbol=FUN_0013c100 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/object_tick_00130b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/object_tick_00130b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/object_tick_00130b48.cpp. */
 #include "hst/timed_obj.h"
 
 struct GameRef { char pad[0x3c]; int mode; };

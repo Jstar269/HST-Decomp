@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025c334 end=0x0025c42c symbol=FUN_0025c334 lang=c++ data=0x002fd884 */
 /* Clone of src/eboot/cdeque_grow_00192a3c.cpp (hstclone.py tag c38): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fd884-0x002fd89a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) growth helper: new capacity for n elements (same shape as
    cdeque_grow_0011f440). Here max_size() is min(alloc.max_size(), 0x7fffffff) - 1 in a guarded local static;
    the allocator is an empty base (a0 = this passes straight to the out-of-line 0x192b34) and the 0x7fffffff

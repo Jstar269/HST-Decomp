@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afa18 end=0x001afa80 symbol=FUN_001afa18 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Item { char pad[0x24]; int a; int b; };
 struct Owner { char pad[0x48]; struct Item *item; };
 struct Self { int pad; struct Owner *owner; int arg; };

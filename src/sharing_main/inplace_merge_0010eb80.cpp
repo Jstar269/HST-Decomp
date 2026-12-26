@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010eb80 end=0x0010ef94 symbol=FUN_0010eb80 lang=c++ */
-/* Hand-written reconstruction: port of inplace_merge_00108dc0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of inplace_merge_00108dc0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Library algorithm: merges two sorted neighbouring ranges of object pointers (largest key first) in place, with a buffer when it is large enough. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002577c4 end=0x0025787c symbol=FUN_002577c4 lang=c99 */
 /* Clone of src/eboot/set_pos_transform_002475bc.c (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-s256a/v2) corrected by hand: Vec4 struct value copy, explicit field assignments for subsequent float stores; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-s256a/v2) corrected by an AI agent: Vec4 struct value copy, explicit field assignments for subsequent float stores; exact match verified; names and types await human review. */
 
 typedef struct {
     float x, y, z, w;

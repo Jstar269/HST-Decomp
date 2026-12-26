@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ba644 end=0x001ba78c symbol=FUN_001ba644 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the 24-byte record is zeroed by a placement new[] of chars, and the byte result of FUN_001baf80 is masked at the call site, int k = (unsigned char)F(...), which fixes the saved-register colouring); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the 24-byte record is zeroed by a placement new[] of chars, and the byte result of FUN_001baf80 is masked at the call site, int k = (unsigned char)F(...), which fixes the saved-register colouring); names and types await human review. */
 #include "hst/item_owner.h"
 
 /* Rectangle-like argument of the apply call: id, four values from the config record, one more value. */

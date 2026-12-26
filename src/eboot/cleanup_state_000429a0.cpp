@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000429a0 end=0x00042a90 symbol=FUN_000429a0 lang=c++ */
 /* Clone of src/sharing_main/cleanup_state_000429c8.cpp (hstclone.py tag u6cr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by hand: modeled the state offsets and virtual cleanup slot; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: modeled the state offsets and virtual cleanup slot; exact match verified; names and types await human review. */
 
 struct Obj {
   virtual void cleanup(int);

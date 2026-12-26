@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d9498 end=0x000d958c symbol=FUN_000d9498 lang=c++ */
 /* Clone of src/eboot/vec_append_fast_000d57a8.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn3), restructured by hand; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto (as vec_fill16_000d565c.cpp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn3), restructured by an AI agent; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto (as vec_fill16_000d565c.cpp); names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Elem8 {
     int w[8];

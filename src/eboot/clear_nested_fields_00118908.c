@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118908 end=0x00118980 symbol=FUN_00118908 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 
 /* Zeroes the four-int array at +0xf4 and the table of 4 banks x 2 rows x 11 ints at +0x104. */
 void FUN_00118908(int self)

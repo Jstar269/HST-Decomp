@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c821c end=0x001c85a8 symbol=FUN_001c821c lang=c++ */
 /* Clone of src/sharing_main/map_zone_step_001d66b0.cpp (hstclone.py tag r25d): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/zone_check_001c821c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/zone_check_001c821c.cpp); exact match verified; names and types await human review. */
 /* Test the player's position against the zones of the map: a door zone opens the map menu or asks for the move, an
    area zone starts the script "areain". */
 #pragma inline_depth(8)

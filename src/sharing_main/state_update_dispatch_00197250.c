@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00197250 end=0x00197338 symbol=FUN_00197250 lang=c99 */
 /* Clone of src/eboot/state_update_dispatch_0018ab04.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the if/else-if chain on the state rewritten as a switch with cases 0..4 in source order (empty case 4); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the if/else-if chain on the state rewritten as a switch with cases 0..4 in source order (empty case 4); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_003751d4;

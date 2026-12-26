@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064820 end=0x000649c0 symbol=FUN_00064820 lang=c++ */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the drafts of lane agy1224s5 (Claude Opus 5.6) and lane p4 (Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the text value is allocated through an inline tagged operator new with no matching operator delete, so the compiler adds no cleanup for a throwing constructor. */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the drafts of lane agy1224s5 (Claude Opus 5.6) and lane p4 (Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the text value is allocated through an inline tagged operator new with no matching operator delete, so the compiler adds no cleanup for a throwing constructor. */
 /* Turns a text into a value object. A text made only of digits, '.' and '-' is a number; the scan stops at
    the first '.', which makes it a real number. Any other text, and the empty one, stays a text value. */
 #include <stddef.h>

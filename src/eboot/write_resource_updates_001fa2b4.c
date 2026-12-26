@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa2b4 end=0x001fa35c symbol=FUN_001fa2b4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag u5cr1-1) corrected by hand: struct view of the object, FUN_001bbcd4 declared (byte *, float) so the buffer address is computed before the float load and self is copied to s1 first; exact match verified; matching idiom: pointer-before-float parameter order; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u5cr1-1) corrected by an AI agent: struct view of the object, FUN_001bbcd4 declared (byte *, float) so the buffer address is computed before the float load and self is copied to s1 first; exact match verified; matching idiom: pointer-before-float parameter order; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003417b8;

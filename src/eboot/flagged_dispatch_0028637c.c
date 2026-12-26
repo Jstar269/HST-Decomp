@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028637c end=0x002863e4 symbol=FUN_0028637c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0028637c.c) corrected by hand: three further incoming arguments forwarded unchanged to the callee, which keeps a1-a3 live so the context pointer lands in t0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: three further incoming arguments forwarded unchanged to the callee, which keeps a1-a3 live so the context pointer lands in t0; readability pass; exact match verified; names and types await human review. */
 #include "hst/screen_mgr.h"
 
 extern ScreenMgr *DAT_003415ac;

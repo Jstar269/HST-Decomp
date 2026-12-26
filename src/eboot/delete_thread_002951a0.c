@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002951a0 end=0x00295208 symbol=FUN_002951a0 lang=c99 helpers=FUN_00294684@0x00294684-0x002946b0 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_00294684 defined in front and placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_00294684 defined in front and placed by helpers=); exact match verified; names and types await human review. */
 #include "hst/menu_resource.h"
 
 extern char DAT_002cae44[]; /* "Delete Thread [0x%08x]\n" */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a69f0 end=0x000a9cb0 symbol=FUN_000a69f0 lang=c++ */
-/* Hand-written reconstruction: port of player_swing_000a4220.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `all = (unsigned)count + all;` (the conversion only sets the order of the operands of the sum). */
+/* Reconstruction by an AI agent: port of player_swing_000a4220.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `all = (unsigned)count + all;` (the conversion only sets the order of the operands of the sum). */
 /* One step of a stroke: counts how long a player runs, takes the button of a shot, chooses the kind of the shot and its
    motion from where the ball will be, hits the ball when the racket meets it, and ends the motion. */
 #pragma inline_depth(8)

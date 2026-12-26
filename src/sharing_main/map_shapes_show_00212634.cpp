@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00212634 end=0x00212978 symbol=FUN_00212634 lang=c++ */
-/* Hand-written reconstruction: port of map_shapes_show_00203dcc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of map_shapes_show_00203dcc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Projects one mark of the map to the screen and draws it as a filled shape, an outline or an icon. */
 struct Vec4 {
     float x, y, z, w;

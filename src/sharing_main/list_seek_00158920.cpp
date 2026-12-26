@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00158920 end=0x00158b2c symbol=FUN_00158920 lang=c++ */
 /* Clone of src/eboot/list_seek_0014ce38.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the iterator advance is an inline bidirectional advance written as 'if (n >= 0) { for (; n > 0; --n) ... } else { for (; n < 0; ++n) ... }' on an address-taken iterator, which MWCC unrolls 8x with the overflow guards seen in retail); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the iterator advance is an inline bidirectional advance written as 'if (n >= 0) { for (; n > 0; --n) ... } else { for (; n < 0; ++n) ... }' on an address-taken iterator, which MWCC unrolls 8x with the overflow guards seen in retail); names and types await human review. */
 struct Node {
   Node *prev;
   Node *next;

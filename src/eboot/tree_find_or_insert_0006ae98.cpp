@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006ae98 end=0x0006af20 symbol=FUN_0006ae98 lang=c++ */
 /* Clone of src/sharing_main/tree_find_or_insert_0006c480.cpp (hstclone.py tag u1r5e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Value {
     unsigned int key;

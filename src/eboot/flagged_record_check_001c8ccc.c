@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c8ccc end=0x001c8dc8 symbol=FUN_001c8ccc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: one result variable that the loop sets to 0 and leaves with `break`, no else branch (earlier early `return 0` and `else { r = 0; }` forms moved the joins); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: one result variable that the loop sets to 0 and leaves with `break`, no else branch (earlier early `return 0` and `else { r = 0; }` forms moved the joins); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Global object whose word at 0x1324 is a table handed to the value lookup. */

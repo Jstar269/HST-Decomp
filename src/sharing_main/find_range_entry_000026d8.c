@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000026d8 end=0x00002774 symbol=FUN_000026d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Runtime support next to __throw (0x260c): finds the entry of the 16-slot pair table DAT_003b3310 (filled by
    FUN_00002774) whose range [a->start, b->start + (b->size & ~1)) contains addr and copies the pair into
    info+0xc/+0x10 (returns 1), else returns 0. Same code as EBOOT 0x000026d8 (table 0x0030a040).

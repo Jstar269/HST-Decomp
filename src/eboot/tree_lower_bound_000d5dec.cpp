@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d5dec end=0x000d5e64 symbol=FUN_000d5dec lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: outer null check, hoisted comparator address, natural while loop; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: outer null check, hoisted comparator address, natural while loop; exact match verified; names and types await human review. */
 
 extern "C" int FUN_000d5dc8(void *comp, const void *k1, const void *k2);
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056a58 end=0x00056c80 symbol=FUN_00056a58 lang=c++ */
-/* Hand-written reconstruction: port of anim_init_00055eac.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared error path. */
+/* Reconstruction by an AI agent: port of anim_init_00055eac.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared error path. */
 extern "C" {
 extern char DAT_00376b40[];
 extern char DAT_00376b4c[];

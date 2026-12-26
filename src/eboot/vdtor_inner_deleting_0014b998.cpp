@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014b998 end=0x0014ba1c symbol=FUN_0014b998 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: member at +8 is deleted through a virtual deleting destructor (`delete m;` on a class with `virtual ~VC_0()`), C++ rather than C; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: member at +8 is deleted through a virtual deleting destructor (`delete m;` on a class with `virtual ~VC_0()`), C++ rather than C; readability pass; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_00308444;
 extern char DAT_00308460;

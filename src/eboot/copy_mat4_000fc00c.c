@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fc00c end=0x000fc0a0 symbol=FUN_000fc00c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: retyped param_1 as the enclosing object so the copy base is a typed conversion held in its own register, expressed the 16 float copies as four whole-row struct assignments, and returned the sub-object pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: retyped param_1 as the enclosing object so the copy base is a typed conversion held in its own register, expressed the 16 float copies as four whole-row struct assignments, and returned the sub-object pointer; readability pass; exact match verified; names and types await human review. */
 struct V4 {
   float x;
   float y;

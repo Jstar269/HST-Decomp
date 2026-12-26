@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f92a4 end=0x001f977c symbol=FUN_001f92a4 lang=c++ */
-/* Hand-written reconstruction: port of player_card_fill_001eb000.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_card_fill_001eb000.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/player_card_fill_001eb000.cpp. */
 #include "hst/char_param.h"
 #include "hst/rival_chara.h"
 

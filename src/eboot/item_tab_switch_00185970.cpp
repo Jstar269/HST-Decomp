@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00185970 end=0x0018629c symbol=FUN_00185970 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Switches the item select screen to tab `kind` (0 to 3 are item pages, 4 is the summary): tab frames and colours,
    the item page or the result page, the scroll offsets of the lists, the four unread marks and the help line. */
 enum { TAB_COUNT = 5, TAB_SUMMARY = 4, MODE_FOUR_SLOTS = 5, ITEM_NONE = 0x7fffffff };

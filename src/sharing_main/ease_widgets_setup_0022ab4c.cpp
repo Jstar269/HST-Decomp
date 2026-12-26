@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022ab4c end=0x0022ad10 symbol=FUN_0022ab4c lang=c++ */
 /* Clone of src/eboot/ease_widgets_setup_0021b5d8.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the f84 sub-object pointer is read once into a local; the three-widget loop clamps DAT_003f34a0 with an inline `Clamp(const float &v, const float &lo, const float &hi)` returning `v < lo ? lo : (!(v > hi) ? v : hi)` by value (retail reloads lo/hi in the branch slots). */
 
 #pragma inline_depth(8)

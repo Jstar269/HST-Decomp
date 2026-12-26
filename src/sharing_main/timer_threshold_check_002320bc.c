@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002320bc end=0x0023212c symbol=FUN_002320bc lang=c99 */
 /* Clone of src/eboot/timer_threshold_check_00222b48.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: typed DAT_0039835c as int and DAT_00399314 as float, placed (float)self->timer on the left of >=, and typed the flag as unsigned char; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: typed DAT_0039835c as int and DAT_00399314 as float, placed (float)self->timer on the left of >=, and typed the flag as unsigned char; exact match verified; names and types await human review. */
 typedef struct Obj_002320bc {
     char pad60[0x60];
     int timer;

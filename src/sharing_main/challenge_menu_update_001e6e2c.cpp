@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e6e2c end=0x001e77e4 symbol=FUN_001e6e2c lang=c++ rodata=0x002d6f7c */
-/* Hand-written reconstruction: port of challenge_menu_update_001d9080.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of challenge_menu_update_001d9080.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/pad_state.h"
 #include "hst/wheel_slots.h"

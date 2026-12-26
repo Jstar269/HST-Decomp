@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027f7ec end=0x0027fa44 symbol=FUN_0027f7ec lang=c++ */
-/* Hand-written reconstruction: port of menu_view_reset_0026e7ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_view_reset_0026e7ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_SHARING_MAIN
 #include "hst/vec4_math.h"
 

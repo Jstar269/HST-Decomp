@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e863c end=0x000e8744 symbol=FUN_000e863c lang=c++ */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane dsn4), restructured by hand; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto, and the greater<> functor temporary gives the 48-byte frame (as in vec_fill16_000d565c.cpp / vec_append_fast_000d8c98.cpp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane dsn4), restructured by an AI agent; exact match verified; matching idiom: the out-of-line fill call is sunk below the else block and the else path skips it through a goto, and the greater<> functor temporary gives the 48-byte frame (as in vec_fill16_000d565c.cpp / vec_append_fast_000d8c98.cpp); names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 extern "C" void FUN_0005b9d0(void *dst, void *src);
 struct Elem {

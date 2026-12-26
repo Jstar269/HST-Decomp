@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00260960 end=0x00260a6c symbol=FUN_00260960 lang=c++ */
 /* Clone of src/eboot/find_scroll_item_0025060c.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/scroll_list_obj.h"
 
 struct ScrollIterator {

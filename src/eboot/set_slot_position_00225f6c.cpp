@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225f6c end=0x00226030 symbol=FUN_00225f6c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed Mgr/Node views as C++, the four float offsets are extern const (that is what hoists their loads above the member stores), and the tail is std::max-style const& max(count, idx + 1) (stack temp at sp+28); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed Mgr/Node views as C++, the four float offsets are extern const (that is what hoists their loads above the member stores), and the tail is std::max-style const& max(count, idx + 1) (stack temp at sp+28); readability pass; exact match verified; names and types await human review. */
 #include "hst/mode_parts.h"
 
 extern const float DAT_002f11f8;

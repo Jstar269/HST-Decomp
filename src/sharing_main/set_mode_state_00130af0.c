@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00130af0 end=0x00130e80 symbol=FUN_00130af0 lang=c99 */
-/* Hand-written reconstruction: clone of the source of set_mode_state_001258bc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: signed u8 tables and mode bounds were matched; shared table pointers and branch layout were reconstructed; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of set_mode_state_001258bc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: signed u8 tables and mode bounds were matched; shared table pointers and branch layout were reconstructed; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/actor_state.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00186f18 end=0x00186fbc symbol=FUN_00186f18 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed struct, step held in a non-const float local (value-first add.s), min(step, |target-start|) as a single-sided if, separate locals for the clamp and the sign flip; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed struct, step held in a non-const float local (value-first add.s), min(step, |target-start|) as a single-sided if, separate locals for the clamp and the sign flip; exact match verified; names and types await human review. */
 struct Tgt { char pad[0x60]; float v; };
 struct Obj {
   char pad0[0x28];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001833f4 end=0x0018379c symbol=FUN_001833f4 lang=c++ */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from wip/label_set_text_001833f4.cpp (lane small); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from an earlier draft (lane small); exact match verified; names and types await human review. */
 
 #define TEXT_SIZE 2048
 

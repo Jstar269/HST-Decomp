@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011dad8 end=0x0011dd10 symbol=FUN_0011dad8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* MSL-style circular deque (cdeque) of 4-byte elements: reserve(n). When n exceeds capacity (cap - 1),
    check max_size(), build a temporary with an (n + 1)-slot buffer, copy-construct the elements from

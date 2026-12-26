@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001588c0 end=0x00158920 symbol=FUN_001588c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Index of the cursor (+0x14) in the node list behind the pointer at +4 (same object as cursor_value_00158838 and
    list_seek_00158920), 0 when the cursor is at the end: an MSL-style std::distance over a one-pointer list iterator.
    The by-value iterator copies (lwc1/swc1 through stack slots) and the 32-byte frame come from distance() passing its

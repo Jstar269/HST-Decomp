@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001036f8 end=0x001037c8 symbol=FUN_001036f8 lang=c++ data=0x002d8c48 */
-/* Hand-written reconstruction: clone of the source of for_each_bind2nd_00103628.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of for_each_bind2nd_00103628.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::method), flag)) over a vector<Elem *> member at +4
    {data, size, cap}; method is virtual slot 1 taking a bool. The binder (12-byte MWCC pointer-to-member in
    .data + the bool) is copied by value into for_each and called through __ptmf_scall (0x100c) with the bool

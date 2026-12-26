@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002444b0 end=0x002457a0 symbol=FUN_002444b0 lang=c++ rodata=0x002ca4b8 data=0x002f8488 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sounds of the court gimmicks (named by the sounds they start): one sound when the gimmick starts, then a second one that
    is started again whenever it has ended and that follows the gimmick. */
 #include "hst/court_effect.h"

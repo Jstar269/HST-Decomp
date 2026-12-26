@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000becfc end=0x000bee48 symbol=FUN_000becfc lang=c++ data=0x0037bbe0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037bbe0-0x0037bbf0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037bbe0-0x0037bbf0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* 16 seven-byte slots (6-byte key at +0x58, used flag at +0x5e): add the key unless present, into slot `slot` or the first free one. Matching idioms: the 6-byte copy is the memberwise Mac6 assignment (user ctor => lb/lb/sb/sb loop); loop 2 has its own block-scope counter; the explicit-slot path is offset-first (`off = slot*7; off += (int)t`) with the flag address kept in a pointer. */
 struct Mac6 {
   char c[6];

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b7540 end=0x001b7798 symbol=FUN_001b7540 lang=c++ */
 /* Clone of src/eboot/panel_update_001a9f74.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
 struct Widget {
     char pad[0x24];
     int cur;

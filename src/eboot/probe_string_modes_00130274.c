@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00130274 end=0x00130304 symbol=FUN_00130274 lang=c99 data=0x002db0e4 */
 /* Clone of src/sharing_main/probe_string_modes_0013b82c.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x002db0e4-0x002db0ff) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: tested each string match as the nonzero path with one shared result; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: tested each string match as the nonzero path with one shared result; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char * FUN_00014d64();

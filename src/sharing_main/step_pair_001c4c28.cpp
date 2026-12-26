@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c4c28 end=0x001c4dc0 symbol=FUN_001c4c28 lang=c++ */
 /* Clone of src/eboot/step_pair_001b6f68.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_001c4c28.c: float arguments 0.0f/0.03f, typed globals); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss: float arguments 0.0f/0.03f, typed globals); exact match verified; names and types await human review. */
 struct A { char pad[0xa4]; int fa4; char pada8[8]; unsigned char fb0; };
 struct B { char pad[0x40]; int f40; };
 extern "C" {

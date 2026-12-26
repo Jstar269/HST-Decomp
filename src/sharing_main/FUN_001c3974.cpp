@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c3974 end=0x001c3cb0 symbol=FUN_001c3974 lang=c++ data=0x00391570 */
-/* Hand-written reconstruction (port of src/eboot/FUN_001b5cb4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00391570-0x0039157b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_001b5cb4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00391570-0x0039157b) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/scene.h"
 #include "hst/ball.h"
 #include "hst/court_view.h"

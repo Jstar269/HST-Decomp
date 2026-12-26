@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ef824 end=0x001efcd8 symbol=FUN_001ef824 lang=c++ rodata=0x002c8f74 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_flow.h"
 
 extern "C" {

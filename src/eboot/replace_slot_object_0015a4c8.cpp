@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015a4c8 end=0x0015a62c symbol=FUN_0015a4c8 lang=c++ */
-/* Hand-written reconstruction (port of src/sharing_main/replace_slot_object_00166aa0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/replace_slot_object_00166aa0.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Matching idiom: `int off = slot * 4; (Snd **)(off + (int)self + 0x34)` (offset-first addu; `&self->snd[slot]` gives `addu v0,s1,v0`, one word off). The flag is an `int` (a uchar local adds `andi 0xff`); `*pp` is re-read after the new/ctor (lw a0,0(s2)); the virtual deleting dtor is slot 0 of Snd (`delete *pp`). */
 struct Snd { virtual ~Snd(); };
 struct Chan { char b[0x100]; };

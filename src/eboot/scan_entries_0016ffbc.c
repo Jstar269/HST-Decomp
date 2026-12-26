@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016ffbc end=0x00170068 symbol=FUN_0016ffbc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: hold the call context and table base in locals before indexed access. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: hold the call context and table base in locals before indexed access. */
 #include "hst/types.h"
 #include "hst/table_page.h"
 

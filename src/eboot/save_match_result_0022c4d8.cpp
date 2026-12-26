@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c4d8 end=0x0022c834 symbol=FUN_0022c4d8 lang=c++ */
 /* Clone of src/sharing_main/save_match_result_0023bf58.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/input_counters_update_0022c4d8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/input_counters_update_0022c4d8.cpp); exact match verified; names and types await human review. */
 /* Record the result of a lobby match in the save data: best rank and score, winning or losing streak, how often each
    character was met, and the connection flags. */
 struct Profile {

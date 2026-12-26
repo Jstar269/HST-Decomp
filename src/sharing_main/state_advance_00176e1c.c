@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00176e1c end=0x00176fbc symbol=FUN_00176e1c lang=c99 */
 /* Clone of src/eboot/state_advance_0016ac58.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (struct with 2-float/2-short/2-uchar sub-structs assigned whole, scalar fields copied one by one, then position += velocity * dt); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; struct with 2-float/2-short/2-uchar sub-structs assigned whole, scalar fields copied one by one, then position += velocity * dt); exact match verified; names and types await human review. */
 typedef struct P2 { float x, y; } P2;
 typedef struct H2 { short a, b; } H2;
 typedef struct B2 { unsigned char a, b; } B2;

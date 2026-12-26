@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aaab0 end=0x001ab530 symbol=FUN_001aaab0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Fills one entry row of a menu panel (sprites in items[ib..ib+9], text labels in labels[lb..lb+4]). */
 #include "hst/entry_panel.h"
 

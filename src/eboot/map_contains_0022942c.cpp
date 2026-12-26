@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022942c end=0x00229470 symbol=FUN_0022942c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ mode, char* pointer types, extern "C" linkage; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ mode, char* pointer types, extern "C" linkage; readability pass; exact match verified; names and types await human review. */
 #include "hst/tree_map.h"
 
 extern "C" void FUN_00229868(void*, const void*, const void*);

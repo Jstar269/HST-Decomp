@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00179fb0 end=0x0017a11c symbol=FUN_00179fb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: assign(first, last) from a pointer range (trivially-copyable overload; the
    caller 0x179ad8 passes a one-char flag struct in a3). Reallocate through 0x17aba0 with the usual growth
    policy when the count exceeds the capacity, then copy the block with 0x111c0. Frame: the by-value flag

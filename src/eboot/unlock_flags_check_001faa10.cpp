@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001faa10 end=0x001fabb4 symbol=FUN_001faa10 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define PLAYER_COUNT 40
 #define COURSE_COUNT 15

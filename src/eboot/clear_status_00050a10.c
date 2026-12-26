@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050a10 end=0x00050a80 symbol=FUN_00050a10 lang=c99 */
 /* Clone of src/sharing_main/clear_status_00051324.c (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by hand: typed struct member offsets and assert argument propagation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by an AI agent: typed struct member offsets and assert argument propagation; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002d0d40;

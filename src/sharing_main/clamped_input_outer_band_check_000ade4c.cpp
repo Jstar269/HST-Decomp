@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ade4c end=0x000ae098 symbol=FUN_000ade4c lang=c++ */
 /* Clone of src/eboot/clamped_input_outer_band_check_000ab458.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6); MATCH-PENDING matching idiom: the vector type is `#pragma pack(1)` with its y/z/w tail in a sub-struct, which reproduces the lwc1/swc1 for x plus the byte copy of the tail; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6); MATCH-PENDING matching idiom: the vector type is `#pragma pack(1)` with its y/z/w tail in a sub-struct, which reproduces the lwc1/swc1 for x plus the byte copy of the tail; exact match verified; names and types await human review. */
 /* Reads a vector (FUN_0002245c), clamps x to the side-dependent bound DAT_0037acac / DAT_0037acb0, and asks
    FUN_000ada38 about it; if that passes, returns 1 when y lies above -(0.01 * ctx->unk3c) and below zero but
    outside the inner band above -(0.01 * ctx->unk24). */

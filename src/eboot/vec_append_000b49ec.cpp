@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b49ec end=0x000b4c1c symbol=FUN_000b49ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Container append of n copies of *value through a local split buffer: grow, reserve, fill, move the old
    elements in front, clear the old storage, swap buffers; the buffer's destructor (0xb6320) frees the old

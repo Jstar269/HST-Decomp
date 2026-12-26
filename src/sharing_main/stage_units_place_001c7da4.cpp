@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c7da4 end=0x001c838c symbol=FUN_001c7da4 lang=c++ rodata=0x002d673c */
-/* Hand-written reconstruction: port of stage_units_place_001ba05c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of stage_units_place_001ba05c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Places the characters of the player screen: position and angle of each unit from the camera table, by the number of
    players on each side (two players, three or four). */
 struct Vec4 {

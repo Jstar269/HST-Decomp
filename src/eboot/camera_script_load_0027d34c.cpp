@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027d34c end=0x0027d940 symbol=FUN_0027d34c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct CameraEntry {
     float f0;

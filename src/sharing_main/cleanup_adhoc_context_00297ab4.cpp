@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00297ab4 end=0x00297b90 symbol=FUN_00297ab4 lang=c++ */
-/* Hand-written reconstruction: port of cleanup_adhoc_context_002863e4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cleanup_adhoc_context_002863e4.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_002d0090[], DAT_002d005c[], DAT_002d0050[];
 extern "C" void FUN_002918a8(const char *, ...);
 

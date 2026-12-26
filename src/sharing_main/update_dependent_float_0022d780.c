@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d780 end=0x0022d7d0 symbol=FUN_0022d780 lang=c99 */
 /* Clone of src/eboot/update_dependent_float_0021e20c.c (hstclone.py tag u5cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Child {
   char pad[0x78];
   float value;

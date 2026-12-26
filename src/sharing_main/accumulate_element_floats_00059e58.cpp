@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00059e58 end=0x00059f10 symbol=FUN_00059e58 lang=c++ */
 /* Clone of src/eboot/accumulate_element_floats_00059174.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the elements from the index at +0x158 up to the limit at +0x15c (both inclusive), calls
    FUN_000593fc with the element's float at +0x108, the object, the index and the flag byte at +0xec,
    and accumulates the float at +0x10c into +0x108 whenever it is not zero; the flag byte at +0xec
@@ -9,7 +9,7 @@
    the index is a signed int (slt, not sltu) and the flag byte is declared before the index so that the
    index keeps the higher saved register.
    Names provisional. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 typedef struct Obj Obj;
 
 typedef struct Elem {

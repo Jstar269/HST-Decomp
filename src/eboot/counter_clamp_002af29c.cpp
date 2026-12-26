@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002af29c end=0x002af314 symbol=FUN_002af29c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Owner of a counter (+0x4b74) followed by its record list (+0x4b78). */
 struct RecordOwner {
   char pad0000[0x4b74];

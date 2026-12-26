@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b43c8 end=0x001b4534 symbol=FUN_001b43c8 lang=c++ */
 /* Clone of src/eboot/vec_assign_range_00179fb0.cpp (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: assign(first, last) from a pointer range (trivially-copyable overload; the
    caller 0x179ad8 passes a one-char flag struct in a3). Reallocate through 0x17aba0 with the usual growth
    policy when the count exceeds the capacity, then copy the block with 0x111c0. Frame: the by-value flag

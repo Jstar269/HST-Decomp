@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000507f0 end=0x00050848 symbol=FUN_000507f0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void *FUN_00050aec(void *a, void *b);
 extern int FUN_00033628(void *obj, void *arg);
 

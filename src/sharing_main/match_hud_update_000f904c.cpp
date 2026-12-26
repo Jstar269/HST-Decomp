@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f904c end=0x000f9728 symbol=FUN_000f904c lang=c++ */
 /* Clone of src/eboot/match_hud_update_000f3984.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 extern "C" Vec4 *FUN_000224c0(Vec4 *out, const Vec4 *v, float s);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004ff6c end=0x0004ffc4 symbol=FUN_0004ff6c lang=c99 */
 /* Clone of src/sharing_main/lookup_then_call_000507f0.c (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void *FUN_00050210(void *a, void *b);
 extern int FUN_00033614(void *obj, void *arg);
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d130 end=0x0029d248 symbol=FUN_0029d130 lang=c++ */
 /* Clone of src/eboot/for_each_matching_elem_0028b93c.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem {
     int id;
     int f4;

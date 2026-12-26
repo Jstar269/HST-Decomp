@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b136c end=0x002b16c0 symbol=FUN_002b136c lang=c++ */
 /* Clone of src/eboot/panel_state_set_002a1f60.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: switch on a local copy of the new state with cases 0,1,2 in source order [tests come out 2,1,0], the case-0 virtual call is m1(1) because a1 already holds 1 from the previous compare, the lerp re-reads the rectangle field through a char* view so it is not CSE'd, the two Vec4 args are declared b then a); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: switch on a local copy of the new state with cases 0,1,2 in source order [tests come out 2,1,0], the case-0 virtual call is m1(1) because a1 already holds 1 from the previous compare, the lerp re-reads the rectangle field through a char* view so it is not CSE'd, the two Vec4 args are declared b then a); names and types await human review. */
 struct Rect {
   short s0, s2;
   short x4, y6, x8, y10;

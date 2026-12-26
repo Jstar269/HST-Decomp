@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00268454 end=0x00268ca0 symbol=FUN_00268454 lang=c++ data=0x002fdf00 */
-/* Hand-written reconstruction from the disassembly (strings and random numbers as in gimmick_ctor_0023ed34.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (strings and random numbers as in gimmick_ctor_0023ed34.cpp); exact match verified; names and types await human review. */
 
 #include "hst/gallery.h"
 

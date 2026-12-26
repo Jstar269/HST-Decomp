@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00000c7c end=0x00000e9c symbol=FUN_00000c7c lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the second walk uses its own copy of the thrown type's pointer */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the second walk uses its own copy of the thrown type's pointer */
 /* Tells whether a thrown type may be caught as the given type, both as mangled names: void pointers, the list of
    base classes (with the distance to the base, stored in *offset) and pointers whose target gains const or
    volatile. */

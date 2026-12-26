@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126e8c end=0x0012705c symbol=FUN_00126e8c lang=c++ */
 /* Clone of src/eboot/cdeque_init_range_0011bcb8.cpp (hstclone.py tag c24): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: range initialisation from a pair of cdeque
    iterators (forward-iterator overload). The forward_iterator_tag by-value parameter gives the 16-byte
    frame slot; iterator distance accounts for wrap-around. Names provisional. */

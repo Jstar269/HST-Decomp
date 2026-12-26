@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053a38 end=0x00053b04 symbol=FUN_00053a38 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Releases what a model (the object of model.cpp: loader and destructor call this) holds: the object at +0x10 through its
    deleting destructor FUN_0004ae08(p, 1), the buffer at +0x0c (FUN_000104e0), the i3d handle at +0x08 (FUN_0004fb88 with the
    texture-name vector at +0x24, FUN_00053e08 = release_items_00053e08.cpp, lock/unlock pair around FUN_0004ecbc), the array

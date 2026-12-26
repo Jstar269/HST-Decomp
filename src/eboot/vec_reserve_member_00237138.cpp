@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00237138 end=0x002371e0 symbol=FUN_00237138 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_member_001a6594.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_member_001a6594.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n) for a 72-byte element type: allocate a temporary vector of capacity n (0x2381f0, empty tag
    by value), copy-construct the old elements into it (0x2371e0, forward range append), swap capacity/data/size
    with the temporary and let its destructor free the old block (size cleared through the inline shrink).

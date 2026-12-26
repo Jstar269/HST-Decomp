@@ -37,6 +37,8 @@ code bytes and function counts add up to the module figures (`unit_problems` che
 WHAT THE NUMBERS MEAN (honest by construction).
   total_code / matched_code      the reviewed functions' code bytes of the module / the bytes of the functions with an
                                  exact source (tools/hstprogress.py `measure`, the README's figure)
+                                 the few functions that are assembly in the original, and so here, count as matched (the
+                                 format has no field for them; docs/PROGRESS.md gives their number and bytes)
   fuzzy_match_percent            equal to matched_code_percent: partial matches ("near misses") are not counted, so
                                  this is a lower bound of objdiff's own fuzzy figure
   total_data / matched_data      total_data is the module's data as objdiff counts it (tools/hstprogress.py

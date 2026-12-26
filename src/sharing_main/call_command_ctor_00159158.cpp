@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159158 end=0x001592a4 symbol=__ct__10C_00159158FP11ModuleTableUii lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the 40-byte script "Call" command that the factory 0x159024 (script_command.cpp, "SCRIPT: Call %d")
    creates: base vtable 0x3b1698 (C_001583b4), own vtable 0x3b1614, then the module context member at +4, built
    empty by its out-of-line ctor 0x15827c and assigned the context returned by value from 0x157be4 (which asserts

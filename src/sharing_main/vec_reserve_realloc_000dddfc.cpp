@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dddfc end=0x000ddf00 symbol=FUN_000dddfc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector reallocation for a 6-byte element type (three shorts), same recipe as vec_reserve_realloc_0005e90c.cpp: local buffer object with zeroing ctor and inline dtor (shrink + null-checked delete), copy-construct the old elements with a user memberwise copy ctor (lh/sh pairs), swap data/size/capacity; increment list `++first, ++buf.size, ++dst`. Names provisional. */
 struct Alloc {};
 inline void *operator new(unsigned, void *p) { return p; }

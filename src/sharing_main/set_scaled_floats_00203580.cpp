@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00203580 end=0x00203860 symbol=FUN_00203580 lang=c++ data=0x003968f4 */
 /* Clone of src/eboot/set_scaled_floats_001f4f80.cpp (hstclone.py tag c060607): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x003968f4-0x003968fa) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed Obj/Ent/Ctx structs, const-ref Clamp (double bound loads) with the b521 != 0 arm first, the negated clamp in the other arm, the (int)(x + 0.5f) / -(int)(0.5f - x) rounding as a conditional expression; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed Obj/Ent/Ctx structs, const-ref Clamp (double bound loads) with the b521 != 0 arm first, the negated clamp in the other arm, the (int)(x + 0.5f) / -(int)(0.5f - x) rounding as a conditional expression; exact match verified; names and types await human review. */
 extern "C" {
 extern float DAT_003968dc;
 extern float DAT_003968e0;

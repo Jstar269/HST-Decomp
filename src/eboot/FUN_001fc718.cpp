@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fc718 end=0x001fc8bc symbol=FUN_001fc718 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/part_holder.h"
 
 /* Virtual interface of the parts (slot 1 is called after each mode change). */

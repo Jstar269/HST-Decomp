@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001dbec end=0x0001dc34 symbol=FUN_0001dbec lang=c99 */
 /* Clone of src/eboot/FUN_0001dfa0.c (hstclone.py tag c24op1b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (Sharing twin 0x0001dbec) corrected by hand: the object is a plain `char *` and only the comparison
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (Sharing twin 0x0001dbec) corrected by an AI agent: the object is a plain `char *` and only the comparison
    casts it to `unsigned char`, so the byte store keeps the raw parameter register (`sb a1,0(a0)`) instead of the masked
    copy of the compare; exact match verified; names and types await human review. */
 extern void FUN_0001d9a4();

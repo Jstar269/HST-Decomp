@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00152704 end=0x001527c8 symbol=FUN_00152704 lang=c++ */
 /* Clone of src/eboot/copy_construct_str_00146e1c.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed 40-byte object, first 12 bytes as a struct with an unsigned[3] array (assigned whole = batched lwc1/swc1), sixth argument of the long call is a derived empty tag temporary (fwd_tag()), byte field unsigned char, last two floats; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed 40-byte object, first 12 bytes as a struct with an unsigned[3] array (assigned whole = batched lwc1/swc1), sixth argument of the long call is a derived empty tag temporary (fwd_tag()), byte field unsigned char, last two floats; exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct Rep { unsigned v[3]; };

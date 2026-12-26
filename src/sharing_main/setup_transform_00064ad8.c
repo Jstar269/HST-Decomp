@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00064ad8 end=0x00064bcc symbol=FUN_00064ad8 lang=c99 */
 /* Clone of src/eboot/setup_transform_00063c14.c (hstclone.py tag c24op1b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
   Same shape as setup_transform_00063b20.c: the object pointer is a type-converted local (deferring its
   callee-saved copy past the parameter copies) and the parameters are declared int,int,float, which is

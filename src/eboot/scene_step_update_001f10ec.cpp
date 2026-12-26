@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f10ec end=0x001f14a4 symbol=FUN_001f10ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (Active/Leave idioms from src/eboot/active_call_001e70e8.cpp and scene_intro_update_001f25a4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Active/Leave idioms from src/eboot/active_call_001e70e8.cpp and scene_intro_update_001f25a4.cpp); exact match verified; names and types await human review. */
 struct Bits {
     signed char lo : 2;
     signed char mode : 2;

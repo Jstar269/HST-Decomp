@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159fc4 end=0x0015a3f0 symbol=FUN_00159fc4 lang=c++ helpers=FUN_00157280@0x00157280-0x001572ac */
-/* Hand-written reconstruction: port of expr_eval_0014e11c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of expr_eval_0014e11c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* The conditional command of the talk scripts: works out its expression, operator by operator in the order of their
    priority, and pushes on the block stack whether the following block runs, is left out, or lies in a block that is
    left out itself. */

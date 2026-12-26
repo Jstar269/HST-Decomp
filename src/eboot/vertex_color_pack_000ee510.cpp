@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee510 end=0x000ee6d4 symbol=FUN_000ee510 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: DAT_002d6cbc is declared volatile, because retail loads each scale again after a store that cannot change it; FUN_000ee44c, which writes the table, is also exact with it. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: DAT_002d6cbc is declared volatile, because retail loads each scale again after a store that cannot change it; FUN_000ee44c, which writes the table, is also exact with it. */
 enum { ROWS = 3, LAST_ROW = 2 };
 
 struct Rect {

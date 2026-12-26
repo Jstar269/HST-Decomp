@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c34f4 end=0x002c36c4 symbol=FUN_002c34f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_00236e38.cpp, element layout of src/eboot/swap_item_002b3738.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_00236e38.cpp, element layout of src/eboot/swap_item_002b3738.cpp); exact match verified; names and types await human review. */
 /* Container reserve(n) for the 100-byte element type: allocate a temporary vector of capacity n (FUN_002c466c, empty tag
    by value), copy-construct the old elements at its end, swap capacity/data/size with the temporary and let its
    destructor free the old block (the element destructor is trivial, so only `size -= n` remains: retail's

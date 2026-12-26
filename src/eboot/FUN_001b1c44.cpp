@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b1c44 end=0x001b1d10 symbol=FUN_001b1c44 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_lookup.h"
 
 extern "C" SlotDef DAT_002e5fe8[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023be14 end=0x0023bf04 symbol=FUN_0023be14 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Rec { char pad0[16]; unsigned short id; char pad1[29]; signed char lvl; char pad2[6]; short x; short y; } Rec;
 extern Rec *FUN_0019f928(int a);
 extern int FUN_0019f9ac(void);

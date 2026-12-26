@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bf62c end=0x001bf884 symbol=FUN_001bf62c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag km4 near miss, wip/best_001bf62c.c) corrected by hand: last byte-threshold test written `diff > 1u` instead of `>= 2u` (gives the sltiu at / bnez at pair); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag km4 near miss, wip/best_001bf62c.c) corrected by an AI agent: last byte-threshold test written `diff > 1u` instead of `>= 2u` (gives the sltiu at / bnez at pair); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/item_table.h"
 

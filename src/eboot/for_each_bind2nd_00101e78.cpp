@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00101e78 end=0x00101f48 symbol=FUN_00101e78 lang=c++ data=0x002d8b1c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 class Elem_00101e78 {
 public:

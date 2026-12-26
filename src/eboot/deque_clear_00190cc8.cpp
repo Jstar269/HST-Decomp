@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00190cc8 end=0x00190e5c symbol=FUN_00190cc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (sibling of deque_clear_0011c8f0.cpp, deque_clear_0011cca0.cpp, and deque_pop_front_0019095c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of deque_clear_0011c8f0.cpp, deque_clear_0011cca0.cpp, and deque_pop_front_0019095c.cpp); exact match verified; names and types await human review. */
 /* Deque geometry: 128 four-byte elements per 512-byte block; an emptied deque restarts at element 64. */
 enum { BLOCK_ELEMS = 128, BLOCK_BYTES = 512, EMPTY_START = 64 };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126808 end=0x001269c4 symbol=FUN_00126808 lang=c99 */
-/* Hand-written reconstruction: port of tick_obj_ctor_0011b634.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tick_obj_ctor_0011b634.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/tick_obj.h"
 
 struct TickObjBase {

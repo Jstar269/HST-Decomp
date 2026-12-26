@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00243484 end=0x002435e0 symbol=FUN_00243484 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Resets the matrix of the first node of the DAT_003ea8ec manager from the 64-byte global DAT_002cc260 (zero in the
    image), puts (float)w/(float)h into its translation x/y, writes that x/y pair back through an inline setter, and
    sets the two floats at +0x74/+0x78 to 1.0f. The node's transform is a second base class at +48: the explicit

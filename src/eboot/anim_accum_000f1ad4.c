@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f1ad4 end=0x000f1b38 symbol=FUN_000f1ad4 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Exact match verified 2026-10-21 (rt2). Two source details are load-bearing: compute `cur` BEFORE loading
    `prev` (p[2]) so the truncation takes a0 and prev takes v1, and update the neighbour as `p[4] += diff;`
    (compound assignment) so the difference is sign-extended before p[4] is reloaded. */

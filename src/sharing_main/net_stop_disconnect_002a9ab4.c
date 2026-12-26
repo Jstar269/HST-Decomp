@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a9ab4 end=0x002a9b40 symbol=FUN_002a9ab4 lang=c99 helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_002a9808 defined in front and placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_002a9808 defined in front and placed by helpers=); exact match verified; names and types await human review. */
 extern unsigned int DAT_003f4660; /* flag word; the wait loop polls bit 2 after the disconnect request */
 extern unsigned int DAT_003f4664;
 extern char DAT_003a8dc8[]; /* "NetStopDisconnect() called.\n" */

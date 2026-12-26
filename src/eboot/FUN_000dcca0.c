@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dcca0 end=0x000dcd64 symbol=FUN_000dcca0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the merged else-branch split back into two independent member tests; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the merged else-branch split back into two independent member tests; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/rule_obj.h"
 

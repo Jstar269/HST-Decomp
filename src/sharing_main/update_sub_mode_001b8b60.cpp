@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b8b60 end=0x001b8e10 symbol=FUN_001b8b60 lang=c++ */
 /* Clone of src/eboot/update_sub_mode_001ab530.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct SubObj {
     virtual void func0();

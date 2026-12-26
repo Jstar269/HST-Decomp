@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002931f0 end=0x002932b8 symbol=FUN_002931f0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: parameters retyped (float first, object, mode), typed struct fields, the else-if ladder on mode is a switch with cases 0 and 1 sharing one body (cases 2-4 another), the global pointer read once into a local; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: parameters retyped (float first, object, mode), typed struct fields, the else-if ladder on mode is a switch with cases 0 and 1 sharing one body (cases 2-4 another), the global pointer read once into a local; exact match verified; names and types await human review. */
 typedef struct Glob { char pad[0xc]; int f0c; char pad2[0x42]; unsigned char f52; } Glob;
 extern Glob *DAT_00331b88;
 

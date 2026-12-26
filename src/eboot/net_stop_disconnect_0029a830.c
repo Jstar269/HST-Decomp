@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029a830 end=0x0029a8bc symbol=FUN_0029a830 lang=c99 helpers=FUN_0029a584@0x0029a584-0x0029a5b0 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_0029a584 defined in front and placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_0029a584 defined in front and placed by helpers=); exact match verified; names and types await human review. */
 extern unsigned int DAT_0034b320; /* flag word; the wait loop polls bit 2 after the disconnect request */
 extern unsigned int DAT_0034b324;
 extern char DAT_002ffef4[]; /* "NetStopDisconnect() called.\n" */

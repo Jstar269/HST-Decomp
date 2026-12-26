@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025967c end=0x00259a1c symbol=FUN_0025967c lang=c++ */
 /* Clone of src/sharing_main/versus_wait_step_00269b2c.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Waiting step of the versus screen: takes over the profile of every player whose data changed, queues the reload of
    the model, and tells the match when all of them are ready. */
 struct Slots {

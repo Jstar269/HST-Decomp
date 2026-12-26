@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b21e8 end=0x001b2d9c symbol=FUN_001b21e8 lang=c++ rodata=0x002d3374 */
-/* Hand-written reconstruction: port of char_select_update_001a4c1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of char_select_update_001a4c1c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the character-select screen: run the base state machine, follow the other console's choice
    (its character record is copied into the slot and its model requested), publish the host's choices to the match
    settings, then handle the pad and count the frames spent in the interactive states. */

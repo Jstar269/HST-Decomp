@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d43b4 end=0x001d57a8 symbol=FUN_001d43b4 lang=c++ rodata=0x002c67b4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the main menu: the buttons that turn the wheel, open or leave a page, then the action of the state it is
    in (turning, waiting for a page to close, starting the chosen sequence). */
 #include "hst/main_menu.h"

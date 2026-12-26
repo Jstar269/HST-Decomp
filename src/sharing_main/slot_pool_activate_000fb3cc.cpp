@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fb3cc end=0x000fb4c0 symbol=FUN_000fb3cc lang=c++ */
 /* Clone of src/eboot/slot_pool_activate_000f5cd8.cpp (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" {
 struct Vec4 {
     float x, y, z, w;

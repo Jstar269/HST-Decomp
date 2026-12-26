@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a6b68 end=0x002a6dd8 symbol=__ct__10C_002a6b68Fv lang=c++ data=0x00301c68 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00301c68-0x00301c8f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00301c68-0x00301c8f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #define PAGE_COUNT 3     /* page objects found by name */
 #define ITEM_COUNT 140   /* items looked up in the page tables */
 #define LIST_A_COUNT 38  /* entries taken from the first index table */

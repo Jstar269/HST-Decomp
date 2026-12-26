@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289d60 end=0x00289e84 symbol=FUN_00289d60 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills the counter at +4 up to 1000 (FUN_0028c8d8), clamps it to 1000 when it is larger, and then
    collects two lists into the array at +0: FUN_00289f84 is called with the index 1..899 (ascending,
    with the third argument taken from the fourth parameter) and then with the index 999..901

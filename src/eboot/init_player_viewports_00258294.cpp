@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00258294 end=0x002584d0 symbol=FUN_00258294 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Profile {
     unsigned char a, b, c, d;
     signed char name[33];

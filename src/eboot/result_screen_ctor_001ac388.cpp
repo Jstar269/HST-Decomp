@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ac388 end=0x001ac970 symbol=__ct__12ResultScreenFv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a result screen: every item slot of the four member arrays starts out empty, then the 84-byte
    helper object is created. */
 struct Handle {

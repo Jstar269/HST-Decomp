@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00001040 end=0x000010dc symbol=FUN_00001040 lang=c99 */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 /* Decodes a variable length little-endian value: the first byte carries the length flags in its low
    bits and the top bits of the value; one to four bytes are consumed depending on the flags.
    The 4-byte case keeps the flag bit that was just tested ((b & 4) << 24), which is why the shift

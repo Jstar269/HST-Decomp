@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00127004 end=0x0012704c symbol=FUN_00127004 lang=c++ data=0x002da80c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002da80c-0x002da818) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002da80c-0x002da818) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Sub8c {
     char pad[8];
     int f8;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6ba0 end=0x001a7658 symbol=FUN_001a6ba0 lang=c++ rodata=0x002d3080 */
-/* Hand-written reconstruction: port of title_change_state_0019a218.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of title_change_state_0019a218.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::ChangeState (name from its error text): enters a state of the title screen: the start of the panel,
    the save requests, the messages about the user's name, the install and save screens, the movie and the fades. */
 #define HST_TEXT_BANK_SHARING

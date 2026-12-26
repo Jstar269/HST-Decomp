@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aeb0c end=0x000afdf8 symbol=FUN_000aeb0c lang=c++ data=0x0037accc */
-/* Hand-written reconstruction: port of shot_target_000ac0f8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shot_target_000ac0f8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* How far a shot misses the place it is aimed at: the sideways aim of the player, then a random error to the side and
    along the way of the ball ("bure") that depends on the kind of shot, the height of the ball, the run-up and the
    ground. The names limitShot, limitSnatch, bureMinus and burePlus are those of the Sharing module's assertions. */

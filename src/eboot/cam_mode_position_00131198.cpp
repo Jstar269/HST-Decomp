@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00131198 end=0x001317bc symbol=FUN_00131198 rodata=0x002c1584 bss=0x00340288 lang=c++ */
 /* Clone of src/sharing_main/cam_mode_position_0013c750.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Position for a camera mode (switch over kind, jump table at rodata=0x2c1584; mode 15 reads the "gimmick_cam01"
    node matrix); modes 1/2 keep the last position in a function-local static (bss=0x340288: guard byte, then the
    Vec4). The by-value GetPos() getters give retail's batched copies, member/pointer copies are memberwise pairs. */

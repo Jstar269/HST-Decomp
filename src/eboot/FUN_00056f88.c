@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00056f88 end=0x00056fd8 symbol=FUN_00056f88 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: default MWCC profile, natural sequential member null-check and delete; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: default MWCC profile, natural sequential member null-check and delete; exact match verified; names and types await human review. */
 typedef struct Obj Obj;
 struct Obj {
   char pad[352];

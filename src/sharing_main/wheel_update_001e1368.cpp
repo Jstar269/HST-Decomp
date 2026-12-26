@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e1368 end=0x001e1e5c symbol=FUN_001e1368 lang=c++ */
-/* Hand-written reconstruction: port of wheel_update_001d3564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of wheel_update_001d3564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/wheel_update_001d3564.cpp. */
 #include "hst/wheel_slots.h"
 
 extern "C" {

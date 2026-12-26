@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005c8e0 end=0x0005cfa0 symbol=FUN_0005c8e0 rodata=0x002cc380 bss=0x003da708 lang=c++ */
 /* Clone of src/eboot/camera_apply_projection_0005bc58.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
 /* Camera apply: saves last frame's matrices, builds the GE viewport and scissor (clamped to the 480x272 screen limits
    at 0x376d2c), the off-centre frustum (horizontal extent near * tan(fov/2), vertical extent scaled by height/width),
    the camera matrix (0x4d374) and the view basis, applies an optional mirror (a local static: the identity matrix

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f7e30 end=0x000f8168 symbol=FUN_000f7e30 lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/deleting_dtor_four_holders_001ae7e8.cpp); matching idioms: every virtual-destructor member is released with if (m != 0) { delete m; m = 0; } (delete's own null test doubles the check), the two non-virtual members through a static inline Destroy() that calls the destructor with flag 0 and then operator delete after its own null test, and the two holders with an inline destructor deleting their virtual pointee; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/deleting_dtor_four_holders_001ae7e8.cpp); matching idioms: every virtual-destructor member is released with if (m != 0) { delete m; m = 0; } (delete's own null test doubles the check), the two non-virtual members through a static inline Destroy() that calls the destructor with flag 0 and then operator delete after its own null test, and the two holders with an inline destructor deleting their virtual pointee; exact match verified; names and types await human review. */
 extern "C" {
 void FUN_001ec35c(void *, int);
 void FUN_001ea854(void *, int);

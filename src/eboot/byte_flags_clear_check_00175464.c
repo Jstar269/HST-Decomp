@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00175464 end=0x0017551c symbol=FUN_00175464 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the three byte tests written as one || chain (if (b8 != 0 || b11 != 0 || b12 != 0) clear = false; else clear = true;) instead of Ghidra's nested if/else; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the three byte tests written as one || chain (if (b8 != 0 || b11 != 0 || b12 != 0) clear = false; else clear = true;) instead of Ghidra's nested if/else; exact match verified; readability pass; names and types await human review. */
 #include "hst/types.h"
 typedef int (*Fn)();
 

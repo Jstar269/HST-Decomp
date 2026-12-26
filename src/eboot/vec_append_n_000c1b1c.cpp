@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c1b1c end=0x000c1db0 symbol=FUN_000c1b1c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 80-byte elements: append n copies of x through the split-buffer idiom of
    src/eboot/vec_append_n_002374f4.cpp, with both helpers inlined. Retail's frame only comes out when each inlined
    helper takes a by-value empty `True` (which reserves a never-written 8-byte slot) AND opens with a bare

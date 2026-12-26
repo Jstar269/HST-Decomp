@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00001960 end=0x00002110 symbol=FUN_00001960 lang=c++ rodata=0x002c8f0c */
 /* Clone of src/eboot/exception_unwind_00001960.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
 /* Exception runtime: runs the actions of each frame (destructors, deletes) while the stack is unwound, until it reaches the action `stop`, the
    catch block or exception specification that handles the throw. */
 #include "hst/eh_runtime.h"

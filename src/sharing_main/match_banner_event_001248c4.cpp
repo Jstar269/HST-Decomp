@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001248c4 end=0x00125090 symbol=FUN_001248c4 lang=c++ rodata=0x002d163c */
-/* Hand-written reconstruction: port of match_banner_event_001196f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of match_banner_event_001196f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Match banners: reaction of the banner screen to one match event (create, start of a rally, point, game, end). */
 #include "hst/banner_screen.h"
 

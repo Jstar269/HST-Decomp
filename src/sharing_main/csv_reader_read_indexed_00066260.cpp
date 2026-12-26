@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066260 end=0x00066384 symbol=FUN_00066260 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp: read the table (0x65ab8), then optionally index the first column (row keys -> row number) and the
    first row (column keys -> column number) into two C-string maps through insert_unique 0x676d4. GetNumColumn is
    the inline whose "row < GetNumRow()" assertion (line 204) is expanded in the column loop's test. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026e800 end=0x0026eb50 symbol=FUN_0026e800 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Sprite { char pad[0xe]; unsigned short flags; };
 struct SpriteSet { char pad[0x10]; Sprite **items; int count; Sprite *Get(int i) const; };
 struct Menu { char pad0[0x54]; SpriteSet *sprites; char pad1[0x68 - 0x58]; int mode; };

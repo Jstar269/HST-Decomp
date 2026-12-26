@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005a9ac end=0x0005ab70 symbol=FUN_0005a9ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Container append of n copies of x through a local split buffer, instance whose element is 144 bytes
    (modelled as int w[36]). Same retail code as src/sharing_main/vec_append_n_000678fc.cpp (12-byte
    element); this file was adapted from it: only sizeof(Elem), the derived max_size() constants and the

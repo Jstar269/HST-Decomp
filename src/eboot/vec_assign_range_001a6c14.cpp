@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a6c14 end=0x001a6dfc symbol=FUN_001a6c14 lang=c++ */
 /* Clone of src/sharing_main/vec_assign_range_001b41e0.cpp (hstclone.py tag s10170158a4r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 4-byte elements: assign(first, last) from a pointer range with the reallocation inlined (compare vec_assign_range_001b43c8.cpp, which calls the out-of-line reset 0x1b6240): growth policy cap + max((cap+1)*3/5, need) / cap + max((cap+1)/2, need) / 0x3fffffff, then shrink the old size, free the block, check max_size (length_error thrower 0x43b4), allocate, report an allocation failure on stderr and abort, copy with 0x111c0. Matching idiom: reserve() takes the empty allocator BY VALUE (`reserve(unsigned n, Alloc al)` called as `v->reserve(cap, Alloc())`); building `Alloc()` inside reserve() gives a 48-byte frame and different slot offsets for the std::max temporaries (retail 64 bytes, need at sp+52). Names provisional. */
 #pragma inline_depth(8)
 extern "C" {

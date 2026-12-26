@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fbaf4 end=0x000fbbf8 symbol=FUN_000fbaf4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 typedef struct {
   char pad[0x3c];

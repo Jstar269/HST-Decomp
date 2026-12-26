@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002748bc end=0x00274b9c symbol=FUN_002748bc lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/screen_open_reset_00263a40.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/screen_open_reset_00263a40.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Screen (re)open handler: hides the helper widget (virtual slots 10 and 11), shows the pane widgets through virtual slot 1 depending on the flag at +0x644, updates the highlight state of the panel at +0x640 from the environment object's flag (with the special-case byte store for modes 0x3f..0x42 + 0x43) and resets the camera helpers. The panel mode switch has no default (retail's miss path jumps to the shared store, not through a goto). Names provisional. */
 #include "hst/screen_obj.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00225b00 end=0x00225b6c symbol=FUN_00225b00 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a1/v0/FUN_00225b00.c (tag: a1) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a1) */
 #include "hst/mode_parts.h"
 
 extern int DAT_002f1210[];

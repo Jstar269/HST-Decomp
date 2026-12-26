@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00002870 end=0x000029e8 symbol=FUN_00002870 lang=c99 */
 /* Clone of src/eboot/frame_registers_read_00002870.c: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane oc4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane oc4); exact match verified; names and types await human review. */
 /* Reads the saved registers of a frame back into the throw context while the stack is unwound, and returns the
    return address. */
 #include "hst/eh_runtime.h"

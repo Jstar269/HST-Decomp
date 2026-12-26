@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4140 end=0x000d4288 symbol=FUN_000d4140 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  - `Slot *slots` is a POINTER member (offset 0x48), not an array.  Retail reloads it every pass
 //    (`lw v0,72(s0); sll v1,i,4; addu s1,v0,v1`) because the virtual call can modify it; as an array

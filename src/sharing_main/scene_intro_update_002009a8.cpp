@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002009a8 end=0x00200d38 symbol=FUN_002009a8 lang=c++ */
-/* Hand-written reconstruction: clone of the source of scene_intro_update_001f25a4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (generated candidate used only for the pseudocode shape); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of scene_intro_update_001f25a4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (generated candidate used only for the pseudocode shape); exact match verified; names and types await human review. */
 struct Bits {
     signed char lo : 2;
     signed char mode : 2;

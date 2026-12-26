@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002067c0 end=0x002068e8 symbol=FUN_002067c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (matching idioms: Min/Max inlines taking const int& and returning by value for the double global load; `n >= 3` on a local copy of the incremented counter); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: Min/Max inlines taking const int& and returning by value for the double global load; `n >= 3` on a local copy of the incremented counter); exact match verified; names and types await human review. */
 #include "hst/root_state.h"
 #include "hst/session_ctx.h"
 

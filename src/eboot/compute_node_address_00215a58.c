@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00215a58 end=0x00215ab8 symbol=FUN_00215a58 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (inputs/pseudocode/ram-0x00215a58.c, no hstgen tag) corrected by hand: the sign-extending byte field held in an int so no seb is emitted; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (a generated draft, no hstgen tag) corrected by an AI agent: the sign-extending byte field held in an int so no seb is emitted; readability pass; exact match verified; names and types await human review. */
 enum { NODE_SIZE = 0x230, ENTRY_SIZE = 0x20 };
 
 extern char *DAT_0034a6a8;

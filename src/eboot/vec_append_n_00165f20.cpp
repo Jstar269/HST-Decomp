@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00165f20 end=0x00166150 symbol=vec_append_n_00165f20 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Container append of n copies of a 2-byte element through a local split buffer with inlined fill loop and memmove. */
 #pragma inline_depth(8)
 

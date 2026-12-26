@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024b5d4 end=0x0024b758 symbol=FUN_0024b5d4 lang=c++ */
-/* Hand-written reconstruction: port of sort_records_0023b43c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag parameter gives the 16 bytes of frame that retail has and this function does not use. */
+/* Reconstruction by an AI agent: port of sort_records_0023b43c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag parameter gives the 16 bytes of frame that retail has and this function does not use. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 #pragma inline_depth(8)
 struct Key { unsigned short s[6]; unsigned int w; };

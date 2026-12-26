@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a168 end=0x0029a220 symbol=FUN_0029a168 lang=c99 */
-/* Hand-written reconstruction: clone of the source of create_object_002889cc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: reuse the allocated object pointer as the constructor result; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of create_object_002889cc.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: reuse the allocated object pointer as the constructor result; exact match verified; names and types await human review. */
 #define OBJECT_SIZE 0x90 /* bytes allocated for the new object */
 
 extern void *DAT_003f344c;

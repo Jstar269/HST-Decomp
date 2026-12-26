@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a2fe0 end=0x002a2ff0 symbol=FUN_002a2fe0 lang=c++ */
-/* Hand-written reconstruction: port of thread_task_run_002919d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of thread_task_run_002919d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/thread_task_run_002919d4.cpp. */
 #pragma exceptions off
 struct Runner;
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b31ac end=0x001b322c symbol=FUN_001b31ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed structs, bool flag computed as slti then re-tested, one shared join store instead of the duplicated else branch; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed structs, bool flag computed as slti then re-tested, one shared join store instead of the duplicated else branch; exact match verified; names and types await human review. */
 typedef struct Res { int x; } Res;
 typedef struct Obj {
   char pad[0x58];

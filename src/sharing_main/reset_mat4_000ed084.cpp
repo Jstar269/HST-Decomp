@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ed084 end=0x000ed168 symbol=FUN_000ed084 lang=c++ */
 /* Clone of src/eboot/reset_mat4_000e7fb0.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: the 16 floats are a 64-byte matrix of four Vec4 members assigned whole from an extern const global (a user-declared V4() {} makes the implicit operator= memberwise, giving the row-batched lwc1 x4 / swc1 x4 copies); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: the 16 floats are a 64-byte matrix of four Vec4 members assigned whole from an extern const global (a user-declared V4() {} makes the implicit operator= memberwise, giving the row-batched lwc1 x4 / swc1 x4 copies); exact match verified; names and types await human review. */
 struct V4 {
     float x, y, z, w;
     V4() {}

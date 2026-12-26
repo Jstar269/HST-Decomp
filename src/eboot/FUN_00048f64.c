@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00048f64 end=0x00048fc8 symbol=FUN_00048f64 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, Opus 5.5); exact match verified; names and types await human review. */
 extern void FUN_0002c52c(int a, int *b);
 extern int DAT_002d0734;      /* semaphore handle */
 extern int FUN_002b7910(int h, int n);

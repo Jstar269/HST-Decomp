@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001baf40 end=0x001baf80 symbol=FUN_001baf40 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idioms used here:
 //  - the `unsigned char c = v;` local must be declared INSIDE the `if (i < l->count)` block that guards the
 //    do-while, not before the loop.  Only then does the `andi a2,a1,0xff` narrowing conversion land in the

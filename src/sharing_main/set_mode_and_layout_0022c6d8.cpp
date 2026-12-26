@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022c6d8 end=0x0022c8b4 symbol=FUN_0022c6d8 lang=c++ */
 /* Clone of src/eboot/set_mode_and_layout_0021d164.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Ent { signed char lo : 4; signed char hi : 4; char pad[7]; };
 struct Item { char pad[0x24]; int f24; int f28; };
 struct Sub { char pad[0x60]; float f60; float f64; char pad68[0x78 - 0x68]; float f78; };

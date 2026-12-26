@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0c34 end=0x002b0ca4 symbol=FUN_002b0c34 lang=c++ */
 /* Clone of src/eboot/mode3_without_special_state_002a1828.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Obj {
     char pad0[0x1b0];
     int f1b0;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009ef00 end=0x0009f088 symbol=FUN_0009ef00 lang=c99 */
-/* Hand-written reconstruction: clone of the source of replay_state_000a14ac.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of replay_state_000a14ac.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern int FUN_000dbc54();
 extern unsigned char FUN_0024de88();
 extern void *DAT_00338b44;

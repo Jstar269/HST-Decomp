@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001650ec end=0x001655d0 symbol=FUN_001650ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rec {
   Rec() {}
   short f000;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fb458 end=0x001fb4ec symbol=FUN_001fb458 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restored the dropped handle argument to FUN_001b1f7c, swapped the != 0 / == 0 branches, changed -1 < handle to handle >= 0, typed the flag as unsigned char, and passed &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restored the dropped handle argument to FUN_001b1f7c, swapped the != 0 / == 0 branches, changed -1 < handle to handle >= 0, typed the flag as unsigned char, and passed &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
 #include "hst/slot_panel.h"
 
 extern unsigned int DAT_0034179c;

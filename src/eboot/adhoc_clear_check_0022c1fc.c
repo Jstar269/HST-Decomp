@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c1fc end=0x0022c308 symbol=FUN_0022c1fc lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane fm5 near miss wip/adhoc_clear_check_0022c1fc.c, finished by lane pn4: the log call takes the cell coordinates, `FUN_0022c308(fmt, u, v)`, which Ghidra dropped); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane fm5 near miss wip/adhoc_clear_check_0022c1fc.c, finished by lane pn4: the log call takes the cell coordinates, `FUN_0022c308(fmt, u, v)`, which Ghidra dropped); exact match verified; names and types await human review. */
 typedef unsigned int undefined4;
 typedef unsigned char undefined1;
 typedef unsigned short undefined2;

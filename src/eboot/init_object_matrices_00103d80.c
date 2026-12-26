@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00103d80 end=0x00103f74 symbol=FUN_00103d80 lang=c99 */
 /* Clone of src/sharing_main/init_object_matrices_001096ac.c (hstclone.py tag u1r5e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: base vtable and fields initialized, two 16-float matrices copied from DAT_002bc410 row-by-row with null-checked offset for the first matrix; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: base vtable and fields initialized, two 16-float matrices copied from DAT_002bc410 row-by-row with null-checked offset for the first matrix; exact match verified; names and types await human review. */
 
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Mat4 { Vec4 r0, r1, r2, r3; } Mat4;

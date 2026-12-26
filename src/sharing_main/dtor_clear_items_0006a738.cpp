@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006a738 end=0x0006a894 symbol=FUN_0006a738 lang=c++ */
 /* Clone of src/eboot/dtor_clear_items_00069270.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting-destructor shaped teardown: sets the derived vtable, walks the tree at +0x38 deleting every
    sub-object, clears the item states at +0x14, destroys the map at +0x34, unlinks the list at +0x28 and
    finally restores the base vtable and frees the object when flag > 0. */

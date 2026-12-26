@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c9e48 end=0x001c9f10 symbol=FUN_001c9e48 lang=c++ */
 /* Clone of src/eboot/ratio_percent_clamp_001bc060.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern float DAT_003919a8;
 extern float DAT_003919ac;
 extern float DAT_003919b0;

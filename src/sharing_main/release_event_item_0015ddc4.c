@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ddc4 end=0x0015de48 symbol=FUN_0015ddc4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same shape as src/eboot/FUN_00151ce4.c (EBOOT 0x00151ce4, only addresses differ). When the debug flag
    is set, passes the argument to FUN_00158b2c and logs "ReleaseEventItem[%s]
 " with "soon" (flag at +8

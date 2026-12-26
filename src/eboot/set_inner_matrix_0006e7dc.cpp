@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006e7dc end=0x0006e870 symbol=FUN_0006e7dc lang=c++ */
 /* Clone of src/sharing_main/set_inner_matrix_0006ff9c.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (Mat4 of four Vec4 rows, Vec4 with a user constructor gives the row-batched lwc1/swc1 copy); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Mat4 of four Vec4 rows, Vec4 with a user constructor gives the row-batched lwc1/swc1 copy); exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

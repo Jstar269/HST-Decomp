@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017ce84 end=0x0017cfb4 symbol=FUN_0017ce84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #define ITEM_FLAG_BIT5 0x20 /* when set, the finish call and the part call are skipped */
 
 struct Sub {

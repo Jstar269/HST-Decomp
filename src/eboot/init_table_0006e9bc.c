@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006e9bc end=0x0006ea5c symbol=FUN_0006e9bc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/ball.h"
 
 enum { ARRAY_HEADER_SIZE = 16 };

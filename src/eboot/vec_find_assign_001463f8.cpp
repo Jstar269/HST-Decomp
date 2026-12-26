@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001463f8 end=0x0014648c symbol=FUN_001463f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct False {};
 struct Obj { int pad[4]; int id; };

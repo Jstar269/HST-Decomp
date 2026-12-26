@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cab58 end=0x001cac78 symbol=FUN_001cab58 lang=c++ */
 /* Clone of src/eboot/sum_items_val0_001bcd70.cpp (hstclone.py tag s10172123g4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 template <typename T>
 static inline const T& min(const T& a, const T& b) {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00048fc8 end=0x00049094 symbol=FUN_00048fc8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane dsn2, DeepSeek V4.1 Flash (Freebuff)); exact match verified; names and types await human review. */
 /* Starts a worker thread for a subsystem: the gate call FUN_00049094(0) is checked first, an sprintf'd name
    goes into the 64-byte stack buffer, FUN_002b7920 (thread create, see thread_create_wrapper_002918f0.cpp)
    gets the entry LAB_00048f64 in the same section, then the thread is started with the 4-byte argument this

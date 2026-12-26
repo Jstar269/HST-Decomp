@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bc7fc end=0x000bd070 symbol=FUN_000bc7fc bss=0x003e1df8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Debug camera update: mode 0 off, 1 free-fly, 2 orbit (mode 1 also returns early after the camera object's
    update, so its switch cases only run if FUN_0013c750 changes the mode). Pad stick axes (+0x90/+0x94) go to
    one of four inputs by two 2-bit pad flags; the free-fly move vector is transformed by the camera matrix,

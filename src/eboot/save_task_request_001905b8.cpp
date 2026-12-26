@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001905b8 end=0x00190724 symbol=FUN_001905b8 lang=c++ rodata=0x002c2754 helpers=FUN_0018cd90@0x0018cd90-0x0018cdbc */
 /* Clone of src/sharing_main/save_task_request_0019cdc8.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* SaveTask request (strings at DAT_002c2844 / DAT_002c2810 / DAT_002c27e0 name SaveTask::Request): logs the request; while the task is busy the request is queued (FUN_001909ec push_back takes it by reference, so the parameter lives in its stack home) and a warning logged, otherwise it is stored and dispatched to FUN_0018cdbc through the 11-entry jump table (rodata=), unknown values logged. The empty variadic log stub FUN_0018cd90 is a same-file static helper placed by helpers= (task stays in a2 across it). Request 4 copies an 8-byte value as one `unsigned long long` (lw, lw, sw, sw; an int pair copies lw/sw interleaved). */
 struct Save { char pad[0x788]; unsigned long long stamp; };
 struct Deque { int w[8]; };   /* request queue, push_back = FUN_001909ec */

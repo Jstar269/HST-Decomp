@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00046300 end=0x000463e4 symbol=FUN_00046300 lang=c++ */
 /* Clone of src/sharing_main/move_halfwords_00046400.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (MSL char_traits::move shape for 16-bit characters); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (MSL char_traits::move shape for 16-bit characters); exact match verified; names and types await human review. */
 /* matching idiom: the copies go through an inline assign(char_type &, const char_type &) so the 8x-unrolled forward loop keeps its extra destination address register. */
 
 typedef unsigned short wc;

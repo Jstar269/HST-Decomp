@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008add8 end=0x0008aee4 symbol=FUN_0008add8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0008add8.c) corrected by hand: counter and fields as struct members (a struct pointer stores s-relative, an int-address expression did not); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: counter and fields as struct members (a struct pointer stores s-relative, an int-address expression did not); readability pass; exact match verified; names and types await human review. */
 // matching idioms: lbu globals as unsigned char; `if (x != 0) {..} else { return 1; }` keeps retail's beqzl+li; `if (c != 0) n = 2; else n = 4;` for the arm order.
 #include "hst/play_flow.h"
 

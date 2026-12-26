@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024e9dc end=0x0024eac8 symbol=FUN_0024e9dc lang=c++ */
 /* Clone of src/eboot/insert_range_tagged_elem_0023e844.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Base {};
 struct Tag : Base {};
 

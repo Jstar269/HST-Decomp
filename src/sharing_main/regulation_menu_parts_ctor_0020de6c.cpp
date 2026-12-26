@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020de6c end=0x0020e490 symbol=__ct__10C_0020de6cFv lang=c++ */
-/* Hand-written reconstruction: port of regulation_menu_parts_ctor_001ff69c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of regulation_menu_parts_ctor_001ff69c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" void FUN_0022664c(void *);
 
 /* The parts of a RegulationMenu (hst/regulation_menu.h) as its constructor sees them: every pane table is an array of a

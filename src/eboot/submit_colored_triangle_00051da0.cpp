@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00051da0 end=0x00052154 symbol=FUN_00051da0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V { float x, y, z, w; };
 struct Self { char pad00[40]; void *f40; };
 extern "C" void *FUN_00037cc4(void *, const V *, const V *, const V *, const V *, const V *, const V *, const V *, const V *, const V *);

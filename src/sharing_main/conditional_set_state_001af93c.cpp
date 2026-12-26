@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001af93c end=0x001afa1c symbol=FUN_001af93c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: typed struct fields, unsigned char flags, flag test folded into the first if, ok-branch first; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: typed struct fields, unsigned char flags, flag test folded into the first if, ok-branch first; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

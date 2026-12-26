@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b6f54 end=0x000b7180 symbol=FUN_000b6f54 lang=c++ data=0x0037afd4 */
 /* Clone of src/eboot/npc_voice_load_000b3cf4.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0037afd4-0x0037affe) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* LoadNpcVoicePack: data/chara/parameter/npc_voicepack.csv; see docs/DATA-TABLES.md */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct Name18 { char c[18]; };
 struct Vec { Name18 *base; unsigned int count; unsigned int cap; };

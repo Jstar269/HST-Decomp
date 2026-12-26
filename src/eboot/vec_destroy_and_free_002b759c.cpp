@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b759c end=0x002b764c symbol=FUN_002b759c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches, giving andi+seb with the seb in the call slot; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches, giving andi+seb with the seb in the call slot; names and types await human review. */
 struct Alloc {};
 struct Flag { unsigned char v; };
 struct Elem { virtual void destroy(int flag); int value; };

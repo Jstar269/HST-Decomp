@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bb6e0 end=0x001bb8b8 symbol=FUN_001bb6e0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/record_info.h"
 
 extern void FUN_00011090(void *, const void *, int);

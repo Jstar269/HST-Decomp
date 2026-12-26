@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00065f3c end=0x00065fa4 symbol=FUN_00065f3c lang=c99 */
 /* Clone of src/eboot/split_char_00065078.c (hstclone.py tag c034207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 char *FUN_00065f3c(char *param_1, char *param_2, char **param_3)
 {
   char target;

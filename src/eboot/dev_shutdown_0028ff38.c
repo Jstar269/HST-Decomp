@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028ff38 end=0x00290288 symbol=FUN_0028ff38 lang=c99 helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Dev {
     char pad0[0x28];

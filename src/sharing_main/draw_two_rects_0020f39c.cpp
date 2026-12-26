@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f39c end=0x0020f564 symbol=FUN_0020f39c lang=c++ */
 /* Clone of src/eboot/draw_two_rects_00200bcc.cpp (hstclone.py tag c060607): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the two identical blocks are one inline DrawRect(pos, rect, dst); the renderer helper takes (dst, six floats); retail's duplicate short loads come from reading the offset sums as direct fields but the width/height/midpoints through inline Rect member functions (getter vs direct access do not CSE); the pos/rect pointers are read into locals before each call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the two identical blocks are one inline DrawRect(pos, rect, dst); the renderer helper takes (dst, six floats); retail's duplicate short loads come from reading the offset sums as direct fields but the width/height/midpoints through inline Rect member functions (getter vs direct access do not CSE); the pos/rect pointers are read into locals before each call; exact match verified; names and types await human review. */
 struct Rect {
   char pad[4];
   short x0;

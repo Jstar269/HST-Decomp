@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011b634 end=0x0011b7f0 symbol=FUN_0011b634 lang=c99 */
-/* Hand-written reconstruction from the disassembly (entry-advance block shared with the exact FUN_0011b7f0, via hst/tick_obj.h); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (entry-advance block shared with the exact FUN_0011b7f0, via hst/tick_obj.h); exact match verified; names and types await human review. */
 #include "hst/tick_obj.h"
 
 extern char DAT_0033b488;

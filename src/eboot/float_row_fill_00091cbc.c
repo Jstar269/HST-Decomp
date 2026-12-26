@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091cbc end=0x00091d90 symbol=FUN_00091cbc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: the 7-float table as float pointer, the three float arguments of FUN_0006e094 (EABI float regs), the >= 0 test, and the local order (pointer before offset) for the saved registers; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: the 7-float table as float pointer, the three float arguments of FUN_0006e094 (EABI float regs), the >= 0 test, and the local order (pointer before offset) for the saved registers; readability pass; exact match verified; names and types await human review. */
 #include "hst/model_set_full.h"
 typedef int code();
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152c60 end=0x00152cec symbol=FUN_00152c60 lang=c99 data=0x002dc6d8 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc6d8-0x002dc6ee) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py candidate FUN_00152c60) corrected by hand: pointer-typed self parameter, inverted ternary and the (x != 0) ^ 1 flag with an unsigned char parameter; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc6d8-0x002dc6ee) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py candidate FUN_00152c60) corrected by an AI agent: pointer-typed self parameter, inverted ternary and the (x != 0) ^ 1 flag with an unsigned char parameter; readability pass; exact match verified; names and types await human review. */
 #include "hst/script_cmd.h"
 
 extern unsigned char DAT_003402f0; /* script trace flag */

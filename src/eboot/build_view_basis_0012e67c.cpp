@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012e67c end=0x0012e7b4 symbol=FUN_0012e67c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of src/eboot/build_basis_0012e7b4.cpp (same Vec4 style). Matching idiom: t is declared before n (frame slots are given in declaration order from the frame top), t assigned afterwards. */
 struct Vec4 {
   float x, y, z, w;

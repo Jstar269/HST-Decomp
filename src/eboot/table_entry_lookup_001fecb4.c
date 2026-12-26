@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fecb4 end=0x001fed58 symbol=FUN_001fecb4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Header {
   char pad0[8];
   int count;  /* 0x08 */

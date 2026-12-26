@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bebf4 end=0x000becfc symbol=FUN_000bebf4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Frees every entry (and its sub-object at +8) of the pointer vector at +0x54, erasing each slot as it goes (0xc1e90), then deletes the vector itself. Same container idioms as erase_entry_by_key_000bea90.cpp (one-pointer iterator with a free operator!= written !(a == b), const begin(), out-of-line vector destructor under two empty inline derived layers); every access goes through self->vec, a cached local flips the s0/s1 assignment. Names provisional. */
 struct Tag {};
 struct Sub { int x; };

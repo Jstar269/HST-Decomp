@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024b380 end=0x0024b5d4 symbol=FUN_0024b380 lang=c++ */
 /* Clone of src/eboot/order_three_keys_0023b1e8.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Key {
     unsigned short s[6];

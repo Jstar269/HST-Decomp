@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065a88 end=0x00065b08 symbol=FUN_00065a88 lang=c++ */
 /* Clone of src/sharing_main/vec_init_range12_00066edc.cpp (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Tag_00065a88 {};
 struct Elem_00065a88 { float a, b, c; };
 struct Vec_00065a88 { Elem_00065a88 *data; int size; unsigned capacity; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001e268 end=0x0001ea64 symbol=FUN_0001e268 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Read the controller: stick position, stick direction as a vector, the buttons with eight more bits for the stick
    directions, and for every button whether it went down, went up, or stayed as it was. */
 #include "hst/types.h"

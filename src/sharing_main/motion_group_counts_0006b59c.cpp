@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006b59c end=0x0006b76c symbol=FUN_0006b59c lang=c++ */
-/* Clone of src/eboot/motion_group_counts_0006a070.cpp: addresses substituted, assertions of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol2); exact match verified; names and types await human review. */
+/* Clone of src/eboot/motion_group_counts_0006a070.cpp: addresses substituted, assertions of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol2); exact match verified; names and types await human review. */
 /* Counts for the chosen motion set how many steps each motion group needs, and keeps the sums in a map keyed by
    group. */
 #pragma inline_depth(8)

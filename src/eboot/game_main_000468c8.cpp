@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000468c8 end=0x00046fc0 symbol=FUN_000468c8 lang=c++ data=0x002d052c helpers=FUN_00046564@0x00046564-0x00046590 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* The main function of the game: sets up the system callbacks, the screen, the font and the scene manager, shows the
    loading picture while the common data is loaded, and then runs one session after the other. */
 

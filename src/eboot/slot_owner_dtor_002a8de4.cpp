@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a8de4 end=0x002a8fbc symbol=FUN_002a8de4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_002a8de4.cpp); exact match verified; matching idioms: null tests of the inlined member destructors written twice, the vector size read for shrink() through a cast; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_002a8de4.cpp); exact match verified; matching idioms: null tests of the inlined member destructors written twice, the vector size read for shrink() through a cast; names and types await human review. */
 extern "C" {
 extern char DAT_00309f18;
 extern void FUN_00000788(...);

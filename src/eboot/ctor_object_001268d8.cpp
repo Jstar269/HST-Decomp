@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001268d8 end=0x00126c2c symbol=FUN_001268d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the 0x22418 result is returned BY VALUE from an inline wrapper (`self->vec1d0 = Sub(a, b)`: retail's batched f3,f2,f1,f0 copy and the lui hoisting follow); the constant vectors and zero stores are plain per-field stores; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the 0x22418 result is returned BY VALUE from an inline wrapper (`self->vec1d0 = Sub(a, b)`: retail's batched f3,f2,f1,f0 copy and the lui hoisting follow); the constant vectors and zero stores are plain per-field stores; names and types await human review. */
 #include "hst/avatar_obj.h"
 
 static inline AvatarVec4 Sub(float *a, float *b);

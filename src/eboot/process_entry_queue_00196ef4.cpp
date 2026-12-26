@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00196ef4 end=0x00197208 symbol=FUN_00196ef4 lang=c++ rodata=0x002c28a0 */
-/* Hand-written reconstruction from the disassembly; matching idioms: dense 0..13 switch (rodata=0x002c28a0) with case 0 ending in 'continue' (the others 'break'), counter spr_count declared before the loop counter, the sprite slot read as self->spr[spr_count] with 'spr_count++' as the LAST statement of case 7, int (not short) arithmetic in the rect stores; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idioms: dense 0..13 switch (rodata=0x002c28a0) with case 0 ending in 'continue' (the others 'break'), counter spr_count declared before the loop counter, the sprite slot read as self->spr[spr_count] with 'spr_count++' as the LAST statement of case 7, int (not short) arithmetic in the rect stores; exact match verified; names and types await human review. */
 #include "hst/rect_page.h"
 
 extern "C" {

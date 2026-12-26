@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bda24 end=0x001be424 symbol=FUN_001bda24 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Adds one finished game to the player's career record: logs the numbers, adds them to the totals (each with its own
    limit) and stores the game in the ring of the last ten. The parameter names are the ones of the log text. */
 struct GameResult {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f594 end=0x0008f7c8 symbol=FUN_0008f594 lang=c++ */
-/* Hand-written reconstruction: port of ball_ctor_0008dd24.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ball_ctor_0008dd24.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/ball_ctor_0008dd24.cpp. */
 #include "hst/ball.h"
 
 extern "C" {

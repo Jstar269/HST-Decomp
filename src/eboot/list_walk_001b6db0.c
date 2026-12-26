@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b6db0 end=0x001b6e14 symbol=FUN_001b6db0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: restructured with a typed list node/self struct and typed callee arguments (fixes the argument-setup order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: restructured with a typed list node/self struct and typed callee arguments (fixes the argument-setup order); exact match verified; names and types await human review. */
 typedef struct Node { struct Node *prev; struct Node *next; int val; } Node;
 typedef struct Self {
   char pad0[0x3c];

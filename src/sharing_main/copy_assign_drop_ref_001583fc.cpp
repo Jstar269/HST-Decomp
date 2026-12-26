@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001583fc end=0x001584a0 symbol=FUN_001583fc lang=c++ */
 /* Clone of src/eboot/copy_assign_drop_ref_0014c914.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: the address-taken local_c = param_1 + 7 assigned after the field copies, just before the call; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: the address-taken local_c = param_1 + 7 assigned after the field copies, just before the call; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

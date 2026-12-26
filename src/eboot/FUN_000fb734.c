@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb734 end=0x000fb7b8 symbol=FUN_000fb734 lang=c99 */
 /* Clone of src/sharing_main/FUN_00100e70.c (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Info { char pad[0xc]; int kind; } Info;
 typedef struct Mgr { char pad[0x94]; Info *info; } Mgr;
 typedef struct Target { char pad[0x4c]; int state; } Target;

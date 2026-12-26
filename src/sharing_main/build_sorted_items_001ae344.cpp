@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ae344 end=0x001ae634 symbol=FUN_001ae344 lang=c++ */
 /* Clone of src/eboot/build_sorted_items_001a0d78.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (structure taken from the sibling build_sorted_items_001a1068.cpp: collects one 12-byte item per qualifying slot into the pointer vector passed in, rebuilds it in order of (score, index) pairs sorted by FUN_0001cbf0 and swaps it in; matching idioms as in the sibling: opt_strength_reduction off, the item copied into a second pointer, an unused empty Tag on push_back, shrink(n, Alloc()) before the buffer destructor call, bool ok declared inside the non-null branch); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from the sibling build_sorted_items_001a1068.cpp: collects one 12-byte item per qualifying slot into the pointer vector passed in, rebuilds it in order of (score, index) pairs sorted by FUN_0001cbf0 and swaps it in; matching idioms as in the sibling: opt_strength_reduction off, the item copied into a second pointer, an unused empty Tag on push_back, shrink(n, Alloc()) before the buffer destructor call, bool ok declared inside the non-null branch); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Alloc {};

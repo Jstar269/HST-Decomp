@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001aafa4 end=0x001ab158 symbol=FUN_001aafa4 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/stop_effect_apply_input_0019da6c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/stop_effect_apply_input_0019da6c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 struct Cam { char pad[0xc]; float f0c; };
 struct Snd { char pad[8]; float f08; };
 struct A { char pad[0x2a4]; unsigned char b2a4; };

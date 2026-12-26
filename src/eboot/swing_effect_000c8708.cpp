@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c8708 end=0x000c896c symbol=FUN_000c8708 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes w3f3 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes w3f3 and terraflex); exact match verified; names and types await human review. */
 /* Plays the swing effect of one player: at the marked bone, moved a little away from the player towards the ball. */
 #pragma inline_depth(8)
 struct Vec4;

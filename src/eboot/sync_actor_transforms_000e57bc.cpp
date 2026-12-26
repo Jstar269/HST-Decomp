@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e57bc end=0x000e5948 symbol=FUN_000e57bc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7/v20) corrected by hand: typed the copied transform fields and count member; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v20) corrected by an AI agent: typed the copied transform fields and count member; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct FlowState { char pad0[4]; int phase; };               /* phase 1 = running */

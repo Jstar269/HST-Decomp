@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005fe20 end=0x0005fec8 symbol=FUN_0005fe20 lang=c99 */
 /* Clone of src/eboot/change_selection_0005f030.c (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Selects a new entry in a table held by the object: the new index is stored at +0xa0,
    the old table entry at +0xa4 is released with FUN_0005e7a8(entry, -1.0f), the entry
    for the new index is looked up in the array at +0xa8 (count at +0xac) and stored at

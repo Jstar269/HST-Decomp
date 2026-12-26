@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100810 end=0x00100a38 symbol=FUN_00100810 lang=c++ helpers=FUN_000f9728@0x000f9728-0x000f9754 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s1, Sonnet 5.6); MATCH-PENDING matching idiom: switch on the node pointer cast to int for a null test; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s1, Sonnet 5.6); MATCH-PENDING matching idiom: switch on the node pointer cast to int for a null test; exact match verified; names and types await human review. */
 extern "C" {
 static void FUN_000f9728(...) {}
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021aec0 end=0x0021b080 symbol=FUN_0021aec0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (110/112 words: the 2 missing words are the unfolded global reads, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (110/112 words: the 2 missing words are the unfolded global reads, see trailing comments); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

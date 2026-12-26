@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023c838 end=0x0023c928 symbol=FUN_0023c838 lang=c++ */
-/* Hand-written reconstruction from src/eboot/write_cell_c_0022ca9c.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/write_cell_c_0022ca9c.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Sets one item state of a lobby room. */
 
 struct LobbySaveData {

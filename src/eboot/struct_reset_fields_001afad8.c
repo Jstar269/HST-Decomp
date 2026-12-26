@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afad8 end=0x001afbd0 symbol=FUN_001afad8 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct {
     int words[474];
     int f768;

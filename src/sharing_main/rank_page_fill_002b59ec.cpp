@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b59ec end=0x002b5df8 symbol=FUN_002b59ec lang=c++ data=0x003aa0dc */
-/* Hand-written reconstruction: port of rank_page_fill_002a625c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the rating of each match is also stored in `rate`, which nothing reads afterwards (without it one register differs); the graph's height goes through `Copy(const int &)`, which puts the 143 in .rodata as in the original; `n <= 1` for `n < 2`. */
+/* Reconstruction by an AI agent: port of rank_page_fill_002a625c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the rating of each match is also stored in `rate`, which nothing reads afterwards (without it one register differs); the graph's height goes through `Copy(const int &)`, which puts the 143 in .rodata as in the original; `n <= 1` for `n < 2`. */
 #include "hst/history_page.h"
 
 enum { GRAPH_SAMPLES = 101, GRAPH_MIN_MATCHES = 10 };

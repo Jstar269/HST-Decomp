@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b64fc end=0x001b66bc symbol=FUN_001b64fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline Clamp takes the value by const reference too (a by-value argument is loaded before the first lo load), and the switch cases are written 0x2a, 0x44, 0x35 (tests are emitted in reverse source order). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline Clamp takes the value by const reference too (a by-value argument is loaded before the first lo load), and the switch cases are written 0x2a, 0x44, 0x35 (tests are emitted in reverse source order). */
 
 #include "hst/state_obj.h"
 

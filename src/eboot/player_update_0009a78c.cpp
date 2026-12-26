@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009a78c end=0x0009b96c symbol=FUN_0009a78c lang=c++ rodata=0x002bfd64 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of a player: runs the step of the current state, wears the player out, takes over what another console sent for a
    remote player and sends the rest, then places the shadow and the model. */
 #pragma inline_depth(8)

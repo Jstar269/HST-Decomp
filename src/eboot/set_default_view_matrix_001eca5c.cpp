@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eca5c end=0x001ecbb0 symbol=FUN_001eca5c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* If the global object DAT_003415ac exists: load the 4x4 matrix constant DAT_002bc410 into the matrix member
    (+0x30 of the object behind its holder; the base-pointer conversion is null-checked), set the translation row
    to (240.0f, 136.0f), re-set the same x/y through a two-float setter fed with its own values, and set both

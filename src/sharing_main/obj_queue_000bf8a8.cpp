@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bf8a8 end=0x000bf998 symbol=FUN_000bf8a8 lang=c++ helpers=FUN_000bd6f0@0x000bd6f0-0x000bd71c */
-/* Hand-written reconstruction: clone of the source of obj_queue_000bc434.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of obj_queue_000bc434.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Alloc {};
 

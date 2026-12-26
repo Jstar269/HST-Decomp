@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00151368 end=0x00151400 symbol=FUN_00151368 lang=c++ */
 /* Clone of src/eboot/alloc_construct_0009c90c.cpp (hstclone.py tag c41): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* allocator::construct(p, x) for the 80-byte element of the vec_push_0009c864 vector: placement new (null
    check on p) of a copy; the element is a matrix with a memberwise copy constructor (unscheduled lwc1/swc1
    pairs) plus an int, copied through the implicit copy constructor, which needs inline_depth to inline the

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000aba20 end=0x000abd80 symbol=FUN_000aba20 lang=c++ */
 /* Clone of src/eboot/motion_band_000a902c.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft wip/motion_band_000aba20.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6, from the draft); exact match verified; names and types await human review. */
 /* Stroke check: the ball is in reach sideways but outside the depth-blended band, and in the height band of the stroke. */
 struct Vec4;
 extern "C" {

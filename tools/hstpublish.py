@@ -17,6 +17,9 @@ so such a line would otherwise be published unchanged. Replace the path with `<p
 and run it again.
 
 ORIGINS.json is copied filtered: it lists only the files that were copied, so it does not name excluded sources.
+The generated newlib parts of REUSE.toml and third_party/newlib/README.md (tools/hstreuse.py) are copied without the rows
+of sources that their origin class holds back; each such row is printed. Nothing else in them changes, and a row for any
+other reason out of place stays, so that `hstreuse.py check` refuses the public tree.
 
 What was excluded is printed (counts and bytes per reason; --list prints every excluded path).
 
@@ -40,6 +43,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstorigin
+import hstreuse
 
 ROOT = hstorigin.ROOT
 
@@ -93,8 +97,10 @@ PRIVATE_TOKEN = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----|\bgh[
 #   github.com URL): this covers a future private repository without a new line;
 # - the bare names, without the owner, of the private repositories this tool could name: the decomp ones (a project
 #   name, then `-decomp-`, then `private`: HST and LBP) and Nakagawa's (`-recomp-history-`, then `private`). A bare
-#   rule for every `...-private` word would also refuse ordinary text ("semi-private"), so bare names are listed.
-PRIVATE_NAME = re.compile(r"\bjstar269/[\w.-]*-privat[e]\b|decomp-privat[e]\b|recomp-history-privat[e]\b")
+#   rule for every `...-private` word would also refuse ordinary text ("semi-private"), so bare names are listed;
+# - a commit of the private history, named as one: nobody outside can open it.
+PRIVATE_NAME = re.compile(r"\bjstar269/[\w.-]*-privat[e]\b|decomp-privat[e]\b|recomp-history-privat[e]\b|"
+                          r"\bprivate commits? `?[0-9a-f]{7}")
 _TOKEN_PREFIXES = ("PRIVATE KEY", "ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "sk-", "AKIA", "ASIA")
 _ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")  # keeps offsets
 
@@ -111,6 +117,56 @@ def private_content(files) -> list[str]:
         if found:
             hits.append(f"{path}:{text.count(chr(10), 0, min(found)) + 1}")
     return hits
+
+
+# The generated parts that list sources: (begin marker, end marker) of tools/hstreuse.py.
+GENERATED = {"REUSE.toml": (hstreuse.BEGIN_TOML, hstreuse.END_TOML),
+             "third_party/newlib/README.md": (hstreuse.BEGIN_MD, hstreuse.END_MD)}
+ANNOTATION = re.compile(r'\n\[\[annotations\]\]\npath = \[\n(?P<rows>(?:  "[^"\n]*",\n)*)\]\n')
+# an annotation written by hand, with the comment right above it and the blank line in front
+WRITTEN = re.compile(r'(?P<head>\n(?:#[^\n]*\n)*\[\[annotations\]\]\npath = \[\n)(?P<rows>(?:  "[^"\n]*",\n)*)(?P<tail>\]\n(?:[^\n]+\n)*)')
+TABLE_ROW = re.compile(r"\| `([^`\n]*)` \|")
+
+
+def without_rows(path: str, text: str, held: set[str]) -> tuple[str, list[str]]:
+    """(text of the GENERATED file `path` without the rows of the sources in `held`, those sources). An annotation that
+    loses its last source goes with it, and in the part of REUSE.toml written by hand so does the comment above it.
+    Everything else outside the generated part stays as it is."""
+    begin, end = GENERATED[path]
+    if begin not in text or end not in text:
+        return text, []
+    i, j = text.index(begin), text.index(end)
+    gone: list[str] = []
+    parts = []
+    if path == "REUSE.toml":
+        for part in re.split(r"(?=\n\[\[annotations\]\]\n)", text[i:j]):
+            m = ANNOTATION.match(part)
+            rows = m["rows"].splitlines(keepends=True) if m else []
+            stay = [r for r in rows if r.strip()[1:-2] not in held]
+            if len(stay) < len(rows):
+                gone += [r.strip()[1:-2] for r in rows if r not in stay]
+                part = part[:m.start("rows")] + "".join(stay) + part[m.end("rows"):] if stay else ""
+            parts.append(part)
+    else:
+        for line in text[i:j].splitlines(keepends=True):
+            m = TABLE_ROW.match(line)
+            if m and m[1] in held:
+                gone.append(m[1])
+            else:
+                parts.append(line)
+    block = "".join(parts)
+    left = sorted(p for p in held if f'"{p}"' in block or f"`{p}`" in block)
+    if left:
+        raise SystemExit(f"{path}: cannot leave out the row of {left[0]} (hstreuse.py writes another form now)")
+    before, after = text[:i], text[j:]
+    if path == "REUSE.toml":
+        def trimmed(m: re.Match) -> str:
+            rows = m["rows"].splitlines(keepends=True)
+            stay = [r for r in rows if r.strip()[1:-2] not in held]
+            gone.extend(r.strip()[1:-2] for r in rows if r not in stay)
+            return m["head"] + "".join(stay) + m["tail"] if stay or not rows else ""
+        before, after = WRITTEN.sub(trimmed, before), WRITTEN.sub(trimmed, after)
+    return before + block + after, list(dict.fromkeys(gone))
 
 
 def git_lines(*args: str) -> list[str]:
@@ -144,6 +200,13 @@ def main() -> int:
         print(f"warning: {MANIFEST} is stale (run tools/hstorigin.py); the fresh classification is used",
               file=sys.stderr)
 
+    # its class is not known then, so nobody could say whether a row that names it may be published
+    if missing := [p for p in tracked if p.endswith(hstorigin.SOURCE_SUFFIXES) and p.split("/")[0] in hstorigin.SOURCE_TREES
+                   and not (ROOT / p).is_file()]:
+        print(f"REFUSED: {len(missing)} tracked source(s) missing from the work tree, {missing[0]} first; restore them, or "
+              "commit that they are gone; nothing was written", file=sys.stderr)
+        return 1
+
     keep: list[str] = []
     excluded: dict[str, list[str]] = defaultdict(list)
     for path in tracked:
@@ -167,6 +230,14 @@ def main() -> int:
         print(f"REFUSED: {len(hits)} file(s) hold private content; nothing was written", file=sys.stderr)
         return 1
 
+    held = {p for reason, paths in excluded.items() if reason.startswith("origin class ") for p in paths}
+    trimmed: dict[str, tuple[str, list[str]]] = {}
+    for path in GENERATED:
+        if path in keep:
+            text, gone = without_rows(path, (ROOT / path).read_bytes().decode("utf-8"), held)
+            if gone:
+                trimmed[path] = text, gone
+
     out.mkdir(parents=True, exist_ok=True)
     copied_bytes = 0
     for path in keep:
@@ -176,6 +247,8 @@ def main() -> int:
             kept_paths = set(keep)
             kept = {p: c for p, c in classes.items() if p in kept_paths}
             dest.write_text(json.dumps(kept, indent=0, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        elif path in trimmed:
+            dest.write_bytes(trimmed[path][0].encode("utf-8"))
         else:
             shutil.copyfile(ROOT / path, dest)
         copied_bytes += dest.stat().st_size
@@ -189,6 +262,9 @@ def main() -> int:
         if args.list:
             for p in paths:
                 print(f"    {p}")
+    for path, (_text, gone) in trimmed.items():
+        for p in gone:
+            print(f"  left out of {path}: the row of {p} (origin class {classes[p]})")
     kept_classes = defaultdict(int)
     for path in keep:
         if path in classes:

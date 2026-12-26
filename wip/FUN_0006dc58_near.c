@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006dc58 end=0x0006ddb4 symbol=FUN_0006dc58 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Leaf, no frame. a0 = the object (current buffer index at +84, a pointer table at +100),
    a1 = the element index (stride 28), a2 = four floats. Each component is packed to a byte: values at or above
    2^31 are offset and get the 0x8000 marker, everything else is truncated; the fourth component is pre-scaled by

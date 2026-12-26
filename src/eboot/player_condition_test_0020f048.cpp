@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020f048 end=0x0020f540 symbol=FUN_0020f048 lang=c++ rodata=0x002c948c */
-/* Hand-written reconstruction from the disassembly (written together with the exact Sharing twin src/sharing_main/player_condition_test_0021dbd8.cpp, EBOOT addresses); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (written together with the exact Sharing twin src/sharing_main/player_condition_test_0021dbd8.cpp, EBOOT addresses); exact match verified; names and types await human review. */
 /* Condition test by code (12..55, jump table at 0x2c948c; out-of-range codes count as true): player flags,
    the opponent's and the player's z position against -6.4008, the 0xa75a8 / 0xa8494 predicates, the ball state,
    the player's timer against DAT_00341314, and two checks on the ball's hit records (Track layout as in

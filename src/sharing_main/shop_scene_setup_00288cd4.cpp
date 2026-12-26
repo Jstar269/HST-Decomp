@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00288cd4 end=0x00289eb8 symbol=FUN_00288cd4 lang=c++ data=0x003a7240 */
-/* Hand-written reconstruction: port of shop_scene_setup_00277b24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shop_scene_setup_00277b24.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Prepares the shop: finds the layouts and sprites of the scene, gives them their depths and first motions, and lists
    the goods on sale of each page, sorted. */
 

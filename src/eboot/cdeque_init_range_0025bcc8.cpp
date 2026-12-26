@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025bcc8 end=0x0025be98 symbol=FUN_0025bcc8 lang=c++ data=0x002fd840 */
 /* Clone of src/eboot/cdeque_init_range_0011bcb8.cpp (hstclone.py tag c26): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fd840-0x002fd862) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: range initialisation from a pair of cdeque
    iterators (forward-iterator overload). The forward_iterator_tag by-value parameter gives the 16-byte
    frame slot; iterator distance accounts for wrap-around. Names provisional. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00043240 end=0x00043264 symbol=FUN_00043240 lang=c99 */
 /* Clone of src/eboot/init_fields_0004315c.c (hstclone.py tag dsn8b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 typedef struct Obj {
   char pad[0x40];

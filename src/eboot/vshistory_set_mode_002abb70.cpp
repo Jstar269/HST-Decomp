@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002abb70 end=0x002abe70 symbol=FUN_002abb70 lang=c++ data=0x00302c1c */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: a switch over the mode (cases 3 and 4 share one body, MWCC tests 4,3,2,1,0 in reverse label order) whose case 0 assigns a temporary StrPair (String + 12-byte container; inline ctor/dtor/operator= calling the out-of-line helpers, same class as 0x22d848) to the member; the two menu strings are anonymous .data placed with data=0x00302c1c and the empty-string argument is the pooled DAT_00300a90; `bool NotFlag() { return !f30c4; }` gives the sltu/xori/andi index; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: a switch over the mode (cases 3 and 4 share one body, MWCC tests 4,3,2,1,0 in reverse label order) whose case 0 assigns a temporary StrPair (String + 12-byte container; inline ctor/dtor/operator= calling the out-of-line helpers, same class as 0x22d848) to the member; the two menu strings are anonymous .data placed with data=0x00302c1c and the empty-string argument is the pooled DAT_00300a90; `bool NotFlag() { return !f30c4; }` gives the sltu/xori/andi index; names and types await human review. */
 #include "hst/vshistory.h"
 
 struct CommonPanel {

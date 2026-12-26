@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066448 end=0x000665a4 symbol=FUN_00066448 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* csv_reader.cpp: look a cell up by row key and column key (two C-string map finds 0x670b4, -1 when absent),
    assert both are valid ("false", line 289), and return the cell through its second virtual (slot 1; return
    type unknown, int assumed). Twin of csv_reader_get_by_row_key_00066bb0. */

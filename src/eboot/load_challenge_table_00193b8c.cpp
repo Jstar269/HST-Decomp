@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00193b8c end=0x00193cdc symbol=FUN_00193b8c lang=c++ data=0x002e14bc */
 /* Clone of src/eboot/load_challenge_table_001938d8.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x002e14bc-0x002e14f4) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* One-time loader of the challenge table (path pointer at 0x2e14f0, "data/menu/challenge/Challenge Ma..."):
    read the file through 0x4cad0, check its size against a leading 108-byte-record count, create the table
    object (count + record array; the array comes from operator new[] 0xa90 and the array constructor helper

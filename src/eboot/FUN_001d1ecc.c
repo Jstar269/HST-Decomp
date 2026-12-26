@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d1ecc end=0x001d1f04 symbol=FUN_001d1ecc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define CFG_MASK 0x2000 /* mask passed to both calls on the global object */

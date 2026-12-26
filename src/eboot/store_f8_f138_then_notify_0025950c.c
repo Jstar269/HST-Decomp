@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025950c end=0x002595e8 symbol=FUN_0025950c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed Obj struct, bool flags as ints, the && test on the two values as !((x != 0) ^ 1) && !((y != 0) ^ 1) (matching idiom: materialised sltu/xori tests), `if (need_id_check == 0)` with one shared store, and notify = 0 on equality instead of a != materialisation; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed Obj struct, bool flags as ints, the && test on the two values as !((x != 0) ^ 1) && !((y != 0) ^ 1) (matching idiom: materialised sltu/xori tests), `if (need_id_check == 0)` with one shared store, and notify = 0 on equality instead of a != materialisation; readability pass; exact match verified; names and types await human review. */
 /* Obj fields: the name at +0xf8 (a string pointer kept as int) and the id at +0x138. */
 typedef struct Obj { char pad00[0xf8]; int name; char pad_fc[0x3c]; int id; } Obj;
 extern int FUN_00014934(int, int);

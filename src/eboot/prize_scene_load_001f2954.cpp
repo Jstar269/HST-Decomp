@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f2954 end=0x001f2f08 symbol=FUN_001f2954 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { PLAYER_COUNT = 4, MOTION_COUNT = 10, WORK_SIZE = 0x100000 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028d698 end=0x0028dac0 symbol=FUN_0028d698 lang=c++ */
-/* Hand-written reconstruction: port of cam_slot_set_0027c328.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cam_slot_set_0027c328.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/blend_obj.h"
 #include "hst/entry_pool.h"

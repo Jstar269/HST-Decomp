@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ab7e0 end=0x001abd8c symbol=FUN_001ab7e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Fills one row of the player list: the five gauge numbers of the character with its outfit, up to four level texts
    and the player's name. An empty or unready slot only hides the row. */
 #include "hst/match_entry_screen.h"

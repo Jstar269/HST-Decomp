@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dca04 end=0x001dca30 symbol=FUN_001dca04 lang=c++ */
 /* Clone of src/eboot/is_vfunc_five_001ce328.cpp (hstclone.py tag dsn67): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Obj {
     virtual void m0();

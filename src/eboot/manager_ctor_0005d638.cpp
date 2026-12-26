@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005d638 end=0x0005d818 symbol=FUN_0005d638 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline push helper takes an unused by-value Tag (MSL-style) that reserves the extra frame slot. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline push helper takes an unused by-value Tag (MSL-style) that reserves the extra frame slot. */
 struct Pair {
   float *data;
   unsigned size;

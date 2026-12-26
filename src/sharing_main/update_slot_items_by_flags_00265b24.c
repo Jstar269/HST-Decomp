@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00265b24 end=0x00265cd4 symbol=FUN_00265b24 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a/v2, via the EBOOT twin src/eboot/update_slot_items_by_flags_00255674.c) corrected by hand: typed Obj/Item/Sub structs and float-argument prototypes, the duplicated else arms merged, flags as ints with `(x != 0) ^ 1` (matching idiom) and bVar3 declared before bVar1 (register colours), Sharing globals and callees substituted from the twin; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a/v2, via the EBOOT twin src/eboot/update_slot_items_by_flags_00255674.c) corrected by an AI agent: typed Obj/Item/Sub structs and float-argument prototypes, the duplicated else arms merged, flags as ints with `(x != 0) ^ 1` (matching idiom) and bVar3 declared before bVar1 (register colours), Sharing globals and callees substituted from the twin; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x255674. Names provisional. */
 typedef struct Sub {
   char pad[0xc4];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222b48 end=0x00222bb8 symbol=FUN_00222b48 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: typed DAT_002eff90 as int and DAT_002f0f48 as float, placed (float)self->timer on the left of >=, and typed the flag as unsigned char; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: typed DAT_002eff90 as int and DAT_002f0f48 as float, placed (float)self->timer on the left of >=, and typed the flag as unsigned char; exact match verified; names and types await human review. */
 typedef struct Obj_00222b48 {
     char pad60[0x60];
     int timer;

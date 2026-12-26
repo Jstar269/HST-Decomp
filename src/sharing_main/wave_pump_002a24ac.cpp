@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a24ac end=0x002a2670 symbol=FUN_002a24ac lang=c++ helpers=FUN_002a130c@0x002a130c-0x002a1338 */
 /* Clone of src/eboot/wave_pump_00290da4.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_002a130c defined in front and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_002a130c defined in front and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 struct Pump {
   char pad[0xd4];
   void *buf[2];

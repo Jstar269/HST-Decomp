@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00106b04 end=0x00106b90 symbol=FUN_00106b04 lang=c99 */
 /* Clone of src/eboot/FUN_00101194.c (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the member argument Ghidra dropped from the call restored; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the member argument Ghidra dropped from the call restored; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b0e24;

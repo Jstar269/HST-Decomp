@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00263580 end=0x002636c0 symbol=FUN_00263580 lang=c++ */
 /* Clone of src/eboot/build_basis_0025322c.cpp (hstclone.py tag c015707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    Builds a 4x4 orthonormal frame into out from direction b: row2 = normalize(cross(b[1], b[0])),
    row0 = normalize(cross(kVec, row2)), row1 = cross(row2, row0), row3 = b[0]. Each axis' w is cleared
    before the cross that consumes it; mwcc sinks those clears into the call's delay slot. */

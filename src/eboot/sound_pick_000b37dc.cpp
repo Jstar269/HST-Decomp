@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b37dc end=0x000b3b90 symbol=FUN_000b37dc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: the sound id lives in a one-int struct (SoundId) so MWCC keeps the default-case `id == 0xd0` test unfolded (`move v0,s0; bne s0,v0`), and the two clamp operands are named floats declared first so their const& temporaries take the top frame slots. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: the sound id lives in a one-int struct (SoundId) so MWCC keeps the default-case `id == 0xd0` test unfolded (`move v0,s0; bne s0,v0`), and the two clamp operands are named floats declared first so their const& temporaries take the top frame slots. */
 enum { SOUND_NONE = 0xd0 };  /* no sound selected */
 
 struct CVec {

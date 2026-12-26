@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a2450 end=0x001a3fe0 symbol=FUN_001a2450 lang=c++ rodata=0x002c2e4c */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Buttons of the character confirmation screen: on the main row, in its menu, and on each page of the menu. */
 #include "hst/kak_manager.h"
 #include "hst/pad_state.h"

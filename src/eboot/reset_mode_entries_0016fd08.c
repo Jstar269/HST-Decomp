@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016fd08 end=0x0016fd94 symbol=FUN_0016fd08 lang=c99 */
 /* Clone of src/sharing_main/reset_mode_entries_0017bf54.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Obj Obj;

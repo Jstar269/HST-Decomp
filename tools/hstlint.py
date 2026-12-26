@@ -22,7 +22,7 @@ Checks:
               a clone only when its exemplar is new too, hstclean.refused_offset_casts): refused (exit 1); every new
               match reaches fields through typed members
   gate        the fake-match gate of tools/hstgate.py (asm that emits instructions, .word/.byte/.incbin, code-emitting
-              pragmas, extra= headers); gate-idiom lists the sources with an allowed register asm binding
+              pragmas, extra= headers); gate-idiom lists the sources with an allowed use of asm or a steering pragma
   protos      functions/globals declared with different types in different sources (whole-tree
               consistency: a unified decomp needs one declaration per symbol)
 """
@@ -39,18 +39,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstgate
 import hstmatch as M
 
-# The note kinds the campaign importer accepts (campaign reports/import_hst_sources_v14.py KIND_PATTERNS; keep
+# The note kinds the campaign importer accepts (campaign reports/import_hst_sources_v15.py KIND_PATTERNS; keep
 # them identical): a note the importer cannot classify keeps the source out of the ledger.
 NOTE_KINDS = (("clone", re.compile(r"Clone of src/\S+ \(hstclone\.py tag [\w./-]+\)")),
-              ("corrected", re.compile(r"Ghidra pseudocode \(hstgen\.py tag [^)]+\) corrected by hand")),
+              ("corrected", re.compile(r"Ghidra pseudocode \(hstgen\.py tag [^)]+\) corrected by (?:hand|an AI agent)\b"
+                                      r"|Ghidra pseudocode \(hstgen\.py tag [^)]+\),? refined by hstperm\.py\b")),
               ("generated", re.compile(r"Mechanical translation of Ghidra pseudocode \(hstgen\.py tag [\w./-]+\)")),
               ("library", re.compile(r"Library source: (?:newlib|GCC \d+\.\d+\.\d+) ")),
               ("template", re.compile(r"[^.;]*\(template instance, hsttmpl\.py tag [\w./-]+\)")),
-              ("hand", re.compile(r"Hand-written reconstruction\b")))
+              ("hand", re.compile(r"Hand-written reconstruction\b")),
+              ("agent", re.compile(r"(?:Reconstruction by an AI agent|AI-assisted reconstruction)\b")))
 # One-line comments that may sit between the header and the note: the docs/DATA-TABLES.md pointers added to the
 # sources that load a data table ("/* LoadAiShotTable: data/...; see docs/DATA-TABLES.md */").
 ANNOTATIONS_BEFORE_NOTE = 2
-LEADING_COMMENT = re.compile(r"[ \t]*\n?[ \t]*/\*(.*?)\*/", re.S)
+# A file a note names: a path below one of the folders sources come from, or a name that ends in a function's address.
+# Names of the game's own source files (from its asserts) and newlib paths are neither.
+NOTE_FILE = re.compile(r"(?:src|wip|try|inputs)/(?:[\w.-]+/)*[\w.-]+\.(?:cpp|c)\b"
+                       r"|(?<![\w/.-])(?:[\w-]+/)*\w+_[0-9a-f]{8}\.(?:cpp|c)\b")
+LEADING_COMMENT = re.compile(r"[ \t]*(?:\r?\n)?[ \t]*/\*(.*?)\*/", re.S)
 
 
 def note_kind(comment: str) -> str | None:
@@ -83,6 +89,23 @@ def provenance_note(text: str) -> tuple[str | None, str]:
             break
         pos = m.end()
     return None, seen[0] if seen else ""
+
+
+def file_names(tree: set[str]) -> set[str]:
+    """The names of the files in `tree` without their folders, for missing_note_files."""
+    return {p.rsplit("/", 1)[-1] for p in tree}
+
+
+def missing_note_files(text: str, tree: set[str], names: set[str]) -> list[str]:
+    """The files the note comments of a source name (NOTE_FILE) that `tree`, the paths of the repository, does not hold;
+    `names` is file_names(tree). A path may leave out src/ or wip/; a bare name may stand for a file in any folder. Library notes name upstream files
+    and are not looked at."""
+    import hstclean
+    if provenance_note(text)[0] == "library":
+        return []
+    found = dict.fromkeys(m.group(0) for c in hstclean.note_comments(text) for m in NOTE_FILE.finditer(c))
+    return [q for q in found if not (q in tree or f"src/{q}" in tree or f"wip/{q}" in tree
+                                     or ("/" not in q and q in names))]
 
 
 DUPCOND = re.compile(r"if\s*\(([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)\)\s*\{\s*\n?\s*if\s*\(\1\)")
@@ -133,6 +156,8 @@ def main() -> int:
     gate_kinds = defaultdict(int)
     decls = defaultdict(lambda: defaultdict(list))
     new = hstclean.new_sources(M.ROOT) or set()
+    tree = {p.relative_to(M.ROOT).as_posix() for d in ("src", "wip") for p in (M.ROOT / d).rglob("*") if p.is_file()}
+    names = file_names(tree)
     for p in sorted((M.ROOT / "src").rglob("*")):
         if p.suffix not in (".c", ".cpp"):
             continue
@@ -162,6 +187,8 @@ def main() -> int:
         if kind is None and rel not in flags["header"]:
             flags["header"].append(rel)
         kinds[kind or "unknown"] += 1
+        if missing_note_files(text, tree, names):
+            flags["note-file"].append(rel)
         if "matching idiom" in note:
             flags["idiom-noted"].append(rel)
         if hstclean.offset_casts(text):
@@ -211,7 +238,10 @@ def main() -> int:
     if flags.get("crash-word"):
         print(f"CRASH WORDS: {len(flags['crash-word'])} file(s) hold a word that is read as a compiler crash when a warning "
               "quotes it; rename it (--show crash-word)")
-    return 1 if flags.get("gate") or flags.get("offset-cast-new") or flags.get("crash-word") else 0
+    if flags.get("note-file"):
+        print(f"NOTE FILES: {len(flags['note-file'])} source(s) name a file in their note that is not in the tree "
+              "(--show note-file)")
+    return 1 if any(flags.get(k) for k in ("gate", "offset-cast-new", "crash-word", "note-file")) else 0
 
 
 if __name__ == "__main__":

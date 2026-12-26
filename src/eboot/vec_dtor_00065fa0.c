@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00065fa0 end=0x00066004 symbol=FUN_00065fa0 lang=c99 */
 /* Clone of src/eboot/vec_dtor_00146ce0.c (hstclone.py tag c40): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: the delete call (0xa00) takes *param_1 as argument (Ghidra dropped it); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: the delete call (0xa00) takes *param_1 as argument (Ghidra dropped it); exact match verified; names and types await human review. */
 
 extern void FUN_00000a00(void *);
 extern void FUN_00066004();

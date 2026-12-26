@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0021465c end=0x00214960 symbol=FUN_0021465c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/player_setup_00205df4.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/player_setup_00205df4.cpp); exact match verified; names and types await human review. */
 /* Dress a player model: free the old slots and motions, apply the new outfit and load what it needs. */
 struct Outfit {
     int character;            /* 0x00 */

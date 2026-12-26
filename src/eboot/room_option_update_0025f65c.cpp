@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f65c end=0x00261364 symbol=FUN_0025f65c lang=c++ rodata=0x002ca800 helpers=FUN_0025efd4@0x0025efd4-0x0025f000 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the option menu of a game with others: moves the cursor past the rows that are fixed, takes over what the
    host has announced, then changes an option, draws lots for all of them or finishes the menu, and shows the rows, the
    icons of the teams, the court and the help. */

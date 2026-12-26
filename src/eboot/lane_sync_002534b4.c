@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002534b4 end=0x002535e0 symbol=FUN_002534b4 lang=c99 */
-/* Hand-written reconstruction from the disassembly (restructured from a near-miss wip draft); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from a near-miss wip draft); exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/info_rec.h"
 

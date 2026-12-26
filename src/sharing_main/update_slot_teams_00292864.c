@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00292864 end=0x002929dc symbol=FUN_00292864 lang=c99 */
 /* Clone of src/eboot/update_slot_teams_0028144c.c (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern void *DAT_003ea8e8;
 extern unsigned char DAT_003eaaf6;

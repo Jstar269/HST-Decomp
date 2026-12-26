@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00294878 end=0x00294b88 symbol=FUN_00294878 lang=c++ */
-/* Hand-written reconstruction: port of bitset_params_00283358.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bitset_params_00283358.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Reent {
     char pad0[0xc];
     void *err;

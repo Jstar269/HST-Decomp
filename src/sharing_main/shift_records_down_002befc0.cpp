@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002befc0 end=0x002bf13c symbol=FUN_002befc0 lang=c++ */
-/* Hand-written reconstruction: port of shift_records_down_002af5b0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shift_records_down_002af5b0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" char DAT_003abef4[], DAT_003abfc4[], DAT_003abf44[];
 extern "C" void FUN_002be7c0(const char *, ...);
 

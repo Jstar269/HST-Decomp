@@ -22,7 +22,7 @@ and note line unchanged. Clones of library sources (`Clone of src/... (hstclone.
 `Library source:` note) are re-derived from their regenerated exemplar with hstclone.py's own address
 substitution. Every regenerated file is staged under try/lib-regen-<tag>/ and written over its source only
 when hstmatch.py reports EXACT for it; the others are reported with the staged path for diagnosis.
-Files that are not library sources (and the hand-adapted kernel_rem_pio2f sources) are skipped.
+Files that are not library sources (and the adapted kernel_rem_pio2f sources) are skipped.
 """
 from __future__ import annotations
 

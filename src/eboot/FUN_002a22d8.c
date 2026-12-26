@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a22d8 end=0x002a234c symbol=FUN_002a22d8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 typedef struct ShortRect {
   char pad00[4];

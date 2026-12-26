@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a673c end=0x001a680c symbol=FUN_001a673c lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip near miss vec_assign_001a673c as hint); exact match verified; matching idiom: `int n = bytes / 4;` for the count but `(long)bytes / (long)4` for the size update and `(last - first) * 4` for the copy length (MWCC CSEs all three otherwise); the empty by-value `False` tag is the grow call's 3rd argument; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss vec_assign_001a673c as hint); exact match verified; matching idiom: `int n = bytes / 4;` for the count but `(long)bytes / (long)4` for the size update and `(last - first) * 4` for the copy length (MWCC CSEs all three otherwise); the empty by-value `False` tag is the grow call's 3rd argument; names and types await human review. */
 struct False {};
 struct IntVec {
     int *data;

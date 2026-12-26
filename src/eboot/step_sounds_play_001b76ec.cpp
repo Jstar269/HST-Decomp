@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b76ec end=0x001b7b40 symbol=FUN_001b76ec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Plays a player's step sounds: when the running animation passes a foot-contact frame, the cue starts at that foot
    (walk and, more quietly, slow walk) or at the player's position (the three slides). */
 struct Vec4 {

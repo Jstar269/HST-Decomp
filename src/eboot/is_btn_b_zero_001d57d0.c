@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d57d0 end=0x001d57f0 symbol=FUN_001d57d0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Btn {
     signed char a : 2;

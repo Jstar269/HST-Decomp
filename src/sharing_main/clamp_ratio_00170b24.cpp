@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00170b24 end=0x00170bc4 symbol=FUN_00170b24 lang=c++ */
 /* Clone of src/eboot/clamp_ratio_001646a0.cpp (hstclone.py tag om2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idiom: the ratio must be an IN-PLACE divide of a variable that already holds
 // the numerator (`float f = t - first; f = f / (last - first);`). The one-expression
 // spelling `(t - first) / (last - first)` puts the numerator in the dead call-result FPR

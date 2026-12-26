@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001858ec end=0x0018593c symbol=FUN_001858ec lang=c99 */
 /* Clone of src/eboot/find_ptr_index_c_00179260.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Searches the pointer array at +0x0208 (each element points to the int that is compared) for the value
    param_2 and returns its index, or 0x7fffffff when the array is empty / the value is not in it.
    Sibling of find_ptr_index_001791a8.c (the same code with the array at +0x1e4).

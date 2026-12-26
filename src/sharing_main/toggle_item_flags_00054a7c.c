@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00054a7c end=0x00054b5c symbol=FUN_00054a7c lang=c99 */
 /* Clone of src/eboot/toggle_item_flags_00053f30.c (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the two nested lists of a scene object (the list head is the member at +8 plus 0x10) and sets or
    clears bit 0x10 of the flag u8 at +0x33 of every leaf item, depending on the mode argument.
    Names provisional. */

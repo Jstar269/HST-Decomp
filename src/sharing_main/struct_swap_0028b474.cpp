@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028b474 end=0x0028b5d0 symbol=FUN_0028b474 lang=c++ */
 /* Clone of src/eboot/struct_swap_0027a190.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Inline three-way exchange of a 48-byte record (5 bytes, 5 ints, 5 floats): the temp copy is one block copy through $f registers, the two writes back are member-wise, which is how the compiler expands an assignment between records that hold arrays. */
 struct T {
     unsigned char c[5];

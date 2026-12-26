@@ -5,7 +5,8 @@ directives, code-emitting pragmas, `extra=` in src/) is reported as EXACT_FAILS_
 
 Each source file starts with a header comment:
     /* HSTMATCH module=EBOOT.BIN start=0x001a4bc8 end=0x001a4c1c symbol=FUN_001a4bc8 lang=c99 */
-Optional keys: rodata=0xADDR (place .rodata), extra="..." (experimental extra compiler flags;
+Optional keys: rodata=0xADDR (place .rodata; data=, sdata=, sbss=, bss= and vtables= work the same way: `.vtables` is where
+mwccpsp writes the virtual function tables of the classes a C++ source defines), extra="..." (experimental extra compiler flags;
 a source that needs extra flags is reported as such, never as a profile match),
 helpers=NAME@0xSTART-0xEND[,NAME@0xSTART-0xEND...] (same-file helpers at their OWN retail addresses, below).
 
@@ -20,6 +21,8 @@ function the object defines must be the header symbol or a listed helper (UNPLAC
 alone in its section, and the file is EXACT only when EVERY function equals the retail bytes at its own address; a
 helper that differs makes the whole file a MISMATCH. The header's start/end/symbol stay the target's: that range is
 the one the source claims (the ledger counts a helper's bytes through its own one-function source).
+A helper may also be a thunk the compiler wrote for a class with a virtual base, under the name it gives it:
+`@112@304@__dt__9PulsePaneFv` (the base's offset in the object, the place of the correction in the base, the function).
 
 Build: mwccpsp (decomp.me build, run with wibo in WSL) -> object; PSPDEV psp-ld links the object
 with .text at `start` and defines only the object's undefined symbols from symbols/<module>.txt;
@@ -64,6 +67,11 @@ PROFILE = {
     # `#pragma opt_strength_reduction off` themselves.
     "flags": '-c -O4,p -sdatathreshold 0',
 }
+# Older builds of the same compiler from the same kit, with the same flags: {cc= name: build}. For CodeWarrior's C++
+# runtime only, which came to the game as a compiled library (owner decision 2026-12-25): tools/hstgate.py refuses them
+# for every other function. A runtime function that build 219 reproduces too stays on build 219. 192 to 205 fit, not told
+# apart: 192, 201 and 205 reproduce the whole block, 180 and 210 do not (docs/MWCC-NOTES.md, 2026-12-25).
+OLDER_MWCC_BUILDS = {"mwcc205": "205"}
 HEADER = re.compile(r"/\*\s*HSTMATCH\s+(.*?)\*/", re.S)
 # SDK objects are GCC output: the decomp.me Sony psp-gcc kits (i386 Linux, native WSL copies under the
 # configured gcc_home). Header `cc=<profile>` selects one; flags are provisional until the SDK profile is settled.
@@ -74,7 +82,10 @@ HEADER = re.compile(r"/\*\s*HSTMATCH\s+(.*?)\*/", re.S)
 # `j` between blocks); no -mext variant, because no known -O0 object uses ext/ins.
 # gcc171n-O2 / gcc333xn-O2: the sound library, built with -fno-strict-aliasing; tools/hstgate.py refuses them outside
 # that library's ranges in data/sdk-gcc4-units.json.
-GCC_LIBRARY_PROFILES = {"gcc171l-O2": " -gstabs -fno-builtin", "gcc171n-O2": " -fno-strict-aliasing"}
+# gcc171a-O2: memcpy only (tools/hstgate.py). The option goes to the assembler and changes how it writes newlib's two
+# assembly statements, `ulw` and `usw`; the compiler's output is that of gcc171-O2.
+GCC_LIBRARY_PROFILES = {"gcc171l-O2": " -gstabs -fno-builtin", "gcc171n-O2": " -fno-strict-aliasing",
+                        "gcc171a-O2": " -Wa,-march=allegrex2"}
 GCC333_LIBRARY_PROFILES = {"gcc333xl-O2": " -gstabs -fno-builtin", "gcc333xb-O2": " -fno-builtin",
                            "gcc333xa-O2": " -fno-builtin -falign-loops=64",
                            "gcc333xn-O2": " -fno-strict-aliasing"}
@@ -113,6 +124,11 @@ GCC_PROFILE_NAMES = (frozenset(f"gcc{v}{x}-{o}" for v in ("131", "171") for o in
                      | frozenset(GCC333_LIBRARY_PROFILES))
 GCC4_PROFILE_KIT = "gcc4_home"    # profile records of the open-source GCC profiles name their kit directory
 _gcc_profiles: dict | None = None
+
+
+def mwcc_build(cc: str) -> str | None:
+    """The mwccpsp build of a cc= profile, or None when the profile is not mwccpsp."""
+    return PROFILE["build"] if cc == "mwcc219" else OLDER_MWCC_BUILDS.get(cc)
 
 
 def campaign_root() -> Path:
@@ -253,7 +269,8 @@ def parse_header(path: Path) -> dict:
     return fields
 
 
-HELPER = re.compile(r"([A-Za-z_]\w*)@(0x[0-9A-Fa-f]{1,8})-(0x[0-9A-Fa-f]{1,8})")
+# a function, or a thunk of a virtual base under the compiler's own name, @<offset>@<offset>@<function>: `@` in no other form
+HELPER = re.compile(r"((?:@[1-9][0-9]*@[1-9][0-9]*@)?[A-Za-z_]\w*)@(0x[0-9A-Fa-f]{1,8})-(0x[0-9A-Fa-f]{1,8})")
 
 
 def parse_helpers(value: str, h: dict, path: Path | str = "") -> list[tuple[str, int, int]]:
@@ -416,11 +433,11 @@ def module_bytes(cache: dict, module: str):
     return cache[module]
 
 
-PLACED_WITH_CONTENTS = (".rodata", ".data", ".sdata")
+PLACED_WITH_CONTENTS = (".rodata", ".data", ".sdata", ".vtables")
 
 
 def target_references(obj: bytes, h: dict):
-    """(undefined names, section names) that relocations INSIDE the compared function refer to, or
+    """(undefined names, section names) that relocations INSIDE the compared function and the placed sections refer to, or
     (None, None) when that cannot be determined (then every name and section is required, as before).
     The compared function is the header symbol, over max(its size, the header span)."""
     sections = elf_sections(obj)
@@ -441,9 +458,13 @@ def target_references(obj: bytes, h: dict):
             # every function its own), whose relocations this per-section scan does not place in the span
             return None, None
         span_of = {ti: (sym[0], sym[0] + max(sym[1], h["end"] - h["start"]))}
+    # a section the header places is compared as a whole, so what it refers to counts as well: a virtual function that
+    # only a placed .vtables names must have an address (as a placeholder, 0, it would equal retail's slot of a pure one)
+    span_of |= {i: (0, 1 << 32) for i, (n, _s) in enumerate(sections)
+                if n in PLACED_WITH_CONTENTS and n.strip(".") in h}
     ref_names, ref_sections = set(), set()
     for n, s in sections:
-        if s[1] != 9 or s[7] not in span_of:  # SHT_REL applying to a compared .text
+        if s[1] != 9 or s[7] not in span_of:  # SHT_REL applying to a compared section
             continue
         lo, hi = span_of[s[7]]
         for k in range(s[5] // 8):
@@ -785,11 +806,11 @@ def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) 
             lang = "-x c++" if h["lang"] == "c++" else "-x c"
             bprefix = f"-B {g['B']} " if g["B"] else ""
             compiler = f"{g['driver']} {bprefix}-c {gflags} {lang}"
-        elif cc != "mwcc219":
+        elif mwcc_build(cc) is None:
             raise SystemExit(f"{p}: unknown compiler profile cc={cc}")
         else:
             native = native_dir()
-            compiler = (f"MWCIncludes=$HSTINC $N/wibo $N/builds/{PROFILE['build']}/mwccpsp.exe {flags} "
+            compiler = (f"MWCIncludes=$HSTINC $N/wibo $N/builds/{mwcc_build(cc)}/mwccpsp.exe {flags} "
                         f"-lang {shlex.quote(h['lang'])}")
         cmds.append(f"{stage_source(p, expected_sha(getattr(args, 'expected', None), p), log, 'hstmatch')}cd $t && "
                         f"{compiler} {extra} -o obj.o {shlex.quote(p.name)} "
@@ -851,7 +872,7 @@ def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) 
         if h.get("helpers"):
             # same-file helpers: every function at its own retail address (see the module docstring)
             cc = h.get("cc", "mwcc219")   # this source's profile (not the last one the compile loop saw)
-            if cc != "mwcc219":
+            if mwcc_build(cc) is None:
                 results[p] = ("UNPLACED_FUNCTION", f"helpers= needs one .text section per function (mwccpsp); cc={cc}")
                 continue
             fsecs, why = function_sections(obj, placed_functions(h))
@@ -871,7 +892,7 @@ def build_and_compare(args, flags: str, jobs: list, caches: dict | None = None) 
             text_idx = names.index(".text") if ".text" in names else -1
             text_off[p] = next((v for n, v, s, i, sh in elf_symbols(obj) if n == h["symbol"] and sh == text_idx), 0)
             placed = [f"-Ttext=0x{h['start'] - text_off[p]:08x}"]
-        for sec in (".rodata", ".data", ".sdata", ".sbss", ".bss"):
+        for sec in (*PLACED_WITH_CONTENTS, ".sbss", ".bss"):
             if sec in sections and sections[sec][5]:
                 key = sec.strip(".")
                 if key not in h and ref_sections is not None and sec not in ref_sections:

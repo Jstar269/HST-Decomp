@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019ca44 end=0x0019ca84 symbol=FUN_0019ca44 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/view_params.h"
 
 /* Half of the degrees-to-radians factor (pi / 360). */

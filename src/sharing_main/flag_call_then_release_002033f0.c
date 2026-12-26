@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002033f0 end=0x00203440 symbol=FUN_002033f0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (port of the matched EBOOT twin src/eboot/flag_call_then_release_001f4df0.c with the Sharing addresses); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (port of the matched EBOOT twin src/eboot/flag_call_then_release_001f4df0.c with the Sharing addresses); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_group.h"
 

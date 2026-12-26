@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024e55c end=0x0024e600 symbol=FUN_0024e55c lang=c99 */
 /* Clone of src/eboot/dispatch_mode_transition_0023e3c4.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted if/else to if (param_2 > 0); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted if/else to if (param_2 > 0); exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

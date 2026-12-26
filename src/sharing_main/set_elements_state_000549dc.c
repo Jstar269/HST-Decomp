@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000549dc end=0x00054a7c symbol=FUN_000549dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by hand: parameter ordering (self, flag, float value), typed element struct and loop scheduling; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by an AI agent: parameter ordering (self, flag, float value), typed element struct and loop scheduling; exact match verified; names and types await human review. */
 typedef struct Elem {
   float f0;
   char pad[6];

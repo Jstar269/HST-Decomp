@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f64d8 end=0x000f6690 symbol=FUN_000f64d8 lang=c++ */
-/* Hand-written reconstruction: clone of the source of deleting_dtor_two_ptr_vectors_000fbbcc.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of deleting_dtor_two_ptr_vectors_000fbbcc.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Modelled on src/eboot/FUN_000e6d4c.cpp and erase_entry_by_key_*.cpp: free !(a == b) iterator operator!=, const begin() / non-const end(), `int n = size; shrink(n, Tag())` clear, the out-of-line member destructors called as FUN_ addresses behind duplicated null tests. */
 struct Tag {};
 struct Base {

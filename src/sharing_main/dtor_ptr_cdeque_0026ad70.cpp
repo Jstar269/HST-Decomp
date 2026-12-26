@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026ad70 end=0x0026ae98 symbol=__dt__14Owner_0026ad70Fv lang=c++ */
 /* Clone of src/eboot/dtor_ptr_cdeque_0011d190.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Destructor of an owner of an MSL-style circular deque of pointers: when not empty, delete every element
    from begin() to end() (the iterator wraps at the end of the buffer), then the deque's own destructor

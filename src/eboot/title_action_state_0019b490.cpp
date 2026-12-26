@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019b490 end=0x0019be18 symbol=FUN_0019b490 lang=c++ rodata=0x002c2be4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* TitleResource::ActionState (name from its error text): one frame of the current state of the title screen: voices of
    the start, the choice of the panel, the answers of the save questions, the movie and the way to the next scene. */
 #include "hst/pad_state.h"

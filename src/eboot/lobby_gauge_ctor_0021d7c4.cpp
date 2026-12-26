@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d7c4 end=0x0021da3c symbol=__ct__10C_0021d7c4Fv lang=c++ data=0x002f0814 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002f0814-0x002f086c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002f0814-0x002f086c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/parts_pane.h"
 
 /* Sub-layout page with a virtual Show(int) in slot 1. */

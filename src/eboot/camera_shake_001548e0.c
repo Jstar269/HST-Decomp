@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001548e0 end=0x00154964 symbol=FUN_001548e0 lang=c99 data=0x002dc95c */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed FUN_00020f5c float->long long, aligned 64-bit arg to even register pair, typed FUN_00288414 float parameter in f12; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc95c-0x002dc977) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed FUN_00020f5c float->long long, aligned 64-bit arg to even register pair, typed FUN_00288414 float parameter in f12; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc95c-0x002dc977) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct CameraShakeCmd {

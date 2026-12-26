@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00269a98 end=0x00269b2c symbol=FUN_00269a98 lang=c++ */
 /* Clone of src/eboot/reset_object_flags_002595e8.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Re-initialisation of an object: FUN_00108e6c(this, 1010.0f), FUN_001090f4(this, -1), two calls on the global
    DAT_003751d4 with 0x2000, a virtual slot-10 call on the object at +0x58 when present, then flags +0x54 = 1,
    +0x55 = 0 and FUN_00108f54(this, 0). Names provisional. */

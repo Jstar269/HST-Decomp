@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fef04 end=0x001ff3dc symbol=FUN_001fef04 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/peer_state.h"
 

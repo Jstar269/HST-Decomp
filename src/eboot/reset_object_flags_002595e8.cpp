@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002595e8 end=0x0025967c symbol=FUN_002595e8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Re-initialisation of an object: FUN_00103540(this, 1010.0f), FUN_001037c8(this, -1), two calls on the global
    DAT_002cfc8c with 0x2000, a virtual slot-10 call on the object at +0x58 when present, then flags +0x54 = 1,
    +0x55 = 0 and FUN_00103628(this, 0). Names provisional. */

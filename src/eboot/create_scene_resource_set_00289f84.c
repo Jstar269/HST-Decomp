@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289f84 end=0x0028a230 symbol=FUN_00289f84 lang=c99 data=0x002fec24 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. Data: its string literals (8 strings, 0x002fec24-0x002fed41) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode corrected by hand: allocation failure labels, cleanup returns, and final string selection were matched to retail; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. Data: its string literals (8 strings, 0x002fec24-0x002fed41) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode corrected by an AI agent: allocation failure labels, cleanup returns, and final string selection were matched to retail; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/scene_res.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00002408 end=0x0000259c symbol=FUN_00002408 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/eh_runtime.h"
 
 extern int FUN_000026d8(ActionInfo *info, unsigned int address);

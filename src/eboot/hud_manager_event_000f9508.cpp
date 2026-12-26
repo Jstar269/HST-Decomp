@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f9508 end=0x000fa884 symbol=FUN_000f9508 lang=c++ rodata=0x002c0cf8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Match display: handles one event of the match (service, point, game, replay, result): makes and frees the panes, starts
    and hides them and resets their values. Always returns 0. */
 #pragma inline_depth(8)

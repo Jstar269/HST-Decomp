@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00292eac end=0x00292fa0 symbol=FUN_00292eac lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: declared loop counter before walking pointer to fix s2/s3 register allocation; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: declared loop counter before walking pointer to fix s2/s3 register allocation; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 #include "hst/slot_list_obj.h"

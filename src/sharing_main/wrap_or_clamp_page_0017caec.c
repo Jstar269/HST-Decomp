@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017caec end=0x0017cba8 symbol=FUN_0017caec lang=c99 */
 /* Clone of src/eboot/wrap_or_clamp_page_00170874.c (hstclone.py tag u1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by hand: chained condition for upper bound, f4 declared before count for a3/a2 registers; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a2/v0) corrected by an AI agent: chained condition for upper bound, f4 declared before count for a3/a2 registers; exact match verified; names and types await human review. */
 
 typedef struct Ent {
     int f0;

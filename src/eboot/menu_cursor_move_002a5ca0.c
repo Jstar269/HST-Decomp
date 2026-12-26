@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a5ca0 end=0x002a5e3c symbol=FUN_002a5ca0 lang=c99 */
-/* Hand-written reconstruction from the disassembly (restructured from the near miss wip/draft_002a5ca0.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_002a5ca0.c); exact match verified; names and types await human review. */
 extern unsigned char FUN_001fe080(int, int, int);
 
 typedef struct Menu {

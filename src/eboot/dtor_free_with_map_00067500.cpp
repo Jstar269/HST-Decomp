@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067500 end=0x000675ac symbol=FUN_00067500 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor: installs the derived vtable, calls the seventh virtual (vtable slot at +32),
    feeds the member at +0x3c into FUN_0006792c with the address of the member at +0x40 and the value
    of the member at +0x44, then calls FUN_0001f0f0 and frees the object when the flag is positive.
@@ -7,7 +7,7 @@
    and the three frame locals are declared in the order out / local_8 / local_c but assigned in the
    order local_c / local_8.
    Names provisional. */
-/* Hand-written reconstruction from the disassembly; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; names and types await human review. */
 struct VC {
   virtual void v0();
   virtual void v1();

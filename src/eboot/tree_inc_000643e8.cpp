@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000643e8 end=0x0006445c symbol=FUN_000643e8 lang=c++ */
-/* Hand-written reconstruction: port of tree_dec_0006b584.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tree_dec_0006b584.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct TreeNode000643e8 {
     TreeNode000643e8 *left;
     TreeNode000643e8 *right;

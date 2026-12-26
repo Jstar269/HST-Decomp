@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233178 end=0x00233324 symbol=FUN_00233178 lang=c++ rodata=0x002d9fa4 */
 /* Clone of src/eboot/set_slot_entry_00223c04.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the switch is on 'kind - 1' with a 'case -1:' sharing the default body, which gives retail's addiu -1 / addiu +1 table index); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the switch is on 'kind - 1' with a 'case -1:' sharing the default body, which gives retail's addiu -1 / addiu +1 table index); names and types await human review. */
 struct Obj {
   char pad[0x78];
   int cur;

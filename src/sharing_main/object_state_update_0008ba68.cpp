@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008ba68 end=0x0008bcf4 symbol=FUN_0008ba68 bss=0x003e19f4 lang=c++ */
-/* Hand-written reconstruction: port of object_state_update_0008a3a8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of object_state_update_0008a3a8.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/scene.h"
 #include "hst/pad_state.h"
 

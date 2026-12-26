@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001090f4 end=0x001091c4 symbol=FUN_001090f4 lang=c++ data=0x0037fa28 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::v5), value)) over a vector<Elem *> member at +4
    {data, size, cap}; the method is virtual slot 5 taking a short, so the 12-byte pointer-to-member in .data
    is {0, 28, 0} and is called through the runtime helper __ptmf_scall (0x100c). Names provisional. */

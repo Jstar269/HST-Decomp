@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a28d4 end=0x002a2988 symbol=FUN_002a28d4 lang=c99 */
-/* Hand-written reconstruction from the disassembly (the out-of-line copy of the stop request that src/sharing_main/dtor_send_stop_request_002a2c94.c inlines; the "request is full" warning arm falls through to the shared final `return 1`, which gives retail its own out-of-line `li v0,1` block and the copied `b; li v0,1`); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (the out-of-line copy of the stop request that src/sharing_main/dtor_send_stop_request_002a2c94.c inlines; the "request is full" warning arm falls through to the shared final `return 1`, which gives retail its own out-of-line `li v0,1` block and the copied `b; li v0,1`); exact match verified; names and types await human review. */
 typedef struct Svc {
   char pad0[0x28];
   unsigned char ready;

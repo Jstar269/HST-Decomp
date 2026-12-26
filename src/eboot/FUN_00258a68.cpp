@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00258a68 end=0x0025950c symbol=FUN_00258a68 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: SetPos takes its offset by const reference so the offset load stays inside the null test; the id count is an explicit goto loop with a separate unsigned counter; the entry-kind test is a switch with case 1 before 'case 3: default:'; IsNull as !(p != 0) in a bool helper, as in FUN_0025950c); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: SetPos takes its offset by const reference so the offset load stays inside the null test; the id count is an explicit goto loop with a separate unsigned counter; the entry-kind test is a switch with case 1 before 'case 3: default:'; IsNull as !(p != 0) in a bool helper, as in FUN_0025950c); names and types await human review. */
 extern char DAT_002c0e18[];
 extern char DAT_002c0e1c[];
 extern char DAT_002c0e20[];

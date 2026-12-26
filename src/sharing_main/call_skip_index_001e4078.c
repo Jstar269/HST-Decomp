@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e4078 end=0x001e40e8 symbol=FUN_001e4078 lang=c99 */
 /* Clone of src/eboot/call_skip_index_001d6288.c (hstclone.py tag fm2od3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (rolled i*4 dispatch loop kept by pragmas); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (rolled i*4 dispatch loop kept by pragmas); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #pragma opt_unroll_loops off
 

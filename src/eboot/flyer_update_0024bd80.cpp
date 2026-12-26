@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024bd80 end=0x0024ce70 symbol=FUN_0024bd80 lang=c++ data=0x002fbd1c helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
 /* One frame of a court passer-by (runner, swallow, wolf, dolphin, jet ...): waits for a rally in which it may appear,
    then moves along its line or curve with its sound, and waits again at the end. */
 

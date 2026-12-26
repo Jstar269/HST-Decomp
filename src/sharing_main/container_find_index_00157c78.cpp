@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157c78 end=0x00157d48 symbol=FUN_00157c78 lang=c++ */
 /* Clone of src/eboot/container_find_index_0014c274.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct input_iterator_tag {};
 struct forward_iterator_tag : input_iterator_tag {};

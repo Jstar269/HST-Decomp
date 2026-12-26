@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bd6a4 end=0x000bd704 symbol=FUN_000bd6a4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. (matching idiom: the byte offset is held in an `int off` local so the addu's operands come out as offset+base) */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. (matching idiom: the byte offset is held in an `int off` local so the addu's operands come out as offset+base) */
 typedef struct {
   int pad;
   void *dst;

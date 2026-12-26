@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e8cc4 end=0x000e8f90 symbol=FUN_000e8cc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 752-byte
    element: int id, five floats, and a 704-byte tail whose copy constructor is a real out-of-line call (0x5b9d0),
    so the 12-byte gaps at +4 and +0x24 are never copied. max_size 0x00572620 = 0xffffffff/752. The frame needs the

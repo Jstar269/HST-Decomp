@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1614 end=0x001e185c symbol=FUN_001e1614 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Deletes the owned polymorphic objects (virtual deleting dtor, slot 0) and the POD array DAT_0034a130
 // (delete[] -> __dla__FPv), nulling each pointer; `if (p) { delete p; p = 0; }` gives the two null tests.
 // One VObj type stands for the members' (unknown) classes; Ghidra's DAT_0000175c is the member offset 0x175c.

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002607c4 end=0x002608f4 symbol=FUN_002607c4 lang=c++ data=0x003a564c */
 /* Clone of src/eboot/load_items_array_00250470.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003a564c-0x003a56b2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: `p = alloc(0x48); if (p) p = ctor(p); self->field = p;` merged-store idiom and `FUN_00051d38(2000.0f, ...)` float first argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: `p = alloc(0x48); if (p) p = ctor(p); self->field = p;` merged-store idiom and `FUN_00051d38(2000.0f, ...)` float first argument; exact match verified; names and types await human review. */
 struct Obj_00051ad8 {
     virtual ~Obj_00051ad8();
 };

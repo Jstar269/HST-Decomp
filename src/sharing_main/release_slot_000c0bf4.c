@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c0bf4 end=0x000c0c80 symbol=FUN_000c0bf4 lang=c99 */
-/* Hand-written reconstruction: port of release_slot_000bd6a4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of release_slot_000bd6a4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
   int pad;
   void *dst;

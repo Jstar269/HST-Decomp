@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00101430 end=0x00101604 symbol=FUN_00101430 lang=c99 data=0x0037f164 */
 /* Clone of src/eboot/draw_waiting_rect_000fbcf4.c (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0037f164-0x0037f174) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef struct {
     unsigned char pad[0x4c];
     unsigned char flag;

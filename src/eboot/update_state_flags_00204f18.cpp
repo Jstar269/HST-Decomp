@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00204f18 end=0x0020507c symbol=FUN_00204f18 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: retail has two call sites of FUN_00204c88 (one per arm of the flag test), so both arms spell the call;
    the two Info bytes are read into locals before the test. */
 #include "hst/chrsel_unit.h"

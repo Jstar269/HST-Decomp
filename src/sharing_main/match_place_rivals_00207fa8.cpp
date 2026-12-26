@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00207fa8 end=0x00208628 symbol=FUN_00207fa8 lang=c++ helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of match_place_rivals_001f98f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers of the two characters are read a second time as numbers, because retail loads them again for the last argument; the difficulty is a reference to a constant, because retail keeps the 3 in a register. */
+/* Reconstruction by an AI agent: port of match_place_rivals_001f98f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers of the two characters are read a second time as numbers, because retail loads them again for the last argument; the difficulty is a reference to a constant, because retail keeps the 3 in a register. */
 #include "hst/match_profile.h"
 
 struct Prize {

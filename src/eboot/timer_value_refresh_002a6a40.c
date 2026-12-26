@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a6a40 end=0x002a6b30 symbol=FUN_002a6a40 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Child {
     unsigned char pad0[0x24];
     int a;

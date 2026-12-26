@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018c4dc end=0x0018c660 symbol=FUN_0018c4dc lang=c99 data=0x002e0bc4 */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the table store chained into the null test); names and types await human review. Data: its string literals (4 strings, 0x002e0bc4-0x002e0c15) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the table store chained into the null test); names and types await human review. Data: its string literals (4 strings, 0x002e0bc4-0x002e0c15) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern char DAT_0030ebf4[];
 extern int DAT_00341530;
 extern int DAT_0034156c;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ce280 end=0x001ce318 symbol=FUN_001ce280 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/range_obj.h"
 
 extern "C" float fabsf(float);

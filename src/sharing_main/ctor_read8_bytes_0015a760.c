@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015a760 end=0x0015a7e0 symbol=FUN_0015a760 lang=c99 */
 /* Clone of src/eboot/ctor_read8_bytes_0014e7d0.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor: writes the vtable (0x3b16d8, then the base vtable 0x3b154c), clears the byte at +0x04,
    calls FUN_0015b050 on the argument and then reads eight bytes with FUN_0015b000 into the bytes at
    +0x08..+0x0f; returns the object pointer.

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022eb38 end=0x0022ecc4 symbol=FUN_0022eb38 lang=c++ */
 /* Twin of src/eboot/screen_ctor_lobby_point_0021f5c4.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 
 #include "hst/screen_part.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a2efc end=0x002a2fe0 symbol=FUN_002a2efc lang=c++ */
 /* Clone of src/eboot/thread_create_wrapper_002918f0.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct V { float v[3]; };
 
 extern "C" char DAT_003a8910[];

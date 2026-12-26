@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00112638 end=0x00112a80 symbol=FUN_00112638 lang=c++ */
-/* Hand-written reconstruction: port of pulse_setup_0010c2c0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of pulse_setup_0010c2c0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Tag {};
 

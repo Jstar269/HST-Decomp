@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025bf88 end=0x0025d078 symbol=FUN_0025bf88 lang=c++ data=0x003a46f4 helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Hand-written reconstruction: port of flyer_update_0024bd80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
+/* Reconstruction by an AI agent: port of flyer_update_0024bd80.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
 /* One frame of a court passer-by (runner, swallow, wolf, dolphin, jet ...): waits for a rally in which it may appear,
    then moves along its line or curve with its sound, and waits again at the end. */
 

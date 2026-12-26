@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00060cac end=0x00060da0 symbol=FUN_00060cac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* TIM2 picture image lookup (the layout of the TIM2 texture format: 48-byte picture header with HeaderSize at +0xc and
    MipMapTextures at +0x11, followed by the mipmap header whose MMImageSize[] table starts at +0x10): returns the image
    data of mipmap level `mipmap`, or 0 when the picture has fewer levels. The Sharing build compiles it as C++ (the

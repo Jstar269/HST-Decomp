@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005cfb4 end=0x0005d0e4 symbol=FUN_0005cfb4 lang=c++ */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the disassembly, from the earlier drafts in wip/read_container_0005cfb4.cpp (lanes u1r5-3, rt1 and hst-camera-near), restructured; push_back takes an unused by-value empty tag, as the library vector does; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the disassembly, from earlier drafts (lanes u1r5-3, rt1 and hst-camera-near), restructured; push_back takes an unused by-value empty tag, as the library vector does; exact match verified; names and types await human review. */
 
 /* Empty tag that the standard library's vector passes by value to its out-of-line growth function. */
 struct GrowTag {};

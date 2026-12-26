@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021acb4 end=0x0021ae88 symbol=FUN_0021acb4 lang=c++ rodata=0x002c9954 */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (112/117 words, 5 words short, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (112/117 words, 5 words short, see trailing comments); names and types await human review. */
 class Owner {
 public:
     virtual void m0();

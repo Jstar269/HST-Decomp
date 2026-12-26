@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a84c0 end=0x000a8608 symbol=FUN_000a84c0 lang=c++ */
-/* Hand-written reconstruction: clone of the source of clamped_y_band_check_000aaeb4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of clamped_y_band_check_000aaeb4.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Follows the sibling src/sharing_main/clamp_vec4_x_000aaba8.cpp (same x clamp); FUN_00022434 takes the two vectors Ghidra dropped (a1/a2 passed through); y is read into a local before the two context calls, so it stays in $f20. */
 struct Vec4 {
     float x, y, z, w;

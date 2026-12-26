@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a5bcc end=0x000a6868 symbol=FUN_000a5bcc lang=c++ data=0x0037ab7c */
-/* Hand-written reconstruction: port of player_push_out_000a3460.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_push_out_000a3460.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Where a player ends up who wants to walk from one place to another: keeps them on their part of the court, lets them slide along the walls and props in the way and, when they stand on a prop they can set off, sets it off with the fitting motion. */
 #pragma inline_depth(8)
 

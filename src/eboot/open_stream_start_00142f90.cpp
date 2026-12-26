@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00142f90 end=0x001430c4 symbol=FUN_00142f90 lang=c++ data=0x002dbb7c */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ virtual call (slot 2) on the device with 6 arguments, flag ternary reversed (modeFlag != 0 ? 3 : 1), float first argument 0.0f (f12) to FUN_0005f030, float fields copied, typed structs; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dbb7c-0x002dbb8a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ virtual call (slot 2) on the device with 6 arguments, flag ternary reversed (modeFlag != 0 ? 3 : 1), float first argument 0.0f (f12) to FUN_0005f030, float fields copied, typed structs; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dbb7c-0x002dbb8a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Dev {
   virtual void d0();
   virtual void d1();

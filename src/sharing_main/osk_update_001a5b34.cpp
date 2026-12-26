@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a5b34 end=0x001a5c44 symbol=FUN_001a5b34 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 struct OskObj {
     char pad00[0x7c];
     int state;

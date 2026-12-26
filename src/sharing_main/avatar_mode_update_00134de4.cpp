@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00134de4 end=0x00135204 symbol=FUN_00134de4 lang=c++ */
 /* Clone of src/eboot/avatar_mode_update_00129b74.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: the dot product is an inline LengthSq() (a direct FUN_00022500 call inside the compare loads the threshold global before the call and keeps it in $f20), the walk/run rate is `rate = K / f; rate *= len;` (one expression puts the length first in mul.s), the mode cases are written 0/4/5, 11, 12 (retail tests them in reverse); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: the dot product is an inline LengthSq() (a direct FUN_00022500 call inside the compare loads the threshold global before the call and keeps it in $f20), the walk/run rate is `rate = K / f; rate *= len;` (one expression puts the length first in mul.s), the mode cases are written 0/4/5, 11, 12 (retail tests them in reverse); names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

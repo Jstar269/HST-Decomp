@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cd380 end=0x001cd610 symbol=FUN_001cd380 lang=c99 */
-/* Hand-written reconstruction: port of slot_state_set_001bf62c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_state_set_001bf62c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00391910[];
 extern const char DAT_00391c24[];
 extern const char DAT_00391964[];

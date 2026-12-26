@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017e924 end=0x0017e9b0 symbol=FUN_0017e924 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/light_obj.h"
 
 /* Light settings; only the value at +8 is read. */

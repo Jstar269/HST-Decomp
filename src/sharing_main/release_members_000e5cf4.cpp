@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e5cf4 end=0x000e5d60 symbol=FUN_000e5cf4 lang=c++ */
 /* Clone of src/eboot/release_members_000e172c.cpp (hstclone.py tag c37): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (release of an array member and a polymorphic member); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; release of an array member and a polymorphic member); exact match verified; names and types await human review. */
 
 struct E { E(); int x; };
 struct VD { virtual ~VD(); };

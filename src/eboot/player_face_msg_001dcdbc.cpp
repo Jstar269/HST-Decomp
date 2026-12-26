@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dcdbc end=0x001dd0a4 symbol=FUN_001dcdbc lang=c++ */
-/* Hand-written reconstruction: port of player_face_msg_001eaf5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_face_msg_001eaf5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Matrix { float m[16]; } __attribute__((aligned(16)));
 struct Snapshot { Vec4 a, b, c; float t0, t1; int i0, i1, id; Matrix mat; };

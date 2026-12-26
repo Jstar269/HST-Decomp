@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00062d10 end=0x00062fa8 symbol=FUN_00062d10 lang=c99 */
-/* Hand-written reconstruction from the disassembly (follows the EBOOT-twin near miss wip/init_audio_slots_00061e8c.c); exact match verified; names and types await human review. Loads the CODEC/SAS/ATRAC3plus modules, installs the SGX allocator callbacks, initialises SGX and resets the 32 channel slots. */
+/* Reconstruction by an AI agent from the disassembly (follows the EBOOT-twin near miss wip/init_audio_slots_00061e8c.c); exact match verified; names and types await human review. Loads the CODEC/SAS/ATRAC3plus modules, installs the SGX allocator callbacks, initialises SGX and resets the 32 channel slots. */
 typedef struct { float a, b, c, d, e, f; } Slot;
 
 extern unsigned char DAT_003dabb8;

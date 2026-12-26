@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005d724 end=0x0005d768 symbol=FUN_0005d724 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { char pad[0x18]; int count; float *data; } FloatBuffer;
 void FUN_0005d724(FloatBuffer *self, int index, float *source)
 {

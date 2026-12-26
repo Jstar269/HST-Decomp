@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c893c end=0x000c8a98 symbol=FUN_000c893c lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/slot_scan_update_000c4eb8.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/slot_scan_update_000c4eb8.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/online_game.h"
 
 #define SLOT_MAX 4          /* slots tracked by the manager */

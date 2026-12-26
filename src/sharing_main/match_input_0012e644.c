@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012e644 end=0x0012e9b4 symbol=FUN_0012e644 lang=c99 */
 /* Clone of src/eboot/match_input_00123470.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Match {
     char pad0[0x9c];
     int f9c;

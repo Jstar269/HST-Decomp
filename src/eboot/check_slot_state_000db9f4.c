@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000db9f4 end=0x000dbae0 symbol=FUN_000db9f4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 typedef struct Rec { char pad[0xe3]; unsigned char v; char pad2[0x120 - 0xe4]; } Rec;
 extern Rec DAT_003417b8[2];
 extern int FUN_000def0c(void *);

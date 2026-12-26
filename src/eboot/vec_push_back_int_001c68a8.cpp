@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c68a8 end=0x001c6908 symbol=FUN_001c68a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* push_back(x) onto the int vector at +0x58 (data, size, capacity): with spare capacity size++ then back() = x
    (index scaled before the data load), otherwise the out-of-line grow FUN_001ce554 gets &x and an empty tag.
    x is address-taken, so the by-value parameter lives in the frame (sp+20). Matching idiom: push_back takes

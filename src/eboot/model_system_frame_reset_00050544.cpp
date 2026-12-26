@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050544 end=0x000507b0 symbol=FUN_00050544 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol3); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol3); exact match verified; names and types await human review. */
 /* Checks the graphics state for errors, clears the four frame counters and sets both matrices to the identity. */
 struct Vec4 {
     float x, y, z, w;

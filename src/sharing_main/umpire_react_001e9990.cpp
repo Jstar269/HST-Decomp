@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e9990 end=0x001e9da4 symbol=FUN_001e9990 lang=c++ */
-/* Hand-written reconstruction: port of umpire_react_001db7f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of umpire_react_001db7f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

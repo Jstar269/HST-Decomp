@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00106c18 end=0x00106c64 symbol=FUN_00106c18 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Row { short a; short b; short c; short d; };
 struct List { int count; struct Row *rows; };

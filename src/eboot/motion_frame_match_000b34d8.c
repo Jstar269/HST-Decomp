@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b34d8 end=0x000b3558 symbol=FUN_000b34d8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 
 extern int FUN_000b3558(CharaPlayer *);

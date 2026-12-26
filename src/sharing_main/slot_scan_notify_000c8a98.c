@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c8a98 end=0x000c8b48 symbol=FUN_000c8a98 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: byte entries as a typed 7-byte struct array (unsigned char flag, lbu), for-loop with the index declared first, typed pointer arguments, and the callee's dropped argument restored (FUN_000c0ab8(G)); same shape as the matched EBOOT twin src/eboot/slot_scan_notify_000c5014.c; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: byte entries as a typed 7-byte struct array (unsigned char flag, lbu), for-loop with the index declared first, typed pointer arguments, and the callee's dropped argument restored (FUN_000c0ab8(G)); same shape as the matched EBOOT twin src/eboot/slot_scan_notify_000c5014.c; exact match verified; names and types await human review. */
 /* For each of the first 2 (4 when DAT_003eaaf0 is set) 7-byte entries at +0x5e of the global object, calls 0xc0ab8 on the object when the entry's flag is set and its index equals the object's current index (+0x198); then calls 0xbe5d8. */
 typedef struct Ent { unsigned char on; char pad[6]; } Ent;
 typedef struct Obj { char pad0[0x5e]; Ent ent[4]; char pad1[0x198 - 0x5e - 28]; int cur; } Obj;

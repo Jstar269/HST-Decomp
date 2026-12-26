@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00295068 end=0x002951a0 symbol=FUN_00295068 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the stored status to the variadic error formatter. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: pass the stored status to the variadic error formatter. */
 #include "hst/types.h"
 #include "hst/menu_resource.h"
 

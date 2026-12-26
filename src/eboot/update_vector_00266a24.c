@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00266a24 end=0x00266a9c symbol=FUN_00266a24 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: modeled the helper output as a four-word vector and typed object float fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: modeled the helper output as a four-word vector and typed object float fields; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/mover.h"
 

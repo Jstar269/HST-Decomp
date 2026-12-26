@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00226564 end=0x002265f0 symbol=FUN_00226564 lang=c99 */
 /* Clone of src/eboot/counter_step_ratio_002174bc.c (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed object view, the limit field read into a local first and reused as the divisor, and the finished arm (counter >= limit) written first; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed object view, the limit field read into a local first and reused as the divisor, and the finished arm (counter >= limit) written first; exact match verified; names and types await human review. */
 typedef struct {
   char pad0[8];
   int f8;

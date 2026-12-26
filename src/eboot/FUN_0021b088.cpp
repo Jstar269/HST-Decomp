@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b088 end=0x0021b1c8 symbol=FUN_0021b088 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Fresh reconstruction from the disassembly, byte-exact on the first install in the lane since pass 32.
    Two statements through the p->q pointer, each re-reading it, is what reproduces the double 100(s2) load
    and puts the zero store in the beqz delay; the float is assigned in the conditional and stored

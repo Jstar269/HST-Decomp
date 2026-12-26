@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015435c end=0x001543d0 symbol=FUN_0015435c lang=c99 data=0x002dc8b4 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: flag global is unsigned char (lbu), global base typed as a struct pointer, counter+1 computed into a local before the lookup call; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc8b4-0x002dc8c4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: flag global is unsigned char (lbu), global base typed as a struct pointer, counter+1 computed into a local before the lookup call; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc8b4-0x002dc8c4) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct GetRoomNoCmd {

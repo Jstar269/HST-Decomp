@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009ada8 end=0x0009ae80 symbol=FUN_0009ada8 lang=c++ */
 /* Clone of src/eboot/init_two_vectors_00098b64.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r[4]; };

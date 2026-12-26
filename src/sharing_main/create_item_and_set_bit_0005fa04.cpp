@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005fa04 end=0x0005fb08 symbol=FUN_0005fa04 lang=c++ */
 /* Clone of src/eboot/create_item_and_set_bit_0005ec14.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Creates an item of 20 bytes (operator new + the out-of-line constructor FUN_0005e454) when the third
    argument is not zero, hands the item to FUN_0005fb08 and then sets the bit (index >> 5, index & 0x1f)
    of the bit set whose array pointer is at +0xb4 of the object.

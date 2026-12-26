@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000aba38 end=0x000abc64 symbol=FUN_000aba38 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag d2) from the lane-sx1 near miss; the one change that makes it exact is the statement order at the top: both halfword loads after the memset call (field 328 first), then `w.b0 = 0;`. Exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e4290 end=0x000e5ac0 symbol=FUN_000e4290 lang=c++ */
-/* Hand-written reconstruction: port of glow_draw_000e00a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of glow_draw_000e00a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws a glow: a quad turned to the camera in the glow's colour; a strong one first gets a brighter quad that grows and
    fades with its age. */
 #pragma inline_depth(8)

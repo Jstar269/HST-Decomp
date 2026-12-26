@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024e30c end=0x0024e6a0 symbol=FUN_0024e30c lang=c++ data=0x002fbf00 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (8 strings, 0x002fbf00-0x002fbfb9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (8 strings, 0x002fbf00-0x002fbfb9) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #define MAX_NPCS 256
 #define NPC_STATE_POOLED 0         /* state 0: goes to the fallback pool */
 #define NPC_STATE_LIMITED_MAX 10   /* states 1..10: listed when the per-state check passes */

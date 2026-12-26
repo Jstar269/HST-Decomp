@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b674 end=0x0026b724 symbol=FUN_0026b674 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/sharing_screen.h"
 
 /* Layout widget, seen through the virtual calls used by the sharing pane. */

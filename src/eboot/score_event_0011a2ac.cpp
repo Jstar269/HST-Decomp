@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a2ac end=0x0011a4ac symbol=FUN_0011a2ac lang=c++ rodata=0x2c12c0 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane sn6); exact match verified; names and types await human review. */
 /* Records a scoring event: picks the points for the kind (whether it counts for the current player or the other
    one), queues them for display and, while the kind is enabled, adds them to the total and its counter. */
 enum { KIND_COUNT = 11, MODE_FINAL = 7 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008aee4 end=0x0008af7c symbol=FUN_0008aee4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: the two tail calls take the tested member as their argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: the two tail calls take the tested member as their argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/play_flow.h"
 

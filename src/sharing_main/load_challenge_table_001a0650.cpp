@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a0650 end=0x001a0788 symbol=FUN_001a0650 lang=c++ data=0x00388b34 */
 /* Clone of src/eboot/load_challenge_table_00193e40.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 1 strings, 0x00388b34-0x00388b68) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling loader src/eboot/load_challenge_table_001938d8.cpp: record size 0x70, constructor 0x1a0788, path pointer 0x388b64, table pointer 0x3eaa78); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling loader src/eboot/load_challenge_table_001938d8.cpp: record size 0x70, constructor 0x1a0788, path pointer 0x388b64, table pointer 0x3eaa78); exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_0004cd8c(const char *path, int *size, int align, int flag);
 void *FUN_00011090(void *dst, const void *src, unsigned n);

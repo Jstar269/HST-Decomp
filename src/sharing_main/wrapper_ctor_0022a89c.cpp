@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a89c end=0x0022a96c symbol=FUN_0022a89c lang=c++ */
 /* Clone of src/eboot/wrapper_ctor_0021b328.cpp (hstclone.py tag fm1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the global read of DAT_00398418 uses an empty loop as the join that makes MWCC keep
    the address unfolded (retail: lui v0,hi ; addiu v0,v0,lo ; lw a1,0(v0)). */
 

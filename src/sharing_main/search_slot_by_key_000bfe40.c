@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bfe40 end=0x000c012c symbol=FUN_000bfe40 lang=c99 data=0x0037bd0c */
 /* Clone of src/eboot/search_slot_by_key_000bc99c.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037bd0c-0x0037bd1d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: result variable r merged at a `done:` label (goto) so the -1 shares the loop counter's register; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: result variable r merged at a `done:` label (goto) so the -1 shares the loop counter's register; names and types await human review. */
 typedef struct { char c[6]; } Str6;
 typedef struct { Str6 name; unsigned char used; } Slot;
 typedef struct {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022ed54 end=0x0022f0ac symbol=FUN_0022ed54 lang=c++ helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Hand-written reconstruction: port of number_pop_start_0021f7e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of number_pop_start_0021f7e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/number_pop_start_0021f7e0.cpp. */
 #include "hst/ground_dim.h"
 
 enum { NUMBER_DIGITS = 4 };

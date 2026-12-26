@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e23ac end=0x001e248c symbol=FUN_001e23ac lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/result_screen.h"
 
 extern "C" char DAT_002ebfbc;

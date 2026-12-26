@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dacec end=0x000dadb4 symbol=FUN_000dacec lang=c++ */
 /* Clone of src/eboot/vec_fill_n_inline64_000d6ffc.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Split buffer of 64-byte elements: append n copies of x after the current contents (inlined placement new + memberwise float copy). Names provisional. */
 struct Elem { float f[16]; };
 class Buf {

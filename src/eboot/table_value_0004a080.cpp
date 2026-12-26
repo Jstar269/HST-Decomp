@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004a080 end=0x0004a140 symbol=FUN_0004a080 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Sibling of FUN_00049fbc (same table, same layout): reads the signed index at +0x1c of the
    object, takes the record at that index from the array returned by the object's fifth virtual
    (the records are 0x40 bytes apart, the value sits at +0x34), negates it, scales it with the

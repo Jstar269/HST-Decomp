@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001eff94 end=0x001f0048 symbol=FUN_001eff94 lang=c99 data=0x00393cf4 */
-/* Hand-written reconstruction from the disassembly (same source as the EBOOT twin src/eboot/subobject_init_001e1d70.c, addresses substituted); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00393cf4-0x00393d24) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (same source as the EBOOT twin src/eboot/subobject_init_001e1d70.c, addresses substituted); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00393cf4-0x00393d24) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/result_layout.h"
 
 enum { PHASE_ITEMS = 6 };

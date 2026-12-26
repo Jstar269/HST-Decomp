@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00202a68 end=0x00202aec symbol=FUN_00202a68 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Rec { float a; int b; float c; int d; };
 struct Self { char pad[0x14]; int f14; int f18; struct Rec recs[12]; };

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00184dd8 end=0x00184fac symbol=FUN_00184dd8 lang=c++ */
 /* Clone of src/sharing_main/pack_indexed_color_00191524.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: switch statement on index 0..4 and right-nested bitwise-OR color packing helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: switch statement on index 0..4 and right-nested bitwise-OR color packing helper; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

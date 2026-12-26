@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00160b94 end=0x00160c0c symbol=FUN_00160b94 lang=c99 data=0x00383e10 */
 /* Clone of src/eboot/range_check_dispatch_001547dc.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383e10-0x00383e23) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: flag global typed as a byte, range test as one || condition with >= 0x11 (the compare lands in v0), explicit int return; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: flag global typed as a byte, range test as one || condition with >= 0x11 (the compare lands in v0), explicit int return; exact match verified; names and types await human review. */
 extern unsigned char DAT_003e9630;
 extern void FUN_00158b2c(int);
 extern void FUN_0015bb68(char *, int, int);

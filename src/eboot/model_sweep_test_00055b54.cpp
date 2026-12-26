@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00055b54 end=0x00055dc8 symbol=FUN_00055b54 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. */
 /* Tests a moving ball against the shape of a model: the ball is taken into the space of the model, and the hit is
    taken back out. */
 #pragma inline_depth(8)

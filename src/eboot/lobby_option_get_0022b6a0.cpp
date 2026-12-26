@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022b6a0 end=0x0022baec symbol=FUN_0022b6a0 lang=c++ rodata=0x002c9adc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/lobby_option_record.h"
 
 extern "C" LobbyOptionRecord *DAT_003415a8;

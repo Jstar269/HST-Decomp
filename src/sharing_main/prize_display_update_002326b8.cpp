@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002326b8 end=0x00232cb4 symbol=FUN_002326b8 lang=c++ */
-/* Hand-written reconstruction: port of prize_display_update_00223144.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_display_update_00223144.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/prize_display.h"
 

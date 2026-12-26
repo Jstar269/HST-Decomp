@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00190fd0 end=0x00191248 symbol=FUN_00190fd0 lang=c++ */
 /* Clone of src/eboot/item_select_update_00184884.cpp (hstclone.py tag c085007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 typedef int (*Func)(int);
 struct Mgr {

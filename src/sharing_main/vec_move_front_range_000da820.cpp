@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000da820 end=0x000da8c8 symbol=FUN_000da820 lang=c++ */
 /* Clone of src/eboot/vec_move_front_range_000d6b30.cpp (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct False_000da820 {};
 struct Elem_000da820 { int w[6]; };
 extern "C" void *FUN_00002f60(unsigned, void *);

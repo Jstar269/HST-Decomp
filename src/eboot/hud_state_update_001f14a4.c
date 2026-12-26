@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f14a4 end=0x001f15d0 symbol=FUN_001f14a4 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: typed high-offset struct access, single-case switch dispatch, and helper call arguments; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: typed high-offset struct access, single-case switch dispatch, and helper call arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/prize_screen.h"
 
 typedef struct Inner Inner;

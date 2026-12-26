@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00217940 end=0x002180a8 symbol=FUN_00217940 lang=c++ data=0x002efb28 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/animator.h"
 
 #define HALF_PI 1.5707964f

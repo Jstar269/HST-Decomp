@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00058b30 end=0x00058b84 symbol=FUN_00058b30 lang=c99 */
 /* Clone of src/eboot/set_transform_00057edc.c (hstclone.py tag om1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Vec4 {
   float x;
   float y;

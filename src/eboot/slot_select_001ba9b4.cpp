@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ba9b4 end=0x001baac0 symbol=FUN_001ba9b4 lang=c++ */
-/* Hand-written reconstruction: port of slot_select_001c85f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_select_001c85f0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 struct Ent48 {
   unsigned char flag;

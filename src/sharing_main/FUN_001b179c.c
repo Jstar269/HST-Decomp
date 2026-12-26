@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b179c end=0x001b17f0 symbol=FUN_001b179c lang=c99 */
 /* Clone of src/eboot/FUN_001a41d0.c (hstclone.py tag u4r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted dispatch condition; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted dispatch condition; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_00177b5c();

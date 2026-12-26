@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00278dc0 end=0x00278f7c symbol=FUN_00278dc0 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: used a signed divisor and positive loop bound to reproduce retail digit extraction; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: used a signed divisor and positive loop bound to reproduce retail digit extraction; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/shop_scene.h"
 

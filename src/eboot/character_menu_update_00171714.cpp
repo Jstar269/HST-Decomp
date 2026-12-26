@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00171714 end=0x001733d0 symbol=FUN_00171714 lang=c++ rodata=0x002c1e90 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a second reference to the list in FindPos. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a second reference to the list in FindPos. */
 /* One frame of the character select menu: takes over the next state, then runs it. A state waits for a fade, a page that
    turns, a question or the other player, and chooses what follows. */
 #include "hst/character_menu_parts.h"

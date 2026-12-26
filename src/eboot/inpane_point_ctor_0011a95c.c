@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a95c end=0x0011aa84 symbol=FUN_0011a95c lang=c99 */
-/* Hand-written reconstruction from the Ghidra pseudocode (lane sn3 near miss wip/inpane_point_ctor_0011a95c.c, finished by lane pn4: the format argument global is `extern char *const`, which lets its load schedule into the prologue saves like retail); exact match verified; loop colours need declaration order `int i; char **names; int *p;` and block-scoped `int j; int *tab; int *q;`; names and types await human review. */
+/* Reconstruction by an AI agent from the Ghidra pseudocode (lane sn3 near miss wip/inpane_point_ctor_0011a95c.c, finished by lane pn4: the format argument global is `extern char *const`, which lets its load schedule into the prologue saves like retail); exact match verified; loop colours need declaration order `int i; char **names; int *p;` and block-scoped `int j; int *tab; int *q;`; names and types await human review. */
 extern char DAT_002d9c5c[];
 extern char DAT_002c12ec[];
 extern char *const DAT_002da0ac;

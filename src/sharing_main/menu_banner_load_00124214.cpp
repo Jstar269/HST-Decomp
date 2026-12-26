@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00124214 end=0x001244f0 symbol=FUN_00124214 lang=c++ data=0x00380c0c */
 /* Clone of src/eboot/menu_banner_load_00119040.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00380c0c-0x00380c3c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Banner {
     virtual void v0();
     virtual void v1();

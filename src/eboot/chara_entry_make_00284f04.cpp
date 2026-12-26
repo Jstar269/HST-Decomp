@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00284f04 end=0x00285110 symbol=FUN_00284f04 lang=c++ */
-/* Hand-written reconstruction from the disassembly, record types after match_rivals_setup_002817e0.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, record types after match_rivals_setup_002817e0.cpp; exact match verified; names and types await human review. */
 #include "hst/rival_chara.h"
 
 struct S_00097b2c : public CharaRec {

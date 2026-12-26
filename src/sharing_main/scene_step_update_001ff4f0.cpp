@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ff4f0 end=0x001ff8a8 symbol=FUN_001ff4f0 lang=c++ */
-/* Hand-written reconstruction: port of scene_step_update_001f10ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scene_step_update_001f10ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Bits {
     signed char lo : 2;
     signed char mode : 2;

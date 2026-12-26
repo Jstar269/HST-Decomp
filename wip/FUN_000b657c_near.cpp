@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b657c end=0x000b6894 symbol=FUN_000b657c lang=c++ */
-/* Hand-written reconstruction from the disassembly; nearest miss 193/198 words, 172 differ, not exact.
+/* Reconstruction by an AI agent from the disassembly; nearest miss 193/198 words, 172 differ, not exact.
    SHAPE ESTABLISHED (matches retail call-for-call): this is a merge of two 80-byte-element ranges
    [f2,l2) and [first,last) into a Helper{cur,c} iterator over a vector of 80-byte Items (Rec + 12 pad).
    The loop compares a by-value copy of *f2 with a by-value copy of *first at +0x38 (Rec.m[14]) and takes

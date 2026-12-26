@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00230590 end=0x002306d0 symbol=FUN_00230590 lang=c++ */
-/* Hand-written reconstruction from the disassembly (modelled on the EBOOT relative src/eboot/init_clamped_entries_002216cc.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (modelled on the EBOOT relative src/eboot/init_clamped_entries_002216cc.cpp); exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x22101c. Stores the start value, index n - 1 and the active flag, runs FUN_0023080c, calls slot 1
    of the fifth entry with 0, sets the two index cells (both fields) from their base globals plus the index, then
    resets the five entries' floats with the const-reference clamp (retail reloads each bound) and finishes with

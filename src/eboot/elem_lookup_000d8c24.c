@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d8c24 end=0x000d8c98 symbol=FUN_000d8c24 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #define GROUP_REMAP_FROM 4 /* group id that is treated as group 3 */
 #define GROUP_REMAP_TO 3

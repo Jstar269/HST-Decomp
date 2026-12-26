@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c5fc4 end=0x001c6180 symbol=FUN_001c5fc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly, restarting from wip/iter_state_001c5fc4.cpp (lane fm7): typed item vector with a free operator!=, kind test as a bool, the 65535.0f constant read off retail, the mode switch with mode preset; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, restarting from wip/iter_state_001c5fc4.cpp (lane fm7): typed item vector with a free operator!=, kind test as a bool, the 65535.0f constant read off retail, the mode switch with mode preset; exact match verified; names and types await human review. */
 /* Once-per-update step of a scene object: run the updater of every item of kind 2 or 3 (FUN_00286f2c, then virtual
    slot 3), then, when the scene mode (+0xc8) is 1, pick a mode number and DAT_0034a0fc from the option byte
    DAT_00341d36 (0/1/2 -> mode 2/1/0, DAT_0034a0fc 1/2/3, any other value mode 3) and apply it, and for scene mode 7 and above

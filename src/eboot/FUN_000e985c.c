@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e985c end=0x000e98f0 symbol=FUN_000e985c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by hand: the this argument Ghidra dropped from the base constructor call restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: the this argument Ghidra dropped from the base constructor call restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/elem_owner.h"
 
 #define ELEM_SIZE 0x50

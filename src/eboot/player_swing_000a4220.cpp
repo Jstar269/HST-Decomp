@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a4220 end=0x000a72e8 symbol=FUN_000a4220 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `all = (unsigned)count + all;` (the conversion only sets the order of the operands of the sum). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `all = (unsigned)count + all;` (the conversion only sets the order of the operands of the sum). */
 /* One step of a stroke: counts how long a player runs, takes the button of a shot, chooses the kind of the shot and its
    motion from where the ball will be, hits the ball when the racket meets it, and ends the motion. */
 #pragma inline_depth(8)

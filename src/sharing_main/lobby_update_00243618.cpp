@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00243618 end=0x00243d48 symbol=FUN_00243618 lang=c++ rodata=0x002da264 */
-/* Hand-written reconstruction: port of lobby_update_00233518.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_update_00233518.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/challenge_lobby.h"
 #include "hst/pad_state.h"
 

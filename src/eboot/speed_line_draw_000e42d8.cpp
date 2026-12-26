@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e42d8 end=0x000e5578 symbol=FUN_000e42d8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `next` is used again for the step of the colour. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `next` is used again for the step of the colour. */
 /* Draws the speed lines: a quad for every live particle that is far enough from the emission point, turned with the
    camera, that grows and fades with its age. */
 #pragma inline_depth(8)

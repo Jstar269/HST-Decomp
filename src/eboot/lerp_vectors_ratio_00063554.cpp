@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00063554 end=0x0006367c symbol=FUN_00063554 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Blends two vectors of the object: out = from + (to - from) * s with s = 1 - num/den, where den is
    max(DAT_002d11bc, duration) and num is max(remaining, DAT_002d11b8); the three out-of-line vector helpers
    (0x22434 subtract, 0x22498 scale, 0x22418 add) write into plain stack temporaries that are copied

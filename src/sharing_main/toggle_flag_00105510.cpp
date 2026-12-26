@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00105510 end=0x00105570 symbol=FUN_00105510 lang=c++ */
 /* Clone of src/eboot/toggle_flag_000ffbdc.cpp (hstclone.py tag u4r1-3): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Target {
     virtual void m0();

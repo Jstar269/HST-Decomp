@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001dfe8 end=0x0001e23c symbol=FUN_0001dfe8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct ChannelBits { signed char a:2, b:2, c:2, d:2; };
 struct S {
     char pad[128];

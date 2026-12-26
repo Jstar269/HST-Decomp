@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ce864 end=0x001ce8c8 symbol=FUN_001ce864 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 struct VC_0 { virtual void d0(); virtual void d1(); virtual void m(int); };
 struct VC_1 { virtual void d0(); virtual void m(int); };

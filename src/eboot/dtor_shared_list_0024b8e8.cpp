@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024b8e8 end=0x0024ba68 symbol=__dt__10C_0024b5a0Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Destructor: the last instance deletes the shared items and gives the memory of the list back. */
 #pragma exceptions off
 #pragma opt_strength_reduction off

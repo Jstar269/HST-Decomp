@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288a84 end=0x00288af0 symbol=FUN_00288a84 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_obj.h"
 
 /* The mode object sits this many bytes into the object that contains it. */

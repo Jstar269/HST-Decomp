@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fa3a0 end=0x000fa3e4 symbol=FUN_000fa3a0 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag p3), refined by hstperm.py random mutation from try/gen-sh128a/v0/FUN_000fa3a0.c; exact match verified; names and types await human review. */
+/* Mechanical translation of Ghidra pseudocode (hstgen.py tag p3), refined by hstperm.py random mutation from a generated candidate; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_000fa3a0(int param_1)

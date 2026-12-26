@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002198b4 end=0x00219968 symbol=FUN_002198b4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inlined sequential random coordinate generation; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inlined sequential random coordinate generation; exact match verified; names and types await human review. */
 
 extern int FUN_0001342c(void);
 

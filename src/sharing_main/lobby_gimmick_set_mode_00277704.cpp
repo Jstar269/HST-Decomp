@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00277704 end=0x00277768 symbol=FUN_00277704 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h1, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 
 extern "C" {
 extern void FUN_00277768(...);

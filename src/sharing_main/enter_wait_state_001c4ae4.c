@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c4ae4 end=0x001c4c28 symbol=FUN_001c4ae4 lang=c99 */
-/* Hand-written reconstruction (port of src/eboot/enter_wait_state_001b6e24.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/enter_wait_state_001b6e24.c, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/state_obj.h"
 

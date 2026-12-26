@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a3f4 end=0x0028a69c symbol=FUN_0028a3f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Started from hstgen.py tag v0. Matching idioms: Vec4 is aligned(16); the by-value Mat4::SetPos(Vec4) setter gives the in-place copy of the last row and its 16-byte parameter slot above m, and it (like the negation of the second row) writes w,z,y,x; the slot-range check is an early-return inline helper whose bound is read through a getter (reloaded per pass); the iterator is a class with a free operator!= and a const-reference Begin() against a non-const End() so begin != end is not folded; the width is loaded before the guard and added to lo inside it; the effect object vptr is stored explicitly (0x307564, restored to 0x30753c) around the out-of-line base ctor 0xce8e8 and the Mat4 copy 0x58694. */
 #include "hst/effect_source.h"
 

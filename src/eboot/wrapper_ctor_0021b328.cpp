@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b328 end=0x0021b3f8 symbol=FUN_0021b328 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the global read of DAT_002f004c uses an empty loop as the join that makes MWCC keep
    the address unfolded (retail: lui v0,hi ; addiu v0,v0,lo ; lw a1,0(v0)). */
 

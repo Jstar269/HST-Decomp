@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026d1ac end=0x0026d4cc symbol=FUN_0026d1ac lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Menu;
 struct Slot { char name[0xf4]; };
 struct Room { char pad0[0x15d]; Slot slots[4]; char pad1[0x5f4 - 0x15d - 4 * 0xf4]; char title[128]; char pad2[0x2c02 - 0x674]; unsigned char dirty; };

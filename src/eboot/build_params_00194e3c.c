@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194e3c end=0x00194f44 symbol=FUN_00194e3c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: f25/f24 are read into int locals before the out-struct is filled (retail loads them early into t0/a1). */
 struct Sub {
     short f18, f1a, f1c, f1e, f20, f22;

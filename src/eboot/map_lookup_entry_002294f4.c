@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002294f4 end=0x002295f4 symbol=FUN_002294f4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured if/else ladder sharing common return variable, ternary map end check; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured if/else ladder sharing common return variable, ternary map end check; readability pass; exact match verified; names and types await human review. */
 #include "hst/tree_map.h"
 #include "hst/text_bank_lookup.h"
 

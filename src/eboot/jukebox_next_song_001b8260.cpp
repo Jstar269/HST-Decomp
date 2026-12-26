@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8260 end=0x001b86f8 symbol=FUN_001b8260 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Picks the next song: songs not heard for ten picks are open again, the closed ones are removed, the rest is sorted
    by how often it was played and shuffled, and the first one is started. */
 struct Song {

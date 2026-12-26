@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00263d20 end=0x00263f8c symbol=FUN_00263d20 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide).
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide).
 // NEAR MISS: 155/155 words, 4 words differ, both in the +0x58 block (from +0x4c):
 // retail `lw v0,88(s0); li a1,1; sw a1,216(v0); sb zero,276(v0)`, ours keeps the object
 // pointer in v1 and the literal in v0. Tried as the source: int / void * / char * / typed-struct

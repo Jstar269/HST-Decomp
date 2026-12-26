@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1d7c end=0x002a1f60 symbol=FUN_002a1d7c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names (from the model-part name strings l_key10..30, l_assign10..30, letter0, envelope0) and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names (from the model-part name strings l_key10..30, l_assign10..30, letter0, envelope0) and types await human review. */
 #include "hst/letter_ui.h"
 
 /* Owner of the letter panel. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d565c end=0x000d5730 symbol=FUN_000d565c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the out-of-line append call is sunk below the else block and the else path reaches it through a goto that skips it; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the out-of-line append call is sunk below the else block and the else path reaches it through a goto that skips it; names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Tag_000d565c {};
 struct Elem_000d565c {

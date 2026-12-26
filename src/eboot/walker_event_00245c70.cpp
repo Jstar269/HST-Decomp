@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00245c70 end=0x0024627c symbol=FUN_00245c70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `now` and `mark` are set again for the second comparison of frames, and `span` for the second part; `opt_strength_reduction off`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `now` and `mark` are set again for the second comparison of frames, and `span` for the second part; `opt_strength_reduction off`. */
 #pragma opt_strength_reduction off
 
 typedef unsigned char u8;

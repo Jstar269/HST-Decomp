@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b2ec8 end=0x002b3370 symbol=FUN_002b2ec8 lang=c++ data=0x003030ac helpers=FUN_002b0640@0x002b0640-0x002b066c */
-/* Hand-written reconstruction from the disassembly (row type from vec_push_back_elem100_002b3370.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (row type from vec_push_back_elem100_002b3370.cpp); exact match verified; names and types await human review. */
 
 #include "hst/npc_list.h"
 

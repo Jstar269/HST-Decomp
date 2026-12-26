@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291c00 end=0x00291cdc symbol=FUN_00291c00 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/material_set.h"
 
 extern float DAT_002ffabc;

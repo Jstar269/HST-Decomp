@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f4640 end=0x000f4b48 symbol=__ct__10C_000f4640Fv lang=c++ data=0x0037dfc0 */
-/* Hand-written reconstruction: port of coin_pane_ctor_000eef78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of coin_pane_ctor_000eef78.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor (a real C++ one) of the coin-toss pane: loads the layout, the two coin models and sets up the camera and its two lights. */
 #define COIN_PANE_CLASS C_000f4640      /* the class is named after its constructor's address */
 #include "hst/coin_pane.h"

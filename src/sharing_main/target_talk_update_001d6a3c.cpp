@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d6a3c end=0x001d6f98 symbol=FUN_001d6a3c lang=c++ */
-/* Hand-written reconstruction: port of target_talk_update_001c85a8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of target_talk_update_001c85a8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/target_talk_update_001c85a8.cpp. */
 /* Starts the talk or the event of the nearest target in front of the player when the talk button is pressed. */
 #pragma inline_depth(8)
 #define TARGET_INIT_RANGE FUN_001dca30

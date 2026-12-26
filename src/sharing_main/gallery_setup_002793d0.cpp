@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002793d0 end=0x00279c1c symbol=FUN_002793d0 lang=c++ data=0x003a6b9c */
-/* Hand-written reconstruction: port of gallery_setup_00268454.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gallery_setup_00268454.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/gallery.h"
 

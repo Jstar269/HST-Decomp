@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00053150 end=0x00053504 symbol=FUN_00053150 lang=c++ */
 /* Clone of src/eboot/emit_sprite_vectors_00052690.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/menu_state.h"
 union Color { unsigned word; unsigned char rgba[4]; };
 struct Vertex { unsigned short u, v; unsigned color; float x, y, z; };

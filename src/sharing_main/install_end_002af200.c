@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002af200 end=0x002af260 symbol=FUN_002af200 lang=c99 helpers=FUN_002ad710@0x002ad710-0x002ad73c */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_002ad710 defined in front and placed by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_002ad710 defined in front and placed by helpers=); exact match verified; names and types await human review. */
 #include "hst/install_thread.h"
 
 extern int FUN_002c7748(int thid);

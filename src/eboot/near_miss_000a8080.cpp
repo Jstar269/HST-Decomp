@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a8080 end=0x000a817c symbol=FUN_000a8080 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the first call takes the object (FUN_000b3c68(self)) - the argument Ghidra dropped - so a0 is used directly and its home copy moves behind a1's. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the first call takes the object (FUN_000b3c68(self)) - the argument Ghidra dropped - so a0 is used directly and its home copy moves behind a1's. */
 
 struct Vec4 {
     float x, y, z, w;

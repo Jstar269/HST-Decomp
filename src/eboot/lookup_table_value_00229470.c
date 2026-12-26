@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00229470 end=0x002294f4 symbol=FUN_00229470 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reversed the sentinel conditional and indexed through a typed int pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reversed the sentinel conditional and indexed through a typed int pointer; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tree_map.h"
 #include "hst/text_bank_lookup.h"

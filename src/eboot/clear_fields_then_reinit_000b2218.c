@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b2218 end=0x000b228c symbol=FUN_000b2218 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the 11-argument callee prototype interleaves its floats among the ints (float, 5 ints, float, 3 ints, float) which reproduces retail argument-setup order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the 11-argument callee prototype interleaves its floats among the ints (float, 5 ints, float, 3 ints, float) which reproduces retail argument-setup order; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/chara_player.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00280830 end=0x00280ff0 symbol=FUN_00280830 lang=c++ helpers=FUN_002803d8__Fe@0x002803d8-0x00280404 */
-/* Hand-written reconstruction from the disassembly; matching idiom: the record of the own console is cleared with a walking pointer (WalkIds), the other three with an index; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the record of the own console is cleared with a walking pointer (WalkIds), the other three with an index; exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/match_room.h"
 

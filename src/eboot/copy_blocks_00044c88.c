@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044c88 end=0x00044d40 symbol=FUN_00044c88 lang=c99 */
 /* Clone of src/sharing_main/copy_blocks_00044e2c.c (hstclone.py tag twin11100306-EBOOT.BIN): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* steer=pragma:opt_propagation (off, scoped to FUN_00044c88 by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
 typedef unsigned char undefined;
 typedef unsigned char byte;

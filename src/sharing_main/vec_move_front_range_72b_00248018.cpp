@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00248018 end=0x0024812c symbol=FUN_00248018 lang=c++ */
 /* Clone of src/eboot/vec_move_front_range_72b_00237ee0.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (backward range copy into the front of a split buffer; recipe of src/eboot/vec_move_front_range_00165c30.cpp with the 72-byte element and inline placement new of src/eboot/vec_append_range_72b_002371e0.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (backward range copy into the front of a split buffer; recipe of src/eboot/vec_move_front_range_00165c30.cpp with the 72-byte element and inline placement new of src/eboot/vec_append_range_72b_002371e0.cpp); exact match verified; names and types await human review. */
 struct Rgb { unsigned char r, g, b; };
 struct Elem_00248018 {
     int id;

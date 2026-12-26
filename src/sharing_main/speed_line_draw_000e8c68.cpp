@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e8c68 end=0x000ea18c symbol=FUN_000e8c68 lang=c++ */
-/* Hand-written reconstruction: port of speed_line_draw_000e42d8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `next` is used again for the step of the colour. */
+/* Reconstruction by an AI agent: port of speed_line_draw_000e42d8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `next` is used again for the step of the colour. */
 /* Draws the speed lines: a quad for every live particle that is far enough from the emission point, turned with the
    camera, that grows and fades with its age. */
 #pragma inline_depth(8)

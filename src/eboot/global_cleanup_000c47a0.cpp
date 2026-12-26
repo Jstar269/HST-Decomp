@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c47a0 end=0x000c482c symbol=FUN_000c47a0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6) corrected by hand: pass the global pointer to its setter and use the deleting virtual destructor; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6) corrected by an AI agent: pass the global pointer to its setter and use the deleting virtual destructor; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/online_game.h"
 

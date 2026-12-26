@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006f80c end=0x0006f988 symbol=FUN_0006f80c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v15) corrected by hand: typed the float global and destinations and factored the indexed offset into Lookup; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v15) corrected by an AI agent: typed the float global and destinations and factored the indexed offset into Lookup; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern float DAT_003daf70;

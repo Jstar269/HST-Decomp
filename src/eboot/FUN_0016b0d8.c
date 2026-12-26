@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b0d8 end=0x0016b110 symbol=FUN_0016b0d8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #define LOOKUP_COUNT 3   /* entries in the table */
 
 extern int DAT_002c1e34[LOOKUP_COUNT];

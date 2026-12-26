@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027bad0 end=0x0027be20 symbol=FUN_0027bad0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed C++ structs, the neg-position path as the else arm of `prev >= 0.0f`, repeated mode calls as written (the 4/1/2 tests are one || chain, bodies of the duplicated float-call arms spelled out twice), the 1.0f step in a non-const local (value-first add.s / shared $f3), table entries indexed `tab[o->cur].unk34` (index-first); 0x477eff00 is 65279.0f; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed C++ structs, the neg-position path as the else arm of `prev >= 0.0f`, repeated mode calls as written (the 4/1/2 tests are one || chain, bodies of the duplicated float-call arms spelled out twice), the 1.0f step in a non-const local (value-first add.s / shared $f3), table entries indexed `tab[o->cur].unk34` (index-first); 0x477eff00 is 65279.0f; readability pass; exact match verified; names and types await human review. */
 #include "hst/table_player.h"
 
 struct Iface {

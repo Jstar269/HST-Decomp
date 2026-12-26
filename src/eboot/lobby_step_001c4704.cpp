@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c4704 end=0x001c5018 symbol=FUN_001c4704 lang=c++ rodata=0x002c63d4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame function of the lobby scene: carries out a waiting change to another screen (shop, dressing room, match
    lists) or the return from it, runs the current step of the lobby, and moves and animates the objects. */
 #include "hst/lobby_scene.h"

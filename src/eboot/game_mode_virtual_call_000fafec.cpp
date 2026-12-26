@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fafec end=0x000fb02c symbol=FUN_000fafec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Unless the word at +0x3c of the DAT_003386b0 object is 9, call virtual slot 3 (vtable +0x14) of the object at this+0x3c. Sibling of 0xfb02c (slot 1) and 0xfafb8. */
 struct VC_000fafec {
   virtual void s0();

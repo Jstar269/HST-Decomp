@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00282214 end=0x00282518 symbol=FUN_00282214 lang=c99 */
-/* Hand-written reconstruction from the disassembly; matching idiom: the id-reset loop walks an int pointer from the owner base with the 0x940 table offset added at each store (as in init_slots_00283660.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the id-reset loop walks an int pointer from the owner base with the 0x940 table offset added at each store (as in init_slots_00283660.c); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/text_bank_lookup.h"
 

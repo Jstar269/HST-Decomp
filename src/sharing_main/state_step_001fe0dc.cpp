@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fe0dc end=0x001fe4cc symbol=FUN_001fe0dc lang=c++ */
-/* Hand-written reconstruction: port of state_step_001efcd8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of state_step_001efcd8.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Pad {                /* DAT_003751d4 */
     char pad0[0x8b];
     signed char b0 : 2;     /* 0x8b bits 0-1 */

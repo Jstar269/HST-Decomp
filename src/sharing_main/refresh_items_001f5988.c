@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f5988 end=0x001f5a08 symbol=FUN_001f5988 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: the two item pointers are taken after the getter call and before the mode test (item 11 first), which keeps retail's materialised `addiu aN,s0,off` addresses ahead of the branch; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the two item pointers are taken after the getter call and before the mode test (item 11 first), which keeps retail's materialised `addiu aN,s0,off` addresses ahead of the branch; names and types await human review. */
 /* Items are the 20-byte records from +0x2364 that FUN_001f5a08 walks; item 10 or 11 is passed to FUN_00105470
    with 1 depending on the mode word at +0x8188 of the FUN_001fc5c8 block. */
 typedef struct Info {

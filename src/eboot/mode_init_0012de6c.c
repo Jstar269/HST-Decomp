@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012de6c end=0x0012e028 symbol=FUN_0012de6c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag from inputs/generated/FUN_0012de6c.c) corrected by hand: the if/else chain is a switch
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: the if/else chain is a switch
    with the 2/3 group written before the 4 case (that is the order MWCC lays the bodies out in), the object's fields are a
    struct, the float-taking setters have their float parameter in signature position, and the pointer table is reached
    through a local int ** so the address add keeps retail's operand order; readability pass; exact match verified; names and types await

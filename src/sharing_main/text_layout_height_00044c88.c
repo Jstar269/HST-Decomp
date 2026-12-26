@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00044c88 end=0x00044de0 symbol=FUN_00044c88 lang=c99 */
 /* Clone of src/eboot/text_layout_height_00044ae4.c (hstclone.py tag ag56c): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct TextStyle {
     char pad_00[16];

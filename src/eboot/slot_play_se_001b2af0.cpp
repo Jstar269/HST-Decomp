@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b2af0 end=0x001b2bb8 symbol=FUN_001b2af0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 struct SlotHolder_001b2af0 {

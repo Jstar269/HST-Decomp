@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091c48 end=0x00091cbc symbol=FUN_00091c48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/model_set_full.h"
 
 extern "C" int DAT_002d28ec; /* lowest accepted level */

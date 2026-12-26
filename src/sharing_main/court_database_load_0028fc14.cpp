@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028fc14 end=0x002901fc symbol=FUN_0028fc14 lang=c++ data=0x003a759c */
-/* Hand-written reconstruction: port of court_database_load_0027e7d0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_database_load_0027e7d0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 
 enum { COURT_COUNT = 21, COURT_LEVELS = 10, COURT_GIMMICKS = 9, COURT_ORDER_MAX = 1024, NOT_LISTED = 0x7fff };

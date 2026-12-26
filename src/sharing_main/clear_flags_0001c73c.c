@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c73c end=0x0001c7e8 symbol=FUN_0001c73c lang=c99 */
-/* Hand-written reconstruction from src/eboot/clear_flags_0001cb88.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/clear_flags_0001cb88.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 /* Clears the loader's result, loaded and +0x100c flags; this build also logs the heap and video memory in use, in KB. */
 #include "hst/loader_obj.h"
 

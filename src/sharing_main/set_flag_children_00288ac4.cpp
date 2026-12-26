@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00288ac4 end=0x00288bcc symbol=FUN_00288ac4 lang=c++ */
 /* Clone of src/eboot/set_flag_children_00277914.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Turn a flag on for eleven owned objects through virtual slot 1 (vtable +0xc), in the order 1, 2, 0, 3..10,
    then for the object at +0x8b8 via 0xffb3c (sets bit 0 of its halfword at +0xe). Names provisional. */
 class W_00288ac4 {

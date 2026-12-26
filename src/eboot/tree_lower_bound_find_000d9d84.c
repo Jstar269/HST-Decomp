@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9d84 end=0x000d9df8 symbol=FUN_000d9d84 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Node { struct Node *left; struct Node *right; int pad; short key; };
 struct Tree { int pad; struct Node header; };
 

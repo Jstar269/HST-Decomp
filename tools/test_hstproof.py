@@ -472,9 +472,11 @@ class ToolchainHashing(unittest.TestCase):
         cc1 = "lib/gcc-lib/psp/3.3.3+allegrex-2.2.2-psp-1.7.1/cc1"
         self.assertIn(cc1, core["programs"]["psp-gcc-1.7.1"]["files"])
 
-        def live(files: dict) -> dict:
+        def live(files: dict, older=tuple(P.M.OLDER_MWCC_BUILDS.values())) -> dict:
             groups = json.loads(json.dumps(core["programs"]))
             groups["psp-gcc-1.7.1"]["files"] = files
+            for build in older:         # a lock from before an older mwccpsp build was added does not list it
+                groups["mwcc"]["files"].setdefault(f"builds/{build}/mwccpsp.exe", "0" * 64)
             with patch.object(P, "wsl_groups", return_value=(groups, [])), patch.object(P.M, "gcc4_home", return_value="/k"), \
                     patch.object(P.M, "native_dir", return_value="/k"), patch.object(P.M, "gcc_home", return_value="/k"), \
                     patch.object(P.M, "pspdev_bin", return_value="/k"), patch.object(P, "live_profiles", return_value={}):
@@ -484,6 +486,9 @@ class ToolchainHashing(unittest.TestCase):
         for files in ({}, {k: v for k, v in full.items() if k != cc1}):
             with self.assertRaisesRegex(P.ProofError, "toolchain component psp-gcc-1.7.1 is missing"):
                 live(files)
+        core["programs"]["mwcc"]["files"].pop("builds/205/mwccpsp.exe", None)
+        with self.assertRaisesRegex(P.ProofError, "toolchain component mwcc is missing"):
+            live(full, older=())        # build 205 is part of the lock like build 219
 
     def test_every_file_and_link_is_hashed(self) -> None:
         kit = self.hash()

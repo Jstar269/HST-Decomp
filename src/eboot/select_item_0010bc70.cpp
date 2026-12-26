@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010bc70 end=0x0010c17c symbol=FUN_0010bc70 lang=c++ */
-/* Hand-written reconstruction from the disassembly, revising the dsn4 and prior lane drafts; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, revising the dsn4 and prior lane drafts; exact match verified; names and types await human review. */
 #include "hst/event_cam.h"
 #include "hst/mode_list.h"
 #include "hst/pad_state.h"

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00003ed4 end=0x0000411c symbol=FUN_00003ed4 lang=c++ data=0x003746e4 */
 /* Twin of src/eboot/string_reserve_00003ed4.cpp with the Sharing module's data addresses (lane p3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p3, Claude Sonnet 5.6) from the disassembly, after the style of src/eboot/string_replace_range_00003370.cpp and the shape of the standard library's basic_string::reserve; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p3, Claude Sonnet 5.6) from the disassembly, after the style of src/eboot/string_replace_range_00003370.cpp and the shape of the standard library's basic_string::reserve; exact match verified; names and types await human review. */
 /* Library string: makes room for `wanted` characters, moving the text between the object and a block of its own. */
 #include "hst/string_runtime.h"
 

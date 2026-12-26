@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299a84 end=0x00299b48 symbol=FUN_00299a84 lang=c++ */
 /* Clone of src/eboot/dispatch_mode_request_00288350.cpp (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: modeled the virtual interface and aligned request context; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: modeled the virtual interface and aligned request context; exact match verified; names and types await human review. */
 struct Device {
   virtual int unused0(); virtual int unused1(); virtual int unused2(); virtual int unused3();
   virtual int unused4(); virtual int unused5(); virtual int unused6(); virtual int unused7();

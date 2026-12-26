@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016a508 end=0x0016a5b8 symbol=FUN_0016a508 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Adds a scaled (curve - 1) term to x: curve value from 0x195a18 for the given player's object at +0x154,
    or, with no player, for the current player (index from 0x338ac4 when the 0x3386b8 flag is set, else 0).
    Names provisional. */

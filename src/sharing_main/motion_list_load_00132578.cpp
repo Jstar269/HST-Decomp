@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00132578 end=0x001329e0 symbol=FUN_00132578 lang=c++ data=0x003818d0 */
-/* Hand-written reconstruction: port of motion_list_load_00127308.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of motion_list_load_00127308.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the lobby motions a player set needs: common.csv lists the shared motions, special.csv the ones behind them;
    a row is read when the group's bit is set in `used` or the row says "autoload". */
 #include "hst/motion_obj.h"

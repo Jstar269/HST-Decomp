@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006dfe4 end=0x0006e024 symbol=FUN_0006dfe4 lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern int FUN_0006e8e0(int);
 extern int DAT_00331c2c;
 

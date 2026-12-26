@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012e9b4 end=0x0012ee68 symbol=FUN_0012e9b4 lang=c++ */
-/* Hand-written reconstruction: port of camera_replay_start_001237e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_replay_start_001237e0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts the next demo camera: takes the state that was set beforehand, or searches the state table for the next
    usable row of the wanted kind, and switches the actor to it. */
 #include "hst/actor_state.h"

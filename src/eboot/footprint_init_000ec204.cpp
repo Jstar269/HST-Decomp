@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec204 end=0x000ec664 symbol=FUN_000ec204 lang=c++ data=0x002d6c08 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Creates the footprint sprites: a player whose outfit has its own print gets that picture instead of the standard
    one. Then adds one record per player with the toe bones, the front foot first. */
 #include "hst/footprint_mgr.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00047698 end=0x0004784c symbol=FUN_00047698 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag from the fm11 near miss) corrected by hand: switch (0..3) for the allocation, DAT_003386b8 as unsigned char, DAT_00311054 as byte, end= trimmed to 0x4784c; exact match verified; names and types await human review. Matching idiom: the flag test and the two-way F call + store are written out in BOTH arms of the outer if (the else arm re-tests the same condition), which is what retail's duplicated blocks need. */
+/* Ghidra pseudocode (hstgen.py tag from the fm11 near miss) corrected by an AI agent: switch (0..3) for the allocation, DAT_003386b8 as unsigned char, DAT_00311054 as byte, end= trimmed to 0x4784c; exact match verified; names and types await human review. Matching idiom: the flag test and the two-way F call + store are written out in BOTH arms of the outer if (the else arm re-tests the same condition), which is what retail's duplicated blocks need. */
 extern int DAT_00310fd0;
 extern unsigned char DAT_003386b8;
 extern int DAT_002d0220;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e29e0 end=0x001e2a54 symbol=FUN_001e29e0 lang=c99 */
-/* Hand-written reconstruction (external matching lane): the two arms must read DAT_002eb9a0 at their
+/* Reconstruction by an AI agent (external matching lane): the two arms must read DAT_002eb9a0 at their
    top (address materialised first, value loaded after the 0x3c/0x60 chain) - hoisting `iVar1 =
    DAT_002eb9a0;` above the if, or reading it after the pointer in the else arm, changes which
    instruction mwcc copies into the bnel delay slot and costs 2-7 words. Exact match verified;

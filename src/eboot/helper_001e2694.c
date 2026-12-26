@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e2694 end=0x001e27a0 symbol=FUN_001e2694 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by hand: used the owner-relative field offset +0x175c; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21) corrected by an AI agent: used the owner-relative field offset +0x175c; readability pass; exact match verified; names and types await human review. */
 #include "hst/result_screen.h"
 
 extern void FUN_00103628();

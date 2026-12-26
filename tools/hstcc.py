@@ -6,7 +6,8 @@
 For quick probes (does this spelling fold? which vtable offset does this virtual call use?) where hstmatch.py
 would need an HSTMATCH header and a retail address. The relocations are printed, so symbol references read as
 `DAT_xxx` against each lui/lo pair instead of linked numbers. Builds other than 219 are for experiments only:
-no source may depend on one. Adopted from the ds10 lane's asmdump.sh.
+no source may depend on one, except a function of the C++ runtime block on build 205 (cc=mwcc205, docs/GUIDE.md).
+Adopted from the ds10 lane's asmdump.sh.
 """
 from __future__ import annotations
 

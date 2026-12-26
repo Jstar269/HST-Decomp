@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e2708 end=0x000e2c0c symbol=FUN_000e2708 lang=c99 helpers=FUN_000e24b4@0x000e24b4-0x000e25dc,FUN_000e25dc@0x000e25dc-0x000e2708 */
-/* Hand-written reconstruction from the disassembly (matching idiom: #pragma auto_inline on + inline_max_auto_size(40) so the two same-file point checks placed by helpers= are auto-inlined like retail, #pragma auto_inline off before the target so its recursive calls stay out of line); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idiom: #pragma auto_inline on + inline_max_auto_size(40) so the two same-file point checks placed by helpers= are auto-inlined like retail, #pragma auto_inline off before the target so its recursive calls stay out of line); exact match verified; names and types await human review. */
 /* The two point checks in front are same-file functions that retail emits out of line AND inlines into the target (arg = -1 folded). */
 #include "hst/rule_obj.h"
 #pragma auto_inline on

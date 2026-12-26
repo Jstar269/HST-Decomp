@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026c5dc end=0x0026c7e4 symbol=FUN_0026c5dc lang=c++ data=0x003a640c */
 /* Clone of src/eboot/cdeque_reserve_00192834.cpp (hstclone.py tag u6fr2s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x003a640c-0x003a6429) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT twin src/eboot/cdeque_reserve_0011dad8.cpp: max_size() is the out-of-line call 0x19f350, Iter has a user-declared copy constructor and begin() returns a named local); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT twin src/eboot/cdeque_reserve_0011dad8.cpp: max_size() is the out-of-line call 0x19f350, Iter has a user-declared copy constructor and begin() returns a named local); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* MSL-style circular deque (cdeque) of 4-byte elements: reserve(n). When n exceeds capacity (cap - 1),
    check max_size() (out of line here, 0x19f350), build a temporary with an (n + 1)-slot buffer, copy-construct

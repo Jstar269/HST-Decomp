@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005e90c end=0x0005ea10 symbol=FUN_0005e90c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector reallocation for a 12-byte element type: a local buffer object (zeroed ctor, inline dtor = shrink through FUN_0005ee3c(this, size, tag) + null-checked delete, the element type has a dtor) is reserved through FUN_0005f194(&buf, n, tag), the old elements are copy-constructed into it with a user memberwise copy ctor (lw/sw pairs; the implicit copy gives lwc1/swc1), then data/size/capacity are swapped. The for-increment list `++first, ++buf.size, ++dst` gives retail's increment order. Names provisional. */
 struct Alloc {};
 inline void *operator new(unsigned, void *p) { return p; }

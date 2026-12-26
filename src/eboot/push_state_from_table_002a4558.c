@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a4558 end=0x002a45d8 symbol=FUN_002a4558 lang=c99 */
-/* Hand-written reconstruction (external matching lane): the table read has to happen inside the
+/* Reconstruction by an AI agent (external matching lane): the table read has to happen inside the
    second half of the && (a comma in the condition) so that it is issued after FUN_0022c988 and
    before the 0x1b0 == 5 test, which is retail's order; hoisting it into its own statement moves
    the load past the call. Exact match verified; names and types await human review. */

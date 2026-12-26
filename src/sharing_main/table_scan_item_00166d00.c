@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166d00 end=0x00166e1c symbol=FUN_00166d00 lang=c99 */
 /* Clone of src/eboot/table_scan_item_0015a728.c (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Searches table entries in DAT_003e974c stepping by (step >= 0 ? 1 : -1) wrapping in 0..255 until FUN_00169290 returns a valid entry and count reaches zero; returns index if FUN_00169714 succeeds or flag is set. */
 
 struct Context {

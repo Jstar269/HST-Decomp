@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010c2c0 end=0x0010c69c symbol=FUN_0010c2c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Shares the Pulse/Sprite layout of sprite_pulse_0010c69c.cpp; the sprite-set updates go through a re-read local as retail reloads the pointer per group. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Shares the Pulse/Sprite layout of sprite_pulse_0010c69c.cpp; the sprite-set updates go through a re-read local as retail reloads the pointer per group. */
 
 struct Tag {};
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ab9d0 end=0x002aba38 symbol=FUN_002ab9d0 lang=c++ helpers=FUN_002a9808@0x002a9808-0x002a9834 */
-/* Hand-written reconstruction from the disassembly (helpers= places static FUN_002a9808); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (helpers= places static FUN_002a9808); exact match verified; names and types await human review. */
 
 struct GameSharingCtx {
   char pad0[0xc];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027db5c end=0x0027dc84 symbol=FUN_0027db5c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: 37 placeholder virtuals put GetPos at vtable slot 0x9c; the Vec4 copies go through three float temps. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: 37 placeholder virtuals put GetPos at vtable slot 0x9c; the Vec4 copies go through three float temps. */
 
 struct Vec4 { float x; float y; float z; float w; };
 

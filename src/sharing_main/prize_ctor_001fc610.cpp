@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fc610 end=0x001fcc30 symbol=__ct__5PrizeFv lang=c++ */
-/* Clone of src/eboot/prize_ctor_001ee248.cpp: addresses substituted, assertion of this module added by hand; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (sizes and tables of functions from the destructor, dtor_slots_001ee998.cpp); exact match verified; names and types await human review. */
+/* Clone of src/eboot/prize_ctor_001ee248.cpp: addresses substituted, assertion of this module added by an AI agent; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sizes and tables of functions from the destructor, dtor_slots_001ee998.cpp); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { PLAYER_COUNT = 4, RANK_COUNT = 10, TEXT_COUNT = 1280, NAME_COUNT = 128 };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00066700 end=0x0006682c symbol=FUN_00066700 lang=c++ */
-/* Hand-written reconstruction: port of tree_find_vcall_slot3_00065554.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of tree_find_vcall_slot3_00065554.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 void FUN_0006600c(...);
 extern char DAT_00377108[]; /* "assertion \"%s\" failed: file \"%s\", line %d\n" */

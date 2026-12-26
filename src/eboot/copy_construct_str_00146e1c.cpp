@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00146e1c end=0x00146ee0 symbol=FUN_00146e1c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed 40-byte object, first 12 bytes as a struct with an unsigned[3] array (assigned whole = batched lwc1/swc1), sixth argument of the long call is a derived empty tag temporary (fwd_tag()), byte field unsigned char, last two floats; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed 40-byte object, first 12 bytes as a struct with an unsigned[3] array (assigned whole = batched lwc1/swc1), sixth argument of the long call is a derived empty tag temporary (fwd_tag()), byte field unsigned char, last two floats; exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct Rep { unsigned v[3]; };

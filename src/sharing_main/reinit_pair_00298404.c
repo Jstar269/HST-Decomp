@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00298404 end=0x002984ac symbol=FUN_00298404 lang=c99 */
 /* Clone of src/eboot/reinit_pair_00286d08.c (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: typed struct, merged alloc/ctor pattern, deletion order; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: typed struct, merged alloc/ctor pattern, deletion order; exact match verified; names and types await human review. */
 
 extern void *FUN_00000bcc(unsigned int size);
 extern void *FUN_0015827c(void *p, int a, int b, int c);

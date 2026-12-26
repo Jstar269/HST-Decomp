@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021465c end=0x00214ae4 symbol=FUN_0021465c lang=c++ */
-/* Hand-written reconstruction from the disassembly (types of ai_poach_decide_00214044.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types of ai_poach_decide_00214044.cpp); exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 
 extern "C" float sqrtf(float);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002414c8 end=0x002415f8 symbol=FUN_002414c8 lang=c++ */
 /* Clone of src/eboot/singleton_ctor_002313c8.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the setter that notifies when the stored value is 0 is a single-case switch on the member it just stored; an if folds the constant or flips the layout); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the setter that notifies when the stored value is 0 is a single-case switch on the member it just stored; an if folds the constant or flips the layout); names and types await human review. */
 struct Target {
   virtual void m0();
   virtual void m1();

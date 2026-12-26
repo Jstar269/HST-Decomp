@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001917b4 end=0x001917f8 symbol=FUN_001917b4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 /* Source descriptor: element count, a word, a start index and a base address. */
 typedef struct Desc {

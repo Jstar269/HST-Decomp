@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00195bb0 end=0x0019644c symbol=FUN_00195bb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Copy the active player's profile (+0x464) into the global profile (0x341d10) and, on the host side, push the
    player's two character records (+0x27c, +0x370) into the record table entries found by name (map<const char*,
    int> find 0x196478; the second only for types 1/3/5), renaming each entry after the copy (0x149a8); on the

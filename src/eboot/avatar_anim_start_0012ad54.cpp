@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ad54 end=0x0012b2b0 symbol=FUN_0012ad54 lang=c++ data=0x002da980 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Starts an avatar motion on the base layer (blended with the running one when both use the same clip set) or on the overlay layer, and works out the playing speed of the running and walking motions. */
 #include "hst/avatar_obj.h"
 

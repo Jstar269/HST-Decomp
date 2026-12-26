@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c45e0 end=0x000c4708 symbol=FUN_000c45e0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: assign the vtable before deriving the element base and set the inner iterator at the loop header. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: assign the vtable before deriving the element base and set the inner iterator at the loop header. */
 #include "hst/types.h"
 
 extern char DAT_00307430[];

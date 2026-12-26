@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015cba4 end=0x0015cc54 symbol=FUN_0015cba4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same code shape as the EBOOT script command src/eboot/FUN_00150b6c.c (only addresses differ): logs "Match (CharaBind)". */
 typedef struct Owner { char pad[0x5a]; unsigned char f5a; } Owner;
 typedef struct Cmd { int key; int f4; int f8; Owner *owner; } Cmd;

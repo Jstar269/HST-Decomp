@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014d6f0 end=0x0014db60 symbol=FUN_0014d6f0 lang=c++ */
-/* Hand-written reconstruction: port of ground_reload_sounds_001420a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ground_reload_sounds_001420a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Ground (ClassGround.cpp) sound setup of the current stage and course: reads the sound effects from the course's CSV
    file into a vector sorted by request number, then the positions that play them from the stage's data file. */
 #pragma inline_depth(8)

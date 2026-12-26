@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c26e0 end=0x001c2834 symbol=FUN_001c26e0 lang=c++ */
-/* Hand-written reconstruction: port of slot_play_alt_001b46bc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of slot_play_alt_001b46bc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Obj {
   int slot[0x1da];
   char pad[0x7c4 - 0x1da * 4];

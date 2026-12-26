@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00124158 end=0x00124214 symbol=FUN_00124158 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { char pad[8]; float v; } Inner;
 typedef struct { Inner *inner; } Holder;
 typedef struct {

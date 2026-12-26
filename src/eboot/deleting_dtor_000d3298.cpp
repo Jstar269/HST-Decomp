@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d3298 end=0x000d3414 symbol=FUN_000d3298 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 // deleting_dtor from retail 0x000d3298 (380 bytes)
 #pragma inline_depth(8)
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004ecbc end=0x0004ee14 symbol=FUN_0004ecbc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Frees a block of the fixed memory area: marks it as free and joins it with free neighbours. An address outside
    the area goes to the ordinary free. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00055148 end=0x00055204 symbol=FUN_00055148 lang=c++ */
 /* Clone of src/sharing_main/allocate_object_00055c68.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: modeled the indirect dispatch as a typed virtual call and shared the allocation result store across both paths; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: modeled the indirect dispatch as a typed virtual call and shared the allocation result store across both paths; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" int FUN_00000bcc(int);

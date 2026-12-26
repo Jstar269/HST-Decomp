@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ccc6c end=0x001ccd50 symbol=FUN_001ccc6c lang=c99 */
 /* Clone of src/eboot/clear_byte_arrays_001bef18.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 void FUN_001ccc6c(char *o, int flag)
 {
   int i;

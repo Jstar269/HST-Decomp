@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028f5e4 end=0x0028fb44 symbol=FUN_0028f5e4 lang=c++ helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The local logger is placed by helpers=. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The local logger is placed by helpers=. */
 #include "hst/player_service.h"
 
 extern "C" {

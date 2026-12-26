@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021f1fc end=0x0021f2d4 symbol=FUN_0021f1fc lang=c++ */
-/* Hand-written reconstruction from the disassembly (twin of src/sharing_main/init_clamped_entry_0022e770.cpp with the addresses substituted; same shape as the matched sibling src/eboot/init_clamped_entries_002216cc.cpp: the clamp is an inline helper taking value and bounds by const reference, which gives retail's double loads); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (twin of src/sharing_main/init_clamped_entry_0022e770.cpp with the addresses substituted; same shape as the matched sibling src/eboot/init_clamped_entries_002216cc.cpp: the clamp is an inline helper taking value and bounds by const reference, which gives retail's double loads); exact match verified; names and types await human review. */
 #include "hst/status_overlay.h"
 
 extern "C" {

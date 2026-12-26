@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00002a64 end=0x00002acc symbol=FUN_00002a64 lang=c++ */
 /* Clone of src/sharing_main/FUN_00002a64_00002a64.cpp (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct EmptyTag {};
 extern "C" int FUN_00014a40(const char *);
 extern "C" void *FUN_00000a90(unsigned);

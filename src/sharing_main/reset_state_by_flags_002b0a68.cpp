@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b0a68 end=0x002b0b44 symbol=FUN_002b0a68 lang=c++ */
 /* Clone of src/eboot/reset_state_by_flags_002a165c.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: restructured the flag-state ladder into an if/else chain and regrouped the sum as s + (n*4+0xf) and typed the callee float parameters; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: restructured the flag-state ladder into an if/else chain and regrouped the sum as s + (n*4+0xf) and typed the callee float parameters; exact match verified; names and types await human review. */
 struct Obj {
     char pad[0x1dc];
     int mode;

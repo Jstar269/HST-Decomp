@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e51a4 end=0x001e521c symbol=FUN_001e51a4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128b) corrected by hand: typed float query results and the mixed int/float updater arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128b) corrected by an AI agent: typed float query results and the mixed int/float updater arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/result_scene.h"
 
 extern char DAT_002ec168[];

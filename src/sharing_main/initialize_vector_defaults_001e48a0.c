@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e48a0 end=0x001e49a0 symbol=FUN_001e48a0 lang=c99 */
 /* Clone of src/eboot/initialize_vector_defaults_001d6ab0.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the first four copied globals and destination fields as float; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the first four copied globals and destination fields as float; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern float DAT_002cc260;

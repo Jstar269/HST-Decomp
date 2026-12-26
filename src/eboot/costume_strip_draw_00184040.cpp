@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00184040 end=0x00184884 symbol=FUN_00184040 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the costume strip of the character select screen for character `id`: the costume name, the ten costume
    pictures with their frames, the two scroll arrows and the row of page dots. A locked or empty character gets the
    "unknown" name and an unselected strip. */

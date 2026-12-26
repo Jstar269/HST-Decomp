@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004fdb4 end=0x0004fe78 symbol=FUN_0004fdb4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: locals declared result-first (s1/s0 roles), char* first parameter typed so the callee arg order is move-then-addiu, `if (r != 0) {..} else return fd;` form for the layout; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: locals declared result-first (s1/s0 roles), char* first parameter typed so the callee arg order is move-then-addiu, `if (r != 0) {..} else return fd;` form for the layout; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_003767fc[];

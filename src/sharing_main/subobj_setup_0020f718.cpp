@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f718 end=0x0020f8e4 symbol=FUN_0020f718 lang=c++ */
 /* Clone of src/eboot/subobj_setup_00200f48.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct SubObj {
     char pad[0x24];

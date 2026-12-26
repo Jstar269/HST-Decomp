@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012a698 end=0x0012aa1c symbol=FUN_0012a698 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane w4f1 and Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane w4f1 and Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
 /* In mode 4 or 5 (in mode 12 the area id chooses the side), when the area covers one of the two positions of that side: starts a named effect, or, without the flag at 0x254, starts another one and attaches it to the object. */
 #define V(n) virtual void v##n();
 struct VObj {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025f1c4 end=0x0025f298 symbol=FUN_0025f1c4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ virtual calls (this slot 2, child at +0x58 slot 10), the dropped this/float arguments of FUN_00103540 restored with float constants 1010.0f and 99990.0f, typed object view; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ virtual calls (this slot 2, child at +0x58 slot 10), the dropped this/float arguments of FUN_00103540 restored with float constants 1010.0f and 99990.0f, typed object view; readability pass; exact match verified; names and types await human review. */
 struct Child {  /* slot 10 is called when the child exists */
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
   virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();

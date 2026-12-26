@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00090560 end=0x000907fc symbol=FUN_00090560 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Roll the ball's model by the distance it moved, put it at the ball's position, and note whether the next bounce
    point lies in the court on a surface with the mark flag. */
 struct Vec4 {

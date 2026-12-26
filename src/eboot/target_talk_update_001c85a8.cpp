@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c85a8 end=0x001c8b04 symbol=FUN_001c85a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. */
 /* Starts the talk or the event of the nearest target in front of the player when the talk button is pressed. */
 #pragma inline_depth(8)
 #define TARGET_INIT_RANGE FUN_001ce354

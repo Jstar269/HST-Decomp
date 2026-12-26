@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017fe4c end=0x0017fff4 symbol=FUN_0017fe4c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: delete[] call takes the tested global as its argument (Ghidra dropped it), loop index declared before the walking pointer; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: delete[] call takes the tested global as its argument (Ghidra dropped it), loop index declared before the walking pointer; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/chrsel_screen.h"
 

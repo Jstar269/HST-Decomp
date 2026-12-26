@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00280860 end=0x002809d8 symbol=FUN_00280860 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Twin of EBOOT 0x26f820. Returns 1 when any 48-byte entry of the vector selected by kind (4: +0x90, 1: +0xb4,
    2: +0xa8, 3: +0xc0; the vectors processed by the neighbouring FUN_002809d8) has its flag byte +0 set, else 0.
    The int index compared with the unsigned size() keeps retail's loop: index * 48 recomputed and the bound re-read

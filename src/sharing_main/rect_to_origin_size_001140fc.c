@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001140fc end=0x001141f0 symbol=FUN_001140fc lang=c99 */
 /* Clone of src/eboot/rect_to_origin_size_0010db54.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed 36-byte record and one-element local array, field-wise copy loop, the four rect shorts read into locals first, then float stores and w/h, and the clearing loop as do { } while (++i < 1) so it stays rolled; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed 36-byte record and one-element local array, field-wise copy loop, the four rect shorts read into locals first, then float stores and w/h, and the clearing loop as do { } while (++i < 1) so it stays rolled; exact match verified; names and types await human review. */
 typedef struct Rec {
   int w0, w1, w2, w3;
   short s10, s12, s14, s16, s18;

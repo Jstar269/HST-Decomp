@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019ff80 end=0x001a00e8 symbol=FUN_0019ff80 lang=c++ */
 /* Clone of src/eboot/load_record_table_00193770.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (wip near miss loader_0019ff80 as hint); exact match verified; matching notes: ok is set only on the success path (a size mismatch returns 0 and still frees the buffer), and the array-new helper FUN_000008d8 takes the element ctor ADDRESS as a `void *` second parameter (`&DAT_0008ede8`); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss loader_0019ff80 as hint); exact match verified; matching notes: ok is set only on the success path (a size mismatch returns 0 and still frees the buffer), and the array-new helper FUN_000008d8 takes the element ctor ADDRESS as a `void *` second parameter (`&DAT_0008ede8`); names and types await human review. */
 extern int DAT_003eaa70;
 extern int DAT_00388afc;
 extern unsigned char DAT_00388c00;

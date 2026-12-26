@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00274b9c end=0x00274e08 symbol=FUN_00274b9c lang=c++ */
-/* Hand-written reconstruction: clone of the source of status_update_00263d20.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide), from the lane fm4 near miss: the Obj0 vcall at +0x658 takes the dropped int argument 1, which shares its register (a1) with the stored literal 1; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of status_update_00263d20.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x00263d20.c as a guide), from the lane fm4 near miss: the Obj0 vcall at +0x658 takes the dropped int argument 1, which shares its register (a1) with the stored literal 1; exact match verified; names and types await human review. */
 #include "hst/screen_obj.h"
 
 struct Obj {

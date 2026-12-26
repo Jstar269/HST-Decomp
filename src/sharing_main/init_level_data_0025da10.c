@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025da10 end=0x0025db14 symbol=FUN_0025da10 lang=c99 */
-/* Hand-written reconstruction: port of init_level_data_0024d808.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of init_level_data_0024d808.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/aityaku_table.h"
 
 extern u8 DAT_003a4794;

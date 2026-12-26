@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001af0d8 end=0x001af218 symbol=FUN_001af0d8 lang=c99 */
-/* Ghidra pseudocode (lbpgen.py tag a2/v0) corrected by hand: two-argument calls, p+0x10 hoisted before the clamp, loop bound re-read from the child. */
+/* Ghidra pseudocode (lbpgen.py tag a2/v0) corrected by an AI agent: two-argument calls, p+0x10 hoisted before the clamp, loop bound re-read from the child. */
 typedef unsigned char undefined;
 
 extern int DAT_002e2138;

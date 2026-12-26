@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001abd8c end=0x001abe98 symbol=FUN_001abd8c lang=c++ */
 /* Clone of src/sharing_main/dispatch_val_001b93f4.cpp (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fc270 end=0x000fc33c symbol=FUN_000fc270 lang=c99 */
 /* Clone of src/eboot/FUN_000f6b7c_000f6b7c.c (hstclone.py tag u3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 FUN_0001342c();

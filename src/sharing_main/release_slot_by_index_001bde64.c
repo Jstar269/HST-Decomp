@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bde64 end=0x001bdec0 symbol=FUN_001bde64 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // Matching idiom: early-return HasSlot() helper (see release_slot_handle_001c2834.c) and a pointer into the slot table for the delete-like call.
 extern void FUN_00063304(int, int);
 typedef struct { int slot[0x1da]; } Obj;

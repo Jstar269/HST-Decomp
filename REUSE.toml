@@ -147,6 +147,17 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Gay-AT-T AND LicenseRef-Newlib-OAR 
 
 [[annotations]]
 path = [
+  "src/eboot/memcpy_00011090.c",
+  "src/sharing_main/memcpy_00011090.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004 Red Hat Incorporated",
+]
+SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat"
+
+[[annotations]]
+path = [
   "src/eboot/FUN_0000fea4.c",
   "src/eboot/FUN_000133f4.c",
   "src/sharing_main/FUN_0000fea4_0000fea4.c",
@@ -231,6 +242,17 @@ SPDX-FileCopyrightText = [
   "Copyright (c) 1994, 1997, 2001, 2002, 2003, 2004, 2005 Red Hat Incorporated",
 ]
 SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat AND LicenseRef-Newlib-OAR AND LicenseRef-Newlib-Birgmeier"
+
+[[annotations]]
+path = [
+  "src/eboot/strlen_00014a40.c",
+  "src/sharing_main/strlen_00014a40.c",
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "Copyright (c) 2001, 2002 Red Hat, Inc.",
+]
+SPDX-License-Identifier = "LicenseRef-Newlib-Red-Hat-2001"
 
 [[annotations]]
 path = [
@@ -632,93 +654,4 @@ SPDX-License-Identifier = "LicenseRef-Identification-Only"
 path = "toolchain/gcc33/patches/**"
 precedence = "override"
 SPDX-FileCopyrightText = ["Copyright (C) Free Software Foundation, Inc.", "2026 Jstar269 and contributors"]
-SPDX-License-Identifier = "GPL-3.0-or-later"
-
-# Text of GCC's runtime library (gcc/config/fp-bit.c and gcc/libgcc2.c). The files say "GPL version 2, or (at your option) any
-# later version" with an exception for linking; this repository holds the text of version 3. Not CC0-1.0 work.
-[[annotations]]
-path = [
-  "src/eboot/__adddf3_0002166c.c",
-  "src/eboot/__divdf3_00021ac0.c",
-  "src/eboot/__fixunsdfdi_0001f9f4.c",
-  "src/eboot/__floatdidf_0001f89c.c",
-  "src/eboot/__gedf2_00021fe0.c",
-  "src/eboot/__gtdf2_00021f58.c",
-  "src/eboot/__muldf3_00021748.c",
-  "src/eboot/__pack_d_00020fa8.c",
-  "src/eboot/__subdf3_000216d4.c",
-  "src/eboot/__unpack_d_00021210.c",
-  "src/eboot/_fpadd_parts_00021324.c",
-  "src/eboot/fpbit_pack_f_00020d38.c",
-  "src/eboot/fpbit_unpack_f_00020e68.c",
-  "src/sharing_main/__adddf3_00021694.c",
-  "src/sharing_main/__divdf3_00021ae8.c",
-  "src/sharing_main/__fixunsdfdi_0001fa1c.c",
-  "src/sharing_main/__floatdidf_0001f8c4.c",
-  "src/sharing_main/__gtdf2_00021f80.c",
-  "src/sharing_main/__gtdf2_00022008.c",
-  "src/sharing_main/__muldf3_00021770.c",
-  "src/sharing_main/__pack_d_00020fd0.c",
-  "src/sharing_main/__subdf3_000216fc.c",
-  "src/sharing_main/__unpack_d_00021238.c",
-  "src/sharing_main/_fpadd_parts_0002134c.c",
-  "src/eboot/FUN_0001f860.c",
-  "src/sharing_main/FUN_0001f888.c",
-  "src/eboot/FUN_00020f5c.c",
-  "src/sharing_main/FUN_00020f84.c",
-  "src/eboot/FUN_00022178.c",
-  "src/sharing_main/FUN_000221a0.c",
-  "src/eboot/FUN_00022254.c",
-  "src/sharing_main/FUN_0002227c.c",
-  "src/eboot/FUN_00022328.c",
-  "src/sharing_main/FUN_00022350.c",
-  "src/eboot/FUN_0002236c.c",
-  "src/sharing_main/FUN_00022394.c",
-  "src/eboot/FUN_000223a0.c",
-  "src/sharing_main/FUN_000223c8.c",
-  "src/eboot/libgcc_fpcmp_parts_00021ce4.c",
-  "src/sharing_main/libgcc_fpcmp_parts_00021d0c.c",
-  "src/eboot/fixunsdfsi_0001f970.c",
-  "src/sharing_main/fixunsdfsi_0001f998.c",
-  "wip/fpbit_unpack_d_00021210.c",
-  "src/eboot/libgcc_eq_ne_d_00021e48.c",
-  "src/sharing_main/libgcc_eq_ne_d_00021e70.c",
-  "src/eboot/libgcc_eq_ne_d_00021ed0.c",
-  "src/sharing_main/libgcc_eq_ne_d_00021ef8.c",
-  "src/eboot/libgcc_eq_ne_d_00022068.c",
-  "src/sharing_main/libgcc_eq_ne_d_00022090.c",
-  "src/eboot/libgcc_eq_ne_d_000220f0.c",
-  "src/sharing_main/libgcc_eq_ne_d_00022118.c",
-  "src/sharing_main/fpbit_pack_f_00020d60.c",
-  "src/sharing_main/fpbit_unpack_f_00020e90.c",
-  "src/eboot/FUN_0001f860.c",
-  "src/sharing_main/FUN_0001f888.c",
-  "src/eboot/FUN_00020f5c.c",
-  "src/sharing_main/FUN_00020f84.c",
-  "src/eboot/FUN_00022178.c",
-  "src/sharing_main/FUN_000221a0.c",
-  "src/eboot/FUN_00022254.c",
-  "src/sharing_main/FUN_0002227c.c",
-  "src/eboot/FUN_00022328.c",
-  "src/sharing_main/FUN_00022350.c",
-  "src/eboot/FUN_0002236c.c",
-  "src/eboot/FUN_000223a0.c",
-  "src/sharing_main/FUN_000223c8.c",
-  "src/eboot/libgcc_fpcmp_parts_00021ce4.c",
-  "src/sharing_main/libgcc_fpcmp_parts_00021d0c.c",
-  "src/eboot/fixunsdfsi_0001f970.c",
-  "src/sharing_main/fixunsdfsi_0001f998.c",
-  "wip/fpbit_unpack_d_00021210.c",
-  "src/eboot/libgcc_eq_ne_d_00021e48.c",
-  "src/sharing_main/libgcc_eq_ne_d_00021e70.c",
-  "src/eboot/libgcc_eq_ne_d_00021ed0.c",
-  "src/sharing_main/libgcc_eq_ne_d_00021ef8.c",
-  "src/eboot/libgcc_eq_ne_d_00022068.c",
-  "src/sharing_main/libgcc_eq_ne_d_00022090.c",
-  "src/eboot/libgcc_eq_ne_d_000220f0.c",
-  "src/sharing_main/libgcc_eq_ne_d_00022118.c",
-  "src/sharing_main/FUN_00022394.c",
-]
-precedence = "override"
-SPDX-FileCopyrightText = "Copyright (C) 1989-2003 Free Software Foundation, Inc."
 SPDX-License-Identifier = "GPL-3.0-or-later"

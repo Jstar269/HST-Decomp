@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027cd7c end=0x0027ce90 symbol=__dt__10C_0027cd7cFv */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 class B_001087a8 {
 public:
     virtual void key_b();

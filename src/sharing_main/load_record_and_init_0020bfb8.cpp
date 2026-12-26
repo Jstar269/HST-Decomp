@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020bfb8 end=0x0020c350 symbol=FUN_0020bfb8 lang=c++ */
 /* Clone of src/eboot/load_record_and_init_001fd7e8.cpp (hstclone.py tag s10170158a2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the record copy `self->rec = *r` relies on Str16 having a user constructor (non-POD, so the implicit copy is memberwise: 2-per-pass count-down loops for the 16-char arrays); Rgb and S3 are 3-member sub-structs only because retail copies those runs as one batch (loads first, then stores); the mode tests are switches (cases listed ascending, tests come out reversed). */
 struct Str16 { char c[16]; Str16() {} };
 struct Rgb { unsigned char r, g, b; };

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001430c4 end=0x00143104 symbol=FUN_001430c4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: virtual slot 2 with the forwarded argument registers and the repeated value in the fifth argument; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: virtual slot 2 with the forwarded argument registers and the repeated value in the fifth argument; exact match verified; names and types await human review. */
 struct Receiver_1430c4 {
   virtual int f0();
   virtual int f1();

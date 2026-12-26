@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a820 end=0x0011a95c symbol=FUN_0011a820 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: the flag/goto web is an inline early-return predicate RowsOk (guarded do/while over 0x34-byte rows, ternary 0.0f fallback) inside a for(;;) with break, flags are unsigned char, the callee 0xfb590 takes the tested global as its dropped argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: the flag/goto web is an inline early-return predicate RowsOk (guarded do/while over 0x34-byte rows, ternary 0.0f fallback) inside a for(;;) with break, flags are unsigned char, the callee 0xfb590 takes the tested global as its dropped argument; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #include "hst/types.h"
 typedef struct S8 { char pad[8]; float f8; } S8;

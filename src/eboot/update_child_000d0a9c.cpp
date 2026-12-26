@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d0a9c end=0x000d0cfc symbol=FUN_000d0a9c lang=c++ */
-/* Hand-written reconstruction from the disassembly (finishing the lane ag4 near miss in wip/); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (finishing the lane ag4 near miss in wip/); exact match verified; names and types await human review. */
 
 typedef unsigned char u8;
 

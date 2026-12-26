@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a334c end=0x002a4444 symbol=FUN_002a334c lang=c++ bss=0x003f3b54 */
-/* Hand-written reconstruction: port of transition_draw_00291d40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of transition_draw_00291d40.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_list_obj.h"
 
 /* The two halves of the transition: the mask closes, then opens again. */

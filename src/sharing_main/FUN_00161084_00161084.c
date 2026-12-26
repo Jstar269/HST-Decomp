@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00161084 end=0x001610e8 symbol=FUN_00161084 lang=c99 data=0x00383eb8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383eb8-0x00383ed0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383eb8-0x00383ed0) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char pad[8]; float value; } ValueObject;

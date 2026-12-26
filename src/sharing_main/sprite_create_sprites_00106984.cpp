@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00106984 end=0x00106b04 symbol=FUN_00106984 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: restored the reserve size argument and the empty grow tag, modelled the sprite vector and its inline push_back, and wrote the allocation as `if ((mem = new) != 0)` with the inline ctor chain (base 0x518d4, then three vtable stores) followed by an address-taken copy for push_back; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: restored the reserve size argument and the empty grow tag, modelled the sprite vector and its inline push_back, and wrote the allocation as `if ((mem = new) != 0)` with the inline ctor chain (base 0x518d4, then three vtable stores) followed by an address-taken copy for push_back; exact match verified; names and types await human review. */
 /* sprite.cpp: assert(!m_is_sprite_created) (line 634), reserve room for n sprites when the vector is empty, then
    create n 0x9c-byte sprites, set their owner, initialise each from ids[i] (0x106324) and push it back (the
    full case goes to the out-of-line grow 0x10cdb0). The vtable stores stand in for the inline ctor chain. */

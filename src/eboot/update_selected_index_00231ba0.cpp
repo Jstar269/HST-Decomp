@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00231ba0 end=0x00231c5c symbol=FUN_00231ba0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: restored self argument to FUN_00231c5c, inline SetIndex helper with != first and two-case switch on field_1dc, and &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: restored self argument to FUN_00231c5c, inline SetIndex helper with != first and two-case switch on field_1dc, and &DAT_0034179c; readability pass; exact match verified; names and types await human review. */
 #include "hst/challenge_menu.h"
 
 extern "C" {

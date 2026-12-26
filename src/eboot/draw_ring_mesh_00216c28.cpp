@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00216c28 end=0x00216d60 symbol=FUN_00216c28 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws a 16-segment textured 2D ring mesh connecting outer and inner vertex loops. */
 
 struct Point {

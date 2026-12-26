@@ -3,7 +3,7 @@
    .rec.m[14], writing through an output iterator Helper{cur, c} whose assign-or-construct body is
    the already-matched FUN_000b5db8. Comparator is the naive by-value form - that is what produces
    retail's two 80-byte parameter copies and the float-typed spill slot (lwc1/swc1).
-   Hand-written from the disassembly; not exact. */
+   Written by an AI agent from the disassembly; not exact. */
 #include <stddef.h>
 
 struct Rec {

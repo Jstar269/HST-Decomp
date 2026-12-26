@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00293764 end=0x002937b4 symbol=FUN_00293764 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inverted if/else branch order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inverted if/else branch order; readability pass; exact match verified; names and types await human review. */
 #include "hst/komono_obj.h"
 
 extern void FUN_00057f30(ModelHolder *, int);

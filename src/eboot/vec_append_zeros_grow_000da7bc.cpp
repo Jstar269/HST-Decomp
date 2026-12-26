@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000da7bc end=0x000da9dc symbol=FUN_000da7bc lang=c++ */
-/* Hand-written reconstruction from the disassembly (adapted from the sibling split-buffer append recipe vec_append_000d8e34.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the sibling split-buffer append recipe vec_append_000d8e34.cpp); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" {
 void FUN_000043b4(void);

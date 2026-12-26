@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00210f28 end=0x00211020 symbol=FUN_00210f28 lang=c99 */
 /* Clone of src/eboot/orientation_row_build_00202758.c (hstclone.py tag c055807): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern float FUN_0000bc4c(float);
 extern float FUN_0000bf4c(float);
 extern double FUN_00020f84(float);

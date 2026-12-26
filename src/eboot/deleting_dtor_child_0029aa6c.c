@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029aa6c end=0x0029ab94 symbol=FUN_0029aa6c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/net_adhoc.h"
 
 extern unsigned char DAT_00309e64[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022de80 end=0x0022e5e0 symbol=FUN_0022de80 lang=c++ */
-/* Hand-written reconstruction: port of gauge_update_0021e90c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of gauge_update_0021e90c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { ROWS = 3, LEVEL_MAX = 30, SOUND_COUNT_UP = 24, BLINK_FRAMES = 60 };

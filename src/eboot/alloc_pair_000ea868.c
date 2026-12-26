@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ea868 end=0x000ea8ec symbol=FUN_000ea868 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by hand: merged each allocation store and restored the final constructor argument; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: merged each allocation store and restored the final constructor argument; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/pair_owner.h"
 

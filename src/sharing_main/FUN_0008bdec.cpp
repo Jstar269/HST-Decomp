@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008bdec end=0x0008c1d0 symbol=FUN_0008bdec lang=c++ */
 /* Clone of src/eboot/FUN_0008a72c.cpp (hstclone.py tag twin11100306-hstp_trans_main.prx): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (from the near miss wip/FUN_0008bdec_near.cpp); the mode check is an inline helper returning unsigned char whose early `return 0` rejoins the caller's test with a folded zero; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss); the mode check is an inline helper returning unsigned char whose early `return 0` rejoins the caller's test with a folded zero; exact match verified; names and types await human review. */
 
 extern "C" {
 extern unsigned char DAT_003e19f8;

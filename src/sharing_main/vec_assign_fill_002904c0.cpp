@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002904c0 end=0x00290840 symbol=FUN_002904c0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15); exact match verified; names and types await human review. */
 /* vector<40-byte record>::assign(n, x), the recipe of vec_assign_fill_0024b1b8.cpp: when n exceeds the capacity grow
    and reallocate, then append n copies; otherwise copy-assign min(n, size) records, then destroy the tail or append
    n - size copies. The body is an inline function that takes n by const reference. */

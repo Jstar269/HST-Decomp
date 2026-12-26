@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00134414 end=0x00134548 symbol=FUN_00134414 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 /* Spawn loop: for each 0x24-byte spawn record, construct a 0x330-byte object from the record's id,
    configure it (two float parameters), optionally set three flags, append it to an object vector and

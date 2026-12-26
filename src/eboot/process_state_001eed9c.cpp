@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eed9c end=0x001ef0fc symbol=FUN_001eed9c lang=c++ rodata=0x002c8f24 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vec.h"
 #include "hst/state_switch.h"
 

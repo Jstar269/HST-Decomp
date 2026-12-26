@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00268090 end=0x00268630 symbol=FUN_00268090 lang=c++ */
-/* Hand-written reconstruction: port of scene_menu_base_00257be0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scene_menu_base_00257be0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/scene_menu_base.h"
 #include "hst/screen_obj.h"
 

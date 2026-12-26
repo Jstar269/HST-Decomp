@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020b614 end=0x0020b684 symbol=FUN_0020b614 lang=c++ */
 /* Clone of src/eboot/toggle_child_state_001fcef4.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: modeled the child vtable call and byte field in a typed class; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: modeled the child vtable call and byte field in a typed class; exact match verified; names and types await human review. */
 struct Device {
     virtual void first() = 0;
     virtual void second() = 0;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ad40 end=0x0008add8 symbol=FUN_0008ad40 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a3/v10) corrected by hand: the byte flag at +0x4c is unsigned char (lbu) and the loop counter is unsigned and indexes the slot table; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a3/v10) corrected by an AI agent: the byte flag at +0x4c is unsigned char (lbu) and the loop counter is unsigned and indexes the slot table; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/play_flow.h"
 

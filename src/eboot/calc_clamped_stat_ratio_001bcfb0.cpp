@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bcfb0 end=0x001bd190 symbol=FUN_001bcfb0 lang=c++ */
-/* Hand-written reconstruction from disassembly: std::min<unsigned long long> with total (f8 + fc) and DAT_002e9da8, 8x-unrolled record sum loop over 0xa0-byte entries at +0xc0, clamped ratio (num * 100 / den) with DAT_002e9d50..54; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from disassembly: std::min<unsigned long long> with total (f8 + fc) and DAT_002e9da8, 8x-unrolled record sum loop over 0xa0-byte entries at +0xc0, clamped ratio (num * 100 / den) with DAT_002e9d50..54; exact match verified; names and types await human review. */
 
 template <typename T>
 static inline const T &Min(const T &a, const T &b) {

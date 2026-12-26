@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00181600 end=0x0018197c symbol=FUN_00181600 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 extern "C" {
 extern void FUN_00103540(void *, float);
 extern void FUN_001037c8(void *, int);

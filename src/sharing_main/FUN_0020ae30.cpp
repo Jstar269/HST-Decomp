@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020ae30 end=0x0020afdc symbol=FUN_0020ae30 lang=c++ */
-/* Hand-written reconstruction: port of FUN_001fc718.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_001fc718.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/part_holder.h"
 
 /* Virtual interface of the parts (slot 1 is called after each mode change). */

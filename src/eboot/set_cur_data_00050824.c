@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050824 end=0x00050908 symbol=FUN_00050824 lang=c99 */
 /* Clone of src/sharing_main/set_cur_data_00051138.c (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Installs a new data block and, when it changed, rebuilds the objects derived from it; the guarded
    rebuild of +0x1a01c uses the +0x30 sub-record through a pointer local (MWCC then forms its address once
    in the first bc1t delay slot and reads +0x14 through it, as retail does). */

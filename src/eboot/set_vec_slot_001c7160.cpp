@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c7160 end=0x001c725c symbol=FUN_001c7160 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: distinct index types (int)idx / (long)idx / unsigned operator[] to prevent CSE of idx<<2 across delete[]); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: distinct index types (int)idx / (long)idx / unsigned operator[] to prevent CSE of idx<<2 across delete[]); names and types await human review. */
 
 struct Tag {};
 struct Alloc {};

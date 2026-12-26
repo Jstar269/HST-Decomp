@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00090494 end=0x00090ad0 symbol=FUN_00090494 lang=c++ data=0x00378960 */
-/* Hand-written reconstruction: port of ball_state_step_0008ea50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ball_state_step_0008ea50.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ball: takes over the ground of the court when it changes, moves the ball along its route, reports a
    bounce in or out of the court, and shows the trail once the rally is long enough. */
 #include "hst/avatar_route.h"

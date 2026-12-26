@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00119f20 end=0x00119f8c symbol=FUN_00119f20 lang=c99 */
 /* Clone of src/eboot/apply_float_to_items_0011110c.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the pointer array at +0x04 of the object and writes the float parameter into element->f18 of
    every entry (FUN_00051d38 stores the float at +0x18 of the entry). The loop stops when the signed
    count at +0x08 is not positive.

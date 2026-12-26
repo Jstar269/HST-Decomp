@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004d140 end=0x0004d268 symbol=FUN_0004d140 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Archive;
 
 enum { SEEK_SET, SEEK_CUR, SEEK_END };

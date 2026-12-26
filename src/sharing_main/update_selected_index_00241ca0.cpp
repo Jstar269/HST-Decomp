@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00241ca0 end=0x00241d5c symbol=FUN_00241ca0 lang=c++ */
 /* Clone of src/eboot/update_selected_index_00231ba0.cpp (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: restored self argument to FUN_00241d5c, inline SetIndex helper with != first and two-case switch on field_1dc, and &DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: restored self argument to FUN_00241d5c, inline SetIndex helper with != first and two-case switch on field_1dc, and &DAT_003eaad8; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003eaad8;
 int FUN_001bfc3c(void *, int);

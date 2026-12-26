@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005cab0 end=0x0005cbac symbol=FUN_0005cab0 lang=c99 */
 /* Clone of src/sharing_main/set_record_fields_0005d83c.c (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
   float x, y, z, w;
 } Vec4;

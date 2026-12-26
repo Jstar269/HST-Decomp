@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026a4ac end=0x0026a598 symbol=FUN_0026a4ac lang=c99 */
 /* Clone of src/eboot/create_player_obj_00259ffc.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: reconstructed player string branch, decrement condition, and if ((puVar2 = alloc())) pattern; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: reconstructed player string branch, decrement condition, and if ((puVar2 = alloc())) pattern; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

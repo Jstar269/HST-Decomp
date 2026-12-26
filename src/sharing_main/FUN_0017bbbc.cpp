@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017bbbc end=0x0017bd04 symbol=FUN_0017bbbc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the lookup is a static inline Find() with an early return inside the loop (this alone gives retail's saved-register order cur=s0, this=s1, item=s2); the found item is returned through the const operator[] and the call argument is read through the const getter GetId() so MWCC reloads the data pointer / id instead of CSE-ing them; int index against the unsigned Size() keeps the loops rolled with i*4 recomputed and the count reloaded per pass. */
 struct Item {
   int id;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ed08c end=0x000ed5b4 symbol=FUN_000ed08c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the footprints: while a player is in the running motion, each foot that touches the ground
    leaves a print and a puff that depends on the court surface. */
 #include "hst/footprint_mgr.h"

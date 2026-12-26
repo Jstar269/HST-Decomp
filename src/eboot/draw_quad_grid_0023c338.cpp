@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023c338 end=0x0023c520 symbol=FUN_0023c338 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: FUN_00216e70 returns a one-word Color by value (hidden pointer in a0) and the word is read straight off the call's temporary (`F(..).Get()`); naming the result in a local folds the load to sp-relative and adds the lwc1/swc1 struct copy. */
 
 struct VBase {

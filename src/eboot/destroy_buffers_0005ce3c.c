@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ce3c end=0x0005cfb4 symbol=FUN_0005ce3c lang=c99 */
 /* Clone of src/sharing_main/destroy_buffers_0005dc04.c (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: opt_strength_reduction off (the first loop recomputes index*4); the id loops keep an explicit byte-offset induction variable next to the counter, the offset initialised inside the non-empty guard; the two member-destructor calls each sit behind a doubled null test. */
 typedef struct {
   int a;

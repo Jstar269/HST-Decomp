@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d29e0 end=0x000d3070 symbol=__ct__10C_000d29e0Fi lang=c++ data=0x0037ce54 */
-/* Hand-written reconstruction: port of bounce_mark_ctor_000cede4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of bounce_mark_ctor_000cede4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Constructor (a real C++ one) of the bounce mark: loads the effects of every stage and those of the current one, the
    mole of the country stage, and the colour of the mark from ballmark.csv. */
 #pragma exceptions off

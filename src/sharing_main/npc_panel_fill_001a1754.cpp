@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a1754 end=0x001a2288 symbol=FUN_001a1754 lang=c++ rodata=0x002d2d6c */
-/* Hand-written reconstruction: port of npc_panel_fill_00194f44.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idioms: the row number is read through an inline that takes a const reference, and stored back when it is known, which leaves the empty slot after the outer branch; the two panels are read again through a volatile access for the last argument. */
+/* Reconstruction by an AI agent: port of npc_panel_fill_00194f44.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the row number is read through an inline that takes a const reference, and stored back when it is known, which leaves the empty slot after the outer branch; the two panels are read again through a volatile access for the last argument. */
 /* clg_database.cpp (from the Sharing build's asserts): fills the NPC/info panel from a record: copies the
    record into the global at 0x341c54, resolves the two NPC entries (0x1931b8) and the keyed entry, and
    draws them through 0x1c1c50. Names provisional. */

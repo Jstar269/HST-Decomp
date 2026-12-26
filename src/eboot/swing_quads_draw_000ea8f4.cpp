@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ea8f4 end=0x000ebd14 symbol=FUN_000ea8f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the two quads between the sixth last and the last record of the ring: one stretched forward from the recorded
    line, one stretched back. */
 #pragma inline_depth(8)

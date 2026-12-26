@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00157f68 end=0x00158124 symbol=FUN_00157f68 lang=c++ data=0x003835ec */
 /* Clone of src/eboot/read_stream_table_0014c454.cpp (hstclone.py tag s10172123g5r1s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (4 strings, 0x003835ec-0x00383680) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction: C++ Table with inline constructor, unrolled loops off, and inline push_back with empty tag temporary for frame size; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: C++ Table with inline constructor, unrolled loops off, and inline push_back with empty tag temporary for frame size; exact match verified; names and types await human review. */
 
 #pragma opt_unroll_loops off
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ba93c end=0x002babb8 symbol=FUN_002ba93c lang=c++ data=0x003abcd8 */
-/* Hand-written reconstruction: port of history_faces_update_002ab180.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_faces_update_002ab180.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/face_view.h"
 #include "hst/history_page.h"
 

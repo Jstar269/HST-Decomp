@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001541b0 end=0x00154208 symbol=FUN_001541b0 lang=c99 data=0x002dc870 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003402f0 is an unsigned char flag (lbu); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc870-0x002dc889) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003402f0 is an unsigned char flag (lbu); readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dc870-0x002dc889) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/script_cmd.h"
 
 typedef struct TargetCameraCmd {

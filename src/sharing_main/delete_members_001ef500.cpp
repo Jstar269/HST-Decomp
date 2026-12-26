@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ef500 end=0x001ef838 symbol=FUN_001ef500 lang=c++ */
 /* Clone of src/eboot/delete_members_001e12dc.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane fm10), restructured by hand; exact match verified; matching idiom: the 21-slot walk keeps a char* induction variable (p += 4) next to the counter, as retail; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane fm10), restructured by an AI agent; exact match verified; matching idiom: the 21-slot walk keeps a char* induction variable (p += 4) next to the counter, as retail; names and types await human review. */
 struct VC { virtual ~VC(); };
 
 extern int *DAT_003f3468;

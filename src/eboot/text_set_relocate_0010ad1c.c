@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010ad1c end=0x0010ae20 symbol=FUN_0010ad1c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Relocates a 'TO1' text-set file in place: entry table at +16, each entry holds a pointer table (rebased) whose words are rebased too. Matching idiom: integer address arithmetic `(int)ctx->entries + off` through int* temporaries, declaration order j,i,off,p,q,q2. */
 typedef struct Entry {
     int *ptrs;

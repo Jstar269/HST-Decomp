@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca5c8 end=0x001ca7f4 symbol=FUN_001ca5c8 lang=c++ */
 /* Clone of src/eboot/init_stats_001bc7e0.cpp (hstclone.py tag c1222e0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/stat_record.h"
 struct Stats {
     unsigned char a, b;

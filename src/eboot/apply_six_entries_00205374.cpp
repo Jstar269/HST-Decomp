@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00205374 end=0x00205428 symbol=FUN_00205374 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag s256a/v4) corrected by hand: typed Outer/Inner structs, for loop with the flag branch kept in the loop as retail does, matching idiom: #pragma opt_strength_reduction off (retail recomputes i*4 and reloads arr every pass); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a/v4) corrected by an AI agent: typed Outer/Inner structs, for loop with the flag branch kept in the loop as retail does, matching idiom: #pragma opt_strength_reduction off (retail recomputes i*4 and reloads arr every pass); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 struct Inner {

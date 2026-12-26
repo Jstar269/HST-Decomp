@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e4a0 end=0x0025e508 symbol=FUN_0025e4a0 lang=c++ */
 /* Clone of src/eboot/char_table_entry_max_0024e268.cpp (hstclone.py tag s10170158a1r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" int DAT_003a4910;
 
 /* const-reference Max returning the reference (retail selects between the global and a stack slot) */

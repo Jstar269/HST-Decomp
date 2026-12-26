@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6180 end=0x001c627c symbol=FUN_001c6180 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: pointer-vector loop rewritten with the It<T>/Vec<T> idiom of clear_item_flags_00102194.cpp (const begin(), non-const end(), free operator!= as !(a == b)), the && test kept as a materialised int flag, typed views of the object; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: pointer-vector loop rewritten with the It<T>/Vec<T> idiom of clear_item_flags_00102194.cpp (const begin(), non-const end(), free operator!= as !(a == b)), the && test kept as a materialised int flag, typed views of the object; readability pass; exact match verified; names and types await human review. */
 /* Polymorphic entry; the second virtual slot is called for each entry. */
 struct Ent {
   virtual void v0();

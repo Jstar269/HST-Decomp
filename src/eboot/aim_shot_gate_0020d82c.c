@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020d82c end=0x0020da38 symbol=FUN_0020d82c lang=c99 */
-/* Hand-written reconstruction from the disassembly, restarting from wip/aim_shot_gate_0020d82c.c (lane fm8) with typed members instead of offset casts, a nested return-0 layout and an inline max helper; exact match verified; MATCH-PENDING matching idiom: the entry index is spelled `count - 1` inside `if (count == 0)` (retail computes addiu count,-1 there; `-1` compiles to li); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, restarting from wip/aim_shot_gate_0020d82c.c (lane fm8) with typed members instead of offset casts, a nested return-0 layout and an inline max helper; exact match verified; MATCH-PENDING matching idiom: the entry index is spelled `count - 1` inside `if (count == 0)` (retail computes addiu count,-1 there; `-1` compiles to li); names and types await human review. */
 /* Per-update gate of the AI's out-ball decision (name from the earlier wip, provisional). Returns 1 when the global
    A's +0x9c equals this actor's side flag (+0x144 ^ 1), 0 unless the ring's side (+0x230) matches, 1 when A is in mode
    1 with its +0x61 byte set. Otherwise, when the actor's z position times the ring's +0x18 is negative, a random roll

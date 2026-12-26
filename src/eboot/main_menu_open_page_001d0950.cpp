@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d0950 end=0x001d1bdc symbol=FUN_001d0950 lang=c++ rodata=0x002c6534 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Main menu: opens the page of the chosen wheel entry, or goes back to the wheel. The state change is the inlined
    MainMenu::Resource::ChangeState of wheel_menu_input_001d2138.cpp. */
 #include "hst/main_menu.h"

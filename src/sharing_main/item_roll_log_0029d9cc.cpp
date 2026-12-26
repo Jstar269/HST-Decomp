@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d9cc end=0x0029dc88 symbol=FUN_0029d9cc lang=c++ data=0x003a7e00 */
 /* Clone of src/eboot/item_roll_log_0028c204.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003a7e00-0x003a7e44) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Logs an item roll: clamps the float argument through Min against a limit, then either logs an empty item (negative ids) or rolls the LCG and, on a hit for kind 14 with no id yet, looks the id up in the container (find helper returns its iterator through a pointer, end test is an inline helper taking an unused empty tag, which materialises the compare as an int and adds the frame slot). Names provisional. */
 struct Tag {};
 struct Pair {

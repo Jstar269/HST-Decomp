@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004db54 end=0x0004eaf8 symbol=FUN_0004db54 lang=c++ */
-/* Hand-written reconstruction: port of sphere_tri_sweep_0004d7dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of sphere_tri_sweep_0004d7dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* A sphere that moves by vel in this step against a triangle: first its face, then its three edges, then its three
    corners. Returns 1 and fills in hit (where the ball is, the point it touches, the normal and the part of the step
    that is done) when the contact comes before the one that hit already has. */

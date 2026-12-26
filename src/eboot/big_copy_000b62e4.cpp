@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b62e4 end=0x000b6320 symbol=FUN_000b62e4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Big {
   int a[16];

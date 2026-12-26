@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bd544 end=0x001bd5cc symbol=FUN_001bd544 lang=c99 */
 /* Clone of src/eboot/switch_state_for_ids_001afe6c.c (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed object with a volatile state field read into a local before the table entry (retail loads it first), loop index declared before the walking pointer (s1/s0 order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed object with a volatile state field read into a local before the table entry (retail loads it first), loop index declared before the walking pointer (s1/s0 order); exact match verified; names and types await human review. */
 typedef struct Obj { char pad0[0x7cc]; volatile int cur; } Obj;
 extern int DAT_0038d2a0[];
 extern int DAT_0038d2a8[3];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00116d74 end=0x00116e1c symbol=FUN_00116d74 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container reserve for a 12-byte element type: length check against max_size (0xffffffff / 12), allocate
    n elements through an allocator temporary (32-byte frame), report failures on newlib stderr and abort.
    Names provisional. */

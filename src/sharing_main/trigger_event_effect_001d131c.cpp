@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d131c end=0x001d1444 symbol=FUN_001d131c lang=c++ */
 /* Clone of src/eboot/trigger_event_effect_001c2f90.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: vector member offset correction (w at 0xdc) and scalar field initialization avoiding .data section; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: vector member offset correction (w at 0xdc) and scalar field initialization avoiding .data section; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
 };

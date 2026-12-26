@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00107008 end=0x001070cc symbol=FUN_00107008 lang=c99 */
 /* Clone of src/eboot/batch_submit_00101630.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (candidate hstgen.py a1/v0 restructured with structs; callee FUN_001072d8 prototyped with short parameters, which fixes the argument load order); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded; candidate hstgen.py a1/v0 restructured with structs; callee FUN_001072d8 prototyped with short parameters, which fixes the argument load order); exact match verified; names and types await human review. */
 typedef struct Ent {
   int f0, f1, f2, f3;
   short s4, s5, s6, s7, s8;

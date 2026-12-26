@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100fbc end=0x00101164 symbol=FUN_00100fbc lang=c99 */
-/* Hand-written reconstruction: clone of the source of dispatch_game_mode_event_000fb880.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: symbolized global references and expressed mode dispatch with switches; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of dispatch_game_mode_event_000fb880.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: symbolized global references and expressed mode dispatch with switches; exact match verified; names and types await human review. */
 #include "hst/mode_screen.h"
 #include "hst/game_mode_state.h"
 

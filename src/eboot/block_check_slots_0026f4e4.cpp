@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026f4e4 end=0x0026f7f4 symbol=FUN_0026f4e4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Four sequential scans (entry kinds 5, 1, 2, 3 of the registry at DAT_00338b08) that clear the result when an entry that qualifies (state >= 2, for kinds 1-3 also a nonzero 2-bit field at +0x65) has a slot value other than 4 or 5 in the matching range-checked table of the block (tables at +0x34c (2-byte cells), +0x84c, +0xacc, +0xd4c, 640 entries each; accessors in the 0x16b2b4 / 0x16b348 / 0x16b390 style, inlined here with the block as `this`). Matching idioms: `v - 4 > 1` on an unsigned (sltiu at; `>= 2` gives sltiu v0 and `v != 4 && v != 5` lays the branches out differently); the first scan reads the first byte of the 2-byte cell. */
 #define CELL_COUNT 640 /* entries per table */
 

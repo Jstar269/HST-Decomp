@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021ca18 end=0x0021ca68 symbol=FUN_0021ca18 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: typed the integer count and float-one fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: typed the integer count and float-one fields; readability pass; exact match verified; names and types await human review. */
 #include "hst/cell_sprite.h"
 
 extern void FUN_00103480();

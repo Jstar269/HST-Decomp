@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010c228 end=0x0010c2b4 symbol=FUN_0010c228 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/stream_obj.h"
 

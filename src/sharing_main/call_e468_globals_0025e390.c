@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e390 end=0x0025e3ac symbol=FUN_0025e390 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern unsigned char DAT_003a490c;
 extern int DAT_003f3ab0;
 extern int DAT_003a4908;

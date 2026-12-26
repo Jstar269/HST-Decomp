@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00222994 end=0x00222dc4 symbol=FUN_00222994 lang=c++ */
-/* Hand-written reconstruction: port of ai_shot_target_00213b78.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_shot_target_00213b78.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct RuleState { char pad[69]; unsigned char singles; };
 extern RuleState *DAT_003e1e84;
 extern const char DAT_003978bc[];

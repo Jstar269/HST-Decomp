@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023bf54 end=0x0023c040 symbol=FUN_0023bf54 lang=c++ */
 /* Clone of src/sharing_main/deleting_dtor_buffer_three_0024c0ec.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003098cc;
 extern char *DAT_0034a6c0;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ba78 end=0x0005bbd4 symbol=FUN_0005ba78 lang=c++ */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); exact match verified; names and types await human review. */
 /* Copy-assign of a 0x2c0-byte object that holds two growable float arrays (count1/data1 at 0x18/0x1c with
    8 floats per entry, count2/data2 at 0x20/0x24 with 16 floats per entry) and a pointer at 0x14 to its own
    0x90 buffer: releases both arrays, copies the plain data, re-points the buffer, then re-creates and refills

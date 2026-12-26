@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023011c end=0x0023044c symbol=FUN_0023011c lang=c++ */
 /* Clone of src/eboot/approach_state_update_00220ba8.cpp (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: both mode tests are switches (a combined case 0/1 group, then case 0 before case 1 in the 100+ branch, because MWCC emits the compare chain in reverse source order), the five stores through self->sub come BEFORE the two float scalings (e = d*64, g = c*128) so the scheduler keeps the retail interleave; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: both mode tests are switches (a combined case 0/1 group, then case 0 before case 1 in the 100+ branch, because MWCC emits the compare chain in reverse source order), the five stores through self->sub come BEFORE the two float scalings (e = d*64, g = c*128) so the scheduler keeps the retail interleave; names and types await human review. */
 struct Vec { float x, y, z, w; };
 
 struct Sub {

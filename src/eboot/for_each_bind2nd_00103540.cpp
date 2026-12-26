@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00103540 end=0x00103628 symbol=FUN_00103540 lang=c++ data=0x002d8c30 */
 /* Clone of src/sharing_main/for_each_bind2nd_00108e6c.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Stores the float at +0x4c, then for_each(v.begin(), v.end(), bind2nd(mem_fun(&Elem::v6), value)) over the
    vector<Elem *> member at +4 {data, size, cap}, then calls FUN_00103898(self). The method is virtual slot 6
    taking a float, so the 12-byte pointer-to-member in .data is {0, 32, 0}, called through __ptmf_scall (0x100c).

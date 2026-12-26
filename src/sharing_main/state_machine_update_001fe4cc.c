@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fe4cc end=0x001fe700 symbol=FUN_001fe4cc lang=c99 */
 /* Clone of src/eboot/state_machine_update_001f00c8.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed object struct (slot array of 0x14-byte records, index table), if/else-if chain on the state field rewritten as a switch with cases written 0, 2, 3 (MWCC tests them in reverse), the duplicated activate sequence kept in both arms, and the `!= -1` arm written first; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed object struct (slot array of 0x14-byte records, index table), if/else-if chain on the state field rewritten as a switch with cases written 0, 2, 3 (MWCC tests them in reverse), the duplicated activate sequence kept in both arms, and the `!= -1` arm written first; exact match verified; names and types await human review. */
 extern void FUN_001eec00(void *, int);
 extern void FUN_001f0be4(void *);
 extern void FUN_001f0b34(void *);

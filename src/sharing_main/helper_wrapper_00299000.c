@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299000 end=0x00299058 symbol=FUN_00299000 lang=c99 */
 /* Clone of src/eboot/helper_wrapper_002878cc.c (hstclone.py tag u6cr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: recovered the packed helper-call record and symbolic error-data address; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: recovered the packed helper-call record and symbolic error-data address; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_001c0984();

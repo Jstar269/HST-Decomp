@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000daf14 end=0x000db17c symbol=FUN_000daf14 lang=c++ */
 /* Clone of src/eboot/tree_destroy_000d71a8.cpp (hstclone.py tag c27): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Red-black tree node teardown (map<string, T>-style: node = left, right, parent, value at +12 whose first
    member is a short-string-optimised string). Retail is the out-of-line copy of a recursive inline

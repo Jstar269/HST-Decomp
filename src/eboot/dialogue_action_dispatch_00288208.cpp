@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288208 end=0x00288350 symbol=FUN_00288208 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Virtual slot 11 gates on mode 4; the count<1 arm calls slots 8 and 9 and releases two sound/handle objects, the other arm queues a 0x34 record through 0x289544 (insert into the circular list whose sentinel node sits at +0x68). The Key tail word is copied by the callee but never written here. */
 
 enum { MODE_ACTIVE = 4, RECORD_TAG_QUEUED = 0x34 };

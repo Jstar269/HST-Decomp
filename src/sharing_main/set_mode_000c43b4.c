@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c43b4 end=0x000c4658 symbol=FUN_000c43b4 lang=c99 rodata=0x002d0320 */
 /* Clone of src/eboot/set_mode_000c0d14.c (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from disassembly; exact match verified. */
+/* Reconstruction by an AI agent from disassembly; exact match verified. */
 
 struct Vec4 {
     float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023bf58 end=0x0023c2b4 symbol=FUN_0023bf58 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/input_counters_update_0022c4d8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/input_counters_update_0022c4d8.cpp); exact match verified; names and types await human review. */
 /* Record the result of a lobby match in the save data: best rank and score, winning or losing streak, how often each
    character was met, and the connection flags. */
 struct Profile {

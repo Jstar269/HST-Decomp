@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00001040 end=0x000010dc symbol=FUN_00001040 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Decodes a variable-length value: the low bits of the first byte flag how many bytes follow (1 to 4); the top bits of
    the first byte are the most significant part. Matching idiom: p[1]/p[2] are read into locals before the length tests. */
 unsigned char *FUN_00001040(unsigned char *p, unsigned *out)

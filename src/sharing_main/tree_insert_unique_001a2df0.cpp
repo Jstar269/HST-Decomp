@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a2df0 end=0x001a2ea8 symbol=FUN_001a2df0 lang=c++ */
 /* Clone of src/eboot/tree_insert_unique_001964f8.cpp (hstclone.py tag c39): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style tree insert_unique for C-string keys (value {key, data}): find the insert position
    (tree_find_insert_pos_001a2f04), insert through tree_insert_node_001a3254 unless j's key equals the
    new key (strcmp 0x14934), and return pair<iterator, bool>. The bool values come from writable byte

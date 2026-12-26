@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053e08 end=0x00053e90 symbol=FUN_00053e08 lang=c++ */
 /* Clone of src/sharing_main/release_items_00054954.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: opt_strength_reduction off (retail recomputes index*4 per pass); the loop reads items/count as plain fields while the two clears read size through a Vec view, so the size is reloaded after the loop (no CSE with the loop test). */
 #pragma opt_strength_reduction off
 struct Alloc {};

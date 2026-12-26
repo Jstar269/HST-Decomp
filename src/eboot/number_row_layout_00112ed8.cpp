@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00112ed8 end=0x00113194 symbol=FUN_00112ed8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Write a number into one row of a table of digit sprites and lay the digits out from left to right; compare
    number_digits_layout_0010f5d4.cpp. */
 struct Digit {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f4f80 end=0x001f5260 symbol=FUN_001f4f80 lang=c++ data=0x002ee8f4 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: typed Obj/Entry/Context structs, const-ref Clamp (double bound loads) with the b521 != 0 arm first, the negated clamp in the other arm, the (int)(x + 0.5f) / -(int)(0.5f - x) rounding as a conditional expression; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ee8f4-0x002ee8fa) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: typed Obj/Entry/Context structs, const-ref Clamp (double bound loads) with the b521 != 0 arm first, the negated clamp in the other arm, the (int)(x + 0.5f) / -(int)(0.5f - x) rounding as a conditional expression; readability pass; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ee8f4-0x002ee8fa) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern "C" {
 extern float DAT_002ee8dc;
 extern float DAT_002ee8e0;

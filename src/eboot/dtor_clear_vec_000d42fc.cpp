@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d42fc end=0x000d4430 symbol=FUN_000d42fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Alloc {};
 struct Tag {};

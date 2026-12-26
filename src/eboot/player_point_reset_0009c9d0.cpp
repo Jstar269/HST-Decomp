@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009c9d0 end=0x0009cdf0 symbol=FUN_0009c9d0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Prepares a player for the next point: clears the stroke state, draws the idle delay and puts the player at the server's, the partner's or the receiver's start position. */
 #define PLAYER_COUNT 4
 #define SOUND_NONE 0xd0

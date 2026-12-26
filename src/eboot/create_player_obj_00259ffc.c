@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00259ffc end=0x0025a0e8 symbol=FUN_00259ffc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: reconstructed player string branch, decrement condition, and if ((puVar2 = alloc())) pattern; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: reconstructed player string branch, decrement condition, and if ((puVar2 = alloc())) pattern; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 #include "hst/spawn_owner.h"

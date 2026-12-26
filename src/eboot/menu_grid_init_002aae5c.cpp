@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002aae5c end=0x002ab040 symbol=FUN_002aae5c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Lays out the menu: makes the missing page slots and gives every cell of the 5 x 26 grid its text buffer. */
 void *operator new(unsigned size);

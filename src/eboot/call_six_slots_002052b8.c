@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002052b8 end=0x00205374 symbol=FUN_002052b8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed object views; the if/else on use_arg is a done flag (matching idiom: done = 0; if (use_arg != 0) { F(..arg); done = 1; } if (done == 0) F(..0);), #pragma opt_strength_reduction off for the recomputed index*4, and handle declared before slot for the s-registers; exact match verified; readability pass; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed object views; the if/else on use_arg is a done flag (matching idiom: done = 0; if (use_arg != 0) { F(..arg); done = 1; } if (done == 0) F(..0);), #pragma opt_strength_reduction off for the recomputed index*4, and handle declared before slot for the s-registers; exact match verified; readability pass; names and types await human review. */
 typedef struct { char pad[0x58]; int handle; } Sub;
 #pragma opt_strength_reduction off
 typedef struct { Sub *sub; int unk4; int unk8; int *slots; } Obj;

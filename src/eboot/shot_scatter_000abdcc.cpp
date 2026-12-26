@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000abdcc end=0x000ac04c symbol=FUN_000abdcc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane dsn8); exact match verified; names and types await human review. */
 /* Returns the random sideways offset for a shot of the given kind and, when keep is set, notes its strength on the
    player. */
 struct Vec4;

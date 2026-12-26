@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bb780 end=0x000bb888 symbol=FUN_000bb780 lang=c++ */
 /* Clone of src/sharing_main/clear_entries_000bebf4.cpp (hstclone.py tag c034920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Frees every entry (and its sub-object at +8) of the pointer vector at +0x54, erasing each slot as it goes (0xc1e90), then deletes the vector itself. Same container idioms as erase_entry_by_key_000bea90.cpp (one-pointer iterator with a free operator!= written !(a == b), const begin(), out-of-line vector destructor under two empty inline derived layers); every access goes through self->vec, a cached local flips the s0/s1 assignment. Names provisional. */
 struct Tag {};
 struct Sub { int x; };

@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f2bf4 end=0x000f31e0 symbol=FUN_000f2bf4 bss=0x00338c00 lang=c++ data=0x002d7a40 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching
-   idiom: y of the first icon goes through Value() twice, which only hands it on; what the original wrote there is open. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: y of the first icon goes through Value() twice, which only hands it on; what the original wrote there is open. */
 /* Draws the marker over the partner's head; when it leaves the screen it slides along the edge towards the partner. */
 struct Vec4 {
   float x, y, z, w;

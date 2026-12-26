@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289544 end=0x00289654 symbol=FUN_00289544 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
 void *FUN_00000bcc(unsigned size);
 struct Reent { int pad[3]; void *err; };   /* per-thread library state: the error stream sits at 0x0c */

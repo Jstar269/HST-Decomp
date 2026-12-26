@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0029f70c end=0x0029f818 symbol=FUN_0029f70c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct view (readability pass), the early-return guard written as a nested if, typed prototypes (the two print calls take a format string and a value); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct view (readability pass), the early-return guard written as a nested if, typed prototypes (the two print calls take a format string and a value); exact match verified; names and types await human review. */
 
 enum { READ_BUF_SIZE = 0x40000, READ_LEN_UNKNOWN = 0x7fffffff };
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00198df0 end=0x00198eb4 symbol=FUN_00198df0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vec.h"
 
 #define BLOCK_INTS 4 /* int words after the three vectors */

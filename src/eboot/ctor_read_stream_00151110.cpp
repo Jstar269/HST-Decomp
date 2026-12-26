@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00151110 end=0x00151204 symbol=FUN_00151110 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag v0c) corrected by hand: the flag readers 0x159ef4 return int (no andi; `!f()` gives sltu/xori), and the nested range test is `if (v < 0) {..; flag = 1;} else { if (v == 0) .. = 1; else if (v == 1) .. = 0; flag = 0; }` (one shared flag store); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0c) corrected by an AI agent: the flag readers 0x159ef4 return int (no andi; `!f()` gives sltu/xori), and the nested range test is `if (v < 0) {..; flag = 1;} else { if (v == 0) .. = 1; else if (v == 1) .. = 0; flag = 0; }` (one shared flag store); readability pass; exact match verified; names and types await human review. */
 #include "hst/script_node.h"
 #include "hst/stream_cursor.h"
 

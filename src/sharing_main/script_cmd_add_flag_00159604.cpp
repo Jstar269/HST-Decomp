@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159604 end=0x00159924 symbol=FUN_00159604 lang=c++ rodata=0x002d1db8 helpers=FUN_00157280@0x00157280-0x001572ac */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 

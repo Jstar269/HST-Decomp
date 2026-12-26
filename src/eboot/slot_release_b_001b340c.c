@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b340c end=0x001b34b4 symbol=FUN_001b340c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py draft inputs/generated/FUN_001b340c.c) corrected by hand: single load of the 0x7a8 field, `idx >= 0` instead of `-1 < idx`, and the bounds test assigned to the bool before the short-circuit load; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py draft) corrected by an AI agent: single load of the 0x7a8 field, `idx >= 0` instead of `-1 < idx`, and the bounds test assigned to the bool before the short-circuit load; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

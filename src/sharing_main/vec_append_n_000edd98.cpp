@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000edd98 end=0x000ee064 symbol=FUN_000edd98 lang=c++ */
 /* Clone of src/eboot/vec_append_n_000e8cc4.cpp (hstclone.py tag s10181937g11r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same split-buffer append as src/eboot/vec_append_n_000c1b1c.cpp (recipe of vec_append_n_002374f4.cpp), 752-byte
    element: int id, five floats, and a 704-byte tail whose copy constructor is a real out-of-line call (0x5b9d0),
    so the 12-byte gaps at +4 and +0x24 are never copied. max_size 0x00572620 = 0xffffffff/752. The frame needs the

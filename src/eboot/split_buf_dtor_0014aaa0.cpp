@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014aaa0 end=0x0014aba0 symbol=__dt__12Buf_0014aaa0Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Split-buffer destructor (MWCC deleting form: this + short flag) for a buffer of 12-byte vector-like
    elements {data, size, capacity, alloc*, start}: destroy [data + start, data + start + size) back to front
    (destroy(p) checks p; derived and base element destructors add a null check each), clear the size, then

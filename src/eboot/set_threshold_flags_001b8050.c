@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8050 end=0x001b8224 symbol=FUN_001b8050 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed structs, the mode test is the inverted if (m != 4 && m != 7 && m != 5) with the default call FUN_001b86f8(idx) (Ghidra drops the argument still in a0), two separate address-taken locals for the two FUN_001b1c44 results, float compares with the variable on the left, FUN_001b2240 prototyped (char *, int *, int, float, float, float, float, int, int, int) so the argument setup follows retail's order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed structs, the mode test is the inverted if (m != 4 && m != 7 && m != 5) with the default call FUN_001b86f8(idx) (Ghidra drops the argument still in a0), two separate address-taken locals for the two FUN_001b1c44 results, float compares with the variable on the left, FUN_001b2240 prototyped (char *, int *, int, float, float, float, float, int, int, int) so the argument setup follows retail's order; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/threshold_flags.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a4c58 end=0x001a517c symbol=FUN_001a4c58 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: the custom-callback slot address is spelled as a byte offset ((char *)ctx->custom + (c - 0x60) * 4) for retail's offset-first addu; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: the custom-callback slot address is spelled as a byte offset ((char *)ctx->custom + (c - 0x60) * 4) for retail's offset-first addu; exact match verified; names and types await human review. */
 /* Width of one text escape tag (codes 7, 8, 11, 12) for the line-width pass (EBOOT twin FUN_001982d8, called from
    text_layout_line_widths_001987fc.cpp): the tag either just advances the cursor or expands to a string from one of the
    context callbacks, whose glyph widths (plus the style's per-glyph spacing) are added to *width. */

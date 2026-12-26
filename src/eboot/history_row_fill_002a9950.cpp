@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a9950 end=0x002aa3f0 symbol=FUN_002a9950 lang=c++ data=0x00301038 */
-/* Hand-written reconstruction from the disassembly (types from history_match_fill_002aa444.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (types from history_match_fill_002aa444.cpp); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/history_page.h"
 

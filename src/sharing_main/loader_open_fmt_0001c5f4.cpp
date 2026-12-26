@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c5f4 end=0x0001c66c symbol=FUN_0001c5f4 lang=c++ */
 /* Clone of src/eboot/loader_open_fmt_0001ca58.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p2, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/loader_obj.h"
 
 typedef char *va_list;

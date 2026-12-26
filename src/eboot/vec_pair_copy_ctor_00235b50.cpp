@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00235b50 end=0x00235bd0 symbol=FUN_00235b50 lang=c++ */
 /* Clone of src/sharing_main/vec_pair_copy_ctor_00245c7c.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (copy-initialisation of two vectors of shorts through the range-init helper FUN_00236750, modelled on src/sharing_main/vec6_copy_ctor_000dec80.cpp; the tag argument read from a never-written slot `lb a3,28(sp)` / `lb a3,24(sp)` is a tag type deriving from an empty class, fwd_tag : in_tag); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (copy-initialisation of two vectors of shorts through the range-init helper FUN_00236750, modelled on src/sharing_main/vec6_copy_ctor_000dec80.cpp; the tag argument read from a never-written slot `lb a3,28(sp)` / `lb a3,24(sp)` is a tag type deriving from an empty class, fwd_tag : in_tag); exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct Vec_00235b50;

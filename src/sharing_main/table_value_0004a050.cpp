@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004a050 end=0x0004a110 symbol=FUN_0004a050 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/table_value_0004a080.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/table_value_0004a080.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Sibling of FUN_00049f8c (same table, same layout): reads the signed index at +0x1c of the
    object, takes the record at that index from the array returned by the object's fifth virtual
    (the records are 0x40 bytes apart, the value sits at +0x34), negates it, scales it with the

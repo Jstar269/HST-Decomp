@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00183954 end=0x00184040 symbol=FUN_00183954 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the character select screen: the card of character `id`, the four by four grid of portraits with their
    frames and marks, the number panel, the four costume pictures and the "new", "locked" and hint icons. */
 enum { ID_RANDOM = 0x7fff, ID_EMPTY = 0x7ffe, GRID_ROWS = 4, GRID_COLUMNS = 4 };

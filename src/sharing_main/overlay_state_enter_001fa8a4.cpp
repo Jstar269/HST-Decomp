@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fa8a4 end=0x001fad68 symbol=FUN_001fa8a4 lang=c++ rodata=0x002d91a8 */
-/* Hand-written reconstruction: port of overlay_state_enter_001ec564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of overlay_state_enter_001ec564.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/overlay_parts.h"
 
 #pragma inline_depth(8)

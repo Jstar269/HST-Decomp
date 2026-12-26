@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fec54 end=0x001ff3b8 symbol=FUN_001fec54 lang=c++ rodata=0x002d9440 */
-/* Hand-written reconstruction: port of rating_show_001f0850.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of rating_show_001f0850.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 struct Bits {

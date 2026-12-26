@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e21b8 end=0x001e35ac symbol=FUN_001e21b8 lang=c++ rodata=0x002d6cfc */
-/* Hand-written reconstruction: port of main_menu_update_001d43b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of main_menu_update_001d43b4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the main menu: the buttons that turn the wheel, open or leave a page, then the action of the state it is
    in (turning, waiting for a page to close, starting the chosen sequence). */
 #include "hst/main_menu.h"

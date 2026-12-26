@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012ea0c end=0x0012edf0 symbol=FUN_0012ea0c lang=c++ */
 /* Clone of src/sharing_main/camera_mode_update_00139f64.cpp (hstclone.py tag c072920): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Camera mode update (mode global DAT_0033b578): mode 0 nudges the float at +0xe8 by two 2-bit pad fields, resets
    the camera globals (DAT_002dadd0 is the value build_basis copies into the basis' angle slot) and clamps +0xe8;
    modes 3/4 clamp the globals into their [lo, hi] pairs. Matching idioms: the "neither field pressed" test is the

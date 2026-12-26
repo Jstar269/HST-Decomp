@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f2684 end=0x000f2754 symbol=FUN_000f2684 lang=c++ */
 /* Clone of src/eboot/clear_two_arrays_000ecfbc.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: iterator loops over (data,size) vectors with a const begin() and non-const end() (otherwise the entry test folds to size*stride==0) and !(a==b) free operator!=; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: iterator loops over (data,size) vectors with a const begin() and non-const end() (otherwise the entry test folds to size*stride==0) and !(a==b) free operator!=; names and types await human review. */
 struct Slot {
   char pad[0x44];
   int state;

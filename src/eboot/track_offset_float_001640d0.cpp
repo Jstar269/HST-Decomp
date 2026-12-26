@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001640d0 end=0x00164290 symbol=FUN_001640d0 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane fm8 near miss wip/track_offset_float_001640d0.cpp, finished by lane pn4: the raw value with its early return and table clamp is an inline helper whose result is stored in a local before the global Clamp, which gives retail's FPR numbering); exact match verified; the global bounds go to Clamp by const& (double lwc1); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane fm8 near miss wip/track_offset_float_001640d0.cpp, finished by lane pn4: the raw value with its early return and table clamp is an inline helper whose result is stored in a local before the global Clamp, which gives retail's FPR numbering); exact match verified; the global bounds go to Clamp by const& (double lwc1); names and types await human review. */
 extern "C" int *DAT_0034150c;
 extern "C" int *DAT_00341510;
 extern "C" float DAT_002e0378;

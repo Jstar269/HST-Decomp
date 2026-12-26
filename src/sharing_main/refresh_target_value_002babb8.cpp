@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002babb8 end=0x002baca8 symbol=FUN_002babb8 lang=c++ */
 /* Clone of src/eboot/refresh_target_value_002ab3fc.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Target_002babb8 {
   virtual void s0();
   virtual void s1(int);

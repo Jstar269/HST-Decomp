@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e05d4 end=0x001e0748 symbol=FUN_001e05d4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
 
 #include "hst/result_scene.h"

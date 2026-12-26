@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d1c6c end=0x001d1d84 symbol=FUN_001d1c6c lang=c++ */
 /* Clone of src/eboot/find_two_items_001c38e0.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct MatchBase_001d1c6c {
     virtual void v0();

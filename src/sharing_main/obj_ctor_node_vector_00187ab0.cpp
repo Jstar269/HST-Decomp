@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00187ab0 end=0x00187c48 symbol=FUN_00187ab0 lang=c++ */
 /* Clone of src/eboot/obj_ctor_node_vector_0017b3bc.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a polymorphic object holding a vector of 240-byte nodes (data/size/cap at +8): reserves n slots, then appends n freshly built nodes. Matching idiom: `Node *x = p;` (the address-taken copy that goes to the out-of-line push_back) next to the allocation local p. */
 struct Tag {};
 struct Node {

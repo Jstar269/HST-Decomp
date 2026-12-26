@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018c39c end=0x0018c4dc symbol=FUN_0018c39c lang=c99 */
-/* Hand-written reconstruction (external matching lane): the two copies are guarded by
+/* Reconstruction by an AI agent (external matching lane): the two copies are guarded by
    `if (bufB != 0) { if (bufA != 0) {...} } else { <table check> }` so the bufB==0 block is laid
    out last; each row walk is `if (0 < height) { do { width = stride; .. } while (row >= 0 && row < height); }`
    with the stride load at the TOP of the body, which is what puts the reload in the bnezl delay slot.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017e9c0 end=0x0017ea5c symbol=FUN_0017e9c0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed the helper with its object pointer between the second and final float parameters to preserve the retail EABI argument-register order; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the helper with its object pointer between the second and final float parameters to preserve the retail EABI argument-register order; readability pass; exact match verified; names and types await human review. */
 #include "hst/light_obj.h"
 
 /* Global parameter block returned by the accessor. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000be5d8 end=0x000be8dc symbol=FUN_000be5d8 lang=c++ */
-/* Hand-written reconstruction: port of obj_state_tick_000bb190.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of obj_state_tick_000bb190.cpp from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 
 struct PendingItem {

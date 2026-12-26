@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028dd1c end=0x0028df14 symbol=FUN_0028dd1c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag gen-a5/v17) corrected by hand: typed the four source fields as signed short to select halfword loads; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a5/v17) corrected by an AI agent: typed the four source fields as signed short to select halfword loads; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

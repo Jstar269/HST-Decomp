@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00215630 end=0x002156a0 symbol=FUN_00215630 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Returns the requested mode, or 0 when mode 1 or 2 is not available: FUN_00096d1c / FUN_00096d64 are the
    "neither query 1 nor 3" / "neither query 2 nor 3" tests (src/eboot/neither_query_*.c). They are bool
    functions called with the object although they ignore it (`move a0,s1` before the second call); comparing the

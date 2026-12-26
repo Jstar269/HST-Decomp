@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026eb50 end=0x0026ec7c symbol=FUN_0026eb50 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 struct Gfx_0026eb50 { char pad_00[72]; int unk_48; };
 struct Draw_0026eb50 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void draw(); };
 struct Obj_0026eb50 { char pad_00[0x40]; Draw_0026eb50 *child; char pad_44[8]; Gfx_0026eb50 *gfx; };

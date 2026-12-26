@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170930 end=0x00170a08 symbol=FUN_00170930 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: bool flags as ints, byte fields as unsigned char behind an inline predicate, range check split into if/else-if, start value kept in its own local (register order); readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: bool flags as ints, byte fields as unsigned char behind an inline predicate, range check split into if/else-if, start value kept in its own local (register order); readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 typedef struct SlotList {
   int unk0;

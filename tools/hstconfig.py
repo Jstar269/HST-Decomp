@@ -50,7 +50,8 @@ KEYS: dict[str, Key] = {
                       "(hstmatch.py links with them, hstdiff.py disassembles with them)."),
     "mwcc_native": Key("wsl", "wibo",
                        "WSL directory (on the native Linux filesystem, not /mnt/c) holding the wibo binary and "
-                       "builds/<build>/mwccpsp.exe, e.g. builds/219/mwccpsp.exe."),
+                       "builds/<build>/mwccpsp.exe, for example builds/219/mwccpsp.exe, and "
+                       "builds/205/mwccpsp.exe for the C++ runtime (cc=mwcc205)."),
     "gcc_home": Key("wsl", "psp-gcc-1.3.1/bin/psp-gcc",
                     "WSL directory holding the decomp.me Sony psp-gcc kits: psp-gcc-1.3.1/ and psp-gcc-1.7.1/ "
                     "(used for sources with cc=gcc131-* / gcc171-*)."),
@@ -58,8 +59,9 @@ KEYS: dict[str, Key] = {
                      "WSL directory holding the open-source GCC 4.x PSP cross compilers shared with lbp-psp-decomp "
                      "(the private compiler kit's PROVENANCE.json): psp-gcc-4.0.2x/, psp-gcc-4.0.4x/, "
                      "psp-gcc-4.0.4d/ and the sony-as assembler wrapper, with this repository's psp-gcc-3.3.3x/ "
-                     "(toolchain/gcc33/) next to them (used for sources with cc=gcc402x-*, a secondary profile, and "
-                     "for the SDK-only profiles gcc404x-*, gcc404d-* and gcc333x*-*; docs/GUIDE.md)."),
+                     "(toolchain/gcc33/) next to them (used for sources with cc=gcc402x-*, a secondary profile, for "
+                     "gcc333x*-*, which newlib sources and SDK code need, and for the SDK-only profiles gcc404x-* and "
+                     "gcc404d-*; docs/GUIDE.md)."),
     "newlib_home": Key("wsl", "",
                        "WSL directory with the newlib source trees <version>/newlib-<version>/newlib and the "
                        "generated include directories inc-<version> (hstnewlib.py preprocesses library sources)."),

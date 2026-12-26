@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fa060 end=0x001fa4c0 symbol=FUN_001fa060 lang=c++ */
-/* Hand-written reconstruction: port of score_panel_show_001ebd54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of score_panel_show_001ebd54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/score_panel.h"
 
 #pragma inline_depth(8)

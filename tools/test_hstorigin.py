@@ -44,6 +44,32 @@ class ClassTests(unittest.TestCase):
             for path, want in cases.items():
                 self.assertEqual(O.own_class(path, root), want, path.name)
 
+    def test_the_assembly_helpers_of_codewarrior_are_its_runtime_whatever_the_compiler(self) -> None:
+        self.assertEqual(set(O.hstgate.ORIGINAL_ASSEMBLY) - O.MW_ASSEMBLY, {"memcpy", "strlen"})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, (start, end, _allowed, _why) in O.hstgate.ORIGINAL_ASSEMBLY.items():
+                if name not in O.MW_ASSEMBLY:         # memcpy and strlen are newlib's, by their note
+                    continue
+                for cc in ("", " cc=gcc171-O2"):
+                    path = root / "src" / "eboot" / f"h{cc.strip()[-2:]}_{start:08x}.c"
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    text = f"/* HSTMATCH module={EBOOT} start=0x{start:08x} end=0x{end:08x} symbol={name} lang=c99{cc} */\n"
+                    path.write_text(text, encoding="utf-8")
+                    self.assertEqual(O.own_class(path, root), "mw-runtime", name)
+                    path.write_text(text.replace(f"end=0x{end:08x}", f"end=0x{end + 4:08x}").replace("__ptmf_scall", "x"),
+                                    encoding="utf-8")       # another function there is not one of them
+                    self.assertEqual(O.own_class(path, root), "gcc-unattributed" if cc else "game", name)
+
+    def test_operator_new_is_runtime_with_either_build(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for n, (cc, symbol, want) in enumerate(((None, "__nw__FUi", "mw-runtime"), ("mwcc205", "__nw__FUi", "mw-runtime"),
+                                                    ("mwcc205", "__nw__FUiRCQ23std9nothrow_t", "mw-runtime"),
+                                                    (None, "FUN_00000bcc", "game"), (None, "__dt__3FooFv", "game"))):
+                path = source(root, f"src/eboot/n{n}.c", 0xbcc, cc, symbol)
+                self.assertEqual(O.own_class(path, root), want, (cc, symbol))
+
     def test_a_newlib_note_still_comes_first(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

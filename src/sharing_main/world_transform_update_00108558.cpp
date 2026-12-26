@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108558 end=0x00108718 symbol=FUN_00108558 lang=c++ */
 /* Clone of src/eboot/world_transform_update_00102c54.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
    The world matrix copy must be four row assignments of a struct with a float[4] array member, and the
    worldScale statement has to come LAST in the if-block: written first, MWCC schedules it after the rows. */
 #pragma opt_strength_reduction off

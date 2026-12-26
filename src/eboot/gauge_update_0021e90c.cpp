@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e90c end=0x0021f06c symbol=FUN_0021e90c lang=c++ */
-/* Hand-written reconstruction from the disassembly (helpers from set_counter_digits_0021df6c.c, update_bar_rects_0021e090.cpp and node_pct_0021e14c.cpp, which this one has inline); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (helpers from set_counter_digits_0021df6c.c, update_bar_rects_0021e090.cpp and node_pct_0021e14c.cpp, which this one has inline); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum { ROWS = 3, LEVEL_MAX = 30, SOUND_COUNT_UP = 24, BLINK_FRAMES = 60 };

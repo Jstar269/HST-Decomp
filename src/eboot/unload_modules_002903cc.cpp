@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002903cc end=0x0029045c symbol=FUN_002903cc lang=c++ */
-/* Hand-written reconstruction (port of src/sharing_main/unload_modules_002a1b24.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/sharing_main/unload_modules_002a1b24.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Unloads the modules FUN_00290288 loaded ("LoadModule(): %s"): when the loaded flag DAT_0034a7f8 is set, each
    module id in DAT_0034a7fc[] goes to FUN_0029045c (stop + unload, logging sceKernelStopModule/UnloadModule
    errors) until one fails, and every slot is cleared. Retail's loop bound is the id table itself (`i < ids[i]`,

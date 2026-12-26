@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dadf4 end=0x001daeb4 symbol=FUN_001dadf4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Shifts a three-entry Vec4 history at +0x90/+0xa0/+0xb0 (c = b, b = a), loads the newest entry from the vector
    at +0x10 of the object behind DAT_003386b0 + 0x88, passes a copy of the oldest entry (c) to FUN_001daeb4 and
    finishes with FUN_001db1ec(this). Matching idiom: Vec4 has a user ctor (`Vec4() {}`) and the newest entry is

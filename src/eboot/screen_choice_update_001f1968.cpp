@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f1968 end=0x001f1e24 symbol=FUN_001f1968 lang=c++ */
-/* Hand-written reconstruction from the disassembly, after its neighbour screen_select_update_001f15d0.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, after its neighbour screen_select_update_001f15d0.cpp; exact match verified; names and types await human review. */
 struct Bits {
     signed char b0 : 2;
     signed char b1 : 2;

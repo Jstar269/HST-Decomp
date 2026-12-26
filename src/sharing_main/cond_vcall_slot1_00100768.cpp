@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100768 end=0x001007a8 symbol=FUN_00100768 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Unless the state word at +0x3c of the object behind DAT_003e19f0 is 9, calls virtual slot 1 (vtable +0xc) of the object at +0x3c of the argument. Twin of 0x100728 (slot 3). */
 struct VC_00100768 {
   virtual void s0();

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b6fac end=0x002b71e0 symbol=FUN_002b6fac lang=c++ data=0x00303140 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00303140-0x0030317e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00303140-0x0030317e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Started from hstgen.py tag v0. Matching idioms: the local C_002b6eb0 (vtable __vt__10C_002b6eb0 = 0x309ffc) has an inline ctor that stores the vptr, memset()s the whole 8 bytes and sets two bytes to -1, and an inline virtual dtor that only restores the vptr; each loop has its own int index (i, j, k) with explicit walking pointers assigned in the guard shape of the pseudocode; the index is int against the unsigned size so the entry address stays i*8; the sort argument reads the size through an inline getter so it is reloaded after the loop. */
 extern "C" void *FUN_000114c0(void *, int, unsigned);
 extern "C" void FUN_002b71e0(...);

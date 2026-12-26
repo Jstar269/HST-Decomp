@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00131b54 end=0x00131cf8 symbol=FUN_00131b54 lang=c99 rodata=0x002c15e4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Cfg { char pad[0x1364]; unsigned unk1364; } Cfg;
 struct Inner { char pad[0x67]; unsigned char unk67; };
 typedef struct Slot { char pad[0x154]; struct Inner *unk154; } Slot;

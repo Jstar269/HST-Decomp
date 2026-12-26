@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000655ac end=0x0006562c symbol=FUN_000655ac lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: moved the common parent-flag load after the optional child update; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: moved the common parent-flag load after the optional child update; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 void FUN_000655ac(u32 param_1,u32 *param_2)

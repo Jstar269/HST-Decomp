@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00215028 end=0x00215150 symbol=FUN_00215028 lang=c++ */
 /* Clone of src/eboot/counter_step_by_mode_002067c0.cpp (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (matching idioms: Min/Max inlines taking const int& and returning by value for the double global load; `n >= 3` on a local copy of the incremented counter); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (matching idioms: Min/Max inlines taking const int& and returning by value for the double global load; `n >= 3` on a local copy of the incremented counter); exact match verified; names and types await human review. */
 struct Game {
     char pad[0x3c];
     int f3c;

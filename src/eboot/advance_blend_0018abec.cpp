@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018abec end=0x0018ad0c symbol=FUN_0018abec lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: const-reference clamp as in 0x18b2bc, the blend weight kept in a local (1.0f - clamped), second store of (1.0f - w) * 8.0f; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: const-reference clamp as in 0x18b2bc, the blend weight kept in a local (1.0f - clamped), second store of (1.0f - w) * 8.0f; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/phase_screen.h"
 

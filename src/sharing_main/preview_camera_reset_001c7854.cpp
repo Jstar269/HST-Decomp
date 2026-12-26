@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c7854 end=0x001c7a58 symbol=FUN_001c7854 lang=c++ */
-/* Hand-written reconstruction: clone of the source of preview_camera_reset_001b9b0c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of preview_camera_reset_001b9b0c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the camera is a class with a virtual destructor on a 4-byte non-polymorphic base (vptr at +4, deleting dtor via lw t9,8(t9)); DAT_003b7ebc is passed as an array to const char * parameters, which keeps retail's lui/addiu at both call sites; the success branch is `cam != 0 && F() != 0`. */
 extern "C" {
 void FUN_00000020(char *);

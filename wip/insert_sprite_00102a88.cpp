@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00102a88 end=0x00102c54 symbol=FUN_00102a88 lang=c++ */
-/* Hand-written reconstruction from the disassembly; NEAR MISS (4 words short, see trailing comments); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; NEAR MISS (4 words short, see trailing comments); names and types await human review. */
 extern "C" {
     extern int FUN_00014934(const char *, const char *);
     extern void FUN_001006b0(const void *, const char *);

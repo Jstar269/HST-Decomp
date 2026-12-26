@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ea5d4 end=0x001ea814 symbol=FUN_001ea5d4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the quad cursor is the object pointer offset by selB*4 (`cur->quad[0]`, `cur->quad[2]`) and the locals are declared q, t, w, h but t (the texture) is assigned before q; both only steer address folding and register order. */
 #include "hst/two_quad_screen.h"
 

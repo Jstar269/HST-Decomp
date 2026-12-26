@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d5bd0 end=0x000d5c34 symbol=FUN_000d5bd0 lang=c99 */
 /* Clone of src/eboot/vec4_triple_swap_000d1fa0.c (hstclone.py tag ds1018ar4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct {
     unsigned char pad0[0x50];

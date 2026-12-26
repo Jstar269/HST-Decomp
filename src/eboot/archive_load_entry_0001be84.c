@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001be84 end=0x0001bf64 symbol=FUN_0001be84 lang=c99 */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/load_entry_0001be84.c, rewritten against the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/load_entry_0001be84.c, rewritten against the disassembly; exact match verified; names and types await human review. */
 
 /* One entry of the archive index. */
 typedef struct ArchiveEntry {

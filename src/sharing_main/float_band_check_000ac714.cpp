@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ac714 end=0x000ac7f4 symbol=FUN_000ac714 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review (matching idioms: the context getter is called inside the first comparison, which loads the compared member after the scaled limit; the flag is an `int` set by an if/else on a single `&&`, then tested as `b == 0 && p < 0.0f`). */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review (matching idioms: the context getter is called inside the first comparison, which loads the compared member after the scaled limit; the flag is an `int` set by an if/else on a single `&&`, then tested as `b == 0 && p < 0.0f`). */
 /* Returns 1 when the float at +4 of the second argument is negative and not inside the band above -(0.01 * limit) of the context (the first limit applies only when the flag argument is nonzero); otherwise 0. */
 struct Ctx_000ac714 {
   char pad0[0x24];

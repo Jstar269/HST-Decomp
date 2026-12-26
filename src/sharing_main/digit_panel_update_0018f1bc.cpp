@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018f1bc end=0x0018f598 symbol=FUN_0018f1bc lang=c++ */
 /* Clone of src/eboot/digit_panel_update_00182ac8.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from a near-miss draft of lane ol3), restructured by hand; exact match verified; matching idiom: the first reset loop keeps byte-offset induction variables (`(char *)self + (off20 + 0xd98)`) so the group bases are not folded into displacements; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane ol3), restructured by an AI agent; exact match verified; matching idiom: the first reset loop keeps byte-offset induction variables (`(char *)self + (off20 + 0xd98)`) so the group bases are not folded into displacements; names and types await human review. */
 struct Widget {
     virtual void m0();
     virtual void SetVisible(int);

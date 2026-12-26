@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016e724 end=0x0016f45c symbol=FUN_0016e724 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor (short flag) of a menu/scene object: state switch on +0x78, eleven owned pointer vectors emptied with operator delete, owned table slots in DAT_0034b340 released when state 2, then member and base destruction written out explicitly. Matching idioms: `#pragma opt_strength_reduction off`; the nested null checks of inlined member destructors spelled as repeated `p != 0` tests; IsTwo() and Idle() as bool-temp inlines; the excluded-mode test is a switch with an empty case list and a default call. */
 #pragma opt_strength_reduction off
 extern "C" {

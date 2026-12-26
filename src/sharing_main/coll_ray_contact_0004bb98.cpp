@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004bb98 end=0x0004c078 symbol=FUN_0004bb98 lang=c++ */
-/* Hand-written reconstruction: port of coll_ray_contact_0004b9a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of coll_ray_contact_0004b9a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* collision.cpp (per the Sharing twin's assert strings): contact callback for one triangle that a ray crosses, the
    sibling of coll_tri_contact_0004be54.cpp with the same types and shape notes. A contact farther than the one already
    kept is dropped; the triangle key and the attribute id go through the same two ignore lists. */

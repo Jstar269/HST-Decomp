@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004f52c end=0x0004f5f0 symbol=FUN_0004f52c lang=c99 */
 /* Clone of src/sharing_main/FUN_0004fdb4.c (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by hand: locals declared result-first (s1/s0 roles), char* first parameter typed so the callee arg order is move-then-addiu, `if (r != 0) {..} else return fd;` form for the layout; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: locals declared result-first (s1/s0 roles), char* first parameter typed so the callee arg order is move-then-addiu, `if (r != 0) {..} else return fd;` form for the layout; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern char DAT_002d0d40[];

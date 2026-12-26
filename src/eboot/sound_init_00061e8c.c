@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00061e8c end=0x00062124 symbol=FUN_00061e8c lang=c99 */
-/* Hand-written reconstruction from the disassembly (lane sy2 near miss wip/init_audio_slots_00061e8c.c, finished by lane fs1 with the inclusive loop bound found on the Sharing twin 0x00062d10); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sy2 near miss wip/init_audio_slots_00061e8c.c, finished by lane fs1 with the inclusive loop bound found on the Sharing twin 0x00062d10); exact match verified; names and types await human review. */
 typedef unsigned int u32;
 extern unsigned char DAT_00331878;
 typedef struct { float r, g, b, a, u, v; } Ent;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c1518 end=0x001c159c symbol=FUN_001c1518 lang=c99 rodata=0x002c6340 */
-/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1ge) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/record_table.h"
 
 /* Look up one of the 16-bit values by selector; unknown selectors give 0. */

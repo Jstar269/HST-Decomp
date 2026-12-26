@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00216aa0 end=0x00216bc4 symbol=FUN_00216aa0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: the 0.3926991f angle step is a non-const float local (value-first mul.s and retail's f0/f1 numbering). */
 #define RING_POINT_COUNT 16
 #define SCREEN_HALF_W 240.0f /* half of the 480x272 screen */

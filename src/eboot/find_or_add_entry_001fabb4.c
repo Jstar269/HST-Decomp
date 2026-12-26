@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fabb4 end=0x001fac6c symbol=FUN_001fabb4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Looks for an entry of the table at +0x12e0 (ten 12-byte records of two ints and one byte) whose first
    two fields equal the second and the third parameter; when no record matches, the record at index
    self->count is filled with the parameters and self->count is incremented. The table is left alone

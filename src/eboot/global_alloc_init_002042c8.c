@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002042c8 end=0x0020437c symbol=FUN_002042c8 lang=c99 data=0x002ef5b0 */
 /* LoadChrSelParamChara: data/menu/chrselect/chrsel_param_chara.csv; see docs/DATA-TABLES.md Data: its string literals (1 strings, 0x002ef5b0-0x002ef5db) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Parameter table: 15 records of 16 bytes, allocated as an array with a 16-byte header. */
 #define PARAM_RECORD_COUNT 15
 #define PARAM_RECORD_SIZE 16

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012cea0 end=0x0012d3e8 symbol=FUN_0012cea0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Lobby::Load (lobby.cpp): picks the area and the room from the lobby table, then loads the clip boxes, lights, ground,
    collision, placement and sounds of the room and makes a gimmick for every placed motion object. */
 struct Model {

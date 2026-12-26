@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028a6a8 end=0x0028a780 symbol=FUN_0028a6a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/effect_source.h"
 
 struct Vec4 { float x, y, z, w; };

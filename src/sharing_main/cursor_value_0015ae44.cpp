@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ae44 end=0x0015aebc symbol=FUN_0015ae44 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Same class and source as src/sharing_main/cursor_value_00158838.cpp with the fields moved up by 4 bytes (container node at +8, owner at +0xc, cursor at +0x18): returns the value behind a cursor that is not the header (node + 4) of the container node, through the virtual call (slot 2) of the owner when there is one, else the field at node + 12; 0 otherwise. Matching idioms: Differs() written !(!node || cur == &node->hdr) (the materialised !(a == b) gives the xori chain), Valid() with its own bool result variable, and the early return `if (!Valid()) return 0;` followed by `if (owner) return owner->v2(); return node->hdr.f8;` (the ternary form adds a trailing b/nop that this retail copy lacks). Names provisional. */
 struct VC {
   virtual void v0();

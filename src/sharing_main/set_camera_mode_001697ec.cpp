@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001697ec end=0x001699ac symbol=FUN_001697ec lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
 struct Match {
     char pad0[0x517]; unsigned char replay; char pad1[0x8178 - 0x518];
     int kind; int phase; char pad2[0x8198 - 0x8180]; unsigned char paused;

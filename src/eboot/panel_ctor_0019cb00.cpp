@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019cb00 end=0x0019cec4 symbol=FUN_0019cb00 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. The base constructors are inlined as explicit calls with vtable stores; the slot-6 virtual goes through a cast to a polymorphic view. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The base constructors are inlined as explicit calls with vtable stores; the slot-6 virtual goes through a cast to a polymorphic view. */
 
 struct Sprite {                 /* 0x2c bytes */
     unsigned int color;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009619c end=0x00096214 symbol=FUN_0009619c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: flag chain as int ok = (G != 0); if (ok) ok = (b != 0) ^ 1 (lbu/sltu/xori), callee result as int* indexed row[i+1] (offset-first addu); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: flag chain as int ok = (G != 0); if (ok) ok = (b != 0) ^ 1 (lbu/sltu/xori), callee result as int* indexed row[i+1] (offset-first addu); readability pass; exact match verified; names and types await human review. */
 #include "hst/player_record.h"
 
 extern unsigned char DAT_003386b8;

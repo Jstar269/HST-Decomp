@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025b090 end=0x0025b100 symbol=FUN_0025b090 lang=c++ */
 /* Clone of src/eboot/cdeque_copy_ctor_00118b8c.cpp (hstclone.py tag c36): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style circular deque (cdeque) of 4-byte elements: copy constructor. The base constructor 0x118ca0 takes
    the allocator returned by the out-of-line get_allocator() 0x118cb8; the elements are copied by
    init(x.begin(), x.end(), forward_iterator_tag()) 0x11c270. The iterators come back by value from the

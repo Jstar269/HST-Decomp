@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00190880 end=0x001908f8 symbol=__as__10S_00190880FRC10S_00190880 */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 struct Long_00190880 { unsigned int cap; unsigned int size; char *data; };
 struct Short_00190880 { unsigned char is_long : 1; unsigned char size : 7; char buf[11]; };
 union Rep_00190880 { Long_00190880 l; Short_00190880 s; };

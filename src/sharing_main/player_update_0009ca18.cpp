@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009ca18 end=0x0009ddbc symbol=FUN_0009ca18 lang=c++ rodata=0x002cfd50 bss=0x003e1ac0 */
-/* Hand-written reconstruction: port of player_update_0009a78c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of player_update_0009a78c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of a player: runs the step of the current state, wears the player out, takes over what another console sent for a
    remote player and sends the rest, then places the shadow and the model. */
 #pragma inline_depth(8)

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00195a18 end=0x00195b08 symbol=FUN_00195a18 lang=c++ */
 /* Clone of src/sharing_main/scaled_clamp_001a22b4.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" float DAT_002e15a8;
 extern "C" float DAT_002e15ac;
 

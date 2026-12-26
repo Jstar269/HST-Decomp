@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00058814 end=0x000588b4 symbol=FUN_00058814 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: typed the third float and separated the indexed row base from its +0xf0 state; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed the third float and separated the indexed row base from its +0xf0 state; exact match verified; names and types await human review. */
 
 void FUN_00058814(float param_1,float param_2,float param_3,int param_4,int param_5,int param_6 )
 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00097520 end=0x00097de4 symbol=__ct__10C_00097520Fiii lang=c++ data=0x0037a710 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037a710-0x0037a71f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037a710-0x0037a71f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Player constructor (Player.cpp, per its assert `s_pScene` at line 697): base ctor 0x1ec44, own vtable 0x3b0568, then
    members in declaration order - inline scalar initialisers, two identity matrices copied memberwise from
    the global identity (unscheduled lwc1/swc1 pairs), a sub-object at 0x1b0 whose members have out-of-line

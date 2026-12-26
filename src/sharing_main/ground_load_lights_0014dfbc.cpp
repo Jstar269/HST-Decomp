@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0014dfbc end=0x0014e738 symbol=FUN_0014dfbc lang=c++ data=0x00382e34 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00382e34-0x00382e46) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00382e34-0x00382e46) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Ground (ClassGround.cpp, per the Sharing twin's assert strings) light setup: set default ambient and two
    directional lights on the light manager, read them back into three light sets, override them from the
    row-indexed CSV files (each open asserted in the debug build), then load <base><dir>/pointlight.dat and

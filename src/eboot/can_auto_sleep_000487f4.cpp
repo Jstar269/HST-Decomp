@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000487f4 end=0x000489e0 symbol=FUN_000487f4 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11); exact match verified; names and types await human review. */
 /* True when nothing runs that must not be interrupted: no task, news, loader or dialog is busy, the flow is on
    screen 776 and no fade is running. The name can_auto_sleep is a guess. */
 #pragma inline_depth(8)

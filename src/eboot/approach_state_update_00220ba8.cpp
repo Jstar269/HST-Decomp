@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00220ba8 end=0x00220ed8 symbol=FUN_00220ba8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: both mode tests are switches (a combined case 0/1 group, then case 0 before case 1 in the 100+ branch, because MWCC emits the compare chain in reverse source order), the five stores through self->node come BEFORE the two float scalings (extent = grow*64, alpha_scaled = alpha*128) so the scheduler keeps the retail interleave; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: both mode tests are switches (a combined case 0/1 group, then case 0 before case 1 in the 100+ branch, because MWCC emits the compare chain in reverse source order), the five stores through self->node come BEFORE the two float scalings (extent = grow*64, alpha_scaled = alpha*128) so the scheduler keeps the retail interleave; names and types await human review. */
 #include "hst/fade_pane.h"
 #include "hst/sprite_quad.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000457b4 end=0x000458d0 symbol=FUN_000457b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Decodes the character string of a text object: the string is either the bytes behind the object or the
    pointer in its third word, and every character is appended through FUN_00045ffc (a 2/3/4-byte lead
    encoding, 0xc0-0xef two- and three-byte forms, 0xf0 an empty code point).

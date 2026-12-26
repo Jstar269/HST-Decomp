@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018197c end=0x00181bf8 symbol=FUN_0018197c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 class Widget {
 public:

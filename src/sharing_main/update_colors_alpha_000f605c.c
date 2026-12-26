@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f605c end=0x000f61ec symbol=FUN_000f605c lang=c99 */
 /* Clone of src/eboot/update_colors_alpha_000f0994.c (hstclone.py tag u1r5s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from Ghidra pseudocode: float to unsigned char alpha unpack into 4 color words; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from Ghidra pseudocode: float to unsigned char alpha unpack into 4 color words; exact match verified; names and types await human review. */
 
 typedef struct Obj {
     char pad0[0x54];

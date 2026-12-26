@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001dd28c end=0x001dd370 symbol=FUN_001dd28c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct { int idx; int name; int out; } Rec;
 
 extern "C" Rec DAT_002eba68[];

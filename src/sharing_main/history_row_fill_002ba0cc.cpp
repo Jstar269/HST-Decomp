@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ba0cc end=0x002ba618 symbol=FUN_002ba0cc lang=c++ */
-/* Hand-written reconstruction: port of history_row_fill_002aa910.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_row_fill_002aa910.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { HISTORY_ROWS = 5, HISTORY_CELLS = 26, HISTORY_PLAYERS = 4, HISTORY_FIRST_PLAYER_CELL = 20 };

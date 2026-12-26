@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028c268 end=0x0028c55c symbol=FUN_0028c268 lang=c++ */
 /* Clone of src/eboot/vec48_grow_append_0027af84.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vector8_grow_append_000e9074.cpp with a 48-byte element, max_size 0x5555555 and growth thresholds 0x1c71c71 / 0x38e38e2, grow helper 0x27b80c, buffer dtor 0x27b670); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vector8_grow_append_000e9074.cpp with a 48-byte element, max_size 0x5555555 and growth thresholds 0x1c71c71 / 0x38e38e2, grow helper 0x27b80c, buffer dtor 0x27b670); exact match verified; names and types await human review. */
 typedef unsigned int u32;
 
 struct E48 { float w[12]; };

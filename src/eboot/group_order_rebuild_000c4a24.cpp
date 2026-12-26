@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c4a24 end=0x000c4ba0 symbol=FUN_000c4a24 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm5); exact match verified; names and types await human review. */
 /* Numbers the players group by group: each player's place in the order, and each group's first place and size. */
 enum { MAX_PLAYERS = 4 };
 extern int DAT_002d5ae8[MAX_PLAYERS];

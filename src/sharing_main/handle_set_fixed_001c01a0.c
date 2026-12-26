@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c01a0 end=0x001c0214 symbol=FUN_001c01a0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* If FUN_001c04cc accepts the handle (it resets *h to -1 when invalid), pass the two floats to FUN_00063960
    as 1/128 fixed-point ints; returns whether the handle was valid. */
 extern int FUN_001c04cc(void *self, int *h);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00206590 end=0x00206ee4 symbol=FUN_00206590 lang=c++ rodata=0x002d95c8 helpers=FUN_001469e0@0x001469e0-0x00146eb4,FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of calc_win_score_001f7f64.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of calc_win_score_001f7f64.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Result of a match: which player won and how clearly (CalcWin), and the points out of 100 for both players (CalcScore).
    The points lie between two rows of the settings table, at a place that the values of the single games give. */
 #include "hst/ground_dim.h"

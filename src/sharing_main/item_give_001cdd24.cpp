@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cdd24 end=0x001ce4f4 symbol=FUN_001cdd24 lang=c++ rodata=0x002d67b4 helpers=FUN_001c9440@0x001c9440-0x001c946c */
-/* Hand-written reconstruction: port of item_give_001bfdd0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_give_001bfdd0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Gives the player an item: sets the "have" state of one entry of the table the kind names, or adds to the invitation
    and money counters within their limits. */
 enum {

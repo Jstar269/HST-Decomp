@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd970 end=0x001cd9c0 symbol=FUN_001cd970 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* std::remove_copy over a range of object pointers owned by one Parent (0x1cd5a0 passes its found slot):
    the iterator is a one-pointer class whose user constructors make the returned copy a plain `sw` to the
    hidden return slot, and operator!= is the MSL `!(a == b)` form (xor/sltiu/xori). */

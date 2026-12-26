@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096214 end=0x0009642c symbol=FUN_00096214 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
 /* Records the pose of this player for the replay: frame, motion, turn and position, and the face, side and hand
    states packed into bit fields. */
 #pragma inline_depth(8)

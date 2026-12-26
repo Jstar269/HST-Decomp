@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057edc end=0x00057f30 symbol=FUN_00057edc lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 struct Vec4 {
   float x;
   float y;

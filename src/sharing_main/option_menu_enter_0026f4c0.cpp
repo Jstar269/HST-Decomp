@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026f4c0 end=0x0026fac8 symbol=FUN_0026f4c0 lang=c++ */
-/* Hand-written reconstruction: port of option_menu_enter_0025e698.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of option_menu_enter_0025e698.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #define HST_TEXT_BANK_SHARING
 #include "hst/option_menu.h"
 #include "hst/text_bank_lookup.h"

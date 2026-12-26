@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008ede8 end=0x0008ee64 symbol=FUN_0008ede8 lang=c99 */
 /* Clone of src/eboot/init_defaults_0008d650.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 extern void FUN_000114c0(void *, int, int);
 typedef struct Header {
   char pad[0x20];

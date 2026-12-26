@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00047b1c end=0x00047cd0 symbol=FUN_00047b1c lang=c99 */
 /* Clone of src/eboot/boot_init_00047698.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag from the fm11 near miss) corrected by hand: switch (0..3) for the allocation, DAT_003e19f8 as unsigned char, DAT_003ba37c as byte, end= trimmed to 0x4784c; exact match verified; names and types await human review. Matching idiom: the flag test and the two-way F call + store are written out in BOTH arms of the outer if (the else arm re-tests the same condition), which is what retail's duplicated blocks need. */
+/* Ghidra pseudocode (hstgen.py tag from the fm11 near miss) corrected by an AI agent: switch (0..3) for the allocation, DAT_003e19f8 as unsigned char, DAT_003ba37c as byte, end= trimmed to 0x4784c; exact match verified; names and types await human review. Matching idiom: the flag test and the two-way F call + store are written out in BOTH arms of the outer if (the else arm re-tests the same condition), which is what retail's duplicated blocks need. */
 extern int DAT_003ba2d0;
 extern unsigned char DAT_003e19f8;
 extern int DAT_00375968;

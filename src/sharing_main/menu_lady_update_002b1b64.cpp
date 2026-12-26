@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b1b64 end=0x002b2e38 symbol=FUN_002b1b64 lang=c++ rodata=0x002dc0c8 helpers=FUN_002aff58@0x002aff58-0x002aff84 */
-/* Hand-written reconstruction: port of menu_lady_update_002a2694.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_lady_update_002a2694.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the main menu's character: she stands and blinks, says the lines of a group, shows the lobby pane, speaks
    a voice, or holds the letter. */
 #include "hst/letter_ui.h"

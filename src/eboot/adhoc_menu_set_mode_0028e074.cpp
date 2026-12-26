@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028e074 end=0x0028e5e8 symbol=FUN_0028e074 lang=c++ rodata=0x002cab94 */
-/* Hand-written reconstruction from the disassembly (menu layout after titleinfo_menu_update_0028e750.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (menu layout after titleinfo_menu_update_0028e750.cpp); exact match verified; names and types await human review. */
 #include "hst/room_block.h"
 #include "hst/text_bank_lookup.h"
 

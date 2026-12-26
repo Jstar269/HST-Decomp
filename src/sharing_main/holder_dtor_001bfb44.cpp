@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bfb44 end=0x001bfbd8 symbol=FUN_001bfb44 lang=c++ */
 /* Clone of src/eboot/holder_dtor_001b1b4c.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified (the member is released with a real delete of a class with an inline destructor, so MWCC keeps both null tests); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the member is released with a real delete of a class with an inline destructor, so MWCC keeps both null tests); names and types await human review. */
 extern "C" {
 extern void FUN_00000a00(void *);
 extern void FUN_00063304(void *, int);

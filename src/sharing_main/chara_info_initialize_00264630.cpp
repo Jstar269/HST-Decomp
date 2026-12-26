@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00264630 end=0x0026481c symbol=FUN_00264630 lang=c++ helpers=FUN_0026396c@0x0026396c-0x00263998 */
 /* Clone of src/eboot/chara_info_initialize_0025418c.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 enum { PLAYERS = 4, NAME = 17, NO_VALUE = 255 };
 
 struct Character {

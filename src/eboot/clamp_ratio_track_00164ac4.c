@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164ac4 end=0x00164c60 symbol=FUN_00164ac4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idioms: the ratio is an in-place divide (`r = c - lo; r = r / (hi - lo);`); the clamp reads the table through a typed row (StatCurveRow) while the division uses raw offsets so the loads are not shared; `last = count - 1` kept as a local; the final clamp takes its bounds by pointer (double global load). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idioms: the ratio is an in-place divide (`r = c - lo; r = r / (hi - lo);`); the clamp reads the table through a typed row (StatCurveRow) while the division uses raw offsets so the loads are not shared; `last = count - 1` kept as a local; the final clamp takes its bounds by pointer (double global load). */
 #include "hst/stat_curve.h"
 
 extern StatTable *DAT_0034150c; /* records, indexed by id */

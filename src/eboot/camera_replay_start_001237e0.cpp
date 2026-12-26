@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001237e0 end=0x00123c94 symbol=FUN_001237e0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Starts the next demo camera: takes the state that was set beforehand, or searches the state table for the next
    usable row of the wanted kind, and switches the actor to it. */
 #include "hst/actor_state.h"

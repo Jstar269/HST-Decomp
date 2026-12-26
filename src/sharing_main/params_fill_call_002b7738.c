@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b7738 end=0x002b77ec symbol=FUN_002b7738 lang=c99 */
 /* Clone of src/eboot/params_fill_call_002a7fa8.c (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Src {
     char pad0[0x1c];
     int f1c;

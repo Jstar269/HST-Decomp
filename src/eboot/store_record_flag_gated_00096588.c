@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00096588 end=0x000966ac symbol=FUN_00096588 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a3) corrected by hand: gate flag as int (DAT != 0, then (byte != 0) ^ 1), unsigned char flag globals, the 0x39-byte record copied as typed struct (two Float4 members assigned whole, then scalar members one by one); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a3) corrected by an AI agent: gate flag as int (DAT != 0, then (byte != 0) ^ 1), unsigned char flag globals, the 0x39-byte record copied as typed struct (two Float4 members assigned whole, then scalar members one by one); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/player_record.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b5df8 end=0x002b6160 symbol=FUN_002b5df8 lang=c++ */
-/* Hand-written reconstruction: port of record_digits_graph_002a6668.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of record_digits_graph_002a6668.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 struct Model {
     char pad[0x24];
     int f24, f28;

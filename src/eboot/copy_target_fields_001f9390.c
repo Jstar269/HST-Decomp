@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f9390 end=0x001f93dc symbol=FUN_001f9390 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: used an early null return and reloaded the owner pointer for the final helper call; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: used an early null return and reloaded the owner pointer for the final helper call; readability pass; exact match verified; names and types await human review. */
 #include "hst/target_holder.h"
 
 extern void FUN_00219a50(void *, int);

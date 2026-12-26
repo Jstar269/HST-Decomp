@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001d41c8 end=0x001d42f0 symbol=FUN_001d41c8 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: ROW() spells the key-row address index-first ((idx<<4)+self, then the member) to get retail addu operand order. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: ROW() spells the key-row address index-first ((idx<<4)+self, then the member) to get retail addu operand order. */
 /* Number of key rows in the sampler and the length (in frames) of one sampling cycle. */
 #define KEY_ROWS 9
 #define CYCLE_LENGTH 6.0f

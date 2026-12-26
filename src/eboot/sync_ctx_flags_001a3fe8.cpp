@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a3fe8 end=0x001a4180 symbol=FUN_001a3fe8 lang=c++ */
 /* Clone of src/sharing_main/sync_ctx_flags_001b15b4.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ vector helpers with size() and operator[], separate else-if branches, and #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ vector helpers with size() and operator[], separate else-if branches, and #pragma opt_strength_reduction off; exact match verified; names and types await human review. */
 typedef struct {
     char pad00[0x3c9];
     unsigned char f3c9;

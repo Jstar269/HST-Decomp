@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002896f8 end=0x00289b50 symbol=FUN_002896f8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: only the second CopyOut takes an empty tag, and it copies the scratch position member by member. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: only the second CopyOut takes an empty tag, and it copies the scratch position member by member. */
 #include "hst/vec.h"
 
 /* Position in an array of records. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d244 end=0x0015d3fc symbol=FUN_0015d244 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm8); exact match verified; names and types await human review. */
 /* Chooses the menu that follows the pause menu from the picked entry and the state of the running session. */
 enum { PICK_FIRST = 42, PICK_SECOND = 49 };
 struct Session {

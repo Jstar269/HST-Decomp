@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00199274 end=0x00199308 symbol=FUN_00199274 lang=c++ data=0x00388530 */
 /* Clone of src/eboot/text_table_init_0018ca94.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. Data: its string-pointer tables (1 tables, 21 strings, 0x00388530-0x0038888c) are defined in place and placed with data= (tools/hstdatapool.py tables); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" void FUN_00199308();
 extern "C" void FUN_001022b8();
 extern "C" void *FUN_00000a90(int size);

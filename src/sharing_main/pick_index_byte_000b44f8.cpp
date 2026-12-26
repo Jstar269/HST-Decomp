@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b44f8 end=0x000b45fc symbol=FUN_000b44f8 lang=c++ rodata=0x002cff8c */
 /* Clone of src/eboot/pick_index_byte_000b150c.cpp (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Reads the object returned by FUN_000b6e80 and returns one of the signed bytes at +0x21c..+0x22b,
    selected by the third parameter (the switch with the jump table at 0x2cff8c) and the second parameter
    (the nested switch inside the cases 0, 1, 8 and 9). The cases 8, 9 and 10 fall through into each

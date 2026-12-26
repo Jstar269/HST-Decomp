@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b4580 end=0x002b46a0 symbol=FUN_002b4580 lang=c++ */
-/* Hand-written reconstruction from the disassembly, same template as sort_records_0027ae64.cpp; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
+/* Reconstruction by an AI agent from the disassembly, same template as sort_records_0027ae64.cpp; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 #pragma inline_depth(8)
 

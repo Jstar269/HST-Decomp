@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d474c end=0x001d49f8 symbol=FUN_001d474c lang=c++ */
-/* Hand-written reconstruction: port of scene_panel_update_001c6354.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of scene_panel_update_001c6354.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/scene_panel_update_001c6354.cpp. */
 #include "hst/scene_panel.h"
 
 extern int DAT_003f3b4c;

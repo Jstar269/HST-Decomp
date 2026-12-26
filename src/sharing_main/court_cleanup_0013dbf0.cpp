@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013dbf0 end=0x0013df58 symbol=FUN_0013dbf0 lang=c++ */
 /* Clone of src/eboot/court_cleanup_001325d4.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14); exact match verified; names and types await human review. */
 /* Tears the court down: deletes the two globals, the owned items and the entries of every item vector. */
 struct Alloc {};
 struct Tag {};

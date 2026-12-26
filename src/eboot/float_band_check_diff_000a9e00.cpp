@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a9e00 end=0x000a9f90 symbol=FUN_000a9e00 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Subtracts two Vec4 (0x22434), derives a limit from the context (0x16442c, 0x000b3c68), and when |dx| is under it applies the float band test of 0x000a9d20 to dy. Matching idioms: the float locals (s, dx, dy) are declared before the Vec4 call and assigned afterwards (FPR order f22/f21/f20); the limit is its own float local; the band test is a static inline with early returns (as in 0x000a9d20), the outer test a bool. */
 extern "C" float fabsf(float);
 struct Vec4 { float x, y, z, w; };

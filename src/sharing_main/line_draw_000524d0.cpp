@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000524d0 end=0x0005261c symbol=FUN_000524d0 lang=c++ */
 /* Clone of src/eboot/line_draw_00051a10.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of agy1224s5); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of agy1224s5); exact match verified; names and types await human review. */
 /* Draws a line of one colour; the packed colour is split into four floats (alpha 128 is opaque). */
 struct Vec4 {
     float x, y, z, w;

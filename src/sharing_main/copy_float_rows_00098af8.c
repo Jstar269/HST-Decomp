@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00098af8 end=0x00098bc8 symbol=FUN_00098af8 lang=c99 */
 /* Clone of src/eboot/copy_float_rows_000969c0.c (hstclone.py tag c21sn1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Src {
     char pad0[0xf0];

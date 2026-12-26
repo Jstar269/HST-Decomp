@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00129790 end=0x00129964 symbol=FUN_00129790 lang=c++ */
 /* Clone of src/eboot/deque_destroy_range_0011e3e8.cpp (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Deque segmented range walk (destroy [first, last) for a trivially destructible 12-byte element, 42 per
    block): iterators by value, map iterator is a circular-buffer iterator {p, first, beg, last} with a
    member-wise copy constructor; per-block destroy is empty. Names provisional. */

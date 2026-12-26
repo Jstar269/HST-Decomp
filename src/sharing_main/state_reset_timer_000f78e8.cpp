@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f78e8 end=0x000f7974 symbol=FUN_000f78e8 lang=c++ */
 /* Clone of src/eboot/state_reset_timer_000f2220.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: typed struct with unsigned char flag (lbu), range test rewritten as if (v >= 100) / else if (v >= 30) / else; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed struct with unsigned char flag (lbu), range test rewritten as if (v >= 100) / else if (v >= 30) / else; exact match verified; names and types await human review. */
 struct Obj {
   char pad0[0x68];
   int f68;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008c934 end=0x0008cda4 symbol=FUN_0008c934 lang=c++ rodata=0x002ce81c */
-/* Hand-written reconstruction: port of lobby_scene_step_0008b244.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of lobby_scene_step_0008b244.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One step of the ad-hoc lobby scene: follows the state of the network object, starts matching as host or guest and
    sends the invitation or the answer that the pad selects; shuts the network down when its close timer ends. */
 #include "hst/adhoc_address.h"

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002546b4 end=0x0025488c symbol=FUN_002546b4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* matching idiom: MSL-style deque<int> iterator (128 per block, iterator-at-position is the out-of-line FUN_0025a80c, see deque_make_iter_0025a80c.cpp); `Iter it;` declared then assigned so begin() goes through a temp copy into registers; operator++ stores end_ before cur_; != compares cur_ directly. */
 #include "hst/slot_queue.h"
 

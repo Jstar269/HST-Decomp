@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064194 end=0x00064324 symbol=FUN_00064194 lang=c++ */
 /* Clone of src/sharing_main/camera_from_node_00065058.cpp (hstclone.py tag a0db26EBhs): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vec4 has a user default and memberwise copy constructor: the node matrix copy `Mat4 local = src->node->m;` is then
    emitted as 16 interleaved lwc1/swc1 $f0 pairs like retail (a POD Mat4 is a word-copy loop, a Mat4-only copy
    constructor batches each row). FUN_0000c000 is newlib tanf: the angle is converted to degrees, then tan(angle/2). */

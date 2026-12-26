@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053e90 end=0x00053f30 symbol=FUN_00053e90 lang=c99 */
 /* Clone of src/sharing_main/set_elements_state_000549dc.c (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by hand: parameter ordering (self, flag, float value), typed element struct and loop scheduling; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0) corrected by an AI agent: parameter ordering (self, flag, float value), typed element struct and loop scheduling; exact match verified; names and types await human review. */
 typedef struct Elem {
   float f0;
   char pad[6];

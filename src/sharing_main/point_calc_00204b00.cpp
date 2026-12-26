@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00204b00 end=0x00205218 symbol=FUN_00204b00 lang=c++ rodata=0x002d953c helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Hand-written reconstruction: port of point_calc_001f64d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of point_calc_001f64d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 /* What a player did in the match. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c1c50 end=0x001c1d0c symbol=FUN_001c1c50 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Forwards its 25 arguments to FUN_001bb6e0 with the slot index replaced by the address of the record at +0x18 of
    the 0x120-byte slot DAT_003417b8[idx]. Only the 17 stack arguments are re-stored (lbu for the bool/byte ones,
    lw for the words); the parameter types follow the callee's reads and the callers' stores (lhu shorts, `x != 0`

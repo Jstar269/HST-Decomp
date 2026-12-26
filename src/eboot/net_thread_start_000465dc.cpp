@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000465dc end=0x00046820 symbol=FUN_000465dc lang=c++ data=0x002d02b8 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (15 strings, 0x002d02b8-0x002d0419) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (15 strings, 0x002d02b8-0x002d0419) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #define KERR_NO_MEMORY ((int)0x80020190)
 #define KERR_ILLEGAL_ATTR ((int)0x80020191)
 #define KERR_ILLEGAL_STACK_SIZE ((int)0x80020194)

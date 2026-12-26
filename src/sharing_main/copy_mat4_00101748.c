@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00101748 end=0x001017dc symbol=FUN_00101748 lang=c99 */
 /* Clone of src/eboot/copy_mat4_000fc00c.c (hstclone.py tag c1707b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: retyped param_1 as the enclosing object so the copy base is a typed conversion held in its own register, expressed the 16 float copies as four whole-row struct assignments, and returned the sub-object pointer; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: retyped param_1 as the enclosing object so the copy base is a typed conversion held in its own register, expressed the 16 float copies as four whole-row struct assignments, and returned the sub-object pointer; exact match verified; names and types await human review. */
 struct V4 {
   float x;
   float y;

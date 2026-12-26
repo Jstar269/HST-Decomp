@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027da94 end=0x0027db44 symbol=FUN_0027da94 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by hand: typed delete calls with arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: typed delete calls with arguments; readability pass; exact match verified; names and types await human review. */
 #include "hst/entry_pool.h"
 
 extern "C" {

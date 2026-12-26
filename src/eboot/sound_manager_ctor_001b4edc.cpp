@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4edc end=0x001b50a4 symbol=__ct__12SoundManagerFv lang=c++ */
-/* Hand-written reconstruction (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the list is set up through a local pointer and the address of a record slot is taken before new */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the list is set up through a local pointer and the address of a record slot is taken before new */
 
 /* the list's inline operations are expanded into the constructor */
 #pragma inline_depth(8)

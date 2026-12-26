@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018059c end=0x001808c4 symbol=FUN_0018059c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: one polymorphic VirtualDtorObj class with virtual deleting dtor for the object pointers, an element class with a constructor for the eight delete[] members (16-byte cookie, FUN_000009e4(p - 16)) and a POD pointer for the global array (plain FUN_000009e4(p)), the if/else flipped to if (unk1f48 != 0) with its explicit inner null test (three tests in retail), each member released as if (p != 0) { delete p; p = 0; }; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: one polymorphic VirtualDtorObj class with virtual deleting dtor for the object pointers, an element class with a constructor for the eight delete[] members (16-byte cookie, FUN_000009e4(p - 16)) and a POD pointer for the global array (plain FUN_000009e4(p)), the if/else flipped to if (unk1f48 != 0) with its explicit inner null test (three tests in retail), each member released as if (p != 0) { delete p; p = 0; }; readability pass; exact match verified; names and types await human review. */
 struct VirtualDtorObj { virtual ~VirtualDtorObj(); };
 struct ArrayElem { int x; ArrayElem() {} };
 /* Screen object: only the owned members released here are named. */

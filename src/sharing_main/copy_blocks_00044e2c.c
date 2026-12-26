@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00044e2c end=0x00044ee4 symbol=FUN_00044e2c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* steer=pragma:opt_propagation (off, scoped to FUN_00044e2c by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
 typedef unsigned char undefined;
 typedef unsigned char byte;

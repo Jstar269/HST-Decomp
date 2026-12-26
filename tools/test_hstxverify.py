@@ -369,6 +369,9 @@ class ELFParserTests(unittest.TestCase):
             self.assertIn(
                 "/builds/219/mwccpsp.exe -c -O4,p -sdatathreshold 0 -lang c++", mwcc
             )
+            runtime = verifier.compile_command(source, obj, log, {"profile": "mwcc205", "lang": "c++"},
+                                               "$HOME/hst-mwcc", include, "$HOME/hst-gcc")
+            self.assertEqual(runtime, mwcc.replace("/builds/219/", "/builds/205/"))
             gcc = verifier.compile_command(
                 source,
                 obj,

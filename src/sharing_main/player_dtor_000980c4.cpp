@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000980c4 end=0x0009822c symbol=FUN_000980c4 lang=c++ */
 /* Clone of src/eboot/player_dtor_00095fc0.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_003b0568;
 extern struct VC_2 *DAT_003f468c[];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004b438 end=0x0004bb98 symbol=FUN_0004b438 lang=c++ */
-/* Hand-written reconstruction: port of coll_hit_detail_0004b25c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of coll_hit_detail_0004b25c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* collision.cpp (per the Sharing twin's assert strings): details of the point where a triangle was hit. The texture
    coordinates and the normal at the point come from the three corners, weighted by the areas of the triangles that
    the point makes with the edges; the texture coordinates then give the attribute (1 without a map). The corner

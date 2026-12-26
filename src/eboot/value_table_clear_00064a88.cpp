@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00064a88 end=0x00064bf4 symbol=FUN_00064a88 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. */
 /* Deletes every value in every row of a text table, empties the row vector and gives its memory back (shrink to
    fit). */
 #pragma inline_depth(8)

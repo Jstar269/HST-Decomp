@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286f2c end=0x002872a0 symbol=FUN_00286f2c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 
 /* One queued command: type id, remaining delay in frames, and four argument words (int or float by type). */

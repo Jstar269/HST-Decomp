@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c82c8 end=0x000c85f0 symbol=FUN_000c82c8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: FUN_00058fc0 takes -1 as its second argument (shared with the id store), FUN_0005f110(float, obj), delete[] argument, loop index/pointer in their own block-scope variables, vector clear as shrink(n, Alloc()) via a Vec cast, opt_strength_reduction off; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: FUN_00058fc0 takes -1 as its second argument (shared with the id store), FUN_0005f110(float, obj), delete[] argument, loop index/pointer in their own block-scope variables, vector clear as shrink(n, Alloc()) via a Vec cast, opt_strength_reduction off; readability pass; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #include "hst/effect_scene.h"
 

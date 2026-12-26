@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002111cc end=0x00211270 symbol=FUN_002111cc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: compared the parameter from the variable side and retained the scaled random factor with a compound multiply; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: compared the parameter from the variable side and retained the scaled random factor with a compound multiply; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define RAND_MASK 0xfffff800u   /* low bits of the random word dropped before the int-to-float conversion */

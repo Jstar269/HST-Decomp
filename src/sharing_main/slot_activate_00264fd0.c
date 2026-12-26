@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00264fd0 end=0x00265048 symbol=FUN_00264fd0 lang=c99 */
 /* Clone of src/eboot/slot_activate_00254b58.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: replaced numeric address 0x3eaad8 with &DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: replaced numeric address 0x3eaad8 with &DAT_003eaad8; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

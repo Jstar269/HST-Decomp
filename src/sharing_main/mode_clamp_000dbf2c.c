@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dbf2c end=0x000dbff4 symbol=FUN_000dbf2c lang=c99 */
 /* Clone of src/eboot/mode_clamp_000d8160.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 extern int DAT_003f3aac;
 extern void FUN_000dbba8(void);
 extern int FUN_0025e0c0(int, int, unsigned char);

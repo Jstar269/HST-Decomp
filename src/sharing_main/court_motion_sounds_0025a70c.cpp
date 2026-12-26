@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025a70c end=0x0025acfc symbol=FUN_0025a70c lang=c++ rodata=0x002dab44 */
 /* Clone of src/eboot/court_motion_sounds_0024a504.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/vec.h"
 struct Obj {
     char pad0[0x40];

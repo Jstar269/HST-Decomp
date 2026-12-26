@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002aff90 end=0x002b006c symbol=FUN_002aff90 lang=c++ */
 /* Clone of src/eboot/set_state_actions_002a0b84.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: reconstructed switch statement with empty case 4 and virtual interface calls; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: reconstructed switch statement with empty case 4 and virtual interface calls; exact match verified; names and types await human review. */
 extern "C" void FUN_00108dac();
 extern "C" void FUN_00108f54(void *, int);
 

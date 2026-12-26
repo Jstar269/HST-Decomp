@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00181960 end=0x001819fc symbol=FUN_00181960 lang=c99 */
-/* Hand-written reconstruction from the disassembly (adapted from the exact EBOOT sibling src/eboot/show_banner_0017551c.c, same instruction shape with this module's addresses): FUN_001781f0 returns unsigned char (andi 0xff in the caller), the two calls are `if (c != 0) {call} else if (DAT_003f39a8 == 3) {call}` so the zero case is the out-of-line block, the first argument is float 0.33333334f in $f12; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT sibling src/eboot/show_banner_0017551c.c, same instruction shape with this module's addresses): FUN_001781f0 returns unsigned char (andi 0xff in the caller), the two calls are `if (c != 0) {call} else if (DAT_003f39a8 == 3) {call}` so the zero case is the out-of-line block, the first argument is float 0.33333334f in $f12; exact match verified; names and types await human review. */
 extern int DAT_003f39a8;
 extern char DAT_003eaad8[];
 extern int DAT_003ea8ec;

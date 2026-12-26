@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002101cc end=0x00210740 symbol=FUN_002101cc lang=c++ */
-/* Hand-written reconstruction from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (sibling of player_condition_test_0020f048.cpp); exact match verified; names and types await human review. */
 extern "C" float fabsf(float);
 
 struct Vec4 {

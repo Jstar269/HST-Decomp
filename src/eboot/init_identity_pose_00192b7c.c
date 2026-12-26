@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00192b7c end=0x00192c98 symbol=FUN_00192b7c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: the 16-word copy from DAT_002bc410.. is four Vec4 struct assignments in plain C (batched lwc1 then swc1; in C++ MWCC interleaves or reorders them), the tail words stay integer constants; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: the 16-word copy from DAT_002bc410.. is four Vec4 struct assignments in plain C (batched lwc1 then swc1; in C++ MWCC interleaves or reorders them), the tail words stay integer constants; readability pass; exact match verified; names and types await human review. */
 #include "hst/pose_holder.h"
 
 extern Float4 DAT_002bc410;

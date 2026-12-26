@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002819a8 end=0x00284380 symbol=FUN_002819a8 lang=c++ data=0x003a7060 */
-/* Hand-written reconstruction: port of shop_rackets_update_002708ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of shop_rackets_update_002708ac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the shop's racket page: scrolls the list, moves the cursor, shows the chosen racket with its gauges and
    price, and asks whether it is to be bought. Matching idiom: the row loops read an article through operator[] up to
    its sort and through data after it (one form for both reuses the offset, which retail computes twice). */

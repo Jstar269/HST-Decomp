@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00286bc4 end=0x00286c6c symbol=FUN_00286bc4 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idiom: the null test of the head node is materialised as a flag (`e = (n != 0) ^ 1; if (e == 0) b = (f14 == &n->sub) ^ 1; else b = e ^ 1;`)
    inside the outer `if (n != 0)`; typed Node pointers (not int + 4) give retail's register pair for the address compare. */
 struct Node {

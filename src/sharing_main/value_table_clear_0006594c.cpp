@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006594c end=0x00065ab8 symbol=FUN_0006594c lang=c++ */
 /* Clone of src/eboot/value_table_clear_00064a88.cpp (hstclone.py tag r28b): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane om1); exact match verified; names and types await human review. */
 /* Deletes every value in every row of a text table, empties the row vector and gives its memory back (shrink to
    fit). */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287460 end=0x002874c4 symbol=FUN_00287460 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Caller of FUN_0014cd50 (cursor_value_0014cd50.cpp): the same inline Valid()/Differs() test of the cursor object at +8 (matching idioms as documented there), then the out-of-line Get() call. Names provisional. */
 struct VC {
   virtual void v0();

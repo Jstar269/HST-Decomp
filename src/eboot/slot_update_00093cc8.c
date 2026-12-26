@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00093cc8 end=0x00093da4 symbol=FUN_00093cc8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: local declaration order changed (uVar3, iVar2, piVar1) to fix the saved-register assignment; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: local declaration order changed (uVar3, iVar2, piVar1) to fix the saved-register assignment; readability pass; exact match verified; names and types await human review. */
 #include "hst/model_set.h"
 
 extern int DAT_002beb1c; /* slot indices in update order, MODEL_SLOT_COUNT entries */

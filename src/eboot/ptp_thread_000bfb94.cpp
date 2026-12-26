@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000bfb94 end=0x000c02ac symbol=FUN_000bfb94 lang=c++ data=0x002d55c4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Ad hoc PTP connection thread: listens/accepts (server) or opens/connects (client), then moves data between
    the socket and two ring buffers until the quit flag is set, and finally frees its context. Strings and the
    socket id global are this file's .data block (data=); the Sharing module has the identical function at

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00279314 end=0x00279380 symbol=FUN_00279314 lang=c99 helpers=FUN_0026f7f4@0x0026f7f4-0x0026f820 */
-/* Hand-written reconstruction from the disassembly (lane sw1 near miss wip/mode_setter_f128_00279314.c, completed with its same-file static helper FUN_0026f7f4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane sw1 near miss wip/mode_setter_f128_00279314.c, completed with its same-file static helper FUN_0026f7f4 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 extern char DAT_002fe630[];
 static void FUN_0026f7f4(...)
 {

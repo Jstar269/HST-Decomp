@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287ff0 end=0x00288208 symbol=FUN_00287ff0 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned int uint;
 

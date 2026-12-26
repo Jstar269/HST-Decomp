@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00222e98 end=0x002234e8 symbol=FUN_00222e98 lang=c++ */
-/* Hand-written reconstruction: port of ai_poach_decide_00214044.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of ai_poach_decide_00214044.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 extern "C" float sqrtf(float);
 
 struct Vec4 {

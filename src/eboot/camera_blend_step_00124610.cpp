@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00124610 end=0x00124b98 symbol=FUN_00124610 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the change from one cut camera to the next: before the end of the blend time the view between both cameras
    (after the blend kind of the state row) goes to the game camera, afterwards the new camera itself. */
 #include "hst/actor_state.h"

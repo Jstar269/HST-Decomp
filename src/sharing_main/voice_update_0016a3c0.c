@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016a3c0 end=0x0016a44c symbol=FUN_0016a3c0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by hand: outer OR-condition restructuring; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: outer OR-condition restructuring; exact match verified; names and types await human review. */
 
 struct Obj {
     int m0;

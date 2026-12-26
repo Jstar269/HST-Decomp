@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002baee0 end=0x002bb0b8 symbol=FUN_002baee0 lang=c++ */
 /* Clone of src/eboot/deleting_dtor_002ab724.cpp (hstclone.py tag u5fr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

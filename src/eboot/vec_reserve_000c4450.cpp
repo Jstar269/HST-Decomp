@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c4450 end=0x000c44d4 symbol=FUN_000c4450 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container reserve (length_error variant): length check throws through 0x43b4; allocate n words through
    an allocator temporary (32-byte frame); report allocation failure on newlib stderr and abort.
    Names provisional. */

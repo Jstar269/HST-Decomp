@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0023881c end=0x00238948 symbol=FUN_0023881c lang=c99 */
 /* Clone of src/eboot/tree_load_strings_002292a8.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: reconstructed FUN_00238948(param_1) delay-slot save, Pair local layout at 36(sp), and branch structure; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed FUN_00238948(param_1) delay-slot save, Pair local layout at 36(sp), and branch structure; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

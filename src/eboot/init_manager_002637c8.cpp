@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002637c8 end=0x002638d8 symbol=FUN_002637c8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ virtual call, declaration order for saved registers, field zeroing in call slot; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ virtual call, declaration order for saved registers, field zeroing in call slot; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/screen_manager.h"
 

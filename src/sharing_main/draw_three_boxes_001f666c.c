@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f666c end=0x001f6710 symbol=FUN_001f666c lang=c99 */
 /* Clone of src/eboot/draw_three_boxes_001e8424.c (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern void FUN_0022687c(void *, int, int, int, int, int);
 
 void FUN_001f666c(char *self)

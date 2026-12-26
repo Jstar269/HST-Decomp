@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018629c end=0x00186378 symbol=FUN_0018629c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p1) corrected by hand: readability pass (names, structs, constants), on a variant refined by hstperm.py random mutation (perm-p1/r00/f0343_0018629c_m05.c); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p1) corrected by an AI agent: readability pass (names, structs, constants), on a variant refined by hstperm.py random mutation (perm-p1/r00/f0343_0018629c_m05.c); exact match verified; names and types await human review. */
 #include "hst/slide_screen.h"
 
 extern void FUN_00184afc();

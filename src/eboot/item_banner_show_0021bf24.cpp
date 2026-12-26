@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021bf24 end=0x0021ca18 symbol=FUN_0021bf24 lang=c++ rodata=0x002c99a0 data=0x002f03d0 */
-/* Hand-written reconstruction from the disassembly (setup of the sprite of cell_sprite_update_0021cacc.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (setup of the sprite of cell_sprite_update_0021cacc.cpp); exact match verified; names and types await human review. */
 #include "hst/cell_sprite.h"
 #include "hst/lobby_gauge.h"
 

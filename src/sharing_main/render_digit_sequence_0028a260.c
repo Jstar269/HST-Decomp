@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028a260 end=0x0028a41c symbol=FUN_0028a260 lang=c99 */
-/* Hand-written reconstruction: clone of the source of render_digit_sequence_00278f7c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by hand: used a signed divisor and positive loop bound to reproduce retail digit extraction; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of render_digit_sequence_00278f7c.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode corrected by an AI agent: used a signed divisor and positive loop bound to reproduce retail digit extraction; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/shop_scene.h"
 

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ae96c end=0x001aed64 symbol=FUN_001ae96c lang=c++ data=0x003895bc */
-/* Hand-written reconstruction: port of character_grid_fill_001a13a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of character_grid_fill_001a13a0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Fills the grid of the character choice: the two shown characters in the two versus modes, otherwise every character that
    is unlocked, three to a row; then gives the grid of the menu the same size and copies the numbers. */
 #define IsUnlocked FUN_00066038

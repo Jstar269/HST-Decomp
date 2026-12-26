@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d9148 end=0x000d91b0 symbol=FUN_000d9148 lang=c++ */
-/* Hand-written reconstruction (early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (tool not recorded; early session work from before provenance notes were recorded; it may have started from Ghidra pseudocode); exact match verified; names and types await human review. */
 /* Container reset to capacity n: clear the size (inline shrink with an empty allocator temporary), free
    and forget the old block, then reserve n through an inline wrapper that passes a by-value char flag
    (move v0,zero; andi; seb). The second argument is an unused empty allocator. Names provisional. */

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028cbb0 end=0x0028cd04 symbol=__ct__10PrizeSceneFv lang=c++ */
-/* Hand-written reconstruction: port of prize_scene_ctor_0027b8cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_scene_ctor_0027b8cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/entry_pool.h"
 
 enum { PRIZE_CAMERAS = 3 };

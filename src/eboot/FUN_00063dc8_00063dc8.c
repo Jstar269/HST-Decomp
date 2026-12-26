@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00063dc8 end=0x00063e44 symbol=FUN_00063dc8 lang=c99 */
 /* Clone of src/sharing_main/FUN_00064c8c_00064c8c.c (hstclone.py tag u5cr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef struct State {
   void *handle;

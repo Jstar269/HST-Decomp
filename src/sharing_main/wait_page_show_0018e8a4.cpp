@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018e8a4 end=0x0018eb74 symbol=FUN_0018e8a4 lang=c++ */
-/* Hand-written reconstruction: port of wait_page_show_001821b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the language number is read through an inline that takes a const reference, once into a local and once at the first use; with the plain parameter the saved registers come out in another order. */
+/* Reconstruction by an AI agent: port of wait_page_show_001821b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the language number is read through an inline that takes a const reference, once into a local and once at the first use; with the plain parameter the saved registers come out in another order. */
 /* Switches the lobby scene to its wait page: hides the old widgets, writes the note text and shows the five player marks. */
 enum { MARKS = 5, FIRST_MARK = 53, NO_PLAYER = 0x7fffffff, NOTE_TEXT = 12 };
 

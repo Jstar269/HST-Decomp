@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026db70 end=0x0026dc94 symbol=FUN_0026db70 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Hides the +0x3c4 widget, then for each of the two pairs whose control widget has flag bits 0-1 set moves the paired rect to the stored x and centres it on that x (SetX / MoveX(-Width/2) inline helpers, as in src/sharing_main/recenter_rects_0027c26c.cpp). */
 struct Widget {
   char pad[4];

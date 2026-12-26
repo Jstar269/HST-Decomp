@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f4d44 end=0x001f4df0 symbol=FUN_001f4d44 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_001f4d44.c) corrected by hand: inverted the likely-branch field test and ordered the locals to match the loop counter and cursor registers; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: inverted the likely-branch field test and ordered the locals to match the loop counter and cursor registers; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_group.h"
 

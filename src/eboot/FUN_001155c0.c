@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001155c0 end=0x0011564c symbol=FUN_001155c0 lang=c99 rodata=0x002c11e0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pane_mode.h"
 
 /* Per-mode boolean query; 0 while the flagged count is 1 or 2. */

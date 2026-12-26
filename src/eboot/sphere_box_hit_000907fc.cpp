@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000907fc end=0x00090a60 symbol=FUN_000907fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 /* Sphere-vs-oriented-box test: reject when the point is farther than radius + the object's bounding radius
    from its centre; otherwise bring the point into the object's local space (inverse of the matrix at +0x30,

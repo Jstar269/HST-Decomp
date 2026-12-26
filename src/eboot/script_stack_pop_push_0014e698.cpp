@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e698 end=0x0014e7d0 symbol=FUN_0014e698 lang=c++ helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (near miss wip/script_stack_pop_push_0014e698.cpp, completed with its same-file static helper FUN_0014c610 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (near miss wip/script_stack_pop_push_0014e698.cpp, completed with its same-file static helper FUN_0014c610 defined in front of it and placed at its own retail address by helpers=); exact match verified; names and types await human review. */
 struct Node { Node *prev; Node *next; int value; };
 struct List { int size_; Node *head_; };
 struct ScriptObj { char pad[0x18]; List list; };  /* list of states at 0x18 */

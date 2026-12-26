@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027c774 end=0x0027c8a0 symbol=FUN_0027c774 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Picks a random slot among the table entries whose key equals the key of entry `sel` (each weighted 100), starting from the entry itself. Matching idiom: the result is a separate local `sel` initialised from the parameter (using the parameter itself shifts the entry offset into the callee-saved copy); `total += weights[n]` reads the just-stored weight back. */
 typedef struct Item {
     char pad0[0x30];

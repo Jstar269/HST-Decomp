@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000015ec end=0x000017b0 symbol=FUN_000015ec lang=c++ data=0x002ced10 */
-/* Hand-written reconstruction from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
 /* Exception runtime: a function let an exception out that its specification does not allow. Runs the installed handler;
    what the handler throws goes on when the specification allows it, std::bad_exception goes out in its place when the
    specification allows that one, and else the program ends. */

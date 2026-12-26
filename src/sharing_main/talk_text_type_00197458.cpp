@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00197458 end=0x0019791c symbol=FUN_00197458 lang=c++ */
-/* Hand-written reconstruction: port of talk_text_type_0018ad0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of talk_text_type_0018ad0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Types the text of the talk window: scrolls the window up to the current line, then copies one, or three, more
    characters per frame out of the message. Control characters start and end small text (7, 8, 11), '\n' starts the next
    line and the terminating 0 ends the message. */

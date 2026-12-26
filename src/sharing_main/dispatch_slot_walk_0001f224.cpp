@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001f224 end=0x0001f488 symbol=FUN_0001f224 lang=c++ */
-/* Hand-written reconstruction: port of dispatch_slot_walk_0001f3ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dispatch_slot_walk_0001f3ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/dispatch_slot_walk_0001f3ec.cpp. */
 struct Tag {};
 
 struct Obj;

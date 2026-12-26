@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006bd24 end=0x0006bed4 symbol=FUN_0006bd24 lang=c99 */
-/* Hand-written reconstruction from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
+/* Reconstruction by an AI agent from the disassembly (DeepSeek V4.1 Flash (Freebuff), lane dsn2); names and types
    await human review. Frame 48: ra 28, s5 24, s4 20, s3 16, s2 12, s1 8, s0 4, and an 8-byte local pair at
    sp+40 (self+4) / sp+44 (the new node). a0 = the tree header (count at 0, an embedded sentinel node at +4),
    a1 = parent node, a2 = source node, a3 = side (0 = left, 1 = right). Node = left, right, parent|colour bit,

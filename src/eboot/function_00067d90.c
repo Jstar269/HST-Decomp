@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00067d90 end=0x00067e54 symbol=FUN_00067d90 lang=c99 */
 /* Clone of src/sharing_main/function_000691e4.c (hstclone.py tag u6cr5e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: declared a three-float callback and float output fields to preserve the EABI FPR arguments and callback results; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: declared a three-float callback and float output fields to preserve the EABI FPR arguments and callback results; exact match verified; names and types await human review. */
 
 typedef float (*callback_t)(float,float,float);
 

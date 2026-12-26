@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fc3dc end=0x001fc4e8 symbol=FUN_001fc3dc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: typed members and ctor results, `p = operator new(n); if (p) p = ctor(p);` allocation pattern, lui/addiu module addresses passed as symbol addresses; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: typed members and ctor results, `p = operator new(n); if (p) p = ctor(p);` allocation pattern, lui/addiu module addresses passed as symbol addresses; readability pass; exact match verified; names and types await human review. */
 #include "hst/part_holder.h"
 
 extern char DAT_002ef01c[];

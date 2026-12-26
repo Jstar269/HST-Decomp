@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00232cc4 end=0x00232e2c symbol=FUN_00232cc4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: structured lobby and menu types, unified alloc/ctor idiom, loop typing; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured lobby and menu types, unified alloc/ctor idiom, loop typing; readability pass; exact match verified; names and types await human review. */
 #include "hst/challenge_menu.h"
 #include "hst/challenge_lobby.h"
 

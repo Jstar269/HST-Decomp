@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002363fc end=0x002364cc symbol=FUN_002363fc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Byte3 {
     unsigned char a, b, c;
 };

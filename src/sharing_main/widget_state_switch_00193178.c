@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00193178 end=0x001934b0 symbol=FUN_00193178 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: else-if ladder rewritten as a switch (cases written 0..4), typed Obj/RecSet/Rec/Sprite views, case 1's dropped second argument restored (1) and the state passed on to FUN_00191efc, flag bytes unsigned char with the nonzero arm first, per-loop counters declared in the for statements; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: else-if ladder rewritten as a switch (cases written 0..4), typed Obj/RecSet/Rec/Sprite views, case 1's dropped second argument restored (1) and the state passed on to FUN_00191efc, flag bytes unsigned char with the nonzero arm first, per-loop counters declared in the for statements; exact match verified; names and types await human review. */
 extern void FUN_00105470(void *w, int on);
 extern void *FUN_00177e98(void);
 extern void FUN_001916f8(void *self, int state, int arg);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001644bc end=0x0016461c symbol=FUN_001644bc lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified (88/88 words).
+/* Reconstruction by an AI agent from the disassembly; exact match verified (88/88 words).
    Sixth member of the 0x163xxx/0x164xxx clamp family, same record lookup (DAT_0034150c,
    0x22c stride) with the base at +0x50, FUN_000d8334's second argument 2 and the per-entry
    term at +0xf8, clamping against the +8 fields. New part: the clamp goes through an inline

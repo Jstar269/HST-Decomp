@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001cb60 end=0x0001cbf0 symbol=FUN_0001cb60 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: reversed the direct and indirect callback arms to match the retail branch path; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: reversed the direct and indirect callback arms to match the retail branch path; exact match verified; names and types await human review. */
 #include "hst/types.h"
 typedef int code();
 

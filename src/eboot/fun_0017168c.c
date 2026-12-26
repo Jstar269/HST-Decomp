@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017168c end=0x00171714 symbol=FUN_0017168c lang=c99 */
-/* Hand-written reconstruction from the disassembly (started from hstgen.py tag a1/v0); matching idiom: reuse total for total < 5 so MWCC branches on the comparison result register; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from hstgen.py tag a1/v0); matching idiom: reuse total for total < 5 so MWCC branches on the comparison result register; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_001b1f84(void *, int *);

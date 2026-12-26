@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001db6a8 end=0x001db7c8 symbol=FUN_001db6a8 lang=c99 */
 /* Clone of src/eboot/menu_select_001ccf40.c (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (wip near miss near_miss_001db6a8, lane u6fr1-0) corrected by hand: `sub` declared first and assigned late, `iVar2 = -1` declared after the first calls, case 8 stores iVar2 before c4/c8, `iVar2 >= 0`; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (wip near miss near_miss_001db6a8, lane u6fr1-0) corrected by an AI agent: `sub` declared first and assigned late, `iVar2 = -1` declared after the first calls, case 8 stores iVar2 before c4/c8, `iVar2 >= 0`; exact match verified; names and types await human review. */
 
 extern int DAT_00391f44;
 extern char DAT_003f3438;

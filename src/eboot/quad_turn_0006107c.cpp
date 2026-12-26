@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006107c end=0x000611d0 symbol=FUN_0006107c lang=c++ */
-/* Hand-written reconstruction from the disassembly, object layout from quad_chain_copy_000611d0.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, object layout from quad_chain_copy_000611d0.cpp; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #include "hst/vec4_math.h"
 

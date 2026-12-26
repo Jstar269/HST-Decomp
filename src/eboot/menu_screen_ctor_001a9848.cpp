@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a9848 end=0x001a9e34 symbol=__ct__10MenuScreenFv lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of a menu screen: every item slot of the four member arrays starts out empty, then the 84-byte
    helper object is created. */
 struct Handle {

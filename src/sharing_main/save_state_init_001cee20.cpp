@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cee20 end=0x001cf558 symbol=FUN_001cee20 lang=c++ */
-/* Hand-written reconstruction: port of save_state_init_001c0c0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of save_state_init_001c0c0c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* First use of the save state (the object of record_table.h): points its parts into the save, checks that every item
    table of the game fits in the save, counts the items that exist in each table and prints the counts and sizes. */
 #include "hst/shop_items.h"

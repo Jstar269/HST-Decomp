@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ae634 end=0x001ae96c symbol=FUN_001ae634 lang=c++ */
-/* Hand-written reconstruction from the disassembly (structure taken from the sibling build_sorted_entries_0025fa78.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from the sibling build_sorted_entries_0025fa78.cpp); exact match verified; names and types await human review. */
 /* Collects a sentinel item (id -1, score -1) plus one 12-byte item per qualifying slot (all of them when `flag` is set, otherwise the selected index and the slots whose state byte is 4 or 5) into the pointer vector at +900, then rebuilds that vector in order of (score, index) pairs sorted by FUN_0001cbf0 and swaps it in. Matching idioms (as in the sibling): `#pragma opt_strength_reduction off`; the item copied into a second pointer (`Entry *m = new Entry; e = m;`); first push_back through back() = at(size - 1), the later ones through data[size - 1]; an unused empty Tag on the inline push_back; loop bound through a const getter; `bool ok = false` declared BEFORE the lookup call (it lands in the call's delay slot); the `flag != 0` arm written first. */
 #pragma opt_strength_reduction off
 struct Tag {};

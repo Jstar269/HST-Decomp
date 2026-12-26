@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028f558 end=0x0028f84c symbol=FUN_0028f558 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6; split-buffer append recipe of src/eboot/vec_append_n_0006d2b0.cpp; 104-byte element: a text of 100 characters and its colour); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6; split-buffer append recipe of src/eboot/vec_append_n_0006d2b0.cpp; 104-byte element: a text of 100 characters and its colour); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
 struct Flag { char v; Flag(char x) : v(x) {} };

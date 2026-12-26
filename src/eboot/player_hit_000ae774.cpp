@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ae774 end=0x000b0d40 symbol=FUN_000ae774 lang=c++ rodata=0x002bff6c data=0x002d4764 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Hits the ball: works out speed, lift and curve of a shot from the stats of the player, the button, the timing, the height
    and the way the ball came, starts the ball with them and sends the shot to the other consoles. */
 #pragma inline_depth(8)

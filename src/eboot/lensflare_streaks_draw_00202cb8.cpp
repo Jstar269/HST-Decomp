@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00202cb8 end=0x002033a8 symbol=FUN_00202cb8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lanes big and lib, Claude Opus 5.6; types from lensflare_init_002021d4.cpp, angle_table_fill_00202aec.c and map_shape_draw_002033a8.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lanes big and lib, Claude Opus 5.6; types from lensflare_init_002021d4.cpp, angle_table_fill_00202aec.c and map_shape_draw_002033a8.cpp); exact match verified; names and types await human review. */
 enum { FLARE_MAX = 12, STREAK_MAX = 20 };
 
 union Color {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00125750 end=0x001259ac symbol=FUN_00125750 lang=c++ */
 /* Clone of src/eboot/state_transition_0011a57c.cpp (hstclone.py tag c162207): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; earlier declaration order int s1, s0 assigns s1=$17 and s0=$16; int off=f50*4, base=(int)DAT_003e19f0 gives addu v1, a0, v1; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; earlier declaration order int s1, s0 assigns s1=$17 and s0=$16; int off=f50*4, base=(int)DAT_003e19f0 gives addu v1, a0, v1; names and types await human review. */
 
 struct Player {
     char pad[0x144];

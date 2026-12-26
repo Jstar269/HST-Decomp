@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b247c end=0x001b25bc symbol=FUN_001b247c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: the default position is chosen with a ternary, the sqrt term is computed before the range subtraction, and the signature lists the pointers before the floats); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the default position is chosen with a ternary, the sqrt term is computed before the range subtraction, and the signature lists the pointers before the floats); names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}

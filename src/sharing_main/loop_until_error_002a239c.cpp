@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a239c end=0x002a24ac symbol=FUN_002a239c lang=c++ data=0x003a86b4 */
 /* Clone of src/eboot/loop_until_error_00290c94.cpp (hstclone.py tag c034907): addresses substituted; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x003a86b4-0x003a873c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern bool DAT_003f3b3c;
 extern char DAT_003a873c[];
 extern "C" void FUN_002a130c(const char *, int);

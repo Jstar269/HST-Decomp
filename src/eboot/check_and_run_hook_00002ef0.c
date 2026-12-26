@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00002ef0 end=0x00002f30 symbol=FUN_00002ef0 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Asks the global at +0x2b925c whether the argument is acceptable and, if so, runs the hook at +0xc of
    the object; the result of that hook is the return value, otherwise 0.
    Matching idioms: the "return 0" of the other arm is copied into the branch-likely delay slot, so the

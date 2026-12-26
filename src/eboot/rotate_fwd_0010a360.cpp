@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a360 end=0x0010a3ac symbol=FUN_0010a360 lang=c++ */
-/* Hand-written reconstruction from the disassembly; matching idiom: one-pointer Cursor wrapper for the middle iterator; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; matching idiom: one-pointer Cursor wrapper for the middle iterator; exact match verified; names and types await human review. */
 struct Cursor {
   int *p;
   Cursor(int *value) : p(value) {}

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00219a50 end=0x00219fa0 symbol=FUN_00219a50 lang=c++ */
-/* Hand-written reconstruction from the disassembly (EBOOT twin of src/sharing_main/particle_set_mode_00228f68.cpp); Init/Step are static inline helpers expanded in place (Step's respawn calls the out-of-line copy of Init, FUN_002198b4, directly: MWCC does not inline a call made from an inlined body); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/particle_set_mode_00228f68.cpp); Init/Step are static inline helpers expanded in place (Step's respawn calls the out-of-line copy of Init, FUN_002198b4, directly: MWCC does not inline a call made from an inlined body); exact match verified; names and types await human review. */
 #include "hst/particle_sys.h"
 
 struct Vec4 {

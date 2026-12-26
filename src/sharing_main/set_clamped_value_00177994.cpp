@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00177994 end=0x00177a20 symbol=FUN_00177994 lang=c++ */
 /* Clone of src/eboot/set_clamped_value_0016b7d0.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: Clamp(const int&,..) returning by value (doubled limit loads) and the table pointer taken into a local before the clamp (hoists its lui/addiu); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Clamp(const int&,..) returning by value (doubled limit loads) and the table pointer taken into a local before the clamp (hoists its lui/addiu); names and types await human review. */
 struct Item {
   unsigned short a;
   unsigned short v;

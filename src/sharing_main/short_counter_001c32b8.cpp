@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c32b8 end=0x001c33f4 symbol=FUN_001c32b8 lang=c++ */
-/* Hand-written reconstruction: port of short_counter_001b5640.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of short_counter_001b5640.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_00391484[];
 extern const char DAT_003914ec[];
 extern const char DAT_003914d4[];

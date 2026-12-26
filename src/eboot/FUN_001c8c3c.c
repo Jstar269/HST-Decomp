@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c8c3c end=0x001c8ccc symbol=FUN_001c8c3c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 /* Copies a record of 17 floats word by word and returns dst. */
 float * FUN_001c8c3c(float *dst,float *src)

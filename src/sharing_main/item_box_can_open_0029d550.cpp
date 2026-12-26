@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029d550 end=0x0029d66c symbol=FUN_0029d550 lang=c++ */
-/* Hand-written reconstruction: port of item_box_can_open_0028bd5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of item_box_can_open_0028bd5c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/model_holder.h"
 #include "hst/item_box.h"
 

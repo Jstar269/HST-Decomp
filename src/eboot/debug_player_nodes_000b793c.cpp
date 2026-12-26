@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b793c end=0x000b7d6c symbol=FUN_000b793c lang=c++ data=0x002d47d4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Builds the "Player" branch of the debug tree: one group per player with its model parts below it. */
 struct A_003073ac {
     virtual void key_003073ac();

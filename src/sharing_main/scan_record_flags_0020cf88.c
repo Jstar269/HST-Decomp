@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020cf88 end=0x0020d018 symbol=FUN_0020cf88 lang=c99 */
 /* Clone of src/eboot/scan_record_flags_001fe7b8.c (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 void FUN_0020cf88(int *param_1)
 {

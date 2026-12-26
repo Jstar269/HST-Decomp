@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f4c04 end=0x001f4c54 symbol=FUN_001f4c04 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: split the byte guard so the dependent object load fills its delay slot before the global-pointer check; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: split the byte guard so the dependent object load fills its delay slot before the global-pointer check; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_group.h"
 

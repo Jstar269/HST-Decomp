@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b3c68 end=0x000b3ca0 symbol=FUN_000b3c68 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag probe2) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag probe2) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/chara_player.h"
 
 /* One of the character containers (stride 0x18); the first word points at its rows. */

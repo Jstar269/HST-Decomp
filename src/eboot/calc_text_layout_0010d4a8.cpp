@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010d4a8 end=0x0010d698 symbol=FUN_0010d4a8 lang=c++ */
 /* Clone of src/sharing_main/calc_text_layout_00113a50.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ struct layout, const-ref Clamp helper, and switch statement for alignment mode; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ struct layout, const-ref Clamp helper, and switch statement for alignment mode; exact match verified; names and types await human review. */
 struct Self_0010d4a8 {
     char pad00[0xf8];
     int f0f8;

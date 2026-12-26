@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b25c end=0x0026b2f0 symbol=FUN_0026b25c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: used fabsf and matched the float branch and mode arguments; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: used fabsf and matched the float branch and mode arguments; readability pass; exact match verified; names and types await human review. */
 
 /* Object whose offset value is eased. */
 typedef struct EaseTarget {

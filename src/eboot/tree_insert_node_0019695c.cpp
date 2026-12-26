@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019695c end=0x00196aac symbol=FUN_0019695c lang=c++ data=0x002e15e4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e15e4-0x002e15fe) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002e15e4-0x002e15fe) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* MSL-style tree insert-at: length check ("tree::insert length_error"), allocate a 20-byte node into a
    holder that references the allocator (an empty member at tree+4), copy-construct the 8-byte value,
    release, link under the parent, ++size, rebalance (0x6445c), update leftmost. Names provisional. */

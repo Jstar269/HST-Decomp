@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dac44 end=0x001dae00 symbol=FUN_001dac44 lang=c++ */
 /* Clone of src/eboot/setup_sub_001cc510.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (wip from lane ag4 restructured: iterator class with !(==) and const begin()/end(), Matrix44 rows, unsigned loop counter); exact match verified; names and types await human review. Matching idioms: `void *local_sub[2]` (only [0] used) reproduces retail's 4-byte frame hole above the out-parameter slot; the second loop initialises all its cursors in the for-init. */
+/* Reconstruction by an AI agent from the disassembly (wip from lane ag4 restructured: iterator class with !(==) and const begin()/end(), Matrix44 rows, unsigned loop counter); exact match verified; names and types await human review. Matching idioms: `void *local_sub[2]` (only [0] used) reproduces retail's 4-byte frame hole above the out-parameter slot; the second loop initialises all its cursors in the for-init. */
 
 extern "C" {
 extern void *DAT_003f3610;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010cf4c end=0x0010d340 symbol=FUN_0010cf4c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Fill a row with count copies of a picture part: the pictures are spread evenly, overlapping when the row is too
    narrow for them. */
 struct DrawEntry {            /* 20 bytes, see FUN_00101590.c */

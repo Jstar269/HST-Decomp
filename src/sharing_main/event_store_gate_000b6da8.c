@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b6da8 end=0x000b6e80 symbol=FUN_000b6da8 lang=c99 */
 /* Clone of src/eboot/event_store_gate_000b3b90.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: DAT_003e19f8 and the flag at +0x1b4 typed as bytes, the gate split into bVar1 = DAT != 0 then bVar1 = (flag != 0) ^ 1 with an int flag; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: DAT_003e19f8 and the flag at +0x1b4 typed as bytes, the gate split into bVar1 = DAT != 0 then bVar1 = (flag != 0) ^ 1 with an int flag; exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern u8 *DAT_003e19f0;
 extern u8 DAT_003e19f8;

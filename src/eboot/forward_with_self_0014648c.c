@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014648c end=0x001464ac symbol=FUN_0014648c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* A `char *` local for self is what makes mwcc copy `move v0,a0` BEFORE it overwrites a0 with the first
    call argument; using `self` directly computes the three addresses from a0 and costs the copy (7 words). */
 extern char DAT_002dbb3c;

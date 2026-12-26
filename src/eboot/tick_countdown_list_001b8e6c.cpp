@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b8e6c end=0x001b8f40 symbol=FUN_001b8e6c lang=c++ */
 /* Clone of src/sharing_main/tick_countdown_list_001c6b58.cpp (hstclone.py tag ag56e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Entry { int key; int count; int *out; int *dep; };
 struct Node { Node *prev; Node *next; Entry value; };

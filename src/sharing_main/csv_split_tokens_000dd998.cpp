@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000dd998 end=0x000dda88 symbol=FUN_000dd998 lang=c++ */
 /* Clone of src/eboot/csv_split_tokens_000d9a2c.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 struct Tag {};
 struct Vec {

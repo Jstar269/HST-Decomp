@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170b30 end=0x00170c24 symbol=FUN_00170b30 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a6, variant v17) corrected by hand: flag byte typed unsigned char (lbu) and the new-then-construct store shared (p = alloc; if (p) p = ctor(p); *slot = p); readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6, variant v17) corrected by an AI agent: flag byte typed unsigned char (lbu) and the new-then-construct store shared (p = alloc; if (p) p = ctor(p); *slot = p); readability pass (names, structs, constants); exact match verified; names and types await human review. */
 
 struct SlotObj { virtual ~SlotObj(); };  /* object kept per slot in DAT_0034b340 */
 

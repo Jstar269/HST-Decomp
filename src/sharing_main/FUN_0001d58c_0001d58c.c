@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001d58c end=0x0001d5e4 symbol=FUN_0001d58c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 
 extern void FUN_00022520(Vec4 *out, int a, int b);

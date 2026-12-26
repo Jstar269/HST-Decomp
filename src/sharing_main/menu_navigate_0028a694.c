@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028a694 end=0x0028a85c symbol=FUN_0028a694 lang=c99 helpers=FUN_00280834@0x00280834-0x00280860 */
 /* Clone of src/eboot/menu_navigate_002793b0.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane ag4 near miss wip/menu_navigate_0028a694.cpp rewritten in C with the same-file static log stub FUN_00280834 defined in front of it and placed at its own retail address by helpers=; the retail out-of-line siblings 0x00279380, 0x00279138 and 0x0027920c are inlined); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane ag4 near miss rewritten in C with the same-file static log stub FUN_00280834 defined in front of it and placed at its own retail address by helpers=; the retail out-of-line siblings 0x00279380, 0x00279138 and 0x0027920c are inlined); exact match verified; names and types await human review. */
 extern char DAT_003a7310[]; /* "Error, GetCursor(%d)\n" */
 extern char DAT_003a7328[]; /* "SetCursor(%d)=%d\n" */
 extern char DAT_003eaad8[];

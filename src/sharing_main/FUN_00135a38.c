@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00135a38 end=0x00135b04 symbol=FUN_00135a38 lang=c99 rodata=0x002d18bc */
 /* Clone of src/eboot/FUN_0012a5cc.c (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct {
   char pad[0x190];
   int state;

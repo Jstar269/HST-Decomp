@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a504 end=0x0011a57c symbol=FUN_0011a504 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by hand: fixed EABI signature with float 4th param and reconstructed switch(mode); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: fixed EABI signature with float 4th param and reconstructed switch(mode); exact match verified; names and types await human review. */
 
 extern void FUN_0011ce50(void *, void *);
 extern void FUN_0011bb50(void *);

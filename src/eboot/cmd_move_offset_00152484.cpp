@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00152484 end=0x001526e4 symbol=FUN_00152484 lang=c++ */
-/* Hand-written reconstruction: port of cmd_move_offset_0015e5d4.cpp from the other module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cmd_move_offset_0015e5d4.cpp from the other module, addresses taken from the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; names and types await human review. */
 #include "hst/lobby_find.h"
 
 struct Vec4 {

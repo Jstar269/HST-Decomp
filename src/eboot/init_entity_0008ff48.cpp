@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ff48 end=0x00090144 symbol=FUN_0008ff48 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idioms: two by-value Vec4 parameters copied by the callee, the 4-float copies written member by member, the empty tag False passed by value to FUN_00091080, the float parameters f12-f14 and a trailing 0.0f forwarded to FUN_000c24f0); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: two by-value Vec4 parameters copied by the callee, the 4-float copies written member by member, the empty tag False passed by value to FUN_00091080, the float parameters f12-f14 and a trailing 0.0f forwarded to FUN_000c24f0); names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
 } __attribute__((aligned(16)));

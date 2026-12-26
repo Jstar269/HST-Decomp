@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014d1cc end=0x0014d25c symbol=FUN_0014d1cc lang=c99 helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (wip near miss FUN_0014d1cc_near as hint); exact match verified; the empty variadic log stub FUN_0014c610 is a same-file static placed by helpers=; matching idiom: the debug flag is tested twice (nested), as retail's two beqz do; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip near miss FUN_0014d1cc_near as hint); exact match verified; the empty variadic log stub FUN_0014c610 is a same-file static placed by helpers=; matching idiom: the debug flag is tested twice (nested), as retail's two beqz do; names and types await human review. */
 extern unsigned char DAT_003402f0;
 extern char DAT_002dc240[];
 extern char DAT_002dc24c[];

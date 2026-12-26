@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018c660 end=0x0018c704 symbol=FUN_0018c660 lang=c++ */
 /* Clone of src/sharing_main/cleanup_globals_00198e40.cpp (hstclone.py tag s10170158a1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by hand: C++ virtual delete and pointer walk over global arrays (matching idiom: nested non-null guard); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-sh2/v0) corrected by an AI agent: C++ virtual delete and pointer walk over global arrays (matching idiom: nested non-null guard); exact match verified; names and types await human review. */
 struct VC {
     virtual ~VC();
 };

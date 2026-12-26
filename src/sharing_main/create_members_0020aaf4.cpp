@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020aaf4 end=0x0020ac00 symbol=FUN_0020aaf4 lang=c++ */
 /* Clone of src/eboot/create_members_001fc3dc.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by hand: typed members and ctor results, `p = operator new(n); if (p) p = ctor(p);` allocation pattern, lui/addiu module addresses passed as symbol addresses; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: typed members and ctor results, `p = operator new(n); if (p) p = ctor(p);` allocation pattern, lui/addiu module addresses passed as symbol addresses; exact match verified; names and types await human review. */
 struct A { char pad[0x60]; };
 struct B { char pad[0x94]; };
 struct C { char pad[0x80]; };

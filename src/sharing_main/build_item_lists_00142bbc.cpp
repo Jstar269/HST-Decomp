@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00142bbc end=0x00142e8c symbol=FUN_00142bbc lang=c++ */
 /* Clone of src/eboot/build_item_lists_00137570.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode from wip/FUN_00142bbc_00142bbc.c was only the starting point); exact match verified; matching idioms: index loop with opt_strength_reduction off, Item330::Mark() so the three flag stores share one reload, Vec4 aligned(16) locals, push_back with an empty Tag, by-value Vec2 setter (loads both floats first); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode from an earlier draft was only the starting point); exact match verified; matching idioms: index loop with opt_strength_reduction off, Item330::Mark() so the three flag stores share one reload, Vec4 aligned(16) locals, push_back with an empty Tag, by-value Vec2 setter (loads both floats first); names and types await human review. */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Vec4 {

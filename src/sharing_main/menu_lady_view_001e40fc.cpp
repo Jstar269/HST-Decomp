@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e40fc end=0x001e467c symbol=FUN_001e40fc lang=c++ */
-/* Hand-written reconstruction: port of menu_lady_view_001d630c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of menu_lady_view_001d630c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/view_setup.h"
 
 struct MenuLady {

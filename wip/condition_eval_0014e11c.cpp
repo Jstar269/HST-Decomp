@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e11c end=0x0014e49c symbol=FUN_0014e11c lang=c++ helpers=FUN_0014c610@0x0014c610-0x0014c63c */
-/* Hand-written reconstruction from the disassembly (lane agy1224s14, Claude Opus 5.6); near miss, see the end; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); near miss, see the end; names and types await human review. */
 /* Evaluate the condition of an if of the script: the operators of the expression are worked off by priority, and the
    result goes on the stack of states (0 = run the block, 1 = skip it, 2 = inside a skipped block). */
 #pragma exceptions off

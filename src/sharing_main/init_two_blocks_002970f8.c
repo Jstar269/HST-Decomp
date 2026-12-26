@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002970f8 end=0x00297224 symbol=FUN_002970f8 lang=c99 */
-/* Hand-written reconstruction: port of init_two_blocks_00285af0.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of init_two_blocks_00285af0.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

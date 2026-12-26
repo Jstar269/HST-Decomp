@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c6e8 end=0x0017c7f8 symbol=FUN_0017c6e8 lang=c99 */
-/* Near miss (7 words): Ghidra pseudocode (hstgen.py tag v0) corrected by hand; names and types await human review. */
+/* Near miss (7 words): Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent; names and types await human review. */
 extern int DAT_003e1a08;
 extern int DAT_003e1e04;
 extern void FUN_0017bbbc();

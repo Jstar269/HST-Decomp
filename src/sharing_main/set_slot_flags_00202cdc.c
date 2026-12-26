@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00202cdc end=0x00202d34 symbol=FUN_00202cdc lang=c99 */
 /* Clone of src/eboot/set_slot_flags_001f474c.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 typedef struct Sub { char pad0[0x58]; void *f58; } Sub;
 
 typedef struct {

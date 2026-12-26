@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000e189c end=0x000e193c symbol=FUN_000e189c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: Vec4 local temporaries and field-wise destination copy; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: Vec4 local temporaries and field-wise destination copy; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 typedef struct Vec4 {

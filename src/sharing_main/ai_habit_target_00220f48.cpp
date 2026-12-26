@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00220f48 end=0x00222620 symbol=FUN_00220f48 lang=c++ rodata=0x002d9c9c */
-/* Hand-written reconstruction: port of ai_habit_target_00212198.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared exit `done`. */
+/* Reconstruction by an AI agent: port of ai_habit_target_00212198.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared exit `done`. */
 /* PlayerAI: where a computer player in doubles aims or stands. A habit is drawn from the fifteen odds of the AI
    parameters (habits 7 and up do nothing yet); each habit then picks its place from the ball, the opponent in front and
    the chance rolls of FUN_00210f9c. */

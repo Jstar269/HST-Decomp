@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023e5c0 end=0x0023e680 symbol=FUN_0023e5c0 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: vector cut with Alloc tag temporary and element cleanup loop; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: vector cut with Alloc tag temporary and element cleanup loop; exact match verified; names and types await human review. */
 extern "C" void FUN_00000a00(void *);
 
 struct Alloc {};

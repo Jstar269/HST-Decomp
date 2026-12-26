@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ea930 end=0x001eaa00 symbol=FUN_001ea930 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by hand: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
 #include "hst/overlay_parts.h"
 
 extern MatchRules *DAT_00338b44;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015688c end=0x00156910 symbol=FUN_0015688c lang=c++ */
 /* Clone of src/eboot/vec_shrink_destroy_00146ee0.cpp (hstclone.py tag c47): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Vector-like container shrink: size -= n through an inline member taking an empty allocator by value (the temporary reserves the extra 16 frame bytes), then the destroy walk over the removed 40-byte elements (inline dtor frees ptr when flags & 1). */
 extern "C" void FUN_00000a00(void *);
 struct Alloc {};

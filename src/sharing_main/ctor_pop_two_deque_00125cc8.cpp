@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00125cc8 end=0x00125ed0 symbol=FUN_00125cc8 lang=c++ */
 /* Clone of src/eboot/ctor_pop_two_deque_0011aaf4.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7/v21c) corrected by hand: typed owner/deque/element structs (cdeque of 12-byte {int,int,float} with memberwise copy ctor, front() = buf_[start/42][start%42]), the `==10||==9||==8` chain is a `switch (k) { case 8: case 9: case 10: ... default: }`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7/v21c) corrected by an AI agent: typed owner/deque/element structs (cdeque of 12-byte {int,int,float} with memberwise copy ctor, front() = buf_[start/42][start%42]), the `==10||==9||==8` chain is a `switch (k) { case 8: case 9: case 10: ... default: }`; exact match verified; names and types await human review. */
 struct Elem {
     int a, b;
     float c;

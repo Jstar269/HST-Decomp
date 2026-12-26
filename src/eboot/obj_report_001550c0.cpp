@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001550c0 end=0x00155144 symbol=FUN_001550c0 lang=c++ data=0x002dca58 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dca58-0x002dca6f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002dca58-0x002dca6f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* The first callee is declared (void *, int, float, int): that parameter order schedules the argument loads like retail (float load first, lw a1 in the jal delay slot); the print stub is variadic and the float is widened with (double) (__extendsfdf2). */
 #include "hst/script_cmd.h"
 

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00101620 end=0x001016c0 symbol=FUN_00101620 lang=c++ */
 /* Clone of src/eboot/allocate_initialize_000fbee4.cpp (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; matching idiom: an inline constructor in the new-expression keeps allocation failure on the early exit path; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); matching idiom: an inline constructor in the new-expression keeps allocation failure on the early exit path; exact match verified; names and types await human review. */
 extern "C" void FUN_001017dc(void *);
 extern "C" void FUN_00056cac(void *);
 extern "C" void FUN_00101748(void *,void *);

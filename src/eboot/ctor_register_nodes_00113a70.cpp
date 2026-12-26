@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00113a70 end=0x00114024 symbol=FUN_00113a70 lang=c++ */
 /* Clone of src/sharing_main/ctor_register_nodes_0011e248.cpp (hstclone.py tag s10170158a1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (started from hstgen.py tag v0c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from hstgen.py tag v0c); exact match verified; names and types await human review. */
 /* Idioms: Wrap1/Wrap2 use real virtual inheritance (derived-to-base `Node *n = self->f58;` is the null-checked load of the virtual-base pointer at +0, two hops for Wrap2); Node1/Node4 are `new T` with an INLINE ctor (beqz v0; move s1,v0); PushBack(vec, ptr, Tag) has an unused by-value Tag parameter plus Tag() for the out-of-line grow, which gives retail's 128-byte frame (two hidden slots per inlined call); the matrix constant is copied as a whole Mat4 into the first node. */
 struct Tag {};
 struct Vec4 {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002092cc end=0x00209384 symbol=FUN_002092cc lang=c99 */
 /* Clone of src/eboot/find_or_add_entry_001fabb4.c (hstclone.py tag km2): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Looks for an entry of the table at +0x12e0 (ten 12-byte records of two ints and one byte) whose first
    two fields equal the second and the third parameter; when no record matches, the record at index
    self->count is filled with the parameters and self->count is incremented. The table is left alone

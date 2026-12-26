@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000622d4 end=0x000623e8 symbol=FUN_000622d4 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag g2) corrected by hand: fade-panel init/retarget, sibling of 0x00062150. */
+/* Ghidra pseudocode (hstgen.py tag g2) corrected by an AI agent: fade-panel init/retarget, sibling of 0x00062150. */
 extern "C" int DAT_00331880[];
 extern "C" void FUN_000790d0(int id, int x, int y);
 

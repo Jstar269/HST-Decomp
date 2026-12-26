@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00209f3c end=0x00209fb8 symbol=FUN_00209f3c lang=c99 */
 /* Clone of src/eboot/append_unique_entry_001fb824.c (hstclone.py tag u6cr4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: recovered the 20-entry key/value/count record layout and index-first table access; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: recovered the 20-entry key/value/count record layout and index-first table access; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct QueueView {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026694c end=0x00266a24 symbol=FUN_0026694c lang=c++ */
-/* Hand-written reconstruction from the disassembly (Vec4/MakeVec4 recipe of src/eboot/FUN_0026665c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (Vec4/MakeVec4 recipe of src/eboot/FUN_0026665c.cpp); exact match verified; names and types await human review. */
 /* Copies the 4-float vector at +0x130 to +0x140, then for state (+0x1f0) == 1 runs 0x12c530 on the sub-object at +0x80, passes (+0x130 - +0x140)
    by value to 0x266a24, stores the byte result of 0x12c5ac at +0x120 and, when it is set, moves the state to +0x1f4 and clears it; otherwise 0x266a9c.
    Matching idiom: `switch (state) { case 1: ...; default: ... }` (the if/else form lays out a bne). Names provisional. */

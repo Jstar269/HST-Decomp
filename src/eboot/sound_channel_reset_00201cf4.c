@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201cf4 end=0x00201dc8 symbol=FUN_00201cf4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: corrected parameter types and orders for FUN_00093484 and FUN_000937f0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: corrected parameter types and orders for FUN_00093484 and FUN_000937f0; readability pass; exact match verified; names and types await human review. */
 
 #include "hst/match_players.h"
 

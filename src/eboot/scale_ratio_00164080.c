@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164080 end=0x001640d0 symbol=FUN_00164080 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by hand: object typed as a struct with two floats, and the doubled difference kept in a local before the add (matching idiom: the named local fixes the add.s operand order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0) corrected by an AI agent: object typed as a struct with two floats, and the doubled difference kept in a local before the add (matching idiom: the named local fixes the add.s operand order); exact match verified; names and types await human review. */
 extern float FUN_00163aac();
 
 typedef struct Obj_00164080 {

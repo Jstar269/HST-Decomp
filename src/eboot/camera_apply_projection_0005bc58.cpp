@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005bc58 end=0x0005c318 symbol=FUN_0005bc58 rodata=0x002bc530 bss=0x003313c8 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
 /* Camera apply: saves last frame's matrices, builds the GE viewport and scissor (clamped to the 480x272 screen limits
    at 0x2d0f78), the off-centre frustum (horizontal extent near * tan(fov/2), vertical extent scaled by height/width),
    the camera matrix (0x4d374) and the view basis, applies an optional mirror (a local static: the identity matrix

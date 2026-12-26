@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00280188 end=0x002803d8 symbol=FUN_00280188 lang=c++ data=0x002fe8cc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fe8cc-0x002fe8d3) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fe8cc-0x002fe8d3) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 // matching idioms: empty `Tag` by-value third argument of FUN_000545bc (retail `move v0,zero; seb a2,v0`); `i++` placed before the re-read of the element count (while loop) so it lands in the jal delay slot; trailing unused empty `False` parameter for the 80-byte frame.
 
 struct False_280188 {};

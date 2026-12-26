@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b7e50 end=0x002b85a0 symbol=__ct__11HistoryPageFv lang=c++ */
-/* Hand-written reconstruction: port of history_page_ctor_002a8694.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_page_ctor_002a8694.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 
 enum {

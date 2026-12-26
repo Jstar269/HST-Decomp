@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015cce8 end=0x0015ced4 symbol=FUN_0015cce8 lang=c99 rodata=0x002c1d28 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 #include "hst/entry_kind.h"
 
 /* One table entry (0x28 bytes). */

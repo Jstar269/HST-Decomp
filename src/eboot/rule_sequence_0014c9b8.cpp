@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014c9b8 end=0x0014cce0 symbol=FUN_0014c9b8 lang=c++ data=0x002dc208 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the child Update takes (ModuleCtx *, float) — the delta time the earlier wip had dropped. Data: its string literals (2 strings, 0x002dc208-0x002dc23f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the child Update takes (ModuleCtx *, float) — the delta time the earlier wip had dropped. Data: its string literals (2 strings, 0x002dc208-0x002dc23f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/module_ctx.h"
 
 struct ModuleChild {

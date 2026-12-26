@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ae42c end=0x000ae658 symbol=FUN_000ae42c lang=c99 */
-/* Hand-written reconstruction: clone of the source of ui_record_fill_000aba38.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of ui_record_fill_000aba38.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Found with hstnearperm.py (tag d2) from the lane-sx1 near miss; the one change that makes it exact is the statement order at the top: both halfword loads after the memset call (field 328 first), then `w.b0 = 0;`. Exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;

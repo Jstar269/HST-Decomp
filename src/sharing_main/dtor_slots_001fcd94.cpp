@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fcd94 end=0x001fd110 symbol=FUN_001fcd94 lang=c++ */
 /* Clone of src/eboot/dtor_slots_001ee998.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by hand: types, delete/if nesting, bool helper, camera struct, DAT_ extern arrays; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by an AI agent: types, delete/if nesting, bool helper, camera struct, DAT_ extern arrays; exact match verified; names and types await human review. */
 /* matching idiom: the four repeated `p != 0` tests per member destructor (inlined nested member dtors) and the bool helper with if/else assignment. */
 typedef unsigned int undefined4;
 struct VC { virtual ~VC(); };

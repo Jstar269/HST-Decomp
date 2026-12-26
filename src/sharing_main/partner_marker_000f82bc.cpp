@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f82bc end=0x000f88a8 symbol=FUN_000f82bc bss=0x003e1f40 lang=c++ data=0x0037e818 */
 /* Clone of src/eboot/partner_marker_000f2bf4.cpp: addresses substituted; exact match verified; MATCH-PENDING matching idiom: y of the first icon goes through Value() twice, which only hands it on; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: y of the first icon goes through Value() twice, which only hands it on; what the original wrote there is open. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: y of the first icon goes through Value() twice, which only hands it on; what the original wrote there is open. */
 /* Draws the marker over the partner's head; when it leaves the screen it slides along the edge towards the partner. */
 struct Vec4 {
   float x, y, z, w;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00172408 end=0x0017268c symbol=FUN_00172408 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Vector of 20-byte elements (five floats): append n copies of x through the split-buffer idiom of
    src/sharing_main/vec_append_n_000eda20.cpp, line for line with the element type changed. The grow policy is the
    family's: max_size 0x0ccccccc = 0xffffffff/20, thirds at 0x04444444/0x08888888, +3/5 then +1/2. Retail copies

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019f834 end=0x0019f8b8 symbol=FUN_0019f834 lang=c99 */
 /* Clone of src/eboot/FUN_00193024.c (hstclone.py tag u3r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. matching idiom: store the argument into the outgoing stack slot before the null guard (fills the beqz delay slot) and share a `goto ret0` for the two early returns. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: store the argument into the outgoing stack slot before the null guard (fills the beqz delay slot) and share a `goto ret0` for the two early returns. */
 #include "hst/types.h"
 
 extern u8 * DAT_003eaa70;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d8acc end=0x000d8c34 symbol=FUN_000d8acc lang=c++ data=0x0037d2bc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0037d2bc-0x0037d2ff) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x0037d2bc-0x0037d2ff) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* matching idiom: the global's pointer slot is read through a byte offset (`(char *)G + 0x70 + off`) with the counter, offset and entry pointer declared in that order; `G->players[i]` gives other registers. The entry pointer starts at self itself (entry 0 overlaps the +0x3c/+0x40 members). */
 struct A3c { int x; };
 struct A40 { int x; };

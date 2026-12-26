@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bdd78 end=0x000bde14 symbol=FUN_000bdd78 lang=c99 */
-/* Hand-written reconstruction from the disassembly (adhoclib.cpp per the assert strings); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (adhoclib.cpp per the assert strings); exact match verified; names and types await human review. */
 typedef struct Ctx {
   char pad[0x38];
   char sub[4];

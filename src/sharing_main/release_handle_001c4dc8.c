@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c4dc8 end=0x001c4e10 symbol=FUN_001c4dc8 lang=c99 */
 /* Clone of src/eboot/release_handle_001b7108.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: changed -1<handle to handle>=0 and used &DAT_003eaad8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: changed -1<handle to handle>=0 and used &DAT_003eaad8; exact match verified; names and types await human review. */
 
 extern char DAT_003eaad8;
 extern void FUN_001c0018(void *, int *);

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013df58 end=0x0013f3ec symbol=FUN_0013df58 lang=c++ data=0x00382548 */
-/* Hand-written reconstruction: port of court_load_0013293c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of court_load_0013293c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads a court: its row of court.csv, the light, the ground with its collision, the gallery, the gimmicks, the objects,
    the lens flare and the umpire. The advertising court (DAT_003e19f8) has files of its own and no gallery or gimmicks. */
 #include "hst/court_setup.h"

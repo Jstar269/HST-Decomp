@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126d74 end=0x00126e00 symbol=FUN_00126d74 lang=c99 */
 /* Clone of src/eboot/deleting_dtor_0011bba0.c (hstclone.py tag c41): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: the cleared flag global DAT_003e47c8 typed as a u8; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: the cleared flag global DAT_003e47c8 typed as a u8; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_003b02f8;

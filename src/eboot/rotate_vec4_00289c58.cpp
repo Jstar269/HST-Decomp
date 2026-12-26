@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289c58 end=0x00289cd4 symbol=FUN_00289c58 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Out-of-line forward-iterator rotate over 16-byte float records (std::rotate shape). The record's user-declared
    memberwise copy constructor keeps the swap temporary in four FPRs; with the implicit one it goes through a stack slot. */
 struct Vec4 {

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00274644 end=0x00274754 symbol=FUN_00274644 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/init_manager_002637c8.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/init_manager_002637c8.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 
 extern "C" {
 extern char DAT_003a6b00[];

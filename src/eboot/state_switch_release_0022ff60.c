@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022ff60 end=0x0022ffe4 symbol=FUN_0022ff60 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed object struct, if/else-if on the state field rewritten as a switch (cases written 3 then 4, MWCC tests them in reverse), dropped `this` argument of the case-3 callee restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed object struct, if/else-if on the state field rewritten as a switch (cases written 3 then 4, MWCC tests them in reverse), dropped `this` argument of the case-3 callee restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/stateful_pane.h"
 
 extern int FUN_001b1f84(void *, int *);

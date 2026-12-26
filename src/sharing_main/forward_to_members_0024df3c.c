@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024df3c end=0x0024dfa0 symbol=FUN_0024df3c lang=c99 */
 /* Clone of src/eboot/forward_to_members_0023dda4.c (hstclone.py tag c17b07b): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: object typed as a padded struct, call result as int, header typedefs dropped; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: object typed as a padded struct, call result as int, header typedefs dropped; exact match verified; names and types await human review. */
 extern void FUN_00111b58();
 extern void FUN_0011988c();
 extern int FUN_0020d1e0();

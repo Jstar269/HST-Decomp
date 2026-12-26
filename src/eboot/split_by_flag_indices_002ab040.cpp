@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002ab040 end=0x002ab180 symbol=FUN_002ab040 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: register loop counter k kept beside the address-taken push value idx (k = idx + 1; idx = k) so the counter lives in s2; clear loop via int n = size; shrink(n, Alloc()); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: register loop counter k kept beside the address-taken push value idx (k = idx + 1; idx = k) so the counter lives in s2; clear loop via int n = size; shrink(n, Alloc()); names and types await human review. */
 #include "hst/vshistory.h"
 
 struct Tag {};

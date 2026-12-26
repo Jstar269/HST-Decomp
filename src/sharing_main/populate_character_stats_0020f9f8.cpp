@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f9f8 end=0x0020fca8 symbol=FUN_0020f9f8 lang=c++ */
 /* Clone of src/eboot/populate_character_stats_00201228.cpp (hstclone.py tag s10170158a1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Derived from: try/gen-a5/v18c/FUN_0020f9f8.cpp (tag: a5) */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Derived from a generated candidate (tag: a5) */
 struct VC {
     virtual void d0();
     virtual void m(int);

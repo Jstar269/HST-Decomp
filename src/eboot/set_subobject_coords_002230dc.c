@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002230dc end=0x00223144 symbol=FUN_002230dc lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by hand: typed subobject struct and natural for-loop; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: typed subobject struct and natural for-loop; readability pass; exact match verified; names and types await human review. */
 
 /* Child layer: position pair stored at 0x60. */
 struct Sub {

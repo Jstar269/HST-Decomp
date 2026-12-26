@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0019da6c end=0x0019dc20 symbol=FUN_0019da6c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct Cam { char pad[0xc]; float f0c; };
 struct Snd { char pad[8]; float f08; };
 struct A { char pad[0x2a4]; unsigned char b2a4; };

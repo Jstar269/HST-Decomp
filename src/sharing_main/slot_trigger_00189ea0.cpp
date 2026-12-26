@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00189ea0 end=0x00189f74 symbol=FUN_00189ea0 lang=c++ */
 /* Clone of src/eboot/slot_trigger_0017d7ac.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 struct VC { virtual void s0(); virtual void s1(); };
 struct Slot { char pad0[0x10]; VC sub; };
 struct Mgr { char pad0[8]; Slot **list; };

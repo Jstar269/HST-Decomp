@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017cdfc end=0x0017cef0 symbol=FUN_0017cdfc lang=c++ */
 /* Clone of src/eboot/release_or_create_slot_00170b30.cpp (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a6, variant v17) corrected by hand: flag byte typed unsigned char (lbu) and the new-then-construct store shared (p = alloc; if (p) p = ctor(p); *slot = p); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a6, variant v17) corrected by an AI agent: flag byte typed unsigned char (lbu) and the new-then-construct store shared (p = alloc; if (p) p = ctor(p); *slot = p); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern "C" {

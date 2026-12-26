@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028bd30 end=0x0028bdc0 symbol=FUN_0028bd30 lang=c++ */
 /* Clone of src/eboot/swap_records_0027aa4c.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Record {
   unsigned char bytes[5];
   unsigned char padding[3];

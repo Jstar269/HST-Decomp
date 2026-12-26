@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00293ae0 end=0x00293b7c symbol=FUN_00293ae0 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Deleting destructor of a ShopItemSet (ShopVec[8], 12-byte vectors, size at +4): body shrinks each vector by its own size through the out-of-line 0x294010 (empty tag by value), then the member-array destroy 0x788 with the vector deleting-dtor stub 0x293a74. Names provisional. */
 #include "hst/shop_items.h"
 

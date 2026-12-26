@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c7e48 end=0x000c7fa4 symbol=__ct__10C_000c7e48Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly (member wrapper types taken from src/sharing_main/player_ctor_00097520.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (member wrapper types taken from src/sharing_main/player_ctor_00097520.cpp); exact match verified; names and types await human review. */
 /* OnlineGame constructor (OnlineGame.cpp, per its assert `g_pOnlineGame == 0` at line 15): base ctor 0x1ec44, own
    vtable 0x3b06fc, then an array of four 0x1d0-byte OnlineGameObject members (named by the debug print
    "sizeof(OnlineGameObject) %d") whose members have out-of-line ctors (0x97e68..0x98094, the same sub-object layout

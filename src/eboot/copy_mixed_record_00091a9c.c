@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091a9c end=0x00091af4 symbol=FUN_00091a9c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 typedef struct S91a9c4 {
   float x;
   float y;

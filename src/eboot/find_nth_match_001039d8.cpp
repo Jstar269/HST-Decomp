@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001039d8 end=0x00103aa0 symbol=FUN_001039d8 lang=c++ */
 /* Clone of src/sharing_main/find_nth_match_00109304.cpp (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 template <class T> struct It {
     T *p_;
     It(T *p) : p_(p) {}

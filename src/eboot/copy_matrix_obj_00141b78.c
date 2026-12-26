@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00141b78 end=0x00141c10 symbol=FUN_00141b78 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: typed 16-element float matrix and int id; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed 16-element float matrix and int id; exact match verified; names and types await human review. */
 
 struct Obj {
     int id;

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a8ac end=0x0029a988 symbol=FUN_0029a8ac lang=c++ */
 /* Clone of src/eboot/list_process_entries_00289110.cpp (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Item { int id; int count; int a; float f; int b; };
 struct ListNode { ListNode *prev; ListNode *next; Item v; };
 struct ListIt {

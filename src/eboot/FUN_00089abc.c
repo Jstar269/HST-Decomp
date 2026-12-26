@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089abc end=0x00089c8c symbol=FUN_00089abc lang=c99 */
 /* Clone of src/sharing_main/FUN_0008b17c.c (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the flag byte is read into an `int f0` and compared as `(unsigned char)f0` (gives retail's andi 0xff), and the three loop-exit conditions are ONE `||` chain sharing one `ok = 0; break;`. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the flag byte is read into an `int f0` and compared as `(unsigned char)f0` (gives retail's andi 0xff), and the three loop-exit conditions are ONE `||` chain sharing one `ok = 0; break;`. */
 typedef struct Entry { char pad[0x138]; unsigned char flag; char kind; } Entry;
 typedef struct Global1e84 { char pad[0x5c]; unsigned char b5c; } Global1e84;
 typedef struct Self {

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00280d2c end=0x002812cc symbol=FUN_00280d2c lang=c++ */
 /* Clone of src/eboot/apply_selected_entries_0026fcec.cpp (hstclone.py tag c1222k0): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Elem {
     unsigned char f0, selected, applied, flags;
     int unk4, id, unkc, unk10, kind, group, rest[5];

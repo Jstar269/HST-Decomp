@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021e14c end=0x0021e20c symbol=FUN_0021e14c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand, starting from the fm5 near miss: the /100 of the ratio is applied inside the null-checked block (the first division stays before the branch) and the clamp tests v > hi; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent, starting from the fm5 near miss: the /100 of the ratio is applied inside the null-checked block (the first division stays before the branch) and the clamp tests v > hi; exact match verified; names and types await human review. */
 struct Node {
   unsigned char pad00[4];
   short f4;                   /* 0x04 */

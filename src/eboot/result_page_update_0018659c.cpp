@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0018659c end=0x00186a2c symbol=FUN_0018659c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Redraws the result page: four stat frames (the last one only in game mode 5), four stat icons that light up when
    their bonus was earned, and the four captions with the numbers of the finished round. */
 struct Icon {

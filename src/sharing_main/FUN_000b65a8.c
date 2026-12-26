@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b65a8 end=0x000b65e8 symbol=FUN_000b65a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v2) corrected by hand: kept the inner pointer separate from the integer status and used shared ret0 and ret1 labels; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v2) corrected by an AI agent: kept the inner pointer separate from the integer status and used shared ret0 and ret1 labels; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

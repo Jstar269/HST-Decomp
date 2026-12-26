@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00118598 end=0x001188c8 symbol=FUN_00118598 lang=c++ */
-/* Hand-written reconstruction from the disassembly (replaces the fm10 Ghidra draft: the compiler's own unroll of the 27-element int and byte loops and the 2x11 int matrix loop, block-scoped loop counters, the sub object read once per float group, an if/else-if chain for the two special modes); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (replaces the fm10 Ghidra draft: the compiler's own unroll of the 27-element int and byte loops and the 2x11 int matrix loop, block-scoped loop counters, the sub object read once per float group, an if/else-if chain for the two special modes); exact match verified; names and types await human review. */
 struct V4 {
   float x, y, z, w;
 };

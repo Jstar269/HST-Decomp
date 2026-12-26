@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028fb70 end=0x0028ff38 symbol=FUN_0028fb70 lang=c++ helpers=FUN_0028fb44@0x0028fb44-0x0028fb70 */
-/* Hand-written reconstruction from the disassembly (same-file static log stub FUN_0028fb44 defined in front and placed by helpers=; name from the "PsmfPlayer::FinalizeForSuspend" log string); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (same-file static log stub FUN_0028fb44 defined in front and placed by helpers=; name from the "PsmfPlayer::FinalizeForSuspend" log string); exact match verified; names and types await human review. */
 struct Sock {
     unsigned int vtable;
     char pad04[16];

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00120fbc end=0x001210b8 symbol=FUN_00120fbc lang=c++ */
-/* Hand-written reconstruction from the disassembly (recipe of src/eboot/vec_reserve_copy_00215b34.cpp with a 16-byte float element); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (recipe of src/eboot/vec_reserve_copy_00215b34.cpp with a 16-byte float element); exact match verified; names and types await human review. */
 struct Tag {};
 struct Elem { float x, y, z, w; };
 inline void *operator new(unsigned, void *p) { return p; }

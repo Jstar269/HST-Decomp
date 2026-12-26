@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000008d8 end=0x000009e4 symbol=__construct_new_array lang=c++ */
 /* Twin of src/eboot/construct_new_array_000008d8.cpp with the Sharing module's addresses; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p4, Claude Sonnet 5.6) from the disassembly, after an earlier draft (lane dsn2) and the exact src/eboot/construct_elements_000007f4.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from the disassembly, after an earlier draft (lane dsn2) and the exact src/eboot/construct_elements_000007f4.cpp; exact match verified; names and types await human review. */
 
 /* The C++ runtime's helper behind new T[n] with a constructor: writes the words in front of the array and
    constructs the elements. */

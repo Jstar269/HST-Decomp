@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001324b0 end=0x00132578 symbol=FUN_001324b0 lang=c++ */
 /* Clone of src/eboot/heading_compare_00127240.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/avatar_move.h"
 #include "hst/look_obj.h"
 

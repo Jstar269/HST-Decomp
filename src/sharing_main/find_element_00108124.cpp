@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00108124 end=0x001081d8 symbol=FUN_00108124 lang=c++ data=0x0037f91c */
 /* Clone of src/eboot/find_element_001026b8.cpp (hstclone.py tag c170007): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 extern "C" {
     extern int FUN_00014934(const char *, const char *);
     extern void FUN_0010532c(const void *, const char *);

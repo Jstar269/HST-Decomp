@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018cfb8 end=0x0018d5d0 symbol=FUN_0018cfb8 lang=c++ */
-/* Hand-written reconstruction: port of dressup_update_001808c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dressup_update_001808c4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the dress-up screen: steps the animations of the layout, keeps the character picture inside the
    screen, moves the five ability gauges towards their values, and updates the item lists and the blinking cursors. */
 enum {

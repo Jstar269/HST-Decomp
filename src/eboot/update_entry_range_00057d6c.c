@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057d6c end=0x00057edc symbol=FUN_00057d6c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Resets the animation-entry range of the object: with the manager at +0x8c present it copies the
    manager's pose block into the object's own block at +0x160, then walks the 52-byte entries in
    [start_idx, end_idx], stores (entry->f18 - 1.0f) into entry->f14 and calls the per-entry update

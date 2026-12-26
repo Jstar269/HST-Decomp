@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022baec end=0x0022bbc8 symbol=FUN_0022baec lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
 extern "C" {
 int FUN_0022b6a0(int, int);

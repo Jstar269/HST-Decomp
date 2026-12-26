@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eb000 end=0x001eb4a0 symbol=FUN_001eb000 lang=c++ */
-/* Hand-written reconstruction from the disassembly (wip/FUN_001eb000_near.cpp gave the call order); exact match verified; matching idiom: opt_unroll_loops off keeps the clearing loop rolled, as in retail; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip/FUN_001eb000_near.cpp gave the call order); exact match verified; matching idiom: opt_unroll_loops off keeps the clearing loop rolled, as in retail; names and types await human review. */
 #include "hst/char_param.h"
 #include "hst/rival_chara.h"
 

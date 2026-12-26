@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002a2db8 end=0x002a2e74 symbol=FUN_002a2db8 lang=c99 */
 /* Clone of src/eboot/initialize_texture_grid_002917ac.c (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256a) corrected by hand: typed the mixed float arguments, stack depth float, and final color argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent: typed the mixed float arguments, stack depth float, and final color argument; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

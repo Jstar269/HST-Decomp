@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001006dc end=0x00100a1c symbol=FUN_001006dc lang=c++ helpers=FUN_001006b0@0x001006b0-0x001006dc */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Map { void *data; unsigned size, capacity; };
 struct FileOwner { char pad[0x54]; Map *map; unsigned char owned; };
 extern "C" {

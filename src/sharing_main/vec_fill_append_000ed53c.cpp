@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ed53c end=0x000ed630 symbol=FUN_000ed53c lang=c++ */
 /* Clone of src/eboot/vec_fill_append_000e8468.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly, by the recipe of 0x00091090; exact match verified; matching idiom: `goto done` after the in-place fill loop; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, by the recipe of 0x00091090; exact match verified; matching idiom: `goto done` after the in-place fill loop; names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 struct Elem_000ed53c {
     float a, b, c, d, e, f, g, h;

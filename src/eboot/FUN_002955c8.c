@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002955c8 end=0x002956e0 symbol=FUN_002955c8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag not recorded in lane candidate inputs/generated/FUN_002955c8.c) corrected by hand: typed the object and display-call arguments, and expressed the bounds guard as !(index < count); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag not recorded) corrected by an AI agent: typed the object and display-call arguments, and expressed the bounds guard as !(index < count); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u8 DAT_002c0e18;

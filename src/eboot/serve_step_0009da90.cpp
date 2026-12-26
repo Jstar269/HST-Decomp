@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009da90 end=0x0009ef00 symbol=FUN_0009da90 lang=c++ rodata=0x002bfd94 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One step of the player who serves: waits for the button, tosses the ball, waits for the stroke, hits or misses the ball,
    and goes back when the ball is caught again. A player of another console only repeats what that console sent. */
 #pragma inline_depth(8)

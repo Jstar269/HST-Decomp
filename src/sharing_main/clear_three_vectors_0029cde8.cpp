@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029cde8 end=0x0029ce48 symbol=FUN_0029cde8 lang=c++ */
 /* Clone of src/eboot/clear_three_vectors_0028b5f4.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Tag {};
 struct VecA; struct VecB; struct VecC;
 extern "C" void FUN_0029e028(VecC *v, int n, Tag t);

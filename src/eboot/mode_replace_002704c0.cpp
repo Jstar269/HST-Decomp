@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002704c0 end=0x002705fc symbol=FUN_002704c0 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* EXACT. Two levers were needed on top of the earlier %hi/%lo symbol-address fix:
    * the duplicated 3rd/4th argument must be materialised through a local (`void *dup = &DAT_002fe324;`)
      so MWCC completes `lui a2,0x30; addiu a2,a2,-7388` back to back instead of deferring the addiu

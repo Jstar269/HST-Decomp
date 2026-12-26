@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00068b84 end=0x00068bdc symbol=FUN_00068b84 lang=c++ */
 /* Clone of src/eboot/destroy_list_objects_00067730.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Walks the intrusive list whose head pointer sits at +0x44 of the object (the sentinel node is the
    4-byte field at +0x40) and calls the third virtual of every listed object (vtable slot at +16)
    with the global at DAT_003da704, then follows the next pointer at +4.

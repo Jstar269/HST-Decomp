@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00260adc end=0x00260c00 symbol=FUN_00260adc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (matching idiom: the clamp is an inline taking its value and bounds by const reference, which reloads the global lower bound like retail); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the clamp is an inline taking its value and bounds by const reference, which reloads the global lower bound like retail); names and types await human review. */
 /* Moves a 16-row list cursor by delta: inside the window only the row (+0x35c) changes; past the top or bottom
    edge the row is pinned (0 / 15) and the first visible index (+0x364) is taken from +0x300 or +0x2fc (chosen by
    FUN_00261018) and clamped between the global minimum DAT_003a56b4 / DAT_003a56b8 and count (+0x308) - 16.

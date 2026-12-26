@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027c26c end=0x0027c50c symbol=FUN_0027c26c lang=c++ */
 /* Clone of src/eboot/recenter_rects_0026b2f0.cpp (hstclone.py tag c025707): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Rect {
   char pad[4];
   short x0;

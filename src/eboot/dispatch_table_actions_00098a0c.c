@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00098a0c end=0x00098b64 symbol=FUN_00098a0c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: share the action path and jump rejected states to the loop increment. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: share the action path and jump rejected states to the loop increment. */
 typedef int code();
 
 extern char DAT_002beb78[];

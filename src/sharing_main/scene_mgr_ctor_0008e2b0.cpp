@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008e2b0 end=0x0008e4e4 symbol=FUN_0008e2b0 lang=c++ */
 /* Clone of src/eboot/scene_mgr_ctor_0008cb68.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the Ghidra draft, lane fm9); exact match verified; names and types await human review. */
 struct Sub9e0 {
     char pad[0x9e0];
 };

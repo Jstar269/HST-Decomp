@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ac88 end=0x0008ad40 symbol=FUN_0008ac88 lang=c99 data=0x002d241c */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: fixed inverted condition to logical OR; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d241c-0x002d2428) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: fixed inverted condition to logical OR; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d241c-0x002d2428) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/play_flow.h"
 
 extern char *DAT_00338b44;

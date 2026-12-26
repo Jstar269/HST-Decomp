@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fdd50 end=0x001fe010 symbol=FUN_001fdd50 lang=c++ */
 /* Clone of src/sharing_main/regulation_update_0020c520.cpp (hstclone.py tag a1225hEh): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* State step of the regulation screen; the closing states restart the title animation. */
 extern int DAT_00331b84;
 extern void *DAT_003415ac;

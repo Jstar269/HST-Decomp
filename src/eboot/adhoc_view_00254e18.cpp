@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00254e18 end=0x00255674 symbol=FUN_00254e18 lang=c++ */
-/* Hand-written reconstruction from the disassembly, after menu_lady_view_001d630c.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, after menu_lady_view_001d630c.cpp; exact match verified; names and types await human review. */
 #include "hst/view_setup.h"
 
 struct AdhocView {

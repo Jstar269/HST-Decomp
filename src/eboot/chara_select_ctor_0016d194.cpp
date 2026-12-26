@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016d194 end=0x0016e6f8 symbol=__ct__11CharaSelectFv lang=c++ rodata=0x002c1e68 data=0x002e04e0 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Constructor of the character select screen: works out from the game mode which options, shares and guests the screen
    offers, creates its page and hangs the screen into the running scene. */
 #include "hst/chara_select.h"

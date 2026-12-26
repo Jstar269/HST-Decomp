@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020a940 end=0x0020a9c0 symbol=FUN_0020a940 lang=c++ */
 /* Clone of src/eboot/enable_six_widgets_001fc228.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Obj;
 extern "C" int FUN_00048984(Obj *o);
 extern "C" void FUN_00105470(void *p, int v);

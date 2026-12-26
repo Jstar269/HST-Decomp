@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ef68 end=0x0015f360 symbol=FUN_0015ef68 lang=c++ */
-/* Hand-written reconstruction: port of cmd_move_obj_00152de0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of cmd_move_obj_00152de0.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 extern const char DAT_002d20e8[];
 extern const char DAT_002d20d0[];
 extern const char DAT_002d20b8[];

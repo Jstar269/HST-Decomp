@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b850 end=0x0026bc68 symbol=FUN_0026b850 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/pad_state.h"
 #include "hst/sharing_screen.h"
 

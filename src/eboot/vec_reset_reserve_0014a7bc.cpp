@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014a7bc end=0x0014a86c symbol=FUN_0014a7bc lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Word vector re-reserve: clear the size through `int n = size; shrink(n, Alloc());` (unfolded size - size;
    the empty allocator temporary gives the 16-byte frame slot), free the old block, then the inline reserve(n)
    (length check through 0x43b4, allocate, report failure on newlib stderr and abort). The second argument

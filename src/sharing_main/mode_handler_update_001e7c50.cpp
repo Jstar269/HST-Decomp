@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e7c50 end=0x001e7d1c symbol=FUN_001e7c50 lang=c++ */
 /* Clone of src/eboot/mode_handler_update_001d9b98.cpp: addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction (lane p1, Claude Sonnet 5.6) from the earlier draft wip/FUN_001d9b98.cpp, corrected against the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/FUN_001d9b98.cpp, corrected against the disassembly; exact match verified; names and types await human review. */
 
 /* A mode object: a ready flag, the current mode and a handle; virtual slot 8 asks whether the default update should run. */
 struct ModeHandler {

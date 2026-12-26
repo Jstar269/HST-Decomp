@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b43f0 end=0x000b44f8 symbol=FUN_000b43f0 lang=c99 */
 /* Clone of src/eboot/remap_two_keys_000b1404.c (hstclone.py tag s10181937g6r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: unused leading int parameter (a0 is dead on entry) so the two pointer arguments arrive in a1/a2. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: unused leading int parameter (a0 is dead on entry) so the two pointer arguments arrive in a1/a2. */
 
 int FUN_000b43f0(int unused, int *a, int *b)
 {

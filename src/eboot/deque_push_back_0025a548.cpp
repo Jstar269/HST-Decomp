@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0025a548 end=0x0025a678 symbol=FUN_0025a548 lang=c++ data=0x002fd820 */
 /* Clone of src/eboot/deque_push_back_001909ec.cpp (hstclone.py tag c29): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002fd820-0x002fd83e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per 512-byte block, block pointers held in a cdeque with a
    trailing spare slot): push_back. When the back block is full: length check against max_size() (inline
    function with a guarded static local: guard 0x34a7c0, value 0x2ca7b0), grow the block map by one

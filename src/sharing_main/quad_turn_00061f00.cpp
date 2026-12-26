@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061f00 end=0x00062054 symbol=FUN_00061f00 lang=c++ */
-/* Hand-written reconstruction: port of quad_turn_0006107c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of quad_turn_0006107c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 #define HST_SHARING_MAIN
 #include "hst/vec4_math.h"

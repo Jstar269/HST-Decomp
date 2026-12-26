@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0015ebe0 end=0x0015ed10 symbol=FUN_0015ebe0 lang=c++ */
 /* Clone of src/eboot/dispatch_action_object_00152a58.cpp (hstclone.py tag a1224h): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/cmd_actor.h"
 #include "hst/stream_record.h"
 struct State {

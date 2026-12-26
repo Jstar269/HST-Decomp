@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027eedc end=0x0027f04c symbol=FUN_0027eedc lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* Looks like a container or algorithm template; its origin is not proven. */
 /* Vector append of n copies of a 40-byte polymorphic element: fill in place when there is room, else
    grow and take the slow path. The early return of the inline body gives the sunk slow call. */

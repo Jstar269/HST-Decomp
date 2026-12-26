@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0026a968 end=0x0026a9f8 symbol=FUN_0026a968 lang=c++ */
 /* Clone of src/eboot/deque_pop_front_0019095c.cpp (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* MSL-style deque of 4-byte elements (128 per 512-byte block), pop_front(), sibling of deque_pop_front_0011c998.cpp
    and deque_push_back_001909ec.cpp: the last element is handled by the out-of-line clear 0x190cc8; otherwise
    advance start and free the front blocks (map pop_front 0x190fd0) while start >= 2 blocks. Names provisional. */

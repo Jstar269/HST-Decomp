@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002919e4 end=0x00291a80 symbol=FUN_002919e4 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Hand-written from the disassembly; exact match verified. Names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Written by an AI agent from the disassembly; exact match verified. Names and types await human review. */
 /* Matching idiom: a 12-byte `V3 v = *src;` local stages the record through sp+20..28 before the
    memberwise stores; the error case is the fall-through (`if (r < 0) { ... return 0; } return 1;`),
    and keeping the result in a local `r` leaves it in v0 for both the field store and the error call. */

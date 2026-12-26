@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4c84 end=0x001b4d4c symbol=FUN_001b4c84 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 #define SHARE_LIMIT 2 /* the slot is freed only when fewer than this many entries share it */

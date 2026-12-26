@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b3390 end=0x000b33d0 symbol=FUN_000b3390 lang=c99 */
 /* Clone of src/sharing_main/FUN_000b65a8.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v2) corrected by hand: kept the inner pointer separate from the integer status and used shared ret0 and ret1 labels; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v2) corrected by an AI agent: kept the inner pointer separate from the integer status and used shared ret0 and ret1 labels; exact match verified; names and types await human review. */
 typedef unsigned char undefined;
 typedef unsigned char byte;
 typedef unsigned short ushort;

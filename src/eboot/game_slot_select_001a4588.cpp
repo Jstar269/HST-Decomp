@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a4588 end=0x001a4760 symbol=FUN_001a4588 lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 // matching idioms: empty `False` by-value tag parameter (48-byte frame); pointer-wrapper `Iter` with `!(cur == o.cur)` operator!=; the slot count is read twice (inline End() and a local `n` before the loop, int vs. inline getter) so MWCC keeps two loads; `int c = **it; if (c == param_2)` for the bnel operand order; the range test spelled `slot_id <= 0 || slot_id >= 0x15` (gives `slti v1`, the `0x14 < slot_id` spelling gives `slti at`).
 #include "hst/slot_select.h"
 

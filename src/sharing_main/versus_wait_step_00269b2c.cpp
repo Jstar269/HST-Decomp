@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00269b2c end=0x00269ecc symbol=FUN_00269b2c lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Waiting step of the versus screen: takes over the profile of every player whose data changed, queues the reload of
    the model, and tells the match when all of them are ready. */
 struct Slots {

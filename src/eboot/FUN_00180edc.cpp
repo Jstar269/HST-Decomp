@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00180edc end=0x00181284 symbol=FUN_00180edc lang=c++ */
 /* Clone of src/sharing_main/FUN_0018d5d0.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Matching idioms: the draw loop keeps three explicit induction values declared before it in the order i, t, q, ioff (i counter; t target; q = self stepping 4 for the target array at +0x1228; ioff = byte offset stepping 20 for the rect pointers, read as `(self + (ioff + 0x744))->rect` with the sum parenthesised so 0x744 stays out of the induction value; `self->tgt[i]` instead of q is 6 words off); the target is loaded before the rect pointer; x1/y1/x2/y2 are int locals with the scroll offset pre-added; `Plus(x, 0.0f)` is an inline float add whose 0.0f survives as mtc1/add.s and also fixes the callee-saved float numbering; FUN_00051894 takes (tex, color, 8 floats in f12..f19, 9th float z on the stack). */
 struct Rect {
   char pad0[4];

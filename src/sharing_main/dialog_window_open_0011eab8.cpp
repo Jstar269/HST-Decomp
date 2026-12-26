@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011eab8 end=0x0011fc00 symbol=FUN_0011eab8 rodata=0x002d15a4 lang=c++ */
-/* Hand-written reconstruction: port of dialog_window_open_001142b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of dialog_window_open_001142b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Opens the dialogue window with a text: sizes the frame round the text, then shows the cursor, the button help and the progress bar the kind of window needs. */
 #pragma inline_depth(8)
 

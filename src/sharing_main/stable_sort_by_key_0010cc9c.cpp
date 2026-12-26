@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010cc9c end=0x0010cdb0 symbol=FUN_0010cc9c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified (the iterators are a one-pointer class taken by value, which gives retail's prologue: n computed from a0/a1 before the home copies, first in s0 and last in s1; plain pointer parameters swap s0/s1); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (the iterators are a one-pointer class taken by value, which gives retail's prologue: n computed from a0/a1 before the home copies, first in s0 and last in s1; plain pointer parameters swap s0/s1); names and types await human review. */
 /* MSL-style stable sort of a range of object pointers by the float at +0x20, larger keys first: ranges of two are
    swapped in place, up to 20 elements go to the insertion sort FUN_0010d488, longer ranges get a temporary buffer
    (FUN_0010d3fc returns {pointer, count}; freed with operator delete[] FUN_000009e4) and the buffered merge sort

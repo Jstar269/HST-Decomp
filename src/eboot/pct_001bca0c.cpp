@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001bca0c end=0x001bcaa8 symbol=FUN_001bca0c lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: inlined float clamp helper with the upper bound test spelled !(v > hi) so MWCC emits c.ngt.s/bc1tl; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: inlined float clamp helper with the upper bound test spelled !(v > hi) so MWCC emits c.ngt.s/bc1tl; readability pass; exact match verified; names and types await human review. */
 #include "hst/stat_record.h"
 
 extern float DAT_002e9d50;

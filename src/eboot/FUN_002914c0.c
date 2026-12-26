@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002914c0 end=0x00291688 symbol=FUN_002914c0 lang=c99 data=0x002ff9a8 */
-/* Hand-written reconstruction from the disassembly (Ghidra pseudocode shape); matching idiom: the inner object is allocated in the condition (if ((o = alloc(0x1f0)) != 0)) so the copy lands in the beqz slot and the holder store after the join is not merged into a likely branch; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ff9a8-0x002ff9bb) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode shape); matching idiom: the inner object is allocated in the condition (if ((o = alloc(0x1f0)) != 0)) so the copy lands in the beqz slot and the holder store after the join is not merged into a likely branch; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002ff9a8-0x002ff9bb) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/player_service.h"
 
 extern char DAT_00309db4;

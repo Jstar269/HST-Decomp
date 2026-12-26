@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013799c end=0x00137a18 symbol=FUN_0013799c lang=c99 */
 /* Clone of src/eboot/cubic_vec_transform_0012c530.c (hstclone.py tag s10170158a3r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s128c) corrected by hand: typed Vec4/Mat4/object views instead of undefined4 locals, branch order flipped (flag-set arm first), out/poly locals declared out first, cube computed as (t*t)*t from the squared local; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s128c) corrected by an AI agent: typed Vec4/Mat4/object views instead of undefined4 locals, branch order flipped (flag-set arm first), out/poly locals declared out first, cube computed as (t*t)*t from the squared local; exact match verified; names and types await human review. */
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { Vec4 r[4]; } Mat4;
 typedef struct {

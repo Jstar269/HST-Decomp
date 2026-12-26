@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a904c end=0x001a90f8 symbol=FUN_001a904c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the four copied globals and the destination fields are float (lwc1/swc1); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the four copied globals and the destination fields are float (lwc1/swc1); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Size of the local buffer passed to FUN_0005b670 and FUN_0005ba00. */

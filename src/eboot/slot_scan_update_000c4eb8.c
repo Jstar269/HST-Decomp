@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c4eb8 end=0x000c5014 symbol=FUN_000c4eb8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: typed 7-byte entry array and 0x120-byte table, for-loop with signed bound and index declared first, int-returning callees, early return before the counter bump; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: typed 7-byte entry array and 0x120-byte table, for-loop with signed bound and index declared first, int-returning callees, early return before the counter bump; readability pass; exact match verified; names and types await human review. */
 #include "hst/online_game.h"
 
 #define SLOT_MAX 4          /* slots tracked by the manager */

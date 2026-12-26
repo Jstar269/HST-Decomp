@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013ac50 end=0x0013b368 symbol=FUN_0013ac50 lang=c++ data=0x0038201c */
-/* Hand-written reconstruction: port of camera_database_load_0012f698.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_database_load_0012f698.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Loads the camera data base (cameradatabase.csv: replay, "guts" and "set" cameras start at rows 0, 128 and 192 of
    the slot table), counts the rows that share an id, then reads the near, far, FOV and height limits of
    camera_nearfar.txt into the camera object. */

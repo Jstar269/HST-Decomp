@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001885a8 end=0x001888f8 symbol=FUN_001885a8 lang=c++ */
-/* Hand-written reconstruction: port of step_state_machine_0017beb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: in the arm of state 4 the owner's index and the two parts are read through inlines that take a const reference. */
+/* Reconstruction by an AI agent: port of step_state_machine_0017beb4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: in the arm of state 4 the owner's index and the two parts are read through inlines that take a const reference. */
 /* Advances a step's state machine by one state: takes over the requested state, restarts the animation of the step and of its two parts, and returns the state reached or 0. */
 struct Sub {
     virtual void m0();

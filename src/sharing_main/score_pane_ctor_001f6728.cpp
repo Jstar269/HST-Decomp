@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f6728 end=0x001f6b08 symbol=__ct__10C_001f6728Fv lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Constructor of the in-game score pane (layout inp_score.lay): looks up its eight layers and 187 items, sets the
    colours of the marker sprites and clears the score values. An item named DAT_00394478 repeats the item before it. */
 #define SCORE_LAYERS 8

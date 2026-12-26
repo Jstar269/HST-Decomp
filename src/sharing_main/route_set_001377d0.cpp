@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001377d0 end=0x0013799c symbol=FUN_001377d0 lang=c++ */
 /* Clone of src/eboot/route_set_0012c364.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx4 and terraflex); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lanes sx4 and terraflex); exact match verified; names and types await human review. */
 /* Avatar::SetRoute: copies the route points, moves the avatar to the first one and computes the tangents.
    A route needs at least two points. The helper layers of PointList (each with its own empty tag) follow the
    template library; their number is what gives retail's stack slots. */

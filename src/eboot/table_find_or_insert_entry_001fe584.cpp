@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe584 end=0x001fe7b8 symbol=table_find_or_insert_entry_001fe584 lang=c++ */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Find an existing entry by id or claim the first free slot, update fields, and shift the entry to index 0 unless noMove. */
 
 struct Vals {

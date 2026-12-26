@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006a2a8 end=0x0006a3e8 symbol=FUN_0006a2a8 lang=c++ */
-/* Hand-written reconstruction from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the walk over the nodes keeps a second copy of the node it stands on, and the inner step takes the frame before the animation. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the walk over the nodes keeps a second copy of the node it stands on, and the inner step takes the frame before the animation. */
 /* Walks the scene model tree and resets every model's animation to index 0, frame 0, non-looping, speed 1.0f. */
 #pragma inline_depth(8)
 

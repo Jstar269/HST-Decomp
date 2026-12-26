@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233dd4 end=0x00233f50 symbol=FUN_00233dd4 lang=c++ */
 /* Clone of src/eboot/pad_step_index_00224860.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by hand: pad flags as signed 2-bit fields (layout of debug_camera_update_000b94b8.cpp), the two clamps as an inline Clamp(v, const lo&, const hi&), virtual hook call; matching idiom: hi = count-1 is computed into a local before v = cur+-1; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: pad flags as signed 2-bit fields (layout of debug_camera_update_000b94b8.cpp), the two clamps as an inline Clamp(v, const lo&, const hi&), virtual hook call; matching idiom: hi = count-1 is computed into a local before v = cur+-1; exact match verified; names and types await human review. */
 struct Pad {
     char pad0[0x89];
     signed char a0 : 2;

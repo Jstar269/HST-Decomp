@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011988c end=0x001199c8 symbol=FUN_0011988c lang=c++ */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Max() is the std::max shape (returns a const reference, the first argument is a stack temporary), which gives retail's address select between the temporary and the global; the cached Child/Glob pointers are the reads retail shares. */
 struct Child {
     char pad0[0xf8];

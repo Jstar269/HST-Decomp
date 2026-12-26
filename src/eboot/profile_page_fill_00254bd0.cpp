@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00254bd0 end=0x00254e18 symbol=FUN_00254bd0 lang=c++ helpers=FUN_00254378@0x00254378-0x002543a4 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Fills one player's column of the profile page from the saved profile: portrait, name, the five rated values, level. */
 enum { PLAYERS = 4, FIRST_CUSTOM = 15, LEVEL_STEP = 10 };
 

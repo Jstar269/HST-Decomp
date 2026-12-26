@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000efdec end=0x000efe28 symbol=FUN_000efdec lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s64b) corrected by hand: readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64b) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/pausable_obj.h"
 

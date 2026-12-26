@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00045690 end=0x00045730 symbol=FUN_00045690 lang=c++ */
 /* Clone of src/sharing_main/selection_sort_entries_00045790.cpp (hstclone.py tag s10170158a1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by hand: restructured into an Entry struct with a member-wise operator= and an inline Swap (the temporary lives in a stack slot), min search as an inner loop; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: restructured into an Entry struct with a member-wise operator= and an inline Swap (the temporary lives in a stack slot), min search as an inner loop; exact match verified; names and types await human review. */
 struct Entry {
   unsigned short key;
   unsigned short val;

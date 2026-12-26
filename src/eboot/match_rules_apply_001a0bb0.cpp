@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001a0bb0 end=0x001a0d78 symbol=FUN_001a0bb0 lang=c++ */
-/* Hand-written reconstruction from the disassembly, with SetPrize of char_select_update_001a4c1c.cpp; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, with SetPrize of char_select_update_001a4c1c.cpp; exact match verified; names and types await human review. */
 
 struct Settings {
     char pad0000[0x1038];

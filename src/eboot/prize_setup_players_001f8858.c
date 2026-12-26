@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f8858 end=0x001f898c symbol=FUN_001f8858 lang=c99 */
-/* Hand-written reconstruction: port of prize_setup_players_00206ee4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_setup_players_00206ee4.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 
 typedef struct PrizePlayer {
   char pad00[0x144];

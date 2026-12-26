@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00130d60 end=0x0013110c symbol=FUN_00130d60 lang=c++ rodata=0x002c151c */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idioms: every missing case label 0..25 is listed (empty group) so MWCC emits the 26-entry jump table (rodata=0x2c151c), cases in retail body order (0x14 before 0xc/0x17, 0x16 before 0xe), the flag stays a bool passed to a bool parameter, FUN_000df000 takes the global pointer Ghidra dropped; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idioms: every missing case label 0..25 is listed (empty group) so MWCC emits the 26-entry jump table (rodata=0x2c151c), cases in retail body order (0x14 before 0xc/0x17, 0x16 before 0xe), the flag stays a bool passed to a bool parameter, FUN_000df000 takes the global pointer Ghidra dropped; names and types await human review. */
 #include "hst/timed_obj.h"
 
 extern "C" {

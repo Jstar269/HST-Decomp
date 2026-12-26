@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fc91c end=0x000fcb7c symbol=FUN_000fc91c lang=c99 */
-/* Hand-written reconstruction (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen-side ram dump) corrected by hand: the four texture selections are written out once per slot (a loop is not unrolled by MWCC here because each block calls out), the shared flag is a plain `char` (lb), the registered callback is FUN_000fcb7c (0x10 << 16 with the sign-extended -13444), and the fallback strings are the empty names at 0x2c0e18/1c/20; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen-side ram dump) corrected by an AI agent: the four texture selections are written out once per slot (a loop is not unrolled by MWCC here because each block calls out), the shared flag is a plain `char` (lb), the registered callback is FUN_000fcb7c (0x10 << 16 with the sign-extended -13444), and the fallback strings are the empty names at 0x2c0e18/1c/20; readability pass; exact match verified; names and types await human review. */
 #include "hst/text_bank_lookup.h"
 
 extern char DAT_0033a040;

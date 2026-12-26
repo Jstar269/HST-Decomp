@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008ade4 end=0x0008af28 symbol=FUN_0008ade4 lang=c++ rodata=0x002ce7f4 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame scene update: applies a pending state change (FUN_0008a19c(self, 0), src/sharing_main/scene_set_state_0008a19c.cpp), runs the per-state handler through the 10-entry jump table (rodata=), clears the HUD at DAT_003daec8 when its timer is zero, and on the +0x5a request flag starts transition 25 and sets the next state to 9. Field names follow the Scene struct of 0x8a19c. */
 struct Obj;
 struct Score { char pad0[0x1e0]; int value; };

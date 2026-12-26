@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a384 end=0x0029a410 symbol=FUN_0029a384 lang=c++ */
 /* Clone of src/eboot/check_sub_id_00288be8.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by hand: C++ mode, struct member access and virtual method call on slot 11; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: C++ mode, struct member access and virtual method call on slot 11; exact match verified; names and types await human review. */
 
 struct Sub2 {
     char pad[0x40];

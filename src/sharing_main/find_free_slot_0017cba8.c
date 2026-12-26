@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017cba8 end=0x0017cc80 symbol=FUN_0017cba8 lang=c99 */
 /* Clone of src/eboot/find_free_slot_00170930.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: bool flags as ints, byte fields as unsigned char behind an inline predicate, range check split into if/else-if, start value kept in its own local (register order); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: bool flags as ints, byte fields as unsigned char behind an inline predicate, range check split into if/else-if, start value kept in its own local (register order); exact match verified; names and types await human review. */
 extern int FUN_001857c8();
 
 static inline int Free(unsigned char *e) { if (e[8] != 0 || e[11] != 0 || e[12] != 0) return 0; return 1; }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017049c end=0x001705ac symbol=FUN_0017049c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: the loop-wide selected id (sel) is the dropped second argument of the call after the loop, FUN_0016f970(o, sel), which gives retail's a1/a2/a3 colouring; readability pass (names, structs, constants); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: the loop-wide selected id (sel) is the dropped second argument of the call after the loop, FUN_0016f970(o, sel), which gives retail's a1/a2/a3 colouring; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 extern int DAT_003386c8;
 extern int DAT_00338ac4;
 extern void FUN_0016f970(void *, int);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008bcf4 end=0x0008bdec symbol=FUN_0008bcf4 lang=c99 */
-/* Hand-written reconstruction: clone of the source of state_step_0008a634.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of state_step_0008a634.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/play_flow.h"
 
 extern void FUN_002be7ec(void *ctx);

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00292650 end=0x00292864 symbol=FUN_00292650 lang=c++ */
 /* Clone of src/eboot/init_sub_record_00281238.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand: C++ mode, non-POD struct memberwise copy assignment for 16-byte buffer, and 64-bit integer copy at tail; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ mode, non-POD struct memberwise copy assignment for 16-byte buffer, and 64-bit integer copy at tail; exact match verified; names and types await human review. */
 
 #include "hst/types.h"
 

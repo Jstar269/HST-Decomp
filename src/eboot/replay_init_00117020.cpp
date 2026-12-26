@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117020 end=0x00117128 symbol=FUN_00117020 lang=c++ helpers=FUN_00116f98@0x00116f98-0x00116fc4 */
-/* Hand-written reconstruction from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s25, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 struct ReplayInitObj {
     char pad00[0x44];
     int unk44;

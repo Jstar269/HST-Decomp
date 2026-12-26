@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a2f14 end=0x000a3018 symbol=FUN_000a2f14 lang=c++ */
-/* Hand-written reconstruction from the disassembly (started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (started from the near-miss wip of lane ds1); exact match verified; names and types await human review. */
 /* va/vb are BY-VALUE parameters (the callee copies them into its frame); matching idioms: Vec4 has a user default constructor (copy elision of the returned temporaries) and the out-of-line VFPU helpers 0x22434 (sub), 0x22498 (scale), 0x22418 (add) are wrapped by inline value-returning Sub/Scale taking const references. */
 struct Vec4 { float x, y, z, w; Vec4() {} };
 

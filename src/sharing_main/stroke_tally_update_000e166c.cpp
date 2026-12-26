@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e166c end=0x000e1b54 symbol=FUN_000e166c lang=c++ */
-/* Hand-written reconstruction (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft wip/laptop-p6/stroke_tally_update_near_000dd524.cpp (lane q8, after lane p5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the fastest serve is reached through a getter of the tally and an accessor that holds the player array in a local, and it is spelled out twice (a reference to it folds the array's offset into the field's). */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft (lane q8, after lane p5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the fastest serve is reached through a getter of the tally and an accessor that holds the player array in a local, and it is spelled out twice (a reference to it folds the array's offset into the field's). */
 /* Twin of src/eboot/stroke_tally_update_000dd524.cpp, debug build: the grade index is checked. */
 /* Books a finished point in the match tally: the user's own counters (aces, returns, winners by timing grade), the longest rally and the counters of the player who hit last. */
 #define PLAYER_COUNT 4

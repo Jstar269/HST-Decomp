@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000df95c end=0x000dfa14 symbol=FUN_000df95c lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; matching idiom: volatile state-field read preserves post-call load order; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: volatile state-field read preserves post-call load order; names and types await human review. */
 extern unsigned char DAT_003eaaf0;
 extern int FUN_000e30f8(int);
 int FUN_000df95c(int self)

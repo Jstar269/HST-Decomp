@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001db1ec end=0x001db7f0 symbol=FUN_001db1ec lang=c++ */
-/* Hand-written reconstruction: port of umpire_look_at_update_001e9328.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of umpire_look_at_update_001e9328.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Umpire.cpp (release build, asserts compiled out): while a look target is set, turn the umpire's two look angles toward it as seen from the
    neck node, then blend the head node's own angles toward them and rebuild the head matrix keeping its row scales. */
 

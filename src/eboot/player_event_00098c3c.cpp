@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00098c3c end=0x0009a548 symbol=FUN_00098c3c lang=c++ rodata=0x002bfcec */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Tells a player about an event of the match: a new match or point, a save and its return, the end of a rally. */
 #pragma inline_depth(8)
 #include "hst/step_input.h"

@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027e264 end=0x0027e63c symbol=FUN_0027e264 lang=c++ */
-/* Hand-written reconstruction (port of src/eboot/shop_scene_init_0026d224.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/shop_scene_init_0026d224.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
 /* Shop scene init: reads chrsel_param_scroll.csv by row position, loads face_dummy.i3r; see docs/DATA-TABLES.md */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 { float x, y, z, w; };
 struct Reader { int a, b, c, d; };
 

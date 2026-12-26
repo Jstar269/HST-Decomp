@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194110 end=0x00194348 symbol=FUN_00194110 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by hand: the delete calls (0xa00) take the tested global as argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: the delete calls (0xa00) take the tested global as argument (Ghidra dropped it); readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/challenge_tables.h"
 

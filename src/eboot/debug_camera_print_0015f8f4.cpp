@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015f8f4 end=0x0015fe3c symbol=FUN_0015f8f4 lang=c++ data=0x002de77c helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
 /* Prints the debug camera on the debug console: the speed, the list of targets of the open menu node, the lock and
    the numbers of the camera (position, target, objects, angle, distance and clip planes). */
 #pragma inline_depth(8)

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00155bb0 end=0x00155bf8 symbol=FUN_00155bb0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by hand: the flag global typed as a byte and the object address Ghidra dropped from the call restored; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: the flag global typed as a byte and the object address Ghidra dropped from the call restored; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_cmd.h"
 

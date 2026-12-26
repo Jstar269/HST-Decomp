@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e8ed8 end=0x001e8f98 symbol=FUN_001e8ed8 lang=c++ */
 /* Clone of src/eboot/shift_vec4_history_001dadf4.cpp (hstclone.py tag s10170158a1r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Shifts a three-entry Vec4 history at +0x90/+0xa0/+0xb0 (c = b, b = a), loads the newest entry from the vector
    at +0x10 of the object behind DAT_003e19f0 + 0x88, passes a copy of the oldest entry (c) to FUN_001e8f98 and
    finishes with FUN_001e9328(this). Matching idiom: Vec4 has a user ctor (`Vec4() {}`) and the newest entry is

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0012a254 end=0x0012a5cc symbol=FUN_0012a254 rodata=0x002c14a4 lang=c99 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. Matching idiom: the previous-mode copy reads the field through a one-int view (ModeHdr) so MWCC reloads it after the early test instead of reusing the compared value. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the previous-mode copy reads the field through a one-int view (ModeHdr) so MWCC reloads it after the early test instead of reusing the compared value. */
 
 struct Obj {
   char pad000[0x58];

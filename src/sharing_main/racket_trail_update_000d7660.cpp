@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d7660 end=0x000d7d78 symbol=FUN_000d7660 lang=c++ */
-/* Hand-written reconstruction: port of racket_trail_update_000d399c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of racket_trail_update_000d399c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Per-frame update of the four racket trails: every frame adds the line between two racket bones; when a swing
    starts, a new trail is made and gets extra lines before and after the racket along the bone directions. */
 #pragma inline_depth(8)

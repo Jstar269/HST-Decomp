@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022d6c0 end=0x0022d780 symbol=FUN_0022d6c0 lang=c++ */
-/* Hand-written reconstruction: clone of the source of node_pct_0021e14c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by hand, starting from the fm5 near miss: the /100 of the ratio is applied inside the null-checked block (the first division stays before the branch) and the clamp tests v > hi; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of node_pct_0021e14c.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent, starting from the fm5 near miss: the /100 of the ratio is applied inside the null-checked block (the first division stays before the branch) and the clamp tests v > hi; exact match verified; names and types await human review. */
 struct Node {
   unsigned char pad00[4];
   short f4;                   /* 0x04 */

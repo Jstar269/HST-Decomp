@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ae050 end=0x000ae574 symbol=FUN_000ae050 lang=c++ rodata=0x002bff38 */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Power of a shot: the percentage of the character's record for the shot kind and strength, changed by the state of the
    ball, the height at which it is hit, the run-up and the ground, then handed to the stat calculation. */
 #include "hst/ball.h"

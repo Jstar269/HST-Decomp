@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a220 end=0x0029a28c symbol=FUN_0029a220 lang=c++ */
 /* Clone of src/eboot/virtual_pointer_adjust_00288a84.cpp (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 struct Interface {
