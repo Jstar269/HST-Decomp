@@ -5,7 +5,9 @@
 #define STAT_RECORD_BYTES 0xa0
 
 typedef struct StatRecord {
-  char pad00[0x28];
+  char pad00[0x20];
+  int unk20;   /* 0x20 */
+  char pad24[4];
   int unk28;   /* 0x28 */
   int unk2c;   /* 0x2c */
   int unk30;   /* 0x30 */

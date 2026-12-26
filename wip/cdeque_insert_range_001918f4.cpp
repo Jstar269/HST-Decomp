@@ -106,15 +106,17 @@ struct CIter {
 };
 inline int operator-(const CIter &x, const CIter &y)
 {
-    T *f = x.first;
+    T *p = x.ptr;
     T *b = x.beg;
     T *e = x.end;
-    int d = x.ptr - y.ptr;
-    if (x.ptr >= f) {
-        if (y.ptr < f)
+    T *q = y.ptr;
+    T *f = x.first;
+    int d = p - q;
+    if (p >= f) {
+        if (q < f)
             d -= e - b;
     } else {
-        if (y.ptr >= f)
+        if (q >= f)
             d += e - b;
     }
     return d;
@@ -208,7 +210,9 @@ extern "C" void FUN_001918f4(Cdeque *self, Iter position, CIter first, CIter las
         return;
     Alloc a;
     unsigned cap0 = self->capacity();
-    if (self->size() + n <= cap0) {
+    unsigned need = self->size();
+    need += n;
+    if (need <= cap0) {
         Iter i = self->begin();
         unsigned pb = (unsigned)(position - i);
         unsigned pe = self->size() - pb;
@@ -273,19 +277,12 @@ extern "C" void FUN_001918f4(Cdeque *self, Iter position, CIter first, CIter las
     }
 }
 
-// WIP (2026-10-15, agent famL-01): 14 words from exact (695/695 words, frame/stack slots/control flow all
-// match). Remaining:
-//  * entry (8 words): retail loads first.ptr, last.ptr, then last.beg/end/first with last.ptr in t1 and
-//    last.first in a0 (`move s3,a0` scheduled after the last.ptr load); ours puts last.ptr in a0 and
-//    last.first in t1. Tried all 24 orders of the b/e/f/d locals in CIter operator- (fbed best), x.first used
-//    directly, xp/yp locals, by-value Distance() helpers with and without a random-access tag (tag adds a
-//    16-byte frame), f-only operator- with by-value copies.
-//  * `addu a1,v1,t3` (size + n) comes out as n + size whatever the source operand order (also tried a
-//    named sum, n as int then unsigned, `!(cap < sz)`, `capacity() - size() >= n`).
-//  * realloc loop-1 preheader: retail schedules `li t0,1` (operator< `true`) after `addu end; move ptr`,
-//    ours before (3 words). Tried j via direct-init/copy-init/named Iter, CIter(const Iter&) body-assignment
-//    orders (24), operator<(CIter, Iter), f-local operator<, position copied to a CIter first, const
-//    begin() returning CIter (worse: breaks the cap_ reload).
+// NEAR MISS (2026-12-25, lane big3): 3 words from exact (695/695); was 14. Solved: the entry (locals in the order
+// x.ptr, x.beg, x.end, y.ptr, x.first, difference in CIter operator-) and size + n (a sum of its own, `need += n`).
+// Open: in front of the first copy loop of the growing branch retail has "addu v1; move a2,a0; li t0,1", this source has
+// "li t0,1" (the `true` of operator<) two instructions earlier. About 45 forms tried. A CIter built directly from the
+// members (not converted from an Iter) puts the li in the right place, but then data and position swap a1/a2 (21 words).
+// The same function is 0x19e104 in the Sharing module and, for another element type, 0x26b69c.
 // Findings that got it from 660 to 14 differing words (see MWCC-NOTES 0x1918f4 line): the copy_backward
 // arguments' stack temporaries (sp+52/36) come from `Iter(*this) -= n` with `-=` forwarding to `+= -n`
 // (two reference-returning levels); `*(i - n)`/`k = i - n` must not use that form (`i[-n]` via
@@ -294,3 +291,9 @@ extern "C" void FUN_001918f4(Cdeque *self, Iter position, CIter first, CIter las
 // division select inside loops; begin()/end() non-const vs capacity() const stops the cap_ CSE; 4-pointer
 // iterator ctor (p, b, e, f) with begin() args right-to-left gives retail's register order; the realloc
 // copies iterate with a const_iterator converted from begin(); the n loop is `--n, ++p, ++size, ++first`.
+
+// 2026-12-25 (lane agy1224p6, 5 rounds / 28 variants): still 3 words (`li t0,1` scheduled before `addu v1; move a2,a0` in loop-1 preheader).
+// Ruled out: direct CIter cbegin()/cend() with 4-ptr ctors (pbef/bpfe/bepf/efpb/dcsi) and body-assign orders (all keep li t0,1 early
+// and swap a1/a2 -> 21 words; named return gives 3 words), while loops for loop 1/3, member operator<, post-inc in body, Iter instead
+// of CIter, increment-list reorder, by-value operator<, direct CIter/Iter operator<, cap_ before data_, swapped/ternary/local-bool operator<,
+// declaring j before p.

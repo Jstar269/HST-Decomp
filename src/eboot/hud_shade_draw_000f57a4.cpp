@@ -1,0 +1,111 @@
+/* HSTMATCH module=EBOOT.BIN start=0x000f57a4 end=0x000f5ba8 symbol=FUN_000f57a4 lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+/* Draws the players' name plates of the match display: the user's side first and, in a doubles match, the partners' plates. */
+#pragma inline_depth(8)
+
+struct Color { unsigned char r, g, b, a; };
+
+struct Rect {
+    unsigned color;
+    short x0, y0, x1, y1, z;
+};
+
+struct NamePlate {
+    char pad00[8];
+    int width;                          /* 0x08 */
+    int height;                         /* 0x0c */
+};
+
+struct HudPlayer {
+    char pad000[0x788];
+    NamePlate plate;                    /* 0x788 */
+};
+
+struct Game {
+    char pad00[0x70];
+    HudPlayer *player[4];               /* 0x70 */
+};
+
+struct Pane {
+    char pad00[0x60];
+    float x, y;                         /* 0x60 */
+    char pad68[0x10];
+    float alpha;                        /* 0x78 */
+};
+
+struct PlateHud {
+    char pad00[0x54];
+    unsigned char hidden;               /* 0x54 */
+    char pad55[3];
+    Pane *pane[2];                      /* 0x58 */
+    char pad60[0x80];
+    Rect *rect[4];                      /* 0xe0 */
+};
+
+struct MatchState {
+    char pad00[0x45];
+    unsigned char singles;              /* 0x45 */
+
+    bool IsDoubles() const { return !(singles != 0); }
+};
+
+extern Game *DAT_003386b0;
+extern MatchState *DAT_00338b44;
+
+extern "C" {
+void FUN_001031e8();
+void FUN_00051490(void *tex, int a, int b, int w, int h, int c, int d);
+void FUN_00051894(void *tex, Color col, float u0, float v0, float x0, float y0, float u1, float v1, float x1, float y1, float z);
+void FUN_0005185c(void *tex);
+}
+
+static inline void DrawRect(float px, float py, int width, float ax, float ay, void *tex, Rect *r, int u, int v)
+{
+    unsigned c = r->color;
+    Color col;
+    col.r = c;
+    col.g = c >> 8;
+    col.b = c >> 16;
+    col.a = c >> 24;
+    int w = r->x1 - r->x0;
+    int h = r->y1 - r->y0;
+    int ix = (int)(px + (float)r->x0 + ((1.0f - ax) * (float)w) / 2.0f);
+    int iy = (int)(py + (float)r->y0 + ((1.0f - ay) * (float)h) / 2.0f);
+    FUN_00051490(tex, 0, 0, 480, 272, 0, 0);
+    float scale = 32.0f / (float)width;
+    FUN_00051894(tex, col, (float)u, (float)v, (float)ix, (float)iy, (float)(u + w), (float)(v + h),
+                 (float)ix + ax * ((float)w * scale), (float)iy + ay * ((float)h * scale), (float)r->z);
+    FUN_0005185c(tex);
+}
+
+static inline void DrawPlate(const Pane *pane, NamePlate *plate, Rect *rect, int width)
+{
+    rect->color = ((unsigned)(unsigned char)(int)(128.0f * pane->alpha) << 24) | 0x808080;
+    DrawRect(pane->x, pane->y, width, 1.0f, 1.0f, plate, rect, 0, 0);
+}
+
+extern "C" void FUN_000f57a4(PlateHud *self)
+{
+    if (self->hidden)
+        return;
+    FUN_001031e8();
+    for (int i = 0; i < 2; i++) {
+        NamePlate *plate = &DAT_003386b0->player[i]->plate;
+        Rect *rect = self->rect[i];
+        int width = plate->width;
+        int height = plate->height;
+        rect->x1 = rect->x0 + width;
+        rect->y1 = rect->y0 + height;
+        const Pane *pane = self->pane[i];
+        DrawPlate(pane, plate, rect, width);
+        if (DAT_00338b44->IsDoubles()) {
+            NamePlate *plate = &DAT_003386b0->player[i + 2]->plate;
+            Rect *rect = self->rect[i + 2];
+            int width = plate->width;
+            int height = plate->height;
+            rect->x1 = rect->x0 + width;
+            rect->y1 = rect->y0 + height;
+            DrawPlate(pane, plate, rect, width);
+        }
+    }
+}

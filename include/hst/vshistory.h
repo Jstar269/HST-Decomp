@@ -15,12 +15,20 @@ struct Rep {
     int a, b, c;
 };
 
+#ifdef HST_TEXT_BANK_SHARING    /* hstp_trans_main.prx has the container functions elsewhere */
+#define REP_ASSIGN FUN_0019d090
+#define REP_DESTROY FUN_000463a0
+#else
+#define REP_ASSIGN FUN_00190880
+#define REP_DESTROY FUN_000462a0
+#endif
+
 extern "C" {
 Str *FUN_000031f0(Str *, const char *);
 void FUN_00003e04(Str *, const Str *);
 void FUN_00004138(Str *, int);
-void FUN_00190880(Rep *, const Rep *);
-void FUN_000462a0(Rep *, int);
+void REP_ASSIGN(Rep *, const Rep *);
+void REP_DESTROY(Rep *, int);
 }
 
 /* A string plus its container (24 bytes), built from a literal and copied by the out-of-line helpers. */
@@ -37,13 +45,13 @@ struct StrPair {
     }
     ~StrPair()
     {
-        FUN_000462a0(&r, -1);
+        REP_DESTROY(&r, -1);
         FUN_00004138(&s, 0);
     }
     StrPair &operator=(const StrPair &o)
     {
         FUN_00003e04(&s, &o.s);
-        FUN_00190880(&r, &o.r);
+        REP_ASSIGN(&r, &o.r);
         return *this;
     }
 };

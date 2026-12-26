@@ -161,6 +161,10 @@ def families(text: str) -> dict[str, set[str]]:
                 family = "LicenseRef-Newlib-UCB-BSD-3-Clause"
             elif "provided that the above copyright notice and this paragraph are" in flat:
                 family = "LicenseRef-Newlib-UCB-Advertising-Notice"
+            elif "%sccs.include.redist.c%" in flat:
+                # exit.c: Berkeley's redistribution notice, left as an unexpanded SCCS keyword. The file does not say
+                # which version, so it gets the one with the most conditions.
+                family = "LicenseRef-Newlib-UCB-BSD-4-Clause"
             else:
                 raise SystemExit(f"unrecognised University of California notice: {flat[:200]}")
             found[family].add(holder)

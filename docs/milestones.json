@@ -13,40 +13,40 @@
   {
    "id": "game-code",
    "title": "Game code matched",
-   "progress": 55.1877690260074,
-   "detail": "3,075,036 of 5,571,952 code bytes (191,128 B of Sony code kept out of this repository are not counted)",
+   "progress": 96.5820057456255,
+   "detail": "5,206,960 of 5,391,232 code bytes (371,848 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 54.00439195454622,
-   "detail": "3,075,036 of 5,694,048 code bytes (195,640 B of Sony code kept out of this repository are not counted)",
+   "progress": 94.44313851815093,
+   "detail": "5,206,960 of 5,513,328 code bytes (376,360 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-rebuild",
    "title": "PSP rebuild",
-   "progress": 45.6087595518889,
-   "detail": "4,077,715 of 8,940,640 image bytes from source in the whole-module build",
+   "progress": 46.54968310212879,
+   "detail": "4,077,715 of 8,759,920 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-moddable",
    "title": "Moddable PSP rebuild",
-   "progress": 45.57833667388464,
-   "detail": "4,074,995 of 8,940,640 image bytes from source in the relocated build",
+   "progress": 46.51863259025197,
+   "detail": "4,074,995 of 8,759,920 image bytes from source in the relocated build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "full-rebuild",
    "title": "Every module rebuilt",
-   "progress": 45.6087595518889,
-   "detail": "4,077,715 of 8,940,640 image bytes from source in the whole-module build",
+   "progress": 46.54968310212879,
+   "detail": "4,077,715 of 8,759,920 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },

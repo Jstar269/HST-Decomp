@@ -119,8 +119,8 @@ extern "C" void FUN_00222bb8(PrizeDisplay *self, int value54, int alt_layout)
     pane_walker = (PrizeDisplay *)((char *)pane_walker + 4);
   } while (i < PRIZE_PANE_COUNT);
   FUN_00103480(self);
-  FUN_000ffb3c(self->color, 1);
-  *self->color = 0xffffff;
+  FUN_000ffb3c(self->flash, 1);
+  self->flash->color = 0xffffff;
   PrizeRow *row = DAT_0034a268;
   for (int n = 0; n < PRIZE_ROW_COUNT; n++) {
     row->shown = 0;

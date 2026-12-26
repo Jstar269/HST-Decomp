@@ -73,7 +73,7 @@ denominator.
 
 | Tier | A byte is in this tier when | Measured <!-- hstprogress:begin completion-date -->2026-12-25<!-- hstprogress:end --> (public sources) |
 | --- | --- | --- |
-| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->33.151% (3,075,036 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
+| T1 | its function matches exactly in isolation (`hstmatch.py`) | <!-- hstprogress:begin completion-t1 -->56.135% (5,206,960 B<!-- hstprogress:end -->; code only, matched one function at a time; data is not counted in this tier) |
 | T2 | it is reproduced by the whole-module build from source (gates 1-4, 6) | <!-- hstprogress:begin completion-t2 -->43.961% (4,077,715 B<!-- hstprogress:end -->; code, data and relocation-table bytes the whole-module build produces from source, so it can exceed T1; retail-derived scaffolding is never counted; current public build reports, both game-module images identical and all generated relocation tables equal) |
 | T3 | T2, and the shifted build passes (gate 5) | <!-- hstprogress:begin completion-t3 -->43.931% (4,074,995 B<!-- hstprogress:end -->; shifted static checks and numeric-address scans passed for counted sources; shifted runtime not run) |
 | T4 = strict | T3, and the source is reviewed (gate 7) | <!-- hstprogress:begin completion-t4 -->0.000% (0 B)<!-- hstprogress:end --> |
@@ -81,7 +81,7 @@ denominator.
 **Byte-match and clean figures** (owner decision 2026-11-23). The byte-match figure is tier 1's code figure over the
 functions of the two game modules (the README's "Code matched"): every exact source counts and it never drops. The
 clean figure has the same denominator and counts a function's code bytes only when a clean source covers it:
-<!-- hstprogress:begin completion-clean -->44.673% (2,574,516 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
+<!-- hstprogress:begin completion-clean -->75.205% (4,334,152 of 5,763,080 B<!-- hstprogress:end -->). A source is not clean when it
 reaches a field through a fixed-offset pointer cast or when its note comments (the comments between the header and
 the code) mark a steering trick (`MATCH-PENDING matching idiom: <what>`, or `matching idiom:` in a note written before
 2026-11-23). `tools/hstclean.py` defines both precisely. A fixed-offset cast is a cast to a pointer type applied

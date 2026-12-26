@@ -16,7 +16,8 @@ typedef struct PadState {
     PadBits byte89; /* 0x89 */
     PadBits byte8a; /* 0x8a */
     PadBits byte8b; /* 0x8b */
-    char pad8c[4];
+    PadBits byte8c; /* 0x8c */
+    char pad8d[3];
     float stickX;   /* 0x90 */
     float stickY;   /* 0x94 */
 } PadState;

@@ -95,7 +95,7 @@ extern "C" void FUN_001a24ac()
             DAT_003eb048 = pl->prof;
             bool host = pl->remote == 0;
             if (host) {
-                const char *key = DAT_003eb048.key2;
+                const char *key = DAT_003eb048.key2.c;
                 Rec *r = FindRec(key);
                 if (r) {
                     *r = pl->rec1;
@@ -105,7 +105,7 @@ extern "C" void FUN_001a24ac()
                 case 1:
                 case 3:
                 case 5: {
-                    const char *key2 = DAT_003eb048.key3;
+                    const char *key2 = DAT_003eb048.key3.c;
                     Rec *r2 = FindRec(key2);
                     if (r2) {
                         *r2 = pl->rec2;

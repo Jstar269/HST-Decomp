@@ -11,7 +11,7 @@ void FUN_002267ac(Animator *self,ModeNode *node)
 {
   self->src = 0;
   self->node = node;
-  self->unk10 = 0;
+  self->quad = 0;
   if (self->node != 0) {
     self->x = (short)(int)node->x;
     self->y = (short)(int)node->y;

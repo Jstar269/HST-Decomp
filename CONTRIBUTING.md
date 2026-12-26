@@ -175,14 +175,15 @@ grep -l "start=0x<addr>" src/*/* wip/*
 functions a later Sony compiler built, used only when no gcc131/gcc171 profile matches; `cc=gcc404x-*`,
 `cc=gcc404d-*` and `cc=gcc333x-*` are for the Sony SDK functions a later Sony compiler built (`ins rt,$zero`), with
 `cc=gcc333xl-O2`/`cc=gcc333xb-O2`/`cc=gcc333xa-O2` for newlib sources, and are refused outside the SDK units of
-`data/sdk-gcc4-units.json`), the
+`data/sdk-gcc4-units.json`; `cc=gcc404n-O2` is for the 3D library only), the
 section placement keys
 above, `asm=vfpu` (inline
 VFPU asm, see the ground rules; the source then carries a line `/* Original inline VFPU asm: <reason> */` after the
 note) and the experimental `extra=`.
 
 **Line 2: the note.** Exactly one provenance note, and it must be true. "Hand-written" means a person wrote it; a
-source that started from a generated candidate names the generator tag.
+source that started from a generated candidate names the generator tag. In notes from before 26 December 2026,
+"Hand-written" also covers sources that the maintainer's AI agents wrote.
 
 - Written from scratch, or heavily restructured:
   `/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */`

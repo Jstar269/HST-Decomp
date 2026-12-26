@@ -19,7 +19,7 @@ struct ScoreSprite {
     void SetTile(int t) { tile = t; firstTile = t; }
 };
 
-struct ScoreVec4 { float x, y, z, w; };
+struct ScoreVec4 { float x, y, z, w; } __attribute__((aligned(16)));
 
 struct ScoreText {
     char pad00[0xf8];

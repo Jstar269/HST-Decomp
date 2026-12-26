@@ -20,7 +20,8 @@ instruction pasted as text is the thing to find):
                     with its library variants gcc333xl, gcc333xb and gcc333xa, 2026-12-25)
                     whose function [start, end) is not inside one of the SDK and library units of data/sdk-gcc4-units.json
                     (tools/hstsdkunits.py): game code keeps mwccpsp. gcc171n and gcc333xn (-fno-strict-aliasing) are
-                    bound to that file's "no_strict_aliasing" ranges, the sound library, in the same way
+                    bound to that file's "no_strict_aliasing" ranges, the sound library, in the same way; gcc404n (the
+                    same option) to "no_strict_aliasing_gcc4", the display-list and model library
 
 Tagged but allowed:
 
@@ -132,7 +133,9 @@ NEW_SOURCE_REFUSALS = {"steer-pragma-undeclared", "steer-pragma-unscoped"}
 SDK_ONLY_PROFILES = {"gcc404x", "gcc404d", "gcc333x", "gcc333xl", "gcc333xb", "gcc333xa"}
 # families allowed only inside that file's "no_strict_aliasing" ranges (the sound library)
 NO_ALIASING_PROFILES = {"gcc171n", "gcc333xn"}
-# GCC families allowed at any address; a gcc family in none of the three sets is refused until it is put in one
+# families allowed only inside its "no_strict_aliasing_gcc4" ranges (the display-list and model library)
+NO_ALIASING_GCC4_PROFILES = {"gcc404n"}
+# GCC families allowed at any address; a gcc family in none of these sets is refused until it is put in one
 OPEN_PROFILES = {"gcc131", "gcc131x", "gcc171", "gcc171x", "gcc171l", "gcc402x"}
 SDK_UNITS_FILE = Path("data") / "sdk-gcc4-units.json"
 _sdk_units: dict = {}
@@ -560,7 +563,8 @@ def check_text(text: str, header: dict | None = None, tree: str = "src", root: P
     if tree == "src" and header is not None and "extra" in header:
         findings.append(Finding("extra-header", REFUSE, 1, f'extra="{header["extra"]}"'))
     family = str(header.get("cc", "")).partition("-")[0] if header is not None else ""
-    table = "modules" if family in SDK_ONLY_PROFILES else "no_strict_aliasing" if family in NO_ALIASING_PROFILES else ""
+    table = ("modules" if family in SDK_ONLY_PROFILES else "no_strict_aliasing" if family in NO_ALIASING_PROFILES
+             else "no_strict_aliasing_gcc4" if family in NO_ALIASING_GCC4_PROFILES else "")
     if table and not in_sdk_unit(header, root, table):
         findings.append(Finding(f"{family}-outside-sdk", REFUSE, 1, f'cc={header["cc"]} module={header.get("module")} '
                                 f'start={header.get("start")}'))

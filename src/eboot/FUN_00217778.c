@@ -11,7 +11,7 @@ void FUN_00217778(Animator *self,int src)
 {
   self->src = src;
   self->node = 0;
-  self->unk10 = 0;
+  self->quad = 0;
   if (self->src != 0) {
     self->x = 0;
     self->y = 0;

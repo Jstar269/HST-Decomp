@@ -1,0 +1,64 @@
+/* HSTMATCH module=EBOOT.BIN start=0x000b4710 end=0x000b49ec symbol=FUN_000b4710 lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the cast of the first iterator (only form that copies it through its home slot; the same as in inplace_merge_000b5900.cpp). */
+/* Looks like a container or algorithm template; its origin is not proven. */
+/* Library algorithm: stable sort of 80-byte records with a temporary buffer: insertion sort up to 20 of them; both
+   halves through the buffer when it is large enough, else recursion and a merge in place. */
+#include "hst/draw_sort.h"
+
+#pragma inline_depth(8)
+
+extern "C" {
+Rec *FUN_000b42ac(It *);                                /* operator* */
+void FUN_000b41b8(Rec *, Rec *);                        /* swap */
+void FUN_000b4578(It first, It last, Comp comp);        /* insertion sort */
+void FUN_000b5ee8(It first, It last, BufferIt out, Comp comp);     /* sorts into the buffer */
+It FUN_000b55a0(BufferIt first1, BufferIt last1, BufferIt first2, BufferIt last2, It out, Comp comp);
+void FUN_000b5900(It first, It middle, It last, Comp comp, int len1, int len2, BufferIt buffer, BufferIt end);
+void FUN_000b4710(It first, It last, BufferIt buffer, BufferIt end, Comp comp);
+}
+
+static inline It &operator--(It &it) { --it.p; return it; }
+static inline BufferIt &operator+=(BufferIt &it, int n) { it.p += n; return it; }
+static inline void Copy(BufferIt &to, const BufferIt &from) { to.p = from.p; to.buffer = from.buffer; }
+static inline BufferIt operator+(const BufferIt &it, int n)
+{
+    BufferIt moved;
+    Copy(moved, it);
+    moved += n;
+    return moved;
+}
+static inline int DistanceOf(const BufferIt &first, const BufferIt &last, RandomAccessTag) { return last - first; }
+static inline int Distance(const BufferIt &first, const BufferIt &last) { return DistanceOf(first, last, RandomAccessTag()); }
+static inline bool Less(Comp c, const Rec &a, const Rec &b) { return c(a, b); }
+static inline void Swap3(It a, const It &c) { It b; b = c; FUN_000b41b8(FUN_000b42ac(&a), FUN_000b42ac(&b)); }
+static inline void Swap2(It &a, It &b) { Swap3(a, b); }
+static inline void IterSwap(It &a, It &b) { Swap2(a, b); }
+
+extern "C" void FUN_000b4710(It first, It last, BufferIt buffer, BufferIt end, Comp comp)
+{
+    int n = last - first;
+    if (n > 1) {
+        if (n == 2) {
+            --last;
+            if (Less(comp, *last, *first))
+                IterSwap(*(It *)&first.p, last);
+            return;
+        }
+        if (n <= 20) {
+            FUN_000b4578(first, last, comp);
+            return;
+        }
+        int half = n - n / 2;
+        It middle = first;
+        Advance(middle, half);
+        if (n <= Distance(buffer, end)) {
+            FUN_000b5ee8(first, middle, buffer, comp);
+            FUN_000b5ee8(middle, last, buffer + half, comp);
+            FUN_000b55a0(buffer, buffer + half, buffer + half, buffer + n, first, comp);
+        } else {
+            FUN_000b4710(first, middle, buffer, end, comp);
+            FUN_000b4710(middle, last, buffer, end, comp);
+            FUN_000b5900(first, middle, last, comp, middle - first, last - middle, buffer, end);
+        }
+    }
+}

@@ -27,8 +27,9 @@ G4HOME = "/synthetic/lbp-gcc4"
 GCC402X = {f"gcc402x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
 GCC404X = {f"gcc404x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
 GCC404D = {f"gcc404d-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
+GCC404N = {"gcc404n-O2", "gcc404n-Os"}
 GCC333X = {f"gcc333x-{o}" for o in ("O0", "O1", "O2", "O3", "Os")} | {f"gcc333x{v}-O2" for v in "abln"}
-OPEN_SOURCE = GCC402X | GCC404X | GCC404D | GCC333X
+OPEN_SOURCE = GCC402X | GCC404X | GCC404D | GCC404N | GCC333X
 
 
 class GccProfileTests(unittest.TestCase):
@@ -52,7 +53,7 @@ class GccProfileTests(unittest.TestCase):
 
     def test_optimizing_profiles_are_unchanged(self) -> None:
         profiles = hstmatch.gcc_profiles()
-        self.assertEqual(len(profiles), 44)
+        self.assertEqual(len(profiles), 46)
         self.assertEqual(profiles["gcc171-O2"]["flags"], "-O2 -G0 -fno-merge-constants")
         self.assertEqual(profiles["gcc171x-O2"]["flags"], "-O2 -G0 -fno-merge-constants -mext")
         self.assertEqual(profiles["gcc131-Os"]["flags"], "-Os -G0 -fno-merge-constants")
@@ -115,6 +116,13 @@ class GccProfileTests(unittest.TestCase):
         for name in GCC404D:
             self.assertEqual(profiles[name]["driver"], f"{G4HOME}/psp-gcc-4.0.4d/bin/psp-gcc")
             self.assertEqual(profiles[name]["flags"], profiles[name.replace("404d", "404x")]["flags"])
+
+    def test_gcc404n_is_gcc404d_without_strict_aliasing(self) -> None:
+        profiles = hstmatch.gcc_profiles()
+        for name in GCC404N:
+            base = profiles[name.replace("404n", "404d")]
+            self.assertEqual(profiles[name]["driver"], base["driver"])
+            self.assertEqual(profiles[name]["flags"], base["flags"] + " -fno-strict-aliasing")
 
     def test_gcc333x_is_this_projects_gcc_333_with_its_library_variants(self) -> None:
         """Owner decision 2026-12-25: gcc333x-* (psp-gcc-3.3.3x, toolchain/gcc33/) for Sony SDK code only."""

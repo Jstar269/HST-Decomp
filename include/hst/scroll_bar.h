@@ -2,6 +2,9 @@
 #define HST_SCROLL_BAR_H
 /* Vertical scroll bar made of eight sprites: two arrows, the rail and the knob (each with end caps). */
 #include "hst/progress_frame.h"
+#ifdef HST_SPRITE_ASSERT
+#include "hst/sprite_assert.h"
+#endif
 
 struct SpriteRec {
     int a;
@@ -23,7 +26,8 @@ struct ScrollBar {
     virtual void SetPos(int);
     char pad04[0xc];
     FramePart **parts;      /* 0x10 */
-    char pad14[0x4c];
+    int count;              /* 0x14 */
+    char pad18[0x48];
     float originX;          /* 0x60 */
     float originY;          /* 0x64 */
     char pad68[0x68];
@@ -33,6 +37,14 @@ struct ScrollBar {
     int unkdc;
     int unke0;
     FramePart *&At(unsigned i) { return parts[i]; }
+#ifdef HST_SPRITE_ASSERT
+    void Check(int sprite_index) const { CHECK_SPRITE; }
+    FramePart *GetSprite(int sprite_index)
+    {
+        CHECK_SPRITE;
+        return At(sprite_index);
+    }
+#endif
 };
 
 #endif

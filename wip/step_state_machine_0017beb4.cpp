@@ -164,3 +164,10 @@ extern "C" int FUN_0017beb4(Self *self, int idx, int idx2, Self *other, int p5, 
 //  `cur` and `next` are volatile members (retail reloads self->next and self->cur around the stores); the c-clamp is `int c; if (idx >= 0 && idx < 15) c = tab[idx + 0x1025]; else c = 1;` with `unsigned char *tab` (the `if (idx < 0) ... else if (idx < 15)` chain compiles to the bgezl form);
 //  FUN_000937f0 declared (Sub *, float, int) so addiu a0 precedes mov.s f12; `if (other->objA != 0) fv = objA->f108; else fv = 0.0f;`; the volatile reloads give retail's delay-slot loads on the state==5 branch.
 // near miss from lane sn6 (unreviewed)
+
+// 2026-12-25 (lane agy1224p6, 11 rounds / ~60 variants): still 7 words (oi=s0, objB=s2 vs retail objB=s0, oi=s2).
+// Ruled out: inline_depth(8)/(4) with Arm/Arm2/Play4/DoCase4/UnifiedPlay helpers, inline GetOwnerIdx (depth 1 & 2, int and int&),
+// inline GetA/GetB, Play/Both/Tail2 helpers, Table::GetKind member inline, oi as long/struct/switch-scope/top-of-func,
+// Pair struct for a/b, bool flag, early return in case 4, default before case 4, Kind nested/or/ternary/init-1.
+// UnifiedPlay with `int flag; Part *a; Part *b;` gave oi=s0, objB=s1, objA=s2, flag=s3 (10 words), confirming objB<objA<flag
+// follows reverse declaration order while oi always takes s0 because it is live across 4 calls.

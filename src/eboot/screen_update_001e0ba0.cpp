@@ -56,7 +56,7 @@ extern "C" void FUN_001e0ba0(ResultScene *s)
         FUN_00217940(&s->anim554);
         FUN_00217940(&s->anim5e0);
         FUN_00217940(&s->anim66c);
-        if (s->anim66c.block3c.done != 0) {
+        if (s->anim66c.scale.head.done != 0) {
             FUN_002178d4(&s->anim66c);
             FUN_000ffb3c(s->unk270, 1);
         }

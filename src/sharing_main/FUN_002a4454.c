@@ -7,7 +7,7 @@
 void FUN_002a4454(SlotListObj *self)
 {
   self->unk40 = 0;
-  self->unk04 = 0x41f00000;
-  self->unk08 = 0x41f00000;
+  self->duration = 30.0f;
+  self->unk08 = 30.0f;
   self->unk38 = 0;
 }

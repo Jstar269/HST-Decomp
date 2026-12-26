@@ -32,7 +32,7 @@ extern "C" void FUN_0021cf48(CellSprite *self)
     if (self->texture != 0) {
       width = self->texture->unk08;
       color = self->color;
-      state = self->stateA;
+      state = self->state[0];
       perRow = width / CELL_SIZE;
       cell = self->cell;
       *color = (unsigned char)(int)(state->unk78 * 128.0f) << 0x18 | 0x808080;

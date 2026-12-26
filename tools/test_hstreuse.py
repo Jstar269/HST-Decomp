@@ -168,6 +168,12 @@ class CheckCommandTests(unittest.TestCase):
         self.assertEqual(entry.expression, "LicenseRef-Newlib-Red-Hat-2001")
         self.assertEqual(entry.copyrights, ["Copyright (c) 2001 Red Hat, Inc."])
 
+    def test_the_unexpanded_berkeley_notice_gets_the_strictest_licence(self) -> None:
+        text = ("/*\n * Copyright (c) 1990 Regents of the University of California.\n * All rights reserved.\n *\n"
+                " * %sccs.include.redist.c%\n */\n")
+        self.assertEqual(R.families(text), {
+            "LicenseRef-Newlib-UCB-BSD-4-Clause": {"Copyright (c) 1990 Regents of the University of California"}})
+
     def test_gnu_text_needs_a_gpl_annotation(self) -> None:
         self.add("src/eboot/__adddf3_0002166c.c", GAME + "/* Copyright (C) 1994 Free Software Foundation, Inc. */\n"
                  "double f(double a) { return a; }\n")

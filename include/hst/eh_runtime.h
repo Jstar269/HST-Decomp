@@ -62,4 +62,19 @@ typedef struct ActionIterator {   /* 336 bytes */
     ThrowContext context;         /* 0x18 */
 } ActionIterator;
 
+/* What the catch block of a function keeps when an exception broke the function's specification. */
+typedef struct UnexpectedRecord { /* 24 bytes */
+    CatchRecord caught;           /* 0x00 */
+    int unk0c[2];
+    unsigned char *action;        /* 0x14 the specification's action */
+} UnexpectedRecord;
+
+/* An exception specification, read from its action. */
+typedef struct Specification {    /* 16 bytes */
+    unsigned int count;           /* 0x0 number of allowed types */
+    unsigned int offset;          /* 0x4 of the landing pad in the function */
+    unsigned int target;          /* 0x8 frame offset of the UnexpectedRecord */
+    unsigned char *types;         /* 0xc addresses of the types' names, not aligned */
+} Specification;
+
 #endif

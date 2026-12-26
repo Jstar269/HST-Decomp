@@ -12,13 +12,13 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 14,653 sources (measured 2026-12-25), 7,517 are address-substituted **clones** of another matched source
+- Of the 15,932 sources (measured 2026-12-25), 7,585 are address-substituted **clones** of another matched source
   (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,875 are such
-  translations corrected by hand, 3,932 are hand-written, 136 are instances of container templates, and 130 are newlib
-  library functions translated from newlib sources (61 more are clones of them, counted among the clones), and 10 have
+  translations corrected by hand, 5,041 are hand-written, 136 are instances of container templates, and 232 are newlib
+  library functions translated from newlib sources (62 more are clones of them, counted among the clones), and 10 have
   no known note kind.
-- 191 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; all others are game code
-  compiled with Metrowerks `mwccpsp`.
+- 294 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,636 are game code compiled
+  with Metrowerks `mwccpsp`, and 2 are of origin class `mw-runtime`.
   <!-- hstprogress:end -->
 - Some SDK functions use the Allegrex `ins rd,$zero,...` instruction, which neither published Sony `psp-gcc` kit
   emits (nor does a current GCC in the same way); they cannot be matched until a later kit is available (see
@@ -328,6 +328,14 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   same GCC 4.0.4 with 16 measured changes (its `toolchain/gcc4/PROVENANCE.json`, build `psp-gcc-4.0.4d`, adopted there by the owner with pull request 35 of the private LBP tree, 2026-12-25: `cc1`
   `cf939cf602791fc4...`, `cc1plus` `c5d12b852a620cb2...`), same flags. It is a profile of its own, so no `gcc404x` proof
   changes; try it when `gcc404x` leaves a near miss.
+  `gcc404n-O2`/`Os` (2026-12-25) is `gcc404d` with `-fno-strict-aliasing`, for the 3D library only (the
+  `no_strict_aliasing_gcc4` range of `data/sdk-gcc4-units.json`, EBOOT.BIN 0x28d90-0x42698). Evidence: 0x2c38c, 0x2ccdc,
+  0x30428 and 0x3dab4 match only with the flag. Two sources of the range, 0x2ff6c and 0x30090, change with it and keep
+  `gcc404x`; from 0x31b48 on none does.
+  Owner decision 2026-12-25: the SDK-only profiles are allowed in every library block that is proven as a whole, from its
+  first function to its last. The blocks are EBOOT.BIN 0x1f860-0x42698 and 0x29692c-0x29a468 and the same objects in the
+  Sharing module (0x1f888-0x426c0, 0x2a5bbc-0x2a96f8); `tools/hstsdkunits.py` has the evidence for each. This says which
+  compilers may be used there and nothing about the class of a source.
   `gcc333x-O0`/`O1`/`O2`/`O3`/`Os` (owner decision 2026-12-25) is SDK-ONLY: `psp-gcc-3.3.3x`, GNU GCC 3.3.3 with this
   repository's own Allegrex patch ([`toolchain/gcc33/`](../toolchain/gcc33/README.md): sources, patches, hashes,
   measurements). It is not Sony's compiler, but without `-mins-clear` it writes the same assembly as Sony's 1.7.1 kit
@@ -341,8 +349,9 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`-fno-builtin -falign-loops=64`) is for the two C library functions that start on a 64-byte boundary and hold a run
   of `nop` before a label on one, `exit` (0xef40) and `__getreent` (0x11600); they match only with the option.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-25, the public sources use `mwcc219` (14,462 sources), `gcc171-O2` (150 sources), `gcc171x-O2` (24
-  sources), `gcc171l-O2` (15 sources) and `gcc171x-O1` (2 sources).
+  Measured 2026-12-25, the public sources use `mwcc219` (15,638 sources), `gcc171-O2` (150 sources), `gcc333xb-O2` (94
+  sources), `gcc171x-O2` (24 sources), `gcc171l-O2` (16 sources), `gcc333xl-O2` (6 sources), `gcc171x-O1` (2 sources)
+  and `gcc333xa-O2` (2 sources).
   <!-- hstprogress:end -->
 - `rodata=0xADDR`, `data=`, `sdata=`, `bss=`, `sbss=`: where the object's sections go when the function refers to
   them; the matcher then also requires the placed `.rodata`/`.data`/`.sdata` bytes to equal retail.
@@ -517,6 +526,14 @@ sides of it have that class; a draft with another class keeps it.
 | `gcc-unattributed` | `psp-gcc`-built code of `EBOOT.BIN` or the Sharing module that is not newlib: treated as Sony SDK until it is attributed |
 
 `python tools/hstorigin.py` prints the current number of sources, source bytes and retail code bytes of each class.
+
+Fifteen accepted sources resemble a draft of October 2026 whose header does not say who or what wrote it (early draft,
+tool not recorded). Found on 2026-12-25 by comparing the texts; the sources match and keep their class. In `src/eboot/`:
+`dbg_add_mode_value_002796b4.c`, `init_stages_002905bc.cpp`, `screen_state_update_001cad08.cpp`,
+`setup_timed_effect_001c25b0.cpp`, `power_callback_00291434.cpp`, `ctor_002291cc.cpp`, `fade_step_000f0384.c`,
+`spawn_00134414.cpp`, `vec_append_fast_000d8c98.cpp`. In `src/sharing_main/`: `blend_band_check_000ada38.cpp`,
+`lane_motion_band_000ac150.cpp`, `loop_flags_sync_0017c6e8.c`, `pow_blend_curve_000bd070.cpp`,
+`rotate_fwd_00110120.cpp`, `sync_player_profile_001a24ac.cpp`.
 
 `python tools/hstpublish.py --out DIR` copies the tracked files into a would-be public tree in `DIR` (a new or empty
 directory), leaving out the `sony-prx`, `sony-middleware-sgx` and `gcc-unattributed` sources, the maintainer-only paths (below), anything git

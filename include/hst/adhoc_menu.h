@@ -10,17 +10,26 @@ typedef struct UiWidget {
   int unkd8;                    /* 0xd8 */
   char paddc[0xf8 - 0xdc];
   void *unkf8;                  /* 0xf8 */
-  char padfc[0x114 - 0xfc];
+  short left;                   /* 0xfc place of the text */
+  short top;
+  short right;                  /* 0x100 */
+  short bottom;
+  char pad104[0x114 - 0x104];
   unsigned char unk114;         /* 0x114 */
   char pad115[0x138 - 0x115];
   int unk138;                   /* 0x138 */
+  char pad13c[0x14c - 0x13c];
+  unsigned char unk14c;         /* 0x14c */
 } UiWidget;
 
 /* Named item found in a group. */
 typedef struct Item {
-  char pad0[4];
-  short value;                  /* 0x04 */
-  char pad6[0x20 - 6];
+  int unk0;
+  short value;                  /* 0x04 left edge */
+  short top;                    /* 0x06 */
+  short right;                  /* 0x08 */
+  short bottom;                 /* 0x0a */
+  char padc[0x20 - 0xc];
   UiWidget *widget;             /* 0x20 */
   int unk24;                    /* 0x24 */
   int unk28;                    /* 0x28 */

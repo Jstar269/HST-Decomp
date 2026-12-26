@@ -5,6 +5,6 @@
 /* Clear the flags of the block at +0x3c. */
 void FUN_0021791c(Animator *self)
 {
-  self->block3c.active = 0;
-  self->block3c.done = 0;
+  self->scale.head.active = 0;
+  self->scale.head.done = 0;
 }

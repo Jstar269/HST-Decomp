@@ -12,7 +12,9 @@ docs/GUIDE.md "Source conventions").
 A unit is a maximal run of functions, in address order, none of which is game code, that contains at least one
 function using Allegrex `ins rt,$zero,pos,size` (the later Sony compiler's signature, which no Sony kit emits).
 EVIDENCE_UNITS lists further ranges by hand, each with its reason: SDK or library code without `ins $zero` (who wrote
-the 3D library there is not known) that is proven GCC 4.0 code because sources there match only with a GCC 4.0 build. Such a range holds no function with a mwccpsp source.
+the 3D library there is not known) that is proven GCC 4.0 code because sources there match only with a GCC build. Owner decision 2026-12-25: a library block that is proven as a
+whole is one such range, from its first function to its last, with the small functions that both compilers give.
+Derived units inside such a range are left out, because the range covers them.
 A function is game code when an installed source compiles it with mwccpsp (no cc= or cc=mwcc*), or, when it has no
 source, when tools/hstfamily.py predicts mwccpsp for it (try/family-predictions.json, probability at least 0.5) and it
 has no `ins $zero`. The file is part of the toolchain lock (tools/hstproof.py COMPARISON_CODE): a change to it is a
@@ -38,23 +40,21 @@ MODULES = {"EBOOT.BIN": "eboot", "hstp_trans_main.prx": "sharing_main"}
 # (start, end, reason) per module; the Sharing module holds the same objects 0x28 bytes higher
 EVIDENCE_UNITS = {
     "EBOOT.BIN": [
-        (0x28D90, 0x2B3C4, "vector/collision library: 20 sources of 0x28d90-0x2c520 need gcc402x-O2 (no Sony kit fits) and 4 "
-                           "(0x28d90, 0x28f50, 0x298b4, 0x2b2f4) only gcc404d-O2 (2026-12-25); no mwccpsp source in the range"),
-        (0x2B480, 0x2B4BC, "same library; 0x2b3c4 before it waits for the owner's decision"),
-        (0x2B55C, 0x2C520, "same library; 0x2b4bc before it waits for the owner's decision"),
-        (0x2CCDC, 0x2CE70, "same library: 0x2cdc0 needs gcc402x-O2; no mwccpsp source in the range"),
-        (0x3EB1C, 0x401EC, "view and culling library: 0x3ee8c matches gcc402x, gcc404x and gcc404d but no Sony kit (2 words off), "
-                           "0x3f0c8 only gcc404d-O2 (2026-12-25); no mwccpsp source in the range"),
-        (0x423B8, 0x42698, "end of the GE command library of the unit before it: 0x423d0 matches only with gcc404d-O2 "
-                           "(2026-12-25); no mwccpsp source in the range"),
+        (0x1F860, 0x28D90, "library block (owner decision 2026-12-25), first part: libgcc from 0x1f89c, then the picture loaders "
+                           "and helpers of the 3D library; 48 sources from 0x22440 on match only with GCC, none only with "
+                           "mwccpsp but one 20-byte leaf that GCC also gives. It starts where the unit of libgcc starts"),
+        (0x28D90, 0x42698, "library block (owner decision 2026-12-25), the 3D library (strings I3D_I3C, I3D_BIN, I3D_I3M) built "
+                           "with GCC 4.0: 0x28d90, the first function, and 0x423d0, 80 bytes from the end, match only with "
+                           "gcc404d-O2; sources all through the range match only with GCC. The game's own code starts at "
+                           "0x429a0; what lies between is open and stays outside"),
+        (0x29692C, 0x29A468, "save data and MD5 library (owner decision 2026-12-25; strings PARAM.SFO, fatms0:): 0x29692c, the "
+                             "first function, and 0x29a438, the last, match gcc171-O3; 26 sources match only with GCC, none only "
+                             "with mwccpsp"),
     ],
     "hstp_trans_main.prx": [
-        (0x28DB8, 0x2B3EC, "the same library as EBOOT.BIN 0x28d90-0x2b3c4"),
-        (0x2B4A8, 0x2B4E4, "the same library as EBOOT.BIN 0x2b480-0x2b4bc"),
-        (0x2B584, 0x2C548, "the same library as EBOOT.BIN 0x2b55c-0x2c520"),
-        (0x2CD04, 0x2CE98, "the same library as EBOOT.BIN 0x2ccdc-0x2ce70"),
-        (0x3EB44, 0x401BC, "the same library as EBOOT.BIN 0x3eb1c-0x401ec; the unit of 0x401bc follows"),
-        (0x423E0, 0x426C0, "the same library as EBOOT.BIN 0x423b8-0x42698"),
+        (0x1F888, 0x28DB8, "the same library as EBOOT.BIN 0x1f860-0x28d90"),
+        (0x28DB8, 0x426C0, "the same library as EBOOT.BIN 0x28d90-0x42698"),
+        (0x2A5BBC, 0x2A96F8, "the same library as EBOOT.BIN 0x29692c-0x29a468 (0xf290 higher)"),
     ],
 }
 # The sound library, built with -fno-strict-aliasing: the only ranges where gcc171n-O2 and gcc333xn-O2 are allowed.
@@ -65,6 +65,10 @@ NO_STRICT_ALIASING = {
                            "source of the range changes with the flag (2026-12-25). It holds a few mwccpsp sources of 8 "
                            "to 20 bytes, which are no proof of game code: most match gcc171 too")],
 }
+# The 3D library, built with GCC 4.0 and -fno-strict-aliasing: gcc404n-* is allowed only in the units inside these bounds
+# (owner decision 2026-12-25). Evidence: 0x2c38c, 0x2ccdc, 0x30428 and 0x3dab4 match only with the flag. From 0x31b48 on
+# no accepted GCC source changes with it; before that two do (0x2ff6c, 0x30090), so those two files keep gcc404x.
+NO_STRICT_ALIASING_GCC4 = {"EBOOT.BIN": (0x28D90, 0x42698), "hstp_trans_main.prx": (0x28DB8, 0x426C0)}
 HDR = re.compile(r"/\*\s*HSTMATCH\s+(.*?)\*/", re.S)
 
 
@@ -134,13 +138,23 @@ def evidence_units(module: str, table: dict = EVIDENCE_UNITS) -> list[dict]:
              "ins_functions": [], "reason": reason} for lo, hi, reason in table.get(module, [])]
 
 
+def merge(derived: list[dict], evidence: list[dict]) -> list[dict]:
+    """Both kinds in address order, without the derived units that lie inside an evidence unit."""
+    return sorted([u for u in derived if not any(e["start"] <= u["start"] and u["end"] <= e["end"] for e in evidence)]
+                  + evidence, key=lambda u: u["start"])
+
+
 def build() -> dict:
     pred = json.loads((ROOT / "try" / "family-predictions.json").read_text(encoding="utf-8"))["predictions"]
+    all_units = {m: merge(units(m, pred), evidence_units(m)) for m in MODULES}
     return {"schema": SCHEMA,
             "meaning": "address ranges [start, end) of SDK and library code where the SDK-only GCC profiles are allowed (tools/hstgate.py)",
             "method": "tools/hstsdkunits.py (see its docstring)",
-            "modules": {m: sorted(units(m, pred) + evidence_units(m), key=lambda u: u["start"]) for m in MODULES},
-            "no_strict_aliasing": {m: evidence_units(m, NO_STRICT_ALIASING) for m in MODULES}}
+            "modules": all_units,
+            "no_strict_aliasing": {m: evidence_units(m, NO_STRICT_ALIASING) for m in MODULES},
+            "no_strict_aliasing_gcc4": {m: [{"start": u["start"], "end": u["end"]} for u in all_units[m]
+                                            if lo <= int(u["start"], 16) and int(u["end"], 16) <= hi]
+                                        for m, (lo, hi) in NO_STRICT_ALIASING_GCC4.items()}}
 
 
 def main() -> int:

@@ -7,6 +7,9 @@
 /* Object with a virtual setter taking one int (vtable slot 1); the class body lives in the C++ sources. */
 typedef struct ResultSwitch ResultSwitch;
 
+/* Number drawn with a row of digit pictures; the class body lives in the C++ sources. */
+typedef struct ResultNumber ResultNumber;
+
 /* Display object with two integer values (numbers shown by the score pair). */
 typedef struct ScoreBox {
   char pad00[0x24];
@@ -42,16 +45,18 @@ typedef struct ResultObj {
   u8 unk114;   /* 0x114 */
 } ResultObj;
 
-/* One 0x14-byte row of the result screen's row table; only the widget handle is used here. */
+/* One 0x14-byte row of the result screen's row table; the screen shows picture `first` + n in it. */
 typedef struct ResultRow {
   void *widget; /* 0x00 */
-  char pad04[0x10];
+  int first;    /* 0x04 first picture of the row */
+  char pad08[0xc];
 } ResultRow;
 
-/* One 12-byte cell; only the widget handle is used here. */
+/* One 12-byte cell. */
 typedef struct ResultCell {
   void *widget; /* 0x00 */
-  char pad04[8];
+  ResultNumber *number; /* 0x04 */
+  char pad08[4];
 } ResultCell;
 
 typedef struct ResultScreen {
@@ -63,11 +68,16 @@ typedef struct ResultScreen {
   void *unk810; /* 0x810 deleted at teardown */
   char pad814[0x1a0];
   void *unk9b4; /* 0x9b4 deleted at teardown */
-  char pad9b8[0x14];
+  char pad9b8[4];
+  ResultSwitch *page2; /* 0x9bc shown on page 2 */
+  ResultSwitch *page1; /* 0x9c0 shown on page 1 */
+  char pad9c4[8];
   ResultRow row[0x7b]; /* 0x9cc */
   ResultCell cellA[4]; /* 0x1368 */
-  ResultCell cellB[14]; /* 0x1398 at least 14 entries are used */
-  char pad1440[0x31c];
+  ResultCell cellB[60]; /* 0x1398 */
+  int best1[7][4]; /* 0x1668 marks of the best values on page 1 */
+  int best2[7][4]; /* 0x16d8 the same for page 2 */
+  char pad1748[0x14];
   void *unk175c; /* 0x175c deleted at teardown */
   char pad1760[0x1f4];
   void *unk1954; /* 0x1954 deleted at teardown */

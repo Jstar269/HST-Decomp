@@ -9,16 +9,24 @@
 typedef struct AnimHead {
   u8 active;    /* 0x00 */
   u8 done;      /* 0x01 */
-  char pad02[2];
+  u8 bounce;    /* 0x02 there and back (scale block only) */
+  char pad03;
   int duration; /* 0x04 */
   int counter;  /* 0x08 */
 } AnimHead;     /* size 0xc */
 
 typedef struct AnimPos {
   AnimHead head;
-  short to[4];  /* 0x0c */
+  short to[4];  /* 0x0c x, y at the start, then x, y at the end */
   short cur[2]; /* 0x14 */
 } AnimPos;      /* size 0x18 */
+
+typedef struct AnimScale {
+  AnimHead head;
+  float from;   /* 0x0c */
+  float to;     /* 0x10 */
+  float cur;    /* 0x14 */
+} AnimScale;    /* size 0x18 */
 
 typedef struct AnimColor {
   AnimHead head;
@@ -34,6 +42,12 @@ typedef struct AnimPair {
   char pad12[2];
 } AnimPair;     /* size 0x14 */
 
+/* A coloured quad that is moved instead of a node. */
+typedef struct AnimQuad {
+  u32 color;    /* 0x00 */
+  short x0, y0, x1, y1; /* 0x04 */
+} AnimQuad;
+
 typedef struct Animator {
   int src;            /* 0x00 */
   ModeNode *node;     /* 0x04 placed node whose x/y seed the position */
@@ -41,11 +55,12 @@ typedef struct Animator {
   short y;            /* 0x0a */
   u16 unk0c;          /* 0x0c */
   char pad0e[2];
-  int unk10;          /* 0x10 */
-  char pad14[0x10];
+  AnimQuad *quad;     /* 0x10 */
+  short cx, cy;       /* 0x14 middle of the quad */
+  short corner[4];    /* 0x18 its corners from there */
+  int color0;         /* 0x20 its first colour */
   AnimPos pos;        /* 0x24 */
-  AnimHead block3c;   /* 0x3c only cleared here */
-  char pad48[0xc];
+  AnimScale scale;    /* 0x3c */
   AnimColor color;    /* 0x54 */
   AnimPair pair;      /* 0x78 */
 } Animator;           /* size 0x8c */

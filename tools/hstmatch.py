@@ -102,6 +102,8 @@ GCC_PROFILE_NAMES = (frozenset(f"gcc{v}{x}-{o}" for v in ("131", "171") for o in
                      # gcc404d-*: SDK-ONLY as well (2026-12-25): psp-gcc-4.0.4d, lbp-decomp's later build of the same
                      # GCC 4.0.4 (16 measured changes instead of 4). A profile of its own: gcc404x proofs stay as they are.
                      | frozenset(f"gcc404d-{o}" for o in ("O0", "O1", "O2", "O3", "Os"))
+                     # gcc404n-*: gcc404d with -fno-strict-aliasing, for the display-list and model library only.
+                     | frozenset(("gcc404n-O2", "gcc404n-Os"))
                      # gcc333x-*: SDK-ONLY (owner decision 2026-12-25): psp-gcc-3.3.3x, GNU GCC 3.3.3 + this project's
                      # Allegrex patch (toolchain/gcc33/). Without -mins-clear it writes the assembly of Sony's 1.7.1
                      # kit; -mins-clear adds the bit clear of the later Sony GCC 3.3 build, `ins rt,$zero,pos,size`.
@@ -160,6 +162,9 @@ def gcc_profiles() -> dict:
                                                "B": None, "kit": GCC4_PROFILE_KIT,
                                                "flags": f"-{o} -G0 -fno-merge-constants -mpreferred-stack-boundary=4"}
                               for o in ("O0", "O1", "O2", "O3", "Os")})
+        for o in ("O2", "Os"):
+            d = _gcc_profiles[f"gcc404d-{o}"]
+            _gcc_profiles[f"gcc404n-{o}"] = d | {"flags": d["flags"] + " -fno-strict-aliasing"}
         g333 = {f"gcc333x-{o}": f"-{o}" for o in ("O0", "O1", "O2", "O3", "Os")}
         _gcc_profiles.update({name: {"driver": f"{g4}/psp-gcc-3.3.3x/bin/psp-gcc" if g4 else None,
                                      "B": None, "kit": GCC4_PROFILE_KIT,

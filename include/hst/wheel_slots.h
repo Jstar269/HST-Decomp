@@ -14,6 +14,7 @@ struct Mat4 {
 struct Curve {
   Mat4 m;
   Mat4 *basis;
+  Curve();
 };
 
 struct Rect {
@@ -22,7 +23,9 @@ struct Rect {
   short y0;
   short x1;
   short y1;
-  char pad0c[0x24 - 0x0c];
+  char pad0c[2];
+  unsigned short flags;
+  char pad10[0x24 - 0x10];
   int index0;
   int index1;
   void SetIndex(int n) { index0 = n; index1 = n; }
@@ -37,36 +40,139 @@ struct Rect {
 
 struct Size16 { short w, h; };
 
-struct Sub { int x; };
+struct Sub {
+  int x;
+  Sub();
+};
 
-struct Wheel {
-  char pad00[0x54];
+/* Blinking sprite. */
+struct WheelCell {
+  WheelCell();
+  virtual void Step(Rect *target, int speed);
+  int time;
+  int phase;
+};
+
+/* Swinging arrow beside the wheel. */
+struct WheelArrow {
+  Rect *mark;
+  short x0;
+  int time;
+  signed char flip;
+  WheelArrow();
+};
+
+/* Where one of the six entries of the ring stands and how large it is there. */
+struct WheelRingPos { short x, y; float scale; };
+
+/* Where one of the four marks beside the wheel stands. */
+struct WheelMarkPos { short x, y; char pad4[4]; };
+
+struct WheelPanel {
+  virtual void s0();
+  virtual void Show(int on);
+  virtual void SetIdle(int on);
+};
+
+struct WheelDialog {
+  WheelDialog();
+  virtual void s0();
+  virtual void s1();
+  virtual void Update();
+  virtual void s3();
+  virtual void s4();
+  virtual void s5();
+  virtual void Open();
+  virtual void s7();
+  virtual int IsOpen();
+};
+
+/* Base of the menu pages. */
+struct B_00102e38 {
+  B_00102e38();
+  virtual void v0();
+  char pad04[0x54 - 4];
+};
+
+/* Point of the closed curve on which the slots move: x, y and the size. */
+struct WheelKey : Vec4 {
+  WheelKey();
+};
+
+/* The figure beside the wheel that speaks the advice; its last part has a constructor of its own. */
+struct WheelGuide {
+  char pad00[0x200];
+  WheelGuide();
+};
+
+struct WheelGuideTail {
+  char pad00[0x80];
+  WheelGuideTail();
+};
+
+/* The windows that open over the menu. */
+struct WheelWindows {
+  char pad00[0xbe0];
+  WheelWindows();
+};
+
+struct Wheel : B_00102e38 {
   unsigned state;
-  char pad58[0x60 - 0x58];
+  unsigned prevState;
+  int ticks;
   int frame;
-  char pad64[0x6c - 0x64];
+  void *backgrounds;
+  WheelPanel *panel;
   Rect *rects[6];
   Rect *next;
   Rect *front;
-  char pad8c[0xcc - 0x8c];
+  Rect *cursor;
+  WheelCell cell;
+  WheelRingPos ringPos[6];
   int first;
   int base;
   int cur;
-  char padd8[0x17c - 0xd8];
+  int nextCur;
+  unsigned repeatLeft;
+  unsigned repeatRight;
+  WheelMarkPos markPos[4];
+  Rect *mark[4];
+  Rect *arrow[4];
+  WheelArrow arrowCell[4];
+  Sub markPhase[2];
+  Rect *shade;
+  char pad170[6];
+  short shadeY;
+  float unk178;
   Rect *w1;
   Sub sub;
   Rect *w2;
   char pad188[0x190 - 0x188];
   Curve curve;
-  Vec4 keys[9];
+  WheelKey keys[9];
   float offset;
-  char pad274[0x27c - 0x274];
+  float goal;
+  short centerX;
+  short centerY;
   Size16 near;
   Size16 far;
-  char pad284[0x510 - 0x284];
+  char pad284[0x290 - 0x284];
+  WheelGuide guide;
+  WheelGuideTail guideTail;
   float frames;
-  char pad514[0x51c - 0x514];
+  Rect *title;
+  int titleIndex;
   int count;
+  int menu;
+  unsigned char entering;
+  char pad525[0x530 - 0x525];
+  WheelWindows windows;
+  WheelDialog dialog;
+  char pad1114[0x1198 - 0x1114];
+  Rect *caption;
+  void *letter;
+  Wheel();
+  virtual void v0();
 };
 
 static inline short Width(const Rect *r) { return r->x1 - r->x0; }

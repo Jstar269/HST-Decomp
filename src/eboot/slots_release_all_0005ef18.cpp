@@ -1,0 +1,62 @@
+/* HSTMATCH module=EBOOT.BIN start=0x0005ef18 end=0x0005eff8 symbol=FUN_0005ef18 lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+#pragma opt_strength_reduction off
+
+struct Item;
+struct ItemOwner;
+
+extern "C" {
+void FUN_0005f030(ItemOwner *owner, int index, float time);
+void FUN_0005d818(Item *item, int flag);   /* deleting destructor */
+}
+
+struct ItemList {
+    Item **data;
+    int size;
+    int capacity;
+    Item *&operator[](unsigned i) { return data[i]; }
+    Item *&At(int i) { return data[i]; }
+    unsigned Size() const { return size; }
+};
+
+struct BitList {
+    unsigned *words;
+    bool Test(unsigned i) const 
+    {
+        unsigned word = words[i >> 5];
+        return (word & (1u << (i & 31))) != 0;
+    }
+};
+
+struct ItemOwner {
+    char pad00[0xa0];
+    int current;        /* 0xa0 */
+    int unka4;
+    ItemList items;     /* 0xa8 */
+    BitList owned;      /* 0xb4: the items this object must delete itself */
+
+    void Release(int index)
+    {
+        if (index < 0 || index >= items.Size())
+            return;
+        if (current == index)
+            FUN_0005f030(this, -1, 0.0f);
+        Item *&item = items.At(index);
+        if (item == 0)
+            return;
+        if (owned.Test(index)) {
+            if (item != 0) {
+                FUN_0005d818(item, 1);
+                items[index] = 0;
+            }
+        } else {
+            item = 0;
+        }
+    }
+};
+
+extern "C" void FUN_0005ef18(ItemOwner *self)
+{
+    for (int i = 0; i < self->items.Size(); i++)
+        self->Release(i);
+}

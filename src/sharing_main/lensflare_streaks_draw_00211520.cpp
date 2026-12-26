@@ -1,0 +1,160 @@
+/* HSTMATCH module=hstp_trans_main.prx start=0x00211520 end=0x00211c10 symbol=FUN_00211520 lang=c++ */
+/* Hand-written reconstruction: port of lensflare_streaks_draw_00202cb8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+enum { FLARE_MAX = 12, STREAK_MAX = 20 };
+
+union Color {
+    struct { unsigned char r, g, b, a; } c;
+    unsigned value;
+    Color() {}
+    Color(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { c.r = r; c.g = g; c.b = b; c.a = a; }
+};
+
+struct Vec4 {
+    float x, y, z, w;
+} __attribute__((aligned(16)));
+
+/* Values at the angle + 90 degrees, the angle and the angle - 90 degrees. */
+struct Side {
+    float a, b, c;
+};
+
+struct Flare {
+    int state;             /* 0x00 */
+    float value;           /* 0x04 */
+    unsigned char color[4]; /* 0x08 */
+    int unk0c;             /* 0x0c */
+};
+
+struct Canvas;
+
+struct LensFlare {
+    char pad000[0x10];
+    float phase;           /* 0x010 */
+    int count;             /* 0x014 */
+    char pad018[8];
+    Flare flare[FLARE_MAX]; /* 0x020 */
+    char pad0e0[8];
+    unsigned char bright[4]; /* 0x0e8 */
+    unsigned char dark[4]; /* 0x0ec */
+    unsigned char color[4]; /* 0x0f0 */
+    char pad0f4[4];
+    int streaks;           /* 0x0f8 */
+    float length[STREAK_MAX]; /* 0x0fc random */
+    float stretch[STREAK_MAX]; /* 0x14c */
+    Side dirY[STREAK_MAX]; /* 0x19c */
+    Side dirX[STREAK_MAX]; /* 0x28c */
+    float ratio;           /* 0x37c */
+    float slopeMax;        /* 0x380 */
+    float slopeMin;        /* 0x384 */
+    float slopeNow;        /* 0x388 */
+    float slope;           /* 0x38c */
+    char pad390[0x4dc - 0x390];
+    float valueMax;        /* 0x4dc */
+    float valueMin;        /* 0x4e0 */
+    char pad4e4[0x524 - 0x4e4];
+    Canvas *canvas;        /* 0x524 */
+};
+
+#define SCREEN_X -1808.0f
+#define SCREEN_Y -1912.0f
+#define DISTANCE 410.29004f         /* of the screen, from the field of view */
+#define DEPTH 65280.0f
+#define TWO_PI 6.2831855f
+
+extern "C" {
+extern float DAT_0039725c;             /* strength of the streaks, 1 */
+extern float DAT_003d44d0, DAT_003d44e4;
+float sqrtf(float);
+float FUN_0000c6f4(float, float);       /* atan2f */
+void FUN_00051d38(Canvas *, float);
+void FUN_00051e30(Canvas *, int, int, int, int, int, int);
+void FUN_000522c0(Canvas *);
+void FUN_00052c14(Canvas *, float, float, float, unsigned, float, float, float, unsigned, float, float, float, unsigned);
+}
+
+static inline void Tri(Canvas *t, const Color &a, const Color &b, const Color &c, float x0, float y0, float z0, float x1,
+                       float y1, float z1, float x2, float y2, float z2)
+{
+    FUN_00052c14(t, x0, y0, z0, a.value, x1, y1, z1, b.value, x2, y2, z2, c.value);
+}
+
+static inline int Abs(int v)
+{
+    return v < 0 ? -v : v;
+}
+
+/* Draws the streaks around the light of a lens flare; the ones that point away from the middle of the screen are longer. */
+extern "C" void FUN_00211520(LensFlare *self, int index, int alpha, const Vec4 *at, float size)
+{
+    Vec4 pos = *at;
+    if (DAT_0039725c == 0.0f)
+        return;
+    int dx = (int)(pos.x - 2048.0f);
+    int dy = (int)(pos.y - 2048.0f);
+    float distance = sqrtf((float)(dx * dx + dy * dy));
+    if (distance > 226.0f)
+        distance = 226.0f;
+    float angle = (float)(3.14159265358979323846 + FUN_0000c6f4((float)dy, (float)dx));
+    if (angle < 0.0f)
+        angle += TWO_PI;
+    else if (angle > TWO_PI)
+        angle -= TWO_PI;
+    int away = (int)(angle * self->streaks / TWO_PI);
+    for (int i = 0; i < self->streaks; i++) {
+        int d = i - away;
+        if (d > self->streaks / 2)
+            d -= self->streaks;
+        else if (d < -self->streaks / 2)
+            d += self->streaks;
+        int near = self->streaks / 2 - Abs(d);
+        self->stretch[i] = 1.0f;
+        if (near > 0)
+            self->stretch[i] += near * distance / (self->slope * (self->streaks / 2));
+    }
+    float scaleX = DAT_003d44d0 / DISTANCE;
+    float scaleY = DAT_003d44e4 / DISTANCE;
+    size = size / 2.0f / 2.0f;
+    alpha = (int)(alpha * DAT_0039725c);
+    Color inner(self->color[0] * self->flare[index].color[0] / 255, self->color[1] * self->flare[index].color[1] / 255,
+                self->color[2] * self->flare[index].color[2] / 255, alpha);
+    Color outer(0, 0, 0, 0);
+    float ratio = (float)(self->ratio * (0.2f + 0.8f * self->phase / 1.5707963267948966));
+    float centerX = pos.x;
+    float centerY = pos.y;
+    centerX += SCREEN_X;
+    centerY += SCREEN_Y;
+    FUN_00051d38(self->canvas, 0.0f);
+    FUN_00051e30(self->canvas, 0, 0, 480, 272, 0, 0);
+    float lastX, lastY, sideX, sideY;
+    for (int i = 0; i < self->streaks; i++) {
+        float length = DAT_0039725c * (size * (self->length[i] * self->stretch[i]));
+        if (length * scaleX > 1024.0f)
+            length = 1024.0f / scaleX;
+        float width = length / ratio;
+        if (width > size / 2.0f)
+            width = size / 2.0f;
+        float x0 = pos.x + (int)(scaleX * (self->dirX[i].a * width));
+        float y0 = pos.y + (int)(scaleY * (self->dirY[i].a * width));
+        float x1 = pos.x + (int)(scaleX * (self->dirX[i].b * length));
+        float y1 = pos.y + (int)(scaleY * (self->dirY[i].b * length));
+        float x2 = pos.x + (int)(scaleX * (self->dirX[i].c * width));
+        float y2 = pos.y + (int)(scaleY * (self->dirY[i].c * width));
+        x0 += SCREEN_X;
+        x1 += SCREEN_X;
+        x2 += SCREEN_X;
+        y0 += SCREEN_Y;
+        y1 += SCREEN_Y;
+        y2 += SCREEN_Y;
+        if (i > 0) {
+            Tri(self->canvas, outer, outer, outer, lastX, lastY, DEPTH, sideX, sideY, DEPTH, x0, y0, DEPTH);
+            Tri(self->canvas, outer, outer, outer, sideX, sideY, DEPTH, x0, y0, DEPTH, x1, y1, DEPTH);
+        }
+        Tri(self->canvas, outer, inner, outer, x0, y0, DEPTH, centerX, centerY, DEPTH, x1, y1, DEPTH);
+        Tri(self->canvas, inner, outer, outer, centerX, centerY, DEPTH, x1, y1, DEPTH, x2, y2, DEPTH);
+        lastX = x1;
+        lastY = y1;
+        sideX = x2;
+        sideY = y2;
+    }
+    FUN_000522c0(self->canvas);
+}

@@ -16,6 +16,8 @@ typedef struct ModeNode {
   char pad00[0x60];
   float x; /* 0x60 */
   float y; /* 0x64 */
+  char pad68[0x78 - 0x68];
+  float alpha; /* 0x78 */
 } ModeNode;
 
 /* The part at +0x24: a list of nodes plus their base positions. */

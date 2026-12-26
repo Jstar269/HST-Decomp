@@ -9,6 +9,8 @@ import copy
 import datetime
 import io
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -815,6 +817,70 @@ class ReuseGateTests(unittest.TestCase):
     def test_a_non_compliant_public_tree_is_never_matched_or_pushed(self) -> None:
         self.assertEqual(self.run_main("synced"), (1, ["prep", "clean", "reuse:clean", "guard", "sync",
                                                        "reuse:synced"]))
+
+class PushPreparationTests(unittest.TestCase):
+    """A publish adds no source of its own, and the dry run names what --apply would do."""
+
+    SCRIPT = R.ROOT / "tools" / "hstpushprep.sh"            # maintainer-only: not in the public tree
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name) / "repo"
+        (self.repo / "tools").mkdir(parents=True)
+        (self.repo / "src" / "eboot").mkdir(parents=True)
+
+    def prepare(self, *args: str) -> tuple[int, str]:
+        """hstpushprep.sh in an empty tree, with a `python` that only writes down its arguments."""
+        shutil.copyfile(self.SCRIPT, self.repo / "tools" / "hstpushprep.sh")
+        fake = self.repo / "bin"
+        fake.mkdir()
+        (fake / "python").write_text('#!/bin/sh\necho "$@" >> "$CALLS"\n', encoding="utf-8", newline="\n")
+        (fake / "python").chmod(0o755)
+        calls = self.repo / "calls.txt"
+        calls.touch()
+        script = 'export PATH="$PWD/bin:$PATH" CALLS="$PWD/calls.txt"; exec bash tools/hstpushprep.sh "$@"'
+        r = subprocess.run([R.bash(), "-c", script, "prep", *args], cwd=self.repo, capture_output=True, text=True,
+                           timeout=120)
+        return r.returncode, calls.read_text(encoding="utf-8")
+
+    @unittest.skipUnless(SCRIPT.is_file(), "maintainer-only script")
+    def test_clones_are_searched_only_on_request(self) -> None:
+        code, calls = self.prepare()
+        self.assertEqual(code, 0)
+        self.assertIn("tools/hstorigin.py", calls)          # the script ran to its checks
+        self.assertNotIn("hstclone.py", calls)
+
+    @unittest.skipUnless(SCRIPT.is_file(), "maintainer-only script")
+    def test_the_option_runs_the_four_clone_passes(self) -> None:
+        self.assertEqual(self.prepare("--clones")[1].count("tools/hstclone.py"), 4)
+
+    @unittest.skipUnless(SCRIPT.is_file(), "maintainer-only script")
+    def test_an_unknown_argument_is_refused_before_anything_runs(self) -> None:
+        self.assertEqual(self.prepare("--clone"), (2, ""))
+
+    def test_a_publish_never_asks_for_the_clone_search(self) -> None:
+        commands: list[list[str]] = []
+        with (mock.patch.object(R, "run", lambda cmd, cwd: commands.append(cmd) or (0, "")),
+              mock.patch.object(R, "git", lambda cwd, *a, check=True: "full\n"),
+              mock.patch.object(R.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0)),
+              contextlib.redirect_stdout(io.StringIO())):
+            R.push_preparation(self.repo, "message", True)
+        self.assertEqual([c[1:] for c in commands], [["tools/hstpushprep.sh"], ["tools/hstpushprep.sh", "stage"]])
+
+    def test_the_dry_run_names_every_source_the_gate_would_get(self) -> None:
+        (self.repo / "src" / "eboot" / "no_proof.c").write_text("int a;\n", encoding="utf-8")
+        ledger = mock.Mock(by_source=lambda: {"src/eboot/proved.c": {}})
+        (self.repo / "src" / "eboot" / "proved.c").write_text("int b;\n", encoding="utf-8")
+        out = io.StringIO()
+        with (mock.patch.object(R, "git", lambda cwd, *a, check=True:
+                                " M src/eboot/changed.c\n" if a[0] == "status" else "full\n"),
+              mock.patch.object(R.hstproof, "load_ledger", lambda *a, **k: ledger), contextlib.redirect_stdout(out)):
+            R.push_preparation(self.repo, None, False)
+        text = out.getvalue()
+        self.assertIn("would send 2 new, changed or unproved source(s)", text)
+        self.assertIn("\n  src/eboot/changed.c\n  src/eboot/no_proof.c\n", text)
+        self.assertNotIn("src/eboot/proved.c", text)
 
 
 def fig() -> dict:

@@ -8,12 +8,12 @@ extern void FUN_00103480();
 void FUN_0021ca18(CellSprite *self)
 {
   self->unk64 = 100;
-  self->stateA->x = self->x;
-  self->stateA->y = self->y;
-  self->stateA->unk78 = 1.0f;
-  self->stateB->x = self->x;
-  self->stateB->y = self->y;
-  self->stateB->unk78 = 1.0f;
+  self->state[0]->x = self->x;
+  self->state[0]->y = self->y;
+  self->state[0]->unk78 = 1.0f;
+  self->state[1]->x = self->x;
+  self->state[1]->y = self->y;
+  self->state[1]->unk78 = 1.0f;
   FUN_00103480(self);
   return;
 }

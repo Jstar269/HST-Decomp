@@ -1,0 +1,83 @@
+/* HSTMATCH module=EBOOT.BIN start=0x0027b8cc end=0x0027ba20 symbol=__ct__10PrizeSceneFv lang=c++ */
+/* Hand-written reconstruction from the disassembly; exact match verified; names and types await human review. */
+#include "hst/entry_pool.h"
+
+enum { PRIZE_CAMERAS = 3 };
+
+struct BlendCamera {
+    char pad00[0x90];
+    PoolEntry **entry;              /* 0x90 the slot of the entry that it was set from */
+    int slot;                       /* 0x94 */
+    char pad98[0xa0 - 0x98];
+};
+
+struct DrawNode {
+    DrawNode();
+    virtual ~DrawNode();
+    char pad04[0x3c - 4];
+};
+
+/* The object of hst/blend_obj.h as a class: the shown camera and the two that it blends between. */
+struct PrizeScene : DrawNode {
+    BlendCamera *cams[PRIZE_CAMERAS]; /* 0x3c */
+    PoolEntry *keys[PRIZE_CAMERAS]; /* 0x48 */
+    int tableIndex;                 /* 0x54 */
+    int unk58;
+    int unk5c;
+    int unk60;
+    unsigned char unk64;            /* 0x64 */
+    int pointIndex;                 /* 0x68 */
+    float elapsed;                  /* 0x6c */
+    int duration;                   /* 0x70 */
+    int unk74;                      /* 0x74 */
+    int overrideA, overrideB;       /* 0x78 */
+    PrizeScene();
+    virtual ~PrizeScene();
+};
+
+extern "C" {
+extern PoolEntry *DAT_0034a7e4;
+void *FUN_00000bcc(unsigned size);
+BlendCamera *FUN_0027caa0(BlendCamera *);
+void FUN_0027c008(PrizeScene *);
+void FUN_0027c2c8(float duration, PrizeScene *, PoolEntry *from, PoolEntry *to);
+void FUN_0027c328(PrizeScene *, int slot, PoolEntry *);
+int FUN_0027c774(PrizeScene *, int index);
+PoolEntry *FUN_0027dc90(int key, int *index);
+}
+
+/* Makes the three cameras and starts with the first entry of the table: shown at once, or blended to the entry that
+   follows it. */
+PrizeScene::PrizeScene()
+{
+    for (int i = 0; i < PRIZE_CAMERAS; i++) {
+        cams[i] = 0;
+        BlendCamera *camera = (BlendCamera *)FUN_00000bcc(sizeof(BlendCamera));
+        if (camera)
+            camera = FUN_0027caa0(camera);
+        cams[i] = camera;
+        keys[i] = 0;
+        cams[i]->entry = &keys[i];
+        cams[i]->slot = i;
+    }
+    unk64 = 0;
+    pointIndex = -1;
+    elapsed = -1.0f;
+    duration = 0;
+    tableIndex = 0;
+    unk58 = 0;
+    unk5c = 0;
+    unk60 = 0;
+    unk74 = 0;
+    FUN_0027c008(this);
+    if (DAT_0034a7e4[tableIndex].unk24 == 0) {
+        keys[0] = &DAT_0034a7e4[tableIndex];
+        FUN_0027c328(this, 0, keys[0]);
+    } else {
+        int index;
+        int frames = (int)DAT_0034a7e4[tableIndex].unk2c;
+        FUN_0027dc90(DAT_0034a7e4[tableIndex].unk34, &index);
+        int next = FUN_0027c774(this, index);
+        FUN_0027c2c8((float)frames, this, &DAT_0034a7e4[tableIndex], &DAT_0034a7e4[next]);
+    }
+}

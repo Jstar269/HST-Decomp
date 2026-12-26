@@ -1,35 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001e40fc end=0x001e467c symbol=FUN_001e40fc lang=c++ */
 /* Hand-written reconstruction: port of menu_lady_view_001d630c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
-struct Vec4 {
-    float x, y, z, w;
-    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-} __attribute__((aligned(16)));
-
-/* Camera, lights and ambient colour that build_view (0x2530b8) reads. */
-struct ViewSetup {
-    Vec4 eye;
-    Vec4 target;
-    char pad20[0x10];
-    Vec4 dir1;
-    Vec4 dir2;
-    Vec4 color1;
-    Vec4 color2;
-    Vec4 ambient;
-    void SetEye(Vec4 v) { eye = v; }
-    void SetTarget(Vec4 v) { target = v; }
-    void SetDir1(Vec4 v) { dir1 = v; }
-    void SetDir2(Vec4 v) { dir2 = v; }
-    void SetColor1(Vec4 v) { color1 = v; }
-    void SetColor2(Vec4 v) { color2 = v; }
-    void SetAmbient(Vec4 v) { ambient = v; }
-};
-
-struct Scene {
-    char pad000[0x200];
-    float fov;                          /* 0x200 */
-    char pad204[0x10];
-    float tanHalfFov;                   /* 0x214 */
-};
+#include "hst/view_setup.h"
 
 struct MenuLady {
     char pad000[0x490];

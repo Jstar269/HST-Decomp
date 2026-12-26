@@ -1,4 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015e470 end=0x0015e558 symbol=FUN_0015e470 lang=c++ */
+/* Unchanged code, copied from wip/laptop-p5/container_push_item_natural_0015e470.cpp: lane opus2; NOT exact: 7 words differ. */
+/* Stack slots only: item parameter at 28(sp), game 20 (0x15e48c, 0x15e494, 0x15e4b0, 0x15e4e0, 0x15e4fc);
+   iterator copy at 44, game 28 (0x15e518, 0x15e51c). The game has end() at 36 and stores the result at 44.
+   No effect (p5): operator- free or member, by value or reference, through one to three inline levels;
+   operator-- and -= returning value or reference; last() wrappers; other converting constructors.
+   Some forms get the end() slot (36) right but none the whole set. */
 struct Item {
     virtual ~Item();
     virtual void dummy1();
@@ -59,3 +65,5 @@ extern "C" CIter FUN_0015e470(Container *self, Item *item)
 // Left: item param homed at 28(sp) (retail 20), `it` at 44 (retail 28): retail has two more slots below.
 // Tried: trailing Tag on the function, Tag on end(), operator-/operator-=/--end() forms, named CIter.
 // near miss from lane opus2 (unreviewed)
+// 2026-12-25 (lane big, 192 forms, all 7 words or more): 16 ways to build the returned iterator (last(), --end(), a copy, RefI/ValueI
+//  through an inline with a const reference, a named const iterator), item copied to a local first, push_back in one, two or three levels.

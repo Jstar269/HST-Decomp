@@ -8,8 +8,9 @@
 Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1, on a problem):
 
  1. Push preparation: `bash tools/hstpushprep.sh`, then `bash tools/hstpushprep.sh stage`; commit on full when
-    anything is staged (message: -m). The dry run skips this step (push preparation takes the shared lock and runs the
-    clone passes) and uses the checkout's HEAD.
+    anything is staged (message: -m). It adds no source of its own: the search for clones is a separate order
+    (`hstpushprep.sh --clones`) and its sources go through a pull request. The dry run does not run this step (it takes
+    the shared lock); it names what the step would send through the promotion gate and uses the checkout's HEAD.
  2. A clean temporary git worktree of that commit (the export copies the working tree, so a lane's uncommitted work
     must not reach it), with the git-ignored inputs copied in: hst-config.json, try/build/*report.json,
     try/port-report.json and try/port-private-report.json. Without them T2/T3 and the portable-source milestone
@@ -39,6 +40,7 @@ Run it from the maintainers' checkout of `full`. The steps (each refuses, exit 1
     is added or modified since the remote's main (origin/main; the public HEAD before the sync when there is none):
     every one must be EXACT, including those of an earlier run that refused or was not pushed.
  5. --apply/--push: the refreshed figure files are committed on full too (refused if full's copies changed meanwhile).
+    The dry run names them after step 2.
  6. --push: `git push origin public:main`, then `git ls-remote origin main` must equal the public HEAD; prints the
     `gh run list` command for the Progress report workflow.
 
@@ -58,6 +60,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hstproof
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURE_FILES = ("progress.json", "docs/milestones.json", "docs/objdiff-report.json")
@@ -484,13 +489,26 @@ def public_worktree(repo: Path) -> Path:
     raise Refused("no worktree of this repository has the public branch checked out (pass --public)")
 
 
+def unproved_sources(repo: Path) -> set[str]:
+    """The sources under src/ that no line of the accepted ledger names (none when there is no ledger)."""
+    data = repo / "data"
+    try:
+        ledger = hstproof.load_ledger(data / hstproof.LEDGER_PATH.name, data / hstproof.JOURNAL_PATH.name, required=False)
+    except hstproof.ProofError as e:
+        raise Refused(f"the accepted ledger does not load: {e}") from e
+    return set(hstproof.tree_sources(repo)) - set(ledger.by_source()) if ledger else set()
+
+
 def push_preparation(repo: Path, message: str | None, apply: bool) -> str:
     """Step 1; the commit to publish."""
     branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip()
     if not apply:
-        changed = [ln for ln in git(repo, "status", "--porcelain", "--", "src").splitlines() if ln.strip()]
-        print(f"dry run: push preparation skipped (it takes try/auto.lock and runs the clone passes); {branch} has "
-              f"{len(changed)} changed path(s) under src/ that --apply would send through the promotion gate")
+        changed = [ln[3:] for ln in git(repo, "status", "--porcelain", "--untracked-files=all", "--", "src").splitlines()
+                   if ln.strip()]
+        would = sorted(set(changed) | unproved_sources(repo))
+        print(f"dry run: push preparation skipped (it takes try/auto.lock); on {branch}, --apply would send "
+              f"{len(would)} new, changed or unproved source(s) through the promotion gate and commit those it accepts"
+              + "".join(f"\n  {p}" for p in would))
         return git(repo, "rev-parse", "HEAD").strip()
     if branch != "full":
         raise Refused(f"{repo} has {branch} checked out, not full")
@@ -550,12 +568,17 @@ def figure_outputs() -> set[str]:
     return set(hstprogress.BLOCK_FILES)
 
 
+def regenerated(clean: Path) -> list[str]:
+    """The tracked files that step 2 rewrote in the clean worktree."""
+    return [ln[3:] for ln in git(clean, "status", "--porcelain", "--untracked-files=no").splitlines() if ln.strip()]
+
+
 def commit_regenerated(clean: Path) -> list[str]:
     """Step 4, before the sync: commit, in the clean (detached) worktree, the files that step 2's `hstprogress.py
     --write` rewrote there, and return their paths. `hstpublic.py sync` refuses a tree with uncommitted changes to
     tracked files, so without this commit a release whose figures change stops at the sync (#123). Only figure
     outputs are committed: any other modified tracked file refuses here, as the sync would."""
-    paths = [ln[3:] for ln in git(clean, "status", "--porcelain", "--untracked-files=no").splitlines() if ln.strip()]
+    paths = regenerated(clean)
     if not paths:
         return []
     blocks = figure_outputs()
@@ -826,6 +849,10 @@ def main() -> int:
         step(2, "clean worktree, git-ignored inputs, hstprogress.py --write and --check-readme, hstreuse.py check")
         clean = clean_worktree(repo, base, tmp, args.date)
         reuse_check(clean, "the clean worktree")
+        if not apply:
+            paths = regenerated(clean)
+            print(f"dry run: --apply would commit {len(paths)} figure file(s) on full and publish them: "
+                  f"{', '.join(paths) or 'none'}")
         step(3, "never-lower guard against the published figures and the recorded corrections")
         never_lower(public, clean, args.date, args.first_publish)
         step(4, "sync the public tree, check its licence compliance and match its new sources")

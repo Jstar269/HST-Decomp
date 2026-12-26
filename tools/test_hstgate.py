@@ -121,8 +121,11 @@ class WiringTests(unittest.TestCase):
                     legacy_steer.append(p.name)
         self.assertEqual(refused_files, [])
         # the known idiom sources are Sony SDK code, which the public tree does not carry (hstpublish.py);
-        # __getreent binds the thread pointer k0 to a register variable: it is the only way to name that register in C
-        known = ["__getreent_0000fe3c.c", "__getreent_0000fe3c_0000fe3c.c", "str_copy_n_0006f644.c", "str_copy_n_00070e04.c"]
+        # __getreent and FUN_00011600 (the libc's reent lookup) bind the thread pointer k0 to a register variable: it is
+        # the only way to name that register in C
+        known = ["FUN_00011600.c", "FUN_00011600.c",
+                 "__getreent_0000fe3c.c", "__getreent_0000fe3c_0000fe3c.c", "str_copy_n_0006f644.c",
+                 "str_copy_n_00070e04.c"]
         self.assertEqual(sorted(idioms), [n for n in known if any((root / "src").rglob(n))])
         # steering pragmas accepted before the steer-pragma rule (2026-11-09), unnamed: no new one may join them
         self.assertLessEqual(set(legacy_steer), LEGACY_STEER)
@@ -211,9 +214,13 @@ class SdkOnlyProfileTests(unittest.TestCase):
             (root / "data").mkdir()
             unit = lambda lo, hi: {"EBOOT.BIN": [{"start": f"0x{lo:08x}", "end": f"0x{hi:08x}"}]}
             (root / "data" / "sdk-gcc4-units.json").write_text(json.dumps(
-                {"modules": unit(0x1000, 0x2000), "no_strict_aliasing": unit(0x1800, 0x1c00)}), encoding="utf-8")
-            for cc in ("gcc171n-O2", "gcc333xn-O2"):
-                self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1800, 0x1840, cc), root), set())
+                {"modules": unit(0x1000, 0x2000), "no_strict_aliasing": unit(0x1800, 0x1c00),
+                 "no_strict_aliasing_gcc4": unit(0x1c00, 0x2000)}), encoding="utf-8")
+            for cc, own, other in (("gcc171n-O2", 0x1800, 0x1c00), ("gcc333xn-O2", 0x1800, 0x1c00),
+                                   ("gcc404n-O2", 0x1c00, 0x1800), ("gcc404n-Os", 0x1c00, 0x1800)):
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", own, own + 0x40, cc), root), set())
+                self.assertEqual(self.refused(self.header("EBOOT.BIN", other, other + 0x40, cc), root),
+                                 {cc.partition("-")[0] + "-outside-sdk"})
                 self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1100, 0x1140, cc), root),
                                  {cc.partition("-")[0] + "-outside-sdk"})   # an SDK unit is not enough
                 self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1800, 0x1840, cc), root / "none"),
@@ -228,7 +235,7 @@ class SdkOnlyProfileTests(unittest.TestCase):
 
     def test_every_gcc_family_has_a_rule_and_an_unknown_one_is_refused(self) -> None:
         families = {name.partition("-")[0] for name in M.GCC_PROFILE_NAMES}
-        rules = (G.SDK_ONLY_PROFILES, G.NO_ALIASING_PROFILES, G.OPEN_PROFILES)
+        rules = (G.SDK_ONLY_PROFILES, G.NO_ALIASING_PROFILES, G.NO_ALIASING_GCC4_PROFILES, G.OPEN_PROFILES)
         self.assertEqual({f: sum(f in r for r in rules) for f in families}, dict.fromkeys(families, 1))
         for cc in ("gcc404z-O2", "gcc333y-O2", "GCC404D-O2"):
             self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2d498, 0x2d4a8, cc), G.ROOT), {"unknown-gcc-profile"})
@@ -242,6 +249,25 @@ class SdkOnlyProfileTests(unittest.TestCase):
         self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x2d498, 0x2d4a8), G.ROOT), set())   # ins $zero, SDK
         self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x1b9020, 0x1b9364), G.ROOT),        # MWCC game code
                          {"gcc404x-outside-sdk"})
+
+    def test_the_committed_gcc404n_ranges_are_the_3d_library_and_nothing_else(self) -> None:
+        self.assertEqual(self.refused(self.header("EBOOT.BIN", 0x3dab4, 0x3daf8, "gcc404n-O2"), G.ROOT), set())
+        for module, delta in (("EBOOT.BIN", 0), ("hstp_trans_main.prx", 0x28)):
+            for start, end, inside in ((0x28d90, 0x28db8, True), (0x42510, 0x42698, True),     # its first and last code
+                                       (0x26b24, 0x26f34, False), (0x28d8c, 0x28db8, False), (0x42694, 0x4269c, False),
+                                       (0x42698, 0x4269c, False)):
+                header = self.header(module, start + delta, end + delta, "gcc404n-O2")
+                self.assertEqual(self.refused(header, G.ROOT), set() if inside else {"gcc404n-outside-sdk"})
+
+    def test_the_committed_library_blocks_end_where_the_library_ends(self) -> None:
+        for module, blocks in (("EBOOT.BIN", ((0x1f860, 0x42698), (0x29692c, 0x29a468))),
+                               ("hstp_trans_main.prx", ((0x1f888, 0x426c0), (0x2a5bbc, 0x2a96f8)))):
+            for start, end in blocks:
+                for cc in ("gcc404x-O2", "gcc404d-O2", "gcc333x-O3"):
+                    for lo, hi, inside in ((start, start + 4, True), (end - 4, end, True), (start - 4, start, False),
+                                           (start - 4, start + 4, False), (end - 4, end + 4, False), (end, end + 4, False)):
+                        self.assertEqual(self.refused(self.header(module, lo, hi, cc), G.ROOT),
+                                         set() if inside else {cc.split("-")[0] + "-outside-sdk"}, (module, hex(lo), cc))
 
     def test_no_source_in_src_uses_an_sdk_only_profile_outside_the_units(self) -> None:
         for p in sorted((G.ROOT / "src").rglob("*")):

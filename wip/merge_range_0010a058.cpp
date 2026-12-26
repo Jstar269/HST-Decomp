@@ -1,54 +1,73 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a058 end=0x0010a184 symbol=FUN_0010a058 lang=c++ */
-
-extern "C" {
-void *memmove(void *dst, const void *src, unsigned int n);
-}
+/* Merges two sorted ranges of items, the one with the higher key first (std::merge). */
+#pragma inline_depth(8)
+extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned int n);   /* memmove */
 
 struct Item {
     char pad[32];
-    float key;
+    float key;                /* 0x20 */
 };
 
-struct Iter {
-    Item **ptr;
-    int pad;
+struct IterBase {
+    Item **p;
 };
 
-static inline int operator==(const Iter &a, const Iter &b) {
-    return a.ptr == b.ptr;
-}
+struct Iter : IterBase {
+    Iter(Item **v) { p = v; }
+    Item *&operator*() const { return *p; }
+    Iter &operator++() { ++p; return *this; }
+};
+inline bool operator==(const Iter &a, const Iter &b) { return a.p == b.p; }
+inline bool operator!=(const Iter &a, const Iter &b) { return !(a == b); }
 
-static inline int operator!=(const Iter &a, const Iter &b) {
-    return (a.ptr == b.ptr) ^ 1;
-}
+struct BufferIter {           /* an iterator into the temporary buffer */
+    Item **p;
+    int left;
+    Item *operator*() const { return *p; }
+    BufferIter &operator++() { ++p; return *this; }
+};
+inline bool operator==(const BufferIter &a, const BufferIter &b) { return a.p == b.p; }
+inline bool operator!=(const BufferIter &a, const BufferIter &b) { return a.p != b.p; }
 
-extern "C" Item **FUN_0010a058(Item **&out, Iter first1, Iter last1, Item **first2, Item **last2, Item **result)
+struct Higher {
+    bool operator()(const Item *a, const Item *b) const { return a->key > b->key; }
+};
+
+struct True {};
+inline Item **CopyPod(Item ** first, Item ** last, Iter out, True)
 {
-    while (first1.ptr != last1.ptr && first2 != last2) {
-        if (!((*first2)->key > (*first1.ptr)->key)) {
-            *result++ = *first1.ptr++;
-        } else {
-            *result++ = *first2++;
-        }
-    }
-
-    if (first1.ptr == last1.ptr) {
-        int diff = (char *)last2 - (char *)first2;
-        if (diff < 0) diff += 3;
-        int count = diff >> 2;
-        memmove(result, first2, count * 4);
-        result += count;
-    } else {
-        while (first1.ptr != last1.ptr) {
-            *result++ = *first1.ptr++;
-        }
-    }
-
-    out = result;
-    return result;
+    unsigned n = (last - first) * sizeof(Item *);
+    FUN_000111c0(out.p, first, n);
+    return (Item **)((char *)out.p + n);
 }
-// Near miss: 64 words differ out of 75 words.
-// std::merge implementation merging two sorted ranges of Item* based on float key at +32 using c.ngt.s comparison.
-// Iterators first1 and last1 are 8-byte structs copied with lwc1/swc1 into the frame.
-// Tail uses memmove when first1 == last1 and a pointer copy loop when first2 == last2.
-// near miss from lane dsn5 (unreviewed)
+
+inline Item **Copy(IterBase first, Iter last, Iter out)
+{
+    return CopyPod(first.p, last.p, out, True());
+}
+
+inline Item **Copy(BufferIter first, BufferIter last, Iter out)
+{
+    for (; first != last; ++first, ++out)
+        *out = *first;
+    return out.p;
+}
+
+extern "C" Iter FUN_0010a058(BufferIter first1, BufferIter last1, Iter first2, Iter last2, Iter out, Higher higher)
+{
+    while (first1 != last1 && first2 != last2) {
+        if (higher(*first2, *first1)) {
+            *out = *first2;
+            ++first2;
+        } else {
+            *out = *first1;
+            ++first1;
+        }
+        ++out;
+    }
+    if (first1 == last1)
+        return Copy(first2, last2, out);
+    return Copy(first1, last1, out);
+}
+// NEAR 18 aligned words of 75 (lane small, 2026-12-25): loop, frame and tail loop exact. Retail copies the result iterator into s2 inside the
+// memmove arm (move s2,t1) and loads the source once (lw a1,44(sp)); ours propagates both copies.

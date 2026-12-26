@@ -62,11 +62,11 @@ class BlockedListTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 A.load_blocked(self.write(tmp, {"schema": "other", "entries": [entry]}))
 
-    def test_the_committed_list_is_well_formed_and_holds_the_seven_dead_ends(self) -> None:
+    def test_the_committed_list_is_well_formed_and_names_only_unmatched_functions(self) -> None:
         blocked = A.load_blocked()
-        for start in (0x22060c, 0x21f0f8, 0xf1828, 0xf2024, 0x2239ec, 0x21f5c4, 0x15dbc8):
-            self.assertIn(("EBOOT.BIN", start), blocked)
-            self.assertEqual(blocked[("EBOOT.BIN", start)]["reason"], "unfolded-global-read")
+        src, _wip = A.scan_sources()
+        for module, start in blocked:
+            self.assertNotIn((module, start), src, f"{module} {hex(start)} is matched: remove its entry")
         self.assertTrue(all(module in A.MODULES for module, _start in blocked))
         text = A.BLOCKED_PATH.read_text(encoding="utf-8")
         self.assertNotRegex(text, r"[A-Za-z]:[\\/]")    # address-only: no workstation paths

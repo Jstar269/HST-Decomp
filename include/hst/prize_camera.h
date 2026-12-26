@@ -41,6 +41,8 @@ typedef struct PrizeCamera {
   unsigned char unke8;              /* 0xe8 */
   unsigned char unke9;              /* 0xe9 */
   unsigned char unkea;              /* 0xea */
+  char padeb[0x110 - 0xeb];
+  PrizeVec4 light;                  /* 0x110 direction of the light in the result view */
 } PrizeCamera;
 
 #endif

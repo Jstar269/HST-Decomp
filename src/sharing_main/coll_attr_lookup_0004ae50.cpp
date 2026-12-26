@@ -17,7 +17,7 @@ struct AttrMap {
     unsigned char *data;        /* 0x1c */
 };
 
-extern "C" unsigned char FUN_0004ae50(float x, float y, AttrMap *map)
+extern "C" int FUN_0004ae50(float x, float y, AttrMap *map)
 {
     int u = (int)(x * map->width);
     int v = (int)(y * map->height);

@@ -691,6 +691,12 @@ def gcc_profiles(home: str, gcc4_home: str | None = None) -> dict[str, dict[str,
                 "prefix": "",
                 "flags": f"-{optimization} -G0 -fno-merge-constants -mpreferred-stack-boundary=4",
             }
+            if optimization in ("O2", "Os"):   # the display-list and model library
+                profiles[f"gcc404n-{optimization}"] = {
+                    "driver": f"{g4}/psp-gcc-4.0.4d/bin/psp-gcc",
+                    "prefix": "",
+                    "flags": f"-{optimization} -G0 -fno-merge-constants -mpreferred-stack-boundary=4 -fno-strict-aliasing",
+                }
             # SDK-only (owner decision 2026-12-25): GNU GCC 3.3.3 + toolchain/gcc33/patches
             profiles[f"gcc333x-{optimization}"] = {
                 "driver": f"{g4}/psp-gcc-3.3.3x/bin/psp-gcc",

@@ -292,3 +292,12 @@ extern "C" void FUN_00194f44(Rec *p, int key)
 // `bnezl v0,join+4; lh` + inner `bnez s7,join; nop` (4 words); retail outer `bnez v0,join; nop` + inner `bnezl s7,join+4; lh`. The version above (found
 // before the if) keeps 2 words, so it stays the best. Declaring found after the base call inside the block moves 600+ words (register shift).
 // improved by lane sn7 (unreviewed): 4 -> 2 differing words
+// 2026-12-25 (Opus, ~70 compiles): reading the members through `*(Entry *const *)&pNpc1` and passing the plain local gives the reload
+// too, so the original read the pointer through a const access; const reference locals and accessor functions do not. Without effect
+// on the last 2 words: inline FindIndex functions (by reference, by value, returning bool), short/unsigned short idx, predicates for
+// the outer test, switch for the outer test (3 words longer), the two colour switches as inline functions (much worse).
+
+// 2026-12-25 (lane agy1224p6, 4 rounds / 20 variants): still 2 words (`move s7,zero` in outer bnez delay slot vs jal 0x22c1c4 delay slot).
+// Ruled out: while/do-while with break, if (!=0) {} else { bool found = false; ... }, found declared before/assigned after base call
+// (642 words), switch(p->x24), if(p->x24 != -1) {} else, ternary lvl, while/do-while for the search loop, if(p != 0) wrapping body,
+// nested id/base if, x24 local/getter, const Rec *p, split lvl assignment.

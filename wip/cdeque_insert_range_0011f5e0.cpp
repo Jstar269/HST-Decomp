@@ -283,3 +283,15 @@ extern "C" void FUN_0011f5e0(Cdeque_0011f5e0 *self, Iter_0011f5e0 position, CIte
 // (`It r(...); return r;`) for the realloc colouring; `e[-(int)n]` and `i = e; i -= n;` keep those iterators
 // in registers while copy_backward(i - pe, i - n, i) stays in the sp+64/48 slots; n loop increments
 // `--n, ++tmp.size_, ++p, ++first`.
+// 2026-12-25 (lane big2, about 150 more variants, no gain). Measured on the preheader of loop 1 itself (lw t2,0(s3) .. b):
+// the place of `li t0,1` depends on nothing outside loop 1 and loop 3 (front/back paths, loop 2, swap, error call and
+// destructor removed: no change). It moves behind `addu v1; move a2,a0`, as in retail, only (a) when i.end, i.first or
+// i.beg is assigned again between loop 1 and loop 3, so that loop 3 does not use the values of loop 1 (but retail shares
+// a0, a1, a2 and v1 between the loops), or (b) when a second load is hoisted (`y.ptr >= y.first`: 4 words too many).
+// No effect: position as a copy before or after begin(), const, in an inline Fill(i, e, p) by value or by reference with
+// i returned; conversions It<0> to It<1> in the comparison; other result types; two comparison functions; casts on
+// y.ptr; an accessor returning T *const &; other element types; one iterator variable shared by all paths. position as
+// a real reference parameter is ruled out (it is loaded again in the loop, 24 words).
+
+// 2026-12-25 (lane agy1224p6, 1 round / 4 variants): still 3 words (`li t0,1` in loop-1 preheader, same as 0x001918f4).
+// Ruled out: declaring i before p, while loop for loop 1, CopyGrow helper by reference, member template operator<.

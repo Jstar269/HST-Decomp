@@ -1,194 +1,240 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0014e11c end=0x0014e49c symbol=FUN_0014e11c lang=c++ helpers=FUN_0014c610@0x0014c610-0x0014c63c */
+/* Hand-written reconstruction from the disassembly; near miss, not exact. */
+/* The conditional command of the talk scripts: works out its expression, operator by operator in the order of their
+   priority, and pushes on the block stack whether the following block runs, is left out, or lies in a block that is
+   left out itself. */
+#define DebugPrint FUN_0014c610
+#define StackInsert FUN_0014f43c
+#define TermListCopyHead FUN_0014f6cc
+#define TermListAppend FUN_0014f064
+#define TermListInit FUN_0014f6e4
+#define TermListErase FUN_0014f540
+#define TermListInsert FUN_0014f5e0
+#define Calculate FUN_0014ba88
+#define SHOW_SCRIPT DAT_003402f0
+#define PRIORITIES DAT_002dc134
 
-struct Token {
-    virtual ~Token();
+enum { BLOCK_RUN, BLOCK_SKIP, BLOCK_INACTIVE };
+
+/* A value or an operator of the expression. */
+struct Term {
+    virtual ~Term();
     virtual void v1();
     virtual void v2();
-    virtual int Eval(int ctx);
-    int kind;
+    virtual int Eval(int context);
+
+    int op;                 /* 0x04 */
 };
 
-struct NodeBase {
-    struct Node *prev;
-    struct Node *next;
+template <class T> struct Node;
+
+template <class T> struct NodeBase {
+    Node<T> *prev;
+    Node<T> *next;
 };
 
-struct Node : NodeBase {
-    Token *value;
+template <class T> struct Node : NodeBase<T> {
+    T value;                /* 0x08 */
 };
 
-struct List {
-    unsigned size;
-    NodeBase end_;
+template <class T> struct Iter {
+    NodeBase<T> *node;
+    Iter() {}
+    Iter(NodeBase<T> *n) : node(n) {}
+    Iter(const Iter &o) : node(o.node) {}
+    T &operator*() const { return ((Node<T> *)node)->value; }
+    Iter &operator++()
+    {
+        node = node->next;
+        return *this;
+    }
+    Iter &operator--()
+    {
+        node = node->prev;
+        return *this;
+    }
+    Iter operator++(int)
+    {
+        Iter old = *this;
+        ++*this;
+        return old;
+    }
 };
 
-struct It {
-    NodeBase *node;
-};
+template <class T> inline bool operator==(const Iter<T> &a, const Iter<T> &b) { return a.node == b.node; }
+template <class T> inline bool operator!=(const Iter<T> &a, const Iter<T> &b) { return a.node != b.node; }
 
-struct Runner {
-    virtual void m0();
-    virtual void m1();
-    virtual void m2();
-    virtual void m3();
-    virtual void m4();
-    virtual const char *Name();
-    int f4;
-    List list;
-};
-
-struct IntNodeBase {
-    struct IntNode *prev;
-    struct IntNode *next;
-};
-
-struct IntNode : IntNodeBase {
-    int value;
-};
-
-struct IntList {
-    int size;
-    IntNodeBase end_;
-};
-
-struct Ctx {
-    int arg;
-    char pad4[0x18 - 4];
-    IntList stack;
-};
-
-struct IntIt {
-    IntNodeBase *node;
-};
-
-extern unsigned char DAT_003402f0;
-extern char DAT_002dc240[];
-extern char DAT_002dc24c[];
-extern char DAT_002dc31c[];
-extern char DAT_002dc324[];
-extern int DAT_002dc134[];
+struct TermList;
+struct BlockStack;
 
 extern "C" {
-static void FUN_0014c610(...) {}
-void FUN_0014f43c(IntIt *, IntList *, IntIt *, int *);
-void FUN_0014f6cc(List *, List *);
-void FUN_0014f064(List *, Node *, NodeBase *);
-void FUN_0014f6e4(List *);
-void FUN_0014f540(It *, List *, It *, It *);
-Token *FUN_0014ba88(Token *, Token *, Token *, int);
-void FUN_0014f5e0(It *, List *, It *, Token **);
+static void DebugPrint(...) { }
+Iter<int> StackInsert(BlockStack *, Iter<int>, const int &);
+void TermListCopyHead(TermList *, const TermList *);
+void TermListAppend(TermList *, NodeBase<Term *> *, NodeBase<Term *> *);
+void TermListInit(TermList *);
+Iter<Term *> TermListErase(TermList *, Iter<Term *>, Iter<Term *>);
+Iter<Term *> TermListInsert(TermList *, Iter<Term *>, Term *const &);
+Term *Calculate(Term *, Term *, Term *, int context);
+}
 
-int FUN_0014e11c(Runner *self, float f, Ctx *ctx)
+struct BlockStack {
+    int count;
+    NodeBase<int> tail;
+
+    int size() const { return count; }
+    Iter<int> end() { return Iter<int>(&tail); }
+    void push_back(const int &value) { StackInsert(this, &tail, value); }
+    void Push(int block) { push_back(block); }
+    int Top() { return size() > 0 ? tail.prev->value : 0; }
+};
+
+struct TermList {
+    unsigned count;
+    NodeBase<Term *> tail;
+
+    TermList() { TermListInit(this); }
+    TermList(const TermList &o)
+    {
+        TermListCopyHead(this, &o);
+        const NodeBase<Term *> *last = &o.tail;
+        TermListAppend(this, last->next, (NodeBase<Term *> *)last);
+    }
+    void push_back(Term *const &value) { TermListInsert(this, end(), value); }
+    Iter<Term *> insert(Iter<Term *> pos, Term *const &value) { return TermListInsert(this, pos, value); }
+    Iter<Term *> Put(const Iter<Term *> &pos, Term *const &value) { return insert(pos, value); }
+    void Destroy() { clear(); }
+    void clear() { Erase(); }
+    void Erase() { TermListErase(this, tail.next, &tail); }
+    unsigned size() const { return count; }
+    Iter<Term *> begin() { return Iter<Term *>(tail.next); }
+    Iter<Term *> end()
+    {
+        NodeBase<Term *> *n = &tail;
+        return Iter<Term *>(n);
+    }
+    Term *&front() { return *begin(); }
+};
+
+struct Command {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual const char *Name();
+
+    int unk4;
+    TermList terms;         /* 0x08 */
+};
+
+struct Context {
+    int unk0;
+    char pad04[0x18 - 0x04];
+    BlockStack blocks;      /* 0x18 */
+};
+
+extern "C" {
+extern unsigned char SHOW_SCRIPT;
+extern const char DAT_002dc240[];   /* "SCRIPT: " */
+extern const char DAT_002dc24c[];   /* "  " */
+extern const char DAT_002dc31c[];   /* " -> \n" */
+extern const char DAT_002dc324[];   /* " XX \n" */
+extern int PRIORITIES[];
+}
+
+struct LowerPriority {
+    bool operator()(Iter<Term *> a, Iter<Term *> b) const { return PRIORITIES[(*a)->op] < PRIORITIES[(*b)->op]; }
+};
+
+template <class I> inline I MaxElement(const I &f, const I &l)
 {
-    List tmp;
-    List out;
-    Token *n;
-    It eret;
-    It efirst;
-    It elast;
-    It iret;
-    It oret;
-    It oend;
-    int two;
-    It ipos;
-    int zero;
-    int one;
-    IntIt r1;
-    IntIt p1;
-    IntIt r2;
-    IntIt p2;
-    IntIt r3;
-    IntIt p3;
-    It d1ret;
-    It d1first;
-    It d1last;
-    It d2ret;
-    It d2first;
-    It d2last;
+    I first = f;
+    I last = l;
+    I best = first;
+    if (first != last) {
+        first++;
+        while (first != last) {
+            I here = first++;
+            if (LowerPriority()(best, here))
+                best = here;
+        }
+    }
+    return best;
+}
 
-    int v;
-    if (ctx->stack.size > 0)
-        v = ctx->stack.end_.prev->value;
-    else
-        v = 0;
-    if (v == 1 || v == 2) {
-        two = 2;
-        p1.node = &ctx->stack.end_;
-        FUN_0014f43c(&r1, &ctx->stack, &p1, &two);
+inline bool IsLeftOut(int block) { return block == BLOCK_SKIP || block == BLOCK_INACTIVE; }
+
+inline void ShowIndent(Context *context)
+{
+    if (SHOW_SCRIPT) {
+        DebugPrint(DAT_002dc240);
+        for (int i = 0; i < context->blocks.size() + 1; i++)
+            DebugPrint(DAT_002dc24c);
+    }
+}
+
+inline void PushBlock(Context *context, int kind) { context->blocks.Push(kind); }
+
+inline Term *TakeNext(Iter<Term *> &p) {
+    Term *term = *p;
+    ++p;
+    return term;
+}
+
+extern "C" int FUN_0014e11c(Command *self, Context *context)
+{
+    if (IsLeftOut(context->blocks.Top())) {
+        PushBlock(context, BLOCK_INACTIVE);
         return 0;
     }
-    if (DAT_003402f0 != 0) {
-        if (DAT_003402f0 != 0) {
-            FUN_0014c610(DAT_002dc240);
-            for (int i = 0; i < ctx->stack.size + 1; i++)
-                FUN_0014c610(DAT_002dc24c);
-        }
-        FUN_0014c610(self->Name());
+    if (SHOW_SCRIPT) {
+        ShowIndent(context);
+        DebugPrint(self->Name());
     }
-    FUN_0014f6cc(&tmp, &self->list);
-    FUN_0014f064(&tmp, self->list.end_.next, &self->list.end_);
-    FUN_0014f6e4(&out);
-    while (tmp.size >= 2) {
-        Node *m = tmp.end_.next;
-        if (m != (Node *)&tmp.end_) {
-            Node *i = m->next;
-            while (i != (Node *)&tmp.end_) {
-                if (DAT_002dc134[m->value->kind] < DAT_002dc134[i->value->kind])
-                    m = i;
-                i = i->next;
-            }
-        }
-        efirst.node = m->prev;
-        elast.node = m->next->next;
-        Node *p = (Node *)efirst.node;
-        Token *a = p->value;
-        p = p->next;
-        Token *op = p->value;
-        p = p->next;
-        Token *b = p->value;
-        FUN_0014f540(&eret, &tmp, &efirst, &elast);
-        n = FUN_0014ba88(a, op, b, ctx->arg);
-        ipos = eret;
-        FUN_0014f5e0(&iret, &tmp, &ipos, &n);
-        oend.node = &out.end_;
-        FUN_0014f5e0(&oret, &out, &oend, &n);
+    TermList terms(self->terms);
+    TermList results;
+    while (terms.size() > 1) {
+        Iter<Term *> it = MaxElement(terms.begin(), terms.end());
+        Iter<Term *> first = it;
+        --first;
+        Iter<Term *> p = first;
+        Term *left = *p;
+        ++p;
+        Term *op = *p;
+        ++p;
+        Term *right = *p;
+        ++it;
+        ++it;
+        it = TermListErase(&terms, first, it);
+        Term *result = Calculate(left, op, right, context->unk0);
+        terms.Put(it, result);
+        results.push_back(result);
     }
-    if (tmp.end_.next->value->Eval(ctx->arg) != 0) {
-        zero = 0;
-        p2.node = &ctx->stack.end_;
-        FUN_0014f43c(&r2, &ctx->stack, &p2, &zero);
-        if (DAT_003402f0 != 0)
-            FUN_0014c610(DAT_002dc31c);
+    if (terms.front()->Eval(context->unk0)) {
+        PushBlock(context, BLOCK_RUN);
+        if (SHOW_SCRIPT)
+            DebugPrint(DAT_002dc31c);
     } else {
-        one = 1;
-        p3.node = &ctx->stack.end_;
-        FUN_0014f43c(&r3, &ctx->stack, &p3, &one);
-        if (DAT_003402f0 != 0)
-            FUN_0014c610(DAT_002dc324);
+        PushBlock(context, BLOCK_SKIP);
+        if (SHOW_SCRIPT)
+            DebugPrint(DAT_002dc324);
     }
-    for (Node *q = out.end_.next; q != (Node *)&out.end_; q = q->next) {
-        if (q->value)
-            delete q->value;
-    }
-    d1last.node = &out.end_;
-    d1first.node = out.end_.next;
-    FUN_0014f540(&d1ret, &out, &d1first, &d1last);
-    d2last.node = &tmp.end_;
-    d2first.node = tmp.end_.next;
-    FUN_0014f540(&d2ret, &tmp, &d2first, &d2last);
+    Iter<Term *> end = results.end();
+    for (Iter<Term *> it = results.begin(); it != end; ++it)
+        delete *it;
+    results.Destroy();
+    terms.Destroy();
     return 0;
 }
-}
-// NEAR 223 words (lane w4f2, 2026-11-10); 224/224 words, everything off by frame layout.
-// Control flow and calls follow retail; the blocker is the frame: retail 224 bytes, saves s0-s5 (ctx in s5,
-//   &tmp.end_ in s1 and &out.end_ in s0 hoisted for the loop), ours 160 bytes / s0-s3.
-// Retail slot map (sp+): tmp 212 (size,end.prev,end.next = 12 bytes: the sentinel has no value field),
-//   out 200, n 184, eret 172, efirst 168, elast 164, iret 160, oret 140, oend 136, two 132, ipos 120,
-//   zero 116, one 112, push2 ret/pos 108/104, push0 100/96, push1 92/88, out-erase ret/first/last 84/80/76,
-//   tmp-erase 72/68/64. Unexplained gaps: 188-199 (12), 176-183 (8), 144-159 (16), 124-131 (8), 32-63 (32)
-//   -- most likely inline STL helpers (max_element/push_back/front/erase taking iterators and an empty
-//   comparator or allocator by value) whose address-taken parameters keep frame slots. Next step: rebuild the list
-//   as an inline class (begin()/end()/push_back/erase/max_element by value) instead of explicit locals.
-// Also seen: `v == 1 || v == 2` is two value compares (xori/sltiu, bnez then beqzl) in retail; the main
-//   loop has a duplicated size>=2 guard before the rotated body.
-// near miss from lane w4f2 (unreviewed)
+// NEAR MISS 2026-12-25 (second attempt): 224/224 words, 20 differ: 11 in the search loop, the others three stack slots that
+// are 4 too low (constant 132, push result 140/136). Everything else is exact. Replaces the first form of this file.
+// How the frame was solved: this compiler hands out stack slots by inline round. Round 0 is the function itself (named
+// iterators it, first, p, then result, then temporaries), round 1 the bodies of functions called from it, round 2 the
+// bodies called from those, and so on. So PushBlock > Push > push_back and Destroy > clear > Erase are each as deep as
+// they are to put their slots in the right round. A local pointer in end() gives the hoisted s0/s1.
+// Open: the search loop. Retail has no copy of `first` (a2 = first, a3 = best, a1 = first->op, v1 = best->op, and the next
+// load comes after the test), but two iterator slots of round 2 (sp+128, sp+124) that only a used `first++` gives here.
+// With the plain std::max_element loop the slots are missing and first/best are a1/a2 (42 words). No effect: order of the
+// arguments, by value/reference/iterator, named ints or pointers, functor, function pointer, wrapper class, max or min.
+// The Sharing twin is 0x159fc4 (1068 bytes) with three asserts, script_command.cpp lines 1043, 1050, 1051.
