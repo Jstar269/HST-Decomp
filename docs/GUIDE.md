@@ -24,7 +24,7 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   emits (nor does a current GCC in the same way); they cannot be matched until a later kit is available (see
   `docs/MWCC-NOTES.md`).
 - `python tools/hstlint.py` reports how the sources read (matching idioms such as `volatile`, `goto`, duplicated
-  conditions), and 1,067 symbols are declared with differing types in different sources. Cleaning that up is future
+  conditions), and 3,552 symbols are declared with differing types in different sources (2026-12-28). Cleaning that up is future
   work.
 
 Not published here: reconstructions of Sony SDK code, that is, the `psp-gcc`-built SDK runtime of the two
@@ -535,9 +535,9 @@ sides of it have that class; a draft with another class keeps it.
 
 | Class | Meaning |
 |---|---|
-| `game` | built with `mwccpsp`, not a runtime helper: the game's own code |
+| `game` | built with `mwccpsp` outside the runtime block: the game's own code, and the library templates its files instantiate |
 | `newlib` | a newlib library function (`Library source: newlib ...` note), under newlib's own terms |
-| `mw-runtime` | built with `mwccpsp`, but the symbol is a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`, `__nw__FUi`); also the three runtime helpers that are assembly (0x100c, 0x25a8, 0x260c) |
+| `mw-runtime` | CodeWarrior's C++ runtime, a compiled library linked at 0x6e8 to 0x3000 of both game modules: every `mwccpsp` function of that block, its three assembly helpers (0x100c, 0x25a8, 0x260c), and any function with a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`, `__nw__FUi`) |
 | `sony-prx` | code of a Sony system-library module (`libfont`, `scePsmf`, `scePsmfP`), kept in `src/libfont`, `src/psmf`, `src/psmfp` and `src/sharing_font` in the maintainers' tree |
 | `sony-middleware-sgx` | the SGX sound library, Sony middleware linked into both modules as one block: treated like the Sony SDK |
 | `gcc-unattributed` | `psp-gcc`-built code of `EBOOT.BIN` or the Sharing module that is not newlib: treated as Sony SDK until it is attributed |
@@ -595,8 +595,6 @@ effective annotation.
 - Third-party code is under its own terms: the newlib-derived sources keep newlib's notices (each file's licence is
   recorded in `REUSE.toml`, the texts are `LicenseRef-Newlib-*` in `LICENSES/`), and the tools that are needed but not
   included have their vendors' licences. See [THIRD_PARTY.md](../THIRD_PARTY.md) and [`REUSE.toml`](../REUSE.toml).
-  `wip/ieee754_powf_00008544.c` reconstructs newlib's `ef_pow.c`: Sun's fdlibm notice applies to newlib's text and
-  CC0 to the project's own part (`LicenseRef-Newlib-Sun-fdlibm AND CC0-1.0`).
 - Until 2026-11-23 the reconstructed code was offered under GPL-3.0-or-later. The change is the decision of the
   project's owner, the author of every commit up to that date. The revisions published before then remain available
   under GPL-3.0-or-later; CC0-1.0 applies from that date on.

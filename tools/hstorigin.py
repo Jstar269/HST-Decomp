@@ -5,11 +5,12 @@
 
 Every source under src/ (and the near misses under wip/) gets exactly one origin class:
 
-  game              compiled with Metrowerks mwccpsp (a header without `cc=`, or cc=mwcc...) and not a runtime
-                    helper: the game's own code
+  game              compiled with Metrowerks mwccpsp (a header without `cc=`, or cc=mwcc...) and not in the runtime
+                    block: the game's own code and the library templates its files instantiate
   newlib            a newlib library function (the note says `Library source: newlib ...` or `Identified as
                     newlib ...`), compiled with psp-gcc; its terms are newlib's own (third_party/newlib/)
-  mw-runtime        compiled with mwccpsp but the symbol is a Metrowerks runtime name (hstgate.MW_RUNTIME, for
+  mw-runtime        CodeWarrior's C++ runtime: compiled with mwccpsp and either inside the block of both game modules
+                    that holds it (hstgate.MWCC_RUNTIME) or with a Metrowerks runtime name (hstgate.MW_RUNTIME, for
                     example __ptmf_scall or __destroy_arr/__construct_array), and the three CodeWarrior helpers of
                     hstgate.ORIGINAL_ASSEMBLY, whichever compiler assembles them
   sony-prx          code of a Sony system-library module: sources under src/libfont, src/psmfp, src/psmf and
@@ -23,10 +24,11 @@ Every source under src/ (and the near misses under wip/) gets exactly one origin
                     code until someone attributes it
 
 Order of the rules: a newlib note first, then the sony-prx directories, then the SGX block, then the compiler profile
-(gcc -> gcc-unattributed), then the runtime-name check, else game. A clone (`Clone of src/... (hstclone.py ...)`)
+(gcc -> gcc-unattributed), then the runtime block and the runtime names, else game. A clone (`Clone of src/... (hstclone.py ...)`)
 inherits the class of its exemplar, followed through chains of clones, except that a clone whose own note says newlib
-is newlib (the note comes first), and for the SGX class, which is a class of place: a clone inside the SGX block is
-SGX, and a clone of an SGX function outside the block takes its own class.
+is newlib (the note comes first), and for the SGX and runtime classes, which are classes of place: a clone inside the
+SGX block is SGX, a clone inside the runtime block of a function that is not psp-gcc code is mw-runtime, and a clone
+outside the blocks of a function inside one takes its own class.
 
 DRAFTS. A header under wip/ often names no compiler, or the wrong one, so it proves nothing about the origin. A draft
 that the rules above call `game` therefore takes the class of the accepted source (src/) of the same module that holds
@@ -102,7 +104,14 @@ def own_class(path: Path, root: Path = ROOT) -> str:
     cc = header.get("cc", "mwcc219")
     if cc.startswith("gcc"):
         return "gcc-unattributed"
-    return "mw-runtime" if MW_RUNTIME.match(header["symbol"]) else "game"
+    return "mw-runtime" if in_runtime_block(header) or MW_RUNTIME.match(header["symbol"]) else "game"
+
+
+def in_runtime_block(header: dict) -> bool:
+    """Does the function start in the block of CodeWarrior's C++ runtime? Only its place decides: most sources there keep
+    their address names, so a rule by name alone called them the game's own code."""
+    block = hstgate.MWCC_RUNTIME.get(header["module"])
+    return bool(block) and block[0] <= header["start"] < block[1]
 
 
 def in_sgx_block(header: dict) -> bool:
@@ -111,8 +120,8 @@ def in_sgx_block(header: dict) -> bool:
 
 
 def classify(root: Path = ROOT) -> tuple[dict[str, str], list[str]]:
-    """({path: class}, warnings) for every source under src/ and wip/. SGX is a class of place: a clone inside the
-    SGX block is SGX whatever its exemplar, and a clone outside it of an SGX function takes its own class."""
+    """({path: class}, warnings) for every source under src/ and wip/. SGX and the runtime are classes of place: a clone
+    inside a block takes its class, and a clone outside it of a function inside takes its own class."""
     files = sources(root)
     exemplar_of: dict[str, str] = {}
     result: dict[str, str] = {}
@@ -138,7 +147,8 @@ def classify(root: Path = ROOT) -> tuple[dict[str, str], list[str]]:
         elif in_sgx_block(M.parse_header(path)):
             result[key] = SGX
         elif cur in result:
-            result[key] = result[cur] if result[cur] != SGX else own_class(path, root)
+            placed = result[cur] in (SGX, "mw-runtime") or (result[cur] == "game" and in_runtime_block(M.parse_header(path)))
+            result[key] = own_class(path, root) if placed else result[cur]
         else:
             warnings.append(f"{key}: exemplar {cur} is not a source here; classified from the clone's own header")
             result[key] = own_class(path, root)
