@@ -60,11 +60,10 @@ Decompilation projects usually count a game as done when both reach 100%. Charts
 
 ## Contribute, or check the matches yourself
 
-Contributions are welcome: matched functions, near misses with notes, compiler lessons, tool fixes and documentation.
-[CONTRIBUTING.md](CONTRIBUTING.md) says what you need and what a pull request contains, and issues labelled
-[good first issue](https://github.com/Jstar269/hst-decomp/labels/good%20first%20issue) are small functions to start
-with. Every task here needs your own copy of the game. You can also re-check every published match on your own
-machine:
+Contributions are welcome: cleaner sources, better names, compiler lessons, tool fixes and documentation.
+[CONTRIBUTING.md](CONTRIBUTING.md) says what you need and what a pull request contains, and
+[the roadmap](docs/ROADMAP.md) says what is left. Work on a source needs your own copy of the game. You can also
+re-check every published match on your own machine:
 
 1. Bring your own copy of the game. The tools need its two executables in decrypted form; this repository contains
    no decryption code. You can decrypt your own disc on your own machine with a tool of your choice, for example
