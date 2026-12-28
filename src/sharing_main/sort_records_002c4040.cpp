@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c4040 end=0x002c4160 symbol=FUN_002c4040 lang=c++ */
 /* Reconstruction by an AI agent: port of sort_records_002b4580.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 #pragma inline_depth(8)
 
 struct Record {             /* 100 bytes */

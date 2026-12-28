@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b7258 end=0x002b73e4 symbol=FUN_002b7258 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 /* vector<Item>::assign(n, x) for an 8-byte polymorphic element of three bytes: grow and refill, or copy over
    min(n, size) elements, then erase the tail or append the rest. */
 #pragma inline_depth(8)

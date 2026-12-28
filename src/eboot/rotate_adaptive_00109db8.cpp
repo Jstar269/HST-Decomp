@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00109db8 end=0x0010a058 symbol=FUN_00109db8 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Library algorithm: swaps two neighbouring ranges of item pointers, through a buffer when the shorter one fits into it; returns the new middle. */
 #pragma inline_depth(8)
 

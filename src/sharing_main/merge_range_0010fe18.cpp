@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010fe18 end=0x0010ff44 symbol=FUN_0010fe18 lang=c++ */
 /* Reconstruction by an AI agent: port of merge_range_0010a058.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Merges two sorted ranges of items, the one with the higher key first (std::merge). */
 #pragma inline_depth(8)
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned int n);   /* memmove */

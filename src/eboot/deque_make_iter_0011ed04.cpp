@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011ed04 end=0x0011ede8 symbol=FUN_0011ed04 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6; after the MSL-style deque in src/eboot/deque_make_iter_00191840.cpp); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 #pragma inline_depth(8)
 #include "hst/entry_deque.h"
 

@@ -589,9 +589,9 @@ effective annotation.
 | The newlib-derived sources in `src/` (exactly the files `tools/hstorigin.py` classifies as `newlib`) and `third_party/` | **their own terms** (BSD-style and similar notices kept in the files) |
 
 - The CC0 dedication covers **only the project's own contributions**. It grants no rights in the original work of Sony
-  Computer Entertainment, Clap Hanz or anyone else in *Hot Shots Tennis: Get a Grip*. The sources reconstruct a
-  copyrighted program; they are provided for research, preservation and interoperability, and you need your own
-  legally obtained copy of the game.
+  Computer Entertainment, Clap Hanz, Metrowerks (the compiler's C++ runtime and library) or anyone else in *Hot Shots
+  Tennis: Get a Grip*. The sources reconstruct a copyrighted program; they are provided for research, preservation and
+  interoperability, and you need your own legally obtained copy of the game.
 - Third-party code is under its own terms: the newlib-derived sources keep newlib's notices (each file's licence is
   recorded in `REUSE.toml`, the texts are `LicenseRef-Newlib-*` in `LICENSES/`), and the tools that are needed but not
   included have their vendors' licences. See [THIRD_PARTY.md](../THIRD_PARTY.md) and [`REUSE.toml`](../REUSE.toml).

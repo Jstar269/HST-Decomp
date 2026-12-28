@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005e05c end=0x0005e2c0 symbol=FUN_0005e05c lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of agy1224s5; the source of vec_append_n_000d61fc.cpp with an element of three ints); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 /* Appends n copies of an element to a vector through a split buffer (1.6 times growth, then 1.5). */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);

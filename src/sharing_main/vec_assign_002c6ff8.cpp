@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c6ff8 end=0x002c7184 symbol=FUN_002c6ff8 lang=c++ */
 /* Clone of src/eboot/vec_assign_002b7258.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* vector<Item>::assign(n, x) for an 8-byte polymorphic element of three bytes: grow and refill, or copy over
    min(n, size) elements, then erase the tail or append the rest. */

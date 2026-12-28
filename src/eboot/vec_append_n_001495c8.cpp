@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001495c8 end=0x001498ac symbol=FUN_001495c8 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 /* Vector of 48-byte records: append n copies of x through the split buffer, as in vec_append_n_00166244.cpp with
    another element type. */
 #pragma inline_depth(8)

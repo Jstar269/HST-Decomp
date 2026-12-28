@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00107750 end=0x0010798c symbol=FUN_00107750 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm4); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* The recursive half of std::stable_sort with a buffer (called by stable_sort_by_key_00106edc.cpp): objects by the
    float at +0x20, larger keys first. Halves that fit the buffer are sorted into it and merged back, longer ranges
    recurse and are merged in place. */

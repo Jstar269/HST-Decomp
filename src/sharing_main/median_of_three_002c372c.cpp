@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c372c end=0x002c3874 symbol=FUN_002c372c lang=c++ */
-/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, the same template as src/eboot/median_of_three_0027a658.cpp, for an item with its key at 0x50; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: the iterator declares its own operator= (which keeps the iterator parameters in memory), and the swap takes its second element as a plain pointer. */
+/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, the same template as src/eboot/median_of_three_0027a658.cpp, for an item with its key at 0x50; exact match verified; names and types await human review. Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. MATCH-PENDING matching idiom: the iterator declares its own operator= (which keeps the iterator parameters in memory), and the swap takes its second element as a plain pointer. */
 /* Twin of src/eboot/median_of_three_002b3c6c.cpp. */
 
 /* Puts three items in order by key: the median step of the introsort of the C++ library, for an item type

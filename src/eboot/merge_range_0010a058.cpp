@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a058 end=0x0010a184 symbol=FUN_0010a058 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Merges two sorted ranges of items, the one with the higher key first (std::merge). */
 #pragma inline_depth(8)
 extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned int n);   /* memmove */

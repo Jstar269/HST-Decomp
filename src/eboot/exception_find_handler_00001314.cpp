@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00001314 end=0x000015ec symbol=FUN_00001314 lang=c++ rodata=0x002b910c */
-/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Part of CodeWarrior's C++ runtime (0x6e8 to 0x3000 of both game modules). */
 /* Exception runtime: steps a copy of the unwind state from action to action until a catch block takes the thrown type,
    and returns that action. An exception specification that does not allow the type is entered at once. */
 #include "hst/eh_runtime.h"

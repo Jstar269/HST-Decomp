@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b657c end=0x000b6894 symbol=FUN_000b657c lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the casts of the second iterator (only form that copies it through its home slot; the same as in inplace_merge_000b5900.cpp). */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Library algorithm: merges two sorted ranges of 80-byte records into the uninitialised buffer; returns the end of the output. */
 #include "hst/draw_sort.h"
 

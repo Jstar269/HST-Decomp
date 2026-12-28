@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a184 end=0x0010a340 symbol=FUN_0010a184 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p7, Gemini 4 Neon, medium); exact match verified; names and types await human review. Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Merges two sorted ranges of object pointers backwards by descending float key at +0x20. */
 #pragma inline_depth(8)
 

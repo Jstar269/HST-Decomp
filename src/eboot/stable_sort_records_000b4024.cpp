@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b4024 end=0x000b41b8 symbol=FUN_000b4024 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane wf20261026); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* std::stable_sort of 80-byte records by the float at +0x38, smaller keys first: two records are swapped in place,
    up to 20 go to the insertion sort, longer ranges get a temporary buffer and the buffered merge sort. Same shape
    as stable_sort_by_key_00106edc.cpp. The iterator needs its own operator= and IterSwap its two levels: they give

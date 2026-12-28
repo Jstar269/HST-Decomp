@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010ea68 end=0x0010eb80 symbol=FUN_0010ea68 lang=c++ */
 /* Twin of src/eboot/merge_items_by_key_00108ca8.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/merge_ptr_ranges_00108ca8.cpp, corrected against the disassembly; the shape is the standard library's merge of two ranges; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 
 /* An item of the two ranges; they are merged in descending order of key. */
 struct Item {

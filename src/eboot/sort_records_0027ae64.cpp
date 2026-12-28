@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027ae64 end=0x0027af84 symbol=FUN_0027ae64 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the exchange takes the found iterator as its plain base class (a slice), which is what keeps it on the stack. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 #pragma inline_depth(8)
 
 struct Record {             /* 48 bytes, exchanged by struct_swap_0027a190.cpp */

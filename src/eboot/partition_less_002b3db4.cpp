@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b3db4 end=0x002b4050 symbol=FUN_002b3db4 lang=c++ */
 /* Clone of src/sharing_main/partition_less_002c3874.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6); MATCH-PENDING matching idiom: a local reference to `first` for the element swap.; exact match verified; names and types await human review. */
 /* std::partition for a 100-byte record sorted by the int at +0x50 (the bidirectional version of the library): the small
    iterator and predicate functions are inline here and called where the inlining gets too deep. */

@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b7a00 end=0x000b7cdc symbol=FUN_000b7a00 lang=c++ */
 /* Reconstruction by an AI agent: port of stable_sort_buffered_000b4710.cpp from the other module, addresses taken from the disassembly; exact match verified; MATCH-PENDING matching idiom: the cast of the first iterator (only form that copies it through its home slot; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Library algorithm: stable sort of 80-byte records with a temporary buffer: insertion sort up to 20 of them; both
    halves through the buffer when it is large enough, else recursion and a merge in place. */
 #include "hst/draw_sort.h"

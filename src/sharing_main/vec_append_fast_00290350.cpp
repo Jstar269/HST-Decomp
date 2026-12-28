@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00290350 end=0x002904c0 symbol=FUN_00290350 lang=c++ */
 /* Clone of src/eboot/vec_append_fast_0027eedc.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Instance of a container template of CodeWarrior's C++ library. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s8); exact match verified; names and types await human review. */
 /* Vector append of n copies of a 40-byte polymorphic element: fill in place when there is room, else
    grow and take the slow path. The early return of the inline body gives the sunk slow call. */
