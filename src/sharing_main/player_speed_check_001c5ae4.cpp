@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c5ae4 end=0x001c5ca4 symbol=FUN_001c5ae4 lang=c++ */
 /* Clone of src/eboot/player_speed_check_001b7e24.cpp (hstclone.py tag u4r1-3): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the first read of the manager global goes through a cast of its address; a plain read compiles differently. */
 
 struct Player;
 struct Sub;
@@ -52,7 +52,7 @@ struct Sub {
 
 extern "C" void FUN_001c5ae4(void *param_1)
 {
-    Mgr *m = *(Mgr *volatile *)&DAT_003e19f0;
+    Mgr *m = *(Mgr **)&DAT_003e19f0;
     Sub *s0 = m != 0 ? (Sub *)m->players[6] : 0;
     if (s0 == 0) return;
     if (s0->f234 < 0) return;

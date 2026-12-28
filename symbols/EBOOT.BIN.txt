@@ -860,3 +860,4 @@ Virtual4__13AnimatedModelFv = 0x00049d2c;   # src/eboot/camera_motion_dtor_thunk
 Virtual5__13AnimatedModelFv = 0x00058d1c;   # src/eboot/camera_motion_dtor_thunk_0004a148.cpp (Claude Code)
 Virtual6__13AnimatedModelFv = 0x0004a140;   # src/eboot/camera_motion_dtor_thunk_0004a148.cpp (Claude Code)
 __dt__13AnimatedModelFv = 0x00056cb0;   # src/eboot/camera_motion_dtor_thunk_0004a148.cpp (Claude Code)
+_vfprintf_r = 0x00017e48;   # called at 0x12abc by _printf_r (src/eboot/_printf_r_00012a90.c); the older line that calls 0x17e48 _vfiprintf_r is wrong, that one is at 0x16d54 (src/eboot/_vfiprintf_r_00016d54.c)

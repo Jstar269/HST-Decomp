@@ -1,9 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ab458 end=0x000ab6a4 symbol=FUN_000ab458 lang=c++ */
-/* Reconstruction by an AI agent: port of clamped_input_band_check_000aa800.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; MATCH-PENDING matching idiom: the vector type is `#pragma pack(1)` with its y/z/w tail in a sub-struct, which reproduces the lwc1/swc1 for x plus the byte copy of the tail; names and types await human review. */
+/* Reconstruction by an AI agent: port of clamped_input_band_check_000aa800.cpp from the same module, checked against the disassembly (lane agy1224s6, Claude Opus 5.6); exact match verified; MATCH-PENDING matching idiom: the vector type has its y/z/w tail in a sub-struct, which reproduces the lwc1/swc1 for x plus the byte copy of the tail; names and types await human review. */
 /* Reads a vector (FUN_00022434), clamps x to the side-dependent bound DAT_002d46a4 / DAT_002d46a8, and asks
    FUN_000ab044 about it; if that passes, returns 1 when y lies above -(0.01 * ctx->unk3c) and below zero but
    outside the inner band above -(0.01 * ctx->unk24). */
-#pragma pack(1)
 struct VecTail { float y, z, w; };
 struct Vec4 {
     float x;
@@ -11,7 +10,6 @@ struct Vec4 {
     Vec4() {}
     Vec4(const Vec4 &o) : x(o.x), t(o.t) {}
 };
-#pragma pack()
 
 struct Limits {
     char pad0[0x24];

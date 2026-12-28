@@ -13,7 +13,7 @@ static inline bool operator!=(It a,It b) { return (a.p == b.p) ^ 1; }
 struct View {
   char pad[4];
   int *data;
-  volatile int count;
+  int count;
   char pad_c[0x8];
   unsigned char flags1[4]; /* 0x14 */
   unsigned char flags2[4]; /* 0x18 */

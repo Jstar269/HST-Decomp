@@ -1,9 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ad1f4 end=0x000ad468 symbol=FUN_000ad1f4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the vector type is `#pragma pack(1)` with its y/z/w tail in a sub-struct and a memberwise copy constructor `x(o.x), t(o.t)`, which reproduces retail's lwc1/swc1 for x plus the 6-pass lb/lb/sb/sb copy of the tail; both band tests are bool inlines with a named limit local so the y load follows the scaled limit); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the vector type has its y/z/w tail in a sub-struct and a memberwise copy constructor `x(o.x), t(o.t)`, which reproduces retail's lwc1/swc1 for x plus the 6-pass lb/lb/sb/sb copy of the tail; both band tests are bool inlines with a named limit local so the y load follows the scaled limit); names and types await human review. */
 /* Reads a vector (FUN_0002245c), clamps x to the side-dependent bound DAT_0037acac / DAT_0037acb0, and asks
    FUN_000acd4c about it; if that passes, returns 1 when y lies in the negative band above -(0.01 * ctx->f24), or,
    with p6 == 0, when y lies above -(0.01 * ctx->f3c) and below zero but outside that first band. */
-#pragma pack(1)
 struct VecTail { float y, z, w; };
 struct Vec4 {
     float x;
@@ -11,7 +10,6 @@ struct Vec4 {
     Vec4() {}
     Vec4(const Vec4 &o) : x(o.x), t(o.t) {}
 };
-#pragma pack()
 
 struct Ctx_000ad1f4 {
     char pad0[0x24];

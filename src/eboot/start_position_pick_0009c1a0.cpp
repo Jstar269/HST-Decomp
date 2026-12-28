@@ -3,7 +3,6 @@
 /* Picks the place where a player stands before a rally: collects the start markers of the court on the player's side,
    takes one at random (doubles partners take different halves of the list), and may swap it for the marker in front. */
 #pragma inline_depth(8)
-#pragma exceptions off
 #include "hst/rule_obj.h"
 
 #define COURT_MARKER_COUNT 16

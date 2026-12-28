@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0004699c end=0x00047318 symbol=FUN_0004699c lang=c++ data=0x00375c20 helpers=FUN_00046664@0x00046664-0x00046690 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. This side needs `exceptions off` while its twin at 0x000468c8 matches without it: without the pragma the pointer of `new ReceiveScreen`, which only this module has, is kept in a saved register across the constructor. */
 /* The main function of the game: sets up the system callbacks, the screen, the font and the scene manager, shows the
    loading picture while the common data is loaded, and then runs one session after the other. The Sharing module's
    version of src/eboot/game_main_000468c8.cpp: when it was started to receive data, that session runs first. */

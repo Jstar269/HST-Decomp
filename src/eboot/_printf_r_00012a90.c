@@ -1,5 +1,5 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x00014348 end=0x000143b0 symbol=_siprintf_r lang=c99 cc=gcc171-O2 */
-/* Library source: newlib 1.14.0 libc_stdio/siprintf.c function _siprintf_r (identical code: _siprintf_r, _sprintf_r), preprocessed (comments kept), identified by compiled-code signature (hstlib.py) and built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
+/* HSTMATCH module=EBOOT.BIN start=0x00012a90 end=0x00012ad0 symbol=_printf_r lang=c99 cc=gcc171-O2 */
+/* Library source: newlib 1.14.0 libc_stdio/printf.c function _printf_r (identical code: _iprintf_r, _printf_r; its call goes to _vfprintf_r at 0x00017e48), preprocessed (comments kept; __DYNAMIC_REENT__ defined), built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.
@@ -16,76 +16,6 @@
  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
  */
-
-/*
-FUNCTION
-        <<iprintf>>, <<fiprintf>>, <<asiprintf>>, <<siprintf>>, <<sniprintf>>---format output
-
-INDEX
-	fiprintf
-INDEX
-	iprintf
-INDEX
-	asiprintf
-INDEX
-	siprintf
-INDEX
-	sniprintf
-
-ANSI_SYNOPSIS
-        #include <stdio.h>
-
-        int iprintf(const char *<[format]> [, <[arg]>, ...]);
-        int fiprintf(FILE *<[fd]>, const char *<[format]> [, <[arg]>, ...]);
-        int siprintf(char *<[str]>, const char *<[format]> [, <[arg]>, ...]);
-        int asiprintf(char **<[strp]>, const char *<[format]> [, <[arg]>, ...]);
-        int sniprintf(char *<[str]>, size_t <[size]>, const char *<[format]>
-                      [, <[arg]>, ...]);
-
-TRAD_SYNOPSIS
-	#include <stdio.h>
-
-	int iprintf(<[format]> [, <[arg]>, ...])
-	char *<[format]>;
-
-	int fiprintf(<[fd]>, <[format]> [, <[arg]>, ...]);
-	FILE *<[fd]>;
-	char *<[format]>;
-
-	int asiprintf(<[strp]>, <[format]> [, <[arg]>, ...]);
-	char **<[strp]>;
-	char *<[format]>;
-
-	int siprintf(<[str]>, <[format]> [, <[arg]>, ...]);
-	char *<[str]>;
-	char *<[format]>;
-
-	int sniprintf(<[str]>, size_t <[size]>, <[format]> [, <[arg]>, ...]);
-	char *<[str]>;
-        size_t <[size]>;
-	char *<[format]>;
-
-DESCRIPTION
-        <<iprintf>>, <<fiprintf>>, <<siprintf>>, <<sniprintf>>,
-        <<asiprintf>>, are the same as <<printf>>, <<fprintf>>,
-	<<sprintf>>, <<snprintf>>, and <<asprintf>>, respectively,
-	only that they restrict usage to non-floating-point format
-	specifiers.
-
-RETURNS
-<<siprintf>> and <<asiprintf>> return the number of bytes in the output string,
-save that the concluding <<NULL>> is not counted.
-<<iprintf>> and <<fiprintf>> return the number of characters transmitted.
-If an error occurs, <<iprintf>> and <<fiprintf>> return <<EOF>> and
-<<asiprintf>> returns -1.  No error returns occur for <<siprintf>>.
-
-PORTABILITY
-<<iprintf>>, <<fiprintf>>, <<siprintf>>, <<sniprintf>>, and <<asprintf>>
-are newlib extensions.
-
-Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
-<<lseek>>, <<read>>, <<sbrk>>, <<write>>.
-*/
 
 
 /* Provide support for both ANSI and non-ANSI environments.  */
@@ -112,7 +42,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 
 	Defined if the float format does not support IEEE denormals.  Every
 	float with a zero exponent is taken to be a zero representation.
- 
+
    ??? At the moment, there are no equivalent macros above for doubles and
    the macros are not fully supported by --enable-newlib-hw-fp.
 
@@ -122,7 +52,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
         with __IEEE_LITTLE_ENDIAN.
 
    __IEEE_LITTLE_ENDIAN
- 
+
         Defined if the float format is little endian.  This is mutually exclusive
         with __IEEE_BIG_ENDIAN.
 
@@ -131,11 +61,11 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 
    __IEEE_BYTES_LITTLE_ENDIAN
 
-        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation 
+        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation
 	whereby multiple words of an IEEE floating point are in big endian order, but the
 	words themselves are little endian with respect to the bytes.
 
-   _DOUBLE_IS_32_BITS 
+   _DOUBLE_IS_32_BITS
 
         This is used on platforms that support double by using the 32-bit IEEE
         float type.
@@ -144,7 +74,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 
         This represents what type a float arg is passed as.  It is used when the type is
         not promoted to double.
-	
+
 */
 /* necv70 was __IEEE_LITTLE_ENDIAN. */
 /* exceptions first */
@@ -565,6 +495,12 @@ extern struct _reent *const _global_impure_ptr ;
 void _reclaim_reent (struct _reent *);
 
 /* #define _REENT_ONLY define this to get only reentrant routines */
+
+
+
+
+
+  struct _reent * __getreent (void);
 /* ANSI C namespace clean utility typedefs */
 
 /* This file defines various typedefs needed by the system calls that support
@@ -675,7 +611,7 @@ typedef __builtin_va_list __gnuc_va_list;
 /* WARNING: All identifiers here must begin with an underscore.  This file is
    included by stdio.h and others and we therefore must only use identifiers
    in the namespace allotted to us.  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -687,8 +623,8 @@ typedef __builtin_va_list __gnuc_va_list;
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 
@@ -880,7 +816,7 @@ typedef long useconds_t;
  */
 /* RTEMS adheres to POSIX -- 1003.1b with some features from annexes.  */
 /* Cygwin will probably never have full posix compliance due to little things
- * like an inability to set the stackaddress. Cygwin is also using void *  
+ * like an inability to set the stackaddress. Cygwin is also using void *
  * pointers rather than structs to ensure maximum binary compatability with
  * previous releases.
  * This means that we don't use the types defined here, but rather in
@@ -1102,7 +1038,7 @@ int __swbuf (int, FILE *);
 
 FILE *funopen (const void * _cookie, int (*readfn)(void * _cookie, char *_buf, int _n), int (*writefn)(void * _cookie, const char *_buf, int _n), fpos_t (*seekfn)(void * _cookie, fpos_t _off, int _whence), int (*closefn)(void * _cookie));
 /*
- * The __sfoo macros are here so that we can 
+ * The __sfoo macros are here so that we can
  * define function versions in the C library.
  */
 /*
@@ -1111,13 +1047,6 @@ FILE *funopen (const void * _cookie, int (*readfn)(void * _cookie, char *_buf, i
 /* fast always-buffered version, true iff error */
 
 typedef __gnuc_va_list va_list;
-/* if do not have #include_next support, then we
-   have to define the limits here. */
-/* `_GCC_LIMITS_H_' is what GCC's file defines.  */
-
-/* Project-authored limits.h for the PSP (psp-gcc 3.3.3 ABI: 8-bit char, signed by default; 16-bit short;
-   32-bit int and long; 64-bit long long; two's complement). Written from ISO C 5.2.4.2.1; it contains no
-   compiler vendor text. newlib's limits.h reaches it with #include_next and adds MB_LEN_MAX. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.
@@ -1459,7 +1388,7 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    To get a strict ANSI C environment, define macro __STRICT_ANSI__.  This will
    "comment out" the non-ANSI parts of the ANSI header files (non-ANSI header
    files aren't affected).  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -1471,8 +1400,8 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 /* ANSI C namespace clean utility typedefs */
@@ -1734,50 +1663,53 @@ void __sinit_lock_acquire (void);
 void __sinit_lock_release (void);
 
 
-int
 
-_siprintf_r(struct _reent *ptr , char *str , const char *fmt , ...)
+int
+_printf_r(struct _reent *ptr, const char *fmt, ...)
+
+
+
+
+
+
+
 {
   int ret;
   va_list ap;
-  FILE f;
 
-  f._flags = 0x0008 | 0x0200;
-  f._bf._base = f._p = (unsigned char *) str;
-  f._bf._size = f._w = 2147483647;
-  f._file = -1; /* No file. */
+  ;
 
   __builtin_va_start(ap,fmt);
 
 
 
-  ret = _vfiprintf_r (ptr, &f, fmt, ap);
+  ret = _vfprintf_r (ptr, ((ptr)->_stdout), fmt, ap);
   __builtin_va_end(ap);
-  *f._p = 0;
-  return (ret);
+  return ret;
 }
 
 
 
-int
 
-siprintf(char *str , const char *fmt , ...)
+int
+printf(const char *fmt, ...)
+
+
+
+
+
+
 {
   int ret;
   va_list ap;
-  FILE f;
 
-  f._flags = 0x0008 | 0x0200;
-  f._bf._base = f._p = (unsigned char *) str;
-  f._bf._size = f._w = 2147483647;
-  f._file = -1; /* No file. */
+  ;
 
   __builtin_va_start(ap,fmt);
 
 
 
-  ret = _vfiprintf_r (_impure_ptr, &f, fmt, ap);
+  ret = vfprintf ((((__getreent()))->_stdout), fmt, ap);
   __builtin_va_end(ap);
-  *f._p = 0;
-  return (ret);
+  return ret;
 }

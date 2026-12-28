@@ -14,7 +14,7 @@ struct Manager {
 
 struct Obj_000e7198 {
     char pad0[0xd0];
-    volatile u8 field_d0;
+    u8 field_d0;
     char pad_d1[0xe4 - 0xd1];
     float field_e4;
     u8 field_e8;

@@ -1,5 +1,5 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x00012a90 end=0x00012ad0 symbol=_iprintf_r lang=c99 cc=gcc171-O2 */
-/* Library source: newlib 1.14.0 libc_stdio/iprintf.c function _iprintf_r (identical code: _iprintf_r, _printf_r), preprocessed (comments kept), identified by compiled-code signature (hstlib.py) and built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
+/* HSTMATCH module=hstp_trans_main.prx start=0x00014348 end=0x000143b0 symbol=_sprintf_r lang=c99 cc=gcc171-O2 */
+/* Library source: newlib 1.14.0 libc_stdio/sprintf.c function _sprintf_r (identical code: _siprintf_r, _sprintf_r; its call goes to _vfprintf_r at 0x00017e48), preprocessed (comments kept; __DYNAMIC_REENT__ defined), built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.
@@ -16,6 +16,297 @@
  * IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
  */
+
+/*
+FUNCTION
+        <<printf>>, <<fprintf>>, <<asprintf>>, <<sprintf>>, <<snprintf>>---format output
+
+INDEX
+	fprintf
+INDEX
+	printf
+INDEX
+	asprintf
+INDEX
+	sprintf
+INDEX
+	snprintf
+
+ANSI_SYNOPSIS
+        #include <stdio.h>
+
+        int printf(const char *<[format]> [, <[arg]>, ...]);
+        int fprintf(FILE *<[fd]>, const char *<[format]> [, <[arg]>, ...]);
+        int sprintf(char *<[str]>, const char *<[format]> [, <[arg]>, ...]);
+        int asprintf(char **<[strp]>, const char *<[format]> [, <[arg]>, ...]);
+        int snprintf(char *<[str]>, size_t <[size]>, const char *<[format]>
+                     [, <[arg]>, ...]);
+
+TRAD_SYNOPSIS
+	#include <stdio.h>
+
+	int printf(<[format]> [, <[arg]>, ...])
+	char *<[format]>;
+
+	int fprintf(<[fd]>, <[format]> [, <[arg]>, ...]);
+	FILE *<[fd]>;
+	char *<[format]>;
+
+	int asprintf(<[strp]>, <[format]> [, <[arg]>, ...]);
+	char **<[strp]>;
+	char *<[format]>;
+
+	int sprintf(<[str]>, <[format]> [, <[arg]>, ...]);
+	char *<[str]>;
+	char *<[format]>;
+
+	int snprintf(<[str]>, size_t <[size]>, <[format]> [, <[arg]>, ...]);
+	char *<[str]>;
+        size_t <[size]>;
+	char *<[format]>;
+
+DESCRIPTION
+        <<printf>> accepts a series of arguments, applies to each a
+        format specifier from <<*<[format]>>>, and writes the
+        formatted data to <<stdout>>, terminated with a null character.
+        The behavior of <<printf>> is undefined if there are not enough
+        arguments for the format.
+        <<printf>> returns when it reaches the end of the format string.
+        If there are more arguments than the format requires, excess
+        arguments are ignored.
+
+        <<fprintf>>, <<asprintf>>, <<sprintf>> and <<snprintf>> are identical
+	to <<printf>>, other than the destination of the formatted output:
+	<<fprintf>> sends the output to a specified file <[fd]>, while
+	<<asprintf>> stores the output in a dynamically allocated buffer,
+	while <<sprintf>> stores the output in the specified char array
+	<[str]> and <<snprintf>> limits number of characters written to
+	<[str]> to at most <[size]> (including terminating <<0>>).  For
+	<<sprintf>> and <<snprintf>>, the behavior is undefined if the
+	output <<*<[str]>>> overlaps with one of the arguments. For
+	<<asprintf>>, <[strp]> points to a pointer to char which is filled
+	in with the dynamically allocated buffer.  <[format]> is a pointer
+	to a charater string containing two types of objects: ordinary
+	characters (other than <<%>>), which are copied unchanged to the
+	output, and conversion specifications, each of which is introduced
+	by <<%>>. (To include <<%>> in the output, use <<%%>> in the format
+	string.) A conversion specification has the following form:
+
+.       %[<[flags]>][<[width]>][.<[prec]>][<[size]>][<[type]>]
+
+        The fields of the conversion specification have the following meanings:
+
+        O+
+	o <[flags]>
+
+	an optional sequence of characters which control
+	output justification, numeric signs, decimal points,
+	trailing zeroes, and octal and hex prefixes.
+	The flag characters are minus (<<->>), plus (<<+>>),
+	space ( ), zero (<<0>>), and sharp (<<#>>).  They can
+	appear in any combination.
+
+	o+
+    	o -
+		The result of the conversion is left justified, and the right is
+		padded with blanks.  If you do not use this flag, the result is right
+		justified, and padded on the left.
+
+        o +
+		The result of a signed conversion (as determined by <[type]>)
+		will always begin with a plus or minus sign.  (If you do not use
+        this flag, positive values do not begin with a plus sign.)
+
+        o " " (space)
+		If the first character of a signed conversion specification
+        is not a sign, or if a signed conversion results in no
+		characters, the result will begin with a space.  If the
+        space ( ) flag and the plus (<<+>>) flag both appear,
+		the space flag is ignored.
+
+        o 0
+		If the <[type]> character is <<d>>, <<i>>, <<o>>, <<u>>,
+		<<x>>, <<X>>, <<e>>, <<E>>, <<f>>, <<g>>, or <<G>>: leading zeroes,
+		are used to pad the field width (following any indication of sign or
+		base); no spaces are used for padding.  If the zero (<<0>>) and
+		minus (<<->>) flags both appear, the zero (<<0>>) flag will
+		be ignored.  For <<d>>, <<i>>, <<o>>, <<u>>, <<x>>, and <<X>>
+		conversions, if a precision <[prec]> is specified, the zero (<<0>>)
+        flag is ignored.
+
+		Note that <<0>> is interpreted as a flag, not as the beginning
+        of a field width.
+
+        o #
+		The result is to be converted to an alternative form, according
+		to the next character:
+
+	    o+
+		    o 0
+			increases precision to force the first digit
+                        of the result to be a zero.
+
+			o x
+			a non-zero result will have a <<0x>> prefix.
+
+			o X
+			a non-zero result will have a <<0X>> prefix.
+
+			o e, E or f
+			The result will always contain a decimal point
+		        even if no digits follow the point.
+                        (Normally, a decimal point appears only if a
+			digit follows it.)  Trailing zeroes are removed.
+
+			o g or G
+			same as <<e>> or <<E>>, but trailing zeroes
+                        are not removed.
+
+			o all others
+			undefined.
+
+			o-
+      o-
+
+      o <[width]>
+
+	  <[width]> is an optional minimum field width.  You can either
+	  specify it directly as a decimal integer, or indirectly by
+          using instead an asterisk (<<*>>), in which case an <<int>>
+          argument is used as the field width.  Negative field widths
+          are not supported; if you attempt to specify a negative field
+          width, it is interpreted as a minus (<<->>) flag followed by a
+          positive field width.
+
+      o <[prec]>
+
+	  an optional field; if present, it is introduced with `<<.>>'
+	  (a period). This field gives the maximum number of
+	  characters to print in a conversion; the minimum number of
+	  digits of an integer to print, for conversions with <[type]>
+	  <<d>>, <<i>>, <<o>>, <<u>>, <<x>>, and <<X>>; the maximum number of
+	  significant digits, for the <<g>> and <<G>> conversions;
+	  or the number of digits to print after the decimal
+	  point, for <<e>>, <<E>>, and <<f>> conversions.  You can specify
+	  the precision either directly as a decimal integer or
+	  indirectly by using an asterisk (<<*>>), in which case
+	  an <<int>> argument is used as the precision.  Supplying a negative
+      precision is equivalent to omitting the precision.
+	  If only a period is specified the precision is zero.
+	  If a precision appears with any other conversion <[type]>
+	  than those listed here, the behavior is undefined.
+
+      o  <[size]>
+
+		<<h>>, <<l>>, and <<L>> are optional size characters which
+		override the default way that <<printf>> interprets the
+		data type of the corresponding argument.  <<h>> forces
+		the following <<d>>, <<i>>, <<o>>, <<u>>, <<x>> or <<X>> conversion
+		<[type]> to apply to a <<short>> or <<unsigned short>>. <<h>> also
+		forces a following <<n>> <[type]> to apply to
+		a pointer to a <<short>>. Similarily, an
+		<<l>> forces the following <<d>>, <<i>>, <<o>>, <<u>>,
+		<<x>> or <<X>> conversion <[type]> to apply to a <<long>> or
+		<<unsigned long>>.  <<l>> also forces a following <<n>> <[type]> to
+		apply to a pointer to a <<long>>.  <<l>> with <<c>>, <<s>> is
+		equivalent to <<C>>, <<S>> respectively.  If an <<h>>
+		or an <<l>> appears with another conversion
+		specifier, the behavior is undefined.  <<L>> forces a
+		following <<e>>, <<E>>, <<f>>, <<g>> or <<G>> conversion <[type]> to
+		apply to a <<long double>> argument.  If <<L>> appears with
+		any other conversion <[type]>, the behavior is undefined.
+
+     o   <[type]>
+
+		<[type]> specifies what kind of conversion <<printf>> performs.
+		Here is a table of these:
+
+	o+
+		o %
+		prints the percent character (<<%>>)
+
+		o c
+		prints <[arg]> as single character
+
+		o C
+		prints wchar_t <[arg]> as single multibyte character
+
+		o s
+		prints characters until precision is reached or a null terminator
+		is encountered; takes a string pointer
+
+		o S
+		converts wchar_t characters to multibyte output characters until
+		precision is reached or a null wchar_t terminator
+		is encountered; takes a wchar_t pointer
+
+		o d
+		prints a signed decimal integer; takes an <<int>> (same as <<i>>)
+
+		o i
+		prints a signed decimal integer; takes an <<int>> (same as <<d>>)
+
+		o o
+		prints a signed octal integer; takes an <<int>>
+
+		o u
+		prints an unsigned decimal integer; takes an <<int>>
+
+		o x
+		prints an unsigned hexadecimal integer (using <<abcdef>> as
+		digits beyond <<9>>); takes an <<int>>
+
+		o X
+		prints an unsigned hexadecimal integer (using <<ABCDEF>> as
+		digits beyond <<9>>); takes an <<int>>
+
+		o f
+		prints a signed value of the form <<[-]9999.9999>>; takes
+		a floating-point number
+
+		o e
+		prints a signed	value of the form <<[-]9.9999e[+|-]999>>; takes a
+		floating-point number
+
+		o E
+		prints the same way as <<e>>, but using <<E>> to introduce the
+		exponent; takes a floating-point number
+
+		o g
+		prints a signed value in either <<f>> or <<e>> form, based on given
+		value and precision---trailing zeros and the decimal point are
+		printed only if necessary; takes a floating-point number
+
+		o G
+		prints the same way as <<g>>, but using <<E>> for the exponent if an
+		exponent is needed; takes a floating-point number
+
+		o n
+		stores (in the same object) a count of the characters written;
+		takes a pointer to <<int>>
+
+		o p
+		prints a pointer in an implementation-defined format.
+		This implementation treats the pointer as an
+		<<unsigned long>> (same as <<Lu>>).
+	o-
+O-
+
+
+RETURNS
+<<sprintf>> and <<asprintf>> return the number of bytes in the output string,
+save that the concluding <<NULL>> is not counted.
+<<printf>> and <<fprintf>> return the number of characters transmitted.
+If an error occurs, <<printf>> and <<fprintf>> return <<EOF>> and
+<<asprintf>> returns -1.  No error returns occur for <<sprintf>>.
+
+PORTABILITY
+        The  ANSI C standard specifies that implementations must
+        support at least formatted output of up to 509 characters.
+
+Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
+<<lseek>>, <<read>>, <<sbrk>>, <<write>>.
+*/
 
 
 /* Provide support for both ANSI and non-ANSI environments.  */
@@ -42,7 +333,7 @@
 
 	Defined if the float format does not support IEEE denormals.  Every
 	float with a zero exponent is taken to be a zero representation.
- 
+
    ??? At the moment, there are no equivalent macros above for doubles and
    the macros are not fully supported by --enable-newlib-hw-fp.
 
@@ -52,7 +343,7 @@
         with __IEEE_LITTLE_ENDIAN.
 
    __IEEE_LITTLE_ENDIAN
- 
+
         Defined if the float format is little endian.  This is mutually exclusive
         with __IEEE_BIG_ENDIAN.
 
@@ -61,11 +352,11 @@
 
    __IEEE_BYTES_LITTLE_ENDIAN
 
-        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation 
+        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation
 	whereby multiple words of an IEEE floating point are in big endian order, but the
 	words themselves are little endian with respect to the bytes.
 
-   _DOUBLE_IS_32_BITS 
+   _DOUBLE_IS_32_BITS
 
         This is used on platforms that support double by using the 32-bit IEEE
         float type.
@@ -74,7 +365,7 @@
 
         This represents what type a float arg is passed as.  It is used when the type is
         not promoted to double.
-	
+
 */
 /* necv70 was __IEEE_LITTLE_ENDIAN. */
 /* exceptions first */
@@ -495,6 +786,12 @@ extern struct _reent *const _global_impure_ptr ;
 void _reclaim_reent (struct _reent *);
 
 /* #define _REENT_ONLY define this to get only reentrant routines */
+
+
+
+
+
+  struct _reent * __getreent (void);
 /* ANSI C namespace clean utility typedefs */
 
 /* This file defines various typedefs needed by the system calls that support
@@ -605,7 +902,7 @@ typedef __builtin_va_list __gnuc_va_list;
 /* WARNING: All identifiers here must begin with an underscore.  This file is
    included by stdio.h and others and we therefore must only use identifiers
    in the namespace allotted to us.  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -617,8 +914,8 @@ typedef __builtin_va_list __gnuc_va_list;
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 
@@ -810,7 +1107,7 @@ typedef long useconds_t;
  */
 /* RTEMS adheres to POSIX -- 1003.1b with some features from annexes.  */
 /* Cygwin will probably never have full posix compliance due to little things
- * like an inability to set the stackaddress. Cygwin is also using void *  
+ * like an inability to set the stackaddress. Cygwin is also using void *
  * pointers rather than structs to ensure maximum binary compatability with
  * previous releases.
  * This means that we don't use the types defined here, but rather in
@@ -1032,7 +1329,7 @@ int __swbuf (int, FILE *);
 
 FILE *funopen (const void * _cookie, int (*readfn)(void * _cookie, char *_buf, int _n), int (*writefn)(void * _cookie, const char *_buf, int _n), fpos_t (*seekfn)(void * _cookie, fpos_t _off, int _whence), int (*closefn)(void * _cookie));
 /*
- * The __sfoo macros are here so that we can 
+ * The __sfoo macros are here so that we can
  * define function versions in the C library.
  */
 /*
@@ -1041,6 +1338,13 @@ FILE *funopen (const void * _cookie, int (*readfn)(void * _cookie, char *_buf, i
 /* fast always-buffered version, true iff error */
 
 typedef __gnuc_va_list va_list;
+/* if do not have #include_next support, then we
+   have to define the limits here. */
+/* `_GCC_LIMITS_H_' is what GCC's file defines.  */
+
+/* Project-authored limits.h for the PSP (psp-gcc 3.3.3 ABI: 8-bit char, signed by default; 16-bit short;
+   32-bit int and long; 64-bit long long; two's complement). Written from ISO C 5.2.4.2.1; it contains no
+   compiler vendor text. newlib's limits.h reaches it with #include_next and adds MB_LEN_MAX. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.
@@ -1382,7 +1686,7 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    To get a strict ANSI C environment, define macro __STRICT_ANSI__.  This will
    "comment out" the non-ANSI parts of the ANSI header files (non-ANSI header
    files aren't affected).  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -1394,8 +1698,8 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 /* ANSI C namespace clean utility typedefs */
@@ -1657,55 +1961,50 @@ void __sinit_lock_acquire (void);
 void __sinit_lock_release (void);
 
 
-
-
-
 int
-iprintf(const char *fmt,...)
 
-
-
-
-
-
+_sprintf_r(struct _reent *ptr , char *str , const char *fmt , ...)
 {
   int ret;
   va_list ap;
+  FILE f;
 
-  ;
+  f._flags = 0x0008 | 0x0200;
+  f._bf._base = f._p = (unsigned char *) str;
+  f._bf._size = f._w = 2147483647;
+  f._file = -1; /* No file. */
 
   __builtin_va_start(ap,fmt);
 
 
 
-  ret = vfiprintf ((_impure_ptr->_stdout), fmt, ap);
+  ret = _vfprintf_r (ptr, &f, fmt, ap);
   __builtin_va_end(ap);
-  return ret;
+  *f._p = 0;
+  return (ret);
 }
 
 
 
-
 int
-_iprintf_r(struct _reent *ptr, const char *fmt, ...)
 
-
-
-
-
-
-
+sprintf(char *str , const char *fmt , ...)
 {
   int ret;
   va_list ap;
+  FILE f;
 
-  ;
+  f._flags = 0x0008 | 0x0200;
+  f._bf._base = f._p = (unsigned char *) str;
+  f._bf._size = f._w = 2147483647;
+  f._file = -1; /* No file. */
 
   __builtin_va_start(ap,fmt);
 
 
 
-  ret = _vfiprintf_r (ptr, ((ptr)->_stdout), fmt, ap);
+  ret = _vfprintf_r ((__getreent()), &f, fmt, ap);
   __builtin_va_end(ap);
-  return ret;
+  *f._p = 0;
+  return (ret);
 }

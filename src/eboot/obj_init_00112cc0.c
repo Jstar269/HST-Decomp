@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00112cc0 end=0x00112e10 symbol=FUN_00112cc0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: member offsets written off a base pointer at the embedded object, the address expressions rewritten, #pragma opt_strength_reduction off (retail recomputes the object address per store); readability pass (names, structs, constants); exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: member offsets written off a base pointer at the embedded object, the address expressions rewritten; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/progress_digits.h"
 extern u8 DAT_002bc410;

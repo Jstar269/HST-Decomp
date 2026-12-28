@@ -4,7 +4,6 @@
    when they meet), and lets the ball bounce off a player it hits. A player of another console only takes over the
    motion that was sent. */
 #pragma inline_depth(8)
-#pragma exceptions off
 #include "hst/step_input.h"
 
 #define CENTI 0.01f

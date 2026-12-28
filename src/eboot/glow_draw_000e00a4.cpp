@@ -3,7 +3,6 @@
 /* Draws a glow: a quad turned to the camera in the glow's colour; a strong one first gets a brighter quad that grows and
    fades with its age. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #include "hst/quad_buffer.h"
 

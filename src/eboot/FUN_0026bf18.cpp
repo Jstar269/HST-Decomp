@@ -1,8 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026bf18 end=0x0026c470 symbol=FUN_0026bf18 lang=c++ rodata=0x002ca930 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
-#pragma exceptions off
-
 typedef unsigned char u8;
 typedef unsigned int u32;
 

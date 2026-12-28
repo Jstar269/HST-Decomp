@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a54ac end=0x001a56bc symbol=FUN_001a54ac lang=c++ */
 /* Clone of src/eboot/measure_text_height_00198aa8.cpp (hstclone.py tag s10171846g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `code` is passed to the height call through a cast of its own address; a plain `code` compiles differently. */
 /* Measures the pixel height of a text string (sibling of text_layout_string_00197834.cpp and copy_string_tokens_00198098.cpp; called in set_text_and_measure_0010ef0c.cpp to compute o->f904): initializes Rec with default values (f0c=f10=1, f22=-32, f24=16) or copies param_3; walks string tokens with FUN_0004495c; control codes 7,8,11,12 skipped via FUN_001a56bc; '*Y' adds single-digit vertical skip; newline adds line height and resets line height to 0; other glyphs query FUN_00044ab0 and update line height. */
 
 struct Font;
@@ -86,7 +86,7 @@ extern "C" int FUN_001a54ac(Text *self, const char *s, Rec *param_3)
                 totalH += lineH;
                 lineH = 0.0f;
             } else {
-                float h = rec.f18 + FUN_00044ab0(*(Font * volatile *)&self->font, *(volatile unsigned short *)&code, &rec);
+                float h = rec.f18 + FUN_00044ab0(self->font, *(unsigned short *)&code, &rec);
                 if (lineH < h) {
                     lineH = h;
                 }

@@ -10,7 +10,6 @@ extern void FUN_00123c38(void *, void *);
 extern void FUN_00123c30(void *, void *);
 extern void FUN_00123480(void *, int);
 extern void FUN_0001f054(void *);
-#pragma opt_strength_reduction off
 typedef struct { char pad[0xb4]; char arr[27]; } Tail;
 void FUN_00123b54(char *o)
 {

@@ -3,9 +3,6 @@
 /* The main function of the game: sets up the system callbacks, the screen, the font and the scene manager, shows the
    loading picture while the common data is loaded, and then runs one session after the other. */
 
-/* the exception tables of new are off, as in the retail build */
-#pragma exceptions off
-
 /* Control and status register of the FPU. */
 union FpuControl {
     unsigned value;

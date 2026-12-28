@@ -77,7 +77,6 @@ void FUN_000d57a8(RecVec *, unsigned, Rec *, Tag);
 void FUN_000d5798(RecVec *, unsigned, Tag);
 int FUN_0002fe80(void *, char *);
 
-#pragma opt_strength_reduction off
 void FUN_000d4430(Self *self)
 {
   unsigned k = 0;

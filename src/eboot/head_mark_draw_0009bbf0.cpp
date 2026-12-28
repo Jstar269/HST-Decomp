@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0009bbf0 end=0x0009c0e4 symbol=FUN_0009bbf0 lang=c++ data=0x002d45a0 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the player's model, with a fixed test camera on a black screen when the debug view is on, and the billboard over the head turned to the camera. */
-#pragma exceptions off
 
 /* The retail x is 0xbecccccc, one step short of -0.4f: a sum, not a literal. */
 #define HEAD_X -0.45f

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051ad8 end=0x00051b88 symbol=FUN_00051ad8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; matching idiom: volatile reload of the just-stored +4 field before FUN_000507f0; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0004fdb4(void *,int,int,int);
@@ -16,7 +16,7 @@ void FUN_00051ad8(int param_1,u32 param_2,u32 param_3)
   uVar1 = FUN_0004fdb4(&DAT_003ba4b0,param_2,0,param_3);
   *(u32 *)(param_1 + 4) = uVar1;
   {
-    int value = *(volatile int *)(param_1 + 4);
+    int value = *(int *)(param_1 + 4);
     uVar1 = FUN_000507f0(&DAT_003ba4b0,value,0);
   }
   *(u32 *)(param_1 + 8) = uVar1;

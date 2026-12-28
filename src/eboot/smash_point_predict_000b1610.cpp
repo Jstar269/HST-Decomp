@@ -3,7 +3,6 @@
 /* Predicts the point where the player can smash a high ball: walks the ball's predicted path, keeps the nearest and
    the farthest point within reach above the head and publishes the middle; may also make a player shout. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define CENTI 0.01f
 #define SERVICE_LINE_Z (-6.4007998f)

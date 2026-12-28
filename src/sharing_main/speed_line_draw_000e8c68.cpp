@@ -3,7 +3,6 @@
 /* Draws the speed lines: a quad for every live particle that is far enough from the emission point, turned with the
    camera, that grows and fades with its age. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define HST_SHARING_MAIN
 #define AssertFailed FUN_000e5ac0

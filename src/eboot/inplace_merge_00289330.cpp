@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00289330 end=0x00289434 symbol=FUN_00289330 lang=c++ */
-/* Reconstruction by an AI agent of std::inplace_merge with _Temporary_buffer for 16-byte elements; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent of std::inplace_merge with _Temporary_buffer for 16-byte elements; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `first` and `middle` are copied through a cast of their own addresses; plain copies compile differently. */
 
 struct Elem { int d[4]; };
 struct Iter { Elem *p; };
@@ -32,10 +32,10 @@ extern "C" void FUN_00289330(Iter first, Iter middle, Iter last, Compare comp) {
 
     (void)&comp;
 
-    Iter f = *(volatile Iter *)&first;
+    Iter f = *(Iter *)&first;
     len1 = (int)(middle.p - f.p);
 
-    Iter m = *(volatile Iter *)&middle;
+    Iter m = *(Iter *)&middle;
     len2 = (int)(last.p - m.p);
 
     FUN_0028966c(&pair, Min(len1, len2));

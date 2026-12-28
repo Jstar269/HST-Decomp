@@ -1,7 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009e040 end=0x0009e534 symbol=FUN_0009e040 lang=c++ data=0x0037aa10 */
 /* Reconstruction by an AI agent: port of head_mark_draw_0009bbf0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Draws the player's model, with a fixed test camera on a black screen when the debug view is on, and the billboard over the head turned to the camera. */
-#pragma exceptions off
 
 /* The retail x is 0xbecccccc, one step short of -0.4f: a sum, not a literal. */
 #define HEAD_X -0.45f

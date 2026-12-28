@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001150d8 end=0x00115588 symbol=FUN_001150d8 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the dialogue window: takes the next queued command while the window is hidden, watches the confirm, cancel and page buttons, and places the window's panes from the sprite sizes with an eased opening. */
-#pragma exceptions off
 
 #define SPRITE_FRAME 0
 #define SPRITE_RIGHT 2

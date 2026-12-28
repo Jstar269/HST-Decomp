@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023650c end=0x00236750 symbol=FUN_0023650c lang=c++ */
 /* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Ghidra pseudocode corrected by an AI agent: pointer to the csv buffer cast through int so MWCC keeps the base register for the +32 ctor (retail addiu a0,s0,32); exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
 
 struct Tag {};
 

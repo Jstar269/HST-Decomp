@@ -14,7 +14,12 @@ inline int Max(int a, int b)
     return a < b ? b : a;
 }
 
-#pragma opt_strength_reduction off
+/* Only for the compiler: with the array read in the loop itself, the code comes out differently. */
+static inline FramePart *Part(ScrollBar *bar, int index)
+{
+    return bar->parts[index];
+}
+
 extern "C" void FUN_0010dcf4(ScrollBar *self, SpriteRec *src)
 {
     SpriteRec buf[8];
@@ -32,7 +37,7 @@ extern "C" void FUN_0010dcf4(ScrollBar *self, SpriteRec *src)
     self->originY = y0;
     FUN_00101630(self, buf, 8);
     for (unsigned i = 0; i < 8; i++)
-        FUN_000ffca4(self->parts[i]);
+        FUN_000ffca4(Part(self, i));
     int ends = self->parts[7]->H() + self->parts[5]->H();
     int middle = self->parts[4]->H() + self->parts[3]->H();
     short full = Max(height, Max(ends, middle));

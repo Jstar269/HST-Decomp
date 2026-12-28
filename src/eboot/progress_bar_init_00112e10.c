@@ -3,7 +3,6 @@
    The `digits->stride > 15` spelling is needed for retail's `slti at`/`bnezl at` (writing `>= 0x10` puts the
    compare in v1); `i = 0` is initialised before the `0 < count` guard and the source-cell index is computed
    before the -999 test so its multiply lands in the likely-branch delay slot. Data: its string literals (2 strings, 0x002d92ec-0x002d935e) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-#pragma opt_strength_reduction off
 #include "hst/progress_digits.h"
 extern void FUN_00112c94(char *, ...);
 

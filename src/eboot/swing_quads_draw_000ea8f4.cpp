@@ -3,7 +3,6 @@
 /* Draws the two quads between the sixth last and the last record of the ring: one stretched forward from the recorded
    line, one stretched back. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #include "hst/quad_buffer.h"
 

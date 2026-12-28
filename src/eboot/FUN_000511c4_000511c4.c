@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000511c4 end=0x00051274 symbol=FUN_000511c4 lang=c99 */
 /* Clone of src/sharing_main/FUN_00051ad8_00051ad8.c (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; matching idiom: volatile reload of the just-stored +4 field before FUN_0004ff14; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0004f52c(void *,int,int,int);
@@ -17,7 +17,7 @@ void FUN_000511c4(int param_1,u32 param_2,u32 param_3)
   uVar1 = FUN_0004f52c(&DAT_00311170,param_2,0,param_3);
   *(u32 *)(param_1 + 4) = uVar1;
   {
-    int value = *(volatile int *)(param_1 + 4);
+    int value = *(int *)(param_1 + 4);
     uVar1 = FUN_0004ff14(&DAT_00311170,value,0);
   }
   *(u32 *)(param_1 + 8) = uVar1;

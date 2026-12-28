@@ -2,7 +2,6 @@
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Starts the ground effects of one player for the current frame of the motion: every motion has a list of frames, and
    for each motion the bones are fixed here at which an effect appears. */
-#pragma exceptions off
 
 #define FindName FUN_000d53bc
 #define CompareText FUN_00003314

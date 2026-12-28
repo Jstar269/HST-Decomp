@@ -3,7 +3,6 @@
 /* Draws the trail of the ball: a strip through the recorded points, newest first, turned to the camera, that ends at the
    configured length. The strip is drawn in two parts when it crosses the net, so that the far part gets its own depth. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define HST_SHARING_MAIN
 #define AssertFailed FUN_000e5ac0

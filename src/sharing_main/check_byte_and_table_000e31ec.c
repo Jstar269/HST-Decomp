@@ -1,7 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e31ec end=0x000e324c symbol=FUN_000e31ec lang=c99 */
 /* Clone of src/eboot/check_byte_and_table_000df000.c (hstclone.py tag lnmc): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; matching idiom: set found in the match branch, clear it after exhaustion, then select the byte before shared logical-not; exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
 extern char DAT_003eaaf0;
 struct Self
 {

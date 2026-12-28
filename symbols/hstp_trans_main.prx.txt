@@ -860,3 +860,4 @@ Virtual6__13AnimatedModelFv = 0x0004a110;   # src/sharing_main/camera_motion_dto
 __dt__13AnimatedModelFv = 0x00057904;   # src/sharing_main/camera_motion_dtor_thunk_0004a118.cpp (Claude Code)
 __dt__Q23std9bad_allocFv = 0x00000aac;   # src/sharing_main/operator_new_00000bcc.cpp (Claude Code)
 __vt__Q23std9bad_alloc = 0x003b01b4;   # src/sharing_main/operator_new_00000bcc.cpp (Claude Code)
+_vfprintf_r = 0x00017e48;   # called at 0x12abc by _printf_r (src/sharing_main/_printf_r_00012a90.c); the older line that calls 0x17e48 _vfiprintf_r is wrong, that one is at 0x16d54 (src/sharing_main/_vfiprintf_r_00016d54.c)

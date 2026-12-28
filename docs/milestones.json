@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.milestone-record.v1",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "milestones": [
   {
    "id": "inventory",
@@ -29,24 +29,24 @@
   {
    "id": "psp-rebuild",
    "title": "PSP rebuild",
-   "progress": 46.54968310212879,
-   "detail": "4,077,715 of 8,759,920 image bytes from source in the whole-module build",
+   "progress": 80.05657585914027,
+   "detail": "7,012,892 of 8,759,920 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-moddable",
    "title": "Moddable PSP rebuild",
-   "progress": 46.51863259025197,
-   "detail": "4,074,995 of 8,759,920 image bytes from source in the relocated build",
+   "progress": 79.86177955963068,
+   "detail": "6,995,828 of 8,759,920 image bytes from source in the relocated build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "full-rebuild",
    "title": "Every module rebuilt",
-   "progress": 46.54968310212879,
-   "detail": "4,077,715 of 8,759,920 image bytes from source in the whole-module build",
+   "progress": 80.05657585914027,
+   "detail": "7,012,892 of 8,759,920 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },

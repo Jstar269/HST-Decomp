@@ -3,7 +3,6 @@
 /* Draws a racket trail: a smooth ribbon through the recorded racket lines, sixteen steps to a segment, that fades in
    towards the newest line. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define TRAIL_LINES 40
 #define TRAIL_STEPS 16

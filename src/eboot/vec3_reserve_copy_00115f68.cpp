@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00115f68 end=0x0011605c symbol=FUN_00115f68 lang=c++ */
 /* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Ghidra pseudocode (wip/vec3_reserve_copy_00115f68.cpp) corrected by an AI agent: fixed tail swap/clear order and tmp.size reset as c - (int)c; exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
 
 struct Vec3 { float axis[3]; };
 

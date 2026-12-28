@@ -2,8 +2,6 @@
 /* Clone of src/eboot/copy_entry_state_00282518.c (hstclone.py tag c21sn2s): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (finished from an earlier lane's near-miss wip): the two trailing floats are one 2-float struct copy (`entry.v = src->v`, batched lwc1/lwc1/swc1/swc1); exact match verified; names and types await human review. */
 
-#pragma opt_strength_reduction off
-
 typedef struct {
   char c[32];
 } Str32;

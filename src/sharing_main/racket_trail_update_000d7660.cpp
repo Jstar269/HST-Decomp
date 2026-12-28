@@ -3,7 +3,6 @@
 /* Per-frame update of the four racket trails: every frame adds the line between two racket bones; when a swing
    starts, a new trail is made and gets extra lines before and after the racket along the bone directions. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define PLAYER_COUNT 4
 #define STATE_REMOVED 6

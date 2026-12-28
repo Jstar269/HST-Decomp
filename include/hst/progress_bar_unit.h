@@ -33,8 +33,6 @@ void Hide(SpriteNode *, int);
 }
 
 /* Puts the nine sprites of the frame around the box (x, y, w, h). The corners keep their size, the edges are stretched between them. */
-#pragma push
-#pragma opt_strength_reduction off
 void WakuForProgressBar::Layout(short x, short y, short w, short h, int order, int first, int n)
 {
     if (count <= 0)
@@ -89,7 +87,6 @@ void WakuForProgressBar::Layout(short x, short y, short w, short h, int order, i
         }
     }
 }
-#pragma pop
 
 static inline float Limit(float v, const volatile float &lo, const volatile float &hi)
 {

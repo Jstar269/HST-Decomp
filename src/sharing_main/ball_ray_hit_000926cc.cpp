@@ -3,7 +3,6 @@
 /* Tests the way of the ball in one step against the court, the stage models and the moving props; tells a prop that it
    was hit and gives the bounce and friction factors of the surface. Returns whether something was hit. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define NO_HIT 3.40282347e+38f
 #define STAGE_MODEL_GROUPS 6

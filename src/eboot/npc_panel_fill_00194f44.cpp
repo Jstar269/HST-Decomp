@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00194f44 end=0x00195a18 symbol=FUN_00194f44 lang=c++ rodata=0x002c286c */
-/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane sn7); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the row number is read through an inline that takes a const reference, and stored back when it is known, which leaves the empty slot after the outer branch; the two panels are read again through a volatile access for the last argument. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss draft of lane sn7); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the row number is read through an inline that takes a const reference, and stored back when it is known, which leaves the empty slot after the outer branch; the two panels are read again through a cast of their address for the last argument. */
 /* clg_database.cpp (from the Sharing build's asserts): fills the NPC/info panel from a record: copies the
    record into the global at 0x341c54, resolves the two NPC entries (0x1931b8) and the keyed entry, and
    draws them through 0x1c1c50. Names provisional. */
@@ -262,7 +262,7 @@ extern "C" void FUN_00194f44(Rec *p, int key)
     case 5:
         FUN_001c1c50(1, FUN_001feac4(pNpc1->xe, pNpc1->x20), pNpc1->id, pNpc1->x2, pNpc1->x4, pNpc1->x6, pNpc1->x8, pNpc1->xa, 0, 0, 0,
                      pNpc1->tri[mode].c, pNpc1->tri[mode].a, FUN_0016bb98(pNpc1->id, &pNpc1->sub), pNpc1->x78, &pNpc1->sub, pNpc1->x7c,
-                     0, 0, pNpc1->tri[mode].b, 1, 0, 0, 0, *(Entry *volatile *)&pNpc1);
+                     0, 0, pNpc1->tri[mode].b, 1, 0, 0, 0, *(Entry **)&pNpc1);
         break;
     }
     switch (p->x28) {
@@ -271,7 +271,7 @@ extern "C" void FUN_00194f44(Rec *p, int key)
     case 5:
         FUN_001c1c50(3, FUN_001feac4(pNpc2->xe, pNpc2->x20), pNpc2->id, pNpc2->x2, pNpc2->x4, pNpc2->x6, pNpc2->x8, pNpc2->xa, 0, 0, 0,
                      pNpc2->tri[mode].c, pNpc2->tri[mode].a, FUN_0016bb98(pNpc2->id, &pNpc2->sub), pNpc2->x78, &pNpc2->sub, pNpc2->x7c,
-                     0, 0, pNpc2->tri[mode].b, 1, 0, 0, 0, *(Entry *volatile *)&pNpc2);
+                     0, 0, pNpc2->tri[mode].b, 1, 0, 0, 0, *(Entry **)&pNpc2);
         break;
     }
     FUN_001c19e4(FUN_0016b118(), h, lvl, b27, 0);

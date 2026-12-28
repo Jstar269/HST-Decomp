@@ -2,7 +2,6 @@
 /* Reconstruction by an AI agent: port of motion_ground_effects_000cb5dc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
 /* Starts the ground effects of one player for the current frame of the motion: every motion has a list of frames, and
    for each motion the bones are fixed here at which an effect appears. */
-#pragma exceptions off
 
 #define FindName FUN_000d90ac
 #define CompareText FUN_00003314

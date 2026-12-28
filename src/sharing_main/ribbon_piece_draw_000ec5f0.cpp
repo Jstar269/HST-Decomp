@@ -2,7 +2,6 @@
 /* Reconstruction by an AI agent: port of ribbon_piece_draw_000e75f4.cpp from the other module with its assertions; exact match verified; names and types await human review. */
 /* Draws one piece of the ribbon: a quad in the ribbon's colour, faded with the age of the sample, at the sample's position and turned to the camera. */
 #pragma inline_depth(8)
-#pragma exceptions off
 
 #define SCREEN_WIDTH 480
 #define SCREEN_HEIGHT 272

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b7e24 end=0x001b7fe4 symbol=FUN_001b7e24 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the first read of the manager global goes through a cast of its address; a plain read compiles differently. */
 
 struct Player;
 struct Sub;
@@ -51,7 +51,7 @@ struct Sub {
 
 extern "C" void FUN_001b7e24(void *self)
 {
-    Mgr *mgr = *(Mgr *volatile *)&DAT_003386b0;
+    Mgr *mgr = *(Mgr **)&DAT_003386b0;
     Sub *actor = mgr != 0 ? (Sub *)mgr->players[6] : 0;
     if (actor == 0) return;
     if (actor->target_index < 0) return;

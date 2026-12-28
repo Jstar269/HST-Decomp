@@ -252,7 +252,7 @@
    "include/hst/prize_display.h": "aebb91779f03cea18633d6309265883ea67c3633b34125c3092e926f955e713b",
    "include/hst/prize_screen.h": "5f1269d1093bf2ac3724a3164e7abf5f52ca4a1706638e89fc430c19dcf86725",
    "include/hst/profile_data.h": "db884f98ad3b2974d7ec5fef8d415cb10c28e13482f8dd1e16037488f03ae7fe",
-   "include/hst/progress_bar_unit.h": "24765b05824fb360997579188d259b3c9dfc955711c49726422297e9411011b7",
+   "include/hst/progress_bar_unit.h": "618883449d692a8026a3e47e0efb3549fe242bde16f8ad25cd6f0574a71c158f",
    "include/hst/progress_digits.h": "414942e71b43040cb4d770233825be24bdf721c1dd110c7c1773990b27d81620",
    "include/hst/progress_frame.h": "e7df0b6dea452b83b3d6ffebb6f4e246a0fdce88a62474ab92d8e2eca38b040b",
    "include/hst/psmf_player.h": "cdbdfab831207f1b7b667b5e30eab3c11f55ff426b94ef1af0557527c3b7c36d",
@@ -1516,7 +1516,7 @@
    }
   }
  },
- "core_digest": "9647bbe0e6e025a39888fe4967868bdcc4ca58e8df52e94d7c37f62f716170ff",
+ "core_digest": "430738a3a5797881a67c442762868c4854e446d08148606b954b39d043807fc7",
  "history": [
   {
    "digest": "9493e6106636aff84e57adce4cf0c985983ac492b1ed6d40292a0f87ce79ae7e",
@@ -2559,6 +2559,20 @@
    "scope": "include",
    "to": "9647bbe0e6e025a39888fe4967868bdcc4ca58e8df52e94d7c37f62f716170ff",
    "utc": "2026-12-26T05:33:16Z"
+  },
+  {
+   "changes": [
+    "include/hst/progress_bar_unit.h changed"
+   ],
+   "event": "migrate-toolchain",
+   "from": "9647bbe0e6e025a39888fe4967868bdcc4ca58e8df52e94d7c37f62f716170ff",
+   "journal_seq": 379,
+   "reason": "Headers of the small update: include/hst/progress_bar_unit.h",
+   "reverified": 16,
+   "run": "20261227T003754Z-ac1c8e",
+   "scope": "include",
+   "to": "430738a3a5797881a67c442762868c4854e446d08148606b954b39d043807fc7",
+   "utc": "2026-12-27T00:41:41Z"
   }
  ],
  "schema": "hst-decomp.toolchain-manifest.v1",

@@ -1,6 +1,5 @@
-/* HSTMATCH module=EBOOT.BIN start=0x00012a90 end=0x00012ad0 symbol=_iprintf_r lang=c99 cc=gcc171-O2 */
-/* Clone of src/sharing_main/_iprintf_r_00012a90.c (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
-/* Library source: newlib 1.14.0 libc_stdio/iprintf.c function _iprintf_r (identical code: _iprintf_r, _printf_r), preprocessed (comments kept), identified by compiled-code signature (hstlib.py) and built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
+/* HSTMATCH module=hstp_trans_main.prx start=0x00012a90 end=0x00012ad0 symbol=_printf_r lang=c99 cc=gcc171-O2 */
+/* Library source: newlib 1.14.0 libc_stdio/printf.c function _printf_r (identical code: _iprintf_r, _printf_r; its call goes to _vfprintf_r at 0x00017e48), preprocessed (comments kept; __DYNAMIC_REENT__ defined), built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
  * All rights reserved.
@@ -43,7 +42,7 @@
 
 	Defined if the float format does not support IEEE denormals.  Every
 	float with a zero exponent is taken to be a zero representation.
- 
+
    ??? At the moment, there are no equivalent macros above for doubles and
    the macros are not fully supported by --enable-newlib-hw-fp.
 
@@ -53,7 +52,7 @@
         with __IEEE_LITTLE_ENDIAN.
 
    __IEEE_LITTLE_ENDIAN
- 
+
         Defined if the float format is little endian.  This is mutually exclusive
         with __IEEE_BIG_ENDIAN.
 
@@ -62,11 +61,11 @@
 
    __IEEE_BYTES_LITTLE_ENDIAN
 
-        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation 
+        This flag is used in conjunction with __IEEE_BIG_ENDIAN to describe a situation
 	whereby multiple words of an IEEE floating point are in big endian order, but the
 	words themselves are little endian with respect to the bytes.
 
-   _DOUBLE_IS_32_BITS 
+   _DOUBLE_IS_32_BITS
 
         This is used on platforms that support double by using the 32-bit IEEE
         float type.
@@ -75,7 +74,7 @@
 
         This represents what type a float arg is passed as.  It is used when the type is
         not promoted to double.
-	
+
 */
 /* necv70 was __IEEE_LITTLE_ENDIAN. */
 /* exceptions first */
@@ -496,6 +495,12 @@ extern struct _reent *const _global_impure_ptr ;
 void _reclaim_reent (struct _reent *);
 
 /* #define _REENT_ONLY define this to get only reentrant routines */
+
+
+
+
+
+  struct _reent * __getreent (void);
 /* ANSI C namespace clean utility typedefs */
 
 /* This file defines various typedefs needed by the system calls that support
@@ -606,7 +611,7 @@ typedef __builtin_va_list __gnuc_va_list;
 /* WARNING: All identifiers here must begin with an underscore.  This file is
    included by stdio.h and others and we therefore must only use identifiers
    in the namespace allotted to us.  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -618,8 +623,8 @@ typedef __builtin_va_list __gnuc_va_list;
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 
@@ -811,7 +816,7 @@ typedef long useconds_t;
  */
 /* RTEMS adheres to POSIX -- 1003.1b with some features from annexes.  */
 /* Cygwin will probably never have full posix compliance due to little things
- * like an inability to set the stackaddress. Cygwin is also using void *  
+ * like an inability to set the stackaddress. Cygwin is also using void *
  * pointers rather than structs to ensure maximum binary compatability with
  * previous releases.
  * This means that we don't use the types defined here, but rather in
@@ -1033,7 +1038,7 @@ int __swbuf (int, FILE *);
 
 FILE *funopen (const void * _cookie, int (*readfn)(void * _cookie, char *_buf, int _n), int (*writefn)(void * _cookie, const char *_buf, int _n), fpos_t (*seekfn)(void * _cookie, fpos_t _off, int _whence), int (*closefn)(void * _cookie));
 /*
- * The __sfoo macros are here so that we can 
+ * The __sfoo macros are here so that we can
  * define function versions in the C library.
  */
 /*
@@ -1383,7 +1388,7 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    To get a strict ANSI C environment, define macro __STRICT_ANSI__.  This will
    "comment out" the non-ANSI parts of the ANSI header files (non-ANSI header
    files aren't affected).  */
-/* unified sys/types.h: 
+/* unified sys/types.h:
    start with sef's sysvi386 version.
    merge go32 version -- a few ifdefs.
    h8300hms, h8300xray, and sysvnecv70 disagree on the following types:
@@ -1395,8 +1400,8 @@ void __eprintf (const char *, const char *, unsigned int, const char *);
    typedef int mode_t;
    typedef int caddr_t;
 
-   however, these aren't "reasonable" values, the sysvi386 ones make far 
-   more sense, and should work sufficiently well (in particular, h8300 
+   however, these aren't "reasonable" values, the sysvi386 ones make far
+   more sense, and should work sufficiently well (in particular, h8300
    doesn't have a stat, and the necv70 doesn't matter.) -- eichin
  */
 /* ANSI C namespace clean utility typedefs */
@@ -1659,10 +1664,9 @@ void __sinit_lock_release (void);
 
 
 
-
-
 int
-iprintf(const char *fmt,...)
+_printf_r(struct _reent *ptr, const char *fmt, ...)
+
 
 
 
@@ -1679,7 +1683,7 @@ iprintf(const char *fmt,...)
 
 
 
-  ret = vfiprintf ((_impure_ptr->_stdout), fmt, ap);
+  ret = _vfprintf_r (ptr, ((ptr)->_stdout), fmt, ap);
   __builtin_va_end(ap);
   return ret;
 }
@@ -1688,8 +1692,7 @@ iprintf(const char *fmt,...)
 
 
 int
-_iprintf_r(struct _reent *ptr, const char *fmt, ...)
-
+printf(const char *fmt, ...)
 
 
 
@@ -1706,7 +1709,7 @@ _iprintf_r(struct _reent *ptr, const char *fmt, ...)
 
 
 
-  ret = _vfiprintf_r (ptr, ((ptr)->_stdout), fmt, ap);
+  ret = vfprintf ((((__getreent()))->_stdout), fmt, ap);
   __builtin_va_end(ap);
   return ret;
 }

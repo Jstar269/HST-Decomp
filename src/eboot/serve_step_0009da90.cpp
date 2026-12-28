@@ -3,7 +3,6 @@
 /* One step of the player who serves: waits for the button, tosses the ball, waits for the stroke, hits or misses the ball,
    and goes back when the ball is caught again. A player of another console only repeats what that console sent. */
 #pragma inline_depth(8)
-#pragma exceptions off
 #include "hst/step_input.h"
 
 #define CENTI 0.01f

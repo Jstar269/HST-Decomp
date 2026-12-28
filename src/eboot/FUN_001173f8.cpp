@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001173f8 end=0x001178f0 symbol=FUN_001173f8 lang=c++ helpers=FUN_00116f98@0x00116f98-0x00116fc4 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-#pragma exceptions off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

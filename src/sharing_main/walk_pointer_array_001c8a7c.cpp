@@ -9,7 +9,7 @@ struct It {
   int operator*() const { return *p; }
 };
 static inline bool operator!=(It a,It b) { return (a.p == b.p) ^ 1; }
-struct View { char pad[4]; int *data; volatile int count; It begin() { return It(data); } It end() { return It(data + count); } };
+struct View { char pad[4]; int *data; int count; It begin() { return It(data); } It end() { return It(data + count); } };
 extern "C" void FUN_002143b4(int,int);
 extern "C" void FUN_001c8a7c(View *self) {
   It first = self->begin();

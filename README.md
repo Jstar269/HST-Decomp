@@ -47,14 +47,14 @@ This decompilation was done entirely with AI. AI agents and automated tools wrot
 |---|---|---|
 | **Code matched** (T1) | **90.4%** | 5,209,544 of the 5,763,080 code bytes of the game's two program files (`EBOOT.BIN` and the Sharing Version), Sony SDK code included, are in functions whose source compiles, function by function, to the game's exact bytes. The source is C or C++, except in 10 functions (1,136 bytes) that are assembly because the original is. |
 | **Functions matched** (T1) | **81.3%** | 15,971 of the 19,634 functions of the same two files. |
-| **Built from source** (T2) | **44.0%** | The share of every byte of the six program files on the disc (code, data and relocation tables) that the whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable with other projects' figures. |
+| **Built from source** (T2) | **75.6%** | The share of every byte of the six program files on the disc (code, data and relocation tables) that the whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable with other projects' figures. |
 
-Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-26 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger; built from source by the whole-module build of 2026-12-25.
+Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-27 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger.
 
 <!-- hstprogress:end -->
 
 T1 counts each function matched on its own; T2 counts what the whole executables, rebuilt from this source, reproduce
-in place. T2 was last measured on 25 December 2026; functions added after that build are not in it yet.
+in place.
 Decompilation projects usually count a game as done when both reach 100%. Charts and history are in the
 [progress report](docs/PROGRESS.md), and [`docs/COMPLETION.md`](docs/COMPLETION.md) defines every tier.
 
@@ -86,7 +86,7 @@ output of the game to web tools such as decomp.me, pastebins or public issues.
 
 <!-- hstprogress:begin readme-progress -->
 
-**15,968 exact sources** (15,971 functions) and 1,265 near misses, measured 2026-12-26 with `python tools/hstcov.py`
+**15,968 exact sources** (15,971 functions) and 1,265 near misses, measured 2026-12-27 with `python tools/hstcov.py`
 and counted in code bytes:
 
 | Module | Matched / functions | Matched / code bytes | Share of bytes |

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00013b64 end=0x00013cd8 symbol=_reclaim_reent lang=c99 cc=gcc171-O2 */
-/* Library source: newlib 1.12.0 libc_reent/reent.c function _reclaim_reent, preprocessed (comments kept; __DYNAMIC_REENT__ defined), trimmed to this function (the other functions of the file stay external) and adapted by an AI agent: the lists are freed as the retail code does it, and one more call follows the cleanup; built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
+/* Library source: newlib 1.12.0 libc_reent/reent.c function _reclaim_reent, preprocessed (comments kept; __DYNAMIC_REENT__ defined), trimmed to this function (the other functions of the file and its variable errno stay external) and adapted by an AI agent: the lists are freed as the retail code does it, and one more call follows the cleanup; built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
 FUNCTION
 	<<reent>>---definition of impure data.
@@ -677,7 +677,7 @@ extern _ssize_t _write_r (struct _reent *, int, const void *, size_t);
 extern int _gettimeofday_r (struct _reent *, struct timeval *tp, struct timezone *tzp);
 
 /* We use the errno variable used by the system dependent layer.  */
-int errno;
+extern int errno;
 
 /* Interim cleanup code */
 

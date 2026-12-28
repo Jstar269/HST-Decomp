@@ -14,7 +14,6 @@ inline int Max(int a, int b)
     return a < b ? b : a;
 }
 
-#pragma opt_strength_reduction off
 extern "C" void FUN_0011429c(ScrollBar *self, SpriteRec *src)
 {
     SpriteRec buf[8];

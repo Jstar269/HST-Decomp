@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00111bf8 end=0x00111f00 symbol=FUN_00111bf8 lang=c99 */
-/* Reconstruction by an AI agent: port of FUN_0010ba20.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; MATCH-PENDING matching idiom: the two sound-mask objects are volatile (unused second word kept in memory) and the inline helper takes a plain struct pointer; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0010ba20.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h2, Gemini 4 Neon, high); exact match verified; MATCH-PENDING matching idiom: the inline helper takes a plain struct pointer; names and types await human review. */
 #include "hst/types.h"
 #include "hst/mode_list.h"
 
@@ -42,7 +42,7 @@ int FUN_00111bf8(ModeList *self, int *cursor, int count, int wrap)
     int idx;
     int mode;
     int result = 0;
-    volatile struct Snd down, up;
+    struct Snd down, up;
 
     mode = self->mode;
     idx = self->first;

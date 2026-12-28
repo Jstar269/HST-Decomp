@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011cc90 end=0x0011cde0 symbol=FUN_0011cc90 lang=c99 */
-/* Clone of src/eboot/obj_init_00112cc0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/obj_init_00112cc0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. This side needs `opt_strength_reduction off` while its twin at 0x00112cc0 matches without it: without the pragma the compiler walks a second pointer through the flag bytes; why only here is not known. */
 /* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: member offsets written off a piVar1 = param_1 + 0x20 base, the address expressions rewritten, #pragma opt_strength_reduction off (retail recomputes param_1 + iVar2 per store); exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 #include "hst/types.h"

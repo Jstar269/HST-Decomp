@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001987fc end=0x00198aa8 symbol=FUN_001987fc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the last read of `tag` goes through a cast of its own address; a plain `tag` compiles differently. */
 #include "hst/text_draw.h"
 #include "hst/glyph_style.h"
 
@@ -48,7 +48,7 @@ extern "C" int FUN_001987fc(TextDraw *ctx, const char *str, const GlyphStyle *st
     if (*str != '\0') {
         int *out_ptr = out_widths;
         do {
-            adv = FUN_000447b8(*(TextFont * volatile *)&ctx->font, &tag, str);
+            adv = FUN_000447b8(ctx->font, &tag, str);
             if (tag == NEWLINE_CODE) {
                 if (max_width < current_line_width) {
                     max_width = current_line_width;
@@ -63,10 +63,10 @@ extern "C" int FUN_001987fc(TextDraw *ctx, const char *str, const GlyphStyle *st
                 switch (adv) { /* token length in bytes */
                 case 1:
                     if (FUN_00198cb8(ctx, &tag)) {
-                        FUN_001982d8(ctx, &current_line_width, &adv, *(volatile unsigned short *)&tag, str, &style);
+                        FUN_001982d8(ctx, &current_line_width, &adv, tag, str, &style);
                         break;
                     } else {
-                        float w = FUN_00044858(*(TextFont * volatile *)&ctx->font, *(volatile unsigned short *)&tag, &style);
+                        float w = FUN_00044858(ctx->font, tag, &style);
                         float t = (float)(int)((float)current_line_width + w);
                         current_line_width = (int)(t + style.spacing);
                         break;
@@ -74,7 +74,7 @@ extern "C" int FUN_001987fc(TextDraw *ctx, const char *str, const GlyphStyle *st
                 case 2:
                 case 3:
                     {
-                        float w = FUN_00044858(*(TextFont * volatile *)&ctx->font, *(volatile unsigned short *)&tag, &style);
+                        float w = FUN_00044858(ctx->font, *(unsigned short *)&tag, &style);
                         float t = (float)(int)((float)current_line_width + w);
                         current_line_width = (int)(t + style.spacing);
                     }

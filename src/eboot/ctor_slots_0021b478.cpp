@@ -2,7 +2,6 @@
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/ease_screen.h"
 
-#pragma opt_strength_reduction off
 extern int DAT_003097a4;
 extern int DAT_002f0160;
 extern int DAT_002eff88;

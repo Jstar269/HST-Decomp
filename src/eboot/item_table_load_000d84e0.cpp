@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d84e0 end=0x000d8b10 symbol=FUN_000d84e0 lang=c++ data=0x002d69d8 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Loads the five item tables of the shop: one record for each row, stored in the kind's list under the number at the end of its label. */
-#pragma exceptions off
 
 #define ITEM_KIND_COUNT 6
 #define ITEM_FILE_COUNT 5

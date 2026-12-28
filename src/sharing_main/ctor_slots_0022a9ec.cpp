@@ -1,7 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022a9ec end=0x0022ab44 symbol=FUN_0022a9ec lang=c++ */
 /* Clone of src/eboot/ctor_slots_0021b478.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
 extern int DAT_003b2a70;
 extern int DAT_0039852c;
 extern int DAT_00398354;

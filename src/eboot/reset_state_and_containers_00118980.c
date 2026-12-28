@@ -11,7 +11,6 @@ extern void FUN_00118a64(void *, void *);
 extern void FUN_00118a5c(void *, void *);
 extern void FUN_001182ac(void *, int);
 extern void FUN_0001f294(void *);
-#pragma opt_strength_reduction off
 
 /* Clears the flag bytes, resets both containers (through temporary copies) and runs the base reset. */
 void FUN_00118980(DequeOwner *o)

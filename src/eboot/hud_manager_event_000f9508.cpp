@@ -4,7 +4,6 @@
    and hides them and resets their values. Always returns 0. */
 #pragma inline_depth(8)
 #pragma opt_unroll_loops off
-#pragma exceptions off
 
 #define GAUGES 11u
 #define EFFECT_RECORDS 16u

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044ae4 end=0x00044c3c symbol=FUN_00044ae4 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `tag` is read for the last call through a cast of its own address; a plain `tag` compiles differently. */
 
 struct TextStyle {
     char pad_00[16];
@@ -34,7 +34,7 @@ float FUN_00044ae4(void *ctx, const char *str, struct TextStyle *style)
                 line_height = 0.0f;
             } else {
                 extra = 0.0f;
-                if (FUN_00043f38(ctx, *(volatile unsigned short *)&tag, box, size, align)) {
+                if (FUN_00043f38(ctx, *(unsigned short *)&tag, box, size, align)) {
                     if (style->fixed_height != 0) {
                         extra = (float)style->fixed_height;
                     } else {

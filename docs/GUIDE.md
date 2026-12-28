@@ -12,10 +12,10 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 15,968 sources (measured 2026-12-26), 7,585 are address-substituted **clones** of another matched source
+- Of the 15,968 sources (measured 2026-12-27), 7,582 are address-substituted **clones** of another matched source
   (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,885 are such
   translations corrected afterwards, 5,073 were written by AI agents from the disassembly, 136 are instances of
-  container templates, and 236 are newlib library functions translated from newlib sources (62 more are clones of
+  container templates, and 239 are newlib library functions translated from newlib sources (59 more are clones of
   them, counted among the clones).
 - 298 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,658 are game code compiled
   with Metrowerks `mwccpsp`, and 12 are of origin class `mw-runtime`.
@@ -363,7 +363,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`-fno-builtin -falign-loops=64`) is for the two C library functions that start on a 64-byte boundary and hold a run
   of `nop` before a label on one, `exit` (0xef40) and `__getreent` (0x11600); they match only with the option.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-26, the public sources use `mwcc219` (15,666 sources), `gcc171-O2` (152 sources), `gcc333xb-O2` (94
+  Measured 2026-12-27, the public sources use `mwcc219` (15,666 sources), `gcc171-O2` (152 sources), `gcc333xb-O2` (94
   sources), `gcc171x-O2` (24 sources), `gcc171l-O2` (16 sources), `gcc333xl-O2` (6 sources), `mwcc205` (4 sources),
   `gcc171a-O2` (2 sources), `gcc171x-O1` (2 sources) and `gcc333xa-O2` (2 sources).
   <!-- hstprogress:end -->

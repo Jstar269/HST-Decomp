@@ -30,6 +30,195 @@
      "new": 42.04436848477792
     }
    ]
+  },
+  {
+   "pr": 38,
+   "repository": "maintainers",
+   "reason": "six sources renamed: three newlib functions in both program files are _printf_r, _sprintf_r and _vsprintf_r; the report lists each file by name, so the old names leave it, and the same functions stay matched under the new names",
+   "approved_by": "the maintainer",
+   "approved_on": "2026-12-27",
+   "figures": [
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_iprintf_r_00012a90_00012a90.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_iprintf_r_00012a90_00012a90.c.matched_code",
+     "old": 64,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_iprintf_r_00012a90_00012a90.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_iprintf_r_00012a90_00012a90.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_iprintf_r_00012a90_00012a90.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_siprintf_r_00014348_00014348.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_siprintf_r_00014348_00014348.c.matched_code",
+     "old": 104,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_siprintf_r_00014348_00014348.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_siprintf_r_00014348_00014348.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_siprintf_r_00014348_00014348.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c.matched_code",
+     "old": 80,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/eboot/_vsiprintf_r_0001ad18_0001ad18.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_iprintf_r_00012a90.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_iprintf_r_00012a90.c.matched_code",
+     "old": 64,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_iprintf_r_00012a90.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_iprintf_r_00012a90.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_iprintf_r_00012a90.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_siprintf_r_00014348.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_siprintf_r_00014348.c.matched_code",
+     "old": 104,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_siprintf_r_00014348.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_siprintf_r_00014348.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_siprintf_r_00014348.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_vsiprintf_r_0001ad18.c.fuzzy_match_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_vsiprintf_r_0001ad18.c.matched_code",
+     "old": 80,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_vsiprintf_r_0001ad18.c.matched_code_percent",
+     "old": 100,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_vsiprintf_r_0001ad18.c.matched_functions",
+     "old": 1,
+     "new": null
+    },
+    {
+     "file": "docs/objdiff-report.json",
+     "figure": "src/sharing_main/_vsiprintf_r_0001ad18.c.matched_functions_percent",
+     "old": 100,
+     "new": null
+    }
+   ]
   }
  ]
 }

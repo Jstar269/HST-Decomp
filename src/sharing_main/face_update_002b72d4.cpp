@@ -10,12 +10,10 @@ struct Vec4 {
     Vec4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
 } __attribute__((aligned(16)));
 
-#pragma pack(1)
 struct Row {
     float x, y, z, w;
     Row() {}
 };
-#pragma pack()
 
 struct Mat4 {
     Vec4 r0, r1, r2;
