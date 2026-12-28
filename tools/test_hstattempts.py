@@ -71,6 +71,65 @@ class BlockedTests(unittest.TestCase):
             self.assertNotIn("0x00002000", out.getvalue().split("blocked functions:")[0])
 
 
+class SupersededWipTests(unittest.TestCase):
+    """`hstattempts.py superseded`: src/pair.c covers 0x1000 to 0x1200, src/one.c covers 0x2000 to 0x2100."""
+
+    def root(self, base: Path) -> Path:
+        root = tree(base)
+        note = "/* Reconstruction by an AI agent from the disassembly{}; exact match verified. */\nint x;\n"
+        (root / "src" / "one.c").write_text(HEADER.format(start=0x2000, end=0x2100) + note.format(
+            ", after wip/named_00001000.c, deep_00002000.c, both_00002000.c and wip/gone_00002000.c"), encoding="utf-8")
+        (root / "src" / "eboot").mkdir()
+        (root / "src" / "eboot" / "both_00002000.c").write_text(HEADER.format(start=0x6000, end=0x6100) + note.format(""),
+                                                                encoding="utf-8")
+        (root / "wip" / "lane").mkdir()
+        for name, start in (("named_00001000.c", 0x1000), ("inside_00001100.c", 0x1100), ("lane/deep_00002000.c", 0x2000),
+                            ("both_00002000.c", 0x2000), ("end_00001200.c", 0x1200), ("mapped_00002000.c", 0x2000)):
+            (root / "wip" / name).write_text(HEADER.format(start=start, end=start + 0x40) + "int z;\n", encoding="utf-8")
+        (root / "REUSE.toml").write_text('path = ["wip/**", "wip/mapped_00002000.c", "wip/absent.c"]\n', encoding="utf-8")
+        return root
+
+    def run_cmd(self, root: Path, remove: bool) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = A.cmd_superseded(remove, root)
+        return code, out.getvalue()
+
+    def test_only_drafts_a_source_covers_are_superseded(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            stale = A.superseded_wip(self.root(Path(d)))
+            self.assertEqual(stale, {   # not s.c (0x3000, a starter function) and not the draft that starts at pair.c's end
+                "wip/both_00002000.c": "src/one.c", "wip/inside_00001100.c": "src/pair.c",
+                "wip/lane/deep_00002000.c": "src/one.c", "wip/mapped_00002000.c": "src/one.c",
+                "wip/named_00001000.c": "src/pair.c"})
+
+    def test_a_draft_another_file_names_is_kept(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            named = A.named_wip(self.root(Path(d)))
+            self.assertEqual(named, {"wip/named_00001000.c": "src/one.c", "wip/lane/deep_00002000.c": "src/one.c",
+                                     "wip/mapped_00002000.c": "REUSE.toml"})     # both_: src/ holds a file of that name
+
+    def test_the_list_deletes_nothing_and_fails_while_a_file_is_left(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = self.root(Path(d))
+            before = sorted(p for p in root.rglob("*"))
+            code, out = self.run_cmd(root, remove=False)
+            self.assertEqual(code, 1)
+            self.assertEqual(sorted(p for p in root.rglob("*")), before)
+            self.assertIn("STALE   wip/inside_00001100.c: src/pair.c covers the function", out)
+            self.assertIn("5 wip/ files of functions a source covers: 3 still named, 2 to remove; 7 files in wip/ now", out)
+
+    def test_remove_leaves_the_named_and_the_open_drafts(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            root = self.root(Path(d))
+            code, out = self.run_cmd(root, remove=True)
+            self.assertEqual(code, 0)
+            left = sorted(p.relative_to(root / "wip").as_posix() for p in (root / "wip").rglob("*.c"))
+            self.assertEqual(left, ["end_00001200.c", "lane/deep_00002000.c", "mapped_00002000.c", "named_00001000.c", "s.c"])
+            self.assertIn("0 to remove, 2 removed; 5 files in wip/ now", out)
+            self.assertEqual(self.run_cmd(root, remove=False)[0], 0)
+
+
 class VizReservationTests(unittest.TestCase):
     """A function held for a starter issue is not lane work: the public dashboard draws it by its own state."""
 

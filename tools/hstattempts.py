@@ -5,6 +5,7 @@
                                 [--list STATUS] [--check]
     python tools/hstattempts.py blocked          # validate data/blocked_functions.json and compare it with src/
     python tools/hstattempts.py starters         # list data/starter-issues.json; flag entries a source now covers
+    python tools/hstattempts.py superseded [--remove]   # list (or delete) the wip/ files of functions src/ covers
 
 Lane results used to live only in each lane's PROGRESS.md and in the trailing comments of wip/ files, and
 hstqueue.py treated every function that any earlier batch listed as done. This tool reads those records once and
@@ -32,6 +33,12 @@ contributors. Every such function that no source covers is reserved ("reserved_b
 hstqueue.py never puts it in a lane batch and hstnearperm.py never permutes it. When a contributor's source lands in
 src/ the reservation lapses on its own; `hstattempts.py starters` lists the entries that are now covered, so the
 entry and the issue can be closed.
+
+Superseded drafts. A wip/ file whose function a source in src/ covers is no longer a near miss: nothing is left to match,
+and hstprogress.py would still count it as one. `hstattempts.py superseded` lists these files; `--remove` deletes them,
+except the ones a source's note, the licence map or a page of NAMING_PAGES still names (hstlint.py refuses a note that
+names a file the tree does not hold, and REUSE.toml must not list a missing path). Those stay until the text that names
+them changes.
 
 A lane is FINISHED when its work has been harvested (try/harvest-<lane>/ exists in the main tree) or it wrote a
 REPORT.md. Every address in a batch of a lane that is NOT finished is reserved ("reserved_by" lists the batches, on
@@ -81,6 +88,7 @@ TALLY_LINE = re.compile(r"(\d+)\s+EXACT\s*/\s*(\d+)\s+NEAR\s*/\s*(\d+)\s+SKIP\s*
 # "NEAR 4 wip/x.cpp", "NEAR 3-words (64/64 words) wip/x.c", "NEAR 1-word-short 66/67 (...) wip/x.c" name a count;
 # "NEAR 58/70 (...) wip/x.c" does not (A/B is ambiguous), so its words_left stays unknown until measured.
 NEAR_COUNT = re.compile(r"^(\d+)(?:-words?(?:-short)?)?(?![\d/])")
+WIP_PATH = re.compile(r"\bwip/(?:[\w.\-]+/)*[\w.\-]+\.(?:cpp|c)\b")
 WIP_REF = re.compile(r"\b(wip/[\w.\-]+\.(?:cpp|c))\b")
 SRC_REF = re.compile(r"\b(src/[\w./\-]+\.(?:cpp|c))\b")
 
@@ -646,6 +654,78 @@ def cmd_starters(root: Path = ROOT) -> int:
     return 1 if done else 0
 
 
+# Pages besides the notes of src/ whose text names single wip/ files. The compiler log and its digest are left out: they
+# record what a file taught and stay true when it goes.
+NAMING_PAGES = ("REUSE.toml", "THIRD_PARTY.md", "docs/GUIDE.md", "third_party/newlib/README.md")
+
+
+def superseded_wip(root: Path = ROOT) -> dict[str, str]:
+    """{wip/ path: the source in src/ whose claimed range holds the start of the draft's function}."""
+    src, wip = scan_sources(root)
+    out: dict[str, str] = {}
+    for module, by_start in wip.items():
+        spans = sorted((start, row["end"], row["path"]) for (m, start), row in src.items() if m == module)
+        starts = [s[0] for s in spans]
+        for start, rows in by_start.items():
+            i = bisect.bisect_right(starts, start) - 1
+            if i >= 0 and start < spans[i][1]:
+                out.update({row["path"]: spans[i][2] for row in rows})
+    return dict(sorted(out.items()))
+
+
+def named_wip(root: Path = ROOT) -> dict[str, str]:
+    """{wip/ path: a file whose text needs it}: a source's note (hstlint.missing_note_files is the rule) or a page of
+    NAMING_PAGES. A bare name counts for every wip/ file of that name, unless src/ holds a file of the name too."""
+    import hstclean
+    import hstlint
+    files = {p.relative_to(root).as_posix() for tree in ("src", "wip") if (root / tree).is_dir()
+             for p in (root / tree).rglob("*") if p.is_file()}
+    src_files = {f for f in files if f.startswith("src/")}
+    src_names = hstlint.file_names(src_files)
+    by_name: dict[str, list[str]] = defaultdict(list)
+    for f in files - src_files:
+        by_name[f.rsplit("/", 1)[-1]].append(f)
+    out: dict[str, str] = {}
+    for rel in sorted(src_files):
+        if not rel.endswith((".c", ".cpp")):
+            continue
+        text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        for m in (m for c in hstclean.note_comments(text) for m in hstlint.NOTE_FILE.finditer(c)):
+            q = m.group(0)
+            if q in src_files or f"src/{q}" in src_files or ("/" not in q and q in src_names):
+                continue        # src/ holds it: the note stays true without the draft
+            for f in ([q] if q in files else [f"wip/{q}"] if f"wip/{q}" in files else by_name.get(q, [])):
+                out.setdefault(f, rel)
+    for page in NAMING_PAGES:
+        if (root / page).is_file():
+            for ref in WIP_PATH.findall((root / page).read_text(encoding="utf-8")):
+                if ref in files:
+                    out.setdefault(ref, page)
+    return out
+
+
+def cmd_superseded(remove: bool, root: Path = ROOT) -> int:
+    """List the wip/ files of functions src/ covers and what still names them; with `remove`, delete the others. Exit 1
+    when a file that nothing names is left."""
+    stale = superseded_wip(root)
+    named = named_wip(root)
+    left = 0
+    for path, source in stale.items():
+        if path in named:
+            print(f"KEEP    {path}: {source} covers the function, but {named[path]} names this file")
+        elif remove:
+            (root / path).unlink()
+            print(f"REMOVED {path}: {source} covers the function")
+        else:
+            left += 1
+            print(f"STALE   {path}: {source} covers the function")
+    kept = sum(path in named for path in stale)
+    total = sum(p.suffix in (".c", ".cpp") for p in (root / "wip").rglob("*")) if (root / "wip").is_dir() else 0
+    print(f"{len(stale)} wip/ files of functions a source covers: {kept} still named, {left} to remove"
+          f"{f', {len(stale) - kept} removed' if remove else ''}; {total} files in wip/ now")
+    return 1 if left else 0
+
+
 def print_report(att: Attempts, lane_filter: str | None, list_status: str | None, module_filter: str | None) -> None:
     for name, t in sorted(att.lanes.items()):
         if lane_filter and name != lane_filter:
@@ -678,6 +758,8 @@ def main() -> int:
         return cmd_blocked()
     if len(sys.argv) > 1 and sys.argv[1] == "starters":
         return cmd_starters()
+    if sys.argv[1:] in (["superseded"], ["superseded", "--remove"]):
+        return cmd_superseded(remove="--remove" in sys.argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--module", choices=MODULES, help="limit the printout to one module (the JSON always has both)")
     ap.add_argument("--out", type=Path, default=ATTEMPTS_PATH)
