@@ -9,10 +9,10 @@ person.
 
 ## Where it stands (2026-12-28)
 
-- **Functions.** What no source matches yet is library code: 149 functions of `EBOOT.BIN` and 150 of the Sharing
-  Version, 149,064 bytes together (`not-yet-recovered` in [`objdiff-report.json`](objdiff-report.json)). All but five in
-  each file lie in the library ranges of [`sdk-gcc4-units.json`](../data/sdk-gcc4-units.json), which GCC built. Most are
-  in the 3D library.
+- **Functions.** What the progress report lists as not recovered is library code: 149 functions of `EBOOT.BIN` and 150
+  of the Sharing Version, 149,064 bytes together (`not-yet-recovered` in
+  [`objdiff-report.json`](objdiff-report.json)). All but five in each file lie in the library ranges of
+  [`sdk-gcc4-units.json`](../data/sdk-gcc4-units.json), which GCC built. Most are in the 3D library.
 - **Sources kept out of this repository.** Reconstructions of Sony's SDK and of the sound library match but are not
   published ([why](GUIDE.md#origin-classes-and-the-publish-filter)), so the public "Code matched" figure stops short of 100%.
 - **Clean sources.** 1,859 sources still reach a field through a fixed-offset cast, and others carry a marked matching

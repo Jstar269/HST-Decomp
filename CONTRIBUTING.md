@@ -113,8 +113,9 @@ These hold for every file, commit, pull request, issue and comment, here and any
    to match or clean up" issue form. The functions that no source matches yet are library code
    ([docs/ROADMAP.md](docs/ROADMAP.md)), and reconstructions of Sony's SDK are not accepted here (see the compiler
    notes); `python tools/hstfamilies.py` ranks them by clone family (code identical apart from addresses), and one match
-   unlocks the whole family, because `hstclone.py` propagates it. The maintainer’s campaign uses `hstqueue.py` to prepare batches from the same pool. A batch lists the Ghidra pseudocode path and, when
-   available, the best generated candidate (`best_generated.source`). Run `hstqueue.py` only when the maintainer asks.
+   unlocks the whole family, because `hstclone.py` propagates it. The maintainer’s campaign uses `hstqueue.py` to
+   prepare batches from the same pool. A batch lists the Ghidra pseudocode path and, when available, the best generated
+   candidate (`best_generated.source`). Run `hstqueue.py` only when the maintainer asks.
    The near misses in `wip/` are leads; their trailing comments say what differs, and
    `python tools/hstattempts.py superseded` names the ones a source has overtaken. An open
    [good first issue](https://github.com/Jstar269/hst-decomp/labels/good%20first%20issue), when there is one, holds its
