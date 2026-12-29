@@ -5,7 +5,7 @@
 enum {
   PANEL_SLOT_COUNT = 4,      /* slot pointers (and ids) per panel */
   PANEL_REC_COUNT = 2,       /* records, selected by the current record index */
-  PANEL_CELL_COUNT = 5,      /* eight-word cells reset to -1 */
+  PANEL_CELL_COUNT = 40,     /* cells reset to -1 */
   PANEL_ROWS = 10,           /* entry rows */
   PANEL_ROW_ENTRIES = 128,   /* entries per row, and in the extra list */
   PANEL_ENTRY_SIZE = 20,
@@ -45,12 +45,13 @@ typedef struct SlotPanel {
   char pad3c0[4];
   PanelSlot *p3c4;           /* 0x3c4 slot filter used when record 0 is current */
   PanelSlot *p3c8;           /* 0x3c8 slot filter used when record 1 is current */
-  char pad3cc[0x510 - 0x3cc];
+  int player;                /* 0x3cc player whose record is shown */
+  char pad3d0[0x510 - 0x3d0];
   void *unk510;              /* 0x510 */
   char pad514[0x5b8 - 0x514];
   int unk5b8;                /* 0x5b8 */
   char pad5bc[0xf90 - 0x5bc];
-  int cells[PANEL_CELL_COUNT][8]; /* 0xf90 */
+  int cells[PANEL_CELL_COUNT]; /* 0xf90 */
   int unk1030;               /* 0x1030 */
   int unk1034;               /* 0x1034 counter */
   char pad1038[0x10fc - 0x1038];

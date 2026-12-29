@@ -1,7 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0027732c end=0x002773c8 symbol=FUN_0027732c lang=c99 */
-/* Clone of src/eboot/FUN_00266424_00266424.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed the final copied state field as float; exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_00266424_00266424.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed the final copied state field as float; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
+#include "hst/mover.h"
 
 extern void FUN_00055b64();
 extern void FUN_00059e58();
@@ -11,25 +12,25 @@ extern void FUN_00277794();
 extern void FUN_002778c8();
 extern void FUN_00277a98();
 
-void FUN_0027732c(int param_1)
+/* Per-frame update: steps the vector, refreshes the heading and updates the body (and the optional second body). */
+void FUN_0027732c(Mover *self)
 {
-  int iVar1;
-  float fVar2;
+  MoverBody *body;
+  float heading;
   
-  FUN_002778c8(param_1);
-  fVar2 = FUN_001340b0(*(float *)(param_1 + 0x164),*(float *)(param_1 + 0x168));
-  *(float *)(param_1 + 0x164) = fVar2;
-  FUN_00277a98(param_1);
-  iVar1 = *(int *)(param_1 + 0x70);
-  FUN_00059e58(iVar1);
-  FUN_0005fec8(iVar1);
-  if (*(int *)(param_1 + 0x74) != 0) {
-    FUN_00055b64(*(int *)(param_1 + 0x74),(u32 *)(*(int *)(param_1 + 0x70) + 0x30));
-    iVar1 = *(int *)(param_1 + 0x74);
-    FUN_00059e58(iVar1);
-    FUN_0005fec8(iVar1);
+  FUN_002778c8(self);
+  heading = FUN_001340b0(self->heading,self->prevHeading);
+  self->heading = heading;
+  FUN_00277a98(self);
+  body = self->body;
+  FUN_00059e58(body);
+  FUN_0005fec8(body);
+  if (self->body2 != 0) {
+    FUN_00055b64(self->body2,self->body->unk30);
+    body = self->body2;
+    FUN_00059e58(body);
+    FUN_0005fec8(body);
   }
-  FUN_00277794(param_1);
-  *(float *)(*(int *)(param_1 + 0x70) + 0x80) =
-       *(float *)(*(int *)(param_1 + 0x70) + 0x104);
+  FUN_00277794(self);
+  self->body->unk80 = self->body->tracks[0].value;
 }

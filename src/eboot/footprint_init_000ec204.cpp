@@ -1,16 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec204 end=0x000ec664 symbol=FUN_000ec204 lang=c++ data=0x002d6c08 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 /* Creates the footprint sprites: a player whose outfit has its own print gets that picture instead of the standard
    one. Then adds one record per player with the toe bones, the front foot first. */
 #include "hst/footprint_mgr.h"
+#include "hst/player_setup.h"
 
 struct EntryTable;
-struct PlayerSetup {
-    char pad00[0x7e];
-    unsigned char leftFirst;    /* 0x7e */
-    char pad7f[0x120 - 0x7f];
-};
-
 extern "C" {
 extern FootGame *DAT_003386b0;
 extern EntryTable *DAT_00338b08;
@@ -92,7 +87,7 @@ extern "C" void FUN_000ec204(FootprintMgr *self)
             FootModel *model = player->motion->model;
             if (model != 0) {
                 FootRecord rec;
-                if (DAT_003417b8[i].leftFirst == 1) {
+                if (DAT_003417b8[i].hand == 1) {
                     rec.bones.a = Find(model->ctrl->list, "Bip01LToe0");
                     rec.bones.b = Find(model->ctrl->list, "Bip01RToe0");
                 } else {

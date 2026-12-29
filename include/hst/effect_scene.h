@@ -7,18 +7,54 @@
 /* Number of entries in each of the two slot arrays. */
 #define EFFECT_SLOT_COUNT 10
 
-/* Object whose state is reset on teardown; only one word is known. */
-typedef struct EffectSel {
-    char pad00[0xd0];
-    int unkd0;                               /* 0xd0 */
-} EffectSel;
+#ifdef __cplusplus
+/* An effect owned by the scene, deleted through its virtual destructor. */
+struct OwnedEffect {
+    virtual ~OwnedEffect();
+};
 
-/* Growable array of owned object pointers: data, count, capacity. */
+/* Effect whose state is reset on teardown; only one word is known. */
+struct EffectSel : OwnedEffect {
+    virtual ~EffectSel();
+    char pad04[0xd0 - 4];
+    int unkd0;                               /* 0xd0 */
+};
+
+/* Growable array of owned effects: data, count, capacity. Its destructor is a function of the game, one for each module. */
+struct EffectObjVecBase {
+    OwnedEffect **data;                      /* 0x00 */
+    unsigned size;                           /* 0x04 */
+    unsigned capacity;                       /* 0x08 */
+    ~EffectObjVecBase();
+};
+/* The allocator the container hands to its helpers. */
+struct EffectAlloc {};
+struct EffectObjVec : EffectObjVecBase {
+    OwnedEffect *&operator[](unsigned i) { return data[i]; }
+    void clear() { shrink(size, EffectAlloc()); }
+    void shrink(int n, EffectAlloc) { size -= n; }
+};
+
+/* Map of the scene. The library wraps its tree in further classes with implicit destructors; the names are provisional. */
+struct EffectTree {
+    char unk00[0x10];
+    ~EffectTree();
+};
+struct EffectTreeImp : EffectTree {};
+struct EffectTreeDeleter : EffectTreeImp {};
+struct EffectMap : EffectTreeDeleter {};
+#else
+typedef struct OwnedEffect OwnedEffect;
+typedef struct EffectSel EffectSel;
 typedef struct EffectObjVec {
-    int **data;                              /* 0x00 */
+    OwnedEffect **data;                      /* 0x00 */
     unsigned size;                           /* 0x04 */
     unsigned capacity;                       /* 0x08 */
 } EffectObjVec;
+typedef struct EffectMap {
+    char unk00[0x10];
+} EffectMap;
+#endif
 
 typedef struct EffectScene {
     const void *vtable;                      /* 0x00 */
@@ -34,13 +70,13 @@ typedef struct EffectScene {
     void *unk5c;                             /* 0x5c released with its own destructor */
     char pad60[0x10];
     void *unk70;                             /* 0x70 released with its own destructor */
-    void *unk74;                             /* 0x74 deleted through its virtual destructor */
-    void *unk78;                             /* 0x78 deleted through its virtual destructor */
+    OwnedEffect *unk74;                      /* 0x74 */
+    OwnedEffect *unk78;                      /* 0x78 */
     char pad7c[0xe8];
-    void *slotsA[EFFECT_SLOT_COUNT];         /* 0x164 owned objects */
-    void *slotsB[EFFECT_SLOT_COUNT];         /* 0x18c owned objects */
+    OwnedEffect *slotsA[EFFECT_SLOT_COUNT];  /* 0x164 */
+    OwnedEffect *slotsB[EFFECT_SLOT_COUNT];  /* 0x18c */
     EffectObjVec objs;                       /* 0x1b4 */
-    EffectSel *sel;                             /* 0x1c0 object whose state is reset on teardown */
+    EffectSel *sel;                          /* 0x1c0 effect whose state is reset on teardown */
     u8 unk1c4;                               /* 0x1c4 */
     char pad1c5[3];
     int unk1c8;                              /* 0x1c8, -1 when unset */
@@ -51,7 +87,7 @@ typedef struct EffectScene {
     void *unk1dc;                            /* 0x1dc released with its own destructor */
     char arr1e0[0x40];                       /* 0x1e0 four elements of 0x10 bytes */
     char arr220[0xc0];                       /* 0x220 sixteen elements of 0xc bytes */
-    char member2e0[4];                       /* 0x2e0 embedded member (size not known) */
+    EffectMap map;                           /* 0x2e0 */
 } EffectScene;
 
 #endif

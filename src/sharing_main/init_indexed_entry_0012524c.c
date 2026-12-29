@@ -1,37 +1,34 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012524c end=0x00125340 symbol=FUN_0012524c lang=c99 */
-/* Clone of src/eboot/init_indexed_entry_0011a078.c (hstclone.py tag u1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: corrected helper prototypes and argument order, index arithmetic, and switch layout; exact match verified; names and types await human review. */
+/* Clone of src/eboot/init_indexed_entry_0011a078.c (hstclone.py tag u1r1s) corrected by an AI agent (Codex, gpt-6.3-astra): reset the indexed handle in TrackSlots and marked it active, and by an AI agent (Claude Code, claude-opus-5-6): name the array before the element is taken; exact match verified; names and types await human review. */
 #include "hst/types.h"
+#include "hst/track_slots.h"
 
 extern u32 DAT_003e1f60;
-extern u8 FUN_000587ac(int, float, int, int);
-extern void FUN_00059ac0(int, int, int);
-extern void FUN_00059ba8(int, float, int);
-extern void FUN_00059c1c(int, float, int);
-extern void FUN_00059d68(int, int);
+extern u8 FUN_000587ac(int *, float, int, int);
+extern void FUN_00059ac0(int *, int, int);
+extern void FUN_00059ba8(int *, float, int);
+extern void FUN_00059c1c(int *, float, int);
+extern void FUN_00059d68(int *, int);
 extern void FUN_00100c80();
 
-void FUN_0012524c(int param_1,int param_2)
+/* Resets the handle of one slot to its start state and marks the slot active. */
+void FUN_0012524c(TrackSlots *self,int index)
 {
-  int iVar1;
-  u32 *puVar2;
-  
-  iVar1 = param_2 * 4;
-  iVar1 += param_1;
-  puVar2 = (u32 *)(iVar1 + 0x48);
-  FUN_000587ac(*puVar2,0.0f,0,0);
-  FUN_00059c1c(*puVar2,0.0f,0xffffffff);
-  FUN_00059ba8(*puVar2,1.0f,0xffffffff);
-  FUN_00059ac0(*puVar2,0,0xffffffff);
-  FUN_00059d68(*puVar2,0xffffffff);
-  *(u8 *)(param_2 + param_1 + 0xb4) = 1;
-  switch (param_2) {
+  int **handles = self->handles;
+  int **slot = &handles[index];
+  FUN_000587ac(*slot,0.0f,0,0);
+  FUN_00059c1c(*slot,0.0f,-1);
+  FUN_00059ba8(*slot,1.0f,-1);
+  FUN_00059ac0(*slot,0,-1);
+  FUN_00059d68(*slot,-1);
+  self->active[index] = 1;
+  switch (index) {
   case 9:
   case 1:
   case 5:
   case 0x11:
   case 0xb:
-    *(u8 *)(param_1 + 0x44) = 1;
+    self->unk44 = 1;
     FUN_00100c80(DAT_003e1f60);
     break;
   default:

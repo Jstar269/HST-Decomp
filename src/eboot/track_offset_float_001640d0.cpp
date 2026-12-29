@@ -1,48 +1,51 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001640d0 end=0x00164290 symbol=FUN_001640d0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane fm8 near miss wip/track_offset_float_001640d0.cpp, finished by lane pn4: the raw value with its early return and table clamp is an inline helper whose result is stored in a local before the global Clamp, which gives retail's FPR numbering); exact match verified; the global bounds go to Clamp by const& (double lwc1); names and types await human review. */
-extern "C" int *DAT_0034150c;
-extern "C" int *DAT_00341510;
-extern "C" float DAT_002e0378;
-extern "C" float DAT_002e037c;
-extern "C" float DAT_0034128c;
-extern "C" float DAT_00341290;
-extern "C" float DAT_003414e4;
-extern "C" float FUN_000d8334(int, int);
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): records, modifier and limit rows are typed (hst/stat_calc.h); exact match verified; names and types await human review. */
+#include "hst/stat_calc.h"
+
+extern "C" {
+extern StatRecTable *DAT_0034150c;
+extern LimitTable *DAT_00341510;
+extern float DAT_002e0378;
+extern float DAT_002e037c;
+extern float DAT_0034128c;
+extern float DAT_00341290;
+extern float DAT_003414e4;
+float FUN_000d8334(StatMod *, int);
+}
 
 static inline float Clamp(float v, const float &lo, const float &hi)
 {
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
-static inline float RawValue(int param_1, int param_2)
+/* Stat 4 of a record plus the modifier's terms, clamped to the limit table's range. */
+static inline float Stat4(StatRec *rec, StatMod *mod)
 {
     float v;
     float lo;
     float hi;
 
-    if (param_2 != 0) {
-        if (*(short *)(param_2 + 10) / 10 == 0x32)
-            return *(float *)(*DAT_00341510 + (DAT_00341510[1] - 1) * 0x14 + 0x10);
+    if (mod != 0 && mod->id / 10 == STAT_ID_LAST_GROUP)
+        return LimitRowAt(DAT_00341510, DAT_00341510->count - 1)->v[4];
+    v = rec->stat4;
+    if (mod != 0) {
+        if (mod->id >= 0)
+            v += StatRecAt(DAT_0034150c, mod->id)->stat4;
+        v += FUN_000d8334(mod, 4);
     }
-    v = *(float *)(param_1 + 0x58);
-    if (param_2 != 0) {
-        if (*(short *)(param_2 + 10) >= 0)
-            v = v + *(float *)(*DAT_0034150c
-                               + *(short *)(DAT_0034150c[3] + *(short *)(param_2 + 10) * 2) * 0x22c
-                               + 0x58);
-        v = v + FUN_000d8334(param_2, 4);
-    }
-    lo = *(float *)(*DAT_00341510 + 0x10);
-    hi = *(float *)(*DAT_00341510 + (DAT_00341510[1] - 1) * 0x14 + 0x10);
+    lo = LimitRowAt(DAT_00341510, 0)->v[4];
+    hi = LimitRowAt(DAT_00341510, DAT_00341510->count - 1)->v[4];
     return v < lo ? lo : (v > hi ? hi : v);
 }
 
-extern "C" float FUN_001640d0(int param_1, int param_2, unsigned param_3)
+/* The stat clamped to the global bounds and mapped by v / 9 onto the range of two globals; level 1 and 2 add a bonus. */
+extern "C" float FUN_001640d0(StatRec *rec, StatMod *mod, unsigned level)
 {
-    float v = RawValue(param_1, param_2);
+    float v = Stat4(rec, mod);
+
     v = Clamp(v, DAT_002e0378, DAT_002e037c);
     v = DAT_00341290 + (v / 9.0f) * (DAT_0034128c - DAT_00341290);
-    if (param_3 - 1 < 2)
+    if (level - 1 < 2)
         v = v + DAT_003414e4;
     return v;
 }

@@ -1,7 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00225aa4 end=0x00225bc8 symbol=FUN_00225aa4 lang=c++ */
-/* Clone of src/eboot/init_ring_points_00216aa0.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: the 0.3926991f angle step is a non-const float local (value-first mul.s and retail's f0/f1 numbering). */
+/* Clone of src/eboot/init_ring_points_00216aa0.cpp (hstclone.py tag s10170158a1r2s), corrected by an AI agent (Codex, gpt-6.3-astra): documented how sixteen equal angular steps position the inner and outer rings; exact match verified; names and types await human review. */
 struct Pt {
   float x;
   float y;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fae98 end=0x000fb29c symbol=FUN_000fae98 lang=c++ */
-/* Reconstruction by an AI agent: port of hud_shade_draw_000f57a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_shade_draw_000f57a4.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the object is passed on to the draw function; exact match verified; names and types await human review. */
 /* Draws the players' name plates of the match display: the user's side first and, in a doubles match, the partners' plates. */
 #pragma inline_depth(8)
 
@@ -53,7 +53,7 @@ extern Game *DAT_003e19f0;
 extern MatchState *DAT_003e1e84;
 
 extern "C" {
-void FUN_00108aec();
+void FUN_00108aec(PlateHud *self);
 void FUN_00051e30(void *tex, int a, int b, int w, int h, int c, int d);
 void FUN_00052354(void *tex, Color col, float u0, float v0, float x0, float y0, float u1, float v1, float x1, float y1, float z);
 void FUN_000522c0(void *tex);
@@ -88,7 +88,7 @@ extern "C" void FUN_000fae98(PlateHud *self)
 {
     if (self->hidden)
         return;
-    FUN_00108aec();
+    FUN_00108aec(self);
     for (int i = 0; i < 2; i++) {
         NamePlate *plate = &DAT_003e19f0->player[i]->plate;
         Rect *rect = self->rect[i];

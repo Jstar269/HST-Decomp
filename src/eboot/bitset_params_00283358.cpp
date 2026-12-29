@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00283358 end=0x00283660 symbol=FUN_00283358 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the runtime stderr member; exact match verified; names and types await human review. */
+#include "hst/vec_reserve.h"
+
 extern "C" {
 extern unsigned char DAT_003417b8;
 extern unsigned char DAT_003417b9;
@@ -22,8 +24,6 @@ extern short DAT_00341cbe;
 extern int DAT_002caab8[];
 extern int DAT_002caac4[];
 extern char DAT_002c6a78[];
-void FUN_0000d518(void);
-char *FUN_0000fe3c(void);
 void *FUN_000114c0(void *, int, int);
 void FUN_002803d8(...);
 }
@@ -44,7 +44,7 @@ struct Bits {
     bool test(unsigned pos) const
     {
         if (pos >= 32) {
-            FUN_002803d8(*(void **)(FUN_0000fe3c() + 0xc), DAT_002c6a78);
+            FUN_002803d8(FUN_0000fe3c()->err, DAT_002c6a78);
             FUN_0000d518();
         }
         return (bits & (1 << pos)) != 0;
@@ -66,8 +66,6 @@ struct Param {
     int f4d4;
     int f4d8;
 };
-
-struct Tag {};
 
 static inline void SetPair(int a, int b)
 {

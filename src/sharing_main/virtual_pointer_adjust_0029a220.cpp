@@ -1,27 +1,28 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a220 end=0x0029a28c symbol=FUN_0029a220 lang=c++ */
-/* Clone of src/eboot/virtual_pointer_adjust_00288a84.cpp (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/virtual_pointer_adjust_00288a84.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-#include "hst/types.h"
+#include "hst/mode_obj.h"
 
-struct Interface {
-  virtual int m0(); virtual int m1(); virtual int m2(); virtual int m3();
-  virtual int m4(); virtual int m5(); virtual int m6(); virtual int m7();
-  virtual int m8(); virtual int m9(); virtual int m10(); virtual int m11();
+/* The object that contains the mode object, as its second base. */
+struct ContainerHead {
+  char pad00[0xe0];
 };
-extern "C" int *FUN_0029a220(int *param_1)
+struct ModeContainer : ContainerHead, VirtualModeObj {
+};
+
+/* In mode 2 or 3 return the containing object (null stays null), otherwise null. */
+extern "C" ModeContainer *FUN_0029a220(VirtualModeObj *self)
 {
-  int result;
+  int mode;
   bool match;
-  result = ((Interface *)param_1)->m11();
-  match = result == 2;
+  mode = self->mode();
+  match = mode == 2;
   if (!match) {
-    result = ((Interface *)param_1)->m11();
-    match = result == 3;
+    mode = self->mode();
+    match = mode == 3;
   }
   if (match) {
-    if (param_1 != (int *)0) param_1 = (int *)((char *)param_1 - 0xe0);
-  } else {
-    return (int *)0;
+    return static_cast<ModeContainer *>(self);
   }
-  return param_1;
+  return 0;
 }

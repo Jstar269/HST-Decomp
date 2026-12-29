@@ -40,6 +40,9 @@ struct ScoreSpriteDef {
     int Tile(int n) const { return tile + n; }
 };
 
+/* Digits of one score in the tables: with a single set there is room for three. */
+inline int ScoreDigits(int count) { return count == 1 ? 3 : 1; }
+
 struct ScorePanel {
     char pad00[0x58];
     ScoreCursor *cursor;                /* 0x58 */

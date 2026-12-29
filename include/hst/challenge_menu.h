@@ -3,6 +3,9 @@
 #define HST_CHALLENGE_MENU_H
 
 #include "hst/types.h"
+#ifdef __cplusplus
+#include "hst/layout_pane.h"
+#endif
 
 /* Array lengths of the menu. */
 #define CHALLENGE_PANES 4          /* layout panes looked up by name */
@@ -11,23 +14,31 @@
 #define CHALLENGE_EXTRAS 10        /* widgets released with the menu */
 #define POINT_COUNT 10             /* selectable points */
 
-/* Index of the first point part inside the parts array. */
+/* Index of the first point part inside the parts array; the position of a point is that of its part. */
 #define CHALLENGE_FIRST_POINT_PART 45
 
-/* Part whose top-left corner gives a point's position. */
-typedef struct PointPart {
-  char pad00[4];
-  short left;                      /* 0x04 */
-  short top;                       /* 0x06 */
-} PointPart;
+/* What a part of the layout is; the C sources only pass the parts on. */
+#ifdef __cplusplus
+typedef Element ChallengePart;
+#else
+typedef void ChallengePart;
+#endif
 
-typedef struct ChallengeMenu {
-  u32 vtable;                      /* 0x00 */
+typedef struct ChallengeMenu
+#ifdef __cplusplus
+    : B_00102e38 {
+  ChallengeMenu();
+  virtual void Update();           /* defined with the other members */
+  virtual ~ChallengeMenu();
+#else
+{
+  const void *vtable;              /* 0x00 */
   char pad04[0x50];
-  void *panes[CHALLENGE_PANES];    /* 0x54 */
-  void *parts[CHALLENGE_PARTS];    /* 0x64 */
-  void *chars[CHALLENGE_CHARS];    /* 0x16c */
-  void *extras[CHALLENGE_EXTRAS];  /* 0x1a8 */
+#endif
+  struct Pane *panes[CHALLENGE_PANES];     /* 0x54 */
+  ChallengePart *parts[CHALLENGE_PARTS];   /* 0x64 */
+  struct Movie *chars[CHALLENGE_CHARS];    /* 0x16c */
+  void *extras[CHALLENGE_EXTRAS];          /* 0x1a8 */
   void *video;                     /* 0x1d0 */
   u32 unk1d4;                      /* 0x1d4 */
   u8 unk1d8;                       /* 0x1d8 */

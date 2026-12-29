@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002acbf8 end=0x002acd28 symbol=FUN_002acbf8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: assigned the allocation result in the null-check expression and shared its return path; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: assigned the allocation result in the null-check expression; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/spawn_owner.h"
 
@@ -56,18 +56,18 @@ SpawnedObj * FUN_002acbf8(LayerBudget *budget,int name,u8 *in_budget)
       }
     }
   }
-  if ((obj = (SpawnedObj *)FUN_00000bcc(SPAWNED_OBJ_SIZE)) == (SpawnedObj *)0x0) goto done;
-  FUN_000fc0a0(obj);
-  FUN_00056098(obj->matA);
-  obj->vtable = &DAT_0030779c;
-  obj->unk70 = 0;
-  obj->link = SPAWNED_NO_LINK;
-  obj->unk78 = 1.0f;
-  obj->unk7c = 1.0f;
-  FUN_00056098(obj->matB);
-  obj->name = name;
-  FUN_000fc00c(obj,&DAT_002bc410);
-  FUN_000fbf84(obj->matB,&DAT_002bc410);
-done:
+  if ((obj = (SpawnedObj *)FUN_00000bcc(SPAWNED_OBJ_SIZE)) != 0) {
+    FUN_000fc0a0(obj);
+    FUN_00056098(obj->matA);
+    obj->vtable = &DAT_0030779c;
+    obj->unk70 = 0;
+    obj->link = SPAWNED_NO_LINK;
+    obj->unk78 = 1.0f;
+    obj->unk7c = 1.0f;
+    FUN_00056098(obj->matB);
+    obj->name = name;
+    FUN_000fc00c(obj,&DAT_002bc410);
+    FUN_000fbf84(obj->matB,&DAT_002bc410);
+  }
   return obj;
 }

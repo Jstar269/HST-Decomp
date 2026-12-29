@@ -1,7 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d4430 end=0x000d4758 symbol=FUN_000d4430 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Pushes a new 72-byte object onto the pointer vector at +0x3c (inline push_back, out-of-line grow takes an empty tag), resizes the 32-byte record vector at +0x48 to 4 entries (pad-derived local record = 8 never-written bytes above it), then fills one record per player with seven bone indices (-1 when player, part or skeleton root is missing). The first loop is written as a do-while with an explicit pointer so the compiler keeps the rolled loop; names provisional. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): index the scene player array and follow the model skeleton; MATCH-PENDING matching idiom: single-trip do loop and padded record local; exact match verified; names and types await human review. */
+/* Pushes a new 72-byte object onto the pointer vector at +0x3c (inline push_back, out-of-line grow takes an empty tag), resizes the 32-byte record vector at +0x48 to 4 entries (pad-derived local record = 8 never-written bytes above it), then fills one record per player with seven bone indices (-1 when player, part or skeleton root is missing). Names provisional. */
 /* Empty marker argument passed by value to the out-of-line helpers. */
+#include "hst/chara_player.h"
+
 struct Tag {};
 struct Obj;
 
@@ -41,28 +43,8 @@ struct Self {
   PtrVec items;
   RecVec recs;
 };
-struct Skel {
-  char pad[8];
-  void *root;
-};
-struct Mdl {
-  char pad[0x8c];
-  Skel *skel;
-};
-struct Part {
-  char pad[0x58];
-  Mdl *mdl;
-};
-struct Player {
-  char pad[0x5bc];
-  Part *part;
-};
-struct Game {
-  char pad[0x70];
-  Player *players[PLAYER_COUNT];
-};
 extern "C" {
-extern Game *DAT_003386b0;
+extern CharaScene *DAT_003386b0;
 extern int DAT_002d6788[];
 extern char DAT_002d678c[];
 extern char DAT_002d5e70[];
@@ -101,9 +83,8 @@ void FUN_000d4430(Self *self)
   }
   /* fill one record per player: bone indices looked up from the skeleton root, -1 where missing */
   int i = 0;
-  int off = 0;
-  for (; i < PLAYER_COUNT; i++, off += 4) {
-    Player *player = *(Player **)((char *)DAT_003386b0 + 0x70 + off);
+  for (; i < PLAYER_COUNT; i++) {
+    CharaPlayer *player = DAT_003386b0->players[i];
     if (player == 0) {
       Rec *r = &self->recs.at(i);
       r->v[0] = -1;
@@ -115,7 +96,7 @@ void FUN_000d4430(Self *self)
       r->v[6] = -1;
       r->v[7] = 0;
     } else {
-      Part *part = player->part;
+      MotionModel *part = player->model;
       if (part == 0) {
         Rec *r = &self->recs.at(i);
         r->v[0] = -1;
@@ -129,37 +110,37 @@ void FUN_000d4430(Self *self)
       } else {
         int b0, b1, b2, b3, b4, b5, b6;
         void *root;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b0 = FUN_0002fe80(root, DAT_002d678c);
         else
           b0 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b1 = FUN_0002fe80(root, DAT_002d5e70);
         else
           b1 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b2 = FUN_0002fe80(root, DAT_002d679c);
         else
           b2 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b3 = FUN_0002fe80(root, DAT_002d5e7c);
         else
           b3 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b4 = FUN_0002fe80(root, DAT_002d67ac);
         else
           b4 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b5 = FUN_0002fe80(root, DAT_002d67bc);
         else
           b5 = -1;
-        root = part->mdl->skel->root;
+        root = part->effect->skeleton->root;
         if (root != 0)
           b6 = FUN_0002fe80(root, DAT_002d5ea0);
         else

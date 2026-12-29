@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b043c end=0x001b04d0 symbol=FUN_001b043c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag FUN_001b043c) corrected by an AI agent: slot pointer is &table->unk778[index] computed once and reused, shared slot_id = id + 0x15b, constant select if/else; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag FUN_001b043c) corrected by an AI agent (Codex, gpt-6.3-astra): use the second slot reference array, and by an AI agent (Claude Code, claude-opus-5-6): name the array before the element is taken; exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 #define SLOT_ID_BASE 0x15b   /* added to the caller's id to get the slot number */
@@ -14,7 +14,8 @@ void FUN_001b043c(SlotTable *table, int index, int id, int flag)
     int mode;
     int slot_id;
 
-    entry = (int *)((char *)table + 0x778) + index;  /* unk778[index] */
+    int *entries = table->unk778;
+    entry = &entries[index];
     if (*entry != 0) {
         FUN_001b0610(table, index);
     }

@@ -1,23 +1,19 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c3cd4 end=0x000c3d1c symbol=FUN_000c3cd4 lang=c99 */
-/* Clone of src/eboot/FUN_000c0634.c (hstclone.py tag c192707): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_000c0634.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+#include "hst/ptp_link.h"
 
-typedef struct {
-  char pad0[0xc];
-  int f0c;
-  int f10;
-} Buf;
+extern void FUN_00104e48(PtpQueue *queue, int data, int length, int tail);
 
-extern void FUN_00104e48(Buf *p, int param_2, int param_3, int param_4);
-
-int FUN_000c3cd4(int param_1, int param_2, int param_3)
+/* Appends length bytes to the write queue if they still fit; returns 1 on success. */
+int FUN_000c3cd4(PtpLink *self, int data, int length)
 {
-  Buf *p = *(Buf **)(param_1 + 0x14);
-  int r = 0;
+  PtpQueue *queue = self->write_queue;
+  int ok = 0;
 
-  if ((unsigned)(param_3 + (p->f10 - p->f0c)) < 0x10001) {
-    FUN_00104e48(p, param_2, param_3, p->f10);
-    r = 1;
+  if ((unsigned)(length + (queue->tail - queue->head)) <= PTP_QUEUE_CAPACITY) {
+    FUN_00104e48(queue, data, length, queue->tail);
+    ok = 1;
   }
-  return r;
+  return ok;
 }

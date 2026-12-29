@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ca60c end=0x001ca8e8 symbol=FUN_001ca60c lang=c++ data=0x002eaa50 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Vec4 copies written field by field (a struct copy batches the loads), the scratch Vec4 w2 declared before w (frame slots 64/48), the matrix copied by initialisation, FUN_00022498 declared (out, in, float) so the float move lands in the jal slot, the outer loop as do/while (i < RING_COUNT) with the epilogue after it; names and types await human review. Data: its string literals (1 strings, 0x002eaa50-0x002eaa61) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): typed the talk manager receiver of the two-ring position search; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002eaa50-0x002eaa61) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));
@@ -64,7 +64,9 @@ int FUN_00128f60(float, int, Vec4 *);
 }
 
 /* Try candidate positions around the start position (24 rotations of dir, two lengths); store the first free one in out and return 1, else restore the start position and return 0. */
-extern "C" int FUN_001ca60c(int unused, Vec4 *dir, Vec4 *out)
+struct TalkManager;
+
+extern "C" int FUN_001ca60c(TalkManager *self, Vec4 *dir, Vec4 *out)
 {
     Vec4 *start = DAT_0034a118->Pos();
     Vec4 pos;

@@ -1,4 +1,4 @@
-/* Slot table object used by the 0x1af000-0x1b0000 sources (slot reset, BGM start, menu state setup). */
+/* Slot table object used by the 0x1af000-0x1b0000 sources (slot reset, BGM start). */
 #ifndef HST_SLOT_TABLE_H
 #define HST_SLOT_TABLE_H
 
@@ -6,13 +6,13 @@
 
 #define SLOT_COUNT 0x1da /* number of slot pointers; also the "no slot" index */
 #define SLOT_KEEP 0x58   /* slot that the reset leaves alone */
-#define MENU_ENTRY_MAX 15
 
-/* One row of the menu entry array; only the first word is used here. */
-typedef struct MenuEntry {
-  int widget;     /* 0x00 object whose flag is toggled when its row is not the cursor row */
-  char pad04[0x10];
-} MenuEntry;      /* size 0x14 */
+#ifdef __cplusplus
+/* Object owned by a slot; the table keeps it as an untyped pointer. */
+struct SlotObject {
+  ~SlotObject();
+};
+#endif
 
 typedef struct SlotTable {
   void *slot[SLOT_COUNT]; /* 0x000 owned objects; deleted and cleared by the reset */
@@ -34,20 +34,20 @@ typedef struct SlotTable {
   int unk7c0;             /* 0x7c0 */
   int unk7c4;             /* 0x7c4 */
   int unk7c8;             /* 0x7c8 */
-  volatile int cur;       /* 0x7cc current state id, SLOT_COUNT when none */
+  int cur;                /* 0x7cc current state id, SLOT_COUNT when none */
   char pad7d0[8];
   int unk7d8;             /* 0x7d8 */
   u8 unk7dc;              /* 0x7dc */
-  char pad7dd[3];
-  MenuEntry entry[MENU_ENTRY_MAX]; /* 0x7e0 */
-  char pad90c[8];
-  void *widget;           /* 0x914 */
 } SlotTable;
 
-/* State object whose owner field (0x0c) points at the slot table. */
-typedef struct SlotMenuState {
-  char pad00[0xc];
-  SlotTable *owner; /* 0x0c */
-} SlotMenuState;
+#ifdef __cplusplus
+/* Deletes the object of a slot and marks the slot as empty. */
+static inline void ReleaseSlot(SlotTable *table, int slot) {
+  if (table->slot[slot] != 0) {
+    delete (SlotObject *)table->slot[slot];
+    table->slot[slot] = 0;
+  }
+}
+#endif
 
 #endif

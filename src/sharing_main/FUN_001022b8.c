@@ -1,19 +1,20 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001022b8 end=0x00102320 symbol=FUN_001022b8 lang=c99 */
-/* Clone of src/eboot/FUN_000fcb7c.c (hstclone.py tag c30): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag q3) corrected by an AI agent: the object typed unsigned char * and the tested member passed to the free call (Ghidra dropped the argument); exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_000fcb7c.c (hstclone.py tag c30) corrected by an AI agent (Codex, gpt-6.3-astra): released the text bank buffer under its ownership flag; exact match verified; names and types await human review. */
+#define HST_TEXT_BANK_SHARING
+#include "hst/text_bank_lookup.h"
 
-extern void FUN_00000a00();
-extern void FUN_000104e0();
+extern void FUN_00000a00(void *);
+extern void FUN_000104e0(int);
 
-unsigned char * FUN_001022b8(unsigned char *param_1,short param_2)
+TextBank *FUN_001022b8(TextBank *self, short flags)
 {
-  if (param_1 != (unsigned char *)0x0) {
-    if ((*param_1 != '\0') && (*(int *)(param_1 + 4) != 0)) {
-      FUN_000104e0(*(int *)(param_1 + 4));
+  if (self != 0) {
+    if (self->ownsBuffer && self->loaded != 0) {
+      FUN_000104e0(self->loaded);
     }
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
+    if (flags > 0) {
+      FUN_00000a00(self);
     }
   }
-  return param_1;
+  return self;
 }

@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a6e34 end=0x002a7218 symbol=FUN_002a6e34 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Scrolling list menu input: four button polls (up, down, left, right) move the cursor/scroll window of a 38-row page; mode 0 handles all four buttons (up/down step by two rows), mode 1 only left/right. Matching idioms: a switch (case 0, case 1) on the mode; if/else-if chains over the buttons; cursor/scroll updates written as relative member updates (m->cursor = m->cursor + 2; ... m->cursor = m->cursor - 1) so the stored value is reused from a register; 'x >= limit' (not 'limit <= x') gives slt v1 instead of at; the final loop walks the parameter pointer for the item table and a copy for the name rows. */
+/* Scrolling list menu input: four button polls (up, down, left, right) move the cursor/scroll window of a 38-row page; mode 0 handles all four buttons (up/down step by two rows), mode 1 only left/right. As written here: a switch (case 0, case 1) on the mode; if/else-if chains over the buttons; cursor/scroll updates written as relative member updates (m->cursor = m->cursor + 2; ... m->cursor = m->cursor - 1) so the stored value is reused from a register; 'x >= limit' (not 'limit <= x') gives slt v1 instead of at; the final loop runs over the items and their name rows by index. */
 #include "hst/pad_buttons.h"
 
 #define ROW_COUNT 38      /* rows in the page */
@@ -33,8 +33,14 @@ struct Menu {
   int up_poll, down_poll, left_poll, right_poll;
 };
 
+/* Global data block; only the history list inside it is used here. */
+struct DataBlock {
+  char pad00[0x87128];
+  char history[4];  /* 0x87128 first bytes of the list */
+};
+
 extern "C" {
-extern char *DAT_003415a8;
+extern DataBlock *DAT_003415a8;
 bool FUN_001fe080(int *, int, int);
 int FUN_002af274(char *);
 void FUN_002a734c(Menu *);
@@ -49,7 +55,7 @@ void FUN_002a6e34(Menu *menu)
   bool right = FUN_001fe080(&menu->right_poll, PAD_RIGHT, 0x300);
   int scroll0 = menu->scroll;
   int cursor0 = menu->cursor;
-  int limit = FUN_002af274(DAT_003415a8 + 0x87128);
+  int limit = FUN_002af274(DAT_003415a8->history);
   if (menu->rows[0].flag == 0) {
     return;
   }
@@ -115,18 +121,11 @@ void FUN_002a6e34(Menu *menu)
       return;
     }
     FUN_002a734c(menu);
-    {
-      int i = 0;
-      char *p = (char *)menu;
-      do {
-        Item *it = *(Item **)((char *)menu + 0x290);
-        it->name = p + 0x361;
-        it->flag = 1;
-        FUN_0010d4a8();
-        i++;
-        menu = (Menu *)((char *)menu + 4);
-        p += 0x80;
-      } while (i < ROW_COUNT);
+    for (int i = 0; i < ROW_COUNT; i++) {
+      Item *it = menu->items[i];
+      it->name = menu->rows[i].name;
+      it->flag = 1;
+      FUN_0010d4a8();
     }
     break;
   case 1:

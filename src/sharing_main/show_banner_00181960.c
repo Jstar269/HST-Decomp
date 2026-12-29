@@ -9,11 +9,15 @@ extern void FUN_0020c8c4(int);
 extern void FUN_00108f54(int, int);
 extern void FUN_0017803c(int);
 
-void FUN_00181960(int param_1)
+struct Unk_00181960 {
+    char pad0[0x74];
+    int unk74;
+};
+void FUN_00181960(struct Unk_00181960 *param_1)
 {
     unsigned char cVar1;
 
-    *(int *)(param_1 + 0x74) = 0x24;
+    param_1->unk74 = 0x24;
     cVar1 = FUN_001781f0(1);
     if (cVar1 != 0) {
         FUN_001c2130(0.33333334f, DAT_003eaad8);

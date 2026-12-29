@@ -27,6 +27,10 @@ typedef struct EntrySprite {
 typedef struct EntryItem {
   EntrySprite *spr;     /* 0x00 */
   char pad4[0x10];
+#ifdef __cplusplus
+  /* Shows picture n of the sprite. */
+  void SetFrame(int n) { spr->frame = spr->baseFrame + n; }
+#endif
 } EntryItem;            /* size 0x14 */
 
 /* One of the eight id bytes in an info record. */
@@ -44,7 +48,9 @@ typedef struct EntryInfo {
   unsigned char kind;    /* 0x0e */
   char padf[0x20 - 0xf];
   unsigned short unk20;  /* 0x20 */
-  char pad22[0x7c - 0x22];
+  char pad22[0x68 - 0x22];
+  short unk68;           /* 0x68 */
+  char pad6a[0x7c - 0x6a];
   unsigned char unk7c;   /* 0x7c */
   EntrySlot slots[8];    /* 0x7d */
 } EntryInfo;

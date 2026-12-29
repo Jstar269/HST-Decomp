@@ -1,8 +1,11 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000656e4 end=0x00065884 symbol=FUN_000656e4 lang=c++ */
-/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the drafts of lane agy1224s5 (Claude Opus 5.6) and lane p4 (Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the text value is allocated through an inline tagged operator new with no matching operator delete, so the compiler adds no cleanup for a throwing constructor. */
+/* Reconstruction by an AI agent (port of src/eboot/value_from_text_00064820.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the text value comes from the ordinary operator new, without exceptions; exact match verified; names and types await human review. */
 /* Turns a text into a value object. A text made only of digits, '.' and '-' is a number; the scan stops at
    the first '.', which makes it a real number. Any other text, and the empty one, stays a text value. */
 #include <stddef.h>
+
+/* The function has no clean-up of the memory for a constructor that throws. */
+#pragma exceptions off
 
 extern "C" {
 size_t strlen(const char *);
@@ -11,8 +14,6 @@ double atof(const char *);
 int atoi(const char *);
 }
 
-enum HeapId { HEAP_DEFAULT };
-inline void *operator new(size_t size, HeapId) { return ::operator new(size); }
 
 struct Value {
     virtual ~Value();
@@ -61,7 +62,7 @@ extern "C" Value *FUN_000656e4(const char *text)
         }
     }
     if (isText || strlen(text) == 0) {
-        return new (HEAP_DEFAULT) TextValue(text);
+        return new TextValue(text);
     }
     if (isReal) {
         return new RealValue(atof(text));

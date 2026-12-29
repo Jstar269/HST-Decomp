@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b59ec end=0x002b5df8 symbol=FUN_002b59ec lang=c++ data=0x003aa0dc */
-/* Reconstruction by an AI agent: port of rank_page_fill_002a625c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the rating of each match is also stored in `rate`, which nothing reads afterwards (without it one register differs); the graph's height goes through `Copy(const int &)`, which puts the 143 in .rodata as in the original; `n <= 1` for `n < 2`. */
+/* Reconstruction by an AI agent: port of rank_page_fill_002a625c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the page has a method that adds a rating to the graph, and the height of the graph is a static variable; exact match verified; names and types await human review. */
 #include "hst/history_page.h"
 
 enum { GRAPH_SAMPLES = 101, GRAPH_MIN_MATCHES = 10 };
@@ -23,6 +23,12 @@ struct RankPage {
     int samples;                        /* 0x16f0 */
     float best;                         /* 0x16f4 */
     int rank;                           /* 0x16f8 */
+    void AddSample(int n, float value)
+    {
+        if (best < value)
+            best = value;
+        sample[n] = value;
+    }
 };
 
 struct History;
@@ -55,7 +61,6 @@ static inline void SetTile(Sprite *s, int tile)
     s->shownTile = tile;
 }
 
-static inline int Copy(const int &n) { return n; }
 
 /* Fills the page: the rating, the rank's picture and the graph over the last matches. */
 extern "C" void FUN_002b59ec(RankPage *self)
@@ -72,10 +77,8 @@ extern "C" void FUN_002b59ec(RankPage *self)
     }
     for (int i = FUN_002bec5c(history) - 1; i >= 0; i--) {
         if (FUN_002bec6c(history, i)->rated) {
-            float value = rate = FUN_002bec6c(history, i)->player[FUN_002bec6c(history, i)->self].rate;
-            if (self->best < value)
-                self->best = value;
-            self->sample[n] = value;
+            rate = FUN_002bec6c(history, i)->player[FUN_002bec6c(history, i)->self].rate;
+            self->AddSample(n, rate);
             n++;
         }
     }
@@ -97,7 +100,8 @@ extern "C" void FUN_002b59ec(RankPage *self)
         int left = box->left;
         int bottom = box->bottom;
         int width = Width(box) - 3;
-        int height = Copy(143);
+        static int full_height = 143;
+        int height = full_height;
         float full = 1.0f;
         for (int i = 0; i < self->samples - 1; i++) {
             float now = self->sample[i];

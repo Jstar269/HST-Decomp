@@ -14,7 +14,7 @@ void FUN_001aa244(SelectionPanel *panel)
   int mode;
 
   mode = FUN_0019d474()->mode;
-  item = &panel->items[4];
+  item = &panel->items[8];
   switch (mode) {
     case 0:
       sprite = item->spr;

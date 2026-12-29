@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024e6cc end=0x0024f714 symbol=FUN_0024e6cc lang=c++ data=0x002fbfbc helpers=FUN_0024e6a0@0x0024e6a0-0x0024e6cc */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the table is picked with `singles ? 0 : 1`, read through the save data directly; exact match verified; names and types await human review. */
 /* Picks the opponent of an exhibition match, and the partner in doubles: a random character that is free, and one of the
    records of its level, weighted by the progress so far. Then it fills the match record. */
 
@@ -151,20 +151,11 @@ static inline int Clamp(const int &v, const int &lo, const int &hi) { return v <
 
 inline int ExhTable::Level(int singles, int index) const
 {
-    unsigned char group = (singles != 0) ^ 1;
-    int level = groups[group].rows[index].level;
-    level--;
+    int level = groups[singles ? 0 : 1].rows[index].level - 1;
     return Max(level, DAT_002fbefc);
 }
 
 inline int ExhTable::Current() const { return Level(DAT_002fbef8, DAT_0034a780); }
-
-/* Address of the table, passed on as a handle. */
-enum TableHandle { NO_TABLE = 0, LAST_TABLE = 0x7fffffff };
-
-static inline TableHandle Table() { return (TableHandle)&DAT_003415a8->exhibition; }
-
-static inline int CurrentLevel(TableHandle table) { const ExhTable *t = (const ExhTable *)table; return t->Current(); }
 
 static inline bool InRange(short id)
 {
@@ -215,7 +206,7 @@ extern "C" void FUN_0024e6cc(int a, int b, int c)
     }
 
     int total = 0;
-    int lv = CurrentLevel(Table());
+    int lv = DAT_003415a8->exhibition.Current();
     switch (DAT_002fbef4) {
     case 0:
         DAT_0034a78c = 0;

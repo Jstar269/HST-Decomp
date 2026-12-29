@@ -8,7 +8,7 @@
 
 typedef struct PaneSlotObj {
   char pad00[0x54];
-  u8 shown;                          /* 0x54 set when the pane is shown, cleared when hidden */
+  u8 hidden;                         /* 0x54 set while the pane is not drawn */
   char pad55[0x37];
   u32 handle;                        /* 0x8c layout handle passed to the placement helper */
   u32 unk90;                         /* 0x90 */

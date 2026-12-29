@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f98f0 end=0x001f9f70 symbol=FUN_001f98f0 lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Reconstruction by an AI agent from the disassembly (lanes big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointers of the two characters are read a second time as numbers, because retail loads them again for the last argument; the difficulty is a reference to a constant, because retail keeps the 3 in a register. */
+/* Reconstruction by an AI agent from the disassembly (lanes big and lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the pointer of the character is passed to the inline twice, the second time by reference, because retail loads it again for the last argument. */
 #include "hst/match_profile.h"
 
 struct Prize {
@@ -61,6 +61,8 @@ struct MatchRules {
     Profile coming;             /* 0x44 */
 };
 
+enum Difficulty { DIFFICULTY_1, DIFFICULTY_2, DIFFICULTY_3, DIFFICULTY_4 };
+
 extern "C" {
 extern Profile DAT_00341c54;            /* the match that is played */
 extern MatchRules DAT_00341ccc;
@@ -72,7 +74,7 @@ const char *FUN_001feac4(int, int);
 int FUN_0016bb98(int, const char *);
 void FUN_001c1c50(int idx, const char *name, int id, short a, short b, short c, short d, short e, bool f0, bool f1,
                   bool f2, int i3, int i4, int i5, int i6, const void *p7, int i8, int i9, unsigned char c10, int i11,
-                  unsigned char c12, int i13, int i14, bool c15, unsigned c16);
+                  unsigned char c12, int i13, int i14, bool c15, const Chara *c16);
 }
 extern "C" static void FUN_001ef3f8(...)
 {
@@ -93,15 +95,15 @@ static inline void LogProfile(int player)
     FUN_001ef3f8(DAT_002eed6c, p.aityaku);
 }
 
-/* The function that takes the character has the pointer as a number in its last argument. */
-static inline void SetPlayer(int index, const Chara *rec, int level, unsigned handle)
+/* `chara` is the same character once more; the function called keeps the pointer. */
+static inline void SetPlayer(int index, const Chara *rec, Difficulty level, const Chara *const &chara)
 {
     const char *key = rec->key;
     int id = rec->parts[0];
     FUN_001c1c50(index, FUN_001feac4(rec->kind, rec->nameId), id, rec->parts[1], rec->parts[2], rec->parts[3],
                  rec->parts[4], rec->parts[5], false, false, false, rec->skill[level].c, rec->skill[level].a,
                  FUN_0016bb98(id, key), rec->h78, key, rec->b7c, 0, 0, rec->skill[level].b, 1,
-                 DAT_003417b8[index].profile.unkcb, 0, DAT_003417b8[index].profile.unk101 != 0, handle);
+                 DAT_003417b8[index].profile.unkcb, 0, DAT_003417b8[index].profile.unk101 != 0, chara);
     LogProfile(index);
 }
 
@@ -110,13 +112,13 @@ extern "C" void FUN_001f98f0(Prize *self)
 {
     Chara *first = 0;
     Chara *second = 0;
-    const int &level = 3;
+    Difficulty level = DIFFICULTY_4;
     DAT_00341c54 = DAT_00341ccc.coming;
     FUN_0019335c(&first, &second, &DAT_00341c54);
     int rival = self->rival;
     if (rival != -1)
-        SetPlayer(rival, first, level, (unsigned &)first);
+        SetPlayer(rival, first, level, first);
     int partner = self->rivalPartner;
     if (partner != -1)
-        SetPlayer(partner, second, level, (unsigned &)second);
+        SetPlayer(partner, second, level, second);
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a5680 end=0x002a57ec symbol=FUN_002a5680 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: readability pass, switch structure for mode dispatch, loop predicate variable, matching idiom (loop counter declared as parameter to steer s-register allocation); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: readability pass, switch structure for mode dispatch, loop predicate variable; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { CHOICE_COUNT = 4 };
@@ -20,12 +20,12 @@ extern void * FUN_001fea10(int, int, int);
 extern void FUN_002a57ec(ChoiceScreen *, int, int);
 
 /* Shows the selected choice's item (hides the others), refreshes the screen and sets the matching text. */
-void FUN_002a5680(ChoiceScreen *self, int selected, int i)
+void FUN_002a5680(ChoiceScreen *self, int selected)
 {
+    int i;
     int eq;
 
-    i = 0;
-    for (; i < CHOICE_COUNT; i++) {
+    for (i = 0; i < CHOICE_COUNT; i++) {
         eq = i == selected;
         FUN_000ffb3c(self->off_item[i], !eq);
         FUN_000ffb3c(self->on_item[i], eq);

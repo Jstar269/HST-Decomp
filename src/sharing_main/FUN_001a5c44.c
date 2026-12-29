@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a5c44 end=0x001a5d3c symbol=FUN_001a5c44 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: outer switch lists `default` first so the assert block is laid out first; inner switch on kind has empty cases 0,1,2 and an asserting default */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): documented how the mode switch checks the child kind before changing state; exact match verified; names and types await human review. */
 extern void FUN_001a5b08();
 extern const char DAT_0038904c[], DAT_003890ac[], DAT_003890b4[], DAT_00389080[];
 #define HST_ASSERT(cond, txt, line) do { if (!(cond)) { FUN_001a5b08(DAT_0038904c, txt, DAT_00389080, line); for (;;) {} } } while (0)

@@ -1,6 +1,8 @@
-/* HSTMATCH module=EBOOT.BIN start=0x0026ce14 end=0x0026d224 symbol=FUN_0026ce14 lang=c++ */
-/* Reconstruction by an AI agent, started from the near miss wip/deleting_dtor_retry_0026ce14.cpp; exact match verified; MATCH-PENDING matching idiom: inline_depth(8) for the three-level list destructor, one wrapper class around every container so that its null test appears twice; names and types await human review. */
+/* HSTMATCH module=EBOOT.BIN start=0x0026ce14 end=0x0026d224 symbol=__dt__10C_0026ce14Fv lang=c++ */
+/* Reconstruction by an AI agent, started from the near miss wip/deleting_dtor_retry_0026ce14.cpp; corrected by an AI agent (Claude Code, claude-opus-5-6): written as a real destructor with two base classes; the members are destroyed by the compiler; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
+#include "hst/layout_pane.h"
+
 struct Item { virtual ~Item(); };
 struct Node { Node *prev; Node *next; };
 struct NodeRef { Node *node; };
@@ -19,41 +21,64 @@ struct ListBase {
         FUN_0027a2f4(&out, this, &first, &last);
     }
 };
-struct ListImp { ListBase base; };
-struct Links { ListImp imp; };
-extern "C" void FUN_0027a530(void *, int);
-extern "C" void FUN_0027a5e0(void *, int);
-struct Inner530 {
+struct ListImp : ListBase {};
+struct Links : ListImp {};
+
+/* Two kinds of list whose innermost class has an out-of-line destructor. */
+struct B_0027a530 {
     char data[12];
-    ~Inner530() { FUN_0027a530(this, 0); }
+    ~B_0027a530();
 };
-struct Member530 { Inner530 inner; };
-struct Inner5e0 {
+struct MemberList : B_0027a530 {};
+struct ItemList : MemberList {};
+struct B_0027a5e0 {
     char data[12];
-    ~Inner5e0() { FUN_0027a5e0(this, 0); }
+    ~B_0027a5e0();
 };
-struct Member5e0 { Inner5e0 inner; };
-struct ShopScene {
-    void *vtable;
-    char unk04[0x38];
-    void *secondaryVtable;
-    char unk40[0x90 - 0x40];
-    Member530 member90;
-    Member530 member9c;
-    Member530 membera8;
-    Member530 memberb4;
-    Member530 memberc0;
-    Member530 membercc;
-    Member5e0 memberd8;
-    Links cleanup;
+struct PageListBase : B_0027a5e0 {};
+struct PageList : PageListBase {};
+
+/* Member objects with out-of-line destructors. */
+struct M_0005ba00 {
+    char data[0x790];
+    ~M_0005ba00();
+};
+struct M_00293ae0 {
+    char data[0xec];
+    ~M_00293ae0();
+};
+
+/* Base class of everything that is drawn. */
+struct B_0001f06c {
+    B_0001f06c();
+    virtual ~B_0001f06c();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    char pad04[0x38];
+};
+
+struct C_0026ce14 : B_0001f06c, B_00102e38 {
+    virtual void Update();      /* defined with the other members */
+    virtual ~C_0026ce14();
+
+    ItemList list90;
+    ItemList list9c;
+    ItemList lista8;
+    ItemList listb4;
+    ItemList listc0;
+    ItemList listcc;
+    PageList listd8;
+    Links cleanup;          /* 0xe4 */
     Item *itemf0;
     Item *itemf4;
     char unkf8[4];
     Item *itemfc;
     Item *item100;
     char unk104[0x190 - 0x104];
-    char member190[0x790];
-    char member920[0xec];
+    M_0005ba00 member190;
+    M_00293ae0 member920;
     Item *itema0c;
     char unka10[0x2c];
     Item *itema3c;
@@ -84,7 +109,6 @@ struct Manager {
     void setScale(float sx, float sy) { x = sx; y = sy; }
 };
 extern "C" {
-extern char DAT_00309bdc, DAT_00309bf8;
 extern int DAT_00331b84, DAT_003386c8, DAT_0034179c;
 extern Manager *DAT_003415ac;
 extern const Mat4 DAT_002bc410;
@@ -92,53 +116,26 @@ void FUN_00063478(int, float);
 void FUN_001b2ee0(int *);
 int FUN_0008d994(int);
 void FUN_00103540(int, float);
-void FUN_00293ae0(void *, int);
-void FUN_0005ba00(void *, int);
-void FUN_0027a5e0(void *, int);
-void FUN_0027a530(void *, int);
-void FUN_00102ea4(void *, int);
-void FUN_0001f0f0(void *, int);
-void FUN_00000a00(void *);
 }
-/* Deleting destructor of the shop scene: free the layouts, put the view matrix and the screen scale back, destroy the members. */
-extern "C" ShopScene *FUN_0026ce14(ShopScene *self, short flags)
+/* Destructor of the shop scene: frees the layouts and puts the view matrix and the screen scale back. */
+C_0026ce14::~C_0026ce14()
 {
-    if (self != 0) {
-        self->vtable = &DAT_00309bdc;
-        self->secondaryVtable = &DAT_00309bf8;
-        FUN_00063478(DAT_00331b84, 203000.0f);
-        if (self->itemf0) { delete self->itemf0; self->itemf0 = 0; }
-        if (self->itemfc) { delete self->itemfc; self->itemfc = 0; }
-        if (self->itema0c) { delete self->itema0c; self->itema0c = 0; }
-        if (self->item100) { delete self->item100; self->item100 = 0; }
-        if (self->itemf4) { delete self->itemf4; self->itemf4 = 0; }
-        Item *last = self->itema3c;
-        if (last) { delete last; self->itema3c = 0; }
-        FUN_001b2ee0(&DAT_0034179c);
-        int obj = FUN_0008d994(DAT_003386c8);
-        if (obj != 0)
-            FUN_00103540(obj, 100000.0f);
-        Camera *camera = &DAT_003415ac->camera;
-        camera->setMatrix(DAT_002bc410);
-        camera->setX(240.0f);
-        DAT_003415ac->camera.setY(136.0f);
-        Manager *manager = DAT_003415ac;
-        manager->camera.setPosition(manager->camera.getX(), manager->camera.getY());
-        DAT_003415ac->setScale(1.0f, 1.0f);
-        FUN_00293ae0(self->member920, -1);
-        FUN_0005ba00(self->member190, -1);
-        self->cleanup.~Links();
-        self->memberd8.~Member5e0();
-        self->membercc.~Member530();
-        self->memberc0.~Member530();
-        self->memberb4.~Member530();
-        self->membera8.~Member530();
-        self->member9c.~Member530();
-        self->member90.~Member530();
-        FUN_00102ea4(&self->secondaryVtable, 0);
-        FUN_0001f0f0(self, 0);
-        if (flags > 0)
-            FUN_00000a00(self);
-    }
-    return self;
+    FUN_00063478(DAT_00331b84, 203000.0f);
+    if (itemf0) { delete itemf0; itemf0 = 0; }
+    if (itemfc) { delete itemfc; itemfc = 0; }
+    if (itema0c) { delete itema0c; itema0c = 0; }
+    if (item100) { delete item100; item100 = 0; }
+    if (itemf4) { delete itemf4; itemf4 = 0; }
+    if (itema3c) { delete itema3c; itema3c = 0; }
+    FUN_001b2ee0(&DAT_0034179c);
+    int obj = FUN_0008d994(DAT_003386c8);
+    if (obj != 0)
+        FUN_00103540(obj, 100000.0f);
+    Camera *camera = &DAT_003415ac->camera;
+    camera->setMatrix(DAT_002bc410);
+    camera->setX(240.0f);
+    DAT_003415ac->camera.setY(136.0f);
+    Manager *manager = DAT_003415ac;
+    manager->camera.setPosition(manager->camera.getX(), manager->camera.getY());
+    DAT_003415ac->setScale(1.0f, 1.0f);
 }

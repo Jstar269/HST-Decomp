@@ -1,52 +1,35 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002babb8 end=0x002baca8 symbol=FUN_002babb8 lang=c++ */
-/* Clone of src/eboot/refresh_target_value_002ab3fc.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/refresh_target_value_002ab3fc.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the page is typed once in a shared header; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-struct Target_002babb8 {
-  virtual void s0();
-  virtual void s1(int);
-  char pad[0xe0 - 4];
-  float fe0;
-};
-struct Ent_002babb8 { int a, b, c; };
-struct Obj_002babb8 {
-  char pad0[0x1034];
-  int f1034;
-  Target_002babb8 *f1038;
-  char pad1[0x30c4 - 0x103c];
-  unsigned char f30c4;
-  unsigned char f30c5;
-  char pad2[2];
-  int f30c8;
-  int f30cc;
-  char pad3[0x30f0 - 0x30d0];
-  Ent_002babb8 tab[2];
-};
+#include "hst/vshistory_parts.h"
 
+/* View of the page-3 object (page 3 is the 0x3138-byte part of the VS-history screen). */
 extern "C" {
 extern char DAT_003eaad8;
-void FUN_002b8778(Obj_002babb8 *);
+void FUN_002b8778(Page3 *);
 void FUN_001bfc3c(char *, int);
-void FUN_00111aa4(int, int, int);
-void FUN_002ba93c(Obj_002babb8 *);
-void FUN_00108a2c(Obj_002babb8 *);
+void FUN_00111aa4(HistoryWidget *, int, int);
+void FUN_002ba93c(Page3 *);
+void FUN_00108a2c(Page3 *);
 }
 
-extern "C" void FUN_002babb8(Obj_002babb8 *o)
+/* Re-read the page state: play the change cue, mirror the value into the target and enable it by row count. */
+extern "C" void FUN_002babb8(Page3 *page)
 {
-  int a = o->f30cc;
-  int b = o->f30c8;
-  FUN_002b8778(o);
-  if (a != o->f30cc || b != o->f30c8) {
+  int old_30cc = page->unk30cc;
+  int old_30c8 = page->unk30c8;
+  FUN_002b8778(page);
+  if (old_30cc != page->unk30cc || old_30c8 != page->unk30c8) {
     FUN_001bfc3c(&DAT_003eaad8, 1);
-    if (b != o->f30c8) FUN_00111aa4(o->f1034, o->f30c8, 0);
+    if (old_30c8 != page->unk30c8) FUN_00111aa4(page->selector, page->unk30c8, 0);
   }
-  o->f1038->fe0 = (float)o->f30cc;
-  unsigned char idx = (o->f30c4 != 0) ^ 1;
-  int on = 1;
-  if (o->tab[idx].a > 5) {
-    if (o->f30c5 == 0) on = 0;
+  page->scroll->value = (float)page->unk30cc;
+  unsigned char row = (page->side_flag != 0) ^ 1;
+  int enable = 1;
+  if (page->rows[row].count > 5) {
+    if (page->unk30c5 == 0) enable = 0;
   }
-  o->f1038->s1(on);
-  FUN_002ba93c(o);
-  FUN_00108a2c(o);
+  page->scroll->m1(enable);
+  FUN_002ba93c(page);
+  FUN_00108a2c(page);
 }

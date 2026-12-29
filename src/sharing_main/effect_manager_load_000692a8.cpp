@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000692a8 end=0x00069ea8 symbol=FUN_000692a8 lang=c++ data=0x003771b8 */
-/* Reconstruction by an AI agent: port of effect_manager_load_00067e54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review; MATCH-PENDING matching idiom: StoredData gives the stored copy of EmitterData a type of its own so that it is a call; unused Tag parameter of CountTree::copy. */
+/* Reconstruction by an AI agent: port of effect_manager_load_00067e54.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review; MATCH-PENDING matching idiom: StoredData gives the stored copy of EmitterData a type of its own so that it is a call; unused Tag parameter of CountTree::copy (an allocator temporary in its place matches too). */
 /* Load the effects: one list file names the textures, a second one the models with their motions. A model holds its
    emitters as joints whose names begin with "effect_"; the rest of such a name is a row of letters with numbers that
    sets up the emitter, as "effect_t3b10i2pu50x100". "loop" and "size<percent>" set up the whole effect. With `append`
@@ -202,7 +202,10 @@ struct DataPair {
 DataPair MakePair(int, EmitterData);        /* 0x0006a084 */
 
 /* The value of the map: retail calls the copy constructor of EmitterData out of line here (0x00069fd4, see
-   emitter_data_copy_00069fd4.cpp) and inline for the argument of MakePair, so this copy has a type of its own. */
+   emitter_copy_00069fd4.cpp) and inline for the argument of MakePair, so this copy has a type of its own. With
+   `#pragma inline_bottom_up on` and `#pragma inline_depth(4)` one class for both gives every word of this function and
+   the call; that form is not used because the object then also holds the layers' destructors, which were not found
+   in the game and which the check cannot place. */
 struct StoredData : EmitterData {
     StoredData(const EmitterData &o);
 };

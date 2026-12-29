@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d9a6c end=0x001d9bf4 symbol=FUN_001d9a6c lang=c++ */
-/* Clone of src/eboot/collect_item_positions_001cb464.cpp: addresses substituted; exact match verified; MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); MATCH-PENDING matching idiom: CopyPositions takes an empty selector object by value that it never calls (retail's stack layout needs that slot); exact match verified; names and types await human review. */
+/* Clone of src/eboot/collect_item_positions_001cb464.cpp: addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the copy loop calls the function object it is given; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 
 /* Empty objects the container library passes by value: allocator and category tags. */
 struct Alloc {};
@@ -87,14 +87,17 @@ struct ItemArray : ItemArrayBase {
     Iter<Item *> end() { return Iter<Item *>(data + size); }
 };
 
-/* Selects which value of an item is copied; see the note line. */
-struct ItemPosition {};
+/* Gets the position of an item. */
+struct ItemPosition {
+    Vec4 operator()(Item * item) const { return item->position; }
+};
 
 /* Writes the position of each item of [first, last) to out. */
-static inline void CopyPositions(Iter<Item *> first, Iter<Item *> last, Iter<Vec4> out, ItemPosition)
+static inline void CopyPositions(Iter<Item *> first, Iter<Item *> last, Iter<Vec4> out, ItemPosition op)
 {
-    for (; first != last; ++first, ++out) {
-        Vec4 position = (*first)->position;
+    for (; first != last; ++first, ++out)
+    {
+        Vec4 position = op(*first);
         *out = position;
     }
 }

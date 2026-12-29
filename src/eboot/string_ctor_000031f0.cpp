@@ -1,18 +1,20 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000031f0 end=0x00003268 symbol=FUN_000031f0 lang=c++ */
-/* Reconstruction by an AI agent: port of copy_ctor2_0006ce70.cpp from the same module, addresses and asserts taken from the disassembly (lane agy1224s4, Claude Sonnet 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/copy_ctor2_0006ce70.cpp. */
-struct in_tag_000031f0 {};
-struct fwd_tag_000031f0 : in_tag_000031f0 {};
-extern "C" void FUN_0000300c(void *t);
-extern "C" void FUN_00002fc0(void *t);
-extern "C" int FUN_000041d0(const char *s);
-extern "C" void FUN_00003ed4(void *t, int n);
-extern "C" void FUN_00003370(void *t, int a, int b, const char *f, const char *l, fwd_tag_000031f0);
-extern "C" void *FUN_000031f0(void *t, const char *s)
+/* Reconstruction by an AI agent (lane agy1224s4, Claude Sonnet 5.6; port of copy_ctor2_0006ce70.cpp), corrected by an AI agent (Claude Code, claude-opus-5-6): the string and the iterator tag of the range have the shared types of hst/short_string.h; exact match verified; names and types await human review. */
+/* Library string from a C text: sets the empty string up, makes room for the length and copies the characters. */
+#include "hst/short_string.h"
+
+extern "C" {
+void FUN_0000300c(ShortString *self);
+void FUN_00002fc0(ShortString *self);
+int FUN_000041d0(const char *text); /* length of a text */
+}
+
+extern "C" ShortString *FUN_000031f0(ShortString *self, const char *text)
 {
-    FUN_0000300c(t);
-    FUN_00002fc0(t);
-    int n = FUN_000041d0(s);
-    FUN_00003ed4(t, n);
-    FUN_00003370(t, 0, 0, s, s + n, fwd_tag_000031f0());
-    return t;
+    FUN_0000300c(self);
+    FUN_00002fc0(self);
+    int length = FUN_000041d0(text);
+    FUN_00003ed4(self, length);
+    FUN_00003370(self, 0, 0, text, text + length, ForwardTag());
+    return self;
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028e750 end=0x0028f3fc symbol=FUN_0028e750 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: the table-6 entry is read as a byte offset `(char *)data + slot * 4 + 4` to get base-first addressing; table lookups via a static inline GetText with early returns, inline_depth(8)); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the cells of a table are untyped, and every text lookup goes through GetText; exact match verified (table lookups via a static inline GetText with early returns, inline_depth(8)); MATCH-PENDING matching idiom: the cells of a column are untyped and cast in GetText only for the order of an addition; with the typed `const char **` of hst/text_bank_lookup.h 3 words differ; names and types await human review. */
 
 enum { RING_FRAMES = 32, EXIT_DELAY = 60 };
 
@@ -81,8 +81,9 @@ struct Hdr {
     int ncols;
 };
 
+/* One column of a table. Its cells are untyped: a text table keeps strings there. */
 struct Col {
-    const char **data;
+    void *data;
     int size;
     int cap;
 };
@@ -220,7 +221,7 @@ static inline const char *GetText(Ent *e, int col, int row)
         return DAT_002c0e1c;
     if (row < 0 || row >= e->cols[col].size)
         return DAT_002c0e18;
-    return e->cols[col].data[row];
+    return ((const char **)e->cols[col].data)[row];
 }
 
 static inline void SetText(Panel *p, const char *s)
@@ -355,17 +356,7 @@ extern "C" void FUN_0028e750(Menu *self)
     w = FUN_001026b8(self->unk1b98, DAT_002fefbc);
     FUN_000ffb3c(w, single);
     if (single) {
-        Ent *e6 = FUN_0018c9f4(6);
-        const char *s;
-        if (e6->loaded == 0)
-            s = DAT_002c0e20;
-        else if (e6->hdr->ncols < 1)
-            s = DAT_002c0e1c;
-        else if (slot + 1 < 0 || slot + 1 >= e6->cols[0].size)
-            s = DAT_002c0e18;
-        else
-            s = *(const char **)((char *)e6->cols[0].data + slot * 4 + 4);
-        SetText(self->panel_b, s);
+        SetText(self->panel_b, GetText(FUN_0018c9f4(6), 0, slot + 1));
         self->panel_b->m1(0);
         self->panel_a->m1(1);
     } else {

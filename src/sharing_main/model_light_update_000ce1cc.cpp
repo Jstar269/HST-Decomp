@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ce1cc end=0x000ce568 symbol=FUN_000ce1cc lang=c++ */
-/* Clone of src/eboot/model_light_update_000ca62c.cpp (hstclone.py tag ol23c): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the effect element is reached through an inline Get(unsigned) so the i*0x1b0 product is not strength-reduced; the duplicated effects/enabled null tests are kept as retail has them); names and types await human review. */
+/* Clone of src/eboot/model_light_update_000ca62c.cpp (hstclone.py tag ol23c): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the effect of a player is updated by an inline member with its own checks, through the getter that effect_scene_update has too; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the null tests of effects and enabled are repeated, in the loop and in UpdatePlayerEffect() (retail has both; 4 words short with one). */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));
@@ -82,9 +82,12 @@ struct Self {
     char pad4[0x1d0 - 0x1c5];
     Effect *effects;
     unsigned char *enabled;
-    bool Valid() const { return effects != 0 && enabled != 0; }
-    bool IsOn(int i) const { return Valid() && enabled[i] != 0; }
-    Effect *Get(unsigned i) { return &effects[i]; }
+    Effect *PlayerEffect(unsigned player) const { return &effects[player]; }
+    void UpdatePlayerEffect(int player) const
+    {
+        if (effects != 0 && enabled != 0 && enabled[player] != 0)
+            FUN_0005ffd8(PlayerEffect(player), 0);
+    }
 };
 
 extern "C" {
@@ -157,8 +160,7 @@ extern "C" void FUN_000ce1cc(Self *self)
         FUN_0005ffd8(self->extra, 0);
     for (int i = 0; i < 4; i++) {
         Player *p = DAT_003e19f0->players[i];
-        if (p != 0 && p->hidden == 0 && self->effects != 0 && self->enabled != 0 && self->effects != 0 &&
-            self->enabled != 0 && self->enabled[i] != 0)
-            FUN_0005ffd8(self->Get(i), 0);
+        if (p != 0 && p->hidden == 0 && self->effects != 0 && self->enabled != 0)
+            self->UpdatePlayerEffect(i);
     }
 }

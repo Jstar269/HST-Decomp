@@ -2,6 +2,7 @@
 """Synthetic tests for the tier ladder and the public progress files (hstprogress.py)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -11,6 +12,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hstprogress as P
@@ -122,6 +124,159 @@ class LadderTests(unittest.TestCase):
             (d / "EBOOT.BIN-report.json").write_text(json.dumps({"module": "EBOOT.BIN", "build_mode": "public", "t2_source_bytes": {"x": 4}, "built": "1999-12-31"}), encoding="utf-8")
             self.assertEqual(P.build_reports(d)["EBOOT.BIN"]["built"], "1999-12-31")       # the report's own date
         self.assertEqual(P.build_reports(Path(tmp) / "missing"), {})
+
+
+def own_figures(matched: int, functions: int, unpublished: int = 0) -> dict:
+    """Figures as count_own gives them, every function 10 bytes and different from the others."""
+    return {"functions": functions, "matched_functions": matched, "code_bytes": 10 * functions,
+            "matched_code_bytes": 10 * matched, "unpublished_functions": unpublished,
+            "unpublished_code_bytes": 10 * unpublished, "once_functions": functions, "once_matched_functions": matched,
+            "once_code_bytes": 10 * functions, "once_matched_code_bytes": 10 * matched}
+
+
+def own(game: int = 7229, helpers: int = 14) -> dict:
+    return {"module": "EBOOT.BIN", "changed_sources": 0, "game": own_figures(game, 7229, 18),
+            "with_helpers": own_figures(game + helpers, 7251, 18 + helpers), "program": own_figures(game + helpers + 2501, 9804),
+            "unknown": {P.HELPERS: own_figures(helpers, 22, helpers), "3D library": own_figures(1114, 1154, 1114)}}
+
+
+class OwnCodeTests(unittest.TestCase):
+    """The game's own code: data/code-owners.json, the count over it and the README's first block."""
+
+    def setUp(self) -> None:
+        self.module, self.ranges = P.owner_ranges()
+        text = (P.ROOT / "data" / f"functions-{self.module}.txt").read_text(encoding="utf-8")
+        self.functions = [tuple(int(x, 16) for x in line.split()[:2]) for line in text.splitlines()
+                          if line.strip() and not line.startswith("#")]
+
+    def owner(self, address: int) -> str:
+        return next(r["owner"] for r in self.ranges if r["start"] <= address < r["end"])
+
+    def test_every_function_of_the_main_program_lies_in_exactly_one_range(self) -> None:
+        self.assertEqual(self.module, "EBOOT.BIN")
+        self.assertEqual(P.range_problems(self.ranges, self.functions), [])
+        self.assertEqual((self.ranges[0]["start"], self.ranges[-1]["end"]), (self.functions[0][0], self.functions[-1][1]))
+        starts = {s for s, _e in self.functions}
+        for r in self.ranges:
+            self.assertIn(r["start"], starts)
+            self.assertTrue(r["evidence"].strip().endswith("."), r["name"])
+        self.assertEqual([r["owner"] for r in self.ranges if r["name"] == P.HELPERS], ["unknown"])
+
+    def test_a_split_function_a_gap_an_overlap_and_an_unknown_owner_are_found(self) -> None:
+        r = lambda start, end, owner="game": {"start": start, "end": end, "owner": owner, "name": "x"}    # noqa: E731
+        functions = [(0, 8), (8, 16), (16, 24)]
+        self.assertEqual(P.range_problems([r(0, 8), r(8, 24)], functions), [])
+        self.assertIn("lies whole in 0 ranges", P.range_problems([r(0, 12), r(12, 24)], functions)[0])
+        self.assertIn("next range starts at 0x10", P.range_problems([r(0, 8), r(16, 24)], functions)[0])
+        self.assertIn("lies whole in 2 ranges", P.range_problems([r(0, 16), r(8, 24)], functions)[-1])
+        self.assertIn("lies whole in 0 ranges", P.range_problems([r(0, 16)], functions)[0])
+        self.assertIn("unknown owner", P.range_problems([r(0, 24, "mine")], functions)[0])
+
+    def test_the_ranges_agree_with_what_the_tree_already_knows(self) -> None:
+        """The source files the program names, the runtime and sound blocks and the GCC-built library units."""
+        import hstgate
+        import hstorigin
+        units = json.loads((P.ROOT / "data" / "translation-units.json").read_text(encoding="utf-8"))["modules"][self.module]
+        for unit in units:
+            want = "library" if unit["name"].startswith("sgx") else "game"
+            self.assertEqual({self.owner(int(a, 16)) for a, _why in unit["functions"]}, {want}, unit["name"])
+        inside = lambda block: {self.owner(s) for s, _e in self.functions if block[0] <= s < block[1]}     # noqa: E731
+        self.assertEqual(inside(hstgate.MWCC_RUNTIME[self.module]), {"compiler"})
+        self.assertEqual(inside(hstorigin.SGX_BLOCKS[self.module]), {"library"})
+        for unit in json.loads((P.ROOT / "data" / "sdk-gcc4-units.json").read_text(encoding="utf-8"))["modules"][self.module]:
+            self.assertNotIn("game", inside((int(unit["start"], 16), int(unit["end"], 16))), unit["start"])
+
+    def test_identical_functions_count_once_and_unpublished_sources_are_named(self) -> None:
+        code = {0: b"same" * 2, 8: b"same" * 2, 16: b"open" * 2, 24: b"held" * 2, 32: b"span" * 2}
+        row = lambda path, start, end: {"path": path, "start": start, "end": end, "module": "M"}           # noqa: E731
+        proofs = {("M", 0): row("a.c", 0, 8), ("M", 24): row("b.c", 24, 40)}       # one source holds the last two
+        f = P.count_own([(s, s + 8) for s in code], proofs, {"b.c"}, lambda s, e: code[s])
+        self.assertEqual((f["matched_functions"], f["functions"], f["matched_code_bytes"], f["code_bytes"]), (3, 5, 24, 40))
+        self.assertEqual((f["once_matched_functions"], f["once_functions"]), (3, 4))      # 8 has the bytes of 0
+        self.assertEqual((f["once_matched_code_bytes"], f["once_code_bytes"]), (24, 32))
+        self.assertEqual((f["unpublished_functions"], f["unpublished_code_bytes"]), (2, 16))
+        self.assertEqual(P.count_own([(0, 8)], {}, set(), lambda s, e: code[s])["matched_functions"], 0)
+        half = P.count_own([(0, 8)], {("M", 0): row("a.c", 0, 4)}, set(), lambda s, e: code[s])
+        self.assertEqual(half["matched_functions"], 0)       # a proof of only its first half
+
+    def test_a_lost_proof_a_missing_source_and_a_changed_one_lower_the_figure(self) -> None:
+        import hstproof
+        starts = (0, 8, 16, 24)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            (root / "data" / "functions-M.txt").write_text("".join(f"{s:08x} {s + 8:08x}\n" for s in starts), encoding="utf-8")
+            ranges = [{"start": hex(a), "end": hex(b), "owner": o, "name": n, "evidence": "x."}
+                      for a, b, o, n in ((0, 24, "game", "game code"), (24, 32, "unknown", P.HELPERS))]
+            (root / P.OWNERS).write_text(json.dumps({"module": "M", "ranges": ranges}), encoding="utf-8")
+            proofs = []
+            for s in starts:
+                (root / f"{s}.c").write_bytes(b"int f%d;" % s)
+                proofs.append({"module": "M", "source": f"{s}.c", "start": hex(s), "end": hex(s + 8),
+                               "source_sha256": hashlib.sha256(b"int f%d;" % s).hexdigest()})
+
+            def measured(accepted: list[dict]) -> tuple[int, int, int]:
+                with mock.patch.multiple(hstproof, accepted_proofs=lambda module, root: accepted,
+                                         load_target_manifest=lambda path: {},
+                                         image_range=lambda module, s, e, manifest, executable: bytes([s] * (e - s))):
+                    own = P.measure_own({f"{s}.c": "game" for s in starts}, root)
+                self.assertEqual((own["game"]["functions"], own["program"]["functions"]), (3, 4))
+                return own["game"]["matched_functions"], own["program"]["matched_functions"], own["changed_sources"]
+
+            self.assertEqual(measured(proofs), (3, 4, 0))
+            self.assertEqual(measured(proofs[1:]), (2, 3, 0))
+            (root / "0.c").unlink()
+            self.assertEqual(measured(proofs), (2, 3, 1))
+            (root / "8.c").write_bytes(b"int g;")
+            self.assertEqual(measured(proofs), (1, 2, 2))
+            ranges[0]["end"] = ranges[1]["start"] = "0x14"
+            (root / P.OWNERS).write_text(json.dumps({"module": "M", "ranges": ranges}), encoding="utf-8")
+            with self.assertRaises(SystemExit) as stop:
+                measured(proofs)
+            self.assertIn("lies whole in 0 ranges", str(stop.exception))
+
+    def test_the_block_says_100_only_when_every_function_is_matched(self) -> None:
+        text = P.render_own(own(), None)
+        self.assertIn("**The game's own code: 100% matched** (7,229 functions)", text)
+        self.assertIn("22 small math functions (14 matched), ", text)
+        self.assertIn("the figure is 99.9%.", text)
+        self.assertIn("Most of this code isn't published here: 1,128 of the matched functions.", text)
+        self.assertIn("No person has reviewed the sources yet.", text)
+        self.assertIn("a person has reviewed 3 of the published sources.", P.render_own(own(), 3))
+        self.assertIn("This isn't the whole program. The other 2,575 functions are", text)
+        self.assertIn("and 60 of them aren't matched yet.", text)
+        self.assertNotIn("yet", P.render_own(dict(own(), program=own_figures(9804, 9804)), 3))
+        self.assertIn("the figure is 100% too.", P.render_own(own(helpers=22), None))
+        text = P.render_own(own(game=7228, helpers=22), None)
+        self.assertIn("**The game's own code: 99.9% matched** (7,228 of 7,229 functions)", text)
+        self.assertNotIn("Every function", text)
+        self.assertNotIn("100%", text)
+        twin = dict(own_figures(7228, 7229), once_matched_code_bytes=72290)      # the open one has a matched twin
+        self.assertEqual((P.once_share(twin), P.once_share(own_figures(5, 5))), ("99.9%", "100%"))
+
+    def test_the_readme_shows_the_functions_of_these_ranges(self) -> None:
+        """On the files as they are, without the ledger, so every pull request's checks run it."""
+        block = P.blocks_in((P.ROOT / "README.md").read_text(encoding="utf-8"))["readme-own"]
+        size = lambda wanted: f"{sum(wanted(s) for s, _e in self.functions):,}"                           # noqa: E731
+        shown = re.search(r"matched\*\* \((?:[\d,]+ of )?([\d,]+) functions\)", block)
+        self.assertEqual(shown.group(1), size(lambda s: self.owner(s) == "game"))
+        for r in self.ranges:
+            count, name = size(lambda s: r["start"] <= s < r["end"]), re.escape(P.README_NAMES.get(r["name"], r["name"]))
+            named = rf"{count} {name} \([\d,]+ matched\)" if r["name"] == P.HELPERS else rf"{name} \([\d,]+ of {count} matched\)"
+            (self.assertRegex if r["owner"] == "unknown" else self.assertNotRegex)(block, named)
+        self.assertIn(f"The other {size(lambda s: self.owner(s) != 'game')} functions", block)
+        self.assertEqual("own code: 100% matched" in block, " of " not in shown.group(0))
+
+    def test_a_block_that_cannot_be_measured_is_not_compared_and_a_wrong_one_is_found(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, names in P.BLOCK_FILES.items():
+                (Path(tmp) / rel).parent.mkdir(parents=True, exist_ok=True)
+                (Path(tmp) / rel).write_text("".join(f"<!-- hstprogress:begin {n} -->x<!-- hstprogress:end -->\n" for n in names),
+                                             encoding="utf-8")
+            blocks = {n: "x" for names in P.BLOCK_FILES.values() for n in names}
+            self.assertEqual(P.compare_blocks(lambda d: {**blocks, "readme-own": None}, Path(tmp)), [])
+            self.assertEqual(P.compare_blocks(lambda d: {**blocks, "readme-own": "y"}, Path(tmp)),
+                             ["README.md: block readme-own differs from the figures measured now"])
 
 
 class OutputTests(unittest.TestCase):

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0000f30c end=0x0000f330 symbol=_cleanup lang=c99 cc=gcc171-O2 */
-/* Clone of src/sharing_main/_cleanup_0000f30c.c (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/_cleanup_0000f30c.c (hstclone.py tag c20r) corrected by an AI agent (Codex, gpt-6.3-astra): type the glue header and trailing FILE array in __sfmoreglue; exact match verified; names and types await human review. */
 /* Library source: newlib 1.14.0 libc_stdio/findfp.c function _cleanup (identical code: _cleanup, malloc_stats, tzset), preprocessed (comments kept), identified by compiled-code signature (hstlib.py) and built with the GCC profile in the header; exact match verified; external names are newlib's, their addresses read from retail. */
 /*
  * Copyright (c) 1990 The Regents of the University of California.
@@ -2173,13 +2173,19 @@ __sfmoreglue(struct _reent *d , register int n)
 
 
 {
+  struct file_block
+  {
+    struct _glue header;
+    FILE files[];
+  } *block;
   struct _glue *g;
   FILE *p;
 
-  g = (struct _glue *) _malloc_r (d, sizeof (*g) + n * sizeof (FILE));
-  if (g == ((void *)0))
+  block = _malloc_r (d, sizeof (*block) + n * sizeof (FILE));
+  if (block == ((void *)0))
     return ((void *)0);
-  p = (FILE *) (g + 1);
+  g = &block->header;
+  p = block->files;
   g->_next = ((void *)0);
   g->_niobs = n;
   g->_iobs = p;

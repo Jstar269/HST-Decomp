@@ -1,6 +1,11 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00299d10 end=0x00299d58 symbol=FUN_00299d10 lang=c++ */
-/* Clone of src/eboot/dispatch_request_002885dc.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/eboot/dispatch_request_002885dc.cpp (hstclone.py tag s10170158a1r2s) corrected by an AI agent (Codex, gpt-6.3-astra): pass the request count and list sentinel by address; exact match verified; names and types await human review. */
+typedef struct RequestQueue {
+    char pad00[0x64];
+    int count;
+    int sentinel;
+} RequestQueue;
+
 struct Request {
   int *local_20;
   char buffer[4];
@@ -12,7 +17,7 @@ struct Request {
 
 extern "C" void FUN_0029ace0(char *, int *, int **, int *);
 
-extern "C" void FUN_00299d10(void *self, int value, int count, float f)
+extern "C" void FUN_00299d10(RequestQueue *self, int value, int count, float f)
 {
   struct Request request;
   if (count > 0) {
@@ -20,7 +25,7 @@ extern "C" void FUN_00299d10(void *self, int value, int count, float f)
     request.value = value;
     request.count = count;
     request.f = f;
-    request.local_20 = (int *)((char *)self + 0x68);
-    FUN_0029ace0(request.buffer, (int *)((char *)self + 0x64), &request.local_20, &request.tag);
+    request.local_20 = &self->sentinel;
+    FUN_0029ace0(request.buffer, &self->count, &request.local_20, &request.tag);
   }
 }

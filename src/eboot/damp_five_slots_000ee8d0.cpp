@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee8d0 end=0x000eea50 symbol=FUN_000ee8d0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array, and call the flag of the pane hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/inp_panes.h"
 #include "hst/scene.h"
 
@@ -8,14 +8,14 @@ extern "C" float FUN_0000bb44(float);
 extern "C" void FUN_000ffb3c(PaneItem *, int);
 extern "C" void FUN_00103128(ReplayPane *);
 extern "C" void FUN_00103480(ReplayPane *);
-extern "C" void FUN_0010f5d4(int, int);
+extern "C" void FUN_0010f5d4(void *, int);
 extern Scene *DAT_003386b0;
 
-/* Virtual view of a PaneLayer: slot 1 shows or hides it. */
+/* Virtual view of a PaneLayer: slot 1 takes a hidden flag. */
 struct LayerV
 {
   virtual void v0();
-  virtual void Show(int on);
+  virtual void SetHidden(int hidden);
 };
 
 #define SCENE_FPS 30.0f
@@ -24,14 +24,14 @@ struct LayerV
    while the scene counts down, the remaining seconds are shown and the digit items are hidden at zero. */
 extern "C" void FUN_000ee8d0(ReplayPane *pane)
 {
-  if (pane->base.shown == 0)
+  if (pane->base.hidden == 0)
   {
-    PaneLayer *l0 = pane->layer[0];
+    PaneLayer *l0 = pane->layer.item[0];
     float cur0 = l0->offset;
-    PaneLayer *l1 = pane->layer[1];
-    PaneLayer *l2 = pane->layer[2];
-    PaneLayer *l3 = pane->layer[3];
-    PaneLayer *l4 = pane->layer[4];
+    PaneLayer *l1 = pane->layer.item[1];
+    PaneLayer *l2 = pane->layer.item[2];
+    PaneLayer *l3 = pane->layer.item[3];
+    PaneLayer *l4 = pane->layer.item[4];
     float cur1 = l1->offset;
     float next0 = 0.0f;
     float delta = next0 - cur0;
@@ -44,21 +44,21 @@ extern "C" void FUN_000ee8d0(ReplayPane *pane)
     l2->offset = next0;
     l3->offset = next1;
     l4->offset = next0;
-    if (pane->base.shown == 0)
+    if (pane->base.hidden == 0)
     {
       FUN_00103480(pane);
     }
     if (DAT_003386b0->unk68 != 0)
     {
       int seconds = (int)FUN_0000bb44((float)DAT_003386b0->timer / SCENE_FPS);
-      ((LayerV *)pane->layer[4])->Show(0);
+      ((LayerV *)pane->layer.item[4])->SetHidden(0);
       FUN_0010f5d4(pane->unkA0, seconds);
       if (seconds < 1)
       {
-        FUN_000ffb3c(pane->item[0], 1);
-        FUN_000ffb3c(pane->item[1], 1);
-        FUN_000ffb3c(pane->item[4], 1);
-        FUN_000ffb3c(pane->item[5], 1);
+        FUN_000ffb3c(pane->item.item[0], 1);
+        FUN_000ffb3c(pane->item.item[1], 1);
+        FUN_000ffb3c(pane->item.item[4], 1);
+        FUN_000ffb3c(pane->item.item[5], 1);
       }
     }
     FUN_00103128(pane);

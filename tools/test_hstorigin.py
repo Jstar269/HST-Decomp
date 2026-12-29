@@ -58,17 +58,48 @@ class ClassTests(unittest.TestCase):
                     path.write_text(text, encoding="utf-8")
                     self.assertEqual(O.own_class(path, root), "mw-runtime", name)
                     path.write_text(text.replace(f"end=0x{end:08x}", f"end=0x{end + 4:08x}").replace("__ptmf_scall", "x"),
-                                    encoding="utf-8")       # another function there is not one of them
-                    self.assertEqual(O.own_class(path, root), "gcc-unattributed" if cc else "game", name)
+                                    encoding="utf-8")       # another function there: its compiler decides
+                    self.assertEqual(O.own_class(path, root), "gcc-unattributed" if cc else "mw-runtime", name)
 
     def test_operator_new_is_runtime_with_either_build(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for n, (cc, symbol, want) in enumerate(((None, "__nw__FUi", "mw-runtime"), ("mwcc205", "__nw__FUi", "mw-runtime"),
                                                     ("mwcc205", "__nw__FUiRCQ23std9nothrow_t", "mw-runtime"),
-                                                    (None, "FUN_00000bcc", "game"), (None, "__dt__3FooFv", "game"))):
-                path = source(root, f"src/eboot/n{n}.c", 0xbcc, cc, symbol)
+                                                    (None, "FUN_00009bcc", "game"), (None, "__dt__3FooFv", "game"))):
+                path = source(root, f"src/eboot/n{n}.c", 0x9bcc, cc, symbol)       # outside the runtime block
                 self.assertEqual(O.own_class(path, root), want, (cc, symbol))
+
+    def test_the_runtime_block_is_codewarriors_whatever_the_names(self) -> None:
+        lo, hi = O.hstgate.MWCC_RUNTIME[EBOOT]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cases = {
+                source(root, "src/eboot/a.c", lo - 8, None): "game",
+                source(root, "src/eboot/b.c", lo, None): "mw-runtime",
+                source(root, "src/eboot/c.c", hi - 8, "mwcc205"): "mw-runtime",
+                source(root, "src/eboot/d.c", hi, None): "game",
+                source(root, "src/eboot/e.c", lo + 8, "gcc171-O2"): "gcc-unattributed",
+            }
+            for path, want in cases.items():
+                self.assertEqual(O.own_class(path, root), want, path.name)
+
+    def test_the_runtime_is_a_class_of_place_for_clones(self) -> None:
+        lo, hi = O.hstgate.MWCC_RUNTIME[EBOOT]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source(root, "src/eboot/in.c", lo, None)
+            source(root, "src/eboot/out.c", hi, None)
+            source(root, "src/eboot/sdk.c", hi + 8, "gcc171-O2")
+            for n, (start, of) in enumerate(((lo + 8, "in"), (lo + 16, "out"), (hi + 16, "in"), (hi + 24, "out"),
+                                             (lo + 24, "sdk"))):
+                path = source(root, f"src/eboot/z{n}.c", start, "gcc171-O2" if of == "sdk" else None)
+                head, body = path.read_text(encoding="utf-8").split("\n", 1)
+                path.write_text(f"{head}\n/* Clone of src/eboot/{of}.c (hstclone.py tag t1): x */\n{body}", encoding="utf-8")
+            classes, warnings = O.classify(root)
+            self.assertEqual(warnings, [])
+            self.assertEqual([classes[f"src/eboot/z{n}.c"] for n in range(5)],
+                             ["mw-runtime", "mw-runtime", "game", "game", "gcc-unattributed"])
 
     def test_a_newlib_note_still_comes_first(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

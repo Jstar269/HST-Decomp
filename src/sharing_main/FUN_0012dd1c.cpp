@@ -1,13 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012dd1c end=0x0012e590 symbol=FUN_0012dd1c lang=c++ */
-/* Reconstruction by an AI agent (port of src/eboot/FUN_00122b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_00122b48.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); corrected by an AI agent (Codex, gpt-6.3-astra): use scene timing and play mode fields, and by an AI agent (Claude Code, claude-opus-5-6): name the state rows as one array; corrected by an AI agent (Claude Code, claude-opus-5-6): write the time-limit test without an empty branch. MATCH-PENDING matching idiom: single-case clock switch; the negated comparison `!(now >= limit)`, for the branch direction; exact match verified; names and types await human review. */
+#include "hst/chara_player.h"
+
 #include "hst/types.h"
 #include "hst/actor_state.h"
 
 extern "C" {
 extern u32 DAT_003da704;
-extern u8 * DAT_003e19f0;
+extern CharaScene *DAT_003e19f0;
 extern StateRow DAT_003e48c4[];
-extern u8 * DAT_003e95c4;
+extern PlayModeState *DAT_003e95c4;
 extern void FUN_0012f448(...);
 extern void FUN_0012f5f0(...);
 extern void FUN_0012f7e4(...);
@@ -45,7 +47,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
       clock = self->unk60;
     }
     else {
-      int base = *(int *)(*(int *)(DAT_003e19f0 + 0x9c) + 0x58);
+      int base = DAT_003e19f0->timing->unk58;
       clock = (float)base + FUN_0013c0c8(DAT_003e95c4);
     }
     if (clock < (float)FUN_001303e0(self, 3)) {
@@ -72,7 +74,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
   if (clock >= 0.0f) {
     if (self->unk64 > 0.0f) {
       now = self->unk64;
-      switch (*(unsigned char *)(DAT_003e19f0 + 0x4c)) {
+      switch (DAT_003e19f0->unk4c) {
       case 0:
         self->unk64 += 1.0f;
         break;
@@ -82,7 +84,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
       now = self->unk60;
     }
     else {
-      int base = *(int *)(*(int *)(DAT_003e19f0 + 0x9c) + 0x58);
+      int base = DAT_003e19f0->timing->unk58;
       now = (float)base + FUN_0013c0c8(DAT_003e95c4);
     }
     self->unk84 = now - (float)self->unk90;
@@ -93,7 +95,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
       else if (self->unk94 != 0 || DAT_003e48c4[self->stateIdx].unk46 != 60) {
         float limit = self->unk88;
         if (self->unk84 == limit - 1.0f) {
-          if (*(int *)(DAT_003e95c4 + 0x8c) == 3) {
+          if (DAT_003e95c4->unk8c == 3) {
             FUN_0013c714(DAT_003e95c4);
             return;
           }
@@ -103,7 +105,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
           if (mode == 5) {
             int nextState;
             self->unk84 = 0.0f;
-            FUN_0013d6dc((int)self->slotC->unk44, &nextState);
+            FUN_0013d6dc((int)self->slots[2]->unk44, &nextState);
             nextState = FUN_001304d0(self, nextState);
             self->stateIdx = -1;
             float f = self->unk88 - FUN_0013c0c8(DAT_003e95c4);
@@ -112,7 +114,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
           }
           else if (mode == 4 || mode == 1 || mode == 2) {
             int nextState;
-            FUN_0013d6dc((int)self->slotC->unk44, &nextState);
+            FUN_0013d6dc((int)self->slots[2]->unk44, &nextState);
             nextState = FUN_001304d0(self, nextState);
             if (DAT_003e48c4[nextState].unk4e != 0 || DAT_003e48c4[self->stateIdx].unk50 == 7) {
               self->unk84 = 0.0f;
@@ -136,9 +138,7 @@ extern "C" void FUN_0012dd1c(ActorState *self)
               FUN_00130af0(self, nextState);
               self->unk64 = (float)self->unk90;
             }
-            else if (now >= FUN_001304a4(self) - 60.0f) {
-            }
-            else {
+            else if (!(now >= FUN_001304a4(self) - 60.0f)) {
               self->unk84 = 0.0f;
               FUN_0012f448(self);
               FUN_0013d6dc((int)DAT_003e48c4[self->stateIdx].unk44, &nextState);
@@ -162,21 +162,21 @@ extern "C" void FUN_0012dd1c(ActorState *self)
     }
   }
   if (self->unk84 >= 0.0f) {
-    signed char c = self->slotB->unk50;
+    signed char c = self->slots[1]->unk50;
     if (c != 4 && c != 6) {
       FUN_0012f5f0(self);
     }
     FUN_0012f7e4(self);
   }
   else {
-    signed char c = self->slotA->unk50;
+    signed char c = self->slots[0]->unk50;
     if (c != 4 && c != 6) {
       FUN_0012f5f0(self);
     }
     FUN_00131004(FUN_001303ec(self), 0);
     FUN_00130984(self, FUN_001303ec(self));
     FUN_002252e0(self->unk54, FUN_001303ec(self));
-    FUN_0017682c(FUN_001303ec(self), self->slotA->unk54 > 0);
+    FUN_0017682c(FUN_001303ec(self), self->slots[0]->unk54 > 0);
     int child = FUN_001303ec(self);
     ActorChild *slotOwner = (ActorChild *)FUN_001303ec(self);
     FUN_00131270(child, *slotOwner->slot);

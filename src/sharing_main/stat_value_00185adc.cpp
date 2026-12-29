@@ -1,31 +1,35 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00185adc end=0x00185b70 symbol=FUN_00185adc lang=c++ rodata=0x002d24a0 */
-/* Clone of src/eboot/stat_value_001793e8.cpp (hstclone.py tag ds1011s2): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/stat_value_001793e8.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   Matching idiom: `#pragma opt_strength_reduction off` keeps the loop index multiply (retail recomputes i*0xc each pass). */
+   Compiled with strength reduction off, like its neighbours: the loop recomputes i*0xc in each pass. */
+#include "hst/list_host.h"
+
 #pragma opt_strength_reduction off
-extern "C" int FUN_00185adc(int param_1, int param_2)
+
+/* Number of records for the given kind (kind 0: sum of the weights in the row table); 0 for unknown kinds. */
+extern "C" int FUN_00185adc(ListHost *host, int kind)
 {
-  int v;
-  switch (param_2) {
+  int total;
+  switch (kind) {
   case 0: {
-    unsigned int count = *(unsigned int *)(param_1 + 0x50c);
-    v = 0;
+    unsigned int count = host->rowCount;
+    total = 0;
     int i = 0;
     if (count != 0) {
-      const char *rows = *(const char **)(param_1 + 0x508);
+      const StatRow *rows = host->rows;
       do {
-        v += *(const int *)(rows + i * 0xc + 4);
+        total += rows[i].weight;
         i++;
       } while (i < count);
     }
     break;
   }
-  case 1: v = *(int *)(param_1 + 0x1dc); break;
-  case 2: v = *(int *)(param_1 + 0x1f4); break;
+  case 1: total = host->list1a.size; break;
+  case 2: total = host->list2a.size; break;
   case 3:
-  case 4: v = *(int *)(param_1 + 0x20c); break;
-  case 5: v = *(int *)(param_1 + 0x1a8); break;
-  default: v = 0; break;
+  case 4: total = host->list3.size; break;
+  case 5: total = host->unk1a8; break;
+  default: total = 0; break;
   }
-  return v;
+  return total;
 }

@@ -3,17 +3,21 @@
 #include "hst/types.h"
 #include "hst/table_page.h"
 
+struct Unk_0017bef0 {
+    char pad0[0x2];
+    short unk2;
+};
 /* When the page is active, copies each slot's short value into halfword 1 of its entry record. */
 void FUN_0017bef0(TablePage *self)
 {
-  u32 record;
+  struct Unk_0017bef0 *record;
   int slot;
   
   if (self->active != '\0') {
     slot = 0;
     do {
-      record = self->getEntry(slot);
-      *(short *)(record + 2) = (short)self->shortValues[slot];
+      record = (struct Unk_0017bef0 *)(self->getEntry(slot));
+      record->unk2 = (short)self->shortValues[slot];
       slot = slot + 1;
     } while (slot < TABLE_PAGE_SLOTS);
   }

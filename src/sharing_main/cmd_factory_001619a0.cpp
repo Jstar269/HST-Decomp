@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001619a0 end=0x00161a70 symbol=FUN_001619a0 lang=c++ */
 /* Reconstruction by an AI agent: clone of the source of cmd_factory_0015f514.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (port of src/eboot/cmd_factory_001532e4.cpp, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/cmd_factory_001532e4.cpp, its twin: addresses substituted by try/twins-20261026/port.py, the missing symbol decoded from retail); exact match verified; names and types await human review. */
 /* Script-command factory: optional trace hook and debug print (0x14d044, variadic stub 0x14fd94), call 0x1ccf40
    on the manager global, then `new` a 4-byte command object (base vtable 0x3b1698 = C_0014c8cc, derived vtable
    0x3b1d8c whose slot 0 is the deleting destructor 0x1533b4 and slot 1 the init method 0x153410), run its
@@ -42,6 +42,3 @@ extern "C" C_0014c8cc *FUN_001619a0(void *self, float t, Ctx_0015f514 *ctx)
     }
     return c;
 }
-// EXACT (hstmatch) only with --symbols-extra holding `__vt__10C_001619a0 = 0x3b1d8c;` (the derived class's
-// vtable, stored by the inline constructor of `new C_001619a0`). Needs that entry in symbols/EBOOT.BIN.txt;
-// then move to src/eboot/cmd_factory_0015f514.cpp. The family member 0x1554d0 needs its own derived vtable symbol.

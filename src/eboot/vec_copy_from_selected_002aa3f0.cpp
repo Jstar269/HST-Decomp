@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002aa3f0 end=0x002aa444 symbol=FUN_002aa3f0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Copy-constructs a vector of 4-byte elements from one of two 12-byte {data,size,cap} records (selected by `(flag != 0) ^ 1`) inside the object; the tag argument is the derived empty fwd_tag (lb a3,28(sp)). Matching idiom: byte offset `i * 12` added to the object pointer first (offset-first addu). */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): select the embedded vector by index, and by an AI agent (Claude Code, claude-opus-5-6): name the array before the element is taken; exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct Vec { int *data; int size; int cap; };
@@ -13,8 +12,7 @@ extern "C" void FUN_002aa3f0(Vec *out, Obj *o, int flag)
   out->size = 0;
   out->cap = 0;
   unsigned char i = (flag != 0) ^ 1;
-  int off = i * 12;
-  off += (int)o;
-  Vec *s = (Vec *)(off + 0x30ec);
+  Vec *v = o->v;
+  Vec *s = &v[i];
   FUN_000d5304(out, s->data, s->data + s->size, fwd_tag());
 }

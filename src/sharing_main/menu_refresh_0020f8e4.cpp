@@ -1,35 +1,45 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020f8e4 end=0x0020f9f8 symbol=FUN_0020f8e4 lang=c++ */
-/* Clone of src/eboot/menu_refresh_00201114.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/menu_refresh_00201114.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-extern "C" {
-void FUN_0019fb6c(int *a, int *b, void *arg);
-void FUN_0020f718(void *self, void *entry, int mode, int idx);
-extern char *DAT_003f3474;
-}
+#include "hst/game.h"
+
 struct Widget_0020f8e4 {
     virtual void Vfn0();
     virtual void Vfn1(int on);
 };
-extern "C" void FUN_0020f8e4(char *self)
+struct RefreshMenu {
+    void *source;          /* 0x00, passed to the lookup */
+    char pad04[0xc];
+    Widget_0020f8e4 *left;  /* 0x10 */
+    Widget_0020f8e4 *right; /* 0x14 */
+};
+extern "C" {
+void FUN_0019fb6c(int *a, int *b, void *arg);
+void FUN_0020f718(void *self, void *entry, int mode, int idx);
+extern Game *DAT_003f3474;
+}
+
+/* Shows both widgets, then hides and fills those whose lookup result is non-zero. */
+extern "C" void FUN_0020f8e4(RefreshMenu *self)
 {
-    int a = 0;
-    int b = 0;
-    FUN_0019fb6c(&a, &b, *(void **)self);
-    (*(Widget_0020f8e4 **)(self + 0x10))->Vfn1(1);
-    (*(Widget_0020f8e4 **)(self + 0x14))->Vfn1(1);
-    if (*(unsigned char *)(DAT_003f3474 + 0xc4) == 0) {
-        if (a == 0)
+    int leftEntry = 0;
+    int rightEntry = 0;
+    FUN_0019fb6c(&leftEntry, &rightEntry, self->source);
+    self->left->Vfn1(1);
+    self->right->Vfn1(1);
+    if (DAT_003f3474->unkc4 == 0) {
+        if (leftEntry == 0)
             return;
-        (*(Widget_0020f8e4 **)(self + 0x10))->Vfn1(0);
-        FUN_0020f718(self, (void *)a, 3, 0);
+        self->left->Vfn1(0);
+        FUN_0020f718(self, (void *)leftEntry, 3, 0);
     } else {
-        if (a != 0) {
-            (*(Widget_0020f8e4 **)(self + 0x10))->Vfn1(0);
-            FUN_0020f718(self, (void *)a, 3, 0);
+        if (leftEntry != 0) {
+            self->left->Vfn1(0);
+            FUN_0020f718(self, (void *)leftEntry, 3, 0);
         }
-        if (b != 0) {
-            (*(Widget_0020f8e4 **)(self + 0x14))->Vfn1(0);
-            FUN_0020f718(self, (void *)b, 8, 1);
+        if (rightEntry != 0) {
+            self->right->Vfn1(0);
+            FUN_0020f718(self, (void *)rightEntry, 8, 1);
         }
     }
 }

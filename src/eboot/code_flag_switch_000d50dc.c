@@ -1,14 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d50dc end=0x000d5198 symbol=FUN_000d50dc lang=c99 */
-/* Reconstruction by an AI agent from the disassembly (twin of src/sharing_main/code_flag_switch_000d8dcc.c, the same bytes; matching idiom: case 8 has its own copy of the `f710 = 0` body, which keeps retail's beql with the store in the slot for the 14 test); exact match verified; names and types await human review. */
-/* Sets or clears the byte flag at +0x710 for some message codes and always returns 0. The compare
-   chain tests the labels in reverse source order (12, 11, 10, 25, 18, 9, 20, 8, 14, 22, 1, 0), so the
-   empty cases 0, 1 and 11 are real labels. */
-typedef struct Obj {
-  char pad[0x710];
-  unsigned char f710;
-} Obj;
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the flag is a member of EffectSet; twin of src/sharing_main/code_flag_switch_000d8dcc.c; exact match verified; names and types await human review. */
+#include "hst/effect_set.h"
 
-int FUN_000d50dc(Obj *self, int code)
+/* Handles the message `code`, one group of labels for each action, like the other message handlers of these effects (0xd4140,
+   0xd4b8c): the effects are switched off by 14, 22 and 8 and on by 9, 10, 12, 18, 20 and 25. */
+int FUN_000d50dc(EffectSet *self, int code)
 {
   switch (code) {
   case 0:
@@ -16,22 +12,22 @@ int FUN_000d50dc(Obj *self, int code)
     break;
   case 22:
   case 14:
-    self->f710 = 0;
+    self->unk710 = 0;
     break;
   case 8:
-    self->f710 = 0;
+    self->unk710 = 0;
     break;
   case 20:
   case 9:
   case 18:
   case 25:
   case 10:
-    self->f710 = 1;
+    self->unk710 = 1;
     break;
   case 11:
     break;
   case 12:
-    self->f710 = 1;
+    self->unk710 = 1;
     break;
   }
   return 0;

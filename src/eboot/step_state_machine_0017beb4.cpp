@@ -1,163 +1,126 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017beb4 end=0x0017c204 symbol=FUN_0017beb4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6; started from the near-miss drafts of lanes sn6 and agy1224p6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: in the arm of state 4 the owner's index and the two parts are read through inlines that take a const reference. */
-/* Advances a step's state machine by one state: takes over the requested state, restarts the animation of the step and of its two parts, and returns the state reached or 0. */
-struct Sub {
-    virtual void m0();
-    virtual void m1();
+/* Reconstruction by an AI agent from the disassembly (started from the near-miss drafts of lanes sn6 and agy1224p6); corrected by an AI agent (Claude Code, claude-opus-5-6): the slot entry of hst/slot_mgr.h with its enum state and character in place of private types, volatile members and reads through references; the state is read from the entry and both arms start the parts themselves; exact match verified; names and types await human review. */
+/* Takes over the state a slot entry was asked for, restarts the motion of its model and of the two parts that move with it,
+   and returns the state reached, or 0 when nothing changed. */
+#include "hst/slot_mgr.h"
+
+/* The entry's model as its virtual interface (see slot_trigger_0017d7ac.cpp). */
+struct StepModel {
+    virtual void s0();
+    virtual void s1();
 };
-struct Owner {
-    char pad[0x1b4];
-    int idx;
+
+struct CharaRow {
+    char pad00[0x24];
+    unsigned char unk24;        /* 0x24 selects the motion */
 };
-struct Rec {
-    char pad[0x24];
-    unsigned char f24;
+
+struct ItemStates {
+    char pad0000[0x1025];
+    unsigned char state[eMT_CHARA_NUM]; /* 0x1025 */
+
+    int Get(int chara)
+    {
+        if (chara >= 0 && chara < eMT_CHARA_NUM)
+            return state[chara];
+        return 1;
+    }
 };
-struct Part {
-    char pad[0x108];
-    float f108;
-};
-struct Self {
-    volatile int cur;
-    volatile int next;
-    char pad8[8];
-    Sub sub;
-    char pad14[0x60 - 0x14];
-    Owner *owner;
-    char pad64[0x68 - 0x64];
-    Part *objA;
-    char pad6c[0x74 - 0x6c];
-    Part *objB;
-};
+
 extern "C" {
 int FUN_001fe974(int, int);
 int FUN_0017c304(int, int);
-void FUN_00093524(float, Sub *);
-void FUN_00092078(float, Sub *, int, int, int);
-void FUN_000937f0(Sub *, float, int);
-void FUN_002054b0(float, Part *, int, int);
-unsigned char *FUN_0016bb88();
-void FUN_000575fc(Part *, int, int);
-void FUN_0016c030(int);
-Rec *FUN_00193474(int);
+void FUN_00093524(float, void *model);
+void FUN_00092078(float, void *model, int motion, int, int);
+void FUN_000937f0(void *model, float time, int which);
+void FUN_002054b0(float time, SlotObj *, int motion, int);
+ItemStates *FUN_0016bb88();
+void FUN_000575fc(SlotObj *, int motion, int variant);
+void FUN_0016c030(MtChara chara);
+CharaRow *FUN_00193474(int chara);
 }
 
-static inline int Value(const int &v) { return v; }
-static inline Part *ValueP(Part *const &v) { return v; }
-
-static inline void Tail(Self *s, int idx, int mode)
+extern "C" int FUN_0017beb4(SlotEntry *self, int slot, int oldSlot, SlotEntry *old, int p5, int p6)
 {
-    Part *a = s->objA;
-    Part *b = s->objB;
-    int flag = 0;
-    unsigned char *tab = FUN_0016bb88();
-    int c;
-    if (idx >= 0 && idx < 15) {
-        c = tab[idx + 0x1025];
-    } else {
-        c = 1;
-    }
-    if (c == 2) {
-        flag = 1;
-    }
-    if (a != 0) {
-        FUN_000575fc(a, mode, flag);
-    }
-    if (b != 0) {
-        FUN_000575fc(b, mode, flag);
-    }
-    Sub *p = &s->sub;
-    p->m1();
-}
-
-extern "C" int FUN_0017beb4(Self *self, int idx, int idx2, Self *other, int p5, int p6)
-{
-    int state = self->next;
-    int ret = 0;
-    if (state != 0) {
-        switch (state) {
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-            self->cur = self->next;
-            self->next = 0;
-            ret = self->cur;
-            if (FUN_001fe974(p5, idx) == 0) {
-                int oi = self->owner->idx;
-                Rec *r = FUN_00193474(oi);
-                int mode;
-                if (r->f24 == 0) {
-                    mode = 4;
-                } else {
-                    mode = 2;
-                }
-                if (FUN_0017c304(p6, mode) != 0) {
-                    float fv = -1.0f;
-                    FUN_00093524(1.0f, &self->sub);
-                    FUN_00092078(-1.0f, &self->sub, mode, 1, 0);
-                    if (idx != idx2) {
-                        if (self->cur == other->cur) {
-                            if (other->objA != 0) {
-                                fv = other->objA->f108;
-                            } else {
-                                fv = 0.0f;
-                            }
-                            FUN_000937f0(&self->sub, fv, -1);
+    int reached = 0;
+    if (self->unk4 != SLOT_STATE_NONE) {
+        switch (self->unk4) {
+        case SLOT_STATE_1:
+        case SLOT_STATE_2:
+        case SLOT_STATE_3:
+        case SLOT_STATE_5:
+            self->TakeRequest();
+            reached = self->state;
+            if (FUN_001fe974(p5, slot) == 0) {
+                MtChara chara = self->obj->id;
+                CharaRow *row = FUN_00193474(chara);
+                int motion;
+                if (row->unk24 == 0)
+                    motion = 4;
+                else
+                    motion = 2;
+                if (FUN_0017c304(p6, motion) != 0) {
+                    float time = -1.0f;
+                    FUN_00093524(1.0f, self->sub);
+                    FUN_00092078(-1.0f, self->sub, motion, 1, 0);
+                    /* the same state as in the slot before: go on where that one is */
+                    if (slot != oldSlot) {
+                        if (self->state == old->state) {
+                            if (old->body != 0)
+                                time = old->body->time;
+                            else
+                                time = 0.0f;
+                            FUN_000937f0(self->sub, time, -1);
                         }
                     }
-                    FUN_002054b0(fv, self->objB, mode, 1);
-                    Tail(self, oi, mode);
+                    FUN_002054b0(time, self->unk74, motion, 1);
+                    SlotObj *body = self->body;
+                    SlotObj *second = self->unk74;
+                    int variant = 0;
+                    if (FUN_0016bb88()->Get(chara) == 2)
+                        variant = 1;
+                    if (body)
+                        FUN_000575fc(body, motion, variant);
+                    if (second)
+                        FUN_000575fc(second, motion, variant);
+                    ((StepModel *)self->sub)->s1();
                 }
             }
             break;
-        case 4:
-            if (FUN_001fe974(p5, idx) == 0) {
+        case SLOT_STATE_4:
+            if (FUN_001fe974(p5, slot) == 0) {
                 if (FUN_0017c304(p6, 1) != 0) {
-                    int flag;
-                    Part *b;
-                    Part *a;
-                    int oi;
-                    oi = self->owner->idx;
-                    FUN_00093524(1.0f, &self->sub);
-                    FUN_00092078(-1.0f, &self->sub, 1, 0, 0);
-                    FUN_002054b0(-1.0f, self->objB, 1, 0);
-                    a = ValueP(self->objA);
-                    b = ValueP(self->objB);
-                    flag = 0;
-                    unsigned char *tab = FUN_0016bb88();
-                    int c;
-                    if (Value(oi) >= 0 && oi < 15) {
-                        c = tab[Value(oi) + 0x1025];
-                    } else {
-                        c = 1;
-                    }
-                    if (c == 2) {
-                        flag = 1;
-                    }
-                    if (a != 0) {
-                        FUN_000575fc(a, 1, flag);
-                    }
-                    if (b != 0) {
-                        FUN_000575fc(b, 1, flag);
-                    }
-                    Sub *p = &self->sub;
-                    p->m1();
+                    int variant;
+                    MtChara chara;
+                    SlotObj *body;
+                    SlotObj *second;
+
+                    chara = self->obj->id;
+                    FUN_00093524(1.0f, self->sub);
+                    FUN_00092078(-1.0f, self->sub, 1, 0, 0);
+                    FUN_002054b0(-1.0f, self->unk74, 1, 0);
+                    body = self->body;
+                    second = self->unk74;
+                    variant = 0;
+                    if (FUN_0016bb88()->Get(chara) == 2)
+                        variant = 1;
+                    if (body)
+                        FUN_000575fc(body, 1, variant);
+                    if (second)
+                        FUN_000575fc(second, 1, variant);
+                    ((StepModel *)self->sub)->s1();
                 }
-                self->cur = self->next;
-                self->next = 0;
-                if (self->owner != 0) {
-                    FUN_0016c030(self->owner->idx);
-                }
-                ret = self->cur;
+                self->TakeRequest();
+                if (self->obj != 0)
+                    FUN_0016c030(self->obj->id);
+                reached = self->state;
             }
             break;
         default:
-            self->cur = state;
-            self->next = 0;
-            ret = self->cur;
+            self->TakeRequest();
+            reached = self->state;
             break;
         }
     }
-    return ret;
+    return reached;
 }

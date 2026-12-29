@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091c48 end=0x00091cbc symbol=FUN_00091c48 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-#include "hst/model_set_full.h"
+#include "hst/model_set.h"
 
 extern "C" int DAT_002d28ec; /* lowest accepted level */
 extern "C" int DAT_002d28f0; /* highest accepted level */
@@ -12,7 +12,7 @@ static inline int Clamp(const int &v, const int &lo, const int &hi)
 }
 
 /* Set the level (clamped to its limits); refill the entry table when it changed and is non-negative. */
-extern "C" void FUN_00091c48(ModelSetFull *self,int level)
+extern "C" void FUN_00091c48(ModelSet *self,int level)
 {
   int n = Clamp(level, DAT_002d28ec, DAT_002d28f0);
 

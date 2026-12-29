@@ -42,12 +42,22 @@ typedef struct ShopSource {
   int count;           /* 0xdc */
 } ShopSource;
 
+/* Directional light of a camera. */
+typedef struct ShopLight {
+  float direction[4];
+  float color[4];
+} ShopLight;
+
 /* Camera sub-object: two 4-float setup vectors, field of view, clip distances and the tangent of half the field of view. */
 typedef struct ShopCamera {
-  char pad0[0x1d0];
+  char pad0[0x10];
+  unsigned lightCount; /* 0x10 */
+  char pad14[0x90 - 0x14];
+  ShopLight lights[2]; /* 0x90 */
+  char padd0[0x1d0 - 0xd0];
   float vec1d0[4];     /* 0x1d0 */
   float vec1e0[4];     /* 0x1e0 */
-  char pad1f0[0x200 - 0x1f0];
+  float up[4];         /* 0x1f0 */
   float fov;           /* 0x200 degrees */
   float near_z;        /* 0x204 */
   float far_z;         /* 0x208 */

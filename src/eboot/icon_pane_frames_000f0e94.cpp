@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0e94 end=0x000f1090 symbol=FUN_000f0e94 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly, starting from an earlier near-miss draft (lane km4, retyped); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(self->unka0 != 0) ^ 1` for the last set_hidden argument (`== 0`, `!x`, a bool local and `? 0 : 1` all give other words). */
+/* Reconstruction by an AI agent from the disassembly, starting from an earlier near-miss draft (lane km4, retyped); corrected by an AI agent (Claude Code, claude-opus-5-6): set_hidden takes a bool; exact match verified; names and types await human review. */
 #include "hst/hud_icon_pane.h"
 #include "hst/match_cfg.h"
 
@@ -62,6 +62,6 @@ extern "C" void FUN_000f0e94(HudIconPane *self, int frame0, int frame1)
         FUN_000ffb3c(self->itemC, 1);
         self->unka0 = 0;
     }
-    self->layerA->set_hidden((self->unka0 != 0) ^ 1);
-    self->layerB->set_hidden(1);
+    self->layerA->set_hidden(!self->unka0);
+    self->layerB->set_hidden(true);
 }

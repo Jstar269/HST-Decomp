@@ -1,8 +1,12 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ce020 end=0x001ce028 symbol=FUN_001ce020 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag s64a); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-u32 FUN_001ce020(int param_1)
+struct Unk_001ce020 {
+    char pad0[0x34];
+    u32 unk34;
+};
+u32 FUN_001ce020(struct Unk_001ce020 *param_1)
 {
-  return *(u32 *)(param_1 + 0x34);
+  return param_1->unk34;
 }

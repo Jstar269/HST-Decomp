@@ -895,12 +895,24 @@ def ladder() -> dict:
     return P.tier_ladder(10000, 450, {"A": {"module": "A", "t2_source_bytes": {"src/a.c": 1234}}}, None)
 
 
+def own() -> dict:
+    """The figures of the game's own code (hstprogress.measure_own)."""
+    row = lambda f, m, b, mb: {**dict.fromkeys(("functions", "once_functions"), f), "matched_functions": m,      # noqa: E731
+                               "once_matched_functions": m, **dict.fromkeys(("code_bytes", "once_code_bytes"), b),
+                               **dict.fromkeys(("matched_code_bytes", "once_matched_code_bytes"), mb),
+                               "unpublished_functions": 0, "unpublished_code_bytes": 0}
+    return {"module": "EBOOT.BIN", "changed_sources": 0, "game": row(60, 8, 2000, 350), "with_helpers": row(62, 9, 2100, 360),
+            "program": row(80, 11, 4000, 500),
+            "unknown": {P.HELPERS: row(2, 1, 100, 10), "3D library": row(9, 0, 900, 0)}}
+
+
 KINDS = {"licences": ["CC0-1.0", "MIT"], "sources": 14, "kinds": {"clone": 6, "generated": 3, "corrected": 1, "hand": 2, "template": 1, "library": 1},
          "classes": {"game": 12, "newlib": 2}, "newlib_clones": 1,
          "profiles": {"mwcc219": 11, "gcc171-O2": 2, "gcc171-O0": 1}}
 
 DOCS = {
     "README.md": "# T\n\n<!-- hstprogress:begin readme-glance -->\n\nold\n\n<!-- hstprogress:end -->\n\n"
+                 "<!-- hstprogress:begin readme-own -->\n\nold\n\n<!-- hstprogress:end -->\n\n"
                  "<!-- hstprogress:begin readme-progress -->\n\nold\n\n| a |\n|---|\n| 1 |\n\n"
                  "<!-- hstprogress:end -->\n\nAfter.\n\n<!-- hstprogress:begin readme-badge -->\nold\n<!-- hstprogress:end -->\n",
     "docs/COMPLETION.md": "| Tier | when | Measured <!-- hstprogress:begin completion-date -->1999-01-01"
@@ -920,7 +932,7 @@ DOCS = {
 
 class BlockTests(unittest.TestCase):
     def render(self, date: str = "2000-02-03") -> dict[str, str]:
-        return P.render_blocks(fig(), ladder(), KINDS, date)
+        return P.render_blocks(fig(), ladder(), KINDS, date, own=own())
 
     def test_render_matches_the_published_formats(self) -> None:
         b = self.render()
@@ -978,7 +990,7 @@ class BlockTests(unittest.TestCase):
     def test_rewrite_keeps_the_layout_of_each_block(self) -> None:
         b = self.render()
         readme, missing = P.rewrite_blocks(DOCS["README.md"], b)
-        self.assertEqual(missing, [n for n in b if n not in ("readme-badge", "readme-glance", "readme-progress")])
+        self.assertEqual(missing, [n for n in b if n not in ("readme-badge", "readme-own", "readme-glance", "readme-progress")])
         self.assertTrue(readme.startswith("# T\n\n<!-- hstprogress:begin readme-glance -->\n\n| | Progress |"))
         self.assertIn("<!-- hstprogress:begin readme-progress -->\n\n**14 exact", readme)
         self.assertTrue(readme.endswith("](#hst-decomp)\n<!-- hstprogress:end -->\n"))
@@ -1056,13 +1068,13 @@ class BlockTests(unittest.TestCase):
             (root / FIX).parent.mkdir(parents=True, exist_ok=True)
             (root / FIX).write_text(corrections(*fixes), encoding="utf-8")
             self.assertEqual(P.corrections(root), fixes)
-            P.write_blocks(P.render_blocks(fig(), ladder(), KINDS, "2000-02-03", P.corrections(root)), root)
+            P.write_blocks(P.render_blocks(fig(), ladder(), KINDS, "2000-02-03", P.corrections(root), own()), root)
             page = (root / "docs/PROGRESS.md").read_text(encoding="utf-8")
             self.assertIn("<!-- hstprogress:begin progress-corrections -->\n\n- [#92](https://github.com/Jstar269/"
                           "hst-decomp/pull/92), approved by", page)
             self.assertTrue(page.endswith("from 42.9 to 41.9.\n\n<!-- hstprogress:end -->\n"), page)
-            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d, fixes), root), [])
-            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d), root),
+            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d, fixes, own()), root), [])
+            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d, own=own()), root),
                              ["docs/PROGRESS.md: block progress-corrections differs from the figures measured now"])
             (root / FIX).write_text(corrections(dict(fixes[0], approved_by="")), encoding="utf-8")
             with self.assertRaises(SystemExit) as stop:
@@ -1079,18 +1091,18 @@ class BlockTests(unittest.TestCase):
             for rel, text in DOCS.items():
                 (root / rel).parent.mkdir(parents=True, exist_ok=True)
                 (root / rel).write_text(text, encoding="utf-8")
-            render = lambda d: P.render_blocks(fig(), ladder(), KINDS, d)          # noqa: E731
-            self.assertEqual(len(P.compare_blocks(render, root)), 12)   # every block but the date, which is checked as itself
+            render = lambda d: P.render_blocks(fig(), ladder(), KINDS, d, own=own())          # noqa: E731
+            self.assertEqual(len(P.compare_blocks(render, root)), 13)   # every block but the date, which is checked as itself
             self.assertEqual(sorted(P.write_blocks(render("2000-02-03"), root)),
                              ["README.md", "docs/COMPLETION.md", "docs/GUIDE.md", "docs/PROGRESS.md"])
             self.assertEqual(P.compare_blocks(render, root), [])
             self.assertEqual(P.write_blocks(render("2000-02-03"), root), [])     # nothing left to rewrite
             # a later day is not a difference by itself (each block is checked with the date it shows) ...
-            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d), root), [])
+            self.assertEqual(P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), KINDS, d, own=own()), root), [])
             # ... but a changed figure is, and a removed block is reported by name
             more = copy.deepcopy(KINDS)
             more["kinds"]["hand"] += 1
-            diffs = P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), more, d), root)
+            diffs = P.compare_blocks(lambda d: P.render_blocks(fig(), ladder(), more, d, own=own()), root)
             self.assertEqual(diffs, ["docs/GUIDE.md: block guide-source-kinds differs from the figures measured now"])
             (root / "docs/GUIDE.md").write_text("- no block\n", encoding="utf-8")
             self.assertEqual(P.compare_blocks(render, root), ["docs/GUIDE.md: no hstprogress block guide-source-kinds",
@@ -1105,6 +1117,7 @@ class ProgressMainTests(unittest.TestCase):
     beside the lower figure)."""
 
     FIXES = [entry((MS, "all-code.progress", 42.9, 41.9), pr=92)]
+    own = own()
 
     def blocks(self, *argv: str) -> dict[str, dict[str, str]]:
         """{"check": the blocks --check-readme compares, "write": the blocks --write writes} of one hstprogress.main()
@@ -1126,6 +1139,7 @@ class ProgressMainTests(unittest.TestCase):
         stubs = [(P, "ledger", lambda: {"modules": [{"name": "EBOOT.BIN"}]}),
                  (P.hstorigin, "classify", lambda root: ({}, [])),
                  (P, "measure", lambda *a, **k: public6),
+                 (P, "measure_own", lambda classes: self.own),
                  (P, "scope", lambda led=None: {"scope_bytes": 10000}),
                  (P, "build_reports", lambda *a, **k: {}),
                  (P, "tier_ladder", lambda *a, **k: steps),
@@ -1159,6 +1173,19 @@ class ProgressMainTests(unittest.TestCase):
         self.assertTrue(want.startswith("- [#92]"), want)
         self.assertEqual(self.blocks("--check-readme")["check"]["progress-corrections"], want)
         self.assertEqual(self.blocks("--write", "--date", "2000-02-03")["write"]["progress-corrections"], want)
+
+    def test_write_and_check_render_the_games_own_code(self) -> None:
+        want = P.render_own(own(), None)
+        self.assertIn("**The game's own code: 17.5% matched** (8 of 60 functions)", want)
+        self.assertEqual(self.blocks("--check-readme")["check"]["readme-own"], want)
+        self.assertEqual(self.blocks("--write", "--date", "2000-02-03")["write"]["readme-own"], want)
+
+    def test_without_the_accepted_ledger_write_refuses_and_the_check_leaves_the_block_out(self) -> None:
+        self.own = None
+        self.assertIsNone(self.blocks("--check-readme")["check"]["readme-own"])
+        with self.assertRaises(SystemExit) as stop:
+            self.blocks("--write")
+        self.assertIn("needs the accepted ledger", str(stop.exception))
 
 
 class CleanWorktreeTests(unittest.TestCase):

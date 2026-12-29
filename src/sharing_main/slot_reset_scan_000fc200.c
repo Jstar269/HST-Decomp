@@ -1,43 +1,26 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fc200 end=0x000fc270 symbol=FUN_000fc200 lang=c99 */
-/* Clone of src/eboot/slot_reset_scan_000f6b0c.c (hstclone.py tag ds1018ar4s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-typedef struct Slot {
-    char pad0[0x30];
-    unsigned char f30;
-    int f34;
-    int f38;
-    int f3c;
-    int f40;
-    char pad1[0x0c];
-    int f50;
-    int f54;
-    int f58;
-    float f5c;
-    int f60;
-    int f64;
-    int f68;
-} Slot;
+/* Clone of src/eboot/slot_reset_scan_000f6b0c.c (hstclone.py tag ds1018ar4s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): walk 32 slots of 64 bytes and mark the table dirty, and by an AI agent (Claude Code, claude-opus-5-6): index the array in the loop; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
 
-void FUN_000fc200(Slot *base, int key)
+void FUN_000fc200(ResetSlotTable *base, int key)
 {
     unsigned int i = 0;
-    Slot *p = base;
 
-    for (; i < 32; p = (Slot *)((char *)p + 0x40), i++) {
-        if (key != 0 && key != p->f3c)
+    for (; i < 32; i++) {
+        if (key != 0 && key != base->slots[i].key)
             continue;
-        p->f30 = 0;
-        p->f34 = -1;
-        p->f38 = 0;
-        p->f3c = 0;
-        p->f40 = -1;
-        p->f50 = 0;
-        p->f54 = 0;
-        p->f58 = 0;
-        p->f5c = 1.0f;
-        p->f60 = 0;
-        p->f64 = 0;
-        p->f68 = 0;
+        base->slots[i].unk00 = 0;
+        base->slots[i].unk04 = -1;
+        base->slots[i].unk08 = 0;
+        base->slots[i].key = 0;
+        base->slots[i].unk10 = -1;
+        base->slots[i].unk20 = 0;
+        base->slots[i].unk24 = 0;
+        base->slots[i].unk28 = 0;
+        base->slots[i].unk2c = 1.0f;
+        base->slots[i].unk30 = 0;
+        base->slots[i].unk34 = 0;
+        base->slots[i].unk38 = 0;
     }
-    *(unsigned char *)((char *)base + 0x870) = 1;
+    base->dirty = 1;
 }

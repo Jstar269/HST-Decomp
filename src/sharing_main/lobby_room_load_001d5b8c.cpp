@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d5b8c end=0x001d6148 symbol=FUN_001d5b8c lang=c++ data=0x00392494 */
-/* Reconstruction by an AI agent: port of lobby_room_load_001c772c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the silent area is a local of the enum type, set before the music lookup; comparing with the constant directly loads it later. */
+/* Reconstruction by an AI agent: port of lobby_room_load_001c772c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Corrected by an AI agent (Claude Code, claude-opus-5-6): the flag test gets its argument, which had been missing. */
 /* Loads one lobby room: with a new area its texts, sounds and items first, then the room's motions, scene and script,
    and puts the player's avatar and the room's music in place. */
 enum Area { AREA_GARDEN = 7 };
@@ -122,7 +122,7 @@ void FUN_001d4be0(Room *self, Script *script);
 int FUN_001d6148(Room *self, int area, int room, int indexed);
 void FUN_001d6320(Room *self, bool newArea);
 void FUN_00234f04(void *display, int area, int room, int);
-int FUN_0023c5e0(void);
+int FUN_0023c5e0(int number);            /* bit 1 of a flag byte in the game record */
 void FUN_0023881c(TextSet *texts, const char *path);
 void FUN_00238948(TextSet *texts);
 void FUN_00238c14(TextSet *texts, const char *path);
@@ -218,9 +218,9 @@ extern "C" void FUN_001d5b8c(Room *self, int area, int room, int, bool newArea)
     FUN_001d4be0(self, DAT_003f3450);
     FUN_0029d130(self->doors, areaNumber, roomNumber);
     FUN_00234f04(DAT_003f3610, areaNumber, roomNumber, 0);
-    Area silent = AREA_GARDEN;         /* its last room has no music while FUN_0023c5e0 says so */
     int music = DAT_00392514[area][room];
-    if (area == silent && room == ROOM_GARDEN_LAST && FUN_0023c5e0())
+    /* The last room of this area has no music while the flag of the same number is set. */
+    if (area == AREA_GARDEN && room == ROOM_GARDEN_LAST && FUN_0023c5e0(AREA_GARDEN))
         music = BGM_NONE;
     FUN_001c6c80(self->sound, music);
 }

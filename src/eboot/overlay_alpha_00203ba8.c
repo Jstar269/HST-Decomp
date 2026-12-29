@@ -17,7 +17,10 @@ typedef struct {
     float w;
     float h;
     float pad[3];
-    unsigned int col;
+    union {
+        unsigned int word;
+        unsigned char channel[4]; /* alpha is the last one */
+    } col;
 } Blk;
 
 extern float DAT_002ef1d0;
@@ -64,11 +67,11 @@ void FUN_00203ba8(LookObj *self)
   if (4096 - span < progress) {
     divisor = span;
     if (divisor == 0) divisor = 1;
-    blk.col = self->unkf0;
+    blk.col.word = self->unkf0;
     value = (float)((peak * (progress - (4096 - span))) / divisor);
     value = value * DAT_002ef1d0;
     alpha = (unsigned char)(value / 2.0f);
-    ((unsigned char *)&blk.col)[3] = alpha;
+    blk.col.channel[3] = alpha;
     blk.x = 0.0f;
     blk.y = 0.0f;
     blk.w = 1000.0f;
@@ -77,7 +80,7 @@ void FUN_00203ba8(LookObj *self)
     aspect = blk.w / blk.h;
     FUN_00051398(self->unk524, 3000.0f);
     FUN_00051490(self->unk524, 0, 0, 0x1e0, 0x110, 0, 0);
-    FUN_00051a10(self->unk524, blk.col, 0.0f, 0.0f, 480.0f, 272.0f, aspect);
+    FUN_00051a10(self->unk524, blk.col.word, 0.0f, 0.0f, 480.0f, 272.0f, aspect);
     FUN_0005185c(self->unk524);
   }
 }

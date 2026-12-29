@@ -1,38 +1,28 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe244 end=0x001fe584 symbol=FUN_001fe244 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); corrected by an AI agent (Claude Code, claude-opus-5-6): the entry type and its constants are those of slot_mgr.h; the entry is copied as a whole, by the copy operations of slot_mgr.h; exact match verified; names and types await human review. */
+
 /* Find-or-insert in a table of 10 32-byte entries (id, four byte fields, six int values at +8): looks for an entry with
    the same id and tag byte (b7); a hit at index 0 waits on FUN_00049094 (or sets DAT_0034a140 when `noMove`), sets the
    out flag and refreshes id/b4/b5 and every value that is not the 0x7fffffff "unset" marker; otherwise the first free
    entry (id == 0x7fffffff) is filled. A new or refreshed entry with index != 0 is moved to the front (unless `noMove`)
    by shifting the entries above it down; returns the index (0 after a move) or 0x7fffffff when nothing was found or
-   free. Caller: FUN_0017d59c. Matching idioms: the saved entry is a named `Entry tmp` filled member by member (a whole
-   `Entry tmp = *p` copies all 32 bytes through the stack and costs a 16-byte smaller frame), `result` is declared before
-   `found` and `e` before `i`, and `result` itself is the loop counter of the shift loop. Names provisional. */
-struct Vals {
-  int v[6];
-};
-struct Entry {
-  int id;
-  unsigned char b4;
-  unsigned char b5;
-  unsigned char b6;
-  unsigned char b7;
-  Vals vals;
-};
+   free. Caller: FUN_0017d59c. Names provisional. */
+#include "hst/slot_mgr.h"
+
 extern "C" {
 extern unsigned char DAT_0034a140;
 int FUN_00049094(int);
 void FUN_002b7958(int);
 }
 
-extern "C" int FUN_001fe244(Entry *tbl, unsigned char *outFlag, int id, unsigned char b4, const int *vals,
+extern "C" int FUN_001fe244(ValueEntry *tbl, unsigned char *outFlag, int id, unsigned char b4, const int *vals,
                             int noMove, unsigned char tag)
 {
-  int result = 0x7fffffff;
+  int result = VALUE_UNSET;
   bool found = false;
-  Entry *e;
+  ValueEntry *e;
   int i;
-  for (i = 0, e = tbl; i < 10; i++, e++) {
+  for (i = 0, e = tbl; i < VALUE_TABLE_SIZE; i++, e++) {
     if (e->id == id && e->b7 == tag) {
       if (i == 0) {
         if (noMove == 0) {
@@ -51,7 +41,7 @@ extern "C" int FUN_001fe244(Entry *tbl, unsigned char *outFlag, int id, unsigned
       if (e->b4 == 0) e->b4 = b4;
       e->b5 = 0;
       for (int j = 0; j < 6; j++) {
-        if (vals[j] != 0x7fffffff) e->vals.v[j] = vals[j];
+        if (vals[j] != VALUE_UNSET) e->vals.v[j] = vals[j];
       }
       found = true;
       result = i;
@@ -60,8 +50,8 @@ extern "C" int FUN_001fe244(Entry *tbl, unsigned char *outFlag, int id, unsigned
   }
   if (!found) {
     int j;
-    for (j = 0, e = tbl; j < 10; j++, e++) {
-      if (e->id == 0x7fffffff) {
+    for (j = 0, e = tbl; j < VALUE_TABLE_SIZE; j++, e++) {
+      if (e->id == VALUE_UNSET) {
         e->id = id;
         if (e->b4 == 0) e->b4 = b4;
         found = true;
@@ -79,25 +69,14 @@ extern "C" int FUN_001fe244(Entry *tbl, unsigned char *outFlag, int id, unsigned
     }
   }
   if (found && noMove == 0 && result != 0) {
-    Entry *p = tbl + result;
-    Entry tmp;
-    tmp.id = p->id;
-    tmp.b4 = p->b4;
-    tmp.b5 = p->b5;
-    tmp.b6 = p->b6;
-    tmp.b7 = p->b7;
-    tmp.vals = p->vals;
+    ValueEntry *p = tbl + result;
+    ValueEntry tmp = *p;
     for (; result > 0; result--) {
       *p = p[-1];
       if (result == 1) p->b5 = 0;
       p--;
     }
-    tbl->id = tmp.id;
-    tbl->b4 = tmp.b4;
-    tbl->b5 = tmp.b5;
-    tbl->b6 = tmp.b6;
-    tbl->b7 = tmp.b7;
-    tbl->vals = tmp.vals;
+    *tbl = tmp;
     result = 0;
   }
   return result;

@@ -1,12 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002ab724 end=0x002ab8fc symbol=FUN_002ab724 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Claude Code, claude-opus-5-6): the two string pairs are destroyed by their own destructor, and the four parts are typed once in a shared header; exact match verified; names and types await human review. */
 #include "hst/types.h"
-#include "hst/vshistory.h"
+#include "hst/vshistory_parts.h"
 
-struct CommonPanel { virtual ~CommonPanel(); };
-struct Page1 { virtual ~Page1(); };
-struct Page2 { virtual ~Page2(); };
-struct Page3 { virtual ~Page3(); };
 struct HistoryEntry { virtual ~HistoryEntry(); };
 
 struct EntryInfo {
@@ -69,14 +65,8 @@ extern "C" HistoryScreen * FUN_002ab724(HistoryScreen *self,short delete_flag)
       delete self->entry;
       self->entry = 0;
     }
-    if ((char *)self + 0x74 != (char *)0) {
-      FUN_000462a0(&self->label.r,0xffffffff);
-      FUN_00004138(&self->label.s,0);
-    }
-    if ((char *)self + 0x5c != (char *)0) {
-      FUN_000462a0(&self->text.r,0xffffffff);
-      FUN_00004138(&self->text.s,0);
-    }
+    self->label.~StrPair();
+    self->text.~StrPair();
     FUN_0001f0f0(self,0);
     if (0 < delete_flag) {
       FUN_00000a00(self);

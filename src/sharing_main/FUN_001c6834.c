@@ -1,38 +1,40 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c6834 end=0x001c68e8 symbol=FUN_001c6834 lang=c99 */
-/* Clone of src/eboot/FUN_001b8b48.c (hstclone.py tag s10172123g5r1s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_001b8b48.c (hstclone.py tag s10172123g5r1s): addresses substituted; a script of an AI agent then typed the members, so the text differs from that source; corrected by an AI agent (Claude Code, claude-opus-5-6): the object comes from its shared header; the arguments have names; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the address of a member is tested for null twice. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+#include "hst/state_obj.h"
 
-extern int DAT_003eaad8;
-extern int FUN_001c0010(void *table, int id);
-extern int FUN_001c0ce8(void *table, int param_2);
-extern void FUN_001c72f4(void *out, void *p60, void *p24, void *p32);
+extern char DAT_003eaad8[];
+extern int FUN_001c0010(void *sound, int handle);
+extern int FUN_001c0ce8(void *sound, int id);
 
-struct Info {
-    int p2;
-    int p3;
-    void *p100_a;
-    void *p100_b;
+/* Arguments handed to the registration helper. */
+struct RegisterArgs {
+    int id;
+    int count;
+    int *slot_a;                /* address of the stored handle */
+    int *slot_b;
 };
+extern void FUN_001c72f4(int *result, void *list, void **position, struct RegisterArgs *item);
 
-void FUN_001c6834(char *self, int param_2, int param_3)
+/* Stores a freshly created handle in the object, or registers through the helper when count > 0 or the old handle is live. */
+void FUN_001c6834(StateObj *self, int id, int count)
 {
-    struct Info info;
-    int local_28;
-    void *local_24;
-
-    if (param_3 <= 0 &&
-        (self + 100 == 0 ||
-         FUN_001c0010(&DAT_003eaad8, *(int *)(self + 100)) == 0)) {
-        int r = FUN_001c0ce8(&DAT_003eaad8, param_2);
-        if (self + 100 != 0) {
-            *(int *)(self + 100) = r;
+    struct RegisterArgs args;
+    int result_out;
+    void *position;
+    if (count <= 0 &&
+        (&self->handle64 == 0 ||
+         FUN_001c0010(DAT_003eaad8, self->handle64) == 0)) {
+        int handle = FUN_001c0ce8(DAT_003eaad8, id);
+        if (&self->handle64 != 0) {
+            self->handle64 = handle;
         }
     } else {
-        info.p2 = param_2;
-        info.p3 = param_3;
-        info.p100_a = self + 100;
-        info.p100_b = self + 100;
-        local_24 = self + 64;
-        FUN_001c72f4(&local_28, self + 60, &local_24, &info);
+        args.id = id;
+        args.count = count;
+        args.slot_a = &self->handle64;
+        args.slot_b = &self->handle64;
+        position = self->list3c.head;
+        FUN_001c72f4(&result_out, self->list3c.tag, &position, &args);
     }
 }

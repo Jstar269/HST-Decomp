@@ -1,10 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ca890 end=0x001ca92c symbol=FUN_001ca890 lang=c++ */
-/* Clone of src/eboot/pct_001bcaa8.cpp (hstclone.py tag c155507): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Twin of pct_001bca0c.cpp with the ratio taken from the object's fields at +0x30/+0x34 instead of
-   the +0x28/+0x2c globals pair; same inlined clamp (upper test spelled !(v > hi) for c.ngt.s/bc1tl)
-   and the same `int y = 0; y += ...;` zeroed accumulators that make MWCC emit `move a1,zero;
-   move a2,zero; addu`. */
+/* Clone of src/eboot/pct_001bcaa8.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the counters are added up in a loop over records, as in the EBOOT half; exact match verified; names and types await human review. */
+#include "hst/stat_record.h"
+
 extern float DAT_00391990;
 extern float DAT_00391994;
 
@@ -13,14 +10,23 @@ static inline float Clamp(float v, const float &lo, const float &hi)
   return v < lo ? lo : (!(v > hi) ? v : hi);
 }
 
-extern "C" float FUN_001ca890(int param_1)
+/* Percentage of two counters added up over `count` records, clamped to the two bounds; 0.0f when there is nothing to divide by. */
+static inline float Percent(const StatRecord *rec, int count)
 {
-  int y = 0;
-  int x = 0;
-  y += *(int *)(param_1 + 0x30);
-  x += *(int *)(param_1 + 0x34);
-  if (x != 0) {
-    return Clamp(100.0f * (float)y / (float)x, DAT_00391990, DAT_00391994);
+  int num = 0;
+  int den = 0;
+  for (int i = 0; i < count; i++, rec++) {
+    num += rec->unk30;
+    den += rec->unk34;
+  }
+  if (den != 0) {
+    return Clamp(100.0f * (float)num / (float)den, DAT_00391990, DAT_00391994);
   }
   return 0.0f;
+}
+
+/* The percentage of one record. */
+extern "C" float FUN_001ca890(StatRecord *rec)
+{
+  return Percent(rec, 1);
 }

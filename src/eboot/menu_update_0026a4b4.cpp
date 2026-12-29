@@ -1,6 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026a4b4 end=0x0026b25c symbol=FUN_0026a4b4 lang=c++ rodata=0x2ca904 */
-/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224; `c += rate * (target - c)` on a short closed it; matching idiom: #pragma opt_strength_reduction off keeps the index arithmetic in the loops); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (from the near miss of lane big-20261224; `c += rate * (target - c)` on a short closed it); corrected by an AI agent (Claude Code, claude-opus-5-6): the pad state is typed (hst/pad_state.h) and the size changes are plain products; the pragma is a setting of the original project; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
+#include "hst/pad_state.h"
 struct Rect {
   char pad[4];
   short x0;
@@ -48,7 +49,7 @@ struct Obj {
 extern "C" {
 extern void *DAT_003386c8;
 extern void *DAT_0034a120;
-extern char *DAT_002cfc8c;
+extern PadState *DAT_002cfc8c;
 extern unsigned char DAT_003417be;
 extern int DAT_0034179c;
 void FUN_00103128(Obj *);
@@ -96,8 +97,8 @@ static inline void EaseCenter(Rect *r, short target)
   SetCenter(r, c);
 }
 
-/* A 2-bit field of the settings. */
-static inline bool Flag() { return ((int)DAT_002cfc8c[0x8b] << 26) >> 30 != 0; }
+/* Whether the 2-bit field at 0x8b of the pad state is zero: the key that leaves the menu. */
+static inline bool PadLeaves() { return !DAT_002cfc8c->byte8b.st2; }
 
 /* One frame of the menu: eases its six pictures to their places and sizes, and acts on the chosen entry. */
 extern "C" void FUN_0026a4b4(Obj *self)
@@ -133,10 +134,10 @@ extern "C" void FUN_0026a4b4(Obj *self)
       }
       self->scales[j] = scale;
       r = self->rects[j];
-      r->x0 = (short)(int)((float)(int)r->x0 * scale);
-      r->x1 = (short)(int)((float)(int)r->x1 * scale);
-      r->y0 = (short)(int)((float)(int)r->y0 * scale);
-      r->y1 = (short)(int)((float)(int)r->y1 * scale);
+      r->x0 *= scale;
+      r->x1 *= scale;
+      r->y0 *= scale;
+      r->y1 *= scale;
       short y = self->ys[j];
       r = self->rects[j];
       {
@@ -197,10 +198,10 @@ extern "C" void FUN_0026a4b4(Obj *self)
       float scale = self->scales[j] + (target - self->scales[j]) * 0.7f;
       self->scales[j] = scale;
       r = self->rects[j];
-      r->x0 = (short)(int)((float)(int)r->x0 * scale);
-      r->x1 = (short)(int)((float)(int)r->x1 * scale);
-      r->y0 = (short)(int)((float)(int)r->y0 * scale);
-      r->y1 = (short)(int)((float)(int)r->y1 * scale);
+      r->x0 *= scale;
+      r->x1 *= scale;
+      r->y0 *= scale;
+      r->y1 *= scale;
       short y = self->ys[j];
       r = self->rects[j];
       {
@@ -270,7 +271,7 @@ extern "C" void FUN_0026a4b4(Obj *self)
         break;
       }
       self->sub->accepted = 0;
-    } else if (!s->moved && (Flag() ^ 1)) {
+    } else if (!s->moved && PadLeaves()) {
       FUN_001b1c44(&DAT_0034179c, 4);
       FUN_000114c0(self->selected, 0, 0x2c);
       FUN_0010b8cc(self->sub, 0, 0);
@@ -285,10 +286,10 @@ extern "C" void FUN_0026a4b4(Obj *self)
         }
         self->scales[i] = scale;
         r = self->rects[i];
-        r->x0 = (short)(int)((float)(int)r->x0 * scale);
-        r->x1 = (short)(int)((float)(int)r->x1 * scale);
-        r->y0 = (short)(int)((float)(int)r->y0 * scale);
-        r->y1 = (short)(int)((float)(int)r->y1 * scale);
+        r->x0 *= scale;
+        r->x1 *= scale;
+        r->y0 *= scale;
+        r->y1 *= scale;
         short y = self->ys[i];
         r = self->rects[i];
         {

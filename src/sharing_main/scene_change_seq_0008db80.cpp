@@ -1,22 +1,14 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008db80 end=0x0008e25c symbol=FUN_0008db80 lang=c++ rodata=0x002ce87c */
-/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); corrected by an AI agent (Claude Code, claude-opus-5-6): SceneSeq and its getter in place of a second view of the record; exact match verified; names and types await human review. */
 /* Debug-build twin of src/eboot/scene_change_seq_0008c434.cpp: same source plus the Menu.cpp ASSERT(0) (line 1232)
    after the error print; the three FUN_001cf798 call sites are two distinct constructors here (one object is
    0x50 bytes instead of 0x40). */
 
+#include "hst/scene_seq.h"
+
 struct Scene;
 struct SceneMgr;
 
-struct Seq {
-    char pad0[0x9c0];
-    int next;
-    char pad9c4[4];
-    unsigned char change;
-};
-
-/* Same layout as Seq: retail re-reads next for the error print instead of reusing the switch value, which
-   MWCC only does when the two accesses go through different (identical) struct types. */
-struct SeqB { char pad0[0x9c0]; int next; };
 struct Game { char pad0[0x28]; int m28; };
 
 extern SceneMgr *DAT_003e1a08;
@@ -110,7 +102,7 @@ struct Scene01 {
         FUN_0001ef34(DAT_003e1a08, s);                \
     }
 
-extern "C" void FUN_0008db80(Seq *self)
+extern "C" void FUN_0008db80(SceneSeq *self)
 {
     if (self->change) {
         self->change = 0;
@@ -248,7 +240,7 @@ extern "C" void FUN_0008db80(Seq *self)
             break;
         case 0: case 2: case 0xf: case 0x10: case 0x11: case 0x20:
         default:
-            FUN_0008d950(DAT_00378790, FUN_00244178(((SeqB *)self)->next));
+            FUN_0008d950(DAT_00378790, FUN_00244178(GetNextSequence(self)));
             HST_ASSERT(0, DAT_00378758, 1232);
             break;
         }

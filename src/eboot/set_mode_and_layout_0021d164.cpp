@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d164 end=0x0021d340 symbol=FUN_0021d164 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array; exact match verified; names and types await human review. */
 #include "hst/parts_pane.h"
 
 /* 8-byte entry of the table at DAT_0034b5d4; the low nibble (signed) picks the variant. */
@@ -62,22 +62,22 @@ extern "C" void FUN_0021d164(PartsPane *self, int mode)
     self->active = 1;
     FUN_0021d3f8(self);
     int a = DAT_002f0590 + self->variant;
-    PaneItem *it = self->item[1];
+    PaneItem *it = self->item.item[1];
     it->unk24 = a;
     it->unk28 = a;
     int b = DAT_002f05b4 + self->variant;
-    PaneItem *it2 = self->item[4];
+    PaneItem *it2 = self->item.item[4];
     it2->unk24 = b;
     it2->unk28 = b;
     int c = DAT_002f05d8 + self->variant;
-    PaneItem *it3 = self->item[7];
+    PaneItem *it3 = self->item.item[7];
     it3->unk24 = c;
     it3->unk28 = c;
     int i = 0;
     do {
-        self->layer[i]->unk60 = DAT_0034a1a0;
-        self->layer[i]->unk64 = DAT_0034a1a4 + DAT_002f05ec[self->selected];
-        self->layer[i]->unk78 = Clamp(DAT_0034a1b0, DAT_002f0618, DAT_002f061c);
+        self->layer.item[i]->unk60 = DAT_0034a1a0;
+        self->layer.item[i]->unk64 = DAT_0034a1a4 + DAT_002f05ec[self->selected];
+        self->layer.item[i]->unk78 = Clamp(DAT_0034a1b0, DAT_002f0618, DAT_002f061c);
         i++;
     } while (i < PARTS_LAYER_COUNT);
     FUN_00103480(self);

@@ -1,8 +1,16 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ada38 end=0x000ade4c symbol=FUN_000ada38 lang=c++ */
-/* Clone of src/eboot/blend_band_check_000ab044.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Near-miss wip of the Sharing twin hstp_trans_main 0x000ada38 (unreviewed) restructured by an AI agent: the blend test is a static inline bool Inside() ending in an if/else-assigned bool r, the second part a nested inline Second() (inline_depth(8)) with an if/else-assigned bool r, joined with ||; matching idiom: if/else bool r in both helpers; exact match verified; names and types await human review. */
+/* Clone of src/eboot/blend_band_check_000ab044.cpp (hstclone.py tag clean-pilot-20261227): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): use PlayerAI swing level and character reach for the two bands; corrected by an AI agent (Claude Code, claude-opus-5-6): both helpers are plain early returns; the outer band calls the blended test again because it is a test of its own (0xa8de8 is that test out of line); exact match verified; names and types await human review. */
 #pragma inline_depth(8)
+#define Vec4Add FUN_00022440
+#define Vec4Sub FUN_0002245c
+#define Vec4Mul FUN_00022478
+#include "hst/player_ai.h"
+
+struct CharaRecord {
+    char pad0[0x2c];
+    float reachSide;  /* 0x2c, centimetres */
+};
+
 extern "C" {
 extern float DAT_0037acb4;
 extern char DAT_003ea460[];
@@ -10,10 +18,10 @@ extern int DAT_003ea5c4;
 extern int DAT_003ea5c8;
 extern float DAT_003ea5d4;
 extern float DAT_003ea5dc;
-extern int FUN_000b6e80(int);
+extern CharaRecord *FUN_000b6e80(PlayerAI *);
 extern float FUN_0016e74c(char *, int);
-extern float FUN_001709a0(int, int);
-extern float FUN_001709e8(int, int);
+extern float FUN_001709a0(CharaRecord *, int);
+extern float FUN_001709e8(CharaRecord *, int);
 extern float fabsf(float);
 }
 
@@ -22,7 +30,8 @@ static inline float Min(const float &a, const float &b)
   return !(a > b) ? a : b;
 }
 
-static inline bool Inside(int param_1, float *param_2)
+/* True when the ball is within the blended reach: the reach shrinks with the time it is met too early or too late. */
+static inline bool Inside(PlayerAI *obj, float *off)
 {
   float v;
   float res;
@@ -31,7 +40,7 @@ static inline bool Inside(int param_1, float *param_2)
   float w1;
   float blend;
 
-  v = param_2[2] - DAT_003ea5dc * 0.01f;
+  v = off[2] - DAT_003ea5dc * 0.01f;
   res = 0.0f;
   av = fabsf(v);
   if (av > FUN_0016e74c(DAT_003ea460, 0) * 0.01f) {
@@ -51,30 +60,24 @@ static inline bool Inside(int param_1, float *param_2)
     }
     res = Min(q, DAT_0037acb4);
   }
-  w1 = FUN_001709e8(FUN_000b6e80(param_1), *(int *)(param_1 + 0x440)) * 0.01f;
-  w2 = FUN_001709a0(FUN_000b6e80(param_1), *(int *)(param_1 + 0x440)) * 0.01f;
-  blend = (1.0f - (w2 + res * (w1 - w2))) * (*(float *)(FUN_000b6e80(param_1) + 0x2c) * 0.01f);
-  bool r;
-  if (fabsf(param_2[0]) < blend) {
-    r = true;
-  } else {
-    r = false;
-  }
-  return r;
+  w1 = FUN_001709e8(FUN_000b6e80(obj), obj->swingLevel) * 0.01f;
+  w2 = FUN_001709a0(FUN_000b6e80(obj), obj->swingLevel) * 0.01f;
+  blend = (1.0f - (w2 + res * (w1 - w2))) * (FUN_000b6e80(obj)->reachSide * 0.01f);
+  if (fabsf(off[0]) < blend)
+    return true;
+  return false;
 }
 
-static inline bool Second(int param_1, float *param_2)
+/* The test of the function 0xab7dc: within the full reach, but not within the blended one. */
+static inline bool InsideOuterBand(PlayerAI *obj, float *off)
 {
-  bool r;
-  if (fabsf(param_2[0]) < *(float *)(FUN_000b6e80(param_1) + 0x2c) * 0.01f && !Inside(param_1, param_2)) {
-    r = true;
-  } else {
-    r = false;
-  }
-  return r;
+  if (fabsf(off[0]) < FUN_000b6e80(obj)->reachSide * 0.01f && !Inside(obj, off))
+    return true;
+  return false;
 }
 
-extern "C" bool FUN_000ada38(int param_1, float *param_2)
+/* True when the offset is inside the blended band, or inside the plain band but not the blended one. */
+extern "C" bool FUN_000ada38(PlayerAI *obj, float *off)
 {
-  return Inside(param_1, param_2) || Second(param_1, param_2);
+  return Inside(obj, off) || InsideOuterBand(obj, off);
 }

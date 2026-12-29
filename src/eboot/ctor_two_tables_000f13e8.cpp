@@ -1,17 +1,27 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f13e8 end=0x000f1560 symbol=FUN_000f13e8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): typed parts, models and digit settings, indexed in plain loops; the layer of a row is read into a local, the fixed parts are read from the item array of the list; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
+
+class Base2;
+struct Entry;
+typedef struct DigitSettings {
+    char pad00[0xb8];
+    int unkb8;
+    int unkbc;
+} DigitSettings;
+
 extern int DAT_00307874;
 extern int DAT_002d776c;
-extern int DAT_002d6c9c;
-extern int DAT_002d75d8;
-extern int DAT_002d76ac;
-extern int DAT_00338b44;
+extern float DAT_002d6c9c;
+extern int DAT_002d75d8[];
+extern Entry DAT_002d76ac[];
+extern DigitSettings *DAT_00338b44;
 extern "C" void FUN_00102e38(void *);
 extern "C" void FUN_00104118(void *, void *, int);
 extern "C" void FUN_00103540(void *, float);
 extern "C" void FUN_001037c8(void *, int);
-extern "C" int FUN_001039d8(void *, int, int);
-extern "C" int FUN_001026b8(int, int);
+extern "C" Base2 *FUN_001039d8(void *, int, int);
+extern "C" PaneItem *FUN_001026b8(Base2 *, int);
 extern "C" void FUN_00103480(void *);
 extern "C" void FUN_000f1568(void *);
 
@@ -19,6 +29,8 @@ class Base2 {
 public:
     virtual void m0();
     virtual void m1(int v);
+    char pad04[0x5c];
+    float unk60;
 };
 
 #define PART_COUNT 4      /* layout parts loaded from the first table */
@@ -37,8 +49,8 @@ struct Entry {
 struct Self {
     void *vt;
     char pad[0x50];
-    int part[PART_COUNT];     /* 0x54 */
-    int model[MODEL_COUNT];   /* 0x64 */
+    PANE_LIST(Base2 *, part, PART_COUNT); /* 0x54 */
+    PANE_LIST(PaneItem *, model, MODEL_COUNT);   /* 0x64 */
     int digitA;               /* 0xa4 first config value modulo 10 */
     int digitB;               /* 0xa8 second config value modulo 10 */
     int unkac;                /* 0xac */
@@ -52,37 +64,26 @@ extern "C" Self *FUN_000f13e8(Self *self) {
     FUN_00102e38(self);
     self->vt = &DAT_00307874;
     FUN_00104118(self, &DAT_002d776c, 0);
-    FUN_00103540(self, *(float *)&DAT_002d6c9c);
+    FUN_00103540(self, DAT_002d6c9c);
     FUN_001037c8(self, INIT_ID);
-    int i = 0;
-    int *tab = (int *)&DAT_002d75d8;
-    int off = 0;
-    do {
-        *(int *)((unsigned int)self + off + 0x54) = FUN_001039d8(self, *tab, 0);
-        i++;
-        tab++;
-        off += 4;
-    } while (i < PART_COUNT);
-    int k = 0;
-    Entry *e = (Entry *)&DAT_002d76ac;
-    int off2 = 0;
-    do {
-        int *n = (int *)FUN_001026b8(self->part[e->idx], e->id);
-        *(int *)((unsigned int)self + off2 + 0x64) = (int)n;
-        e->out = n[9];
-        k++;
-        off2 += 4;
-        e++;
-    } while (k < MODEL_COUNT);
-    int a = *(int *)(DAT_00338b44 + 0xb8);
+    for (int i = 0; i < PART_COUNT; i++) {
+        self->part[i] = FUN_001039d8(self, DAT_002d75d8[i], 0);
+    }
+    for (int k = 0; k < MODEL_COUNT; k++) {
+        int layer = DAT_002d76ac[k].idx;
+        PaneItem *item = FUN_001026b8(self->part[layer], DAT_002d76ac[k].id);
+        self->model[k] = item;
+        DAT_002d76ac[k].out = item->unk24;
+    }
+    int a = DAT_00338b44->unkb8;
     self->digitA = a % DIGIT_BASE;
-    int b = *(int *)(DAT_00338b44 + 0xbc);
+    int b = DAT_00338b44->unkbc;
     self->digitB = b % DIGIT_BASE;
-    ((Base2 *)self->part[2])->m1(1);
+    self->part.item[2]->m1(1);
     self->unkac = 0;
     self->unkb0 = 0;
     self->unkb4 = 0;
-    *(float *)(self->part[2] + 0x60) = PART2_VALUE;
+    self->part.item[2]->unk60 = PART2_VALUE;
     FUN_00103480(self);
     FUN_000f1568(self);
     return self;

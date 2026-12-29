@@ -1,20 +1,21 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b1a18 end=0x001b1a70 symbol=FUN_001b1a18 lang=c99 */
-/* Clone of src/eboot/set_current_id_001a444c.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: FUN_00177c64 takes an int first parameter (no seh, the short cast dropped); exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/set_current_id_001a444c.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: FUN_00177c64 takes an int first parameter (no seh, the short cast dropped); readability pass; exact match verified; names and types await human review. */
+#include "hst/slot_select.h"
 
 extern int FUN_001776f8(void);
-extern void FUN_00177c64(int param_1,u8 param_2);
+extern void FUN_00177c64(int id,u8 wasUnset);
 
-void FUN_001b1a18(int param_1)
+/* Apply the second list's selected id; a random one when it is unset. */
+void FUN_001b1a18(SlotSelect *self)
 {
-  bool bVar1;
-  int iVar2;
+  bool wasUnset;
+  int id;
   
-  iVar2 = **(int **)(*(int *)(param_1 + 900) + *(int *)(param_1 + 0x300) * 4);
-  bVar1 = iVar2 == -1;
-  if (bVar1) {
-    iVar2 = FUN_001776f8();
+  id = *self->idTable[self->listCursor.index];
+  wasUnset = id == SLOT_SELECT_ID_NONE;
+  if (wasUnset) {
+    id = FUN_001776f8();
   }
-  FUN_00177c64(iVar2,(u8)(bVar1));
+  FUN_00177c64(id,(u8)(wasUnset));
 }

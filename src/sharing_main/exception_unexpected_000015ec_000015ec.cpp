@@ -1,5 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000015ec end=0x000017b0 symbol=FUN_000015ec lang=c++ data=0x003741a0 */
-/* Reconstruction by an AI agent: port of exception_unexpected_000015ec.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
+/* Reconstruction by an AI agent (tool not recorded): port of exception_unexpected_000015ec.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the readers of a type list are in the shared header; exact match verified; names and types await human review. Part of CodeWarrior's C++ runtime (0x6e8 to 0x3000 of both game modules). MATCH-PENDING matching idiom: the double negation of IsOtherType (the plain test gives other code). */
+
 /* Exception runtime: a function let an exception out that its specification does not allow. Runs the installed handler;
    what the handler throws goes on when the specification allows it, std::bad_exception goes out in its place when the
    specification allows that one, and else the program ends. */
@@ -8,7 +9,6 @@
 extern "C" {
 unsigned char *FUN_000010dc(unsigned char *p, unsigned *out);   /* unsigned number of 1 to 4 bytes */
 unsigned char *FUN_00001040(unsigned char *p, unsigned *out);   /* the other kind of number, the same length */
-int FUN_00000c7c(const char *thrown, const char *caught, int *offset);  /* may the type be caught as the other */
 void FUN_00000e9c();                                            /* the installed handler */
 void FUN_00000ec0();                                            /* terminate */
 }
@@ -26,30 +26,6 @@ public:
     virtual ~bad_exception();
     virtual const char *what() const;
 };
-}
-
-/* An address that is stored without alignment. */
-static inline unsigned ReadAddress(const unsigned char *p)
-{
-    return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
-}
-
-static inline bool IsOtherType(const char *type, const char *const *caught, int *offset)
-{
-    return !(FUN_00000c7c(type, *caught, offset) != 0);
-}
-
-static inline bool IsAllowed(const Specification *spec, const char *type)
-{
-    unsigned char *p = spec->types;
-    for (unsigned i = 0; i < spec->count; i++) {
-        const char *allowed = (const char *)ReadAddress(p);
-        int offset;
-        if (!IsOtherType(type, &allowed, &offset))
-            return true;
-        p += 4;
-    }
-    return false;
 }
 
 extern "C" void FUN_000015ec(UnexpectedRecord *record)

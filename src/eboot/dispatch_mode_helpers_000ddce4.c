@@ -5,15 +5,19 @@
 extern void FUN_000ddd54(int);
 extern void FUN_000ddd5c(int);
 
-void FUN_000ddce4(int param_1)
+struct Unk_000ddce4 {
+    char pad0[0x3c];
+    int unk3c;
+};
+void FUN_000ddce4(struct Unk_000ddce4 *param_1)
 {
-  int mode = *(int *)(param_1 + 0x3c);
+  int mode = param_1->unk3c;
   if (mode == 4) return;
   if (mode == 3) return;
   switch (mode) {
     case 0: break;
-    case 1: FUN_000ddd54(param_1); break;
-    case 2: FUN_000ddd5c(param_1); break;
+    case 1: FUN_000ddd54((int)param_1); break;
+    case 2: FUN_000ddd5c((int)param_1); break;
     default: break;
   }
 }

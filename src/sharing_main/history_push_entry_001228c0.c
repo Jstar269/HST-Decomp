@@ -1,14 +1,10 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001228c0 end=0x00122a74 symbol=FUN_001228c0 lang=c99 */
-/* Reconstruction by an AI agent: port of history_push_entry_001178f0.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of history_push_entry_001178f0.c from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the game object is the Scene of hst/scene.h; the step of the ring index and the value are written once; exact match verified; names and types await human review. */
 
+#include "hst/scene.h"
 #include "hst/wheel_state.h"
 
-struct GameSys {
-  char pad00[0x3c];
-  int state; /* 0x3c */
-};
-
-extern struct GameSys *DAT_003e19f0;
+extern Scene *DAT_003e19f0;
 extern const char DAT_0038024c[];
 extern const char DAT_00380298[];
 extern const char DAT_00380310[];
@@ -18,14 +14,12 @@ extern void FUN_00121eb4(const char *, ...);
 void FUN_001228c0(WheelState *self, const WheelEntry *src, int value, int reset)
 {
   WheelEntry *entry;
-  int next;
-  int idx;
   int idx2;
 
   if (DAT_003e19f0->state == 7) {
     return;
   }
-  if (!(self->unk3c == 1 || self->unk3c == 2)) {
+  if (self->unk3c != 1 && self->unk3c != 2) {
     FUN_00121eb4(DAT_0038024c, DAT_00380310, DAT_00380298, 413);
     for (;;) {
     }
@@ -40,16 +34,11 @@ void FUN_001228c0(WheelState *self, const WheelEntry *src, int value, int reset)
     self->unk64 = -1;
     self->unk6c = -1;
     self->unk40 = 0;
-    self->unk54 = value;
   }
-  else {
-    self->unk54 = value;
-  }
-  next = self->unk5c + 1;
-  idx = next % WHEEL_SLOTS;
-  self->unk5c = next;
-  self->unk5c = idx;
-  entry = &self->ring[idx];
+  self->unk54 = value;
+  self->unk5c++;
+  self->unk5c %= WHEEL_SLOTS;
+  entry = &self->ring[self->unk5c];
   entry->unk60 = value;
   entry->unk61 = reset;
   entry->unk00 = src->unk00;

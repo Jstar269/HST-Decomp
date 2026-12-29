@@ -19,13 +19,13 @@ void FUN_0011b7f0(TickObj *self)
   }
   TickQueue *queue = (TickQueue *)&self->owner->deque2f8;
   if (queue->length != 0) {
-    TickEntry *e = (TickEntry *)((char *)queue->blocks[(queue->head + queue->first / TICK_BLOCK_ELEMS) % queue->capacity] + (queue->first % TICK_BLOCK_ELEMS) * 0xc);
+    TickEntry *e = &queue->blocks[(queue->head + queue->first / TICK_BLOCK_ELEMS) % queue->capacity][queue->first % TICK_BLOCK_ELEMS];
     self->cur.kind = e->kind;
     self->cur.unk4 = e->unk4;
     self->cur.value = e->value;
     FUN_0011cd48(queue);
     if (queue->length != 0) {
-      TickEntry *e2 = (TickEntry *)((char *)queue->blocks[(queue->head + queue->first / TICK_BLOCK_ELEMS) % queue->capacity] + (queue->first % TICK_BLOCK_ELEMS) * 0xc);
+      TickEntry *e2 = &queue->blocks[(queue->head + queue->first / TICK_BLOCK_ELEMS) % queue->capacity][queue->first % TICK_BLOCK_ELEMS];
       self->next.kind = e2->kind;
       self->next.unk4 = e2->unk4;
       self->next.value = e2->value;

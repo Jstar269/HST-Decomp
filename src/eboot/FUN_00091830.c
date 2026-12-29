@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091830 end=0x000918ac symbol=FUN_00091830 lang=c99 */
 /* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
-#include "hst/model_set_full.h"
+#include "hst/model_set.h"
 
 extern u8 DAT_00307264;
 extern void FUN_00091af4();
@@ -8,11 +8,11 @@ extern void FUN_00091cbc();
 extern u32 * FUN_0009444c();
 
 /* Constructor: set the vtable, build the two bone sub-objects and the default vectors. */
-ModelSetFull * FUN_00091830(ModelSetFull *self)
+ModelSet * FUN_00091830(ModelSet *self)
 {
   self->vtbl = &DAT_00307264;
-  FUN_0009444c(self->boneA);
-  FUN_0009444c(self->boneB);
+  FUN_0009444c(self->unk80);
+  FUN_0009444c(self->unkb0);
   self->level = 0;
   self->vecA[0] = -1.0f;
   self->vecA[1] = -1.0f;

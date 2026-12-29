@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00207ae0 end=0x0020b600 symbol=FUN_00207ae0 lang=c++ rodata=0x002c9414 */
-/* Reconstruction by an AI agent from the disassembly; MATCH-PENDING matching idiom: the null test in GetPlace leaves no code, but without it the compiler drops the unused stores to the copied path point that retail keeps; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the state of a path point is an enum and its copy is the compiler's own, in place of a null test that kept the copy; MATCH-PENDING matching idiom: WayOf only passes on to StepOf (without it the frame differs), and the wait after a hit tests `swinging` a second time where it is already known; exact match verified; names and types await human review. */
 /* PlayerAI: one frame of a computer player during a rally. Keeps count of what the opponent does, chooses the place for
    the next hit, waits for the ball, picks the kind of the shot and its aim, and in doubles shares the court with the
    partner. The pad it fills in is handed to the same code that reads a human's. */
@@ -141,7 +141,7 @@ Vec4 AimStick(PlayerAI *, AiPad *, const Vec4 *, const Vec4 *, float *, float *)
 Vec4 ShotError(PlayerAI *, const Vec4 &, const Vec4 &, float, float, int, int, int, int, int, int, int, int, int);
 float AimDepth(PlayerAI *, float);
 float AimWidth(PlayerAI *, float);
-int IsLowBall(PlayerAI *, const Vec4 *);
+int IsLowBall(PlayerAI *, const Vec4 &);
 Vec4 Subtract(const Vec4 &, const Vec4 &);
 Vec4 Multiply(const Vec4 &, const Vec4 &);
 int IsVolley(PlayerAI *, const Vec4 *, const Vec4 *, int);
@@ -257,24 +257,17 @@ static inline void ThinkAgain(PlayerAI *self)
     self->state = RULES->IsSingles() ? AI_THINK : AI_THINK_PAIR;
 }
 
-/* Where the ball is at a point of its path. */
-static inline void GetPlace(const PathPoint *point, Vec4 *place)
-{
-    if (point)
-        *place = point->pos;
-}
-
 static inline void Press(AiPad &pad, int shot)
 {
     switch (shot) {
     case SHOT_TOP:
-        pad.pad.byte8b.st1 = 0;
+        pad.byte8b.st1 = 0;
         break;
     case SHOT_SLICE:
-        pad.pad.byte8b.st2 = 0;
+        pad.byte8b.st2 = 0;
         break;
     case SHOT_LOB:
-        pad.pad.byte8b.st0 = 0;
+        pad.byte8b.st0 = 0;
         break;
     }
 }
@@ -414,9 +407,9 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
         self->unk868 = 0;
         if ((self->side ^ 1) != ball->side) {
             if (!FUN_000b33d0(self) && RULES->rally == 0 && GAME->ball->state != BALL_SERVE && Rand01() < 1.0f / 150.0f)
-                pad.pad.byte8b.st1 = 0;
+                pad.byte8b.st1 = 0;
             if (RULES->IsSingles() && self->active && ball->state == BALL_SERVE && ball->frame == 0
-                && Chance(MaxOdds(DAT_002ef7e8, BaseParam(self)->serveDash + OwnParam(self)->serveDash))) {
+                && Chance(MaxOdds(DAT_002ef7e8, BaseParam(self)->pair.serveDash + OwnParam(self)->pair.serveDash))) {
                 Vec4 way = *ModelPlace(GAME->player[RULES->server]->model) * self->dir - self->pos;
                 Vec4Normalize(&way, &way);
                 way.w = 0.0f;
@@ -610,8 +603,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
             frame += self->unk8cc;
         frame = MinRef(track.path.Size() - 1, frame);
         PathPoint point = track.path.At(frame);
-        Vec4 pos;
-        GetPlace(&point, &pos);
+        Vec4 pos = point.pos;
         Vec4 from = pos * self->dir;
         if (self->dir.z * ball->pos.z >= 0.0f)
             break;
@@ -710,7 +702,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
                         self->aim.x = AimWidth(self, -(float)Sign(enemyX));
                         break;
                     }
-                    if (IsLowBall(self, &Vec4(from.y, from.y, from.y, from.y))
+                    if (IsLowBall(self, Vec4(from.y, from.y, from.y, from.y))
                         && Chance(MaxOdds(DAT_002ef818, BaseParam(self)->lowBall + OwnParam(self)->lowBall))) {
                         self->aim.z = AimDepth(self, 1.0f);
                         break;
@@ -809,8 +801,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
                 }
             }
             PathPoint point = track.path.At(ball->frame + LEAD);
-            Vec4 pos;
-            GetPlace(&point, &pos);
+            Vec4 pos = point.pos;
             Vec4 from = pos * self->dir;
             int angle = SwingAngle(self, &from, &there, self->shot);
             int side = ForehandFor(self, ball);
@@ -830,8 +821,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
             frame += self->unk8cc;
             frame = MinRef(track.path.Size() - 1, frame);
             PathPoint point = track.path.At(frame);
-            Vec4 place;
-            GetPlace(&point, &place);
+            Vec4 place = point.pos;
             float turn = 0.0f;
             float power = 0.0f;
             AimStick(self, &pad, &place, &self->aim, &turn, &power);
@@ -846,8 +836,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
             frame += self->unk8cc;
             frame = MinRef(track.path.Size() - 1, frame);
             PathPoint point = track.path.At(frame);
-            Vec4 place;
-            GetPlace(&point, &place);
+            Vec4 place = point.pos;
             float turn = 0.0f;
             float power = 0.0f;
             AimStick(self, &pad, &place, &self->aim, &turn, &power);
@@ -869,9 +858,9 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
                     self->timer = (int)Max(DAT_002ef82c, BaseParam(self)->outWait + OwnParam(self)->outWait);
             } else {
                 if (InCourt(self, &self->pos))
-                    self->timer = (int)Max(DAT_002ef830, PairOdds(self)->inWait + OwnParam(self)->pairInWait);
+                    self->timer = (int)Max(DAT_002ef830, PairOdds(self)->inWait + OwnParam(self)->pair.inWait);
                 else
-                    self->timer = (int)Max(DAT_002ef834, PairOdds(self)->outWait + OwnParam(self)->pairOutWait);
+                    self->timer = (int)Max(DAT_002ef834, PairOdds(self)->outWait + OwnParam(self)->pair.outWait);
             }
             self->state = AI_AFTER_WAIT;
         }
@@ -963,7 +952,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
             Vec4 from = point.pos * self->dir;
             int forehand = ForehandFor(self, ball);
             if (partner->pos.z < self->pos.z && InCourt(self, &self->pos)) {
-                if (Chance(Max(DAT_002ef840, PairOdds(self)->slice + OwnParam(self)->pairSlice))
+                if (Chance(Max(DAT_002ef840, PairOdds(self)->slice + OwnParam(self)->pair.slice))
                     && InAngle(self, &from, &self->pos, 0)) {
                     float side = Sign(self->pos.x - partner->pos.x);
                     float ballSide = Sign(from.x - self->pos.x);
@@ -973,7 +962,7 @@ extern "C" void FUN_00207ae0(PlayerAI *self)
                             slice = hit = true;
                     }
                 }
-                if (Chance(Max(DAT_002ef844, BaseParam(self)->pairHelp + OwnParam(self)->pairHelp))) {
+                if (Chance(Max(DAT_002ef844, BaseParam(self)->pair.help + OwnParam(self)->pair.help))) {
                     PathPoint own;
                     if (!PredictHit(partner, &own, ball, partner->pos * partner->Dir(), 1, 0)) {
                         static const int shots[SHOT_KINDS] = { SHOT_SLICE, SHOT_LOB, SHOT_TOP };

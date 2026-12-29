@@ -1,6 +1,6 @@
 {
  "schema": "hst-decomp.milestone-record.v1",
- "generated": "2026-12-27",
+ "generated": "2026-12-29",
  "milestones": [
   {
    "id": "inventory",
@@ -13,40 +13,40 @@
   {
    "id": "game-code",
    "title": "Game code matched",
-   "progress": 96.62993542106888,
-   "detail": "5,209,544 of 5,391,232 code bytes (371,848 B of Sony code kept out of this repository are not counted)",
+   "progress": 98.44752986566122,
+   "detail": "5,209,544 of 5,291,696 code bytes (471,384 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "all-code",
    "title": "All code matched",
-   "progress": 94.49000676179614,
-   "detail": "5,209,544 of 5,513,328 code bytes (376,360 B of Sony code kept out of this repository are not counted)",
+   "progress": 96.22726547307322,
+   "detail": "5,209,544 of 5,413,792 code bytes (475,896 B of Sony code kept out of this repository are not counted)",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-rebuild",
    "title": "PSP rebuild",
-   "progress": 80.05657585914027,
-   "detail": "7,012,892 of 8,759,920 image bytes from source in the whole-module build",
+   "progress": 80.99159344435536,
+   "detail": "7,014,183 of 8,660,384 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "psp-moddable",
    "title": "Moddable PSP rebuild",
-   "progress": 79.86177955963068,
-   "detail": "6,995,828 of 8,759,920 image bytes from source in the relocated build",
+   "progress": 80.80943062109024,
+   "detail": "6,998,407 of 8,660,384 image bytes from source in the relocated build",
    "reached": null,
    "regressed": false
   },
   {
    "id": "full-rebuild",
    "title": "Every module rebuilt",
-   "progress": 80.05657585914027,
-   "detail": "7,012,892 of 8,759,920 image bytes from source in the whole-module build",
+   "progress": 80.99159344435536,
+   "detail": "7,014,183 of 8,660,384 image bytes from source in the whole-module build",
    "reached": null,
    "regressed": false
   },
@@ -62,7 +62,7 @@
    "id": "platform-layer",
    "title": "Platform layer",
    "progress": 3.4615384615384617,
-   "detail": "9 of 260 imported system functions complete in Nakagawa; 249 partial or unreviewed, 1 refused or fake, 1 missing",
+   "detail": "9 of 260 imported system functions complete in Nakagawa; 251 partial or unreviewed, 0 refused or fake, 0 missing",
    "reached": null,
    "regressed": false
   },

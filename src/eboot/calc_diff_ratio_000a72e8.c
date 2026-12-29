@@ -1,30 +1,32 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a72e8 end=0x000a73e0 symbol=FUN_000a72e8 lang=c99 */
-/* Clone of src/sharing_main/calc_diff_ratio_000a9cb0.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-// Compute scaled relative difference ratio between two entries
+/* Clone of src/sharing_main/calc_diff_ratio_000a9cb0.c (hstclone.py tag u4r2e): addresses substituted; a script of an AI agent then typed the members, so the text differs from that source; corrected by an AI agent (Claude Code, claude-opus-5-6): the shared vector and player types in place of three private structs; exact match verified; names and types await human review. */
+#include "hst/chara_player.h"
+#include "hst/vec.h"
 
-#include "hst/types.h"
+#define PERCENT 0.01f
 
 extern float DAT_0034129c;
-extern int FUN_000b3c68(int);
-extern float FUN_001640d0(int, u32, u32);
-extern float FUN_00164290(int, u32);
+extern int FUN_000b3c68(CharaPlayer *self);
+extern float FUN_001640d0(int chara, short *shape, int kind);
+extern float FUN_00164290(int chara, short *shape);
 
-float FUN_000a72e8(int param_1,int param_2,int param_3,u32 param_4)
+/* Time in which the player covers the distance between two places along z, in steps of the first and the next reach. */
+float FUN_000a72e8(CharaPlayer *self, const Float4 *from, const Float4 *to, int kind)
 {
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  
-  fVar3 = FUN_001640d0(FUN_000b3c68(param_1), *(u32 *)(param_1 + 0x154), param_4) * 0.01f;
-  fVar4 = FUN_00164290(FUN_000b3c68(param_1), *(u32 *)(param_1 + 0x154)) * 0.01f;
-  fVar6 = *(float *)(param_2 + 8);
-  fVar6 -= *(float *)(param_3 + 8) + DAT_0034129c * 0.01f;
-  fVar5 = fVar6 / fVar3;
-  if ((int)fVar5 != 0) {
-    float sign = (float)((fVar6 < 0.0f) ? -1 : 1);
-    float step = -fVar3 + fVar4;
-    fVar5 = (fVar6 + step * sign) / fVar4;
+  float first;
+  float next;
+  float ratio;
+  float distance;
+
+  first = FUN_001640d0(FUN_000b3c68(self), self->chara, kind) * PERCENT;
+  next = FUN_00164290(FUN_000b3c68(self), self->chara) * PERCENT;
+  distance = from->z;
+  distance -= to->z + DAT_0034129c * PERCENT;
+  ratio = distance / first;
+  if ((int)ratio != 0) {
+    float sign = (float)((distance < 0.0f) ? -1 : 1);
+    float step = -first + next;
+    ratio = (distance + step * sign) / next;
   }
-  return fVar5;
+  return ratio;
 }

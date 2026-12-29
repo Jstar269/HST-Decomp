@@ -1,15 +1,12 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ade4c end=0x000ae098 symbol=FUN_000ade4c lang=c++ */
 /* Clone of src/eboot/clamped_input_outer_band_check_000ab458.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6); MATCH-PENDING matching idiom: the vector type has its y/z/w tail in a sub-struct, which reproduces the lwc1/swc1 for x plus the byte copy of the tail; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): a plain vector type; the input is read by a function of its own; exact match verified; names and types await human review. */
 /* Reads a vector (FUN_0002245c), clamps x to the side-dependent bound DAT_0037acac / DAT_0037acb0, and asks
    FUN_000ada38 about it; if that passes, returns 1 when y lies above -(0.01 * ctx->unk3c) and below zero but
    outside the inner band above -(0.01 * ctx->unk24). */
-struct VecTail { float y, z, w; };
 struct Vec4 {
-    float x;
-    VecTail t;
+    float x, y, z, w;
     Vec4() {}
-    Vec4(const Vec4 &o) : x(o.x), t(o.t) {}
 };
 
 struct Limits {
@@ -36,12 +33,16 @@ static inline const T &max(const T &a, const T &b) { return (a < b) ? b : a; }
 template <typename T>
 static inline const T &min(const T &a, const T &b) { return (b < a) ? b : a; }
 
+static inline Vec4 GetInput()
+{
+    Vec4 v;
+    FUN_0002245c(&v);
+    return v;
+}
+
 static inline Vec4 GetClampedInput(Unit *self, unsigned char side)
 {
-    Vec4 r;
-    Vec4 raw;
-    FUN_0002245c(&raw);
-    r = raw;
+    Vec4 r = GetInput();
     if (side == (self->unk150 == 0)) {
         r.x = max(DAT_0037acac, r.x);
     } else {
@@ -54,7 +55,7 @@ static inline bool InInnerBand(Unit *self, Vec4 *v)
 {
     float lim = -(FUN_000b6e80(self)->unk24 * 0.01f);
     bool b;
-    if (v->t.y > lim && v->t.y < 0.0f) {
+    if (v->y > lim && v->y < 0.0f) {
         b = true;
     } else {
         b = false;
@@ -65,8 +66,8 @@ static inline bool InInnerBand(Unit *self, Vec4 *v)
 static inline bool InOuterBand(Unit *self, Vec4 *v)
 {
     float lim = -(FUN_000b6e80(self)->unk3c * 0.01f);
-    if (v->t.y > lim) {
-        if (!InInnerBand(self, v) && v->t.y < 0.0f) {
+    if (v->y > lim) {
+        if (!InInnerBand(self, v) && v->y < 0.0f) {
             return true;
         }
     }

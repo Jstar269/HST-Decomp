@@ -29,13 +29,13 @@ extern "C" void FUN_00098b64(Self *o) {
     FUN_0009f0ec(&a, o);
     FUN_0004d268(&ma, FUN_00093818(o->model));
     FUN_00022548(&o->out_a, &ma, &a);
-    *(int *)&o->out_a.x = 0;
-    *(int *)&o->out_a.z = 0;
+    o->out_a.x = 0.0f;
+    o->out_a.z = 0.0f;
 
     FUN_00091dd8(11.0f, o->model, 136, 0, 137, 0, 11.0f);
     FUN_0009f0ec(&b, o);
     FUN_0004d268(&mb, FUN_00093818(o->model));
     FUN_00022548(&o->out_b, &mb, &b);
-    *(int *)&o->out_b.x = 0;
-    *(int *)&o->out_b.z = 0;
+    o->out_b.x = 0.0f;
+    o->out_b.z = 0.0f;
 }

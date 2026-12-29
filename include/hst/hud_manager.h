@@ -2,12 +2,13 @@
 #ifndef HST_HUD_MANAGER_H
 #define HST_HUD_MANAGER_H
 
+#include "hst/types.h"
 #include "hst/inp_panes.h"
 
 #define HUD_MANAGER_GAUGES 11
 
 #ifdef __cplusplus
-/* Panes made by the 0xee000-0xf7000 constructors, each sized as the constructor's allocation. The shown flag is the PaneBase byte at 0x54. */
+/* Panes made by the 0xee000-0xf7000 constructors, each sized as the constructor's allocation. The hidden flag is the PaneBase byte at 0x54. */
 struct HudPane58 : PaneBase { char pad58[0xa4 - 0x58]; };
 struct HudPane5c : PaneBase { char pad58[0x94 - 0x58]; };
 struct HudPane60 : PaneBase { char pad58[0x74 - 0x58]; };
@@ -23,7 +24,13 @@ struct HudSubPane {
   void *src58;                         /* 0x58 */
   void *src5c;                         /* 0x5c */
 };
+/* The two digits of one side's points, each with a shadow. */
+struct HudMainPoint {
+  PaneItem *shadow[2];                 /* 0x00 */
+  PaneItem *digit[2];                  /* 0x08 */
+};
 struct HudMainPane {
+  HudMainPane(int unk);                /* 0xf31e0 */
   virtual void slot0();
   virtual void Start();                /* slot 1 */
   char pad04[0x54];
@@ -31,9 +38,18 @@ struct HudMainPane {
   void *src5c;                         /* 0x5c */
   void *src60;                         /* 0x60 */
   void *src64;                         /* 0x64 */
-  char pad68[0x1b8 - 0x68];
+  char pad68[0x120 - 0x68];
+  HudMainPoint point[2];               /* 0x120 */
+  u32 *color140[2];                    /* 0x140 */
+  u32 *color148[2];                    /* 0x148 */
+  char pad150[0x1b8 - 0x150];
   HudSubPane *sub1b8;                  /* 0x1b8 */
-  char pad1bc[0x220 - 0x1bc];
+  char pad1bc[0x1c4 - 0x1bc];
+  int unk1c4;                          /* 0x1c4 */
+  float unk1c8;                        /* 0x1c8 */
+  char pad1cc[0x1e0 - 0x1cc];
+  int pointFrame[2][2];                /* 0x1e0 frames of the two digits */
+  char pad1f0[0x220 - 0x1f0];
 };
 
 struct HudPane6c { char pad[0xb8]; };

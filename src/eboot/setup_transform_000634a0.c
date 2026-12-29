@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000634a0 end=0x00063554 symbol=FUN_000634a0 lang=c99 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /*
-  Matching idiom: the pointer/integer parameters are declared before the floats. EABI gives int and float
+  Order of the parameters: the pointer and integer parameters are declared before the floats. EABI gives int and float
   parameters independent registers, so the mapping is unchanged, but the prologue copies are emitted in
   declaration order, which is the retail order (`move s0,t0` before `mov.s $f20,$f13`).
 */

@@ -1,7 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d970 end=0x0008d994 symbol=FUN_0008d970 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag probe1); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag probe1) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; exact match verified; names and types await human review. */
 
-int FUN_0008d970(int param_1,int param_2)
+struct Unk_0008d970 {
+    char pad0[0x3c];
+    int unk3c;
+};
+int FUN_0008d970(struct Unk_0008d970 *param_1,int param_2)
 {
-  return *(int *)(param_1 + 0x3c) + param_2 * 0x1b0 + 0x10;
+  return param_1->unk3c + param_2 * 0x1b0 + 0x10;
 }

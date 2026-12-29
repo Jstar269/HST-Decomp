@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00257c84 end=0x002593ec symbol=FUN_00257c84 lang=c++ rodata=0x002dab2c */
-/* Reconstruction by an AI agent: port of court_actor_update_00247a7c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the last track number (lastTrack in the shared header), so that it is read again. */
+/* Reconstruction by an AI agent: port of court_actor_update_00247a7c.cpp from the other module, corrected by an AI agent (Claude Code, claude-opus-5-6): the last track is read through the getter LastTrack() of hst/court_actor.h, no volatile; exact match verified; names and types await human review. */
 /* One frame of a court onlooker (fisherman, ninja, snowman ...): waits, reacts when the ball hits it, is knocked away
    or plays its own act, and disappears at the end. */
 

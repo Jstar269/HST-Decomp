@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00138dd0 end=0x0013b394 symbol=FUN_00138dd0 lang=c++ data=0x002dba7c */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `lastTrack` is volatile in the header, so each use reads it again. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* One frame of the court: the ground and the sounds, the start of all motions in the first frame, the lamps that light up
    in the evening, the props with their effects and sounds, the switches that hide things, and what a ball has hit. */
 #include "hst/court_update.h"

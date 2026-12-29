@@ -1,10 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000df060 end=0x000df444 symbol=FUN_000df060 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the other-player flag is `if (unk61 != 0 && player_index >= 0 && side != players[player_index]->side) b = true; else b = false;` (one && chain with both arms assigned: retail's shared false label), kinds 8/9/10 and 11/12 are switch statements, the A arm is the else of `if (F(..) != 0)`, the 4-float copy is four field assignments; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the shared Ball vector and sample position when dispatching trigger IDs; exact match verified; names and types await human review. */
 #include "hst/ball.h"
 
-struct Vec4 {
-    float x, y, z, w;
-};
 struct Player {
     char pad0[0x144];
     unsigned side;
@@ -18,7 +15,7 @@ struct Player {
 };
 struct Rec {
     char pad[0x10];
-    Vec4 pos;
+    BallVec4 pos;
 };
 /* Game singleton: the player table, the ball and the receiver of the trigger ids. */
 struct Game {
@@ -58,7 +55,7 @@ extern "C" {
 Player *FUN_0008882c(Game *);
 int FUN_00088880(Game *, int);
 void FUN_001b5640(void *, int);
-int FUN_000a8c18(Player *, Vec4 *);
+int FUN_000a8c18(Player *, BallVec4 *);
 }
 
 /* Sends the trigger ids (190..207) that match the event flags, the player's side and the ball state. */
@@ -79,13 +76,14 @@ extern "C" void FUN_000df060(Self *self)
     }
     if (FUN_00088880(DAT_003386b0, self->player_index) != 0) {
         Ball *ball = DAT_003386b0->ball;
-        void **pp = &ball->vecA.data;
+        BallVec *path = &ball->vecA;
         int off = 0;
-        if (ball->vecA.size == 0) {
-            off = ball->vecA.size - 1;
+        if (path->size == 0) {
+            off = path->size - 1;
         }
-        Rec *rec = (Rec *)*pp + off;
-        Vec4 v;
+        const Rec *samples = (const Rec *)path->data;
+        const Rec *rec = &samples[off];
+        BallVec4 v;
         v.x = rec->pos.x;
         v.y = rec->pos.y;
         v.z = rec->pos.z;

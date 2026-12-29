@@ -1,7 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00050bec end=0x00050d8c symbol=FUN_00050bec lang=c++ */
-/* Clone of src/sharing_main/clear_channel_00051500.cpp (hstclone.py tag c145620): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: struct-typed vector clear (lane ag6 near miss), the post-loop count read through a cast to the same struct so it reloads like retail (matching idiom: identical-type cast), trailing empty by-value Tag for the frame; exact match verified; names and types await human review. */
-
+/* Clone of src/sharing_main/clear_channel_00051500.cpp (hstclone.py tag c145620): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): wrote the clearing of the array as members with a tag argument in place of a cast to the same type and a spare parameter; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 extern "C" {
@@ -21,17 +19,22 @@ extern void FUN_0000527c(int, int, int, int);
 extern int FUN_00039924(void *);
 extern int FUN_002b7a50(void);
 
+struct Tag {};
+
 struct Array {
     int *items;
     unsigned int count;
+    void Shrink(int n, Tag) {
+        if (n != 0) {
+            count -= n;
+        }
+    }
+    void RemoveAll() { Shrink(count, Tag()); }
     void Clear() {
         for (unsigned int i = 0; i < count; i++) {
             FUN_000049e4(items[i]);
         }
-        int n = (int)((Array *)this)->count;
-        if (n != 0) {
-            count -= n;
-        }
+        RemoveAll();
     }
 };
 
@@ -42,9 +45,7 @@ struct MyStruct {
     unsigned char bytes[4];
 };
 
-struct Tag {};
-
-void FUN_00050bec(struct MyStruct *param_1, int param_2, int param_3, int param_4, Tag = Tag())
+void FUN_00050bec(struct MyStruct *param_1, int param_2, int param_3, int param_4)
 {
     FUN_000045d8(0);
     if (param_1->arr.count != 0) {

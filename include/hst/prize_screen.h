@@ -53,13 +53,17 @@ typedef struct PrizeScreen {
   PrizeInner *inner;            /* 0x584 */
   char pad588[8];
   int unk590;                   /* 0x590 */
-  char pad594[0x816c - 0x594];
+  char pad594[0x10cc - 0x594];
+  char shopPoint[0x30];         /* 0x10cc CSV table Point_ShopPoint.txt */
+  char pad10fc[0x816c - 0x10fc];
   int unk816c;                  /* 0x816c */
   char pad8170[4];
   int unk8174;                  /* 0x8174 */
-  char pad8178[4];
+  int step;                     /* 0x8178 */
   int unk817c;                  /* 0x817c */
-  char pad8180[0x8198 - 0x8180];
+  char pad8180[0x8190 - 0x8180];
+  int unk8190;                  /* 0x8190 step of the notice shown before leaving */
+  int unk8194;                  /* 0x8194 frames in that step */
   unsigned char unk8198;        /* 0x8198 */
 } PrizeScreen;
 

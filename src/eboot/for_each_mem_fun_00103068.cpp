@@ -51,5 +51,3 @@ extern "C" void FUN_00103068(Owner_00103068 *self)
 {
     for_each_00103068(self->list_.begin(), self->list_.end(), mem_fun_00103068(&Elem_00103068::v10));
 }
-// EXACT (hstmatch) only with --symbols-extra holding `__ptmf_scall = 0x0000100c;` (MWCC PTMF call helper the
-// compiler references implicitly; no way to rename it in source). Needs that entry in symbols/EBOOT.BIN.txt.

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020ad2c end=0x0020ae30 symbol=FUN_0020ad2c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the negated flag passed to FUN_0020a4d0 is written `(on != 0) ^ 1`, which keeps retail's sltu/xori/andi; `!on` drops the andi and permutes every saved register); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (EBOOT twin of src/sharing_main/set_on_state_0020ad2c.cpp, identical masked code: addresses substituted); corrected by an AI agent (Claude Code, claude-opus-5-6): the opposite of the flag written as a conditional; exact match verified; names and types await human review. */
 /* Without part C only the mode is set (FUN_0020ae30(self, HOLDER_MODE_NONE)); otherwise the flag is stored in the
    object, in part C and in part A (after FUN_00108f54), and part C's two last widgets are switched on or off
    with the matching mode (ON plus the call FUN_001bfc3c(&DAT_003eaad8, 14) when on, OFF when off). */
@@ -21,7 +21,7 @@ extern "C" void FUN_0020ad2c(PartHolder *self, int on)
     } else {
         self->enabled = on;
         self->partC->unk7c = on;
-        FUN_0020a4d0(self->partC, (on != 0) ^ 1);
+        FUN_0020a4d0(self->partC, on ? 0 : 1);
         PartA *a = self->partA;
         FUN_00108f54(a, on);
         a->enabled = on;

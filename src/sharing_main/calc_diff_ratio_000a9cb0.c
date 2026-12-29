@@ -1,30 +1,32 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000a9cb0 end=0x000a9da8 symbol=FUN_000a9cb0 lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-// Compute scaled relative difference ratio between two entries
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Claude Code, claude-opus-5-6): the shared vector and player types in place of three private structs; exact match verified; names and types await human review. */
+#include "hst/chara_player.h"
+#include "hst/vec.h"
 
-#include "hst/types.h"
+#define PERCENT 0.01f
 
 extern float DAT_003ea5dc;
-extern int FUN_000b6e80(int);
-extern float FUN_00170860(int, u32, u32);
-extern float FUN_00170910(int, u32);
+extern int FUN_000b6e80(CharaPlayer *self);
+extern float FUN_00170860(int chara, short *shape, int kind);
+extern float FUN_00170910(int chara, short *shape);
 
-float FUN_000a9cb0(int param_1,int param_2,int param_3,u32 param_4)
+/* Time in which the player covers the distance between two places along z, in steps of the first and the next reach. */
+float FUN_000a9cb0(CharaPlayer *self, const Float4 *from, const Float4 *to, int kind)
 {
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  
-  fVar3 = FUN_00170860(FUN_000b6e80(param_1), *(u32 *)(param_1 + 0x154), param_4) * 0.01f;
-  fVar4 = FUN_00170910(FUN_000b6e80(param_1), *(u32 *)(param_1 + 0x154)) * 0.01f;
-  fVar6 = *(float *)(param_2 + 8);
-  fVar6 -= *(float *)(param_3 + 8) + DAT_003ea5dc * 0.01f;
-  fVar5 = fVar6 / fVar3;
-  if ((int)fVar5 != 0) {
-    float sign = (float)((fVar6 < 0.0f) ? -1 : 1);
-    float step = -fVar3 + fVar4;
-    fVar5 = (fVar6 + step * sign) / fVar4;
+  float first;
+  float next;
+  float ratio;
+  float distance;
+
+  first = FUN_00170860(FUN_000b6e80(self), self->chara, kind) * PERCENT;
+  next = FUN_00170910(FUN_000b6e80(self), self->chara) * PERCENT;
+  distance = from->z;
+  distance -= to->z + DAT_003ea5dc * PERCENT;
+  ratio = distance / first;
+  if ((int)ratio != 0) {
+    float sign = (float)((distance < 0.0f) ? -1 : 1);
+    float step = -first + next;
+    ratio = (distance + step * sign) / next;
   }
-  return fVar5;
+  return ratio;
 }

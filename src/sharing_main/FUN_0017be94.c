@@ -3,16 +3,20 @@
 #include "hst/types.h"
 #include "hst/table_page.h"
 
+struct Unk_0017be94 {
+    char pad0[0x1];
+    char unk1;
+};
 /* Copies each slot's byte value into byte 1 of its entry record. */
 void FUN_0017be94(TablePage *self)
 {
-  int record;
+  struct Unk_0017be94 *record;
   int slot;
   
   slot = 0;
   do {
-    record = self->getEntry(slot);
-    *(char *)(record + 1) = (char)self->byteValues[slot];
+    record = (struct Unk_0017be94 *)(self->getEntry(slot));
+    record->unk1 = (char)self->byteValues[slot];
     slot = slot + 1;
   } while (slot < TABLE_PAGE_SLOTS);
 }

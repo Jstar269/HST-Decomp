@@ -1,7 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d80f4 end=0x000d841c symbol=FUN_000d80f4 lang=c++ */
-/* Clone of src/eboot/init_bone_tables_000d4430.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Pushes a new 72-byte object onto the pointer vector at +0x3c (inline push_back, out-of-line grow takes an empty tag), resizes the 32-byte record vector at +0x48 to 4 entries (pad-derived local record = 8 never-written bytes above it), then fills one record per player with seven bone indices (-1 when player, part or skeleton root is missing). The first loop is written as a do-while with an explicit pointer so the compiler keeps the rolled loop; names provisional. */
+/* Clone of src/eboot/init_bone_tables_000d4430.cpp (hstclone.py tag c21sn35s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): index the scene player array and follow the model skeleton; MATCH-PENDING matching idiom: single-trip do loop and padded record local; exact match verified; names and types await human review. */
+/* Pushes a new 72-byte object onto the pointer vector at +0x3c (inline push_back, out-of-line grow takes an empty tag), resizes the 32-byte record vector at +0x48 to 4 entries (pad-derived local record = 8 never-written bytes above it), then fills one record per player with seven bone indices (-1 when player, part or skeleton root is missing). Names provisional. */
+#include "hst/chara_player.h"
+
 struct Tag {};
 struct Obj;
 struct PtrVec {
@@ -38,28 +39,8 @@ struct Self {
   PtrVec items;
   RecVec recs;
 };
-struct Skel {
-  char pad[8];
-  void *root;
-};
-struct Mdl {
-  char pad[0x8c];
-  Skel *skel;
-};
-struct Part {
-  char pad[0x58];
-  Mdl *mdl;
-};
-struct Player {
-  char pad[0x5bc];
-  Part *part;
-};
-struct Game {
-  char pad[0x70];
-  Player *players[4];
-};
 extern "C" {
-extern Game *DAT_003e19f0;
+extern CharaScene *DAT_003e19f0;
 extern int DAT_0037d278[];
 extern char DAT_0037d27c[];
 extern char DAT_0037c8f8[];
@@ -96,9 +77,8 @@ void FUN_000d80f4(Self *self)
     FUN_000d9488(&self->recs, n - 4, Tag());
   }
   int i = 0;
-  int off = 0;
-  for (; i < 4; i++, off += 4) {
-    Player *pl = *(Player **)((char *)DAT_003e19f0 + 0x70 + off);
+  for (; i < 4; i++) {
+    CharaPlayer *pl = DAT_003e19f0->players[i];
     if (pl == 0) {
       Rec *r = &self->recs.at(i);
       r->v[0] = -1;
@@ -110,7 +90,7 @@ void FUN_000d80f4(Self *self)
       r->v[6] = -1;
       r->v[7] = 0;
     } else {
-      Part *x = pl->part;
+      MotionModel *x = pl->model;
       if (x == 0) {
         Rec *r = &self->recs.at(i);
         r->v[0] = -1;
@@ -124,37 +104,37 @@ void FUN_000d80f4(Self *self)
       } else {
         int b0, b1, b2, b3, b4, b5, b6;
         void *root;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b0 = FUN_0002fea8(root, DAT_0037d27c);
         else
           b0 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b1 = FUN_0002fea8(root, DAT_0037c8f8);
         else
           b1 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b2 = FUN_0002fea8(root, DAT_0037d28c);
         else
           b2 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b3 = FUN_0002fea8(root, DAT_0037c904);
         else
           b3 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b4 = FUN_0002fea8(root, DAT_0037d29c);
         else
           b4 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b5 = FUN_0002fea8(root, DAT_0037d2ac);
         else
           b5 = -1;
-        root = x->mdl->skel->root;
+        root = x->effect->skeleton->root;
         if (root != 0)
           b6 = FUN_0002fea8(root, DAT_0037c928);
         else

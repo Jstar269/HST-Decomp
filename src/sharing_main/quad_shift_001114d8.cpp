@@ -1,6 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001114d8 end=0x0011173c symbol=FUN_001114d8 lang=c++ */
-/* Reconstruction by an AI agent from src/eboot/quad_shift_0010b3cc.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); MATCH-PENDING matching idiom: CheckSprite hands the loaded item through the check; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from src/eboot/quad_shift_0010b3cc.c and the disassembly (lane agy1224p5, Gemini 4 Neon, medium); corrected by an AI agent (Claude Code, claude-opus-5-6): the sprites are read through checked members of the row; the highlighted one is fetched first and its index checked later; exact match verified; names and types await human review. MATCH-PENDING matching idiom: in case 1 the item is loaded before its index is checked, and `y` is a local only for the order. */
 /* Moves the highlighted one of the three shown items with the cursor's swing, then sets the flags of all three. */
+#include "hst/sprite_assert.h"
+
 typedef unsigned char u8;
 
 struct Quad {
@@ -11,10 +13,16 @@ struct Quad {
     short d;
 };
 
+extern "C" {
+extern u8 DAT_002d148c[];
+extern u8 DAT_002d14a4[];
+void FUN_00110f78(struct Obj *);
+}
+
 struct Obj {
     char pad0[0x10];
     Quad **quads;
-    int quad_count;
+    int count;
     char pad1[0xd0 - 0x18];
     unsigned int f0d0;
     int f0d4;
@@ -23,31 +31,15 @@ struct Obj {
     short f0ee;
     char pad3[0x118 - 0xf0];
     int f118;
+
+    void Check(int sprite_index) const { CHECK_SPRITE; }
+    Quad *&At(unsigned i) { return quads[i]; }
+    Quad *GetSprite(int sprite_index)
+    {
+        CHECK_SPRITE;
+        return At(sprite_index);
+    }
 };
-
-extern "C" {
-extern u8 DAT_002d148c[];
-extern u8 DAT_002d14a4[];
-extern const char DAT_002d1384[];
-extern const char DAT_002d1350[];
-extern const char DAT_002d1344[];
-void FUN_00110f4c(const char *, ...);
-void FUN_00110f78(Obj *);
-}
-
-#define HST_ASSERT(cond, text, line) do { if (!(cond)) { FUN_00110f4c(DAT_002d1384, text, DAT_002d1344, line); for (;;) {} } } while (0)
-
-static inline Quad *CheckSprite(Obj *self, Quad *q, int sprite_index)
-{
-    HST_ASSERT(sprite_index >= 0 && sprite_index < self->quad_count, DAT_002d1350, 1014);
-    return q;
-}
-
-static inline Quad *GetSpriteArr(Obj *self, Quad **arr, int sprite_index)
-{
-    HST_ASSERT(sprite_index >= 0 && sprite_index < self->quad_count, DAT_002d1350, 1014);
-    return arr[(unsigned)sprite_index]; /* the array class takes an unsigned index */
-}
 
 static inline void Shift(Quad *q, short x, short y)
 {
@@ -81,15 +73,18 @@ extern "C" void FUN_001114d8(Obj *self)
     cur = arr[idx];
     x = self->f0ec - 10 + off;
     switch (mode) {
-    case 1:
-        Shift(CheckSprite(self, cur, idx), x, self->f0ee + off - 19);
+    case 1: {
+        short y = self->f0ee + off - 19;
+        self->Check(idx);
+        Shift(cur, x, y);
         break;
+    }
     case 2:
-        Shift(GetSpriteArr(self, arr, idx + 2), x, self->f0ee - off + 19);
+        Shift(self->GetSprite(idx + 2), x, self->f0ee - off + 19);
         break;
     case 0:
     default:
-        Shift(GetSpriteArr(self, arr, idx + 1), x, self->f0ee);
+        Shift(self->GetSprite(idx + 1), x, self->f0ee);
         break;
     }
     FUN_00110f78(self);

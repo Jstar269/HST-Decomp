@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002bfa2c end=0x002c0090 symbol=FUN_002bfa2c lang=c++ helpers=FUN_002c0090@0x002c0090-0x002c00bc */
-/* Reconstruction by an AI agent: port of npc_list_open_002affdc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of npc_list_open_002affdc.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the layout is the second base of NpcList, passed by reference; exact match verified; names and types await human review. */
 #include "hst/npc_list.h"
 
 struct NpcListText {
@@ -55,12 +55,12 @@ extern char DAT_003eaad8[];
 extern const char DAT_003ac058[], DAT_003ac064[], DAT_003ac06c[], DAT_003ac074[], DAT_003ac07c[], DAT_003ac08c[], DAT_003ac098[], DAT_003ac0a4[], DAT_003ac0b4[], DAT_003ac0bc[], DAT_003ac0c4[], DAT_003ac0d0[], DAT_003ac0dc[];
 int FUN_0023a3c0(int, int, int *);
 void FUN_002c2988(NpcList *, Spot *);
-Layer *FUN_00109304(char *, const char *, int);
+Layer *FUN_00109304(LayoutScreen &, const char *, int);
 Sprite *FUN_00108124(Layer *, const char *);
 int FUN_00014934(const char *, const char *);
 int FUN_000143b0(char *, const char *, ...);
 void FUN_002c0154(NpcList *, int);
-void FUN_002266bc(char *, Sprite *);
+void FUN_002266bc(NpcListIcon *, Sprite *);
 int FUN_00243478(LobbyMenu *);
 NpcListLayout *FUN_0008f170(void *);
 NpcListLayout *FUN_001dbee0(Lobby *);
@@ -99,7 +99,7 @@ extern "C" void FUN_002bfa2c(NpcList *self, Spot *spot)
     FUN_002c2988(self, self->spot);
     self->unk400 = 0;
     self->unk404 = 0;
-    NpcListText *key = FUN_00108124(FUN_00109304(self->layout, DAT_003ac058, 0), DAT_003ac064)->text;
+    NpcListText *key = FUN_00108124(FUN_00109304(*self, DAT_003ac058, 0), DAT_003ac064)->text;
     self->keyText = key;
     key->unkd8 = 0;
     key->unk114 = 1;
@@ -130,7 +130,7 @@ extern "C" void FUN_002bfa2c(NpcList *self, Spot *spot)
                 char icon[64];
                 FUN_000143b0(card, DAT_003ac098, self->cursor[self->kind] + 1);
                 FUN_000143b0(icon, DAT_003ac0a4, self->cursor[self->kind] + 1);
-                FUN_002266bc(self->icon, FUN_00108124(FUN_00109304(self->layout, card, 0), icon));
+                FUN_002266bc(&self->icon, FUN_00108124(FUN_00109304(*self, card, 0), icon));
                 break;
             }
         }
@@ -143,17 +143,17 @@ extern "C" void FUN_002bfa2c(NpcList *self, Spot *spot)
     }
     self->state = NPC_LIST_OPEN;
     self->unk389 = 0;
-    NpcListText *bar = FUN_00108124(FUN_00109304(self->layout, DAT_003ac0b4, 0), DAT_003ac0bc)->text;
+    NpcListText *bar = FUN_00108124(FUN_00109304(*self, DAT_003ac0b4, 0), DAT_003ac0bc)->text;
     bar->SetPages((int)(0.5f + (float)self->total[self->kind] / 2.0f), 3);
-    int left = FUN_00108124(FUN_00109304(self->layout, DAT_003ac0c4, 0), DAT_003ac0d0)->left;
-    int top = FUN_00108124(FUN_00109304(self->layout, DAT_003ac0c4, 0), DAT_003ac0d0)->top;
-    int right = FUN_00108124(FUN_00109304(self->layout, DAT_003ac0c4, 0), DAT_003ac0d0)->right;
-    int bottom = FUN_00108124(FUN_00109304(self->layout, DAT_003ac0c4, 0), DAT_003ac0d0)->bottom;
+    int left = FUN_00108124(FUN_00109304(*self, DAT_003ac0c4, 0), DAT_003ac0d0)->left;
+    int top = FUN_00108124(FUN_00109304(*self, DAT_003ac0c4, 0), DAT_003ac0d0)->top;
+    int right = FUN_00108124(FUN_00109304(*self, DAT_003ac0c4, 0), DAT_003ac0d0)->right;
+    int bottom = FUN_00108124(FUN_00109304(*self, DAT_003ac0c4, 0), DAT_003ac0d0)->bottom;
     for (int i = 1; i <= NPC_CARDS; i++) {
         char card[8];
         FUN_000143b0(card, DAT_003ac098, i);
-        self->card[i - 1] = FUN_00109304(self->layout, card, 0)->matrix;
-        Layer *layer = FUN_00109304(self->layout, card, 0);
+        self->card[i - 1] = FUN_00109304(*self, card, 0)->matrix;
+        Layer *layer = FUN_00109304(*self, card, 0);
         layer->SetScissor(0, left, top, right, bottom);
     }
     self->cardCount = 6;

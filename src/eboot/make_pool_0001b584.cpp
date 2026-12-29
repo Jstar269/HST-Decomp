@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001b584 end=0x0001b6b0 symbol=FUN_0001b584 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: strength reduction disabled to preserve the final indexed copy. */
-
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): checked: strength reduction is off in this file, a permitted project setting; wrote the search as a for loop; exact match verified; names and types await human review. */
 struct PoolSlot0001b584 {
     unsigned char unknown_00[8];
 };
@@ -38,12 +37,12 @@ static inline int NextCapacity(int threshold)
 {
     int index = 0;
     const int *current = DAT_002cfae8;
-    do {
+    for (; index < 8; ++index) {
         if (threshold < *current) {
             return DAT_002cfae8[index];
         }
         ++current;
-    } while (++index < 8);
+    }
     return 0xc005;
 }
 

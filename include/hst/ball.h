@@ -42,7 +42,7 @@ typedef struct Ball {
     BallVec4 pos;        /* 0x010 */
     BallVec4 vel;        /* 0x020 */
     char pad030[0xe0];
-    float unk110;        /* 0x110, read by the constructor */
+    float unk110;        /* 0x110 radius of the ball, 0.0327 */
     char pad114[0xc];
     float unk120;        /* 0x120 */
     float unk124;        /* 0x124 */
@@ -91,5 +91,8 @@ typedef struct Ball {
     char obj450[0x50];   /* 0x450 */
     BallSlot slots[BALL_SLOT_COUNT]; /* 0x4a0 */
 } Ball;
+
+/* The radius of the ball. */
+static inline float GetBallRadius(const Ball *ball) { return ball->unk110; }
 
 #endif

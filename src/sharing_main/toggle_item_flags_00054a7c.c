@@ -1,9 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00054a7c end=0x00054b5c symbol=FUN_00054a7c lang=c99 */
-/* Clone of src/eboot/toggle_item_flags_00053f30.c (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Walks the two nested lists of a scene object (the list head is the member at +8 plus 0x10) and sets or
-   clears bit 0x10 of the flag u8 at +0x33 of every leaf item, depending on the mode argument.
-   Names provisional. */
+/* Clone of src/eboot/toggle_item_flags_00053f30.c (hstclone.py tag km1) corrected by an AI agent (Codex, gpt-6.3-astra): name the scene pointer and embedded list; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0002e868(void *);
@@ -11,35 +7,47 @@ extern void *FUN_0002e678(void *, int);
 extern int FUN_0002e434(void *);
 extern void *FUN_0002e3f8(void *, int);
 
+typedef struct Scene {
+    char pad00[0x10];
+    char list[];
+} Scene;
+
+typedef struct SceneOwner {
+    char pad00[0x8];
+    Scene *scene;
+} SceneOwner;
+
+#define ITEM_FLAG_MARK 0x10    /* bit set or cleared on every leaf item */
+
 typedef struct {
   char pad[0x33];
-  u8 flags;
+  u8 flags; /* 0x33 */
 } Item;
 
-void FUN_00054a7c(void *self, int mode)
+void FUN_00054a7c(SceneOwner *self, int mode)
 {
-  void *arr;
-  int n;
+  void *list;
+  int group_count;
   int i;
-  void *elem;
-  int m;
+  void *group;
+  int item_count;
   int j;
   void *slot;
   Item *it;
-  arr = (char *)*(void **)((char *)self + 8) + 0x10;
-  n = FUN_0002e868(arr);
+  list = self->scene->list;
+  group_count = FUN_0002e868(list);
   i = 0;
-  while (i < n) {
-    elem = FUN_0002e678(arr, i);
-    m = FUN_0002e434(elem);
+  while (i < group_count) {
+    group = FUN_0002e678(list, i);
+    item_count = FUN_0002e434(group);
     j = 0;
-    while (j < m) {
-      slot = FUN_0002e3f8(elem, j);
+    while (j < item_count) {
+      slot = FUN_0002e3f8(group, j);
       it = *(Item **)slot;
       if (mode != 0) {
-        it->flags |= 0x10;
+        it->flags |= ITEM_FLAG_MARK;
       } else {
-        it->flags &= 0xef;
+        it->flags &= ~ITEM_FLAG_MARK;
       }
       j++;
     }

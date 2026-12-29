@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eb000 end=0x001eb4a0 symbol=FUN_001eb000 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (wip/FUN_001eb000_near.cpp gave the call order); exact match verified; matching idiom: opt_unroll_loops off keeps the clearing loop rolled, as in retail; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (wip/FUN_001eb000_near.cpp gave the call order); corrected by an AI agent (Claude Code, claude-opus-5-6): the marks are cleared directly instead of through a method; the pragma is a setting of the original project; exact match verified; names and types await human review. */
 #include "hst/char_param.h"
 #include "hst/rival_chara.h"
 
@@ -59,7 +59,6 @@ struct PlayerCards {
     int stat3[CARD_PLAYERS];            /* 0x380 */
     int stat4[CARD_PLAYERS];            /* 0x390 */
     int marks[CARD_PLAYERS][CARD_MARKS]; /* 0x3a0 */
-    int &Mark(int p, unsigned n) { return marks[p][n]; }
 };
 
 extern "C" {
@@ -130,7 +129,7 @@ extern "C" void FUN_001eb000(PlayerCards *self, int i, bool doubles)
     self->stat3[i] = FUN_00164f64(param, &state);
     self->stat4[i] = FUN_00164ec4(param, &state);
     for (unsigned j = 0; j < CARD_MARKS; ++j)
-        self->Mark(i, j) = 0;
+        self->marks[i][j] = 0;
     FUN_002182a0(self->marks[i], self->id[i], self->special[i], chara.s68);
     CardOrder order = DAT_002ee0f8;
     int card = i + (doubles ? 2 : 0);

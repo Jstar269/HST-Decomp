@@ -1,7 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00126b40 end=0x00126c8c symbol=FUN_00126b40 lang=c++ */
-/* Clone of src/eboot/action_scale_setup_0011b96c.cpp (hstclone.py tag ds1011s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/action_scale_setup_0011b96c.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Debug-flag gated update: after a global subsystem check, writes the pair of timer values at +0x24/+0x28 of the node payload, a scale in [0..1] derived from +0xcc, an intensity from +0xb8 and one more scale at +0x78, then flushes and advances the handler. */
+/* Debug-flag gated update: after a global subsystem check, writes the same value into both words of the target, a scale in [0..1] derived from the countdown, an intensity from the current entry and one more scale into the layer, then flushes and advances the handler. */
+#include "hst/tick_obj.h"
 
 extern unsigned DAT_0037c440;
 extern void *DAT_003e1f60;
@@ -9,75 +10,75 @@ extern int DAT_003810ac[];
 extern "C" int FUN_00100ef4(void *o);
 extern "C" void FUN_00108dac(void *o);
 
-struct VC_11b96c {
+#define DEBUG_FLAG_ENABLE 0x800
+#define LEVEL_ONE 0x80 /* fixed-point one used for the scale */
+#define TABLE_INDEX_BASE 2
+
+/* Target whose first two words past 0x24 receive the value. */
+struct Target {
+    char pad0[0x24];
+    int a;                  /* 0x24 */
+    int b;                  /* 0x28 */
+};
+
+/* Layer object: virtual methods, a float at 0x64 and a float at 0x78. */
+struct LayerObj {
     virtual void s0();
     virtual void s1(int n);
     virtual void s2();
     virtual void s3();
     char pad0[0x60];
-    float f64;
+    float value64;          /* 0x64 */
     char pad1[0x10];
-    float f78;
+    float scale78;          /* 0x78 */
 };
 
-struct Tgt_11b96c {
-    char pad0[0x24];
-    int a;
-    int b;
+/* Node held by the owner at 0x40: a target, a layer object and a second target. */
+struct Node {
+    void *flushed;          /* 0x0 flushed and advanced at the end */
+    LayerObj *layer;        /* 0x4 */
+    Target *target;         /* 0x8 */
 };
 
-struct Node_11b96c {
-    void *f0;
-    VC_11b96c *f4;
-    Tgt_11b96c *f8;
+/* Owner object seen through its node pointer. */
+struct OwnerNode {
+    char pad0[0x40];
+    Node *node;             /* 0x40 */
 };
 
-struct Obj_11b96c {
-    char pad0[0x3c];
-    char *f3c;
-    char pad1[0x70];
-    int f_b0;
-    char pad2[4];
-    float f_b8;
-    char pad3[0x0c];
-    unsigned char f_c8;
-    char pad4[3];
-    int f_cc;
-};
-
-extern "C" void FUN_00126b40(Obj_11b96c *self)
+extern "C" void FUN_00126b40(TickObj *self)
 {
-    if ((DAT_0037c440 & 0x800) != 0) {
+    if ((DAT_0037c440 & DEBUG_FLAG_ENABLE) != 0) {
         if (DAT_003e1f60 != 0) {
             if (FUN_00100ef4(DAT_003e1f60) != 0)
                 return;
         }
-        if (self->f_c8 == 0) {
-            Node_11b96c *n = *(Node_11b96c **)(self->f3c + 0x40);
-            void *o = n->f0;
-            int *tbl = DAT_003810ac;
-            n->f4->s1(0);
-            Tgt_11b96c *t = n->f8;
-            int m = self->f_b0;
-            int d;
-            switch (m) {
+        if (self->unkc8 == 0) {
+            Node *node = ((OwnerNode *)self->owner)->node;
+            void *flushed = node->flushed;
+            int *table = DAT_003810ac;
+            node->layer->s1(0);
+            Target *target = node->target;
+            int mode = self->cur.kind;
+            int base;
+            switch (mode) {
             case 0:
             case 1:
-                d = 0;
+                base = 0;
                 break;
             }
-            int v = d + tbl[2];
-            t->a = v;
-            t->b = v;
-            int k = 0x80;
-            if (self->f_cc < 6)
-                k *= (float)self->f_cc / 5.0f;
-            VC_11b96c *vc = n->f4;
-            float f = self->f_b8;
-            vc->f64 = f;
-            vc->f78 = (float)k / 128.0f;
-            FUN_00108dac(o);
-            ((VC_11b96c *)o)->s3();
+            int value = base + table[TABLE_INDEX_BASE];
+            target->a = value;
+            target->b = value;
+            int level = LEVEL_ONE;
+            if (self->countdown < 6)
+                level *= (float)self->countdown / 5.0f;
+            LayerObj *layer = node->layer;
+            float intensity = self->cur.value;
+            layer->value64 = intensity;
+            layer->scale78 = (float)level / 128.0f;
+            FUN_00108dac(flushed);
+            ((LayerObj *)flushed)->s3();
         }
     }
 }

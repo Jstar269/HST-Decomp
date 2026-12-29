@@ -31,7 +31,7 @@ typedef struct MessePane {
     u32 unk13c;       /* 0x13c set to 1.0f */
     u32 unk140;       /* 0x140 */
     char pad144[0x14c - 0x144];
-    volatile u8 flag; /* 0x14c */
+    u8 flag;          /* 0x14c */
 } MessePane;
 
 typedef struct MesseLayout {

@@ -1,131 +1,148 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x001fcd94 end=0x001fd110 symbol=FUN_001fcd94 lang=c++ */
-/* Clone of src/eboot/dtor_slots_001ee998.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by an AI agent: types, delete/if nesting, bool helper, camera struct, DAT_ extern arrays; exact match verified; names and types await human review. */
-/* matching idiom: the four repeated `p != 0` tests per member destructor (inlined nested member dtors) and the bool helper with if/else assignment. */
-typedef unsigned int undefined4;
-struct VC { virtual ~VC(); };
+/* HSTMATCH module=hstp_trans_main.prx start=0x001fcd94 end=0x001fd110 symbol=__dt__19MatchScene_001fcd94Fv lang=c++ */
+/* Clone of src/eboot/dtor_slots_001ee998.cpp (hstclone.py tag c071107): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): changed together with its exemplar; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag fm10, wip draft) corrected by an AI agent; corrected by an AI agent (Claude Code, claude-opus-5-6): written as the destructor of a class with its two bases and its members, whose own destructors the compiler inlines; exact match verified; names and types await human review. */
+/* Destructor of the match scene. After the body the members go in reverse order: the events, the three arrays, the
+   three CSV tables, then the second and the first base. The vptr stores are written out like in csv_table_dtor_00065888.cpp. */
+#pragma inline_depth(8)
 
+#include "hst/slot_group.h"
+
+struct Pane {
+    char pad00[0x60];
+    float x;                /* 0x60 */
+    float y;                /* 0x64 */
+};
+
+struct PaneList {
+    int unk00;
+    Pane **panes;           /* 0x04 */
+    char pad08[0x74 - 0x08];
+    float scaleX;           /* 0x74 */
+    float scaleY;           /* 0x78 */
+
+    void ResetScale()
+    {
+        scaleX = 1.0f;
+        scaleY = 1.0f;
+    }
+};
+
+extern "C" {
 extern char DAT_003b7ebc[];
-extern char DAT_003b27ac[];
-extern char DAT_003b27c8[];
-extern char DAT_003b27dc[];
-extern char DAT_003b0388[];
-extern char DAT_003eb0cb;
-extern char DAT_003eb0b5;
-extern char DAT_003eb0b6;
-struct Sub { char pad[0x60]; float f60; float f64; };
-struct Cam { int pad0; Sub **sub; char pad2[0x6c]; float f74; float f78; };
-extern Cam *DAT_003ea8ec;
-
-extern "C" void FUN_0001c73c(void *);
-extern "C" void FUN_0020139c(...);
-extern "C" void FUN_0022869c(void *, int);
-extern "C" void FUN_00225bc8(void *, int);
-extern "C" void FUN_001a0920(...);
-extern "C" void FUN_002bcf08(...);
-extern "C" void FUN_000550a0(...);
-extern "C" void FUN_00000788(...);
-extern "C" void FUN_0006778c(...);
-extern "C" void FUN_000658cc(...);
-extern "C" void FUN_0001ed28(...);
-extern "C" void FUN_00000a00(...);
-extern "C" void FUN_001fcc78(...);
-extern "C" void FUN_001fcce8(...);
-
-static inline bool Pred(unsigned *p)
-{
-  bool r;
-  if (p[0x205f] == 1 && p[0x205e] == 1)
-    r = true;
-  else
-    r = false;
-  return r;
+extern char DAT_003b27ac[];     /* vtable of the scene */
+extern char DAT_003b27c8[];     /* vtable of its second base */
+extern char DAT_003b27dc[];     /* vtable of the second base by itself */
+extern char DAT_003b0388[];     /* vtable of the CSV table */
+extern unsigned char DAT_003eb0cb;
+extern signed char DAT_003eb0b5;
+extern signed char DAT_003eb0b6;
+extern PaneList *DAT_003ea8ec;
+void FUN_0001c73c(void *);
+void FUN_0020139c(void *);
+void FUN_0022869c(void *, int);
+void FUN_00225bc8(void *, int);
+void FUN_001a0920(void);
+void FUN_002bcf08(void);
 }
 
-extern "C" undefined4 *FUN_001fcd94(undefined4 *param_1, short param_2)
-{
-  undefined4 *puVar3;
+/* The containers of the library are classes several levels deep, each level with a destructor of its own. */
+struct C_0006778c { int w[4]; ~C_0006778c(); };
+struct TreeBase : C_0006778c {};
+struct TreeHolder { TreeBase tree; };
+struct TreeMap { TreeHolder impl; };
+struct Map { TreeMap map; };
 
-  if (param_1 != (undefined4 *)0x0) {
-    *param_1 = (undefined4)DAT_003b27ac;
-    param_1[0xf] = (undefined4)DAT_003b27c8;
+struct C_00065884 {
+    char *vptr;
+    int rows[3];
+    ~C_00065884();
+};
+
+struct CsvTable : C_00065884 {
+    Map byKey;              /* 0x10 */
+    Map byColumn;           /* 0x20 */
+    ~CsvTable() { vptr = DAT_003b0388; }
+};
+
+struct C_000550a0 { int w[3]; ~C_000550a0(); };
+struct EventStorage : C_000550a0 {};
+struct EventList { EventStorage list; };
+
+struct Name_001fcc78 { char text[0x14]; ~Name_001fcc78(); };
+struct Marker_001fcce8 { char pad00[0xe4]; ~Marker_001fcce8(); };
+
+struct B_0001ed28 {
+    char *vptr;
+    char pad04[0x3c - 4];
+    ~B_0001ed28();
+};
+
+struct StateBase {
+    char *stateVptr;
+    ~StateBase() { stateVptr = DAT_003b27dc; }
+};
+
+struct MatchScene_001fcd94 : B_0001ed28, StateBase {
+    char pad0040[0x560 - 0x40];
+    void *ring;                     /* 0x0560 */
+    void *unk564;
+    char pad0568[0x584 - 0x568];
+    GroupChild *child;              /* 0x0584 */
+    char pad0588[0x5f8 - 0x588];
+    CsvTable rankParam;             /* 0x05f8 */
+    char pad0628[0x1054 - 0x628];
+    CsvTable ranked;                /* 0x1054 */
+    char pad1084[0x10cc - 0x1084];
+    CsvTable shopPoint;             /* 0x10cc */
+    Marker_001fcce8 markers[2];     /* 0x10fc */
+    char pad12c4[0x136c - 0x12c4];
+    Name_001fcc78 text[0x500];      /* 0x136c */
+    Name_001fcc78 name[0x80];       /* 0x776c */
+    char pad816c[0x8178 - 0x816c];
+    unsigned int unk8178;
+    unsigned int unk817c;
+    unsigned int unk8180;
+    EventList events;               /* 0x8184 */
+
+    bool BothSet() const
+    {
+        if (unk817c == 1 && unk8178 == 1)
+            return true;
+        return false;
+    }
+    ~MatchScene_001fcd94();
+};
+
+MatchScene_001fcd94::~MatchScene_001fcd94()
+{
+    vptr = DAT_003b27ac;
+    stateVptr = DAT_003b27c8;
     FUN_0001c73c(DAT_003b7ebc);
-    FUN_0020139c(param_1);
-    if (param_1[0x161] != 0) {
-      delete (VC *)param_1[0x161];
-      param_1[0x161] = 0;
+    FUN_0020139c(this);
+    if (child != 0) {
+        delete child;
+        child = 0;
     }
-    if (param_1[0x159] != 0) {
-      FUN_0022869c((void *)param_1[0x159], 1);
-      param_1[0x159] = 0;
+    if (unk564 != 0) {
+        FUN_0022869c(unk564, 1);
+        unk564 = 0;
     }
-    if (param_1[0x158] != 0) {
-      FUN_00225bc8((void *)param_1[0x158], 1);
-      param_1[0x158] = 0;
+    if (ring != 0) {
+        FUN_00225bc8(ring, 1);
+        ring = 0;
     }
     FUN_001a0920();
-    if (Pred(param_1))
-      DAT_003eb0cb = 1;
+    if (BothSet())
+        DAT_003eb0cb = 1;
     else
-      DAT_003eb0cb = 0;
-    DAT_003eb0b5 = 0xff;
-    DAT_003eb0b6 = 0xff;
-    {
-      Cam *c = DAT_003ea8ec;
-      if (c != 0) {
-        c->f74 = 1.0f;
-        c->f78 = 1.0f;
-        Cam *d = DAT_003ea8ec;
-        (*d->sub)->f60 = 240.0f;
-        (*d->sub)->f64 = 136.0f;
-      }
+        DAT_003eb0cb = 0;
+    DAT_003eb0b5 = -1;
+    DAT_003eb0b6 = -1;
+    if (DAT_003ea8ec != 0) {
+        DAT_003ea8ec->ResetScale();
+        PaneList *list = DAT_003ea8ec;
+        (*list->panes)->x = 240.0f;
+        (*list->panes)->y = 136.0f;
     }
     FUN_002bcf08();
-    puVar3 = param_1 + 0x2061;
-    if (puVar3 != 0 && puVar3 != 0) {
-      FUN_000550a0(puVar3, 0);
-    }
-    FUN_00000788(param_1 + 0x1ddb, FUN_001fcc78, 0x14, 0x80);
-    FUN_00000788(param_1 + 0x4db, FUN_001fcc78, 0x14, 0x500);
-    FUN_00000788(param_1 + 0x43f, FUN_001fcce8, 0xe4, 2);
-    if (param_1 + 0x433 != 0) {
-      param_1[0x433] = (undefined4)DAT_003b0388;
-      if (param_1 + 0x43b != 0 && param_1 + 0x43b != 0 && param_1 + 0x43b != 0 && param_1 + 0x43b != 0) {
-        FUN_0006778c(param_1 + 0x43b, 0);
-      }
-      if (param_1 + 0x437 != 0 && param_1 + 0x437 != 0 && param_1 + 0x437 != 0 && param_1 + 0x437 != 0) {
-        FUN_0006778c(param_1 + 0x437, 0);
-      }
-      FUN_000658cc(param_1 + 0x433, 0);
-    }
-    if (param_1 + 0x415 != 0) {
-      param_1[0x415] = (undefined4)DAT_003b0388;
-      if (param_1 + 0x41d != 0 && param_1 + 0x41d != 0 && param_1 + 0x41d != 0 && param_1 + 0x41d != 0) {
-        FUN_0006778c(param_1 + 0x41d, 0);
-      }
-      if (param_1 + 0x419 != 0 && param_1 + 0x419 != 0 && param_1 + 0x419 != 0 && param_1 + 0x419 != 0) {
-        FUN_0006778c(param_1 + 0x419, 0);
-      }
-      FUN_000658cc(param_1 + 0x415, 0);
-    }
-    if (param_1 + 0x17e != 0) {
-      param_1[0x17e] = (undefined4)DAT_003b0388;
-      if (param_1 + 0x186 != 0 && param_1 + 0x186 != 0 && param_1 + 0x186 != 0 && param_1 + 0x186 != 0) {
-        FUN_0006778c(param_1 + 0x186, 0);
-      }
-      if (param_1 + 0x182 != 0 && param_1 + 0x182 != 0 && param_1 + 0x182 != 0 && param_1 + 0x182 != 0) {
-        FUN_0006778c(param_1 + 0x182, 0);
-      }
-      FUN_000658cc(param_1 + 0x17e, 0);
-    }
-    if (param_1 + 0xf != 0) {
-      param_1[0xf] = (undefined4)DAT_003b27dc;
-    }
-    FUN_0001ed28(param_1, 0);
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
-    }
-  }
-  return param_1;
 }
-// near miss from lane fm10 (unreviewed)

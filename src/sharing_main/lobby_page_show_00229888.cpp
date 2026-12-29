@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00229888 end=0x00229bd4 symbol=FUN_00229888 lang=c++ helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Reconstruction by an AI agent: port of lobby_page_show_0021a370.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of lobby_page_show_0021a370.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 #include "hst/ground_dim.h"
 enum { ELEMENTS = 31, OPTIONS = 7, PAGES = 2, SCORE_DIGITS = 7, LAST_DIGIT = 29 };
 

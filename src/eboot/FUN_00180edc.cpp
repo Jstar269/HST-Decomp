@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00180edc end=0x00181284 symbol=FUN_00180edc lang=c++ */
-/* Clone of src/sharing_main/FUN_0018d5d0.cpp (hstclone.py tag s10170158a2r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Matching idioms: the draw loop keeps three explicit induction values declared before it in the order i, t, q, ioff (i counter; t target; q = self stepping 4 for the target array at +0x1228; ioff = byte offset stepping 20 for the rect pointers, read as `(self + (ioff + 0x744))->rect` with the sum parenthesised so 0x744 stays out of the induction value; `self->tgt[i]` instead of q is 6 words off); the target is loaded before the rect pointer; x1/y1/x2/y2 are int locals with the scroll offset pre-added; `Plus(x, 0.0f)` is an inline float add whose 0.0f survives as mtc1/add.s and also fixes the callee-saved float numbering; FUN_00051894 takes (tex, color, 8 floats in f12..f19, 9th float z on the stack). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the rectangles are those of the numbered icons, items[93 + i], in place of three moving offsets; the picture is drawn by an inline function that moves it by an offset, 0.0f here; exact match verified; names and types await human review. */
+enum { ITEM_SKILL_PICTURE = 93, PICTURES = 4 };
+
 struct Rect {
   char pad0[4];
   short x1, y1, x2, y2;
@@ -16,10 +16,13 @@ struct Scale {
   char pad[0x60];
   float f60;
 };
-struct Sub744 {
-  char pad[0x44];
+/* One of the numbered icons; its picture starts with a rectangle. */
+struct IconItem {
   Rect *rect;
+  int baseFrame;
+  char pad08[0x14 - 8];
 };
+
 struct Obj {
   char pad0[4];
   Vobj *p4;
@@ -29,9 +32,9 @@ struct Obj {
   Vobj *p10;
   char pad1[0x24 - 0x14];
   Scale *p24;
-  char pad2[0x788 - 0x28];
-  Rect *rects[1];
-  char pad3[0x1228 - 0x78c];
+  char pad2[0x44 - 0x28];
+  IconItem items[215];
+  char pad3[0x1228 - 0x1110];
   void *tgt[4];
   char pad4[0x1f45 - 0x1238];
   unsigned char flag1f45;
@@ -65,16 +68,21 @@ Game *FUN_0016bc70();
 int FUN_00179700(int);
 }
 
-inline float Plus(float a, float b) { return a + b; }
 inline const int &Min(const int &a, const int &b) { return b < a ? b : a; }
+
+/* Draws a part of a texture to a rectangle of the screen that is moved by dx at its left edge. */
+inline void DrawPart(void *tex, float u0, float v0, float x0, float y0, float u1, float v1, float x1, float y1, float dx)
+{
+  FUN_00051894(tex, 0x80808080, u0, v0, x0 + dx, y0, u1, v1, x1, y1, 16.0f);
+}
 
 extern "C" void FUN_00180edc(Obj *self, int mode)
 {
   if (self->on) {
     self->p10->v3();
     if (self->on2) {
-      int w = (short)(self->rects[0]->x2 - self->rects[0]->x1);
-      int h = (short)(self->rects[0]->y2 - self->rects[0]->y1) + 1;
+      int w = (short)(self->items[ITEM_SKILL_PICTURE].rect->x2 - self->items[ITEM_SKILL_PICTURE].rect->x1);
+      int h = (short)(self->items[ITEM_SKILL_PICTURE].rect->y2 - self->items[ITEM_SKILL_PICTURE].rect->y1) + 1;
       float mx = (float)((64 - w) / 2);
       float my = (float)((64 - h) / 2);
       if (mx < 0.0f) mx = 0.0f;
@@ -86,28 +94,18 @@ extern "C" void FUN_00180edc(Obj *self, int mode)
       int off = (int)self->p24->f60;
       if (mode != 0x7fff && mode != 0x7ffe) {
         int n = FUN_0016d110(mode);
-        int i;
-        void *t;
-        Obj *q;
-        int ioff;
-        i = 0;
-        q = self;
-        ioff = 0;
-        for (; i < 4; i++) {
+        for (int i = 0; i < PICTURES; i++) {
           if (i < n) {
-            t = *(void **)((char *)q + 0x1228);
-            Rect *r = ((Sub744 *)((char *)self + (ioff + 0x744)))->rect;
-            int x1 = r->x1 + off;
-            int y1 = r->y1 - 1;
-            int x2 = r->x2 + off;
-            int y2 = r->y2;
+            void *t = self->tgt[i];
+            IconItem *item = &self->items[ITEM_SKILL_PICTURE + i];
+            int x1 = item->rect->x1 + off;
+            int y1 = item->rect->y1 - 1;
+            int x2 = item->rect->x2 + off;
+            int y2 = item->rect->y2;
             FUN_00051490(t, 0, 0, 480, 272, 0, 0);
-            FUN_00051894(t, 0x80808080, mx, my + 1.0f, Plus((float)x1, 0.0f),
-                         (float)y1 + tr + 1.0f, mx + ww, my + hh, (float)x2, (float)y2, 16.0f);
+            DrawPart(t, mx, my + 1.0f, (float)x1, (float)y1 + tr + 1.0f, mx + ww, my + hh, (float)x2, (float)y2, 0.0f);
             FUN_0005185c(t);
           }
-          q = (Obj *)((char *)q + 4);
-          ioff += 20;
         }
       }
     }

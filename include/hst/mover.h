@@ -38,7 +38,10 @@ typedef struct MoverBody {
     MoverTrack tracks[1];   /* 0xf4, indexed first..last (stride 0x34) */
     char pad128[0x158 - 0x128];
     int first;              /* 0x158 */
-    volatile int last;      /* 0x15c */
+    int last;               /* 0x15c */
+#ifdef __cplusplus
+    int LastTrack() const { return last; }
+#endif
 } MoverBody;
 
 typedef struct Mover {

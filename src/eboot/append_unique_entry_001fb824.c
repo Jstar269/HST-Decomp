@@ -1,37 +1,30 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fb824 end=0x001fb8a0 symbol=FUN_001fb824 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: recovered the 20-entry key/value/count record layout and index-first table access; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a) corrected by an AI agent: recovered the 20-entry key/value/count record layout and index-first table access; readability pass; corrected by an AI agent (Claude Code, claude-opus-5-6): the queue is the parameter, and its keys are indexed in place of a walking pointer; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 enum { QUEUE_CAPACITY = 20 };
 
-/* Key/value queue embedded in a larger object. */
-struct QueueView {
-  char pad[0x3c];
+/* Key and value queue inside a larger object. */
+typedef struct QueueView {
+  char pad00[0x3c];
   int keys[QUEUE_CAPACITY];     /* 0x3c */
-  int values[QUEUE_CAPACITY];   /* 0x8c */
+  u32 values[QUEUE_CAPACITY];   /* 0x8c */
   int count;                    /* 0xdc entries in use */
-};
+} QueueView;
 
 /* Appends (key, value) unless the key is already present or the queue is full. */
-void FUN_001fb824(int obj,int key,u32 value)
+void FUN_001fb824(QueueView *queue, int key, u32 value)
 {
-  int found;
+  bool found = false;
   int i;
-  int key_addr;
-  
-  found = false;
-  i = 0;
-  key_addr = obj;
-  do {
-    if (*(int *)(key_addr + 0x3c) == key) {
+
+  for (i = 0; i < QUEUE_CAPACITY; i++) {
+    if (queue->keys[i] == key) {
       found = true;
       break;
     }
-    i = i + 1;
-    key_addr = key_addr + 4;
-  } while (i < QUEUE_CAPACITY);
+  }
   if (!found) {
-    struct QueueView *queue = (struct QueueView *)obj;
     i = queue->count;
     if (i < 0) return;
     if (i < QUEUE_CAPACITY) {

@@ -1,105 +1,45 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00046148 end=0x000463a0 symbol=FUN_00046148 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224p6, Gemini 4 Neon, medium, from an earlier near miss); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* Library string of 16-bit characters: reserve storage for at least count characters, switching between inline and heap storage as needed. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224p6, Gemini 4 Neon, medium, from an earlier near miss); corrected by an AI agent (Claude Code, claude-opus-5-6): the string class and its helpers are in one shared header; exact match verified; names and types await human review. */
+/* Probably an instance of a container template of CodeWarrior's C++ library; nothing in the game names it. */
+#define HST_SHARING_MAIN
+#include "hst/wide_string.h"
+
 #pragma inline_depth(8)
 
-typedef unsigned short Char;
+extern "C" const char DAT_00375944[];
 
-struct Reent {
-    char pad00[0xc];
-    void *err;
-};
-
-extern "C" {
-Reent *FUN_0000fe3c(void);
-int FUN_0000f3e8(void *stream, const char *format, ...);
-void FUN_0000d530(void);
-void *FUN_00000bcc(unsigned int size);
-void FUN_00000a00(void *memory);
-void *FUN_000111c0(void *dst, const void *src, unsigned int size);
-extern const char DAT_00375944[];
-extern const char DAT_002cbf24[];
+template <class T> static inline T *MoveRange(T *first, T *last, T *to)
+{
+    unsigned n = last - first;
+    FUN_000111c0(to, first, n * sizeof(T));
+    return to + n;
 }
 
-static inline void Fail(const char *message)
+/* Reserves storage for at least count characters, and moves the text between the object and a block of its own as needed. */
+extern "C" void FUN_00046148(WideString *self, unsigned int count)
 {
-    FUN_0000f3e8(FUN_0000fe3c()->err, message);
-    FUN_0000d530();
-}
-
-static inline Char *Allocate(unsigned int count)
-{
-    Char *memory = (Char *)FUN_00000bcc(count * sizeof(Char));
-    if (memory == 0)
-        Fail(DAT_002cbf24);
-    return memory;
-}
-
-static inline Char *Copy(Char *first, Char *last, Char *out)
-{
-    unsigned int size = (last - first) * sizeof(Char);
-    FUN_000111c0(out, first, size);
-    return (Char *)((char *)out + size);
-}
-
-struct CharAllocator {
-    typedef unsigned size_type;
-};
-
-template <class CharT, class Allocator> struct BasicString {
-    typedef typename Allocator::size_type size_type;
-    enum { kShortCapacity = 5 };
-    struct LongText {
-        size_type isLong : 1;
-        size_type capacity : 31;
-        size_type size;
-        CharT *data;
-    };
-    struct ShortText {
-        unsigned char isLong : 1;
-        unsigned char size : 7;
-        CharT data[kShortCapacity];
-    };
-    union Rep {
-        LongText big;
-        ShortText small;
-        size_type words[3];
-    };
-    Rep rep;
-
-    Rep &GetRep() { return rep; }
-    bool IsLong() { return GetRep().big.isLong; }
-    void IsLong(bool f) { GetRep().big.isLong = f; }
-    static unsigned int Recommend(unsigned int n) { return n + 1 < 6 ? kShortCapacity : (n + 1 + 7) & ~7; }
-};
-
-typedef BasicString<Char, CharAllocator> WString;
-
-extern "C" void FUN_00046148(WString *self, unsigned int count)
-{
-    if (count > 0x7ffffffe)
-        Fail(DAT_00375944);
+    if (count > MAX_LENGTH)
+        LibFail(DAT_00375944);
     const bool wasLong = self->IsLong();
     unsigned int capacity, size;
     if (!wasLong) {
-        size = self->GetRep().small.size;
-        capacity = WString::kShortCapacity;
+        size = self->GetRep().s.length;
+        capacity = WideString::SHORT_CAPACITY;
     } else {
-        size = self->GetRep().big.size;
-        capacity = self->GetRep().big.capacity;
+        size = self->GetRep().l.length;
+        capacity = self->GetRep().l.capacity;
     }
     if (count < size)
         count = size;
-    count = WString::Recommend(count);
+    count = WideString::Recommend(count);
     if (count == capacity)
         return;
     Char *data;
     Char *old;
     bool nowLong;
-    if (count == WString::kShortCapacity) {
-        old = self->GetRep().big.data;
-        data = self->GetRep().small.data;
+    if (count == WideString::SHORT_CAPACITY) {
+        old = self->GetRep().l.data;
+        data = self->GetRep().s.data;
         nowLong = false;
     } else {
         if (count > capacity) {
@@ -110,17 +50,17 @@ extern "C" void FUN_00046148(WString *self, unsigned int count)
                 return;
         }
         nowLong = true;
-        old = wasLong ? self->GetRep().big.data : self->GetRep().small.data;
+        old = wasLong ? self->GetRep().l.data : self->GetRep().s.data;
     }
-    *Copy(old, old + size, data) = 0;
+    *MoveRange(old, old + size, data) = 0;
     if (wasLong)
         FUN_00000a00(old);
-    self->IsLong(nowLong);
+    self->SetLong(nowLong);
     if (!nowLong) {
-        self->GetRep().small.size = size;
+        self->GetRep().s.length = size;
     } else {
-        self->GetRep().big.data = data;
-        self->GetRep().big.size = size;
-        self->GetRep().big.capacity = count;
+        self->GetRep().l.data = data;
+        self->GetRep().l.length = size;
+        self->GetRep().l.capacity = count;
     }
 }

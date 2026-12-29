@@ -12,19 +12,19 @@ the tiers progress is reported in, are defined in [`COMPLETION.md`](COMPLETION.m
   address names from Ghidra (`FUN_0011d894`), and types are provisional. Every note line says "names and types
   await human review" until a person has reviewed the source.
   <!-- hstprogress:begin guide-source-kinds -->
-- Of the 15,968 sources (measured 2026-12-27), 7,582 are address-substituted **clones** of another matched source
-  (retail contains the same code many times), 1,053 are mechanical translations of Ghidra pseudocode, 1,885 are such
-  translations corrected afterwards, 5,073 were written by AI agents from the disassembly, 136 are instances of
+- Of the 15,968 sources (measured 2026-12-29), 7,476 are address-substituted **clones** of another matched source
+  (retail contains the same code many times), 834 are mechanical translations of Ghidra pseudocode, 2,040 are such
+  translations corrected afterwards, 5,142 were written by AI agents from the disassembly, 136 are instances of
   container templates, and 239 are newlib library functions translated from newlib sources (59 more are clones of
-  them, counted among the clones).
-- 298 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,658 are game code compiled
-  with Metrowerks `mwccpsp`, and 12 are of origin class `mw-runtime`.
+  them, counted among the clones), and 101 have no known note kind.
+- 298 of the sources are newlib library functions compiled with Sony's `psp-gcc` kits; 15,516 are game code compiled
+  with Metrowerks `mwccpsp`, and 154 are of origin class `mw-runtime`.
   <!-- hstprogress:end -->
 - Some SDK functions use the Allegrex `ins rd,$zero,...` instruction, which neither published Sony `psp-gcc` kit
   emits (nor does a current GCC in the same way); they cannot be matched until a later kit is available (see
   `docs/MWCC-NOTES.md`).
 - `python tools/hstlint.py` reports how the sources read (matching idioms such as `volatile`, `goto`, duplicated
-  conditions), and 1,067 symbols are declared with differing types in different sources. Cleaning that up is future
+  conditions), and 3,552 symbols are declared with differing types in different sources (2026-12-28). Cleaning that up is future
   work.
 
 Not published here: reconstructions of Sony SDK code, that is, the `psp-gcc`-built SDK runtime of the two
@@ -268,7 +268,7 @@ lbp-psp-decomp's `tools/lbpcheck.py` is the same check, with the same random sta
 |---|---|
 | `src/` | The exact-matched sources, by module: `eboot/` (`EBOOT.BIN`), `sharing_main/` (`hstp_trans_main.prx`). Do not edit by hand without re-running the matcher. |
 | `wip/` | Near misses (within a few words of exact) with comments on what differs. Not built by `--all`, not verified. |
-| `data/` | `modules.json` (each module's description, SHA-256 and load segment) and `functions-<module>.txt` (its reviewed function boundaries). `tools/hstbootstrap.py` reads both. `blocked_functions.json` lists, by address only, the reviewed functions that a documented search found unmatchable with the available toolchain; `tools/hstattempts.py` and `tools/hstqueue.py` read it. |
+| `data/` | `modules.json` (each module's description, SHA-256 and load segment) and `functions-<module>.txt` (its reviewed function boundaries). `tools/hstbootstrap.py` reads both. `blocked_functions.json` lists, by address only, the reviewed functions that a documented search found unmatchable with the available toolchain; `tools/hstattempts.py` and `tools/hstqueue.py` read it. `code-owners.json` says whose code each address range of `EBOOT.BIN` is (the game's own, a compiler's library, Sony, another library, unknown), with the evidence; `tools/hstprogress.py` counts the game's own code from it. |
 | `symbols/` | `symbols/<module>.txt`: `name = 0xaddr;` maps for names that are not address-named (C++ runtime, vtables, library functions). Append-only in practice. |
 | `include/` | Project-authored headers: `hst/` (shared types and structs of the game sources), `stddef.h`, `stdint.h` (the only C library headers the MWCC sources see, via `MWCIncludes`) and `stdarg.h`, `float.h`, `limits.h`, which stand in for the compiler's own headers when `hstnewlib.py` preprocesses newlib sources (`-nostdinc`). |
 | `tools/` | The matcher and the other tools, below. |
@@ -363,7 +363,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full rules; the format in shor
   (`-fno-builtin -falign-loops=64`) is for the two C library functions that start on a 64-byte boundary and hold a run
   of `nop` before a label on one, `exit` (0xef40) and `__getreent` (0x11600); they match only with the option.
   <!-- hstprogress:begin guide-profiles -->
-  Measured 2026-12-27, the public sources use `mwcc219` (15,666 sources), `gcc171-O2` (152 sources), `gcc333xb-O2` (94
+  Measured 2026-12-29, the public sources use `mwcc219` (15,666 sources), `gcc171-O2` (152 sources), `gcc333xb-O2` (94
   sources), `gcc171x-O2` (24 sources), `gcc171l-O2` (16 sources), `gcc333xl-O2` (6 sources), `mwcc205` (4 sources),
   `gcc171a-O2` (2 sources), `gcc171x-O1` (2 sources) and `gcc333xa-O2` (2 sources).
   <!-- hstprogress:end -->
@@ -437,7 +437,7 @@ the byte-match figure but are not clean ([AGENTS.md](../AGENTS.md), "Matching ru
 | `hstbootstrap.py` | `--out DIR --eboot FILE --sharing FILE`: check your decrypted executables against `data/modules.json` and write the campaign directory (ledger and input selection) the other tools read. |
 | `hstpublish.py` | `--out DIR`: copy the would-be public tree, without the Sony SDK classes and without anything gitignored, and print what was left out, the rows of held-back sources in `REUSE.toml` (an annotation that loses all its rows goes with its comment) and in `third_party/newlib/README.md` included. A tracked source that is missing from the work tree stops the export. Never touches a git remote. |
 | `hstpublic.py` | Maintainers: `sync` mirrors the `hstpublish.py` tree into the public-branch worktree and commits it; `check COMMIT` (run by the pre-push hook) refuses a commit that contains a non-publishable source; `check-figures` (run by the hook for a push to main) refuses a pushed tip whose figures are lower than the main it replaces; `install-hook` installs the versioned hook. |
-| `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, the README badges (`docs/progress-badge.svg`, `docs/license-badge.svg`, `docs/platform-badge.svg`, drawn by `hstbadge.py`), `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block and badge. |
+| `hstprogress.py` | Progress against `docs/COMPLETION.md`: the tier ladder T1-T4 and the strict headline over all six modules' bytes, the public-eligible figures, the clean figure (`hstclean.py`), toolchain-blocked and awaiting-review counts. `--write` refreshes `progress.json` (shields.io endpoint), `docs/progress.svg`, the README badges (`docs/progress-badge.svg`, `docs/license-badge.svg`, `docs/platform-badge.svg`, drawn by `hstbadge.py`), `docs/progress.csv`, `docs/objdiff-report.json` (see `hstreport.py`) and the generated figure blocks (`<!-- hstprogress:begin NAME -->` ... `<!-- hstprogress:end -->`) in `README.md`, `docs/COMPLETION.md`, `docs/PROGRESS.md` and this guide; never edit those by hand. `--check-readme` checks every block and badge. The README's first block, the game's own code (`data/code-owners.json`), counts from the accepted ledger, which only the maintainers' tree has: without it `--write` refuses and `--check-readme` prints `NOT CHECKED` for that block. |
 | `hstrelease.py` | Maintainers: the whole publish in one command. Dry run by default; `--apply -m MSG` runs push preparation and commits on `full`, refreshes the figures in a clean worktree (with the git-ignored build and port reports copied in), refuses if any published figure would go down, unless a recorded correction (`data/figure-corrections.json`, [docs/COMPLETION.md "Corrections"](COMPLETION.md#corrections)) covers exactly that drop and `docs/PROGRESS.md` lists it, syncs the public worktree and re-matches its new sources; `--push` also pushes and verifies the remote. |
 | `hsttu.py` | Recovers the game's translation units (its original source files) into `data/translation-units.json`: a function that loads a file-name string (the Sharing module is a debug build whose assertions name their file), its EBOOT.BIN twin (unique signatures in the same order in both modules), the functions between two of the same unit (link order), and the functions of a C++ class whose other known functions are in one unit (its exclusive virtuals and the constructors and destructors that store its vtable; never across another unit). SDK library functions never join a unit; a unit split by another refuses the write. `--check` compares the committed file. Needs your decrypted modules. |
 | `hstreport.py` | Writes `docs/objdiff-report.json`, an objdiff progress report (`report.proto` version 2, JSON form) of the two game modules, from the same figures as the README table; `--check` compares it with the figures measured now. `.github/workflows/progress-report.yml` uploads it as the artifact `UCUS98701_report` for bytematch.dev and recomp.fyi. Units, in this order: the game's own source files recovered by `hsttu.py` (`<module>/<file>.cpp`, all their functions, complete when every one is matched); one unit per published source for its other matched functions (with `source_path`); one `<module>/not-yet-recovered/FUN_<address>` unit per remaining function; and one `<module>/sdk-library-not-published` unit per module that counts the SDK library code without listing it. Every function of `data/functions-<module>.txt` is in exactly one unit, so the units add up to the module figures. It carries what the tree already publishes (addresses, sizes, source paths, header names, the recovered file names), never game bytes or disassembly; data is reported per module, as unmatched. |
@@ -535,9 +535,9 @@ sides of it have that class; a draft with another class keeps it.
 
 | Class | Meaning |
 |---|---|
-| `game` | built with `mwccpsp`, not a runtime helper: the game's own code |
+| `game` | built with `mwccpsp` outside the runtime block: the game's own code, and the library templates its files instantiate |
 | `newlib` | a newlib library function (`Library source: newlib ...` note), under newlib's own terms |
-| `mw-runtime` | built with `mwccpsp`, but the symbol is a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`, `__nw__FUi`); also the three runtime helpers that are assembly (0x100c, 0x25a8, 0x260c) |
+| `mw-runtime` | CodeWarrior's C++ runtime, a compiled library linked at 0x6e8 to 0x3000 of both game modules: every `mwccpsp` function of that block, its three assembly helpers (0x100c, 0x25a8, 0x260c), and any function with a Metrowerks runtime name (`__ptmf_scall`, `__destroy_*`, `__construct_*`, `__nw__FUi`) |
 | `sony-prx` | code of a Sony system-library module (`libfont`, `scePsmf`, `scePsmfP`), kept in `src/libfont`, `src/psmf`, `src/psmfp` and `src/sharing_font` in the maintainers' tree |
 | `sony-middleware-sgx` | the SGX sound library, Sony middleware linked into both modules as one block: treated like the Sony SDK |
 | `gcc-unattributed` | `psp-gcc`-built code of `EBOOT.BIN` or the Sharing module that is not newlib: treated as Sony SDK until it is attributed |
@@ -589,14 +589,12 @@ effective annotation.
 | The newlib-derived sources in `src/` (exactly the files `tools/hstorigin.py` classifies as `newlib`) and `third_party/` | **their own terms** (BSD-style and similar notices kept in the files) |
 
 - The CC0 dedication covers **only the project's own contributions**. It grants no rights in the original work of Sony
-  Computer Entertainment, Clap Hanz or anyone else in *Hot Shots Tennis: Get a Grip*. The sources reconstruct a
-  copyrighted program; they are provided for research, preservation and interoperability, and you need your own
-  legally obtained copy of the game.
+  Computer Entertainment, Clap Hanz, Metrowerks (the compiler's C++ runtime and library) or anyone else in *Hot Shots
+  Tennis: Get a Grip*. The sources reconstruct a copyrighted program; they are provided for research, preservation and
+  interoperability, and you need your own legally obtained copy of the game.
 - Third-party code is under its own terms: the newlib-derived sources keep newlib's notices (each file's licence is
   recorded in `REUSE.toml`, the texts are `LicenseRef-Newlib-*` in `LICENSES/`), and the tools that are needed but not
   included have their vendors' licences. See [THIRD_PARTY.md](../THIRD_PARTY.md) and [`REUSE.toml`](../REUSE.toml).
-  `wip/ieee754_powf_00008544.c` reconstructs newlib's `ef_pow.c`: Sun's fdlibm notice applies to newlib's text and
-  CC0 to the project's own part (`LicenseRef-Newlib-Sun-fdlibm AND CC0-1.0`).
 - Until 2026-11-23 the reconstructed code was offered under GPL-3.0-or-later. The change is the decision of the
   project's owner, the author of every commit up to that date. The revisions published before then remain available
   under GPL-3.0-or-later; CC0-1.0 applies from that date on.

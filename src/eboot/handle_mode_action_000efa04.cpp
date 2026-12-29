@@ -1,6 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000efa04 end=0x000efb74 symbol=FUN_000efa04 lang=c++ */
-/* Reconstruction by an AI agent from Ghidra decompilation; matching idiom: class virtual action dispatch, offset array indexing, and switch mode handling; exact match verified; names and types await human review. */
-extern char *DAT_002cfc8c;
+/* Reconstruction by an AI agent from Ghidra decompilation (tool not recorded); corrected by an AI agent (Claude Code, claude-opus-5-6): the button state is the bit-field of the shared pad type; exact match verified; names and types await human review. */
+#include "hst/pad_state.h"
+
+extern PadState *DAT_002cfc8c;
 extern float DAT_002d71d0;
 extern unsigned char DAT_003386b8;
 extern void *DAT_0034179c;
@@ -51,7 +53,7 @@ extern "C" void FUN_000efa04(Self *self)
         unsigned char target_idx = (self->side != 0) ^ 1;
         TargetSub *target = self->targets[target_idx];
         target->action(*(int *)item);
-        if (((((int)DAT_002cfc8c[0x8b] << 0x1c) >> 0x1e) == 0) ||
+        if (DAT_002cfc8c->byte8b.st1 == 0 ||
             ((float)self->ticks > DAT_002d71d0)) {
             FUN_001b1c44(&DAT_0034179c, 3);
             int next_mode = (DAT_003386b8 != 0) ? 4 : 5;

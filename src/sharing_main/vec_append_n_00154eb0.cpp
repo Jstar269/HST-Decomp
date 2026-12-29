@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00154eb0 end=0x00155194 symbol=FUN_00154eb0 lang=c++ */
 /* Clone of src/eboot/vec_append_n_001495c8.cpp (hstclone.py tag r25e): addresses substituted; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an instance of a container template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s14, Claude Opus 5.6); exact match verified; names and types await human review. */
 /* Vector of 48-byte records: append n copies of x through the split buffer, as in vec_append_n_00166244.cpp with
    another element type. */

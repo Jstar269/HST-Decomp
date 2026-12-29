@@ -103,4 +103,7 @@ typedef struct Avatar {
   int unk41c;                     /* 0x41c */
 } Avatar;
 
+/* The mode the avatar is in. */
+static inline int GetAvatarMode(const Avatar *avatar) { return avatar->unk190; }
+
 #endif

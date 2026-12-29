@@ -1,6 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fe964 end=0x001fec54 symbol=FUN_001fe964 lang=c99 rodata=0x002d9424 */
-/* Reconstruction by an AI agent: clone of the source of stage_state_step_001f0560.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of stage_state_step_001f0560.c in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); corrected by an AI agent (Claude Code, claude-opus-5-6): the button state is the bit-field of the shared pad type, and its test is an inline helper; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: the fields of the stage object are real struct members; exact match verified; names and types await human review. */
+#include "hst/pad_state.h"
+
 typedef struct Stage {
   char pad00[0x44];
   int init;
@@ -16,25 +18,33 @@ typedef struct Stage {
   int cur;
 } Stage;
 
-extern char *DAT_003751d4;
+extern PadState *DAT_003751d4;
 extern char DAT_003eaad8;
 extern void FUN_001bfc3c(void *, int);
-extern void FUN_001eec00();
-extern void FUN_001f0b34();
-extern void FUN_001f0be4();
-extern void FUN_001f3cdc();
-extern void FUN_001f3d7c();
-extern void FUN_001f3fb8();
-extern void FUN_001f4008();
-extern void FUN_001f4054();
-extern void FUN_00201c30();
-extern void FUN_00202cdc();
-extern void FUN_00202d34();
-extern void FUN_002031c4();
+extern void FUN_001eec00(unsigned int, int);
+extern void FUN_001f0b34(unsigned int);
+extern void FUN_001f0be4(unsigned int);
+extern void FUN_001f3cdc(unsigned int);
+extern void FUN_001f3d7c(unsigned int, int);
+extern void FUN_001f3fb8(unsigned int);
+extern void FUN_001f4008(unsigned int);
+extern void FUN_001f4054(unsigned int, int);
+extern void FUN_00201c30(Stage *);
+extern void FUN_00202cdc(Stage *, int);
+extern void FUN_00202d34(Stage *);
+extern void FUN_002031c4(Stage *);
+
+/* Whether the player pressed the button that skips the count, while the stage takes input. */
+static inline unsigned char IsSkipped(Stage *self)
+{
+  if (self->busy != 0) {
+    return 0;
+  }
+  return DAT_003751d4->byte8b.st1 == 0;
+}
 
 void FUN_001fe964(Stage *self)
 {
-  unsigned char ready;
   int next;
   int prev;
 
@@ -75,12 +85,7 @@ void FUN_001fe964(Stage *self)
       FUN_001f3d7c(self->unit, self->state);
       FUN_001f4054(self->unit, self->state);
     } else {
-      if (self->busy != 0) {
-        ready = 0;
-      } else {
-        ready = ((int)*(char *)(DAT_003751d4 + 0x8b) << 0x1c) >> 0x1e == 0;
-      }
-      if (ready) {
+      if (IsSkipped(self)) {
         FUN_001bfc3c(&DAT_003eaad8, 3);
         self->cur = self->target;
         self->state = 6;
@@ -101,12 +106,7 @@ void FUN_001fe964(Stage *self)
       self->count = 0;
       FUN_001f0b34(self->unit);
     } else {
-      if (self->busy != 0) {
-        ready = 0;
-      } else {
-        ready = ((int)*(char *)(DAT_003751d4 + 0x8b) << 0x1c) >> 0x1e == 0;
-      }
-      if (ready) {
+      if (IsSkipped(self)) {
         FUN_001bfc3c(&DAT_003eaad8, 3);
         self->cur = self->target;
         self->state = 6;
@@ -121,12 +121,7 @@ void FUN_001fe964(Stage *self)
     FUN_001f3d7c(self->unit, self->state);
     break;
   case 6:
-    if (self->busy != 0) {
-      ready = 0;
-    } else {
-      ready = ((int)*(char *)(DAT_003751d4 + 0x8b) << 0x1c) >> 0x1e == 0;
-    }
-    if (ready) {
+    if (IsSkipped(self)) {
       FUN_001bfc3c(&DAT_003eaad8, 3);
       FUN_00201c30(self);
     }

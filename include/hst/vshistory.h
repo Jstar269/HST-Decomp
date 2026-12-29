@@ -7,12 +7,19 @@ struct Str {
     unsigned cap;
     unsigned size;
     char *data;
+    Str() {}
+    Str(const char *text);
     const char *c_str() const { return (cap & 1) ? data : (const char *)this + 1; }
 };
 
 /* Three-word helper container that belongs to a string pair. */
 struct Rep {
-    int a, b, c;
+    int v[3];
+    Rep()
+    {
+        for (int i = 0; i < 3; i++)
+            v[i] = 0;
+    }
 };
 
 #ifdef HST_TEXT_BANK_SHARING    /* hstp_trans_main.prx has the container functions elsewhere */
@@ -31,18 +38,13 @@ void REP_ASSIGN(Rep *, const Rep *);
 void REP_DESTROY(Rep *, int);
 }
 
+inline Str::Str(const char *text) { FUN_000031f0(this, text); }
+
 /* A string plus its container (24 bytes), built from a literal and copied by the out-of-line helpers. */
 struct StrPair {
     Str s;
     Rep r;
-    StrPair(const char *lit)
-    {
-        FUN_000031f0(&s, lit);
-        int *p = &r.a;
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-    }
+    StrPair(const char *text) : s(text) {}
     ~StrPair()
     {
         REP_DESTROY(&r, -1);

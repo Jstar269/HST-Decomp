@@ -1,46 +1,23 @@
-/* HSTMATCH module=EBOOT.BIN start=0x002a5a04 end=0x002a5c18 symbol=FUN_002a5a04 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); MATCH-PENDING matching idiom: the element address is formed by unsigned arithmetic in an inline (Shift), which keeps this + i; exact match verified; names and types await human review. */
-
-struct Pane {
-    virtual void f0();
-    virtual void Show(int on);
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void SetPriority(int priority);
-    char pad004[0xd8 - 4];
-    int unkd8;
-    char pad0dc[0x114 - 0xdc];
-    bool unk114;
-};
-
-struct Element {
-    int unk00;
-    short x;     /* 0x04 */
-    short unk06;
-    short y;     /* 0x08 */
-    char pad0a[0x20 - 0x0a];
-    Pane *pane;  /* 0x20 */
-    int frame;   /* 0x24 */
-};
-
-/* Named element of a layer; the constructor stores its frame value. */
-struct ElementDef {
-    int layer;
-    const char *name;
-    int frame;
-};
-
-struct Movie;
+/* HSTMATCH module=EBOOT.BIN start=0x002a5a04 end=0x002a5c18 symbol=__ct__10C_002a5a04Fv lang=c++ */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s8, Claude Opus 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): written as a real constructor, whose `this` keeps the indexing; exact match verified; names and types await human review. */
+#include "hst/layout_pane.h"
 
 struct HistoryRow {
     int unk00[4];
     int unk10[4];
+    HistoryRow()
+    {
+        for (int i = 0; i < 4; i++) {
+            unk00[i] = 0;
+            unk10[i] = 0;
+        }
+    }
 };
 
-struct HistoryPane {
-    void *vtbl;
-    char pad004[0x54 - 4];
+struct C_002a5a04 : B_00102e38 {
+    C_002a5a04();
+    virtual ~C_002a5a04();
+
     Pane *layer[4];        /* 0x54 */
     Element *element[55];  /* 0x64 */
     Pane *button[14];      /* 0x140 */
@@ -60,15 +37,13 @@ struct HistoryPane {
 };
 
 extern "C" {
-extern char DAT_00309f58[];
 extern char DAT_00301010[]; /* "data/menu/ad_history/ad_history_01.lay" */
 extern const char *DAT_00300b54[4];
 extern ElementDef DAT_00300d44[55];
 extern int DAT_00300fd8[14];
-void FUN_00102e38(HistoryPane *);
-void FUN_00104118(HistoryPane *, const char *, int);
-void FUN_00103540(float, HistoryPane *);
-Pane *FUN_001039d8(HistoryPane *, const char *, int);
+void FUN_00104118(C_002a5a04 *, const char *, int);
+void FUN_00103540(float, C_002a5a04 *);
+Pane *FUN_001039d8(C_002a5a04 *, const char *, int);
 Element *FUN_001026b8(Pane *, const char *);
 void *FUN_00000bcc(int);
 Movie *FUN_00050fc0(void *);
@@ -84,60 +59,40 @@ static inline Movie *NewMovie()
     return movie;
 }
 
-static inline void ClearRows(HistoryRow *first, HistoryRow *last)
+static inline void Restart(Pane *pane)
 {
-    do {
-        for (int i = 0; i < 4; i++) {
-            first->unk00[i] = 0;
-            first->unk10[i] = 0;
-        }
-        first++;
-    } while (first < last);
-}
-
-/* `self` seen from element i: its array element 0 is element i. */
-static inline HistoryPane *Shift(HistoryPane *self, unsigned offset)
-{
-    return (HistoryPane *)((unsigned)self + offset);
+    pane->unkd8 = 0;
+    pane->unk114 = true;
 }
 
 /* Builds the first ad-hoc history page: layers, named elements, buttons and cursor. */
-extern "C" HistoryPane *FUN_002a5a04(HistoryPane *self)
+C_002a5a04::C_002a5a04()
 {
-    FUN_00102e38(self);
-    self->vtbl = DAT_00309f58;
-    ClearRows(self->row, self->row + 102);
-    FUN_00104118(self, DAT_00301010, 0);
-    FUN_00103540(1000.0f, self);
-    self->movie = NewMovie();
+    FUN_00104118(this, DAT_00301010, 0);
+    FUN_00103540(1000.0f, this);
+    movie = NewMovie();
     for (int i = 0; i < 4; i++) {
-        (Shift(self, i * 4)->layer[0] = FUN_001039d8(self, DAT_00300b54[i], 0))->SetPriority(-2048);
+        (layer[i] = FUN_001039d8(this, DAT_00300b54[i], 0))->SetPriority(-2048);
     }
     for (int i = 0; i < 55; i++) {
-        Element *element = FUN_001026b8(self->layer[DAT_00300d44[i].layer], DAT_00300d44[i].name);
-        Shift(self, i * 4)->element[0] = element;
-        DAT_00300d44[i].frame = element->frame;
+        Element *found = FUN_001026b8(layer[DAT_00300d44[i].layer], DAT_00300d44[i].name);
+        element[i] = found;
+        DAT_00300d44[i].frame = found->frame;
     }
-    int i = 0;
-    const int *source = DAT_00300fd8;
-    for (; i < 14; source++, i++) {
-        Pane *&button = Shift(self, i * 4)->button[0];
-        button = self->element[*source]->pane;
-        button->SetPriority(-1808);
+    for (int i = 0; i < 14; i++) {
+        button[i] = element[DAT_00300fd8[i]]->pane;
+        button[i]->SetPriority(-1808);
     }
-    self->unk17c = false;
-    self->cursor = self->element[0]->pane;
-    self->cursor->SetPriority(-16);
-    Pane *cursor = self->cursor;
-    cursor->unkd8 = 0;
-    cursor->unk114 = true;
-    self->cursor->Show(1);
-    self->unk880 = 0;
-    self->unk1558 = false;
-    self->unk884 = 9;
-    self->unk888 = 0;
-    self->unk88c = 0;
-    self->unk890 = 0;
-    self->unk894 = 0;
-    return self;
+    unk17c = false;
+    cursor = element[0]->pane;
+    cursor->SetPriority(-16);
+    Restart(cursor);
+    cursor->Show(1);
+    unk880 = 0;
+    unk1558 = false;
+    unk884 = 9;
+    unk888 = 0;
+    unk88c = 0;
+    unk890 = 0;
+    unk894 = 0;
 }

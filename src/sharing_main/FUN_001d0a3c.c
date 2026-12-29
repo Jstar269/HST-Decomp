@@ -1,66 +1,63 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d0a3c end=0x001d0b9c symbol=FUN_001d0a3c lang=c99 */
-/* Clone of src/eboot/FUN_001c2714.c (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
+/* Clone of src/eboot/FUN_001c2714.c (hstclone.py tag dsn45): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): read the label set and update the typed panel and its position, and by an AI agent (Claude Code, claude-opus-5-6): write the position through the panel type; exact match verified; names and types await human review. */
+#include "hst/vec.h"
 
-extern undefined DAT_002d10cc;
-extern undefined DAT_002d10d0;
-extern undefined DAT_002d10d4;
-extern undefined DAT_00391ff0;
-extern void FUN_0019709c(undefined4, const void *);
-extern undefined1 * FUN_001991d4(int);
-extern void FUN_001dbf68(int, int, int);
-extern undefined4 FUN_00238cf0(int, int, int);
+#define HST_TEXT_BANK_SHARING
+#include "hst/name_box_owner.h"
 
-void FUN_001d0a3c(int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5, undefined4 *param_6)
+extern u8 DAT_00391ff0;
+extern void FUN_0019709c(u32, const void *);
+extern TextBank *FUN_001991d4(int);
+extern void FUN_001dbf68(PanelData *, int, int);
+extern u32 FUN_00238cf0(void *, int, int);
+
+void FUN_001d0a3c(PanelData *self,int param_2,u32 param_3,u32 param_4,u32 param_5, const Float4 *param_6)
 {
-  int iVar1;
-  undefined *puVar2;
-  
-  iVar1 = (int)(FUN_001991d4(8));
-  *(undefined1 *)(param_1 + 99) = 0;
-  *(undefined1 *)(param_1 + 100) = 0;
-  if (*(int *)(iVar1 + 4) == 0) {
-    puVar2 = &DAT_002d10d4;
+  TextBank *labels;
+  const char *text;
+
+  labels = FUN_001991d4(8);
+  self->unk63 = 0;
+  self->unk64 = 0;
+  if (labels->loaded == 0) {
+    text = TEXT_NOT_LOADED;
   }
-  else if (*(int *)(*(int *)(iVar1 + 8) + 8) < 1) {
-    puVar2 = &DAT_002d10d0;
+  else if (labels->header->groupCount < 1) {
+    text = TEXT_NO_GROUP;
   }
-  else if ((param_2 < 0) || (param_2 >= (*(int **)(iVar1 + 0xc))[1])) {
-    puVar2 = &DAT_002d10cc;
+  else if ((param_2 < 0) || (param_2 >= labels->groups[0].count)) {
+    text = TEXT_NO_INDEX;
   }
   else {
-    puVar2 = *(undefined **)(**(int **)(iVar1 + 0xc) + param_2 * 4);
+    text = labels->groups[0].strings[param_2];
   }
-  *(undefined **)(param_1 + 0x68) = puVar2;
-  *(undefined4 *)(param_1 + 0x6c) = param_5;
-  *(undefined4 *)(param_1 + 0x70) = 0;
-  FUN_0019709c(*(undefined4 *)(param_1 + 0x20),&DAT_00391ff0);
-  FUN_001dbf68(param_1,2,1);
-  *(undefined4 *)(param_1 + 0x74) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x78) = 0xffffffff;
-  FUN_00238cf0(param_1 + 0x34,0,param_2);
-  *(undefined4 *)(param_1 + 0x74) = param_3;
-  *(undefined4 *)(param_1 + 0x78) = param_4;
+  self->text = (u8 *)text;
+  self->unk6c = param_5;
+  self->unk70 = 0;
+  FUN_0019709c(self->unk20,&DAT_00391ff0);
+  FUN_001dbf68(self,2,1);
+  self->unk74 = 0xffffffff;
+  self->unk78 = 0xffffffff;
+  FUN_00238cf0(self->map34,0,param_2);
+  self->unk74 = param_3;
+  self->unk78 = param_4;
   {
-    undefined4 tmp[4];
-    undefined4 *s;
+    Float4 tmp;
+    const Float4 *s;
 
-    if (param_6 != (undefined4 *)0x0) {
+    if (param_6 != 0) {
       s = param_6;
     } else {
-      tmp[0] = 0;
-      tmp[1] = 0;
-      tmp[2] = 0;
-      tmp[3] = 0;
-      s = tmp;
+      tmp.x = 0.0f;
+      tmp.y = 0.0f;
+      tmp.z = 0.0f;
+      tmp.w = 0.0f;
+      s = &tmp;
     }
-    *(float *)(param_1 + 0x80) = ((float *)s)[0];
-    *(float *)(param_1 + 0x84) = ((float *)s)[1];
-    *(float *)(param_1 + 0x88) = ((float *)s)[2];
-    *(float *)(param_1 + 0x8c) = ((float *)s)[3];
+    self->unk80 = s->x;
+    self->unk84 = s->y;
+    self->unk88 = s->z;
+    self->unk8c = s->w;
   }
   return;
 }

@@ -1,12 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027f8f8 end=0x0027f9b0 symbol=FUN_0027f8f8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (recipe of the exact sibling src/eboot/vec_destroy_and_free_002b759c.cpp, 40-byte element with a virtual destructor); exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches (a single constant folds to `move a2,zero`, 2 words short), giving andi+seb with the seb in the call slot; names and types await human review. */
-/* Vector of 40-byte polymorphic elements: destroy every element backwards through its virtual destructor (size cut to
-   0 first through cut(n, Alloc()), whose empty allocator temporary is the 16-byte frame slot), free the block, then
-   allocate room for n elements again (FUN_0027fab0: length check, operator new(n * 40), out-of-memory abort). The
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the block is allocated through the member allocate(n, Tag), an empty tag instead of a flag set in both branches; exact match verified; names and types await human review. */
+/* Vector of 40-byte polymorphic elements: destroy every element backwards through its virtual destructor, free the block,
+   then allocate room for n elements again (FUN_0027fab0: length check, operator new(n * 40), out-of-memory abort). The
    second parameter is unused. Names provisional. */
-struct Alloc {};
-struct Flag { unsigned char v; };
+struct Alloc {};   /* the allocator, an empty class */
+struct Tag {};     /* chooses the overload, no value */
 struct Elem { virtual ~Elem(); char pad[36]; };
+struct Vec;
+extern "C" void FUN_00000a00(void *p);
+extern "C" void FUN_0027fab0(Vec *self, int n, Tag tag);
 struct Vec {
   Elem *data;
   int size;
@@ -16,9 +18,8 @@ struct Vec {
     size -= n;
     return p;
   }
+  void allocate(int n, Tag tag) { FUN_0027fab0(this, n, tag); }
 };
-extern "C" void FUN_00000a00(void *p);
-extern "C" void FUN_0027fab0(Vec *self, int n, Flag tag);
 
 extern "C" void FUN_0027f8f8(Vec *self, int unused, int n)
 {
@@ -28,16 +29,10 @@ extern "C" void FUN_0027f8f8(Vec *self, int unused, int n)
     --p;
     p->~Elem();
   }
-  bool tag;
   if (self->data != 0) {
     FUN_00000a00(self->data);
     self->data = 0;
     self->capacity = 0;
-    tag = false;
-  } else {
-    tag = false;
   }
-  Flag f;
-  f.v = (int)tag;
-  FUN_0027fab0(self, n, f);
+  self->allocate(n, Tag());
 }

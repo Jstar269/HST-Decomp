@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00238c14 end=0x00238ce8 symbol=FUN_00238c14 lang=c++ */
-/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft of lane big; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reader is peeked and skipped separately, the sub-key is read inside the key expression and the key is held in a local until the value is stored (a Read() that advances, or a sub-key local of its own, gives 10 differing words). */
+/* Reconstruction by an AI agent (port of src/eboot/tree_load_pairs_002296a0.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the pair is built by its constructor from the key and the value read last; exact match verified; names and types await human review. */
 /* Loads the (id, sub-key) pairs of a text set from a file of packed records: id (u16), sub-key (u16), value (u32). */
 #include "hst/types.h"
 #include "hst/tree_map.h"
@@ -8,6 +8,7 @@
 struct PairEntry {
     u32 key;                  /* PAIR_KEY(id, sub) */
     u32 value;
+    PairEntry(u32 k, u32 v) : key(k), value(v) {}
 };
 
 struct InsertResult {
@@ -15,7 +16,7 @@ struct InsertResult {
     u8 inserted;
 };
 
-/* Read position in the loaded file. */
+/* Read position in the loaded file: a value is looked at, then stepped over. */
 struct Reader {
     const u8 *pos;
     Reader(const u8 *start) : pos(start) {}
@@ -40,14 +41,12 @@ extern "C" int FUN_00238c14(TreePair *texts, const char *path)
     Reader reader(data);
     while (reader.pos < data + size) {
         InsertResult result;
-        PairEntry entry;
         u16 id = reader.Peek<u16>();
         reader.Skip<u16>();
         u32 key = id << 16 | reader.Peek<u16>();
         reader.Skip<u16>();
-        entry.value = reader.Peek<u32>();
+        PairEntry entry(key, reader.Peek<u32>());
         reader.Skip<u32>();
-        entry.key = key;
         FUN_00239064(&result, &texts->pairs, &entry);
     }
     FUN_000104e0(data);

@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288b68 end=0x00288be8 symbol=FUN_00288b68 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): read the unsigned selection sentinel directly; exact match verified; names and types await human review. */
+#include "hst/phase_screen.h"
+
 struct Obj {
   virtual int slot0();
   virtual int slot1();
@@ -14,7 +16,7 @@ struct Obj {
   virtual int slot10();
   virtual int slot11();
   char pad[0x5c];
-  int *member;
+  ModeSelection *member;
 };
 
 extern "C" void FUN_00288c74(Obj *);
@@ -31,7 +33,7 @@ extern "C" bool FUN_00288b68(Obj *self)
   if (accepted) {
     if (self->member == 0)
       FUN_00288c74(self);
-    return *(unsigned char *)((char *)self->member + 0x7d) != 0xff;
+    return self->member->unk7d != 0xff;
   }
   return false;
 }

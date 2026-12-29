@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000888dc end=0x000889ec symbol=FUN_000888dc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; MATCH-PENDING matching idiom: a comparison result inverted with an exclusive or; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Whether the scene may go on: nothing blocks it in its current state and its timer has run down. */
 #include "hst/scene.h"
 #include "hst/rule_obj.h"
@@ -26,11 +26,7 @@ static inline unsigned char Ready(Scene *self)
             r = FUN_001181c0(self->unk9c) >= 0;
             break;
         case 6: {
-            int b = FUN_001181c0(self->unk9c) >= 0;
-            if (b) {
-                b = (FUN_000def58(DAT_00338b44) != 0) ^ 1;
-            }
-            r = b;
+            r = FUN_001181c0(self->unk9c) >= 0 && !FUN_000def58(DAT_00338b44);
             break;
         }
         }

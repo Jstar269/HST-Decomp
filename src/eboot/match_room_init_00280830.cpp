@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00280830 end=0x00280ff0 symbol=FUN_00280830 lang=c++ helpers=FUN_002803d8__Fe@0x002803d8-0x00280404 */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: the record of the own console is cleared with a walking pointer (WalkIds), the other three with an index; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): a plain loop clears the ids; MATCH-PENDING matching idiom: the record of the own console is cleared with a walking pointer (WalkIds), the other three with an index (with the index for all, 2 words differ); exact match verified; names and types await human review. */
 #include "hst/adhoc_net.h"
 #include "hst/match_room.h"
 
@@ -37,11 +37,9 @@ void FUN_00259a1c(Rec200 *, const Rec200 *);
 static inline void ClearIds(SeqInfo *info)
 {
     unsigned i = 0;
-    while (true) {
+    do {
         info->ids[i] = -1;
-        if (++i >= 4)
-            break;
-    }
+    } while (++i < 4);
     info->ids[4] = -1;
 }
 

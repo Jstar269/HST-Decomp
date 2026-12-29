@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00233394 end=0x002339dc symbol=FUN_00233394 lang=c++ */
-/* Reconstruction by an AI agent: port of src/eboot/draw_dual_entries_00223e20.cpp from the other module (addresses by hstclone.py, text-bank strings of this module by an AI agent); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of src/eboot/draw_dual_entries_00223e20.cpp from the other module (addresses by hstclone.py, text-bank strings of this module by an AI agent); corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane is called hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/dual_entry_pane.h"
 #define HST_TEXT_BANK_SHARING
 #include "hst/text_bank_lookup.h"
@@ -95,7 +95,7 @@ extern "C" void FUN_00233394(Display *self)
 {
     DualEntryPane &p = self->pane;
     Parts &w = self->parts;
-    if (p.base.shown)
+    if (p.base.hidden)
         return;
     for (int i = 0; i < DUAL_ENTRY_COUNT; ++i) {
         if (!p.key[i])

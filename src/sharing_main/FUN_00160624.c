@@ -1,32 +1,47 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00160624 end=0x001606a4 symbol=FUN_00160624 lang=c99 data=0x00383d88 */
-/* Clone of src/eboot/FUN_001542dc.c (hstclone.py tag u3r3s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00383d88-0x00383d9a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Ghidra pseudocode (hstgen.py tag a1v0) corrected by an AI agent: DAT_003e9630 is unsigned char (lbu), the *param_2 load is hoisted into a local before the value test, and the value is selected with if (x != 0) val else 0 so the branch stays non-likely; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/FUN_001542dc.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1v0) corrected by an AI agent: DAT_003e9630 is unsigned char (lbu), the ctx->regs load is hoisted into a local before the value test, and the value is selected with if (x != 0) val else 0 so the branch stays non-likely; readability pass; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x383d88-0x002dc8b2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+#include "hst/script_cmd.h"
 
-typedef struct { int pad0; int pad4; int f8; int fc; } S154;
-extern unsigned char DAT_003e9630;
-extern u8 * DAT_003f3450;
-extern int FUN_00157e10(int a,int b);
-extern void FUN_00158b2c(void *p);
-extern void FUN_0015bb68(const char *fmt,int b);
+typedef struct GetPcNumberCmd {
+  char pad00[8];
+  int reg; /* 0x08 script register that receives the result */
+} GetPcNumberCmd;
 
-u32 FUN_00160624(S154 *s,int *p)
+typedef struct PcObj {
+  char pad00[0x1b4];
+  u32 number; /* 0x1b4 */
+} PcObj;
+
+typedef struct PcOwner {
+  char pad00[0x50];
+  PcObj *pc; /* 0x50 */
+} PcOwner;
+
+extern unsigned char DAT_003e9630; /* script trace flag */
+extern PcOwner *DAT_003f3450;
+extern u32 *FUN_00157e10(u32 regs, int reg);
+extern void FUN_00158b2c(ScriptCtx *ctx);
+extern void FUN_0015bb68(const char *fmt, int b);
+
+/* Script command "GetPcNumber": store the number of the current PC (0 when there is none) in a register. */
+u32 FUN_00160624(GetPcNumberCmd *cmd, ScriptCtx *ctx)
 {
-  u32 *puVar1;
-  u32 uVar2;
+  u32 *slot;
+  u32 number;
 
   if (DAT_003e9630 != '\0') {
-    FUN_00158b2c(p);
-    FUN_0015bb68("GetPcNumber [%d]\n",s->f8);
+    FUN_00158b2c(ctx);
+    FUN_0015bb68("GetPcNumber [%d]\n", cmd->reg);
   }
-  int a = *p;
-  if (*(int *)(DAT_003f3450 + 0x50) != 0) {
-    uVar2 = *(u32 *)(*(int *)(DAT_003f3450 + 0x50) + 0x1b4);
+  u32 regs = ctx->regs;
+  if (DAT_003f3450->pc != 0) {
+    number = DAT_003f3450->pc->number;
   }
   else {
-    uVar2 = 0;
+    number = 0;
   }
-  puVar1 = (u32 *)FUN_00157e10(a,s->f8);
-  *puVar1 = uVar2;
+  slot = FUN_00157e10(regs, cmd->reg);
+  *slot = number;
   return 0;
 }

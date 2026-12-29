@@ -1,9 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022cb40 end=0x0022cb7c symbol=FUN_0022cb40 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: `(char *)0 +` seeds the offset sum so the a*384 term is added to the base first. */
-extern unsigned char *DAT_003415a8;
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the byte is an element of the typed game record; exact match verified; names and types await human review. */
+#include "hst/game_record.h"
 
-unsigned char FUN_0022cb40(int a, int b, int c, int d)
+extern GameRecord *DAT_003415a8;
+
+/* One entry of the per-slot 8 by 8 table. */
+u8 FUN_0022cb40(int slot, int group, int row, int col)
 {
-    return *(unsigned char *)((char *)0 + (a * 384 + ((d + 0x90D0) + (int)DAT_003415a8)) + b * 64 + c * 8 + 0x3500);
+    return GetSlots(DAT_003415a8)->lobbyGimmickStat[slot][group][row][col];
 }

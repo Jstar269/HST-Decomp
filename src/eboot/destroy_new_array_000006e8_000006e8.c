@@ -1,25 +1,33 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000006e8 end=0x00000788 symbol=FUN_000006e8 lang=c99 */
-/* Clone of src/sharing_main/destroy_new_array_000006e8.c (hstclone.py tag u5fr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-
+/* Clone of src/sharing_main/destroy_new_array_000006e8.c (hstclone.py tag u5fr2e): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): typed the header in front of the array; exact match verified; names and types await human review. */
 typedef unsigned int size_t;
+typedef void (*Destructor)(void *, int);
+
+/* What operator new[] puts in front of an array whose elements have a destructor. */
+typedef struct ArrayHeader {
+  size_t elem_size;
+  size_t count;
+  Destructor dtor;
+  int unkc;
+} ArrayHeader;
 
 extern void FUN_000009e4(void *);
 
-void FUN_000006e8(char *param_1, void *param_2)
+/* Destroys the elements from the last to the first and frees the array. */
+void FUN_000006e8(void *block, void *destroy)
 {
-  if (param_1 != 0) {
-    if (param_2 != 0) {
-      void (*dtor)(void *, int) = *(void (**)(void *, int))(param_1 - 8);
-      size_t elem_size = *(size_t *)(param_1 - 16);
-      size_t count = *(size_t *)(param_1 - 12);
+  if (block != 0) {
+    if (destroy != 0) {
+      Destructor dtor = ((ArrayHeader *)block)[-1].dtor;
+      size_t elem_size = ((ArrayHeader *)block)[-1].elem_size;
+      size_t count = ((ArrayHeader *)block)[-1].count;
       size_t i = 0;
-      char *elem = param_1 + elem_size * count;
+      char *elem = (char *)block + elem_size * count;
       for (; i < count; i++) {
         elem -= elem_size;
-        (*dtor)(elem, -1);
+        dtor(elem, -1);
       }
     }
-    FUN_000009e4(param_1 - 16);
+    FUN_000009e4((ArrayHeader *)block - 1);
   }
 }

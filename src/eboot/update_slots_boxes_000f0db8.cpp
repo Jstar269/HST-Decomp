@@ -21,7 +21,7 @@ extern void FUN_00102c54(FadeNode *);
 extern "C" void FUN_000f0db8(PointPane *self)
 {
     for (int i = 0; i < POINT_LAYER_COUNT; i++) {
-        FadeNode *layer = self->layer[i];
+        FadeNode *layer = self->layer.item[i];
         float drop;
         if (self->unka0 != 0) {
             drop = 0.0f;

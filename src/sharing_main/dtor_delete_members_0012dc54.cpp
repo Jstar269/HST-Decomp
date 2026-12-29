@@ -1,43 +1,38 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012dc54 end=0x0012dd1c symbol=FUN_0012dc54 lang=c++ */
-/* Clone of src/eboot/dtor_delete_members_00122a80.cpp (hstclone.py tag c45): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/dtor_delete_members_00122a80.cpp (hstclone.py tag c45): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the typed members of actor_state.h, and a plain loop over the children; exact match verified; names and types await human review. */
 /* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: loop index declared before the member pointer (s-register order); exact match verified; names and types await human review. */
-#include "hst/types.h"
+#include "hst/actor_state.h"
+
+/* Object behind a slot word; its class is known only by the virtual destructor. */
+struct Child { virtual ~Child(); };
 
 extern "C" {
-extern u8 DAT_003b12f4;
-extern void FUN_00000a00(...);
-extern u32 * FUN_0001ed28(...);
-extern int FUN_002251c8(...);
+extern const char DAT_003b12f4[];                 /* class table */
+void FUN_00000a00(void *p);                       /* operator delete */
+void FUN_0001ed28(ActorState *self, int flag);    /* base destructor */
+void FUN_002251c8(int helper, int flag);          /* its deleting destructor */
 }
-struct VC_0 { virtual ~VC_0(); };
 
-extern "C" u32 * FUN_0012dc54(u32 *param_1,short param_2)
+/* Destructor: deletes the three child objects and the helper object, runs the base destructor, frees when flag > 0. */
+extern "C" ActorState *FUN_0012dc54(ActorState *self, short flag)
 {
-  int iVar3;
-  u32 *puVar2;
-  int *piVar1;
-  
-  if (param_1 != (u32 *)0x0) {
-    *param_1 = (unsigned int)(&DAT_003b12f4);
-    iVar3 = 0;
-    puVar2 = param_1;
-    do {
-      piVar1 = (int *)puVar2[0xf];
-      if (piVar1 != (int *)0x0) {
-        delete ((VC_0 *)(piVar1));
-        puVar2[0xf] = 0;
+  int i;
+
+  if (self != 0) {
+    self->vtable = DAT_003b12f4;
+    for (i = 0; i < ACTOR_CHILD_COUNT; i++) {
+      if (self->children[i] != 0) {
+        delete (Child *)self->children[i];
+        self->children[i] = 0;
       }
-      iVar3 = iVar3 + 1;
-      puVar2 = puVar2 + 1;
-    } while (iVar3 < 3);
-    if (param_1[0x15] != 0) {
-      FUN_002251c8(param_1[0x15],1);
-      param_1[0x15] = 0;
     }
-    FUN_0001ed28(param_1,0);
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
+    if (self->unk54 != 0) {
+      FUN_002251c8(self->unk54, 1);
+      self->unk54 = 0;
     }
+    FUN_0001ed28(self, 0);
+    if (flag > 0)
+      FUN_00000a00(self);
   }
-  return param_1;
+  return self;
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00208628 end=0x00208700 symbol=FUN_00208628 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a switch with one case where an if would do. */
 /* prize.cpp (debug build): in game mode 49, when the slot of this object's index is not flagged, asserts
    "pMyPlayer" (FUN_00089f84 on the game global, line 9069), forwards FUN_00209c3c(self) to
    FUN_0025e2b4 and, with the flag at +0x521 set, FUN_0025e324 with DAT_003eac8c. The mode test is a

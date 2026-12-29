@@ -1,6 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00277564 end=0x002775dc symbol=FUN_00277564 lang=c++ */
-/* Clone of src/eboot/FUN_0026665c.cpp (hstclone.py tag u6cr4s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_0026665c.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+#include "hst/mover.h"
+
 struct Vec4 {
   float f[4];
   Vec4() {}
@@ -23,10 +25,11 @@ static inline Vec4 MakeVec4(void *param_1, void *param_2)
   return result;
 }
 
-extern "C" void FUN_00277564(char *self)
+/* Steps the heading from the latched vector difference (when enabled), updates the body and remembers the heading. */
+extern "C" void FUN_00277564(Mover *self)
 {
-  if (*(unsigned char *)(self + 0x160) != 0)
-    FUN_002779a0(self, MakeVec4(self + 0x150, self + 0x130), 0);
+  if (self->unk160 != 0)
+    FUN_002779a0(self, MakeVec4(self->unk150, self->unk130), 0);
   FUN_00277a98(self);
-  *(float *)(self + 0x168) = *(float *)(self + 0x164);
+  self->prevHeading = self->heading;
 }

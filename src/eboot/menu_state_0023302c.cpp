@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023302c end=0x00233378 symbol=FUN_0023302c lang=c++ rodata=0x002c9c80 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: flag-table address as an int offset accumulated onto the global (`off = idx; off += (int)G;`) for retail's index-first addu; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the slot flag is set through the typed record, and state 5 leaves the switch like the others; exact match verified; names and types await human review. */
 #include "hst/challenge_lobby.h"
 #include "hst/game_record.h"
 
@@ -67,12 +67,11 @@ extern "C" void FUN_0023302c(ChallengeLobby *lobby, int n)
         break;
     case 5:
         FUN_002321f0(lobby->menu, 1);
-        goto tail;
+        break;
     case 6:
     case 7: {
-        int off = lobby->menu->selected;
-        off += (int)DAT_003415a8;
-        ((GameRecord *)off)->slots.slot_flags[0] |= SLOT_FLAG_BIT7;
+        unsigned slot = lobby->menu->selected;
+        DAT_003415a8->slots.slot_flags[slot] |= SLOT_FLAG_BIT7;
         FUN_0022c4ac(lobby->menu->selected, lobby->menu->unk1e4);
         break;
     }
@@ -131,7 +130,6 @@ extern "C" void FUN_0023302c(ChallengeLobby *lobby, int n)
             FUN_00234158(DAT_0034a678, 0x47);
         break;
     }
-tail:
     if (lobby->state != 4 && lobby->state != 5)
         FUN_00232084(lobby->menu, 1);
 }

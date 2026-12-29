@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f0384 end=0x000f04dc symbol=FUN_000f0384 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane is called hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/ingame_panes.h"
 
 extern int DAT_00338c20;
@@ -14,7 +14,7 @@ void FUN_000f0384(FadeCyclePane *self)
   float rise;
   float old;
 
-  if (self->base.shown == 0) {
+  if (self->base.hidden == 0) {
     rise = 0.0f;
     old = self->scale;
     self->frame = self->frame + 1;

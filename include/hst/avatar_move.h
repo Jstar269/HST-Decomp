@@ -11,7 +11,9 @@
 typedef struct AvatarMove {
   char pad000[0x100];
   Float4 unk100;      /* 0x100 direction used in the heading comparison */
-  char pad110[0x90];
+  char pad110[0x80];
+  int unk190;         /* 0x190 */
+  char pad194[0xc];
   Float4 velocity;    /* 0x1a0 gets the gravity step added, then is clamped */
   Float4 pos;         /* 0x1b0 */
   Float4 prev_pos;    /* 0x1c0 */
@@ -20,6 +22,8 @@ typedef struct AvatarMove {
   char pad1e1[3];
   float angle;        /* 0x1e4 heading, atan of the horizontal direction */
   float prev_angle;   /* 0x1e8 heading before the last update */
+  char pad1ec[0x220 - 0x1ec];
+  u8 unk220;          /* 0x220 the velocity is cleared while this is set */
 } AvatarMove;
 
 #endif

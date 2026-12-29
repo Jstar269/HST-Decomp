@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e995c end=0x001e9c00 symbol=FUN_001e995c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the number of digits is worked out from a count that is always 1, with the formula of the setup function (0x001e8bc4), and only the first of the two inner loops uses the counter of the function. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): the number of digits comes from ScoreDigits for the one set that is shown, as in the setup function; exact match verified; names and types await human review. */
 /* Moves the score digits of the match panel (single set) to their places, one frame at a time. */
 #include "hst/score_panel.h"
 
@@ -42,14 +42,14 @@ static inline float Clamp(float v, const int &lo, const int &hi)
 
 extern "C" void FUN_001e995c(Panel *self)
 {
-    int count = 1;
+    int count = 1;                      /* sets shown */
     int *sets = self->sets;
     int (*games)[SETS] = self->games;
     int layout = (int)Clamp(self->frame - DAT_002ed27c, DAT_002ed2b4, DAT_002ed2b8);
-    int j;
+    int j, k;
     for (int i = 0; i < ROWS; i++) {
         int moves = -(DAT_00338b44->setSide == i);
-        for (j = 0; j < (count == 1 ? 3 : 1); j++) {
+        for (j = 0; j < ScoreDigits(count); j++) {
             int n = FIRST_SETS + i * 3 + j;
             self->sprite[n]->SetTile(DAT_002ec980[n].tile + sets[i] + (j == 0 ? moves : 0));
             FUN_000ffb3c(self->sprite[n], 0);
@@ -57,8 +57,8 @@ extern "C" void FUN_001e995c(Panel *self)
         }
         moves = -(DAT_00338b44->gameSide == i);
         int set = self->lastSetOnly ? self->count - 1 : 0;
-        for (int k = 0; k < (count == 1 ? 3 : 1); k++) {
-            int n = FIRST_GAMES + i * (count == 1 ? 3 : 1) + k;
+        for (k = 0; k < ScoreDigits(count); k++) {
+            int n = FIRST_GAMES + i * ScoreDigits(count) + k;
             self->sprite[n]->SetTile(DAT_002ec980[n].tile + games[i][set] + (k == 0 ? moves : 0));
             FUN_000ffb3c(self->sprite[n], 0);
             FUN_000ee510(self->sprite[n], i + 2, k, moves ? layout : 0, 1);

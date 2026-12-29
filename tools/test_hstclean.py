@@ -47,6 +47,9 @@ class OffsetCastTests(unittest.TestCase):
     def test_the_pending_marker_and_its_pre_cutoff_form(self) -> None:
         self.assertTrue(C.pending_marker("/* ...; MATCH-PENDING matching idiom: dummy local */"))
         self.assertTrue(C.pending_marker("/* ...; matching idiom: duplicated condition */"))
+        self.assertTrue(C.pending_marker("/* ...; matching idioms: a dummy local, a duplicated condition */"))
+        self.assertTrue(C.pending_marker("/* Matching idiom: a dummy local */"))
+        self.assertTrue(C.pending_marker("/* Matching idioms: a dummy local, a duplicated condition */"))
         self.assertFalse(C.pending_marker("/* Hand-written reconstruction; no matching idioms */"))
 
     def test_unclean_reasons_read_the_note_comments(self) -> None:

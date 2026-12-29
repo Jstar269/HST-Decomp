@@ -1,64 +1,35 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010a058 end=0x0010a184 symbol=FUN_0010a058 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* Merges two sorted ranges of items, the one with the higher key first (std::merge). */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); corrected by an AI agent (Claude Code, claude-opus-5-6): the types of the sort are in one shared header; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
+#include "hst/keyed_sort.h"
+
 #pragma inline_depth(8)
-extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned int n);   /* memmove */
 
-struct Item {
-    char pad[32];
-    float key;                /* 0x20 */
-};
+extern "C" void *FUN_000111c0(void *dst, const void *src, unsigned n);      /* memmove */
 
-struct IterBase {
-    Item **p;
-};
-
-struct Iter : IterBase {
-    Iter(Item **v) { p = v; }
-    Item **base() const { return p; }
-    Item *&operator*() const { return *p; }
-    Iter &operator++() { ++p; return *this; }
-};
-inline bool operator==(const Iter &a, const Iter &b) { return a.p == b.p; }
-inline bool operator!=(const Iter &a, const Iter &b) { return !(a == b); }
-
-struct BufferIter {           /* an iterator into the temporary buffer */
-    Item **p;
-    int left;
-    Item *operator*() const { return *p; }
-    BufferIter &operator++() { ++p; return *this; }
-};
-inline bool operator==(const BufferIter &a, const BufferIter &b) { return a.p == b.p; }
-inline bool operator!=(const BufferIter &a, const BufferIter &b) { return a.p != b.p; }
-
-struct Higher {
-    bool operator()(const Item *a, const Item *b) const { return a->key > b->key; }
-};
-
-inline Item **CopyPod(Item **first, Item **last, Item ** out)
+inline KeyedObj **CopyPointers(KeyedObj **first, KeyedObj **last, KeyedObj **out)
 {
-    unsigned n = (last - first) * sizeof(Item *);
-    FUN_000111c0(out, first, n);
-    return (Item **)((char *)out + n);
+    unsigned n = last - first;
+    FUN_000111c0(out, first, n * sizeof(KeyedObj *));
+    return out + n;
 }
 
-inline Item **Copy(Iter first, Iter last, Iter out)
+inline KeyedObj **Copy(It first, It last, It out)
 {
-    return CopyPod(first.base(), last.base(), out.base());
+    return CopyPointers(first.base(), last.base(), out.base());
 }
 
-inline Item **Copy(BufferIter first, BufferIter last, Iter out)
+inline KeyedObj **Copy(BufferIt first, BufferIt last, It out)
 {
     for (; first != last; ++first, ++out)
         *out = *first;
     return out.p;
 }
 
-extern "C" Iter FUN_0010a058(BufferIter first1, BufferIter last1, Iter first2, Iter last2, Iter out, Higher higher)
+extern "C" It FUN_0010a058(BufferIt first1, BufferIt last1, It first2, It last2, It out, Greater greater)
 {
     while (first1 != last1 && first2 != last2) {
-        if (higher(*first2, *first1)) {
+        if (greater(*first2, *first1)) {
             *out = *first2;
             ++first2;
         } else {

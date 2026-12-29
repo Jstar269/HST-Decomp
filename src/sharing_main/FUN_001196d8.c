@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001196d8 end=0x0011988c symbol=FUN_001196d8 lang=c99 data=0x00380090 */
-/* Reconstruction by an AI agent: port of FUN_001108fc.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `flag` is volatile in the header, so each use reads it again. */
+/* Reconstruction by an AI agent: port of FUN_001108fc.c from the other module, corrected by an AI agent (Claude Code, claude-opus-5-6): an inline SetFlag sets and tests the flag of both panes, no volatile; exact match verified; names and types await human review. */
 extern const char DAT_00380024[];
 extern const char DAT_003800dc[];
 extern const char DAT_00380060[];
@@ -21,6 +21,14 @@ extern void FUN_00108dac();
 extern MessePane *FUN_00109304();
 extern void FUN_00109a44();
 extern void FUN_00113a50(MessePane *);
+
+static inline void SetFlag(MessePane *pane, u8 flag)
+{
+  pane->flag = flag;
+  if (pane->flag == 0) {
+    FUN_00113a50(pane);
+  }
+}
 
 /* Construct the info message layout: load it and set up its two text panes (text1 copies text0's position). */
 MesseLayout * FUN_001196d8(MesseLayout *self)
@@ -46,19 +54,8 @@ MesseLayout * FUN_001196d8(MesseLayout *self)
   self->text1->x = self->text0->x;
   self->text1->y = self->text0->y;
   FUN_00108dac(self);
-  pane = self->text0;
-  pane->flag = 1;
-  if (pane->flag == 0) {
-    FUN_00113a50(pane);
-    pane = self->text1;
-  }
-  else {
-    pane = self->text1;
-  }
-  pane->flag = 1;
-  if (pane->flag == 0) {
-    FUN_00113a50(pane);
-  }
+  SetFlag(self->text0, 1);
+  SetFlag(self->text1, 1);
   pane = self->text0;
   pane->unk13c = 0x3f800000;
   pane->unk140 = 0;

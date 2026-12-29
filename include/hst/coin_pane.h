@@ -44,7 +44,7 @@ struct B_00102e38 {
     B_00102e38();
     virtual ~B_00102e38();
     char pad04[0x50];
-    unsigned char shown;    /* 0x54 */
+    unsigned char hidden;   /* 0x54 */
     unsigned char playing;  /* 0x55 */
     char pad56[2];
 };
@@ -58,8 +58,8 @@ struct COIN_PANE_CLASS : B_00102e38 {
 
     PaneLayer *layer[1];    /* 0x58 */
     PaneItem *item[COIN_ITEM_COUNT]; /* 0x5c */
-    int headsTexture;       /* 0x88 */
-    int tailsTexture;       /* 0x8c */
+    void *headsTexture;      /* 0x88 */
+    void *tailsTexture;      /* 0x8c */
     CoinModel *model;       /* 0x90 the side that is shown */
     CoinModel *models[2]; /* 0x94 */
     CoinCamera *camera;     /* 0x9c */

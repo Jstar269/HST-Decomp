@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001416cc end=0x00142074 symbol=FUN_001416cc lang=c++ data=0x00382b60 helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Reconstruction by an AI agent: port of spawn_walkers_00136080.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of spawn_walkers_00136080.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Puts one or two walkers of three kinds beside the court: the places are shuffled, a second walker gets a
    place on the other side of the net. Every walker gets a shadow. Then an area object and the props of the court are created. */
 #define HST_SHARING_MAIN

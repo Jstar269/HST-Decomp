@@ -1,8 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022452c end=0x002245c0 symbol=FUN_0022452c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (matching idiom: the result `int r = 0;` is declared before the float local; declared after it, MWCC colours the address temporaries v1/v0 instead of retail's a0/v1, 7 words); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the opponent zero and sign tests; exact match verified; names and types await human review. */
 /* Reads the float at +0x494 of the other player (players[side ^ 1] of the game object) and returns
    1 when it is zero, 2 when its sign agrees with the sign of the int at +0x58 of DAT_003e1e84,
-   otherwise 0 (C++: the two comparison results are bools, masked with andi 0xff). */
+   otherwise 0. */
 struct Player { char pad[0x494]; float f494; };
 struct Game { char pad[0x70]; Player *players[2]; };
 struct Cfg { char pad[0x58]; int n; };

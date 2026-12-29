@@ -57,14 +57,52 @@ struct FootRecord {
 #define FOOT_RECORDS_GROW FUN_000ed87c      /* out-of-line grow; the Sharing module names its own copy */
 #endif
 
+/* Out-of-line functions of the two vectors. */
+#ifdef HST_SHARING_MAIN
+#define FOOT_RECORDS_SHRINK FUN_000f2f88
+#define FOOT_RECORDS_DTOR FUN_000f2f98
+#define FOOT_PRINTS_DTOR FUN_000f2ed8
+#else
+#define FOOT_RECORDS_SHRINK FUN_000ed8c0
+#define FOOT_RECORDS_DTOR FUN_000ed8d0
+#define FOOT_PRINTS_DTOR FUN_000ed810
+#endif
+
 struct FootGrowTag {};
 struct FootRecordVec;
-extern "C" void FOOT_RECORDS_GROW(FootRecordVec *, const FootRecord *, FootGrowTag);
+struct FootRecordRep;
+struct FootPrintRep;
+extern "C" {
+void FOOT_RECORDS_GROW(FootRecordVec *, const FootRecord *, FootGrowTag);
+void FOOT_RECORDS_SHRINK(FootRecordVec *, unsigned, FootGrowTag);
+void FOOT_RECORDS_DTOR(FootRecordRep *, int);
+void FOOT_PRINTS_DTOR(FootPrintRep *, int);
+}
 
-struct FootRecordVec {
+/* Iterator of the vectors below. */
+template <class T>
+struct FootIter {
+    T *p;
+    FootIter(T *q) : p(q) {}
+    T *operator->() const { return p; }
+    FootIter &operator++() { ++p; return *this; }
+};
+template <class T>
+inline bool operator==(const FootIter<T> &a, const FootIter<T> &b) { return a.p == b.p; }
+template <class T>
+inline bool operator!=(const FootIter<T> &a, const FootIter<T> &b) { return !(a == b); }
+
+struct FootRecordRep {
     FootRecord *data;
     unsigned size;
     unsigned cap;
+    ~FootRecordRep() { FOOT_RECORDS_DTOR(this, 0); }
+};
+
+struct FootRecordVec : FootRecordRep {
+    FootIter<FootRecord> begin() const { return FootIter<FootRecord>(data); }
+    FootIter<FootRecord> end() { return FootIter<FootRecord>(data + size); }
+    void clear() { FOOT_RECORDS_SHRINK(this, size, FootGrowTag()); }
     FootRecord &operator[](unsigned i) { return data[i]; }
     void push_back(const FootRecord &x, FootGrowTag = FootGrowTag())
     {
@@ -81,11 +119,46 @@ struct FootRecordVec {
 
 struct FootSprite;
 
-struct FootprintMgr {
+struct FootBatch {
+    virtual ~FootBatch();
+};
+
+/* One print on the court. */
+struct FootPrint {
     char pad00[0x40];
+    FootBatch *batch;       /* 0x40 its vertices */
+    int kind;               /* 0x44 which sprite; 6: not in use */
+    char pad48[0x60 - 0x48];
+};
+
+struct FootPrintRep {
+    FootPrint *data;
+    unsigned size;
+    unsigned cap;
+    ~FootPrintRep() { FOOT_PRINTS_DTOR(this, 0); }
+};
+
+struct FootPrintVec : FootPrintRep {
+    FootPrint &operator[](unsigned i) { return data[i]; }
+    FootIter<FootPrint> begin() const { return FootIter<FootPrint>(data); }
+    FootIter<FootPrint> end() { return FootIter<FootPrint>(data + size); }
+};
+
+enum { FOOT_PRINTS = 16, FOOT_KIND_NONE = 6 };
+
+/* Base class (constructor 0x1f06c). */
+struct B_0001f06c {
+    const void *vtable;
+    char pad04[0x40 - 4];
+    ~B_0001f06c();
+};
+
+struct FootprintMgr : B_0001f06c {
     FootSprite *sprites[6]; /* 0x40 the print of each player, then two shared ones */
-    char pad58[0x68 - 0x58];
+    FootPrintVec prints;    /* 0x58 */
+    FootPrint *current;     /* 0x64 */
     FootRecordVec records;  /* 0x68 */
+    ~FootprintMgr();
 };
 
 struct FootModel {

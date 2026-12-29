@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0020507c end=0x002052b8 symbol=FUN_0020507c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the container-grow call takes an empty Tag by value (move v0,zero; seb a2,v0 in the likely slot) and the 6th parameter of FUN_00092e50 is unsigned char (orders the owner load before the lbu); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): read the motion owner flag through its word at 0x50; exact match verified; names and types await human review. */
 extern "C" void FUN_0001ca58(int *, char *, int);
 extern "C" void FUN_00206640(void *, int);
 extern "C" void FUN_000143b0(char *, char *, ...);
@@ -8,7 +8,11 @@ extern "C" int FUN_00055dd0(int);
 extern "C" void FUN_00055eac(int, char *, int);
 struct Tag {};
 extern "C" void FUN_000b42b4(void *, int *, Tag);
-extern "C" void FUN_00092e50(int *, int, char *, char *, int, unsigned char);
+struct MotionOwner {
+    char pad00[0x50];
+    int unk50;
+};
+extern "C" void FUN_00092e50(MotionOwner *, int, char *, char *, int, unsigned char);
 extern "C" void FUN_0001cb88(int *);
 extern int DAT_0030ebf4;
 extern char DAT_002ef66c[];
@@ -18,7 +22,7 @@ extern char DAT_002ef600[];
 extern char DAT_002ef688[];
 
 struct Obj20507c {
-    int *owner;
+    MotionOwner *owner;
     char pad0[8];
     int *data;
     unsigned int count;
@@ -38,7 +42,7 @@ extern "C" void FUN_0020507c(struct Obj20507c *p, int param_2)
     char bufM[256];
     int local;
 
-    flag = *(int *)((char *)p->owner + 0x50);
+    flag = p->owner->unk50;
     FUN_0001ca58(&DAT_0030ebf4, DAT_002ef66c, param_2);
     if (p->cap < 6)
         FUN_00206640(&p->data, 6);

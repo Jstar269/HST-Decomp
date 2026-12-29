@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017da40 end=0x0017f75c symbol=FUN_0017da40 lang=c++ rodata=0x002d2388 */
-/* Reconstruction by an AI agent: port of character_menu_update_00171714.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a second reference to the list in FindPos. */
+/* Reconstruction by an AI agent: port of character_menu_update_00171714.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): FindPos takes the menu and the list; exact match verified; MATCH-PENDING matching idiom: FindPos (hst/character_menu_parts.h) reads the size of a row through self->shown and the row through `list`, which is the same list, so that the list is loaded twice; names and types await human review. */
 /* One frame of the character select menu: takes over the next state, then runs it. A state waits for a fade, a page that
    turns, a question or the other player, and chooses what follows. */
 #define HST_SHARING_MAIN
@@ -105,7 +105,7 @@ extern "C" void FUN_0017da40(CharacterMenu *self)
                     OpenList(self, 0);
                     int id = self->GetShown();
                     MenuList *list = self->shown;
-                    MenuPos pos = FindPos(list, id);
+                    MenuPos pos = FindPos(self, list, id);
                     if (pos.idx != POS_NONE && pos.grp != POS_NONE)
                         list->pos = pos;
                     ShowList(self);

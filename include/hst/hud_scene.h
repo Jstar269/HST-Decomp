@@ -5,9 +5,17 @@
 #define HUD_GAUGE_COUNT 11
 
 struct HudPart;   /* owned child with a virtual destructor */
-struct HudWidget; /* child with virtual methods */
+#ifdef __cplusplus
+struct HudWidget { /* child with virtual methods */
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+};
+#else
+struct HudWidget;
+#endif
 struct HudTop;
-struct HudPanel;
 
 typedef struct HudGauge {
     char pad00[0x60];
@@ -17,11 +25,48 @@ typedef struct HudGauge {
     float value;        /* 0x78 */
 } HudGauge;
 
-typedef struct HudBlock {
-    unsigned char flag; /* 0x0 */
-    char pad01[7];
-    float unk8;         /* 0x8 */
-} HudBlock;
+/* The marker over the partner's head (drawn by FUN_000f2bf4). */
+typedef struct HudMarker {
+    unsigned char hidden;       /* 0x0 */
+    unsigned char onScreen;     /* 0x1 */
+    char pad02[2];
+    void *sprite;               /* 0x4 */
+    float x;                    /* 0x8 where it slides along the edge, -1 before that */
+} HudMarker;
+
+/* One of the sixteen records of the panel at 0x88. */
+#define HUD_REC_COUNT 16
+
+typedef struct HudRec {
+    unsigned char unk0; /* 0x00 */
+    int unk4;           /* 0x04 */
+    int unk8;           /* 0x08 */
+    int unkc;           /* 0x0c */
+    int unk10;          /* 0x10 */
+    int unk14;          /* 0x14 */
+    char pad18[8];
+    int unk20;          /* 0x20 */
+    int unk24;          /* 0x24 */
+    int unk28;          /* 0x28 */
+    float unk2c;        /* 0x2c */
+    int unk30;          /* 0x30 */
+    char pad34[0xc];
+} HudRec;
+
+#ifdef __cplusplus
+struct HudPanel : HudWidget {
+    char pad04[0xa0 - 4];
+#else
+typedef struct HudPanel {
+    const void *vptr;
+    char pad04[0xa0 - 4];
+#endif
+    HudRec recs[HUD_REC_COUNT]; /* 0xa0 */
+#ifdef __cplusplus
+};
+#else
+} HudPanel;
+#endif
 
 typedef struct HudEntry {
     unsigned int unk0; /* 0x0 */
@@ -48,9 +93,9 @@ typedef struct HudScene {
     struct HudWidget *unk74;      /* 0x74 */
     struct HudWidget *unk78;      /* 0x78 */
     unsigned char *unk7c;         /* 0x7c */
-    HudBlock *unk80;              /* 0x80 */
+    HudMarker *marker;            /* 0x80 */
     struct HudWidget *unk84;      /* 0x84 */
-    struct HudPanel *unk88;       /* 0x88 */
+    HudPanel *unk88;              /* 0x88 */
     void *unk8c;                  /* 0x8c */
     void *unk90;                  /* 0x90 */
     void *unk94;                  /* 0x94 */

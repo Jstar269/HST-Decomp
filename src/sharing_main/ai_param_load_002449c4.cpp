@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002449c4 end=0x002457b8 symbol=FUN_002449c4 lang=c++ */
-/* Clone of src/eboot/ai_param_load_00234898.cpp (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (same reader/record recipe as load_ai_param_table_00235ff4.cpp; field names from the CSV column strings); exact match verified; matching idiom: the vector is emptied through an inline `shrink(n, Alloc)` with an unused by-value empty parameter (its frame slot puts the three spilled values at retail's 52/56/60); ShotVariation's out-of-line ctor/dtor and operator new[] are named in symbols/EBOOT.BIN.txt; names and types await human review. */
+/* Clone of src/eboot/ai_param_load_00234898.cpp with the addresses of this module; corrected by an AI agent (Claude Code, claude-opus-5-6): the vector is emptied by its clear(); typed vtable of the CSV reader; exact match verified; names and types await human review. */
 struct Tag {};
 struct Alloc {};
 
@@ -157,8 +156,18 @@ inline void ShortVec::push_back(const short &x)
     }
 }
 
+/* Array lengths of the AI parameter record. */
+enum {
+    AI_MOVE_TIME_KINDS = 6,   /* rows of the move-time group */
+    AI_VARIATIONS = 3,        /* shot variation lists */
+    AI_VARIATION_PARTS = 2,   /* short lists per variation */
+    AI_PATTERN_LEN = 15,      /* pattern bytes */
+    AI_SERVE_SIDES = 2,
+    AI_SERVE_TYPES = 12
+};
+
 struct ShotVariation {
-    ShortVec v[2];
+    ShortVec v[AI_VARIATION_PARTS];
     ShotVariation();
     ~ShotVariation();
 };
@@ -174,7 +183,7 @@ struct AiParam {
     char name[16];
     float moveForecast;
     float moveForecastSkill;
-    MoveTime moveTime[6];
+    MoveTime moveTime[AI_MOVE_TIME_KINDS];
     short moveGood;
     short moveBad;
     float moveSmash;
@@ -218,8 +227,8 @@ struct AiParam {
     signed char shotMissF;
     signed char shotMissG;
     signed char shotMissH;
-    ShotVariation variation[3];
-    unsigned char pattern[15];
+    ShotVariation variation[AI_VARIATIONS];
+    unsigned char pattern[AI_PATTERN_LEN];
     float returnTiming;
     float returnTimingNet;
     float returnError;
@@ -238,7 +247,7 @@ struct AiParam {
     signed char returnBias;
     signed char returnLimitedshot;
     float serveCare;
-    float serve[2][12];
+    float serve[AI_SERVE_SIDES][AI_SERVE_TYPES];
     float serveReceiveForecast;
     float serveReceiveForecastSkill;
     float serveReceiveTimeCurve;
@@ -287,9 +296,11 @@ struct AiParamVec {
     AiParam *data;
     unsigned size;
     unsigned cap;
+    void clear() { shrink(size, Alloc()); }
     void shrink(unsigned n, Alloc) { FUN_00246f18(this, n, Tag()); }
 };
 
+/* Short string object (4 words). */
 struct Str {
     int w[4];
     Str() { FUN_0008d97c(this); }
@@ -297,19 +308,21 @@ struct Str {
 };
 
 struct Base16 {
-    int w[4];
+    char *vtable;
+    int w[3];
     Base16()
     {
         FUN_00065884(this);
-        *(char **)this = DAT_003b0388;
+        vtable = DAT_003b0388;
     }
     ~Base16() { FUN_000658cc(this, 0); }
 };
 
-struct Res : Base16 {
+/* CSV table reader: loads a file, then looks up cells by row and column name. */
+struct CsvTable : Base16 {
     Str a;
     Str b;
-    ~Res() { *(char **)this = DAT_003b0388; }
+    ~CsvTable() { vtable = DAT_003b0388; }
 };
 
 struct AiParamTable {
@@ -317,169 +330,178 @@ struct AiParamTable {
     AiParamVec params;
 };
 
+/* Load the AI parameter table from a CSV file: one AiParam record per data row, columns found by name. */
 extern "C" void FUN_002449c4(AiParamTable *self, const char *path)
 {
-    self->params.shrink(self->params.size, Alloc());
-    Res r;
-    if (FUN_00066260(&r, path, 0, 1, DAT_0039d364)) {
-        int n = FUN_00065fa4(&r);
-        if (self->params.cap < (unsigned)(n - 1)) {
-            FUN_00246f9c(&self->params, n - 1);
+    self->params.clear();
+    CsvTable csv;
+    if (FUN_00066260(&csv, path, 0, 1, DAT_0039d364)) {
+        int row_count = FUN_00065fa4(&csv);
+        if (self->params.cap < (unsigned)(row_count - 1)) {
+            FUN_00246f9c(&self->params, row_count - 1);
         }
-        for (int i = 1; i < n; i++) {
-            AiParam rec;
-            int col = FUN_00066400(&r, DAT_0039d368);
-            if (col >= 0) {
-                const char *s = FUN_000661a8(&r, i, col);
-                if (s != 0) {
-                    FUN_000149a8(rec.name, s);
-                    while (!FUN_0000fe64(*s))
-                        s++;
-                    rec.id = FUN_0000d644(s);
+        for (int row = 1; row < row_count; row++) { /* row 0 is the header */
+            AiParam param;
+            int id_col = FUN_00066400(&csv, DAT_0039d368);
+            if (id_col >= 0) {
+                const char *text = FUN_000661a8(&csv, row, id_col);
+                if (text != 0) {
+                    FUN_000149a8(param.name, text);
+                    while (!FUN_0000fe64(*text))
+                        text++;
+                    param.id = FUN_0000d644(text);
                 } else {
-                    rec.id = FUN_00066038(&r, i, col);
+                    param.id = FUN_00066038(&csv, row, id_col);
                 }
             } else {
-                rec.id = 0;
+                param.id = 0;
             }
-            rec.moveForecast = FUN_0006682c(&r, i, DAT_0039d36c);
-            rec.moveForecastSkill = FUN_0006682c(&r, i, DAT_0039d37c);
-            for (unsigned k = 0; k < 6; k++) {
+            /* movement columns */
+            param.moveForecast = FUN_0006682c(&csv, row, DAT_0039d36c);
+            param.moveForecastSkill = FUN_0006682c(&csv, row, DAT_0039d37c);
+            for (unsigned k = 0; k < AI_MOVE_TIME_KINDS; k++) {
                 char key[64];
                 FUN_000143b0(key, DAT_0039d390, DAT_0039d294[k]);
-                rec.moveTime[k].curve = FUN_0006682c(&r, i, key);
+                param.moveTime[k].curve = FUN_0006682c(&csv, row, key);
                 FUN_000143b0(key, DAT_0039d3a0, DAT_0039d294[k]);
-                rec.moveTime[k].fast = FUN_00066700(&r, i, key);
+                param.moveTime[k].fast = FUN_00066700(&csv, row, key);
                 FUN_000143b0(key, DAT_0039d3b0, DAT_0039d294[k]);
-                rec.moveTime[k].late = FUN_00066700(&r, i, key);
+                param.moveTime[k].late = FUN_00066700(&csv, row, key);
             }
-            rec.moveGood = FUN_00066700(&r, i, DAT_0039d3c0);
-            rec.moveBad = FUN_00066700(&r, i, DAT_0039d3cc);
-            rec.moveSmash = FUN_0006682c(&r, i, DAT_0039d3d4);
-            rec.moveForeAdjust = FUN_00066700(&r, i, DAT_0039d3e0);
-            rec.moveError = FUN_0006682c(&r, i, DAT_0039d3f0);
-            rec.moveErrorSmash = FUN_0006682c(&r, i, DAT_0039d3fc);
-            rec.moveAdvance = FUN_00066700(&r, i, DAT_0039d40c);
-            rec.moveKeep = FUN_00066700(&r, i, DAT_0039d418);
-            rec.moveServiceline = FUN_00066700(&r, i, DAT_0039d424);
-            rec.moveBaseline = FUN_00066700(&r, i, DAT_0039d434);
-            rec.moveShort = FUN_00066700(&r, i, DAT_0039d444);
-            rec.moveFore = FUN_00066700(&r, i, DAT_0039d450);
-            rec.moveGoodHeight = FUN_00066700(&r, i, DAT_0039d45c);
-            rec.moveHigh = FUN_00066700(&r, i, DAT_0039d46c);
-            rec.moveStrongshot = FUN_00066700(&r, i, DAT_0039d478);
-            rec.moveCertainshotId1 = FUN_0006682c(&r, i, DAT_0039d488);
-            rec.moveCertainshotFrequency1 = FUN_0006682c(&r, i, DAT_0039d49c);
-            rec.moveCertainshotId2 = FUN_0006682c(&r, i, DAT_0039d4b8);
-            rec.moveCertainshotFrequency2 = FUN_0006682c(&r, i, DAT_0039d4cc);
-            rec.moveOutshot = FUN_0006682c(&r, i, DAT_0039d4e8);
-            rec.moveOutshotReaction = FUN_00066700(&r, i, DAT_0039d4f4);
-            rec.moveSidespinForecast = FUN_0006682c(&r, i, DAT_0039d508);
-            rec.moveSidespinReaction = FUN_0006682c(&r, i, DAT_0039d520);
-            rec.movePursuePattern = FUN_00066700(&r, i, DAT_0039d538);
-            rec.shotSituation = FUN_0006682c(&r, i, DAT_0039d54c);
-            rec.shotAimTimingMin = FUN_0006682c(&r, i, DAT_0039d55c);
-            rec.shotAimTimingMax = FUN_0006682c(&r, i, DAT_0039d570);
-            rec.shotAccuracy = FUN_0006682c(&r, i, DAT_0039d584);
-            rec.shotWidth = FUN_00066700(&r, i, DAT_0039d594);
-            rec.shotWidthNet = FUN_00066700(&r, i, DAT_0039d5a0);
-            rec.shotTimingError = FUN_00066700(&r, i, DAT_0039d5b0);
-            rec.shotTimingErrorNet = FUN_00066700(&r, i, DAT_0039d5c0);
-            rec.shotSwingmissMin = FUN_0006682c(&r, i, DAT_0039d5d4);
-            rec.shotSwingmissMax = FUN_0006682c(&r, i, DAT_0039d5e8);
-            rec.shotSwingmissMaxP = FUN_0006682c(&r, i, DAT_0039d5fc);
-            rec.shotMissA = FUN_00066700(&r, i, DAT_0039d610);
-            rec.shotMissB = FUN_00066700(&r, i, DAT_0039d61c);
-            rec.shotMissC = FUN_00066700(&r, i, DAT_0039d628);
-            rec.shotMissD = FUN_00066700(&r, i, DAT_0039d634);
-            rec.shotMissE = FUN_00066700(&r, i, DAT_0039d640);
-            rec.shotMissF = FUN_00066700(&r, i, DAT_0039d64c);
-            rec.shotMissG = FUN_00066700(&r, i, DAT_0039d658);
-            rec.shotMissH = FUN_00066700(&r, i, DAT_0039d664);
-            for (unsigned k = 0; k < 3; k++) {
-                for (int j = 0; j < 2; j++) {
-                    const char *cell = FUN_00066958(&r, i, DAT_0039d258[k][j]);
+            param.moveGood = FUN_00066700(&csv, row, DAT_0039d3c0);
+            param.moveBad = FUN_00066700(&csv, row, DAT_0039d3cc);
+            param.moveSmash = FUN_0006682c(&csv, row, DAT_0039d3d4);
+            param.moveForeAdjust = FUN_00066700(&csv, row, DAT_0039d3e0);
+            param.moveError = FUN_0006682c(&csv, row, DAT_0039d3f0);
+            param.moveErrorSmash = FUN_0006682c(&csv, row, DAT_0039d3fc);
+            param.moveAdvance = FUN_00066700(&csv, row, DAT_0039d40c);
+            param.moveKeep = FUN_00066700(&csv, row, DAT_0039d418);
+            param.moveServiceline = FUN_00066700(&csv, row, DAT_0039d424);
+            param.moveBaseline = FUN_00066700(&csv, row, DAT_0039d434);
+            param.moveShort = FUN_00066700(&csv, row, DAT_0039d444);
+            param.moveFore = FUN_00066700(&csv, row, DAT_0039d450);
+            param.moveGoodHeight = FUN_00066700(&csv, row, DAT_0039d45c);
+            param.moveHigh = FUN_00066700(&csv, row, DAT_0039d46c);
+            param.moveStrongshot = FUN_00066700(&csv, row, DAT_0039d478);
+            param.moveCertainshotId1 = FUN_0006682c(&csv, row, DAT_0039d488);
+            param.moveCertainshotFrequency1 = FUN_0006682c(&csv, row, DAT_0039d49c);
+            param.moveCertainshotId2 = FUN_0006682c(&csv, row, DAT_0039d4b8);
+            param.moveCertainshotFrequency2 = FUN_0006682c(&csv, row, DAT_0039d4cc);
+            param.moveOutshot = FUN_0006682c(&csv, row, DAT_0039d4e8);
+            param.moveOutshotReaction = FUN_00066700(&csv, row, DAT_0039d4f4);
+            param.moveSidespinForecast = FUN_0006682c(&csv, row, DAT_0039d508);
+            param.moveSidespinReaction = FUN_0006682c(&csv, row, DAT_0039d520);
+            param.movePursuePattern = FUN_00066700(&csv, row, DAT_0039d538);
+            /* shot columns */
+            param.shotSituation = FUN_0006682c(&csv, row, DAT_0039d54c);
+            param.shotAimTimingMin = FUN_0006682c(&csv, row, DAT_0039d55c);
+            param.shotAimTimingMax = FUN_0006682c(&csv, row, DAT_0039d570);
+            param.shotAccuracy = FUN_0006682c(&csv, row, DAT_0039d584);
+            param.shotWidth = FUN_00066700(&csv, row, DAT_0039d594);
+            param.shotWidthNet = FUN_00066700(&csv, row, DAT_0039d5a0);
+            param.shotTimingError = FUN_00066700(&csv, row, DAT_0039d5b0);
+            param.shotTimingErrorNet = FUN_00066700(&csv, row, DAT_0039d5c0);
+            param.shotSwingmissMin = FUN_0006682c(&csv, row, DAT_0039d5d4);
+            param.shotSwingmissMax = FUN_0006682c(&csv, row, DAT_0039d5e8);
+            param.shotSwingmissMaxP = FUN_0006682c(&csv, row, DAT_0039d5fc);
+            param.shotMissA = FUN_00066700(&csv, row, DAT_0039d610);
+            param.shotMissB = FUN_00066700(&csv, row, DAT_0039d61c);
+            param.shotMissC = FUN_00066700(&csv, row, DAT_0039d628);
+            param.shotMissD = FUN_00066700(&csv, row, DAT_0039d634);
+            param.shotMissE = FUN_00066700(&csv, row, DAT_0039d640);
+            param.shotMissF = FUN_00066700(&csv, row, DAT_0039d64c);
+            param.shotMissG = FUN_00066700(&csv, row, DAT_0039d658);
+            param.shotMissH = FUN_00066700(&csv, row, DAT_0039d664);
+            /* shot variation lists: comma-separated numbers per cell */
+            for (unsigned k = 0; k < AI_VARIATIONS; k++) {
+                for (int j = 0; j < AI_VARIATION_PARTS; j++) {
+                    const char *cell = FUN_00066958(&csv, row, DAT_0039d258[k][j]);
                     if (cell != 0) {
                         char *buf = new char[FUN_00014a40(cell) + 1];
                         FUN_000149a8(buf, cell);
                         for (char *t = FUN_00015ea0(buf, DAT_002da4a4); t != 0; t = FUN_00015ea0(0, DAT_002da4a4))
-                            rec.variation[k].v[j].push_back(FUN_0000d644(t));
+                            param.variation[k].v[j].push_back(FUN_0000d644(t));
                         if (buf != 0)
                             delete[] buf;
                     }
                 }
             }
-            for (unsigned k = 0; k < 15; k++) {
+            /* pattern columns are numbered from 1 */
+            for (unsigned k = 0; k < AI_PATTERN_LEN; k++) {
                 char key[64];
                 FUN_000143b0(key, DAT_0039d670, k + 1);
                 int v = 0;
-                int c = FUN_00066400(&r, key);
+                int c = FUN_00066400(&csv, key);
                 if (c >= 0)
-                    v = FUN_00066038(&r, i, c);
-                rec.pattern[k] = v;
+                    v = FUN_00066038(&csv, row, c);
+                param.pattern[k] = v;
             }
-            rec.returnTiming = FUN_0006682c(&r, i, DAT_0039d680);
-            rec.returnTimingNet = FUN_0006682c(&r, i, DAT_0039d690);
-            rec.returnError = FUN_0006682c(&r, i, DAT_0039d6a0);
-            rec.returnStop = FUN_0006682c(&r, i, DAT_0039d6ac);
-            rec.returnWait = FUN_0006682c(&r, i, DAT_0039d6b8);
-            rec.returnFront = FUN_0006682c(&r, i, DAT_0039d6c4);
-            rec.returnCenter = FUN_0006682c(&r, i, DAT_0039d6d0);
-            rec.returnBest = FUN_0006682c(&r, i, DAT_0039d6e0);
-            rec.returnBackward = FUN_0006682c(&r, i, DAT_0039d6ec);
-            rec.returnNetdashAll = FUN_0006682c(&r, i, DAT_0039d6fc);
-            rec.returnNetdashSlice = FUN_0006682c(&r, i, DAT_0039d710);
-            rec.returnNetdashSnatch = FUN_0006682c(&r, i, DAT_0039d724);
-            rec.returnNetdashTime = FUN_0006682c(&r, i, DAT_0039d738);
-            rec.returnNetdashServe = FUN_0006682c(&r, i, DAT_0039d74c);
-            rec.returnNetdashReceive = FUN_0006682c(&r, i, DAT_0039d760);
-            rec.returnBias = FUN_00066700(&r, i, DAT_0039d778);
-            rec.returnLimitedshot = FUN_00066700(&r, i, DAT_0039d784);
-            rec.serveCare = FUN_0006682c(&r, i, DAT_0039d798);
-            for (unsigned k = 0; k < 2; k++) {
-                for (unsigned j = 0; j < 12; j++) {
+            /* return columns */
+            param.returnTiming = FUN_0006682c(&csv, row, DAT_0039d680);
+            param.returnTimingNet = FUN_0006682c(&csv, row, DAT_0039d690);
+            param.returnError = FUN_0006682c(&csv, row, DAT_0039d6a0);
+            param.returnStop = FUN_0006682c(&csv, row, DAT_0039d6ac);
+            param.returnWait = FUN_0006682c(&csv, row, DAT_0039d6b8);
+            param.returnFront = FUN_0006682c(&csv, row, DAT_0039d6c4);
+            param.returnCenter = FUN_0006682c(&csv, row, DAT_0039d6d0);
+            param.returnBest = FUN_0006682c(&csv, row, DAT_0039d6e0);
+            param.returnBackward = FUN_0006682c(&csv, row, DAT_0039d6ec);
+            param.returnNetdashAll = FUN_0006682c(&csv, row, DAT_0039d6fc);
+            param.returnNetdashSlice = FUN_0006682c(&csv, row, DAT_0039d710);
+            param.returnNetdashSnatch = FUN_0006682c(&csv, row, DAT_0039d724);
+            param.returnNetdashTime = FUN_0006682c(&csv, row, DAT_0039d738);
+            param.returnNetdashServe = FUN_0006682c(&csv, row, DAT_0039d74c);
+            param.returnNetdashReceive = FUN_0006682c(&csv, row, DAT_0039d760);
+            param.returnBias = FUN_00066700(&csv, row, DAT_0039d778);
+            param.returnLimitedshot = FUN_00066700(&csv, row, DAT_0039d784);
+            /* serve columns */
+            param.serveCare = FUN_0006682c(&csv, row, DAT_0039d798);
+            for (unsigned k = 0; k < AI_SERVE_SIDES; k++) {
+                for (unsigned j = 0; j < AI_SERVE_TYPES; j++) {
                     char key[64];
                     FUN_000143b0(key, DAT_0039d7a4, DAT_0039d2bc[k], DAT_0039d334[j]);
-                    rec.serve[k][j] = FUN_0006682c(&r, i, key);
+                    param.serve[k][j] = FUN_0006682c(&csv, row, key);
                 }
             }
-            rec.serveReceiveForecast = FUN_0006682c(&r, i, DAT_0039d7b0);
-            rec.serveReceiveForecastSkill = FUN_0006682c(&r, i, DAT_0039d7c8);
-            rec.serveReceiveTimeCurve = FUN_0006682c(&r, i, DAT_0039d7e4);
-            rec.serveReceiveTimeFast = FUN_0006682c(&r, i, DAT_0039d7fc);
-            rec.serveReceiveTimeLate = FUN_0006682c(&r, i, DAT_0039d814);
-            rec.serveReceiveError = FUN_0006682c(&r, i, DAT_0039d82c);
-            rec.serveReceivePositionFirst = FUN_0006682c(&r, i, DAT_0039d840);
-            rec.serveReceiveAdjustFirst = FUN_0006682c(&r, i, DAT_0039d85c);
-            rec.serveReceivePositionSecond = FUN_0006682c(&r, i, DAT_0039d874);
-            rec.serveReceiveAdjustSecond = FUN_0006682c(&r, i, DAT_0039d890);
-            rec.serveReceiveDash = FUN_00066700(&r, i, DAT_0039d8ac);
+            /* serve-receive columns */
+            param.serveReceiveForecast = FUN_0006682c(&csv, row, DAT_0039d7b0);
+            param.serveReceiveForecastSkill = FUN_0006682c(&csv, row, DAT_0039d7c8);
+            param.serveReceiveTimeCurve = FUN_0006682c(&csv, row, DAT_0039d7e4);
+            param.serveReceiveTimeFast = FUN_0006682c(&csv, row, DAT_0039d7fc);
+            param.serveReceiveTimeLate = FUN_0006682c(&csv, row, DAT_0039d814);
+            param.serveReceiveError = FUN_0006682c(&csv, row, DAT_0039d82c);
+            param.serveReceivePositionFirst = FUN_0006682c(&csv, row, DAT_0039d840);
+            param.serveReceiveAdjustFirst = FUN_0006682c(&csv, row, DAT_0039d85c);
+            param.serveReceivePositionSecond = FUN_0006682c(&csv, row, DAT_0039d874);
+            param.serveReceiveAdjustSecond = FUN_0006682c(&csv, row, DAT_0039d890);
+            param.serveReceiveDash = FUN_00066700(&csv, row, DAT_0039d8ac);
+            /* doubles columns exist only in the doubles tables (by file name) */
             if (FUN_00014d64(path, DAT_0039d8c0) != 0 || FUN_00014d64(path, DAT_0039d8cc) != 0) {
-                rec.doublesJudgmentA = FUN_0006682c(&r, i, DAT_0039d8dc);
-                rec.doublesJudgmentB = FUN_0006682c(&r, i, DAT_0039d8f0);
-                rec.doublesJudgmentC = FUN_0006682c(&r, i, DAT_0039d904);
-                rec.doublesMoveTimeCurve = FUN_0006682c(&r, i, DAT_0039d918);
-                rec.doublesMoveTimeFast = FUN_0006682c(&r, i, DAT_0039d930);
-                rec.doublesMoveTimeLate = FUN_0006682c(&r, i, DAT_0039d944);
-                rec.doublesMoveError = FUN_0006682c(&r, i, DAT_0039d958);
-                rec.doublesTheoryRate = FUN_0006682c(&r, i, DAT_0039d96c);
-                rec.doublesFreeShot = FUN_0006682c(&r, i, DAT_0039d980);
-                rec.doublesReturnTiming = FUN_0006682c(&r, i, DAT_0039d990);
-                rec.doublesReturnTimingNet = FUN_0006682c(&r, i, DAT_0039d9a4);
-                rec.doublesReturnError = FUN_0006682c(&r, i, DAT_0039d9bc);
-                rec.doublesSnatch = FUN_0006682c(&r, i, DAT_0039d9d0);
-                rec.doublesFrameshot = FUN_0006682c(&r, i, DAT_0039d9e0);
-                rec.doublesCircle = FUN_00066700(&r, i, DAT_0039d9f4);
-                rec.doublesCross = FUN_00066700(&r, i, DAT_0039da04);
-                rec.doublesTriangle = FUN_00066700(&r, i, DAT_0039da14);
-                rec.doublesFront = FUN_00066700(&r, i, DAT_0039da24);
-                rec.doublesHalf = FUN_00066700(&r, i, DAT_0039da34);
-                rec.doublesBackward = FUN_00066700(&r, i, DAT_0039da40);
-                rec.doublesLeft = FUN_00066700(&r, i, DAT_0039da50);
-                rec.doublesCenter = FUN_00066700(&r, i, DAT_0039da5c);
-                rec.doublesRight = FUN_00066700(&r, i, DAT_0039da6c);
+                param.doublesJudgmentA = FUN_0006682c(&csv, row, DAT_0039d8dc);
+                param.doublesJudgmentB = FUN_0006682c(&csv, row, DAT_0039d8f0);
+                param.doublesJudgmentC = FUN_0006682c(&csv, row, DAT_0039d904);
+                param.doublesMoveTimeCurve = FUN_0006682c(&csv, row, DAT_0039d918);
+                param.doublesMoveTimeFast = FUN_0006682c(&csv, row, DAT_0039d930);
+                param.doublesMoveTimeLate = FUN_0006682c(&csv, row, DAT_0039d944);
+                param.doublesMoveError = FUN_0006682c(&csv, row, DAT_0039d958);
+                param.doublesTheoryRate = FUN_0006682c(&csv, row, DAT_0039d96c);
+                param.doublesFreeShot = FUN_0006682c(&csv, row, DAT_0039d980);
+                param.doublesReturnTiming = FUN_0006682c(&csv, row, DAT_0039d990);
+                param.doublesReturnTimingNet = FUN_0006682c(&csv, row, DAT_0039d9a4);
+                param.doublesReturnError = FUN_0006682c(&csv, row, DAT_0039d9bc);
+                param.doublesSnatch = FUN_0006682c(&csv, row, DAT_0039d9d0);
+                param.doublesFrameshot = FUN_0006682c(&csv, row, DAT_0039d9e0);
+                param.doublesCircle = FUN_00066700(&csv, row, DAT_0039d9f4);
+                param.doublesCross = FUN_00066700(&csv, row, DAT_0039da04);
+                param.doublesTriangle = FUN_00066700(&csv, row, DAT_0039da14);
+                param.doublesFront = FUN_00066700(&csv, row, DAT_0039da24);
+                param.doublesHalf = FUN_00066700(&csv, row, DAT_0039da34);
+                param.doublesBackward = FUN_00066700(&csv, row, DAT_0039da40);
+                param.doublesLeft = FUN_00066700(&csv, row, DAT_0039da50);
+                param.doublesCenter = FUN_00066700(&csv, row, DAT_0039da5c);
+                param.doublesRight = FUN_00066700(&csv, row, DAT_0039da6c);
             }
-            FUN_002457b8(&self->params, rec);
+            FUN_002457b8(&self->params, param);
         }
     }
 }

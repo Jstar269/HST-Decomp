@@ -69,6 +69,9 @@ struct SpriteDef {
 };
 
 struct Match {
+    int GetGames(int player) const { return games[player]; }
+    int GetPoints(int player) const { return points[player]; }
+
     char pad00[0xb8];
     int games[2];               /* 0xb8 */
     char padc0[4];

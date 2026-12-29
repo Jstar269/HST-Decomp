@@ -1,15 +1,16 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f9c3c end=0x001f9f68 symbol=FUN_001f9c3c lang=c++ */
-/* Reconstruction by an AI agent: port of panel_sync_001eb960.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/panel_sync_001eb960.cpp. */
+/* Reconstruction by an AI agent: port of panel_sync_001eb960.cpp from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the number of sets is read through a getter instead of a cast; exact match verified; names and types await human review. */
 extern const char DAT_002d9270[];
 extern const char DAT_002d924c[];
 extern const char DAT_002d9244[];
 extern "C" void FUN_001f6e3c(const char *, ...);
 struct Game {
     char pad0[0xb4];
-    int fb4;                /* 0xb4 */
+    int numSets;            /* 0xb4 */
     int fb8[2];             /* 0xb8 */
     char padc0[0xd8 - 0xc0];
     int fd8[2][6];          /* 0xd8 */
+    int NumSets() const { return numSets; }
 };
 
 struct Panel {
@@ -52,7 +53,7 @@ extern "C" void FUN_001f9c3c(Panel *self)
     int i;
     unsigned char lock = FUN_000e3144(DAT_003e1e84);
 
-    self->fe0 = Min(DAT_003e1e84->fb8[0] + DAT_003e1e84->fb8[1] + 1, (int)DAT_003e1e84->fb4);
+    self->fe0 = Min(DAT_003e1e84->fb8[0] + DAT_003e1e84->fb8[1] + 1, DAT_003e1e84->NumSets());
     FUN_000e22ec(DAT_003e1e84, self->f11c, &ok, &side);
     for (i = 0; i < 2; i++) {
         int j;

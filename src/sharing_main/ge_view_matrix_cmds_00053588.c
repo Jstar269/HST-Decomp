@@ -1,7 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00053588 end=0x0005360c symbol=FUN_00053588 lang=c99 */
-/* Clone of src/eboot/ge_view_matrix_cmds_00052ac8.c (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (lane pilot-hst8-sonnet, claude-sonnet-5-5); exact match verified; names and types await human review. */
-/* MATCH-PENDING matching idiom: the declaration order (col, row, n) is what the compiler needs to keep the per-iteration index math and register order. */
+/* Clone of src/eboot/ge_view_matrix_cmds_00052ac8.c (hstclone.py tag c1222a): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): checked: ordinary code, no trick in it; exact match verified; names and types await human review. */
 unsigned int *FUN_00053588(unsigned int *list, const unsigned int *matrix)
 {
   int col;

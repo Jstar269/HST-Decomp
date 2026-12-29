@@ -34,8 +34,7 @@ void FUN_0028144c(SlotBlockOwner *self) {
     int team0 = GetSlotVal(self->block.slots[0].id);
     int team1 = 0;
     if (self->unk5c == 1) {
-        if (self->mode == 3) {
-        } else if (self->mode != 0) {
+        if (self->mode != 3 && self->mode != 0) {
             team1 = GetSlotVal(self->block.slots[1].id);
         }
     }

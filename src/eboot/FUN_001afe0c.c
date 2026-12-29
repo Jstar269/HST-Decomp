@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afe0c end=0x001afe6c symbol=FUN_001afe0c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. MATCH-PENDING matching idiom: `cur` is volatile in the header, so each use reads it again. */
+/* Ghidra pseudocode (hstgen.py tag s128a) corrected by an AI agent: readability pass (names, structs, constants); corrected by an AI agent (Claude Code, claude-opus-5-6): the member cur of SlotTable is no longer volatile; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_table.h"
 

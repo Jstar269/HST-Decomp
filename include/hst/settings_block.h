@@ -25,6 +25,27 @@ typedef struct SettingsBlock {
   u8 unk103c;                 /* 0x103c on/off flag */
   char pad103d;
   u16 unk103e;                /* 0x103e */
+#ifdef __cplusplus
+  /* Entry `index`, or null when the index is out of range. */
+  SettingsEntry *Entry(int index)
+  {
+    if (index >= 0 && index < SETTINGS_ENTRY_COUNT) return &entries[index];
+    return 0;
+  }
+#endif
 } SettingsBlock;
+
+/* The settings as part of the record that the game keeps in memory. */
+typedef struct SettingsRecord {
+  char pad00[0xc4];
+  SettingsBlock block;        /* 0xc4 */
+#ifdef __cplusplus
+  SettingsEntry *Entry(int index)
+  {
+    if (index >= 0 && index < SETTINGS_ENTRY_COUNT) return &block.entries[index];
+    return 0;
+  }
+#endif
+} SettingsRecord;
 
 #endif

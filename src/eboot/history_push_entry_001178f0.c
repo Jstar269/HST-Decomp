@@ -1,22 +1,17 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001178f0 end=0x00117a54 symbol=FUN_001178f0 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   Ninth-slot ring buffer (entry 0x70 bytes at +0x80): the reset branch must be `if (reset != 0) {init}
-   else {store}` so that the likely branch jumps to the shared store, and the unk60 test is inverted the
-   same way (`if (unk60 != idx2) unk60 = 0; else unk60 = (idx2+1)%9;`). */
-
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the game object is the Scene of hst/scene.h; the step of the ring index is written once, and the value is stored once for both cases; exact match verified; names and types await human review. */
+#include "hst/scene.h"
 #include "hst/wheel_state.h"
 
-extern unsigned char *DAT_003386b0;
+extern Scene *DAT_003386b0;
 
 /* Pushes src as the next entry of the nine-slot ring (optionally resetting the state first) and updates the ring indices. */
 void FUN_001178f0(WheelState *self, const WheelEntry *src, int value, int reset)
 {
   WheelEntry *entry;
-  int next;
-  int idx;
   int idx2;
 
-  if (*(int *)(DAT_003386b0 + 0x3c) == 7) {
+  if (DAT_003386b0->state == 7) {
     return;
   }
   if (reset != 0) {
@@ -29,16 +24,11 @@ void FUN_001178f0(WheelState *self, const WheelEntry *src, int value, int reset)
     self->unk64 = -1;
     self->unk6c = -1;
     self->unk40 = 0;
-    self->unk54 = value;
   }
-  else {
-    self->unk54 = value;
-  }
-  next = self->unk5c + 1;
-  idx = next % WHEEL_SLOTS;
-  self->unk5c = next;
-  self->unk5c = idx;
-  entry = &self->ring[idx];
+  self->unk54 = value;
+  self->unk5c++;
+  self->unk5c %= WHEEL_SLOTS;
+  entry = &self->ring[self->unk5c];
   entry->unk60 = value;
   entry->unk61 = reset;
   entry->unk00 = src->unk00;

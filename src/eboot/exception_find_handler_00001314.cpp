@@ -1,5 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00001314 end=0x000015ec symbol=FUN_00001314 lang=c++ rodata=0x002b910c */
-/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. Looks like the compiler's C++ runtime support; origin not proven. */
+/* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); corrected by an AI agent (Claude Code, claude-opus-5-6): the readers of a type list are in the shared header; exact match verified; names and types await human review. Part of CodeWarrior's C++ runtime (0x6e8 to 0x3000 of both game modules). MATCH-PENDING matching idiom: the type of the block is stored twice, the second time through a null test that changes nothing; the double negation of IsOtherType; the exits by goto. */
+
 /* Exception runtime: steps a copy of the unwind state from action to action until a catch block takes the thrown type,
    and returns that action. An exception specification that does not allow the type is entered at once. */
 #include "hst/eh_runtime.h"
@@ -10,7 +11,6 @@ enum { ACTION_CATCH_BLOCK = 12, ACTION_SPECIFICATION = 15 };
 extern "C" {
 unsigned char *FUN_000010dc(unsigned char *p, unsigned *out);   /* unsigned number of 1 to 4 bytes */
 unsigned char *FUN_00001040(unsigned char *p, unsigned *out);   /* the other kind of number, the same length */
-int FUN_00000c7c(const char *thrown, const char *caught, int *offset);  /* may the type be caught as the other */
 void FUN_00000ec0();                                            /* terminate */
 void FUN_00001960(ThrowContext *context, ActionInfo *info, unsigned char *stop);    /* run the actions up to stop */
 unsigned char FUN_00002110(ActionIterator *it);                 /* next action */
@@ -22,30 +22,6 @@ struct CatchBlock {
     unsigned offset;
     unsigned target;
 };
-
-/* An address that is stored without alignment. */
-static inline unsigned ReadAddress(const unsigned char *p)
-{
-    return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
-}
-
-static inline bool IsOtherType(const char *type, const char *const *caught, int *offset)
-{
-    return !(FUN_00000c7c(type, *caught, offset) != 0);
-}
-
-static inline bool IsAllowed(const Specification *spec, const char *type)
-{
-    unsigned char *p = spec->types;
-    for (unsigned i = 0; i < spec->count; i++) {
-        const char *allowed = (const char *)ReadAddress(p);
-        int offset;
-        if (!IsOtherType(type, &allowed, &offset))
-            return true;
-        p += 4;
-    }
-    return false;
-}
 
 extern "C" unsigned char *FUN_00001314(ThrowContext *context, ActionInfo *info, int *offset)
 {

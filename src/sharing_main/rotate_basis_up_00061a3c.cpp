@@ -1,6 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00061a3c end=0x00061cb0 symbol=FUN_00061a3c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Builds a basis from dir (up = Y unless dir is near-parallel to Y, then Z), rotates it by angle about dir (quaternion 0x1cd04 -> matrix 0x1cdb0, multiply 0x22598) and returns row 1. Mat4 is assigned (implicit trivial operator=: block copy with retail's element-8 lw/sw), not copy-constructed; matching idiom: the r3 self-assignment (m.r3 = m.r3) reproduces retail's reload/store of row 3. Names provisional. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): wrote the clean-up of the matrix rows as one helper that copies row 3 from its source; exact match verified; names and types await human review. */
+/* Builds a basis from dir (up is Y, or Z when dir is nearly parallel to Y), turns it by the angle about dir and
+   returns row 1. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}
@@ -41,6 +42,19 @@ inline Vec4 Normalize(const Vec4 &v)
     return r;
 }
 
+/* Makes the rows of a matrix perpendicular and of length one: row 2 keeps its direction, row 1 is only the rough
+   up direction, row 3 is copied. */
+static inline void Orthonormalize(Mat4 *out, const Mat4 *in)
+{
+    FUN_00022540(&out->r2, &in->r2);
+    out->r2.w = 0.0f;
+    FUN_00022520(&out->r0, &in->r1, &out->r2);
+    FUN_00022540(&out->r0, &out->r0);
+    out->r0.w = 0.0f;
+    FUN_00022520(&out->r1, &out->r2, &out->r0);
+    out->r3 = in->r3;
+}
+
 extern "C" Vec4 FUN_00061a3c(const Vec4 *dir, float angle)
 {
     Mat4 m;
@@ -50,13 +64,7 @@ extern "C" Vec4 FUN_00061a3c(const Vec4 *dir, float angle)
         m.r1 = DAT_002cc270;
     else
         m.r1 = DAT_002cc280;
-    FUN_00022540(&m.r2, &m.r2);
-    m.r2.w = 0.0f;
-    FUN_00022520(&m.r0, &m.r1, &m.r2);
-    FUN_00022540(&m.r0, &m.r0);
-    m.r0.w = 0.0f;
-    FUN_00022520(&m.r1, &m.r2, &m.r0);
-    m.r3 = m.r3;
+    Orthonormalize(&m, &m);
     Quat q = FUN_0001cd04(&m.r2, angle);
     Mat4 rot = FUN_0001cdb0(&q);
     FUN_00022598(&m, &rot, &m);

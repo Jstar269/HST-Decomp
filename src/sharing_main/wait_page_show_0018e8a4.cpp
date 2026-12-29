@@ -1,7 +1,9 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018e8a4 end=0x0018eb74 symbol=FUN_0018e8a4 lang=c++ */
-/* Reconstruction by an AI agent: port of wait_page_show_001821b0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the language number is read through an inline that takes a const reference, once into a local and once at the first use; with the plain parameter the saved registers come out in another order. */
-/* Switches the lobby scene to its wait page: hides the old widgets, writes the note text and shows the five player marks. */
-enum { MARKS = 5, FIRST_MARK = 53, NO_PLAYER = 0x7fffffff, NOTE_TEXT = 12 };
+/* Reconstruction by an AI agent: port of wait_page_show_001821b0.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the second parameter is the id of a character (it picks a name from text group 12) and has the enum type of the characters; exact match verified; MATCH-PENDING matching idiom: the parameter is copied into the local `id`, which only gives it a register of its own; names and types await human review. */
+/* Switches the lobby scene to its wait page: hides the old widgets, writes the name of the character and shows the five player marks. */
+enum { MARKS = 5, FIRST_MARK = 53, NO_PLAYER = 0x7fffffff, NAME_TEXTS = 12 };
+
+#include "hst/mt_chara.h"
 
 class Widget {
 public:
@@ -75,11 +77,9 @@ void FUN_00192ac4(Screen *, int);
 const char *FUN_0020d1e0(int, int, int);
 }
 
-/* The number behind a reference. */
-static inline int Value(const int &v) { return v; }
-extern "C" void FUN_0018e8a4(Screen *self, int language)
+extern "C" void FUN_0018e8a4(Screen *self, MtChara chara)
 {
-    int number = Value(language);
+    int id = chara;
     if (self->panel) {
         FUN_00108e6c(self->panel, 100000.0f);
         FUN_001090f4(self->panel, -1);
@@ -97,7 +97,7 @@ extern "C" void FUN_0018e8a4(Screen *self, int language)
     self->w1f60->SetVisible(0);
     self->w1f70->SetVisible(0);
     Note *note = self->note;
-    note->text = FUN_0020d1e0(NOTE_TEXT, 0, Value(language));
+    note->text = FUN_0020d1e0(NAME_TEXTS, 0, chara);
     note->cursor = 0;
     FUN_00113a50(note);
     for (int i = 0; i < MARKS; i++) {
@@ -127,6 +127,6 @@ extern "C" void FUN_0018e8a4(Screen *self, int language)
     case 2: self->kindMark[1]->SetVisible(0); break;
     case 3: self->kindMark[2]->SetVisible(0); break;
     }
-    FUN_00192ac4(self, number);
+    FUN_00192ac4(self, id);
     FUN_0018da94(self);
 }

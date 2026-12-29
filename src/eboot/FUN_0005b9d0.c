@@ -1,13 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005b9d0 end=0x0005ba00 symbol=FUN_0005b9d0 lang=c99 */
-/* Clone of src/sharing_main/FUN_0005c658.c (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/sharing_main/FUN_0005c658.c (hstclone.py tag c20r): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the source object is a parameter again (this is the camera's copy constructor), with the type of hst/view_camera.h; exact match verified; names and types await human review. */
+#include "hst/view_camera.h"
 
-extern int FUN_0005ba78();
+extern ViewCamera *FUN_0005ba78(ViewCamera *self, const ViewCamera *src);
 
-int FUN_0005b9d0(int param_1)
+/* Copy constructor: no tables yet, then the assignment. */
+ViewCamera *FUN_0005b9d0(ViewCamera *self, const ViewCamera *src)
 {
-  *(u32 *)(param_1 + 0x1c) = 0;
-  *(u32 *)(param_1 + 0x24) = 0;
-  FUN_0005ba78();
-  return param_1;
+  self->tableA = 0;
+  self->tableB = 0;
+  FUN_0005ba78(self, src);
+  return self;
 }

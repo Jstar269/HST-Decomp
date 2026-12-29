@@ -83,9 +83,5 @@ void FUN_001340d8(StateOwner *owner)
   case 0x14:
     FUN_00137570(owner);
     break;
-  default:
-    goto switchD_00134104_default;
   }
-switchD_00134104_default:
-  return;
 }

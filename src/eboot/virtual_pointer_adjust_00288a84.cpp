@@ -2,15 +2,18 @@
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/mode_obj.h"
 
-/* The mode object sits this many bytes into the object that contains it. */
-enum { CONTAINER_OFFSET = 0xe0 };
+/* The object that contains the mode object, as its second base. */
+struct ContainerHead {
+  char pad00[0xe0];
+};
+struct ModeContainer : ContainerHead, VirtualModeObj {
+};
 
 /* In mode 2 or 3 return the containing object (null stays null), otherwise null. */
-extern "C" int *FUN_00288a84(VirtualModeObj *self)
+extern "C" ModeContainer *FUN_00288a84(VirtualModeObj *self)
 {
   int mode;
   bool match;
-  int *result = (int *)self;
   mode = self->mode();
   match = mode == 2;
   if (!match) {
@@ -18,9 +21,7 @@ extern "C" int *FUN_00288a84(VirtualModeObj *self)
     match = mode == 3;
   }
   if (match) {
-    if (result != (int *)0) result = (int *)((char *)result - CONTAINER_OFFSET);
-  } else {
-    return (int *)0;
+    return static_cast<ModeContainer *>(self);
   }
-  return result;
+  return 0;
 }

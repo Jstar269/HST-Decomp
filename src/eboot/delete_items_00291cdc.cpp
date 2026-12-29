@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00291cdc end=0x00291d40 symbol=FUN_00291cdc lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: declaration order and loop pointer; exact match verified; names and types await human review. */
-
+/* Ghidra pseudocode (hstgen.py tag a5); corrected by an AI agent (Codex, gpt-6.3-astra): walk the seven item pointers, and by an AI agent (Claude Code, claude-opus-5-6): index the array in the loop; exact match verified; names and types await human review. */
 struct VC_0 { virtual ~VC_0(); };
 
 struct Obj {
@@ -11,12 +10,11 @@ struct Obj {
 extern "C" void FUN_00291cdc(struct Obj *param_1)
 {
     int i;
-    char *p = (char *)param_1;
-    for (i = 0; i < 7; i++, p += 4) {
-        VC_0 *item = *(VC_0 **)(p + 0x18);
+    for (i = 0; i < 7; i++) {
+        VC_0 *item = param_1->items[i];
         if (item != 0) {
             delete item;
-            *(void **)(p + 0x18) = 0;
+            param_1->items[i] = 0;
         }
     }
 }

@@ -1,52 +1,69 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170344 end=0x0017049c symbol=FUN_00170344 lang=c99 */
-/* Clone of src/sharing_main/update_entry_data_0017c590.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Hand-decompiled: inverted if/else, 6-int stack array with 0x7fffffff bounds, struct assignment for 4-short payload, &DAT_0034179c symbol reference; exact match verified. */
+/* Clone of src/sharing_main/update_entry_data_0017c590.c (hstclone.py tag u4r2e): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): type the outfit callbacks and four-short payload; exact match verified; names and types await human review. */
 #include "hst/types.h"
-typedef int code();
 
-extern void FUN_0016fd94(int);
-extern void FUN_0017c204(u32);
-extern void FUN_0017d590(u32, int *, int, int);
+typedef struct { u16 ids[4]; } OutfitIds;
+
+typedef struct {
+  OutfitIds parts;
+  u8 unk8;
+  u8 unk9;
+  u8 unka;
+} Outfit;
+
+typedef struct {
+  char pad00[0x178];
+  void *preview;
+  char pad17c[0x3ec - 0x17c];
+  Outfit *(*getOutfit)(int, int);
+  char pad3f0[0x550 - 0x3f0];
+  int (*getCostume)(int);
+  char pad554[4];
+  int (*getShown)(void);
+  char pad55c[0x59c - 0x55c];
+  u8 outfitSaved;
+  char pad59d;
+  Outfit outfit;
+} OutfitMenu;
+
+extern void FUN_0016fd94(OutfitMenu *);
+extern void FUN_0017c204(void *);
+extern void FUN_0017d590(void *, int *, int, int);
 extern void FUN_001b34b4(void *);
 extern void *DAT_0034179c;
 
-void FUN_00170344(int param_1, int param_2)
+void FUN_00170344(OutfitMenu *self, int save)
 {
-  u32 uVar4;
-  u32 uVar5;
+  int id;
+  int costume;
   int arr[6];
 
-  if (param_2 != 0) {
-    short *puVar6;
-    *(u8 *)(param_1 + 0x59c) = 0;
-    uVar4 = (**(code **)(param_1 + 0x558))();
-    uVar5 = (**(code **)(param_1 + 0x558))();
-    uVar5 = (**(code **)(param_1 + 0x550))(uVar5);
-    puVar6 = (short *)(**(code **)(param_1 + 0x3ec))(uVar4, uVar5);
-    struct S4 { short s[4]; };
-    *(struct S4 *)puVar6 = *(struct S4 *)(param_1 + 0x59e);
-    *(u8 *)((char *)puVar6 + 8) = *(u8 *)(param_1 + 0x5a6);
-    *(u8 *)((char *)puVar6 + 9) = *(u8 *)(param_1 + 0x5a7);
-    *(u8 *)((char *)puVar6 + 10) = *(u8 *)(param_1 + 0x5a8);
-  }
-  else {
-    u16 *puVar7;
+  if (save != 0) {
+    Outfit *dst;
+    self->outfitSaved = 0;
+    id = self->getShown();
+    costume = self->getShown();
+    costume = self->getCostume(costume);
+    dst = self->getOutfit(id, costume);
+    dst->parts = self->outfit.parts;
+    dst->unk8 = self->outfit.unk8;
+    dst->unk9 = self->outfit.unk9;
+    dst->unka = self->outfit.unka;
+  } else {
+    Outfit *src;
     int i;
-    *(u8 *)(param_1 + 0x59c) = 0;
-    uVar4 = (**(code **)(param_1 + 0x558))();
-    uVar5 = (**(code **)(param_1 + 0x558))();
-    uVar5 = (**(code **)(param_1 + 0x550))(uVar5);
-    puVar7 = (u16 *)(**(code **)(param_1 + 0x3ec))(uVar4, uVar5);
-    for (i = 0; i < 6; i++) {
+    self->outfitSaved = 0;
+    id = self->getShown();
+    costume = self->getShown();
+    costume = self->getCostume(costume);
+    src = self->getOutfit(id, costume);
+    for (i = 0; i < 6; i++)
       arr[i] = 0x7fffffff;
-    }
-    arr[1] = puVar7[0];
-    arr[2] = puVar7[1];
-    arr[3] = puVar7[2];
-    arr[4] = puVar7[3];
-    FUN_0017d590(*(u32 *)(param_1 + 0x178), arr, 0, 0);
+    for (i = 0; i < 4; i++)
+      arr[i + 1] = src->parts.ids[i];
+    FUN_0017d590(self->preview, arr, 0, 0);
   }
-  FUN_0016fd94(param_1);
+  FUN_0016fd94(self);
   FUN_001b34b4(&DAT_0034179c);
-  FUN_0017c204(*(u32 *)(param_1 + 0x178));
+  FUN_0017c204(self->preview);
 }

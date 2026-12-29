@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a4220 end=0x000a72e8 symbol=FUN_000a4220 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `all = (unsigned)count + all;` (the conversion only sets the order of the operands of the sum). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the list of people counts in unsigned, the sum of the targets takes its number from a local; exact match verified; names and types await human review. */
 /* One step of a stroke: counts how long a player runs, takes the button of a shot, chooses the kind of the shot and its
    motion from where the ball will be, hits the ball when the racket meets it, and ends the motion. */
 #pragma inline_depth(8)
@@ -263,7 +263,8 @@ struct Judge {
 /* Places of the people around the court. */
 struct People {
     Vec4 *data;
-    int count;
+    unsigned count;
+    unsigned Count() const { return count; }
 };
 
 struct Mark {
@@ -997,8 +998,8 @@ extern "C" void FUN_000a4220(Player *self, StepInput *input)
                             }
                             targets[count++] = DAT_003402a0->Pos() + Vec4(0.0f, 1.2f - 1.6f, 0.0f, 0.0f);
                             People *people = FUN_00133e98(DAT_003402a0);
-                            int all = people->count;
-                            all = (unsigned)count + all;
+                            int others = people->Count();
+                            int all = count + others;
                             for (int i = 0; i < all; i++) {
                                 Vec4 body = i < count ? targets[i] : people->data[i - count];
                                 Vec4 toBody = (body - from).Normalized();

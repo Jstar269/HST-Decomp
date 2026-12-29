@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d478 end=0x0021d79c symbol=FUN_0021d478 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array, and call the flag of the pane hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/parts_pane.h"
 
 /* Packed 2-bit settings at 0x8b; only field b is read. */
@@ -45,7 +45,7 @@ void FUN_0021d478(PartsPane *self)
     }
     int t = self->timer;
     if (t >= 0) {
-        PartsLayer *layer = self->layer[self->selected];
+        PartsLayer *layer = self->layer.item[self->selected];
         float cur0 = layer->unk60;
         float cur1 = layer->unk64;
         float cur2 = layer->unk78;
@@ -59,20 +59,20 @@ void FUN_0021d478(PartsPane *self)
             b = FUN_000ede98(cur1, -DAT_0034a1a4 + DAT_002f05ec[self->selected], DAT_002f05e8, EASE_EPS);
             c = FUN_000ede98(cur2, DAT_0034a1b0, DAT_002f05e8, EASE_EPS);
         }
-        self->layer[self->selected]->unk60 = FUN_0000bd2c(a);
-        self->layer[self->selected]->unk64 = FUN_0000bd2c(b);
-        self->layer[self->selected]->unk78 = c;
+        self->layer.item[self->selected]->unk60 = FUN_0000bd2c(a);
+        self->layer.item[self->selected]->unk64 = FUN_0000bd2c(b);
+        self->layer.item[self->selected]->unk78 = c;
         FUN_00103480(self);
         if (self->timer >= DAT_002eff90 + 20 && self->active != 0) {
             switch (self->selected) {
             case 0:
-                FUN_000ffb3c(self->item[0], 0);
+                FUN_000ffb3c(self->item.item[0], 0);
                 break;
             case 1:
-                FUN_000ffb3c(self->item[3], 0);
+                FUN_000ffb3c(self->item.item[3], 0);
                 break;
             case 2:
-                FUN_000ffb3c(self->item[6], 0);
+                FUN_000ffb3c(self->item.item[6], 0);
                 break;
             }
             if (DAT_002cfc8c->b == 0) {
@@ -81,14 +81,14 @@ void FUN_0021d478(PartsPane *self)
                 self->timer = PARTS_TIMER_EXIT;
             }
         } else {
-            FUN_000ffb3c(self->item[0], 1);
-            FUN_000ffb3c(self->item[3], 1);
-            FUN_000ffb3c(self->item[6], 1);
+            FUN_000ffb3c(self->item.item[0], 1);
+            FUN_000ffb3c(self->item.item[3], 1);
+            FUN_000ffb3c(self->item.item[6], 1);
             self->timer = self->timer + 1;
         }
         if (self->timer >= DAT_002eff94) {
             FUN_00103628(self, 1);
-            self->base.shown = 1;
+            self->base.hidden = 1;
             self->timer = PARTS_TIMER_OFF;
         }
     }

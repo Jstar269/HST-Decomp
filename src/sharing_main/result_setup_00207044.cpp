@@ -1,7 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00207044 end=0x002079a4 symbol=FUN_00207044 lang=c++ */
-/* Reconstruction by an AI agent: port of result_setup_001f898c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of result_setup_001f898c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 #include "hst/match_profile.h"
 #include "hst/rival_chara.h"
+#include "hst/player_setup.h"
 
 typedef unsigned char u8;
 
@@ -73,13 +74,6 @@ struct Slot {
     char padcc[0xec - 0xcc];
     u8 unkec;              /* 0xec */
     char paded[0x120 - 0xed];
-};
-
-/* The same records counted from the start of the block. */
-struct PlayerSetup {
-    char head[0x18];
-    short chara;           /* 0x18 */
-    char pad1a[0x120 - 0x1a];
 };
 
 struct Setup {

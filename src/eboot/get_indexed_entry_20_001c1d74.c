@@ -2,11 +2,11 @@
 /* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
 /* Derived from a generated candidate (tag: a1) */
 #include "hst/unit_block.h"
-#include "hst/screen_obj.h"
+#include "hst/adhoc_net.h"
 #include "hst/slot_block.h"
 
 extern UnitOwner *DAT_003386c8;
-extern ScreenEnv *DAT_00338ac4;
+extern AdhocNet *DAT_00338ac4;
 extern SetupData *DAT_003415a8;
 extern int FUN_000bbba4(void *, void *);
 
@@ -26,24 +26,21 @@ void *FUN_001c1d74(void)
 {
     int i;
     void *result;
-    UnitBlock *cur;
+    UnitBlock *block;
     int key;
 
     result = 0;
     if (DAT_003386c8 != 0 && DAT_00338ac4 != 0) {
-        cur = DAT_003386c8->block; /* advanced one entry per pass */
+        block = DAT_003386c8->block;
         if (DAT_00338ac4->unk178 != 0) {
             result = GetField20();
         } else {
-            i = 0;
-            do {
-                key = FUN_000bbba4(DAT_00338ac4, (char *)DAT_00338ac4 + 0x3e);
-                if (cur->entry[0].key == key) {
-                    result = &cur->entry[0];
+            for (i = 0; i < UNIT_ENTRY_COUNT; i++) {
+                key = FUN_000bbba4(DAT_00338ac4, &DAT_00338ac4->unk38[6]);
+                if (block->entry[i].key == key) {
+                    result = &block->entry[i];
                 }
-                i = i + 1;
-                cur = (UnitBlock *)((char *)cur + sizeof(UnitEntry));
-            } while (i < UNIT_ENTRY_COUNT);
+            }
         }
     }
     return result;

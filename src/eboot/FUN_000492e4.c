@@ -1,22 +1,34 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000492e4 end=0x00049350 symbol=FUN_000492e4 lang=c99 */
-/* Clone of src/sharing_main/FUN_00049194.c (hstclone.py tag u1ae): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v16) corrected by an AI agent: formed the relative field as this plus 0x30 minus the base pointer; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/FUN_00049194.c (hstclone.py tag u1ae): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): type the virtual base and its adjustment; exact match verified; names and types await human review. */
 #include "hst/types.h"
+
+typedef struct VirtualBase {
+  u8 *vtable;
+  char pad04[0x1b0 - 4];
+  int delta;
+} VirtualBase;
+
+typedef struct Object {
+  VirtualBase *shared;
+  u8 *vtable;
+  char pad08[0x30 - 8];
+  VirtualBase base;
+} Object;
 
 extern u8 DAT_00306f98;
 extern u8 DAT_00306fa4;
 extern void FUN_000493d0();
 extern u32 * FUN_00056b98();
 
-int * FUN_000492e4(int *param_1,short param_2)
+Object *FUN_000492e4(Object *self,short construct)
 {
-  if (param_2 != 0) {
-    *param_1 = (int)(param_1 + 0xc);
-    FUN_00056b98((int)param_1 + 48);
+  if (construct != 0) {
+    self->shared = &self->base;
+    FUN_00056b98(&self->base);
   }
-  param_1[1] = (int)&DAT_00306f98;
-  *(u8 **)*param_1 = &DAT_00306fa4;
-  *(int *)(*param_1 + 0x1b0) = (int)((char *)param_1 + 0x30) - *param_1;
-  FUN_000493d0(param_1,&DAT_00306fa4);
-  return param_1;
+  self->vtable = &DAT_00306f98;
+  self->shared->vtable = &DAT_00306fa4;
+  self->shared->delta = (int)&self->base - (int)self->shared;
+  FUN_000493d0(self,&DAT_00306fa4);
+  return self;
 }

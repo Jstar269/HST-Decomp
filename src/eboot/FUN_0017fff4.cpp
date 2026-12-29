@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017fff4 end=0x001802b4 symbol=FUN_0017fff4 lang=c++ data=0x002e083c */
+/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode (character-select screen init, sibling of 0x1802b4); the two globals tested first are the arguments of FUN_0008d994 / FUN_001cd804 (Ghidra dropped them), the layout is a struct so accesses are displacements off s0; corrected by an AI agent (Codex, gpt-6.3-astra): type the settings returned during character selection; exact match verified; names and types await human review. */
 /* ChrSelect_LoadLayoutAndUnitList: data/menu/chrselect/chrsel_unitlist.txt; see docs/DATA-TABLES.md Data: its string literals (3 strings, 0x002e083c-0x002e08a2) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode (character-select screen init, sibling of 0x1802b4); the two globals tested first are the arguments of FUN_0008d994 / FUN_001cd804 (Ghidra dropped them), the layout is a struct so accesses are displacements off s0; exact match verified; names and types await human review. */
 #include "hst/chrsel_screen.h"
 
 struct ChrSelPanel {
@@ -57,7 +57,7 @@ void FUN_00217188(void *, void *, char *);
 void FUN_00057b58(float, void *, int, int);
 void FUN_00058ddc(void *, int, int);
 void FUN_00059084(void *, int);
-char *FUN_0016bc7c(void);
+ChrSelSettings *FUN_0016bc7c(void);
 void FUN_000550ec(float, void *);
 void FUN_000550c8(void *, float *);
 void FUN_00217704(void *, void *);
@@ -97,7 +97,7 @@ extern "C" void FUN_0017fff4(ChrSelScreen *self)
         FUN_00057b58(0.0f, self->unk08, 0, 0);
         FUN_00058ddc(self->unk08, 1, -1);
         FUN_00059084(self->unk08, -1);
-        FUN_000550ec(*(float *)(FUN_0016bc7c() + 0x6c), self->unk08);
+        FUN_000550ec(FUN_0016bc7c()->unk6c, self->unk08);
         v[0] = 0.0f;
         v[1] = 0.0f;
         v[2] = 0.0f;

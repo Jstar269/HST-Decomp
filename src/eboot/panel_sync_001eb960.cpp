@@ -1,11 +1,12 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eb960 end=0x001ebc5c symbol=FUN_001eb960 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: `(int)` on the second Min operand makes it a stack temporary (retail compares two address-taken temps); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the number of sets is read through a getter instead of a cast; exact match verified; names and types await human review. */
 struct Game {
     char pad0[0xb4];
-    int fb4;                /* 0xb4 */
+    int numSets;            /* 0xb4 */
     int fb8[2];             /* 0xb8 */
     char padc0[0xd8 - 0xc0];
     int fd8[2][6];          /* 0xd8 */
+    int NumSets() const { return numSets; }
 };
 
 struct Panel {
@@ -48,7 +49,7 @@ extern "C" void FUN_001eb960(Panel *self)
     int i;
     unsigned char lock = FUN_000def58(DAT_00338b44);
 
-    self->fe0 = Min(DAT_00338b44->fb8[0] + DAT_00338b44->fb8[1] + 1, (int)DAT_00338b44->fb4);
+    self->fe0 = Min(DAT_00338b44->fb8[0] + DAT_00338b44->fb8[1] + 1, DAT_00338b44->NumSets());
     FUN_000de100(DAT_00338b44, self->f11c, &ok, &side);
     for (i = 0; i < 2; i++) {
         int j;

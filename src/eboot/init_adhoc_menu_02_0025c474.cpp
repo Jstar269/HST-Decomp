@@ -1,15 +1,20 @@
-/* HSTMATCH module=EBOOT.BIN start=0x0025c474 end=0x0025cba0 symbol=FUN_0025c474 lang=c++ data=0x002fd910 */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: separate byte-offset IVs in loops without loop-invariant base hoisting, signed short loads, and local temp scoping; readability pass; exact match verified; names and types await human review. Data: its string literals (37 strings, 0x002fd910-0x002fdab5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* HSTMATCH module=EBOOT.BIN start=0x0025c474 end=0x0025cba0 symbol=__ct__9AdhocMenuFv lang=c++ data=0x002fd910 */
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: signed short loads, and local temp scoping; readability pass; corrected by an AI agent (Claude Code, claude-opus-5-6): written as a real constructor with its base class, members and plain arrays; exact match verified; names and types await human review. Data: its string literals (37 strings, 0x002fd910-0x002fdab5) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/types.h"
 #include "hst/adhoc_menu.h"
 
+#define TEXT_COLOR 0x80000000
+
+/* The scene that owns the menu. */
+struct Scene {
+    char pad00[0x40];
+    void *party;                /* 0x40 */
+};
+
 extern "C" {
-extern u8 DAT_002fd90c;
-extern u8 DAT_00309380;
-extern u8 DAT_0030999c;
-extern u8 * DAT_003386c8;
-extern u32 DAT_003415a8;
-extern char DAT_002fd89c[];
+extern Scene *DAT_003386c8;
+extern char *DAT_003415a8;
+extern char DAT_002fd89c[];     /* the layout file */
 extern char DAT_002fd8bc[];
 extern char DAT_002fd8c4[];
 extern char DAT_002fd8cc[];
@@ -18,235 +23,131 @@ extern char DAT_002fd8dc[];
 extern char DAT_002fd8e8[];
 extern char DAT_002fd8f4[];
 extern char DAT_002fd900[];
-extern void FUN_000143b0(...);
-extern Item * FUN_001026b8(Group *, const char *);
-extern u32 * FUN_00102e38(...);
-extern Group * FUN_001039d8(...);
-extern void FUN_00104118(...);
-extern void FUN_0010d4a8(...);
-extern int FUN_00253440(...);
-extern u32 * FUN_00253630(...);
-extern void FUN_0027fed8(...);
+extern char DAT_002fd90c[];
+int FUN_000143b0(char *, const char *, ...);
+Item *FUN_001026b8(Group *, const char *);
+Group *FUN_001039d8(AdhocMenu *, const char *, int);
+void FUN_00104118(AdhocMenu *, const char *, int);
+void FUN_0010d4a8(UiWidget *);
+void FUN_0027fed8(ArrowAnim *, Item *, int);
 }
-struct VC_0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_1 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_2 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_3 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_4 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_5 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_6 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_7 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_8 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void m(int); };
-struct VC_9 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void m(); };
 
-/* Constructor of the ad-hoc menu: loads the screen groups, looks up every named item and widget,
-   and primes the parameter, arrow and member-list items. */
-extern "C" AdhocMenu * FUN_0025c474(AdhocMenu *self)
+static inline void SetText(UiWidget *widget, void *text)
 {
-  Item *item;
-  Group *grp;
-  UiWidget *widget;
-  u32 i;
-  int offset; /* byte offset of the slot being filled */
-  char name[64];
+    widget->unkf8 = text;
+    widget->unk138 = 1;
+    FUN_0010d4a8(widget);
+}
 
-  FUN_00102e38();
-  self->vtbl = &DAT_00309380;
-  self->unk54 = 0;
-  self->unk55 = 0;
-  self->unk58 = 0;
-  self->vtbl = &DAT_0030999c;
-  self->unk5c = *(void **)(DAT_003386c8 + 0x40);
-  self->unk64 = 0;
-  FUN_00253440(&self->crbg,0);
-  self->arrowL.unk0 = 0;
-  self->arrowL.unk4 = 0;
-  self->arrowL.unk8 = 0;
-  self->arrowL.unkc = 0;
-  self->arrowR.unk0 = 0;
-  self->arrowR.unk4 = 0;
-  self->arrowR.unk8 = 0;
-  self->arrowR.unkc = 0;
-  FUN_00253630(&self->unk18c);
-  self->unk3c8 = 0;
-  FUN_00104118(self,DAT_002fd89c,0);
-  grp = FUN_001039d8(self,DAT_002fd8bc,0);
-  self->grpRoom = grp;
-  grp = FUN_001039d8(self,DAT_002fd8c4,0);
-  self->grpCourt = grp;
-  grp = FUN_001039d8(self,DAT_002fd8cc,0);
-  self->grpItems = grp;
-  grp = FUN_001039d8(self,DAT_002fd8d4,0);
-  self->grpMembers = grp;
-  grp = FUN_001039d8(self,DAT_002fd8dc,0);
-  self->grpArrows = grp;
-  item = FUN_001026b8(self->grpCourt,DAT_002fd8e8);
-  widget = item->widget;
-  self->unk58 = widget;
-  widget->unkd8 = 2;
-  widget->unk114 = 1;
-  item = FUN_001026b8(self->grpCourt,DAT_002fd8f4);
-  widget = item->widget;
-  self->unk7c = widget;
-  widget->unkf8 = (void *)(DAT_003415a8 + 0x20);
-  widget->unk138 = 1;
-  FUN_0010d4a8();
-  ((VC_0 *)(self->unk7c))->m((int)(0x80000000));
-  item = FUN_001026b8(self->grpCourt,DAT_002fd900);
-  widget = item->widget;
-  self->unk80 = widget;
-  widget->unkf8 = &DAT_002fd90c;
-  widget->unk138 = 1;
-  FUN_0010d4a8();
-  item = FUN_001026b8(self->grpCourt,"crbg0");
-  self->crbg = item->widget;
-  item = FUN_001026b8(self->grpCourt,"crtype0");
-  self->crtype = item;
-  i = 0;
-  offset = 0;
-  self->crtypeValue = item->unk24;
-  {
-    int base = (int)self; /* crparaball0..9 live in two runs of five slots */
-    do {
-      FUN_000143b0(name,"crparaball%d",i);
-      *(Item **)(base + offset + 0x94) = FUN_001026b8(self->grpCourt,name);
-      i = i + 1;
-      offset = offset + 4;
-    } while (i < 5);
-    i = 0;
-    offset = 0;
-    do {
-      FUN_000143b0(name,"crparaball%d",i + 5);
-      *(Item **)(base + offset + 0xa8) = FUN_001026b8(self->grpCourt,name);
-      i = i + 1;
-      offset = offset + 4;
-    } while (i < 5);
-  }
-  self->unk84 = 0;
-  item = FUN_001026b8(self->grpCourt,"sanka_num0");
-  self->sankaNum = item;
-  self->sankaNumValue = item->unk24;
-  item = FUN_001026b8(self->grpCourt,"shiaitype0");
-  self->shiaiType = item;
-  self->shiaiTypeValue = item->unk24;
-  item = FUN_001026b8(self->grpCourt,"sdtype0");
-  self->sdType = item;
-  self->sdTypeValue = item->unk24;
-  item = FUN_001026b8(self->grpCourt,"shiaibg0");
-  self->shiaiBg = item;
-  self->shiaiBgValue = item->unk24;
-  item = FUN_001026b8(self->grpCourt,"ranger_l0");
-  self->rangerL0 = item;
-  item = FUN_001026b8(self->grpCourt,"ranger_l1");
-  self->rangerL1 = item;
-  item = FUN_001026b8(self->grpCourt,"ranger_r0");
-  self->rangerR0 = item;
-  item = FUN_001026b8(self->grpCourt,"ranger_r1");
-  self->rangerR1 = item;
-  self->rangerL0Value = self->rangerL0->value;
-  self->rangerL1Value = self->rangerL1->value;
-  self->rangerR0Value = self->rangerR0->value;
-  self->rangerR1Value = self->rangerR1->value;
-  self->rangerBase = self->rangerL0->unk24;
-  {
-    int v = self->rangerBase + 1;
-    Item *r0 = self->rangerR0;
-    r0->unk24 = v;
-    r0->unk28 = v;
-  }
-  {
-    int v = self->rangerBase + 1;
-    Item *r1 = self->rangerR1;
-    r1->unk24 = v;
-    r1->unk28 = v;
-  }
-  item = FUN_001026b8(self->grpCourt,"courtname0");
-  widget = item->widget;
-  self->courtName = widget;
-  ((VC_1 *)(widget))->m((int)(0x80000000));
-  item = FUN_001026b8(self->grpArrows,"yajirushi_l0");
-  self->yajirushiL = item;
-  item = FUN_001026b8(self->grpArrows,"yajirushi_r0");
-  self->yajirushiR = item;
-  FUN_0027fed8(&self->arrowL,self->yajirushiL,1);
-  FUN_0027fed8(&self->arrowR,self->yajirushiR,0);
-  item = FUN_001026b8(self->grpItems,"koumoku0");
-  widget = item->widget;
-  self->koumoku[0] = widget;
-  ((VC_2 *)(widget))->m((int)(0x80000000));
-  item = FUN_001026b8(self->grpItems,"koumoku1");
-  widget = item->widget;
-  self->koumoku[1] = widget;
-  ((VC_3 *)(widget))->m((int)(0x80000000));
-  item = FUN_001026b8(self->grpItems,"koumoku2");
-  widget = item->widget;
-  self->koumoku[2] = widget;
-  ((VC_4 *)(widget))->m((int)(0x80000000));
-  self->unk18c = 0;
-  item = FUN_001026b8(self->grpItems,"iromonoinfo0");
-  self->iromonoInfo0 = item->widget;
-  item = FUN_001026b8(self->grpItems,"iromonoinfo1");
-  self->iromonoInfo1 = item->widget;
-  ((VC_5 *)(self->iromonoInfo0))->m((int)(0x80000000));
-  ((VC_6 *)(self->iromonoInfo1))->m((int)(0x80000000));
-  item = FUN_001026b8(self->grpItems,"iromonobg0");
-  self->iromonoBg0 = item;
-  item = FUN_001026b8(self->grpItems,"iromonobg1");
-  self->iromonoBg1 = item;
-  self->iromonoBgValue = self->iromonoBg0->unk24;
-  {
-    int idx = 0;
-    int off = 0;
-    int b0 = (int)self;
-    do {
-      FUN_000143b0(name,"sankasyaname%d",idx);
-      item = FUN_001026b8(self->grpMembers,name);
-      widget = item->widget;
-      *(UiWidget **)(b0 + off + 0x1f8) = widget;
-      ((VC_7 *)(widget))->m((int)(0x80000000));
-      FUN_000143b0(name,"rank%d",idx);
-      item = FUN_001026b8(self->grpMembers,name);
-      *(Item **)((u32)b0 + off + 0x208) = item;
-      self->rankValue = item->unk24 + -1;
-      FUN_000143b0(name,"regulation%d",idx);
-      item = FUN_001026b8(self->grpMembers,name);
-      widget = item->widget;
-      *(UiWidget **)((unsigned long)b0 + (unsigned long)off + 0x21c) = widget;
-      ((VC_8 *)(widget))->m((int)(0x80000000));
-      idx = idx + 1;
-      off = off + 4;
-    } while (idx < 4);
-  }
-  item = FUN_001026b8(self->grpRoom,"roomnum10");
-  self->roomnum[0] = item;
-  item = FUN_001026b8(self->grpRoom,"roomnum11");
-  self->roomnum[1] = item;
-  item = FUN_001026b8(self->grpRoom,"roomnum30");
-  self->roomnum[2] = item;
-  item = FUN_001026b8(self->grpRoom,"roomnum31");
-  self->roomnum[3] = item;
-  self->roomnumValue[0] = self->roomnum[0]->value;
-  self->roomnumValue[1] = self->roomnum[1]->value;
-  self->roomnumValue[2] = self->roomnum[2]->value;
-  self->roomnumValue[3] = self->roomnum[3]->value;
-  item = FUN_001026b8(self->grpMembers,"nodate0");
-  self->nodate[0] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate1");
-  self->nodate[1] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate2");
-  self->nodate[2] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate3");
-  self->nodate[3] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate4");
-  self->nodate[4] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate5");
-  self->nodate[5] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate6");
-  self->nodate[6] = item;
-  item = FUN_001026b8(self->grpMembers,"nodate7");
-  self->nodate[7] = item;
-  item = FUN_001026b8(self->grpRoom,"titlebg0");
-  self->titleBg = item;
-  ((VC_9 *)(self))->m();
-  return self;
+static inline void SetFrame(Item *item, int frame)
+{
+    item->unk24 = frame;
+    item->unk28 = frame;
+}
+
+/* Loads the layout of the menu, looks up every named item and widget, and prepares the texts, the arrows and the list
+   of the members. */
+AdhocMenu::AdhocMenu() : unk5c(DAT_003386c8->party), unk64(0), court(0)
+{
+    char name[64];
+
+    unk3c8 = 0;
+    FUN_00104118(this, DAT_002fd89c, 0);
+    grpRoom = FUN_001039d8(this, DAT_002fd8bc, 0);
+    grpCourt = FUN_001039d8(this, DAT_002fd8c4, 0);
+    grpItems = FUN_001039d8(this, DAT_002fd8cc, 0);
+    grpMembers = FUN_001039d8(this, DAT_002fd8d4, 0);
+    grpArrows = FUN_001039d8(this, DAT_002fd8dc, 0);
+    UiWidget *hand = FUN_001026b8(grpCourt, DAT_002fd8e8)->widget;
+    unk58 = hand;
+    hand->unkd8 = 2;
+    hand->unk114 = 1;
+    unk7c = FUN_001026b8(grpCourt, DAT_002fd8f4)->widget;
+    SetText(unk7c, DAT_003415a8 + 0x20);
+    unk7c->SetColor(TEXT_COLOR);
+    unk80 = FUN_001026b8(grpCourt, DAT_002fd900)->widget;
+    SetText(unk80, DAT_002fd90c);
+    court.picture = FUN_001026b8(grpCourt, "crbg0")->widget;
+    court.type = FUN_001026b8(grpCourt, "crtype0");
+    court.typeValue = court.type->unk24;
+    for (u32 i = 0; i < 5; i++) {
+        FUN_000143b0(name, "crparaball%d", i);
+        court.paraball[i] = FUN_001026b8(grpCourt, name);
+    }
+    for (u32 i = 0; i < 5; i++) {
+        FUN_000143b0(name, "crparaball%d", i + 5);
+        court.paraball[i + 5] = FUN_001026b8(grpCourt, name);
+    }
+    unk84 = 0;
+    sankaNum = FUN_001026b8(grpCourt, "sanka_num0");
+    sankaNumValue = sankaNum->unk24;
+    shiaiType = FUN_001026b8(grpCourt, "shiaitype0");
+    shiaiTypeValue = shiaiType->unk24;
+    sdType = FUN_001026b8(grpCourt, "sdtype0");
+    sdTypeValue = sdType->unk24;
+    shiaiBg = FUN_001026b8(grpCourt, "shiaibg0");
+    shiaiBgValue = shiaiBg->unk24;
+    rangerL0 = FUN_001026b8(grpCourt, "ranger_l0");
+    rangerL1 = FUN_001026b8(grpCourt, "ranger_l1");
+    rangerR0 = FUN_001026b8(grpCourt, "ranger_r0");
+    rangerR1 = FUN_001026b8(grpCourt, "ranger_r1");
+    rangerL0Value = rangerL0->value;
+    rangerL1Value = rangerL1->value;
+    rangerR0Value = rangerR0->value;
+    rangerR1Value = rangerR1->value;
+    rangerBase = rangerL0->unk24;
+    SetFrame(rangerR0, rangerBase + 1);
+    SetFrame(rangerR1, rangerBase + 1);
+    courtName = FUN_001026b8(grpCourt, "courtname0")->widget;
+    courtName->SetColor(TEXT_COLOR);
+    yajirushiL = FUN_001026b8(grpArrows, "yajirushi_l0");
+    yajirushiR = FUN_001026b8(grpArrows, "yajirushi_r0");
+    FUN_0027fed8(&arrowL, yajirushiL, 1);
+    FUN_0027fed8(&arrowR, yajirushiR, 0);
+    koumoku[0] = FUN_001026b8(grpItems, "koumoku0")->widget;
+    koumoku[0]->SetColor(TEXT_COLOR);
+    koumoku[1] = FUN_001026b8(grpItems, "koumoku1")->widget;
+    koumoku[1]->SetColor(TEXT_COLOR);
+    koumoku[2] = FUN_001026b8(grpItems, "koumoku2")->widget;
+    koumoku[2]->SetColor(TEXT_COLOR);
+    gear.options = 0;
+    gear.info[0] = FUN_001026b8(grpItems, "iromonoinfo0")->widget;
+    gear.info[1] = FUN_001026b8(grpItems, "iromonoinfo1")->widget;
+    gear.info[0]->SetColor(TEXT_COLOR);
+    gear.info[1]->SetColor(TEXT_COLOR);
+    gear.bg[0] = FUN_001026b8(grpItems, "iromonobg0");
+    gear.bg[1] = FUN_001026b8(grpItems, "iromonobg1");
+    gear.bgValue = gear.bg[0]->unk24;
+    for (int i = 0; i < ADHOC_MEMBERS; i++) {
+        FUN_000143b0(name, "sankasyaname%d", i);
+        UiWidget *text = FUN_001026b8(grpMembers, name)->widget;
+        memberName[i] = text;
+        text->SetColor(TEXT_COLOR);
+        FUN_000143b0(name, "rank%d", i);
+        Item *item = FUN_001026b8(grpMembers, name);
+        rank[i] = item;
+        rankValue = item->unk24 - 1;
+        FUN_000143b0(name, "regulation%d", i);
+        text = FUN_001026b8(grpMembers, name)->widget;
+        regulation[i] = text;
+        text->SetColor(TEXT_COLOR);
+    }
+    roomnum[0] = FUN_001026b8(grpRoom, "roomnum10");
+    roomnum[1] = FUN_001026b8(grpRoom, "roomnum11");
+    roomnum[2] = FUN_001026b8(grpRoom, "roomnum30");
+    roomnum[3] = FUN_001026b8(grpRoom, "roomnum31");
+    roomnumValue[0] = roomnum[0]->value;
+    roomnumValue[1] = roomnum[1]->value;
+    roomnumValue[2] = roomnum[2]->value;
+    roomnumValue[3] = roomnum[3]->value;
+    nodate[0] = FUN_001026b8(grpMembers, "nodate0");
+    nodate[1] = FUN_001026b8(grpMembers, "nodate1");
+    nodate[2] = FUN_001026b8(grpMembers, "nodate2");
+    nodate[3] = FUN_001026b8(grpMembers, "nodate3");
+    nodate[4] = FUN_001026b8(grpMembers, "nodate4");
+    nodate[5] = FUN_001026b8(grpMembers, "nodate5");
+    nodate[6] = FUN_001026b8(grpMembers, "nodate6");
+    nodate[7] = FUN_001026b8(grpMembers, "nodate7");
+    titleBg = FUN_001026b8(grpRoom, "titlebg0");
+    Reset();
 }

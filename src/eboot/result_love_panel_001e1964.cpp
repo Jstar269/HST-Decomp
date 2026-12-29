@@ -1,8 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e1964 end=0x001e1c40 symbol=FUN_001e1964 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* steer=pragma:opt_lifetimes (off, scoped to FUN_001e1964 by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
-/* Reconstruction by an AI agent from the disassembly; EXACT with #pragma opt_lifetimes off for this function; names and types await human review. */
-struct Entry { char pad[24]; short v; char pad2[0x120 - 26]; };
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): typed panel, rectangles and animators; no lifetime pragma; the table is made with new, its cells by one helper; exact match verified; names and types await human review. */
+#pragma exceptions off
+#include "hst/animator.h"
+#include "hst/slot_block.h"
+
 struct Game { char pad[0x3cc]; int f3cc; int f3d0; };
 struct Tmp { int a, b; };
 struct Rect { short pad0, pad2; short s4, s6, s8, s10; };
@@ -20,7 +21,25 @@ public:
     virtual void Set(int, int, int, int, int);
 };
 
-extern Entry DAT_003417b8[];
+struct PanelSlot {
+    Rect *rect;
+    char pad04[0x10];
+};
+
+struct LovePanel {
+    char pad00[0x1f4];
+    void *layout;
+    Widget *widgets[5];
+    PanelSlot slots[20];
+    int left, top, right, bottom;
+    Animator layoutAnim;
+    char pad438[4];
+    Animator animations[7];
+};
+
+extern TeamSlot DAT_003417b8[];
+static inline TeamSlot *SlotAt(int i) { return &DAT_003417b8[i]; }
+
 extern char DAT_002ebcf4[];
 extern char DAT_002ebd24[];
 extern char DAT_002ebd28[];
@@ -32,10 +51,15 @@ extern char DAT_002ebd58[];
 extern char DAT_002ebb74[];
 extern char DAT_002c7068[];
 
+/* Text table made here for the panel; its constructor is the one of the scene menus' base. */
+struct SceneMenuBase {
+    virtual void s0();
+    char pad04[0xc];
+    SceneMenuBase();
+};
+
 extern "C" {
 Game *FUN_001ee200();
-void *FUN_00000bcc(int);
-void *FUN_000649c0(void *);
 void FUN_00064bf4(void *, void *, int, void *);
 void *FUN_0006517c(void *, int, int);
 void FUN_00014934(void *, void *);
@@ -50,66 +74,50 @@ void FUN_00216f14(void *, void *, void *, int);
 void FUN_00217778(void *, void *);
 void FUN_00217614(void *, void *);
 
-#pragma push
-#pragma opt_lifetimes off
-void FUN_001e1964(char *o)
+/* Fills a cell of the table with two texts, then a formatted number. */
+static inline void SetScore(void *table, int row, void *text, void *text2, int value)
 {
-    void *t;
-    void *u;
-    void *p;
+    void *cell = FUN_0006517c(table, row, 0);
+    FUN_00014934(cell, text);
+    void *end = FUN_00014d64(cell, text2);
+    Tmp digits;
+    FUN_000143b0(&digits, DAT_002ebd3c, value);
+    FUN_000111c0(end, &digits, 3);
+}
+
+/* Builds the panel: its texts from the ids of the two chosen slots, then the layout and its animations. */
+void FUN_001e1964(LovePanel *o)
+{
     int a = 0;
     int b = 0;
     if (FUN_001ee200()->f3cc != -1) {
-        a = ((Entry *)((char *)DAT_003417b8 + FUN_001ee200()->f3cc * 0x120))->v;
+        a = SlotAt(FUN_001ee200()->f3cc)->id;
     }
     if (FUN_001ee200()->f3d0 != -1) {
-        b = ((Entry *)((char *)DAT_003417b8 + FUN_001ee200()->f3d0 * 0x120))->v;
+        b = SlotAt(FUN_001ee200()->f3d0)->id;
     }
-    p = FUN_00000bcc(16);
-    if (p != 0) {
-        p = FUN_000649c0(p);
-    }
+    void *p = new SceneMenuBase;
     FUN_00064bf4(p, DAT_002ebcf4, 1, DAT_002ebd24);
-    t = FUN_0006517c(p, 2, 0);
-    FUN_00014934(t, DAT_002ebd28);
-    t = FUN_00014d64(t, DAT_002ebd38);
-    Tmp s1;
-    FUN_000143b0(&s1, DAT_002ebd3c, a);
-    FUN_000111c0(t, &s1, 3);
-    u = FUN_0006517c(p, 3, 0);
-    FUN_00014934(u, DAT_002ebd44);
-    u = FUN_00014d64(u, DAT_002ebd54);
-    Tmp s2;
-    FUN_000143b0(&s2, DAT_002ebd3c, b);
-    FUN_000111c0(u, &s2, 3);
-    FUN_001041dc(*(void **)(o + 0x1f4), p, DAT_002ebd58, 0);
-    FUN_00103540(*(void **)(o + 0x1f4), 2900.0f);
-    FUN_001037c8(*(void **)(o + 0x1f4), -256);
-    FUN_00216e90(o + 0x1f8, *(void **)(o + 0x1f4), DAT_002ebb74, 5);
-    FUN_00216f14(o + 0x20c, o + 0x1f8, DAT_002c7068, 20);
-    *(int *)(o + 0x39c) = (*(Rect **)(o + 0x360))->s4;
-    *(int *)(o + 0x3a0) = (*(Rect **)(o + 0x360))->s6;
-    *(int *)(o + 0x3a4) = (*(Rect **)(o + 0x360))->s8;
-    *(int *)(o + 0x3a8) = (*(Rect **)(o + 0x360))->s10;
-    Rect *r = *(Rect **)(o + 0x360);
-    (*(Widget **)(o + 0x204))->Set(0, r->s4, r->s6, r->s8, r->s10);
-    FUN_00217778(o + 0x3ac, *(void **)(o + 0x1f4));
-    FUN_00217614(o + 0x43c, *(void **)(o + 0x2ac));
-    FUN_00217614(o + 0x4c8, *(void **)(o + 0x284));
-    FUN_00217614(o + 0x554, *(void **)(o + 0x2c0));
-    FUN_00217614(o + 0x5e0, *(void **)(o + 0x2d4));
-    FUN_00217614(o + 0x66c, *(void **)(o + 0x270));
-    FUN_00217614(o + 0x6f8, *(void **)(o + 0x20c));
-    FUN_00217614(o + 0x784, *(void **)(o + 0x220));
+    SetScore(p, 2, DAT_002ebd28, DAT_002ebd38, a);
+    SetScore(p, 3, DAT_002ebd44, DAT_002ebd54, b);
+    FUN_001041dc(o->layout, p, DAT_002ebd58, 0);
+    FUN_00103540(o->layout, 2900.0f);
+    FUN_001037c8(o->layout, -256);
+    FUN_00216e90(o->widgets, o->layout, DAT_002ebb74, 5);
+    FUN_00216f14(o->slots, o->widgets, DAT_002c7068, 20);
+    o->left = o->slots[17].rect->s4;
+    o->top = o->slots[17].rect->s6;
+    o->right = o->slots[17].rect->s8;
+    o->bottom = o->slots[17].rect->s10;
+    Rect *r = o->slots[17].rect;
+    o->widgets[3]->Set(0, r->s4, r->s6, r->s8, r->s10);
+    FUN_00217778(&o->layoutAnim, o->layout);
+    FUN_00217614(&o->animations[0], o->slots[8].rect);
+    FUN_00217614(&o->animations[1], o->slots[6].rect);
+    FUN_00217614(&o->animations[2], o->slots[9].rect);
+    FUN_00217614(&o->animations[3], o->slots[10].rect);
+    FUN_00217614(&o->animations[4], o->slots[5].rect);
+    FUN_00217614(&o->animations[5], o->slots[0].rect);
+    FUN_00217614(&o->animations[6], o->slots[1].rect);
 }
-#pragma pop
 }
-
-// sn1 NEAR (183/183 words, 42 differ, every difference is the saved-register naming of two values): retail has self=s2, p=s3 (the new+ctor result), t=s4,
-// a=s1, b=s0; ours (with `void *t; void *p;` declared first) gives self=s3, p=s2 (t=s4, a=s1, b=s0 match). With p declared where it is first assigned p lands in s0
-// (8 more words), a local copy `char *o = arg;` of the parameter does not change anything. The table read is
-// `((Entry *)((char *)DAT_003417b8 + idx * 0x120))->v` (indexing `DAT_003417b8[idx].v` folds the +24 into the symbol address: `addiu v0,v0,6096; lh 0(v0)`, retail keeps
-// `addiu v0,v0,6072 ... lh 24(v0)`). The 8-byte string-ish temporaries are declared s1 then s2 (first = sp+40).
-// sn1 second pass (183/183 words, 13 differ): separate locals for the two Widget chains (`void *t; void *u; void *p;` declared in that order, block 2 uses `u`) give self=s2 (retail), a=s1, b=s0; the only
-// remaining difference is p/t: ours p=s4, t=s3, retail p=s3, t=s4. With `p` declared before `t`/`u` (or a single `t`) self drops back to s3 (42 differ). 24 declaration/split permutations tried (grid), only these two states exist.
-// near miss from lane sn1 (unreviewed)

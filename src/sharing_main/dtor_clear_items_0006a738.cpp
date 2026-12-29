@@ -1,98 +1,99 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x0006a738 end=0x0006a894 symbol=FUN_0006a738 lang=c++ */
-/* Clone of src/eboot/dtor_clear_items_00069270.cpp (hstclone.py tag km1): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Deleting-destructor shaped teardown: sets the derived vtable, walks the tree at +0x38 deleting every
-   sub-object, clears the item states at +0x14, destroys the map at +0x34, unlinks the list at +0x28 and
-   finally restores the base vtable and frees the object when flag > 0. */
-/* matching idiom: the tested field is the first argument of the call that follows (MWCC keeps it in a0),
-   the item pointer is tested twice before the deleting destructor, and the map/list members are guarded
-   by nested null checks on their own addresses (four and three levels). */
+/* HSTMATCH module=hstp_trans_main.prx start=0x0006a738 end=0x0006a894 symbol=__dt__7EmitterFv lang=c++ */
+/* Reconstruction by an AI agent (port of src/eboot/dtor_clear_items_00069270.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the layers of the containers are those of hst/container_layers.h; exact match verified; names and types await human review. */
+#pragma inline_depth(8)
+#pragma RTTI off
+#include "hst/container_layers.h"
 
-struct Obj;
-typedef struct NodeA NodeA;
-typedef struct NodeB NodeB;
-typedef struct Tree Tree;
-typedef struct ItB ItB;
-
-struct NodeA {
-  NodeA *f0;
-  NodeA *f4;
-  NodeA *f8;
-  NodeA *fc;
-  void *f10;
-};
-struct NodeB {
-  NodeB *prev;
-  NodeB *next;
-};
-struct ItB { NodeB *node; };
-struct Tree { int header; };
-struct Obj {
-  void *vptr;
-  char pad4[0x10];
-  void *f14;
-  char pad18[0x10];
-  int f28;
-  NodeB sentinelB;
-  Tree tree;
-  NodeA sentinelA;
+struct Item {
+    virtual ~Item();
 };
 
-struct VC_0 { virtual ~VC_0(); };
+/* Node of the map of items by texture. */
+struct ItemNode {
+    ItemNode *left;
+    ItemNode *right;
+    ItemNode *parent;
+    int key;
+    Item *item;                  /* 0x10 */
+};
+
+struct ListNode {
+    ListNode *prev;
+    ListNode *next;
+};
+
+struct ListIt {
+    ListNode *node;
+};
+
+struct Pool;
+struct Manager {
+    char unk00[0x10];
+    Pool *pool;                  /* 0x10 the pool begins here */
+};
 
 extern "C" {
-void FUN_000652ac(NodeA **);
-void FUN_0006c25c(void *, void *);
-void FUN_0006c85c(ItB *, int *, ItB *, ItB *);
-void FUN_0006cc84(Tree *, int);
-void FUN_00058384(void *);
-void FUN_00000a00(void *);
+extern Manager *DAT_003daf68;
+void FUN_000652ac(ItemNode **);                              /* next node */
+void FUN_0006c25c(Pool **pool, void *model);                 /* give back to the pool */
+void FUN_0006c85c(ListIt *, void *list, ListIt *, ListIt *); /* erase a range */
+void FUN_0006cc84(void *map, int);                           /* destructor of the tree */
+void FUN_00058384(void *model);
 }
-extern void *DAT_003daf68;
-extern char DAT_003b0480[];
-extern char DAT_003b045c[];
 
-extern "C" void *FUN_0006a738(Obj *self, short flag)
-{
-  if (self != 0) {
-    self->vptr = &DAT_003b0480;
+struct ItemTree {
+    int size;
+    ItemNode *root;
+    ItemNode *unk08;
+    ItemNode *first;             /* 0x0c */
+    ItemNode *begin() { return first; }
+    ItemNode *end() { return (ItemNode *)&root; }
+    ~ItemTree() { FUN_0006cc84(this, 0); }
+};
+
+struct ParticleData {
+    int size;
+    ListNode head;
+    ~ParticleData()
     {
-      NodeA *it = self->sentinelA.f8;
-      if (it != &self->sentinelA) {
-        do {
-          void *sub = it->f10;
-          if (sub != 0) {
-            delete (VC_0 *)sub;
-            it->f10 = 0;
-          }
-          FUN_000652ac(&it);
-        } while (it != &self->sentinelA);
-      }
+        ListIt out;
+        ListIt first;
+        ListIt last;
+        last.node = &head;
+        first.node = head.next;
+        FUN_0006c85c(&out, this, &first, &last);
     }
-    if (self->f14 != 0) {
-      FUN_00058384(self->f14);
-      if (DAT_003daf68 != 0) {
-        FUN_0006c25c((char *)DAT_003daf68 + 0x10, self->f14);
-      }
-      self->f14 = 0;
+};
+
+/* The table of Effect (vtable in front of the one of Emitter) has more entries than declared here; only the
+   destructor is used in this file. */
+struct Effect {
+    virtual void unk08();        /* defined elsewhere, which keeps the vtable out of this file */
+    virtual ~Effect() {}
+    char unk04[0x14 - 4];
+};
+
+struct Emitter : Effect {
+    void *model;                 /* 0x14 */
+    char unk18[0x28 - 0x18];
+    List<ParticleData> particles;      /* 0x28 */
+    Map<ItemTree> items;               /* 0x34 */
+    virtual void unk08();
+    virtual ~Emitter();
+};
+
+Emitter::~Emitter()
+{
+    for (ItemNode *it = items.begin(); it != items.end(); FUN_000652ac(&it)) {
+        if (it->item) {
+            delete it->item;
+            it->item = 0;
+        }
     }
-    if ((&self->tree != 0) && (&self->tree != 0) && (&self->tree != 0) && (&self->tree != 0)) {
-      FUN_0006cc84(&self->tree, 0);
+    if (model) {
+        FUN_00058384(model);
+        if (DAT_003daf68)
+            FUN_0006c25c(&DAT_003daf68->pool, model);
+        model = 0;
     }
-    if ((&self->f28 != 0) && (&self->f28 != 0) && (&self->f28 != 0)) {
-      ItB out;
-      ItB first;
-      ItB last;
-      last.node = &self->sentinelB;
-      first.node = self->sentinelB.next;
-      FUN_0006c85c(&out, &self->f28, &first, &last);
-    }
-    if (self != 0) {
-      self->vptr = &DAT_003b045c;
-    }
-    if (0 < flag) {
-      FUN_00000a00(self);
-    }
-  }
-  return self;
 }

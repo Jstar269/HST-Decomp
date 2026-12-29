@@ -1,134 +1,78 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000ee148 end=0x000ee39c symbol=FUN_000ee148 lang=c++ */
-/* Clone of src/eboot/vector8_grow_append_000e9074.cpp (hstclone.py tag c22rt2s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen candidate, ds1 wip) corrected by an AI agent: the copy-back loop is `q = dst; while (first < end) { --q; --end; if (q) per-field copy; --saved; ++count; }` and `end = first + p->count`; exact match verified; names and types await human review. */
-// PRAGMAS: `opt_common_subs off` (+ `opt_propagation off` for 0x14f70c) are required by the bytes --
-// with the defaults MWCC copies the 2nd argument at its first use and the whole prefix is 100+ words off.
-// Recipe: work area (cand2, cand, need, pad[4], t, base, saved); the grow helper's third argument is a
-// BY-VALUE one-char Tag (`struct Tag{char v; Tag(char x):v(x){}}` inside `inline Reserve(t,n,Tag g)`); its
-// 16-byte temp takes the LOWEST frame slot, so the work struct must not pad its own bottom. Frame 96 with
-// need/cand/cand2 at 56/52/48, t at 76, base 88, saved 92 -- retail's slots exactly.
-// Remaining gap: 22 words, same tail set-up as 0xd61fc. This twin copies the 16-byte element with
-// `*q = *end`, which MWCC emits as lwc1/swc1 exactly like retail, and the fixed `E16 *q = dst - 1;`
-// destination is what makes the loop body byte-exact.
-typedef unsigned int u32;
-
-struct E16 { float w[4]; };
-
-struct Vec {
-    E16 *beg;
-    int count;
-    int cap;
-};
-
-/* local work area: need 56, cand 52, cand2 48, t 76..87, base 88, saved 92 */
-typedef struct {
-    u32 cand2;
-    u32 cand;
-    u32 need;
-    int pad[4];
-    Vec t;
-    E16 *base;
-    int saved;
-} Work;
-
-struct Tag { char v; Tag(char x) : v(x) {} };
-
-#pragma opt_common_subs off
-
+/* Reconstruction by an AI agent (port of src/eboot/vector8_grow_append_000e9074.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the text of src/eboot/vec_append_n_000912e8.cpp, which is the same template, with the element of this instance; exact match verified; names and types await human review. */
+/* Same template as src/eboot/vec_append_n_000912e8.cpp with a 16-byte element: container append of n copies of x through
+   a local split buffer. Grow the capacity (by 3/5 below a third of max_size, by 1/2 below two thirds, else to max_size;
+   never less than needed), copy-construct the n elements behind the place for the old ones, copy the old elements in
+   front of them, swap the buffers and destroy the old one. Names provisional. */
+#pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
-extern "C" void FUN_000ee6b0(Vec *t, u32 cap, signed char c);
-extern "C" void FUN_000ee480(Vec *t, int flag);
-
-static inline void Reserve(Vec *t, u32 n, Tag g) { FUN_000ee6b0(t, n, g.v); }
-
-extern "C" void FUN_000ee148(Vec *p, int count, E16 *src)
-{
-    Work w;
-    u32 *sel;
-    u32 cap;
-    u32 newcap;
-    int cnt;
-    E16 *dst;
-    E16 *end;
-    E16 *oldbeg;
-
-    w.base = (E16 *)((char *)p + 8);
-    cnt = count;
-    w.t.beg = 0;
-    w.t.count = 0;
-    w.t.cap = 0;
-    w.saved = 0;
-
-    w.need = (u32)(p->count + cnt - p->cap);
-    cap = p->cap;
-    if (0xfffffffu - cap < w.need) FUN_000043b4();
-
-    if (cap < 0x5555555u) {
-        w.cand = ((cap + 1) * 3) / 5;
-        sel = (w.cand < w.need) ? &w.need : &w.cand;
-        newcap = cap + *sel;
-    } else if (cap < 0xaaaaaaau) {
-        w.cand2 = (cap + 1) >> 1;
-        sel = (w.cand2 < w.need) ? &w.need : &w.cand2;
-        newcap = cap + *sel;
-    } else {
-        newcap = 0xfffffffu;
-    }
-
-    Reserve(&w.t, newcap, Tag(0));
-
-    w.saved = p->count;
-    dst = (E16 *)((char *)w.t.beg + w.saved * 16 + w.t.count * 16);
-
-    while (cnt != 0) {
-        if (dst != 0) {
-            dst->w[0] = src->w[0];
-            dst->w[1] = src->w[1];
-            dst->w[2] = src->w[2];
-            dst->w[3] = src->w[3];
-        }
-        dst++;
-        w.t.count++;
-        cnt--;
-    }
-
-    oldbeg = p->beg;
-    end = oldbeg + p->count;
-    dst = (E16 *)((char *)w.t.beg + w.saved * 16);
-
-    {
-        E16 *q = dst;
-        while (oldbeg < end) {
-            --q;
-            --end;
-            if (q != 0) {
-                q->w[0] = end->w[0];
-                q->w[1] = end->w[1];
-                q->w[2] = end->w[2];
-                q->w[3] = end->w[3];
-            }
-            w.saved--;
-            w.t.count++;
-        }
-    }
-
-    {
-        int oldcap = p->cap;
-        p->cap = w.t.cap;
-        w.t.cap = oldcap;
-    }
-    {
-        E16 *ob = p->beg;
-        p->beg = w.t.beg;
-        w.t.beg = ob;
-    }
-    {
-        int osize = p->count;
-        p->count = w.t.count;
-        w.t.count = osize;
-    }
-
-    FUN_000ee480(&w.t, -1);
+inline void *operator new(unsigned, void *p) { return p; }
+struct Flag { char v; Flag(char x) : v(x) {} };
+struct False {};
+template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
+template <class T> inline void Swap(T &a, T &b) { T t = a; a = b; b = t; }
+struct Elem { float x, y, z, w; Elem(const Elem &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct Alloc {
+    unsigned max_size() const { return 0xffffffffu / sizeof(Elem); }
+    void construct(Elem *p, const Elem &x) { new (p) Elem(x); }
+};
+struct Vec { Elem *data; unsigned size; unsigned capacity; };
+class Buf;
+extern "C" {
+void FUN_000ee6b0(Buf *buf, unsigned n, char f);
+void FUN_000ee480(Buf *buf, int flag);
 }
-// near miss from lane ds1 (unreviewed)
+class Buf {
+public:
+    Elem *data;
+    unsigned size;
+    unsigned capacity;
+    unsigned *alloc;
+    unsigned start;
+    Buf(unsigned *a) : data(0), size(0), capacity(0), alloc(a), start(0) {}
+    void reserve(unsigned n, Flag f) { FUN_000ee6b0(this, n, f.v); }
+    void reserve_flagged(unsigned n) { reserve(n, Flag(0)); }
+    void reserve(unsigned n) { reserve_flagged(n); }
+    void construct_at_end(unsigned n, const Elem &x, False) {
+        Elem *p = data + start + size;
+        for (; n != 0; --n) {
+            Alloc().construct(p, x);
+            ++p;
+            ++size;
+        }
+    }
+    void move_in_front(Elem *first, Elem *last, False) {
+        Elem *d = data + start;
+        while (first < last) {
+            --last;
+            Alloc().construct(--d, *last);
+            --start;
+            ++size;
+        }
+    }
+};
+inline unsigned MaxSize() { return Alloc().max_size(); }
+static inline unsigned Grow(Vec *v, unsigned need)
+{
+    const unsigned ms = MaxSize();
+    unsigned cap = v->capacity;
+    if (ms - cap < need)
+        FUN_000043b4();
+    if (cap < ms / 3)
+        return cap + Max((cap + 1) * 3 / 5, need);
+    if (cap < ms / 3 * 2)
+        return cap + Max((cap + 1) / 2, need);
+    return ms;
+}
+extern "C" void FUN_000ee148(Vec *v, unsigned n, const Elem &x)
+{
+    Buf buf(&v->capacity);
+    buf.reserve(Grow(v, v->size + n - v->capacity));
+    buf.start = v->size;
+    buf.construct_at_end(n, x, False());
+    buf.move_in_front(v->data, v->data + v->size, False());
+    Swap(v->capacity, buf.capacity);
+    Swap(v->data, buf.data);
+    Swap(v->size, buf.size);
+    FUN_000ee480(&buf, -1);
+}

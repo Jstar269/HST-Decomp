@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b6e80 end=0x000b6f00 symbol=FUN_000b6e80 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the bounds check is an inline operator[] with its own assert (the C spelling with an explicit local index misses). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the checked lookup in the selected array of 556-byte entries; exact match verified; names and types await human review. */
 extern "C" void FUN_00097e3c(...);
 extern "C" const char DAT_002d0154[], DAT_002d012c[], DAT_002d011c[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_00097e3c(DAT_002d0154, DAT_002d012c, DAT_002d011c, line); for (;;) {} } } while (0)

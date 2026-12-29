@@ -22,18 +22,36 @@ extern void FUN_000009e4();
 extern void FUN_00000a00(void *);
 extern int FUN_001936f0();
 
+/* `delete[]` on a record array: the null test is the operator's own. */
+static inline void DeleteRecords(char *records)
+{
+  if (records != 0) {
+    FUN_000009e4(records - ARRAY_COOKIE_SIZE);
+  }
+}
+
+/* `delete` on the name index, with its destructor. */
+static inline void DeleteIndex(ChallengeIndex *index)
+{
+  if (index != 0) {
+    FUN_001936f0(&index->vspc,0xffffffff);
+    FUN_001936f0(&index->unk30,0xffffffff);
+    FUN_001936f0(&index->exhibition,0xffffffff);
+    FUN_001936f0(&index->match,0xffffffff);
+    FUN_001936f0(&index->stamp,0xffffffff);
+    FUN_00000a00(index);
+  }
+}
+
 /* Free the five loaded challenge tables and the name index built over them. */
 void FUN_00194110(void)
 {
   char *records;
-  ChallengeIndex *index;
   
   if (DAT_00341730 != 0) {
     records = (char *)DAT_00341730->records;
     if (records != 0) {
-      if (records != 0) {
-        FUN_000009e4(records - ARRAY_COOKIE_SIZE);
-      }
+      DeleteRecords(records);
       DAT_00341730->records = 0;
     }
     if (DAT_00341730 != 0) {
@@ -44,9 +62,7 @@ void FUN_00194110(void)
   if (DAT_0034173c != 0) {
     records = (char *)DAT_0034173c->records;
     if (records != 0) {
-      if (records != 0) {
-        FUN_000009e4(records - ARRAY_COOKIE_SIZE);
-      }
+      DeleteRecords(records);
       DAT_0034173c->records = 0;
     }
     if (DAT_0034173c != 0) {
@@ -57,9 +73,7 @@ void FUN_00194110(void)
   if (DAT_00341734 != 0) {
     records = (char *)DAT_00341734->records;
     if (records != 0) {
-      if (records != 0) {
-        FUN_000009e4(records - ARRAY_COOKIE_SIZE);
-      }
+      DeleteRecords(records);
       DAT_00341734->records = 0;
     }
     if (DAT_00341734 != 0) {
@@ -70,9 +84,7 @@ void FUN_00194110(void)
   if (DAT_00341738 != 0) {
     records = (char *)DAT_00341738->records;
     if (records != 0) {
-      if (records != 0) {
-        FUN_000009e4(records - ARRAY_COOKIE_SIZE);
-      }
+      DeleteRecords(records);
       DAT_00341738->records = 0;
     }
     if (DAT_00341738 != 0) {
@@ -83,9 +95,7 @@ void FUN_00194110(void)
   if (DAT_00341740 != 0) {
     records = (char *)DAT_00341740->records;
     if (records != 0) {
-      if (records != 0) {
-        FUN_000009e4(records - ARRAY_COOKIE_SIZE);
-      }
+      DeleteRecords(records);
       DAT_00341740->records = 0;
     }
     if (DAT_00341740 != 0) {
@@ -93,16 +103,8 @@ void FUN_00194110(void)
       DAT_00341740 = 0;
     }
   }
-  index = DAT_00341748;
   if (DAT_00341748 != 0) {
-    if (DAT_00341748 != 0) {
-      FUN_001936f0(&DAT_00341748->vspc,0xffffffff);
-      FUN_001936f0(&index->unk30,0xffffffff);
-      FUN_001936f0(&index->exhibition,0xffffffff);
-      FUN_001936f0(&index->match,0xffffffff);
-      FUN_001936f0(&index->stamp,0xffffffff);
-      FUN_00000a00(index);
-    }
+    DeleteIndex(DAT_00341748);
     DAT_00341748 = 0;
   }
 }

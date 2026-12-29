@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287de4 end=0x00287ff0 symbol=FUN_00287de4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the byte member of Compare, which nothing sets, and MotionPos, a second pointer class for the added motion; both only give the original stack slots. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): one iterator class with its operators, and an empty comparison object derived from an empty base; exact match verified; names and types await human review. */
 /* Selects a range of an actor's motions. The motions of the key are collected in a sorted vector; the range runs from
    the current one to the wanted one (last when negative). Without a current motion the actor's own one is added and
    merged into its place. With a delay the request is queued as command 0x2f instead. */
@@ -7,17 +7,20 @@ struct Motion { float a, b, c, d; };
 
 struct False {};
 struct CompareBase {};
-struct Compare : CompareBase { char none; };    /* never set: the caller hands its byte on as it is */
+struct Compare : CompareBase {};
 
 struct MotionIter {
     Motion *p;
     MotionIter() {}
     MotionIter(Motion *q) : p(q) {}
+    MotionIter &operator+=(int n) { p += n; return *this; }
+    MotionIter &operator-=(int n) { p -= n; return *this; }
+    MotionIter operator+(int n) const { MotionIter it = *this; it += n; return it; }
+    MotionIter operator-(int n) const { return *this + -n; }
+    Motion &operator*() const { return *p; }
 };
-struct MotionPos {
-    Motion *p;
-    MotionPos(Motion *q) : p(q) {}
-};
+
+inline bool operator==(const MotionIter &a, const MotionIter &b) { return a.p == b.p; }
 
 struct MotionVec;
 struct CmdList;
@@ -105,17 +108,12 @@ struct Actor {
     CmdList commands;           /* 0x64 */
 };
 
-inline void Merge(MotionIter first, MotionPos middle, MotionIter last)
+inline void Merge(MotionIter first, MotionIter middle, MotionIter last)
 {
-    if (first.p == middle.p || middle.p == last.p)
+    if (first == middle || middle == last)
         return;
     Compare comp;
-    FUN_00289330(first, MotionIter(middle.p), last, comp);
-}
-inline Motion *Advance(Motion *p, int n)
-{
-    p += n;
-    return p;
+    FUN_00289330(first, middle, last, comp);
 }
 inline const int &Max(const int &a, const int &b) { return a < b ? b : a; }
 
@@ -139,13 +137,13 @@ extern "C" void FUN_00287de4(Actor *self, int key, int to, int delay)
         }
         if (from < 0) {
             v.push_back(*self->Current());
-            MotionPos added(v.data + v.size - 1);
+            MotionIter added = v.end() - 1;
             Merge(v.begin(), added, v.end());
         }
         int n = to - from + 1;
         from = Max(from, DAT_002fea14);
         if (v.size != 0)
-            self->Select(Advance(v.data, from), n, 0);
+            self->Select(&*(v.begin() + from), n, 0);
         self->selected = to;
         FUN_000e88e4(&v, 0);
     } else {

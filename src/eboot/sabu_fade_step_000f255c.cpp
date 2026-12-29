@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f255c end=0x000f27a0 symbol=FUN_000f255c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array; exact match verified; names and types await human review. */
 #include "hst/sabu_pane.h"
 #include "hst/adhoc_net.h"
 #include "hst/scene.h"
@@ -65,7 +65,7 @@ extern "C" void FUN_000f255c(SabuPane *self)
     }
     float weight = approach(self->weight[i], target, 0.3f, 0.01f);
     self->weight[i] = weight;
-    self->layer[i]->alpha = weight;
+    self->layer.item[i]->alpha = weight;
   }
   if (self->weight[0] > 0.0f || self->weight[1] > 0.0f || self->weight[2] > 0.0f) {
     FUN_00103480(self);

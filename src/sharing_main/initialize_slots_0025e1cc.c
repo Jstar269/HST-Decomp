@@ -1,45 +1,53 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e1cc end=0x0025e29c symbol=FUN_0025e1cc lang=c99 */
-/* Clone of src/eboot/initialize_slots_0024df94.c (hstclone.py tag u5cr3s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters and isolated the final record cursor; exact match verified; names and types await human review. */
+/* Clone of src/eboot/initialize_slots_0024df94.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
+
+/* Slot grid dimensions: two sides, 16 rows, 6 slots per row. */
+#define SLOT_SIDES 2
+#define SLOT_ROWS 0x10
+#define SLOT_COLUMNS 6
+
+/* Words after the grid that are cleared with it: two records of seven. */
+#define SLOT_RECORDS 2
+#define SLOT_RECORD_WORDS 7
+
+typedef struct SlotGrid {
+  char pad00[0xc0];
+  u32 unkc0;              /* 0xc0 */
+  u32 unkc4;              /* 0xc4 */
+  u32 records[SLOT_RECORDS * SLOT_RECORD_WORDS]; /* 0xc8 */
+} SlotGrid;
 
 extern void FUN_0025e430();
 
-int FUN_0025e1cc(int param_1)
+/* Reset every slot of the grid (first side flagged) and clear the two trailing records. */
+SlotGrid * FUN_0025e1cc(SlotGrid *self)
 {
-  int iVar1;
-  int iVar3;
-  int iVar2;
+  int side;
+  int row;
+  int slot;
   
-  iVar1 = 0;
+  side = 0;
   do {
-    iVar3 = 0;
+    row = 0;
     do {
-      iVar2 = 0;
+      slot = 0;
       do {
-        FUN_0025e430(param_1,iVar1 == 0,iVar3,iVar2,0xffffffff);
-        iVar2 = iVar2 + 1;
-      } while (iVar2 < 6);
-      iVar3 = iVar3 + 1;
-    } while (iVar3 < 0x10);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 2);
-  *(u32 *)(param_1 + 0xc0) = 0;
-  *(u32 *)(param_1 + 0xc4) = 0;
+        FUN_0025e430(self,side == 0,row,slot,0xffffffff);
+        slot = slot + 1;
+      } while (slot < SLOT_COLUMNS);
+      row = row + 1;
+    } while (row < SLOT_ROWS);
+    side = side + 1;
+  } while (side < SLOT_SIDES);
+  self->unkc0 = 0;
+  self->unkc4 = 0;
   {
-    int off = 0;
-    char *p = (char *)param_1;
-    do {
-      *(u32 *)(p + 200) = 0;
-      *(u32 *)(p + 0xcc) = 0;
-      *(u32 *)(p + 0xd0) = 0;
-      *(u32 *)(p + 0xd4) = 0;
-      *(u32 *)(p + 0xd8) = 0;
-      *(u32 *)(p + 0xdc) = 0;
-      off = off + 7;
-      *(u32 *)(p + 0xe0) = 0;
-      p = p + 0x1c;
-    } while (off < 0xe);
+    int word;
+    for (word = 0; word < SLOT_RECORDS * SLOT_RECORD_WORDS; word++) {
+      self->records[word] = 0;
+    }
   }
-  return param_1;
+  return self;
 }

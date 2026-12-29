@@ -1,16 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bc04c end=0x001bc3cc symbol=FUN_001bc04c lang=c++ */
-/* Clone of src/eboot/ctor_lastconfirm_001ae974.cpp (hstclone.py tag c21sn35s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (Ghidra pseudocode ram-0x001bc04c.c as a guide): typed Widget virtuals (slots 5/6), float arguments, the dimmed colour as an inline per-byte Half(); exact match verified; names and types await human review. */
-/* Matching idiom: the dimmed colour must be computed from the value READ BACK from the object (Half(puVar3[0x246]) after the 0x80808080 store): the store-forwarded register value is not a compile-time constant, so MWCC keeps retail's ext/srl/sll/or byte chain instead of folding it to 0x80404040. */
-struct Widget {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void SetState(int);
-  virtual void SetSize(float);
-};
+/* Clone of src/eboot/ctor_lastconfirm_001ae974.cpp (hstclone.py tag c21sn35s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): type four page layouts and their virtual widgets; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
 
 extern "C" {
 extern char DAT_003b7ebc[];
@@ -46,63 +36,69 @@ static inline unsigned Half(unsigned c)
   return (a << 24) | ((r >> 1) << 16) | ((g >> 1) << 8) | (b >> 1);
 }
 
-int FUN_001bc04c(int *param_1)
+#define LASTCONFIRM_COLOR 0x80808080   /* colour word stored in the third page */
+
+/* Set up the four pages (layouts, panes, widgets, colours) and the overlay object; returns 1. */
+int FUN_001bc04c(LastConfirm *self)
 {
-  unsigned int *puVar3;
-  Widget *w;
-  void *uVar1;
+  ConfirmPage1 *page1;
+  ConfirmPage2 *page2;
+  ConfirmPage3 *page3;
+  ConfirmPage4 *page4;
+  ConfirmWidget *widget;
+  void *overlay;
   FUN_0001c684(DAT_003b7ebc, 1, DAT_00389a70);
-  puVar3 = *(unsigned int **)((char *)param_1 + 4);
-  FUN_00109a44((void *)*puVar3, DAT_00389948, 0);
-  FUN_00108e6c(4000.0f, (void *)*puVar3);
-  FUN_001090f4((void *)*puVar3, -256);
-  FUN_00225e94(puVar3 + 1, (void *)*puVar3, DAT_00389820, 7);
-  FUN_00225f18(puVar3 + 8, puVar3 + 1, DAT_002d3490, 0x2f);
-  FUN_00225fb4(puVar3 + 0xf3, puVar3 + 1, DAT_002d3aa0, 3);
-  FUN_00226050(puVar3 + 0xfc, puVar3 + 1, DAT_002d3b04, 1);
-  FUN_0022618c(puVar3 + 0xff, puVar3 + 1, DAT_002d3b28);
-  w = (Widget *)puVar3[0xff];
-  *(int *)((char *)w + 0xd8) = 0;
-  *(char *)((char *)w + 0x114) = 1;
-  ((Widget *)puVar3[0xff])->SetSize(4100.0f);
-  ((Widget *)puVar3[0xff])->SetState(-236);
+  page1 = self->page1;
+  FUN_00109a44(page1->layout, DAT_00389948, 0);
+  FUN_00108e6c(4000.0f, page1->layout);
+  FUN_001090f4(page1->layout, -256);
+  FUN_00225e94(page1->groups, page1->layout, DAT_00389820, 7);
+  FUN_00225f18(page1->panes, page1->groups, DAT_002d3490, 0x2f);
+  FUN_00225fb4(page1->items, page1->groups, DAT_002d3aa0, 3);
+  FUN_00226050(page1->unk3f0, page1->groups, DAT_002d3b04, 1);
+  FUN_0022618c(&page1->widget, page1->groups, DAT_002d3b28);
+  widget = page1->widget;
+  widget->unkd8 = 0;
+  widget->unk114 = 1;
+  page1->widget->SetSize(4100.0f);
+  page1->widget->SetState(-236);
 
-  puVar3 = *(unsigned int **)((char *)param_1 + 8);
-  FUN_00109a44((void *)*puVar3, DAT_00389978, 0);
-  FUN_00108e6c(4000.0f, (void *)*puVar3);
-  FUN_001090f4((void *)*puVar3, -256);
-  FUN_00225e94(puVar3 + 1, (void *)*puVar3, DAT_003898b4, 10);
-  FUN_00225f18(puVar3 + 0xb, puVar3 + 1, DAT_002d3b4c, 0x68);
-  FUN_00225fb4(puVar3 + 0x213, puVar3 + 1, DAT_002d48b4, 0x32);
+  page2 = self->page2;
+  FUN_00109a44(page2->layout, DAT_00389978, 0);
+  FUN_00108e6c(4000.0f, page2->layout);
+  FUN_001090f4(page2->layout, -256);
+  FUN_00225e94(page2->groups, page2->layout, DAT_003898b4, 10);
+  FUN_00225f18(page2->panes, page2->groups, DAT_002d3b4c, 0x68);
+  FUN_00225fb4(page2->items, page2->groups, DAT_002d48b4, 0x32);
 
-  puVar3 = *(unsigned int **)((char *)param_1 + 0xc);
-  FUN_00109a44((void *)*puVar3, DAT_00389a08, 0);
-  FUN_00108e6c(4010.0f, (void *)*puVar3);
-  FUN_001090f4((void *)*puVar3, -246);
-  FUN_00225e94(puVar3 + 1, (void *)*puVar3, DAT_00389924, 8);
-  FUN_00225f18(puVar3 + 9, puVar3 + 1, DAT_002d4f28, 0x6a);
-  FUN_00225fb4(puVar3 + 0x21b, puVar3 + 1, DAT_002d5cd4, 0xd);
-  FUN_00226050(puVar3 + 0x242, puVar3 + 1, DAT_002d5e84, 1);
-  FUN_0022618c(puVar3 + 0x245, puVar3 + 1, DAT_002d5ea8);
-  w = (Widget *)puVar3[0x245];
-  *(int *)((char *)w + 0xd8) = 0;
-  *(char *)((char *)w + 0x114) = 1;
-  ((Widget *)puVar3[0x245])->SetSize(4200.0f);
-  ((Widget *)puVar3[0x245])->SetState(-156);
-  puVar3[0x246] = 0x80808080;
-  puVar3[0x247] = Half(puVar3[0x246]);
+  page3 = self->page3;
+  FUN_00109a44(page3->layout, DAT_00389a08, 0);
+  FUN_00108e6c(4010.0f, page3->layout);
+  FUN_001090f4(page3->layout, -246);
+  FUN_00225e94(page3->groups, page3->layout, DAT_00389924, 8);
+  FUN_00225f18(page3->panes, page3->groups, DAT_002d4f28, 0x6a);
+  FUN_00225fb4(page3->items, page3->groups, DAT_002d5cd4, 0xd);
+  FUN_00226050(page3->unk908, page3->groups, DAT_002d5e84, 1);
+  FUN_0022618c(&page3->widget, page3->groups, DAT_002d5ea8);
+  widget = page3->widget;
+  widget->unkd8 = 0;
+  widget->unk114 = 1;
+  page3->widget->SetSize(4200.0f);
+  page3->widget->SetState(-156);
+  page3->color = LASTCONFIRM_COLOR;
+  page3->dimColor = Half(page3->color);
 
-  puVar3 = *(unsigned int **)((char *)param_1 + 0x10);
-  FUN_00109a44((void *)*puVar3, DAT_00389a40, 0);
-  FUN_00108e6c(0.0f, (void *)*puVar3);
-  FUN_001090f4((void *)*puVar3, 0x10);
-  FUN_00225e94(puVar3 + 1, (void *)*puVar3, DAT_00389944, 1);
-  FUN_00225f18(puVar3 + 2, puVar3 + 1, DAT_002d5ecc, 1);
-  FUN_00226050(puVar3 + 7, puVar3 + 1, DAT_002d5ef0, 1);
+  page4 = self->page4;
+  FUN_00109a44(page4->layout, DAT_00389a40, 0);
+  FUN_00108e6c(0.0f, page4->layout);
+  FUN_001090f4(page4->layout, 0x10);
+  FUN_00225e94(page4->groups, page4->layout, DAT_00389944, 1);
+  FUN_00225f18(page4->panes, page4->groups, DAT_002d5ecc, 1);
+  FUN_00226050(page4->unk1c, page4->groups, DAT_002d5ef0, 1);
   FUN_0001c73c(DAT_003b7ebc);
-  uVar1 = FUN_0008f170(DAT_003e1a08);
-  *(void **)((char *)param_1 + 0x1c) = uVar1;
-  FUN_00108e6c(2300.0f, uVar1);
+  overlay = FUN_0008f170(DAT_003e1a08);
+  self->overlay = overlay;
+  FUN_00108e6c(2300.0f, overlay);
   return 1;
 }
 }

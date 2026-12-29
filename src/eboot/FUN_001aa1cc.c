@@ -13,5 +13,5 @@ void FUN_001aa1cc(SelectionPanel *panel)
   int offset;
   
   offset = FUN_0016b070(FUN_0019d474()->unk2e4);
-  panel->items[2].spr->frame = panel->items[2].spr->baseFrame + offset;
+  panel->items[6].spr->frame = panel->items[6].spr->baseFrame + offset;
 }

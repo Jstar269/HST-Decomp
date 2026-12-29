@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000fdb98 end=0x000fe984 symbol=FUN_000fdb98 lang=c++ */
-/* Reconstruction by an AI agent: port of hud_manager_update_000f84a4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_manager_update_000f84a4.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane at 0x54 is called hidden, which is what it means; exact match verified; names and types await human review. */
 /* One frame of the match display: slides the gauges out of the way during a rally, shows, hides and feeds the panes for the state of the match, and updates each of them. */
 #pragma inline_depth(8)
 #pragma opt_unroll_loops off
@@ -54,14 +54,14 @@ struct Pane {
 };
 
 struct ReplayPane : Pane {
-    bool shown;                 /* 0x54 */
+    bool hidden;                /* 0x54 */
 };
 
 struct CallPane : Pane {
-    bool shown;                 /* 0x54 */
+    bool hidden;                /* 0x54 */
     char pad55[0x94 - 0x55];
     float time;                 /* 0x94 */
-    bool IsDone() const { return shown || time <= 0.0f; }
+    bool IsDone() const { return hidden || time <= 0.0f; }
 };
 
 struct TimePane : Pane {
@@ -421,7 +421,7 @@ extern "C" void FUN_000fdb98(HudManager *self)
     case MODE_5:
     case MODE_7:
     case MODE_6: {
-        ShowNet(self->time, self->replay->shown);
+        ShowNet(self->time, self->replay->hidden);
         break;
     }
     }

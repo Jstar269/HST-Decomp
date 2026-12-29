@@ -65,4 +65,34 @@ typedef struct RecordTable {
   int unk8438;            /* 0x8438 */
 } RecordTable;
 
+#include "hst/flag_tables.h"
+
+typedef struct Kind15Entry {
+  u8 value;
+  char pad01[0x13];
+} Kind15Entry;
+
+typedef struct FlagLookup {
+  int unk00;
+  SubRec subs[15];
+  MarkPair pairs[640];
+  u8 marks1[640];
+  u8 marks2[640];
+  u8 marks3[640];
+  u8 flag_a[21];
+  u8 flag_b[8];
+  u8 unkfe9[10];
+  u8 unkff3[10];
+  u8 unkffd[15];
+  u8 unk100c[10];
+  u8 unk1016[10];
+  char pad1020[0x4];
+  u8 unk1024;
+  u8 flag_c[15];
+  char pad1034[0x24];
+  Kind15Entry kind15[40];
+  char pad1378[0x20cc];
+  FlagCell cells[12];
+} FlagLookup;
+
 #endif

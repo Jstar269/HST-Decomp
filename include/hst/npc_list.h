@@ -2,6 +2,8 @@
 #ifndef HST_NPC_LIST_H
 #define HST_NPC_LIST_H
 
+#include "hst/animator.h"
+
 #define NPC_KINDS 10
 #define NPC_CARDS 8
 
@@ -30,6 +32,8 @@ struct RowVec {
     Row *data;
     unsigned size;
     unsigned cap;
+    RowVec();
+    ~RowVec();
     Row &operator[](unsigned i) { return data[i]; }
     unsigned Size() const { return size; }
     Row *begin() { return data; }
@@ -59,9 +63,36 @@ struct NpcListMatrix {
     float r0[4], r1[4], r2[4], r3[4];
 };
 
-struct NpcList {
-    char pad000[0x3c];
-    char layout[0x54];       /* 0x03c embedded layout object */
+/* Drawing node, the first base. */
+struct DrawNode {
+    DrawNode();
+    virtual ~DrawNode();
+    virtual void Virtual1();
+    virtual void Virtual2();
+    virtual void Virtual3();
+    virtual void Virtual4();
+    char pad04[0x38];
+};
+
+/* Object with a loaded layout, the second base. */
+struct LayoutScreen {
+    LayoutScreen();
+    virtual ~LayoutScreen();
+    char pad04[0x50];
+};
+
+/* The animator of a card's icon, with its constructor. */
+struct NpcListIcon : public Animator {
+    NpcListIcon();
+};
+
+/* The overlay for a cleared lobby; hst/npc_list_screen.h has its members (ClearOverlay). */
+struct NpcListClear {
+    char pad00[0x74];
+    NpcListClear();
+};
+
+struct NpcList : public DrawNode, public LayoutScreen {
     unsigned char closing;   /* 0x090 */
     char pad091[3];
     int kind;                /* 0x094 list on show */
@@ -97,7 +128,11 @@ struct NpcList {
     unsigned char hasSpot;   /* 0x414 */
     char pad415[3];
     int unk418;              /* 0x418 */
-    char icon[4];            /* 0x41c placed over the card's icon */
+    NpcListIcon icon;        /* 0x41c */
+    NpcListClear *lobbyClear;/* 0x4a8 */
+
+    NpcList(void *owner);
+    virtual ~NpcList();
 };
 
 #endif

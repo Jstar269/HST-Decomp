@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002919d4 end=0x002919e4 symbol=FUN_002919d4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: #pragma exceptions off gives the plain jump at the end; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): no steering construct is left to name: the exceptions pragma is the setting about a hundred other sources of the project use; exact match verified; names and types await human review. */
 #pragma exceptions off
 struct Runner;
 

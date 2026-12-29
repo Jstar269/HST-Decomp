@@ -113,22 +113,43 @@ typedef struct DataEntry {
   int unk4c;      /* 0x4c */
 } DataEntry;
 
+#ifdef __cplusplus
+/* Storage of an array of entries; its destructor is a function of the game. */
+struct DataEntryStore {
+  DataEntry *data;  /* 0x00 */
+  unsigned size;    /* 0x04 */
+  unsigned cap;     /* 0x08 */
+  ~DataEntryStore();
+};
+
 /* Growable array of entries. */
+struct DataEntryVec : DataEntryStore {
+  DataEntry &operator[](unsigned i) { return data[i]; }
+};
+
+/* Growable array of items to be written. */
+struct PackItemStore {
+  DataEntry *data;  /* 0x00 */
+  unsigned count;   /* 0x04 */
+  int cap;          /* 0x08 */
+  ~PackItemStore();
+};
+struct PackItemVec : PackItemStore {
+  DataEntry &operator[](unsigned i) { return data[i]; }
+};
+#else
 typedef struct DataEntryVec {
   DataEntry *data;  /* 0x00 */
   unsigned size;    /* 0x04 */
   unsigned cap;     /* 0x08 */
 } DataEntryVec;
 
-/* Growable array of items to be written. */
 typedef struct PackItemVec {
-#ifdef __cplusplus
-  DataEntry &operator[](unsigned i) { return data[i]; }
-#endif
   DataEntry *data;  /* 0x00 */
-  unsigned count; /* 0x04 */
-  int cap;     /* 0x08 */
+  unsigned count;   /* 0x04 */
+  int cap;          /* 0x08 */
 } PackItemVec;
+#endif
 
 typedef struct DataPack {
   const void *vtable;        /* 0x00 */

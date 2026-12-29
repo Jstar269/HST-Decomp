@@ -42,4 +42,9 @@ typedef struct MatchPlayers {
     char pad3e[2];
 } MatchPlayers;
 
+typedef struct MatchRotation {
+    char pad00[0x10];
+    float angleDeg;
+} MatchRotation;
+
 #endif

@@ -1,56 +1,47 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c372c end=0x002c3874 symbol=FUN_002c372c lang=c++ */
-/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, the same template as src/eboot/median_of_three_0027a658.cpp, for an item with its key at 0x50; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: the iterator declares its own operator= (which keeps the iterator parameters in memory), and the swap takes its second element as a plain pointer. */
+/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, the same template as src/eboot/median_of_three_0027a658.cpp, for an item with its key at 0x50; corrected by an AI agent (Claude Code, claude-opus-5-6): the iterator comes from hst/item_iterator.h, all three items come in as iterators, the comparator is a local, the swap is the IterSwap of that header, and five levels are inlined; exact match verified; names and types await human review. Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Twin of src/eboot/median_of_three_002b3c6c.cpp. */
 
 /* Puts three items in order by key: the median step of the introsort of the C++ library, for an item type
    with its key at 0x50. */
-struct Item {
+#pragma inline_depth(5)     /* as in the game: what the innermost layer of the library's algorithms calls is out of line */
+/* The out-of-line instances for this record: operator* of the iterator and the swap of two records. */
+#define ITEM_GET FUN_002c3498
+#define ITEM_SWAP FUN_002c31f8
+#include "hst/item_iterator.h"
+
+struct Record {
     char pad00[0x50];
     int key;            /* 0x50 */
 };
 
-/* One-pointer iterator passed by value. */
-struct Iter {
-    Item *at;
-    Iter(Item *item) : at(item) {}
-    Iter &operator=(const Iter &other)
-    {
-        at = other.at;
-        return *this;
-    }
-    Item &operator*() const { return *at; }
-};
+typedef ItemIterator<Record> Iter;
 
-/* Comparator functor (empty class, passed by value). */
+/* Comparator functor (empty class). */
 struct KeyLess {
-    bool operator()(const Item &left, const Item &right) const { return left.key < right.key; }
+    bool operator()(const Record &left, const Record &right) const { return left.key < right.key; }
 };
 
 extern "C" {
-Item *FUN_002c3498(const Iter *position);       /* the item an iterator stands on */
-void FUN_002c31f8(Item *left, Item *right);     /* swaps two items */
+Record *FUN_002c3498(const Iter *position);       /* the item an iterator stands on */
+void FUN_002c31f8(Record *left, Record *right);     /* swaps two items */
 }
 
-static inline void SwapItems(Iter left, Item *rightItem)
+extern "C" void FUN_002c372c(Iter first, Iter second, Iter third)
 {
-    Iter right(rightItem);
-    FUN_002c31f8(FUN_002c3498(&left), FUN_002c3498(&right));
-}
-
-extern "C" void FUN_002c372c(Iter first, Iter second, Item *third, KeyLess comp)
-{
+    KeyLess comp;
     bool thirdHigh = !comp(*third, *first);
     bool secondHigh = !comp(*second, *third);
     if (thirdHigh && secondHigh)
         return;
     if (!thirdHigh && !secondHigh) {
-        SwapItems(first, second.at);
+        IterSwap(first, second);
         return;
     }
     if (comp(*second, *first))
-        SwapItems(first, second.at);
+        IterSwap(first, second);
     if (thirdHigh)
-        SwapItems(second, third);
+        IterSwap(second, third);
     else
-        SwapItems(first, third);
+        IterSwap(first, third);
 }

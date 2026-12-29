@@ -1,43 +1,18 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0017d470 end=0x0017d590 symbol=FUN_0017d470 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `old` is used again for the model of the slot before. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the types of hst/slot_mgr.h in place of private ones, the state of an entry is an enum; exact match verified; names and types await human review. */
 /* Makes `slot` the current one. A slot with values of its own in the table switches to state 1 at once; any other asks for
-   state 3, and when it shows the same model as the slot before it, it takes over that slot's playing time. */
+   state 3, and when it is in the same state as the slot before it, it takes over that slot's playing time. */
 #include "hst/slot_mgr.h"
 
 extern "C" void FUN_000937f0(void *models, int which, float time);
 
-enum { SLOTS = 10, STATE_VALUES = 1, STATE_PLAIN = 3 };
+enum { STATE_VALUES = 1, STATE_PLAIN = 3 };
 
-/* One row of the value table. */
-struct SlotValues {
-    int slot;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int pad14[3];
-};
-
-/* The slot manager with its value table. */
-struct SlotTable {
-    char pad00[0x5c];
-    SlotValues values[SLOTS];
-};
-
-struct Playing {
-    char pad00[0x108];
-    float time;
-};
-
-/* A slot entry with the model it shows. */
-struct ModelSlot {
-    int model;
-    int unk04[3];
-    char models[0x58];
-    Playing *playing;
-
-    float Time() const { return playing ? playing->time : 0.0f; }
-};
+/* How long the motion of an entry has been playing. */
+static inline float PlayingTime(const SlotEntry *entry)
+{
+    return entry->body ? entry->body->time : 0.0f;
+}
 
 /* Asks for a state; the next update takes it over. */
 static inline void Request(SlotMgr *self, int state)
@@ -65,29 +40,29 @@ extern "C" void FUN_0017d470(SlotMgr *self, int slot)
 {
     bool found = false;
     int i = 0;
-    int old = self->cur;    /* the slot before, later the model it shows */
+    int old = self->cur;
 
     self->cur = slot;
     do {
-        SlotValues *row = &((SlotTable *)self)->values[i];
-        if (row->slot == slot) {
-            if (row->unk08 != VALUE_UNSET || row->unk10 != VALUE_UNSET) {
+        ValueEntry *row = &self->table[i];
+        if (row->id == slot) {
+            if (row->vals.v[0] != VALUE_UNSET || row->vals.v[2] != VALUE_UNSET) {
                 Enter(self, STATE_VALUES);
                 found = true;
                 break;
             }
         }
         i++;
-    } while (i < SLOTS);
+    } while (i < VALUE_TABLE_SIZE);
 
     if (!found) {
-        ModelSlot *entry = (ModelSlot *)self->entries[slot];
+        SlotEntry *entry = self->entries[slot];
         Request(self, STATE_PLAIN);
         if (slot != old) {
-            ModelSlot *before = (ModelSlot *)self->entries[old];
-            old = before->model;
-            if (entry->model == old)
-                FUN_000937f0(entry->models, -1, before->Time());
+            SlotEntry *before = self->entries[old];
+            SlotState state = before->state;
+            if (entry->state == state)
+                FUN_000937f0(entry->sub, -1, PlayingTime(before));
         }
     }
 }

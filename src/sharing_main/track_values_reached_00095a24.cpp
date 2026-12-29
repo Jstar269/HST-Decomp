@@ -1,10 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00095a24 end=0x00095b04 symbol=FUN_00095a24 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: the range bound is read through the const getter Last() (re-loaded every pass, as in update_range_items_00059c1c.cpp); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* True when the object's motion (+0x58) is missing, or when track idx (idx >= 0) / every track first..last
    (idx < 0) has f14 >= the float at +8 of its key (a track without a key compares against 0.0f). The tracks
-   are the two 52-byte records FUN_000579bc clears at +0xf0. The result-variable block with its own
-   `return r;` is what keeps retail's layout: plain early returns give dead slot copies (46 differ), a single
-   trailing `return r;` leaves a `b` to the epilogue (8 differ). Names provisional. */
+   are the two 52-byte records FUN_000579bc clears at +0xf0. Names provisional. */
 struct Key {
     char pad0[8];
     float f8;
@@ -31,6 +29,7 @@ struct Motion {
     Track tracks[2];
     int first;
     int last;
+    int First() const { return first; }
     int Last() const { return last; }
 };
 
@@ -50,7 +49,7 @@ extern "C" bool FUN_00095a24(Obj *self, int idx)
     if (m != 0) {
         bool r;
         if (idx < 0) {
-            for (int i = m->first; i <= m->Last(); i++) {
+            for (int i = m->First(); i <= m->Last(); i++) {
                 if (m->tracks[i].f14 < KeyValue(m->tracks[i])) {
                     return false;
                 }

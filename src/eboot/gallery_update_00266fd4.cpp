@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00266fd4 end=0x00267bd8 symbol=FUN_00266fd4 lang=c++ helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved, as 0x00268454 of the same retail file does there. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved, as 0x00268454 of the same retail file does there. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 #include "hst/gallery.h"
 #include "hst/ground_dim.h"
 #include "hst/mode_screen.h"

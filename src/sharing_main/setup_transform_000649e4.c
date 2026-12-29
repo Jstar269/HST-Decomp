@@ -1,55 +1,49 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000649e4 end=0x00064ad8 symbol=FUN_000649e4 lang=c99 */
-/* Clone of src/eboot/setup_transform_00063b20.c (hstclone.py tag c24op1b): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/setup_transform_00063b20.c (hstclone.py tag clean-twin-20261227): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the first call takes the object, as in the other setup functions; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/*
-  The object pointer is a type-converted local (`unsigned int self = (unsigned int)param_1;`), which defers its
-  callee-saved copy to after the parameter copies; with the parameters declared int,int,float (EABI gives the
-  floats their own registers, so this is register-identical to int,float,int) the prologue copies come out
-  `move s1,a1; mov.s $f20,$f12; move s0,a0` exactly as retail.
-*/
 #include "hst/types.h"
-typedef struct { float x; float y; float z; float w; } Vec4;
-typedef struct { u32 x; u32 y; u32 z; u32 w; } UInt4;
-extern int FUN_000648d0(void);
-extern void FUN_00064418(Vec4 *, int);
-extern Vec4 FUN_0004c898(const Vec4 *);
-extern void FUN_00051d40(u32, int);
-void FUN_000649e4(int param_1, int param_3, float param_2)
+#include "hst/ramp_obj.h"
+extern int FUN_000648d0(RampObj *);
+extern void FUN_00064418(RampVec4 *, RampObj *);
+extern RampVec4 FUN_0004c898(const RampVec4 *);
+extern void FUN_00051d40(void *, int);
+
+/* Sets up the ramp with a transformed start value, white end value and the given duration. */
+void FUN_000649e4(RampObj *self, int frames, float value)
 {
-  unsigned int self = (unsigned int)param_1;
-  Vec4 transformed;
-  UInt4 identity;
-  Vec4 input;
-  Vec4 *source;
-  identity.x = 0x3f800000;
-  identity.y = 0x3f800000;
-  identity.z = 0x3f800000;
-  identity.w = 0;
-  if (FUN_000648d0() != 0) {
-    source = (Vec4 *)&identity;
+  RampVec4 transformed;
+  RampVec4 identity;
+  RampVec4 input;
+  RampVec4 *source;
+  identity.x = 1.0f;
+  identity.y = 1.0f;
+  identity.z = 1.0f;
+  identity.w = 0.0f;
+  if (FUN_000648d0(self) != 0) {
+    source = &identity;
   } else {
     FUN_00064418(&input, self);
     source = &input;
   }
   transformed = FUN_0004c898(source);
-  *(float *)(self + 0x20) = transformed.x;
-  *(float *)(self + 0x24) = transformed.y;
-  *(float *)(self + 0x28) = transformed.z;
-  *(float *)(self + 0x2c) = transformed.w;
-  *(u32 *)(self + 0x30) = 0x3f800000;
-  *(u32 *)(self + 0x34) = 0x3f800000;
-  *(u32 *)(self + 0x38) = 0x3f800000;
-  *(u32 *)(self + 0x3c) = 0x3f800000;
-  *(float *)(self + 8) = (float)param_3;
-  *(float *)(self + 0xc) = (float)param_3;
-  *(u32 *)(self + 0x10) = 0xbf800000;
-  FUN_00051d40(*(u32 *)(self + 4), 0);
-  *(unsigned char *)(self + 0x40) = 0;
-  *(unsigned char *)(self + 0x41) = 0;
-  *(u32 *)(self + 0x44) = 0x457a0000;
-  *(unsigned char *)(self + 0x50) = 0;
-  *(unsigned char *)(self + 0x51) = 0;
-  *(unsigned char *)(self + 0x52) = 1;
-  *(unsigned char *)(self + 0x53) = 0;
-  *(float *)(self + 0x54) = param_2;
+  self->from.x = transformed.x;
+  self->from.y = transformed.y;
+  self->from.z = transformed.z;
+  self->from.w = transformed.w;
+  self->to.x = 1.0f;
+  self->to.y = 1.0f;
+  self->to.z = 1.0f;
+  self->to.w = 1.0f;
+  self->duration = (float)frames;
+  self->remaining = (float)frames;
+  self->unk10 = -1.0f;
+  FUN_00051d40(self->handle, 0);
+  self->unk40 = 0;
+  self->unk41 = 0;
+  self->limit = RAMP_DEFAULT_LIMIT;
+  self->unk50 = 0;
+  self->unk51 = 0;
+  self->unk52 = 1;
+  self->unk53 = 0;
+  self->unk54 = value;
 }

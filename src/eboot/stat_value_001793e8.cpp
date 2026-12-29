@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001793e8 end=0x0017947c symbol=FUN_001793e8 lang=c++ rodata=0x002c1fa8 */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   Matching idiom: `#pragma opt_strength_reduction off` keeps the loop index multiply (retail recomputes i*0xc each pass). */
+   Compiled with strength reduction off, like its neighbours: the loop recomputes i*0xc in each pass. */
 #include "hst/list_host.h"
 
 #pragma opt_strength_reduction off

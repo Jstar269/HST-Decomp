@@ -3,6 +3,7 @@
 #define HST_SCRIPT_CMD_H
 
 #include "hst/types.h"
+#include "hst/safe_delete.h"
 
 /* Object the context points at; only one flag byte is written. */
 typedef struct ScriptActor {
@@ -33,5 +34,14 @@ typedef struct ScriptCtx {
   u32 unk08;          /* 0x08 */
   ScriptActor *actor; /* 0x0c */
 } ScriptCtx;
+
+#ifdef __cplusplus
+/* What a command leaves behind when it takes longer than one step. Run returns nonzero once it is finished. */
+struct ScriptTask {
+  ScriptTask() {}
+  virtual ~ScriptTask();
+  virtual int Run(float progress, ScriptCtx *ctx);
+};
+#endif
 
 #endif

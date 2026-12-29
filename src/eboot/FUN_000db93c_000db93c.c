@@ -1,34 +1,40 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000db93c end=0x000db9f4 symbol=FUN_000db93c lang=c99 */
-/* Clone of src/sharing_main/FUN_000df95c_000df95c.c (hstclone.py tag u3r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: volatile state-field read preserves post-call load order; names and types await human review. */
-extern unsigned char DAT_003417b8;
-extern int FUN_000def0c(int);
-int FUN_000db93c(int self)
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the two tests are the inline predicates of its neighbour check_slot_state, no goto and no volatile; typed records; exact match verified; names and types await human review. */
+typedef struct Rec { char pad[0xe3]; unsigned char v; char pad2[0x120 - 0xe4]; } Rec;
+extern Rec DAT_003417b8[2];
+extern int FUN_000def0c(void *);
+
+typedef struct O {
+  char pad[0x8c];
+  int f8c;
+  char pad1[0xc4 - 0x90];
+  int c4[2];
+  char pad2[0xd0 - 0xcc];
+  unsigned d0[2];
+} O;
+
+static inline int IsIdle(O *o)
 {
-  int retry = 0;
-  int ok;
-  do {
-    if (*(int *)(self + 0x8c) != 0) {
-      ok = 0;
-      goto checked;
-    }
-    ++retry;
-  } while (retry < 2);
-  ok = 1;
-checked:
-  if (ok == 0) return 0;
-  int i = 0;
-  unsigned char *entry = &DAT_003417b8;
-  int *cursor = (int *)self;
-  do {
-    int status = FUN_000def0c(self);
-    unsigned expected;
-    if (status != 0) expected = 0;
-    else expected = entry[0xe3];
-    if (*(volatile unsigned *)(cursor + 0xd0 / 4) != expected) return 0;
-    ++i;
-    entry += 0x120;
-    ++cursor;
-  } while (i < 2);
+  int i;
+  for (i = 0; i < 2; i++) {
+    if (o->f8c != 0) return 0;
+  }
   return 1;
+}
+
+static inline int SidesMatch(O *o)
+{
+  int i;
+  for (i = 0; i < 2; i++) {
+    unsigned v;
+    if (FUN_000def0c(o) != 0) v = 0; else v = DAT_003417b8[i].v;
+    if (o->d0[i] != v) return 0;
+  }
+  return 1;
+}
+
+int FUN_000db93c(O *o)
+{
+  if (!IsIdle(o)) return 0;
+  return SidesMatch(o);
 }

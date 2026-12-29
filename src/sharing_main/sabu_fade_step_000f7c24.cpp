@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f7c24 end=0x000f7e68 symbol=FUN_000f7c24 lang=c++ */
-/* Clone of src/eboot/sabu_fade_step_000f255c.cpp (hstclone.py tag a1224c): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/sabu_fade_step_000f255c.cpp (hstclone.py tag a1224c): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/sabu_pane.h"
 #include "hst/adhoc_net.h"
@@ -66,7 +66,7 @@ extern "C" void FUN_000f7c24(SabuPane *self)
     }
     float weight = approach(self->weight[i], target, 0.3f, 0.01f);
     self->weight[i] = weight;
-    self->layer[i]->alpha = weight;
+    self->layer.item[i]->alpha = weight;
   }
   if (self->weight[0] > 0.0f || self->weight[1] > 0.0f || self->weight[2] > 0.0f) {
     FUN_00108dac(self);

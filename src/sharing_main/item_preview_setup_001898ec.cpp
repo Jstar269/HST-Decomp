@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001898ec end=0x00189b64 symbol=FUN_001898ec lang=c++ */
-/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, starting from earlier drafts (lane p3); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the part setter takes the four colours last first, and the two flags are written as "? true : false". */
-/* Twin of src/eboot/item_preview_setup_0017d1f8.cpp. */
+/* Reconstruction by an AI agent (lane p5, Claude Sonnet 5.6) from the disassembly, starting from earlier drafts (lane p3); corrected by an AI agent (Claude Code, claude-opus-5-6): the first and the last part are told by plain tests, and the colours are read first and passed in their order; exact match verified; names and types await human review. */
 
 /* Sets up the preview of an item: its four parts are drawn with the item's colours, then the preview mode is
    entered. With `fast` set the preview starts in its final step, otherwise it is stepped four times at once. */
@@ -11,7 +10,7 @@ struct PartSpec {
     unsigned int color[4];
     int handle;
 
-    void Set(int item, int itemHandle, int color3, int color2, int color1, int color0)
+    void Set(int item, int itemHandle, int color0, int color1, int color2, int color3)
     {
         id = item;
         handle = itemHandle;
@@ -101,12 +100,24 @@ extern "C" void FUN_001898ec(Stage *self, int choice, int item, int fast)
     PartSpec spec = { 0 };
     int handle = HandleOf(FUN_00177e98(), item);
     for (int i = 0; i < 4; i++) {
-        bool first = i == 0 ? true : false;
-        bool last = i == 3 ? true : false;
+        bool first;
+        if (i == 0)
+            first = true;
+        else
+            first = false;
+        bool last;
+        if (i == 3)
+            last = true;
+        else
+            last = false;
         int id = DAT_002d250c[choice][i];
         const unsigned short *color = ColorsOf(item, id);
 
-        spec.Set(item, handle, color[3], color[2], color[1], color[0]);
+        int color0 = color[0];
+        int color1 = color[1];
+        int color2 = color[2];
+        int color3 = color[3];
+        spec.Set(item, handle, color0, color1, color2, color3);
         FUN_0020cd54(&self->sprites, id, last, &spec, fast);
         FUN_0020ca14(&self->list, 0, id, first, &spec, 1, 0);
     }

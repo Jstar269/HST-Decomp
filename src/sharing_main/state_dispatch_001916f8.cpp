@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001916f8 end=0x0019192c symbol=FUN_001916f8 lang=c++ */
-/* Clone of src/eboot/state_dispatch_00184fac.cpp (hstclone.py tag fm1): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the first call takes a third argument (p3) that Ghidra dropped, so a2 is passed unchanged and the a2->s2 copy is deferred into the entry branch delay slot; names and types await human review. */
+/* Clone of src/eboot/state_dispatch_00184fac.cpp (hstclone.py tag fm1), corrected by an AI agent (Codex, gpt-6.3-astra): documented how the mode selects a substate and a flag-gated display value; exact match verified; names and types await human review. */
 struct Target { char pad[0x24]; int f24; int f28; };
 struct Pair { Target *t; int v; };
 struct Sub { char pad[0xf8]; int f0f8; char pad1[0x138 - 0xfc]; int f138; };

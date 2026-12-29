@@ -1,10 +1,15 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001ee200 end=0x001ee210 symbol=FUN_001ee200 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag s64a); exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Ghidra pseudocode (hstgen.py tag s64a) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; corrected by an AI agent (Claude Code, claude-opus-5-6): the member is a pointer to the prize screen of the shared header; exact match verified; names and types await human review. */
+#include "hst/prize_screen.h"
 
-extern u32 DAT_003386b0;
+struct Unk_001ee200 {
+    char pad00[0xa0];
+    PrizeScreen *prize;       /* 0xa0 */
+};
 
-u32 FUN_001ee200(void)
+extern struct Unk_001ee200 *DAT_003386b0;
+
+PrizeScreen *FUN_001ee200(void)
 {
-  return *(u32 *)(DAT_003386b0 + 0xa0);
+  return DAT_003386b0->prize;
 }

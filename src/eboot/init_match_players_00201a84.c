@@ -1,10 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00201a84 end=0x00201cf4 symbol=FUN_00201a84 lang=c99 data=0x002ef19c */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ef19c-0x002ef1af) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Matching idioms: the radians conversion must be one direct multiply expression assigned to the member (a local factor puts the constant in the multiply destination FPR); the two player statements use distinct p1/p2 locals (retail reuses s1) and access the member directly for the two later stat reads. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the match rotation in degrees and shared player fields; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002ef19c-0x002ef1af) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 #include "hst/match_players.h"
 #include "hst/game.h"
 
-extern void *FUN_001fd170(void);
+extern MatchRotation *FUN_001fd170(void);
 extern float FUN_00093898(Player *);
 extern float FUN_000657e4(void *, char *, int);
 extern float FUN_00195a18(float, float, int);
@@ -26,8 +25,8 @@ void FUN_00201a84(MatchPlayers *self, unsigned char kind, Player *a, Player *b)
 
     self->kind = kind;
     self->count = 0;
-    void *r = FUN_001fd170();
-    float angle = *(float *)((char *)r + 0x10) * 0.017453292f;
+    MatchRotation *r = FUN_001fd170();
+    float angle = r->angleDeg * 0.017453292f;
     self->unk10 = 0;
     self->angleRad = angle;
     self->unk18 = 0;

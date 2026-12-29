@@ -1,7 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00101230 end=0x00101334 symbol=FUN_00101230 lang=c99 */
-/* Clone of src/eboot/build_slots_000fbaf4.c (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-
+/* Clone of src/eboot/build_slots_000fbaf4.c (hstclone.py tag c071107): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the six slots and their names are indexed; exact match verified; names and types await human review. */
 typedef struct {
   char pad[0x3c];
   void *f3c;
@@ -24,20 +22,14 @@ extern char *const DAT_002d0fcc[];
 void FUN_00101230(Obj *self)
 {
   if (DAT_003e19f8 != 0) {
-    int i = 0;
-    Obj *p = self;
-    char *const *src = DAT_002d0fcc;
-    do {
+    for (int i = 0; i < 6; i++) {
       void *obj = FUN_00000bcc(72);
       if (obj != 0)
         obj = FUN_000518d4(obj);
-      p->slots[0] = obj;
-      FUN_00051ad8(obj, *src, 0);
-      FUN_00051d38(p->slots[0], 100000.0f);
-      i++;
-      p = (Obj *)((char *)p + 4);
-      src++;
-    } while (i < 6);
+      self->slots[i] = obj;
+      FUN_00051ad8(obj, DAT_002d0fcc[i], 0);
+      FUN_00051d38(self->slots[i], 100000.0f);
+    }
     void *q = FUN_00000bcc(84);
     if (q != 0)
       q = FUN_0010873c(q);

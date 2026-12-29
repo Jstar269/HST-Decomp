@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001415e8 end=0x00141718 symbol=FUN_001415e8 lang=c++ */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe area clip limits read from a valid CSV row and their fallback values; exact match verified; names and types await human review. */
 /* Stage_LoadAreaClip: areaclip.csv rows; see docs/DATA-TABLES.md */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: the open result is a callee returning unsigned char tested with an explicit != 0 (gives retail's andi 0xff and keeps the CSV-values block first); exact match verified; names and types await human review. */
 struct CsvFile { int pad[4]; };
 
 extern "C" {

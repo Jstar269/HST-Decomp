@@ -1,10 +1,15 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b7e7c end=0x000b801c symbol=FUN_000b7e7c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_000b7e7c.c); exact match verified; matching idiom: the raw value is stored to the field first and the clamped value (nested ternary) stored again, as retail does; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the level read from the save is stored, then limited by an inline ClampLevel(); exact match verified; names and types await human review. */
+struct SaveData {
+  char pad0000[0x1052];
+  signed char unk1052;
+};
+
 extern "C" {
 extern int DAT_002d496c;
 extern int DAT_002d4970;
 extern char DAT_003072b8;
-extern char *DAT_00341ccc;
+extern SaveData *DAT_00341ccc;
 extern char DAT_002d4974[];
 extern char DAT_0030ebf4;
 extern void *FUN_00000bcc(unsigned);
@@ -48,6 +53,11 @@ struct Obj {
   int ff4, ff8;
 };
 
+static inline int ClampLevel(int value)
+{
+  return value < DAT_002d496c ? DAT_002d496c : (DAT_002d4970 < value ? DAT_002d4970 : value);
+}
+
 extern "C" Obj *FUN_000b7e7c(Obj *self)
 {
   FUN_0001f06c(self);
@@ -64,11 +74,8 @@ extern "C" Obj *FUN_000b7e7c(Obj *self)
   self->ff0 = 30.0f;
   self->ff4 = 0;
   self->ff8 = 0;
-  int v = *(char *)(DAT_00341ccc + 0x1052);
-  self->f64 = v;
-  int w = v < DAT_002d496c ? DAT_002d496c : (DAT_002d4970 < v ? DAT_002d4970 : v);
-  self->f64 = w;
-  self->f68 = w;
+  self->f64 = DAT_00341ccc->unk1052;
+  self->f68 = self->f64 = ClampLevel(self->f64);
   self->f6c = self->f64;
   self->f7c = 0;
   self->f80 = 16.0f;

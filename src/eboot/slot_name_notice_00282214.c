@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00282214 end=0x00282518 symbol=FUN_00282214 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: the id-reset loop walks an int pointer from the owner base with the 0x940 table offset added at each store (as in init_slots_00283660.c); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the ids are cleared by index in a plain loop; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/text_bank_lookup.h"
 
@@ -41,11 +41,6 @@ typedef struct Owner {
   char text[0x400];         /* 0x34d4 */
   u8 busy;                  /* 0x38d4 */
 } Owner;
-
-typedef struct SlotView {
-  char pad000[0x940];
-  SlotState s;
-} SlotView;
 
 extern char *DAT_00338ac4;
 extern char *DAT_003415a8;
@@ -121,14 +116,8 @@ void FUN_00282214(Owner *self, int idx)
       self->busy = 1;
   }
   FUN_000bd704(DAT_00338ac4, idx);
-  {
-    u32 k = 0;
-    int *q = (int *)((char *)self + idx * (int)sizeof(SlotState));
-    do {
-      k++;
-      *(q + 0x940 / sizeof(int)) = -1;
-      q++;
-    } while (k < 4);
+  for (int k = 0; k < sizeof(self->slot[idx].ids) / sizeof(self->slot[idx].ids[0]); k++) {
+    self->slot[idx].ids[k] = -1;
   }
   self->slot[idx].unk10 = -1;
   self->slot[idx].unk14 = 0;

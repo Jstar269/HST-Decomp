@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00234898 end=0x0023568c symbol=FUN_00234898 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (same reader/record recipe as load_ai_param_table_00235ff4.cpp; field names from the CSV column strings); exact match verified; matching idiom: the vector is emptied through an inline `shrink(n, Alloc)` with an unused by-value empty parameter (its frame slot puts the three spilled values at retail's 52/56/60); ShotVariation's out-of-line ctor/dtor and operator new[] are named in symbols/EBOOT.BIN.txt; names and types await human review. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the vector is emptied by its clear(); typed vtable of the CSV reader; exact match verified; names and types await human review. */
 struct Tag {};
 struct Alloc {};
 
@@ -296,6 +296,7 @@ struct AiParamVec {
     AiParam *data;
     unsigned size;
     unsigned cap;
+    void clear() { shrink(size, Alloc()); }
     void shrink(unsigned n, Alloc) { FUN_00236db4(this, n, Tag()); }
 };
 
@@ -307,11 +308,12 @@ struct Str {
 };
 
 struct Base16 {
-    int w[4];
+    char *vtable;
+    int w[3];
     Base16()
     {
         FUN_000649c0(this);
-        *(char **)this = DAT_003070bc;
+        vtable = DAT_003070bc;
     }
     ~Base16() { FUN_00064a08(this, 0); }
 };
@@ -320,7 +322,7 @@ struct Base16 {
 struct CsvTable : Base16 {
     Str a;
     Str b;
-    ~CsvTable() { *(char **)this = DAT_003070bc; }
+    ~CsvTable() { vtable = DAT_003070bc; }
 };
 
 struct AiParamTable {
@@ -331,7 +333,7 @@ struct AiParamTable {
 /* Load the AI parameter table from a CSV file: one AiParam record per data row, columns found by name. */
 extern "C" void FUN_00234898(AiParamTable *self, const char *path)
 {
-    self->params.shrink(self->params.size, Alloc());
+    self->params.clear();
     CsvTable csv;
     if (FUN_000651b8(&csv, path, 0, 1, DAT_002f4a64)) {
         int row_count = FUN_000650e0(&csv);

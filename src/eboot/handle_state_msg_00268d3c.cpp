@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00268d3c end=0x002692cc symbol=FUN_00268d3c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): read the court mode directly and use a two-arm flag assignment; exact match verified; names and types await human review. */
+#include "hst/court.h"
+
 #pragma opt_strength_reduction off
 
 typedef unsigned char u8;
@@ -44,7 +46,7 @@ struct DeviceState {
 };
 
 extern "C" DeviceState *DAT_00338b44;
-extern "C" int *DAT_003402a0;
+extern "C" Court *DAT_003402a0;
 
 extern "C" void FUN_0005f110(SubItem *, float);
 extern "C" int FUN_000df000(DeviceState *);
@@ -58,7 +60,7 @@ inline void MainObj::transition(int target_state) {
         SubItem *sub = this->items_80[i]->sub_36;
         if (sub->f_d0 == 0.0f) continue;
         FUN_0005f110(sub, 0.0f);
-        *(int *)&sub->f_d0 = 0;
+        sub->f_d0 = 0.0f;
     }
 }
 
@@ -93,12 +95,11 @@ extern "C" int FUN_00268d3c(MainObj *self, int msg) {
         break;
 
     case 8:
-        if (*(int *)((char *)DAT_003402a0 + 0x1364) == 6) {
+        if (DAT_003402a0->mode == 6) {
             self->byte_101 = 1;
-            goto case_8_done;
+        } else {
+            self->byte_101 = 0;
         }
-        self->byte_101 = 0;
-    case_8_done:
         self->copy_rects();
         self->transition(1);
         break;

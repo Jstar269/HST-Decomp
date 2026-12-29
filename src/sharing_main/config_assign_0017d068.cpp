@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017d068 end=0x0017d188 symbol=FUN_0017d068 lang=c++ */
-/* Clone of src/eboot/config_assign_00170d9c.cpp (hstclone.py tag dsn45): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/eboot/config_assign_00170d9c.cpp (hstclone.py tag dsn45) corrected by an AI agent (Codex, gpt-6.3-astra): use CharacterMenu ability lookup and the scene configuration; exact match verified; names and types await human review. */
+#include "hst/character_menu.h"
 
 struct V3s_00099c98 { short x, y, z; };
 struct S_00099c98 {
@@ -47,20 +47,30 @@ struct S_0017d068 : public S_00099c98 {
 
 extern S_0017d068 DAT_003ead48;
 
+typedef struct SceneData {
+    char pad00[0x648];
+    S_0017d068 config;
+} SceneData;
+
+typedef struct Scene {
+    char pad00[0x40];
+    SceneData *data;
+} Scene;
+
 extern "C" {
-extern char *DAT_003e1a08;
-void *FUN_00177328(char *self);
+extern Scene *DAT_003e1a08;
+int FUN_00177328(void);
 void FUN_001cfa60(int a, void *b, int c);
-void FUN_0017d068(char *self);
+void FUN_0017d068(CharacterMenu *self);
 }
 
-void FUN_0017d068(char *self)
+void FUN_0017d068(CharacterMenu *self)
 {
-  void *r = FUN_00177328(self);
-  r = ((void *(*)(void *))*(void **)(self + 0x3e8))(r);
-  FUN_001cfa60(0, r, *(int *)(self + 0x8c));
+  int id = FUN_00177328();
+  MenuAbility *r = self->GetAbility(id);
+  FUN_001cfa60(0, r, self->failedState);
   if (DAT_003e1a08 == 0)
     return;
-  S_0017d068 *s = (S_0017d068 *)(*(char **)(DAT_003e1a08 + 0x40) + 0x648);
+  S_0017d068 *s = &DAT_003e1a08->data->config;
   *s = DAT_003ead48;
 }

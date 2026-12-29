@@ -1,33 +1,22 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fe584 end=0x001fe7b8 symbol=table_find_or_insert_entry_001fe584 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Find an existing entry by id or claim the first free slot, update fields, and shift the entry to index 0 unless noMove. */
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Claude Code, claude-opus-5-6): the entry type and its constants are those of slot_mgr.h; the entry is copied as a whole, by the copy operations of slot_mgr.h; exact match verified; names and types await human review. */
 
-struct Vals {
-  int v[6];
-};
+/* Finds the entry with the id or takes the first free one, sets its fields, and moves it to index 0 unless noMove. */
+#include "hst/slot_mgr.h"
 
-struct Entry {
-  int id;
-  unsigned char b4;
-  unsigned char b5;
-  unsigned char b6;
-  unsigned char b7;
-  Vals vals;
-};
-
-extern "C" int table_find_or_insert_entry_001fe584(Entry *tbl, int id, unsigned char b4, const int *vals, int noMove)
+extern "C" int table_find_or_insert_entry_001fe584(ValueEntry *tbl, int id, unsigned char b4, const int *vals, int noMove)
 {
-  int result = 0x7fffffff;
+  int result = VALUE_UNSET;
   bool found = false;
-  Entry *e;
+  ValueEntry *e;
   int i;
-  for (i = 0, e = tbl; i < 10; i++, e++) {
+  for (i = 0, e = tbl; i < VALUE_TABLE_SIZE; i++, e++) {
     if (e->id == id) {
       e->id = id;
       if (e->b4 == 0) e->b4 = b4;
       e->b5 = 0;
       for (int j = 0; j < 6; j++) {
-        if (vals[j] != 0x7fffffff) e->vals.v[j] = vals[j];
+        if (vals[j] != VALUE_UNSET) e->vals.v[j] = vals[j];
       }
       found = true;
       result = i;
@@ -36,8 +25,8 @@ extern "C" int table_find_or_insert_entry_001fe584(Entry *tbl, int id, unsigned 
   }
   if (!found) {
     int j;
-    for (j = 0, e = tbl; j < 10; j++, e++) {
-      if (e->id == 0x7fffffff) {
+    for (j = 0, e = tbl; j < VALUE_TABLE_SIZE; j++, e++) {
+      if (e->id == VALUE_UNSET) {
         e->id = id;
         if (e->b4 == 0) e->b4 = b4;
         found = true;
@@ -54,25 +43,14 @@ extern "C" int table_find_or_insert_entry_001fe584(Entry *tbl, int id, unsigned 
     }
   }
   if (found && noMove == 0 && result != 0) {
-    Entry *p = tbl + result;
-    Entry tmp;
-    tmp.id = p->id;
-    tmp.b4 = p->b4;
-    tmp.b5 = p->b5;
-    tmp.b6 = p->b6;
-    tmp.b7 = p->b7;
-    tmp.vals = p->vals;
+    ValueEntry *p = tbl + result;
+    ValueEntry tmp = *p;
     for (; result > 0; result--) {
       *p = p[-1];
       if (result == 1) p->b5 = 0;
       p--;
     }
-    tbl->id = tmp.id;
-    tbl->b4 = tmp.b4;
-    tbl->b5 = tmp.b5;
-    tbl->b6 = tmp.b6;
-    tbl->b7 = tmp.b7;
-    tbl->vals = tmp.vals;
+    *tbl = tmp;
     result = 0;
   }
   return result;

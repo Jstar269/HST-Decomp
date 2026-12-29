@@ -1,28 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026b674 end=0x0026b724 symbol=FUN_0026b674 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the widget and the methods of the pane come from the shared header; exact match verified; names and types await human review. */
 #include "hst/sharing_screen.h"
-
-/* Layout widget, seen through the virtual calls used by the sharing pane. */
-struct SharingWidget {
-    virtual void v0();
-    virtual void v1(int);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6(float);
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-};
-
-/* The pane's own virtual methods. */
-struct SharingVirt {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-};
 
 extern int DAT_002cfc8c;
 extern "C" void FUN_00103540(SharingPane *, float);
@@ -45,6 +23,6 @@ extern "C" void FUN_0026b674(SharingPane *pane)
     pane->unk54 = 1;
     pane->unk55 = 0;
     FUN_00103628(pane, 0);
-    ((SharingVirt *)pane)->s2();
+    ((SharingPaneMethods *)pane)->v2();
     FUN_0026b724(pane, 0);
 }

@@ -1,7 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001aa558 end=0x001aa770 symbol=FUN_001aa558 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (sibling of ui_state_enter_001aa450.cpp and update_slots_001aa770.cpp); exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
-
+/* Reconstruction by an AI agent from the disassembly (sibling of ui_state_enter_001aa450.cpp and update_slots_001aa770.cpp); corrected by an AI agent (Claude Code, claude-opus-5-6): the marks are plain items of the panel, and the rows are read through their list; exact match verified; names and types await human review. */
 #include "hst/slot_select.h"
 #include "hst/selection_panel.h"
 
@@ -15,11 +13,11 @@ struct ChoiceInfo {
 
 enum {
     MARK_COUNT = 5,          /* marks per row */
-    MARKS_A_FIRST_ITEM = 11, /* items[] index of the first mark in row A */
-    MARKS_B_FIRST_ITEM = 16, /* items[] index of the first mark in row B */
-    FRAME_ITEM = 21,         /* item whose sprite frame follows the selection */
-    ARROW_ITEM_LEFT = 9,
-    ARROW_ITEM_RIGHT = 10
+    MARKS_A_FIRST_ITEM = 15, /* items[] index of the first mark in row A */
+    MARKS_B_FIRST_ITEM = 20, /* items[] index of the first mark in row B */
+    FRAME_ITEM = 25,         /* item whose sprite frame follows the selection */
+    ARROW_ITEM_LEFT = 13,
+    ARROW_ITEM_RIGHT = 14
 };
 
 extern "C" {
@@ -50,42 +48,28 @@ extern "C" void FUN_001aa558(SelectionPanel *self)
     int count_b = info->count_b;
     int frame_offset = info->frame_offset;
 
-    SelList *l = self->list;
-    int i = 0;
-    if (l->count > 0) {
-        do {
-            FUN_000ffb3c(l->data[i], i != sel);
-            i++;
-        } while (i < l->count);
-    }
-
-    for (int j = 0, offset = 0; j < MARK_COUNT; ++j, offset += 20) {
-        char *row = (char *)self + (offset + 300);
-        EntryItem *item = (EntryItem *)(row + 32);
-        if (j < count_a) {
+    SelList *rows = self->list;
+    for (int i = 0; i < rows->size(); i++)
+        FUN_000ffb3c((*rows)[i], i != sel);
+    for (int i = 0; i < MARK_COUNT; i++) {
+        EntryItem *item = &self->items[MARKS_A_FIRST_ITEM + i];
+        if (i < count_a)
             FUN_000ffb3c(item->spr, 0);
-        } else {
+        else
             FUN_000ffb3c(item->spr, 1);
-        }
     }
-
-    for (int k = 0, offset = 0; k < MARK_COUNT; ++k, offset += 20) {
-        char *row = (char *)self + (offset + 400);
-        EntryItem *item = (EntryItem *)(row + 32);
-        if (k < count_b) {
+    for (int i = 0; i < MARK_COUNT; i++) {
+        EntryItem *item = &self->items[MARKS_B_FIRST_ITEM + i];
+        if (i < count_b)
             FUN_000ffb3c(item->spr, 0);
-        } else {
+        else
             FUN_000ffb3c(item->spr, 1);
-        }
     }
-
     EntryItem *frame_item = &self->items[FRAME_ITEM];
     FUN_000ffb3c(frame_item->spr, 0);
-    EntrySprite *frame_spr = frame_item->spr;
+    frame_item->SetFrame(frame_offset);
     EntryItem *left = &self->items[ARROW_ITEM_LEFT];
-    int sum = frame_spr->baseFrame + frame_offset;
     EntryItem *right = &self->items[ARROW_ITEM_RIGHT];
-    frame_spr->frame = sum;
     if (FUN_001a4b74(FUN_0019d474(), 2)) {
         FUN_000ffb3c(left->spr, 0);
         FUN_000ffb3c(right->spr, 0);

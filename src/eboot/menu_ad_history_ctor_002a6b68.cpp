@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a6b68 end=0x002a6dd8 symbol=__ct__10C_002a6b68Fv lang=c++ data=0x00301c68 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00301c68-0x00301c8f) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the pages, items and lists are indexed. Data: its string literal (0x00301c68-0x00301c8f) is defined in place and placed with data= (tools/hstdatapool.py); exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"   /* PANE_LIST */
+
 #define PAGE_COUNT 3     /* page objects found by name */
 #define ITEM_COUNT 140   /* items looked up in the page tables */
 #define LIST_A_COUNT 38  /* entries taken from the first index table */
@@ -20,13 +22,11 @@ struct Obj {
     unsigned char f114;
 };
 struct Item {
-    char pad[0x20];
-    Obj *obj;
-    int f24;
-};
-struct Shape {
     char pad[4];
     short h;
+    char pad06[0x1a];
+    Obj *obj;
+    int f24;
 };
 struct Lookup {
     int page;
@@ -41,10 +41,10 @@ struct B_00102e38 {
 };
 
 struct C_002a6b68 : B_00102e38 {
-    Obj *pages[PAGE_COUNT];
-    Item *items[ITEM_COUNT];
-    Obj *a[LIST_A_COUNT];
-    Obj *b[LIST_B_COUNT];
+    PANE_LIST(Obj *, pages, PAGE_COUNT);
+    PANE_LIST(Item *, items, ITEM_COUNT);
+    PANE_LIST(Obj *, a, LIST_A_COUNT);
+    PANE_LIST(Obj *, b, LIST_B_COUNT);
     Obj *cursor;
     Obj *frame;
     unsigned char f360;
@@ -83,59 +83,27 @@ C_002a6b68::C_002a6b68()
 {
     FUN_00104118(this, "data/menu/ad_history/ad_history_02.lay", 0);
     FUN_00103540(1000.0f, this);
-    int base = (int)this;
-    {
-        int i = 0;
-        char **n = PTR_003010a8;
-        int off = 0;
-        do {
-            Obj *o = FUN_001039d8(this, *n, 0);
-            *(Obj **)(base + off + 0x54) = o;
-            (*(Obj **)(base + off + 0x54))->SetFlags(-2048);
-            i++;
-            n++;
-            off += 4;
-        } while (i < PAGE_COUNT);
+    for (int i = 0; i < PAGE_COUNT; i++) {
+        Obj *page = FUN_001039d8(this, PTR_003010a8[i], 0);
+        pages[i] = page;
+        pages[i]->SetFlags(-2048);
     }
-    {
-        int i = 0;
-        Lookup *l = DAT_00301510;
-        int off = 0;
-        do {
-            Item *it = FUN_001026b8(this->pages[l->page], l->name);
-            *(Item **)(base + off + 0x60) = it;
-            if (it != 0)
-                l->out = it->f24;
-            i++;
-            l++;
-            off += 4;
-        } while (i < ITEM_COUNT);
+    for (int i = 0; i < ITEM_COUNT; i++) {
+        int page = DAT_00301510[i].page;
+        Item *item = FUN_001026b8(pages[page], DAT_00301510[i].name);
+        items[i] = item;
+        if (item != 0)
+            DAT_00301510[i].out = item->f24;
     }
-    {
-        int i = 0;
-        int *t = DAT_00301ba0;
-        int off = 0;
-        do {
-            Obj **d = (Obj **)(base + off + 0x290);
-            *d = this->items[*t]->obj;
-            (*d)->SetFlags(-1808);
-            i++;
-            t++;
-            off += 4;
-        } while (i < LIST_A_COUNT);
+    for (int i = 0; i < LIST_A_COUNT; i++) {
+        int index = DAT_00301ba0[i];
+        a[i] = items[index]->obj;
+        a[i]->SetFlags(-1808);
     }
-    {
-        int i = 0;
-        int *t = DAT_00301c38;
-        int off = 0;
-        do {
-            Obj **d = (Obj **)(base + off + 0x328);
-            *d = this->items[*t]->obj;
-            (*d)->SetFlags(-1808);
-            i++;
-            t++;
-            off += 4;
-        } while (i < LIST_B_COUNT);
+    for (int i = 0; i < LIST_B_COUNT; i++) {
+        int index = DAT_00301c38[i];
+        b[i] = items[index]->obj;
+        b[i]->SetFlags(-1808);
     }
     FUN_000ffb3c(this->items[0x83], 1);
     FUN_000ffb3c(this->items[0x85], 1);
@@ -160,8 +128,8 @@ C_002a6b68::C_002a6b68()
     this->f1668 = 0;
     this->f166c = 0;
     this->f1670 = 12;
-    this->f168c = ((Shape *)this->items[0x5c])->h;
-    this->f1690 = ((Shape *)this->items[0x5d])->h;
+    this->f168c = this->items[0x5c]->h;
+    this->f1690 = this->items[0x5d]->h;
     this->f1688 = 0;
-    
+
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001341d0 end=0x00134484 symbol=FUN_001341d0 lang=c++ */
-/* Clone of src/eboot/body_push_apart_00128f60.cpp (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/body_push_apart_00128f60.cpp (hstclone.py tag nxc): addresses substituted; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the squared reach is built in two steps, see the next line. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the squared reach is built as `float reach = 0.001f; reach += dia;` so MWCC does not CSE it with the later `dia + 0.001f` argument; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;

@@ -4,7 +4,43 @@
 
 #include "hst/types.h"
 
-struct SharingWidget; /* layout widget with virtual methods; C++ sources define it */
+#ifdef __cplusplus
+/* Layout widget with virtual methods. */
+struct SharingWidget {
+  virtual void v0();
+  virtual void SetHidden(int hidden);
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void SetDepth(float depth);
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  char pad04[0xdc - 4];
+  int selected;                    /* 0xdc */
+  char pade0[0xe8 - 0xe0];
+  u8 decided;                      /* 0xe8 */
+  u8 unke9;
+  u8 moved;                        /* 0xea */
+};
+
+/* The virtual methods of the pane itself; SharingPane names its vtable, because the constructor stores it. */
+struct SharingPaneMethods {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual int IsActive();
+};
+#else
+struct SharingWidget;
+#endif
 
 /* Layout pane (0x70 bytes) loaded from the sharing layout, showing two pages. */
 typedef struct SharingPane {

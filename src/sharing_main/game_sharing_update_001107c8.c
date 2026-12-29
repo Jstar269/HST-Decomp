@@ -5,7 +5,11 @@ extern int FUN_002c7a08(int mode);
 extern int FUN_002c7a20(void);
 extern int FUN_002c7a68(void);
 
-int game_sharing_update_001107c8(char *param_1)
+struct Unk_001107c8 {
+    char pad0[0x4c];
+    int unk4c;
+};
+int game_sharing_update_001107c8(struct Unk_001107c8 *param_1)
 {
     int res = 0;
     int mode = FUN_002c7a20();
@@ -31,8 +35,8 @@ int game_sharing_update_001107c8(char *param_1)
             break;
         }
     } else {
-        FUN_00110268("UtilityGameSharing::Update(): m_param.result = 0x%x\n", *(int *)(param_1 + 0x4c));
-        res = *(int *)(param_1 + 0x4c);
+        FUN_00110268("UtilityGameSharing::Update(): m_param.result = 0x%x\n", param_1->unk4c);
+        res = param_1->unk4c;
     }
     return res;
 }

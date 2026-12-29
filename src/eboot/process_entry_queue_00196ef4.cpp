@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00196ef4 end=0x00197208 symbol=FUN_00196ef4 lang=c++ rodata=0x002c28a0 */
-/* Reconstruction by an AI agent from the disassembly; matching idioms: dense 0..13 switch (rodata=0x002c28a0) with case 0 ending in 'continue' (the others 'break'), counter spr_count declared before the loop counter, the sprite slot read as self->spr[spr_count] with 'spr_count++' as the LAST statement of case 7, int (not short) arithmetic in the rect stores; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): every case of the switch ends alike; exact match verified; names and types await human review. */
 #include "hst/rect_page.h"
 
 extern "C" {
@@ -17,13 +17,12 @@ extern "C" void FUN_00196ef4(RectPage *self)
   int wide_count = 0;
   int small_count = 0;
   int spr_count = 0;
-  int i;
-  for (i = 0; i < self->count; i++) {
+  for (int i = 0; i < self->count; i++) {
     RectEntry *e = &self->ent[i];
     switch (e->type) {
     case 0:
       FUN_00196aac(self, &unk34_count, &wide_count, 0, 4, e);
-      continue;
+      break;
     case 1:
       FUN_00196aac(self, &unk34_count, &wide_count, 2, 4, e);
       break;
@@ -44,7 +43,7 @@ extern "C" void FUN_00196ef4(RectPage *self)
       break;
     case 7:
       if (spr_count < RECT_PAGE_SMALL) {
-        RectElem *o = self->spr[spr_count];
+        RectElem *o = self->elem[spr_count + RECT_PAGE_FIRST_SPR];
         FUN_000ffb3c(o, 0);
         o->x = e->x;
         o->y = e->y - 3;

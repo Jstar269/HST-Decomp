@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001d8be0 end=0x001d8ebc symbol=FUN_001d8be0 lang=c++ data=0x00392820 */
-/* Clone of src/eboot/search_apl_pos_001ca60c.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00392820-0x00392831) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Vec4 copies written field by field (a struct copy batches the loads), the scratch Vec4 w2 declared before w (frame slots 64/48), the matrix copied by initialisation, FUN_000224c0 declared (out, in, float) so the float move lands in the jal slot, the outer loop as do/while (i < 2) with the epilogue after it; names and types await human review. */
+/* Clone of src/eboot/search_apl_pos_001ca60c.cpp (hstclone.py tag c21sn6s), corrected by an AI agent (Codex, gpt-6.3-astra): typed the talk manager receiver of the two-ring position search; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x00392820-0x00392831) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));
@@ -62,7 +61,9 @@ int FUN_00134624(float, Vec4 *, Vec4 *, int *);
 int FUN_001341d0(float, int, Vec4 *);
 }
 
-extern "C" int FUN_001d8be0(int unused, Vec4 *dir, Vec4 *out)
+struct TalkManager;
+
+extern "C" int FUN_001d8be0(TalkManager *self, Vec4 *dir, Vec4 *out)
 {
     Vec4 *p = DAT_003f3450->Pos();
     Vec4 pos;

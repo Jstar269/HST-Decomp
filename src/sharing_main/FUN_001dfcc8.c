@@ -2,7 +2,11 @@
 /* Clone of src/eboot/FUN_001d1ec4.c (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-u32 FUN_001dfcc8(int param_1)
+struct Unk_001dfcc8 {
+    char pad0[0x1c0];
+    u32 unk1c0;
+};
+u32 FUN_001dfcc8(struct Unk_001dfcc8 *param_1)
 {
-  return *(u32 *)(param_1 + 0x1c0);
+  return param_1->unk1c0;
 }

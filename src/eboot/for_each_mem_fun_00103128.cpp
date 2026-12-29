@@ -51,5 +51,3 @@ extern "C" void FUN_00103128(Owner_00103128 *self)
 {
     for_each_00103128(self->list_.begin(), self->list_.end(), mem_fun_00103128(&Elem_00103128::v11));
 }
-// EXACT (hstmatch) only with --symbols-extra holding `__ptmf_scall = 0x0000100c;`. Family member of 0x103068
-// whose PTMF names vtable slot 0x34 (v11) instead of 0x30, so a pure address-substituting clone cannot make it.

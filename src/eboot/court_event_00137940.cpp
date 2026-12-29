@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00137940 end=0x00138dd0 symbol=FUN_00137940 lang=c++ data=0x002db9e4 helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file; the start frames are read through locals that both loops share. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file; the start frames are read through locals that both loops share. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Messages of the match to the court: puts the gimmicks, their sounds and the light back for the next rally, the next
    game or a new match, and gives the walkers beside the court new places. */
 #include "hst/court_walkers.h"

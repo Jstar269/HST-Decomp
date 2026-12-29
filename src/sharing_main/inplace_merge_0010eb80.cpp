@@ -1,85 +1,30 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010eb80 end=0x0010ef94 symbol=FUN_0010eb80 lang=c++ */
-/* Reconstruction by an AI agent: port of inplace_merge_00108dc0.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* Library algorithm: merges two sorted neighbouring ranges of object pointers (largest key first) in place, with a buffer when it is large enough. */
+/* Reconstruction by an AI agent (tool not recorded): port of inplace_merge_00108dc0.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the types of the sort are in one shared header; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
+#include "hst/keyed_sort.h"
+
 #pragma inline_depth(8)
-
-struct Obj {
-    char pad00[0x20];
-    float key;                          /* 0x20 */
-};
-
-struct Greater {
-    bool operator()(Obj *a, Obj *b) const { return a->key > b->key; }
-};
-
-struct CIt {
-    Obj **p;
-};
-
-struct It {
-    Obj **p;
-    It() {}
-    It(Obj **q) : p(q) {}
-    Obj *&operator*() const { return *p; }
-    It &operator++() { ++p; return *this; }
-    It &operator+=(int n) { p += n; return *this; }
-    bool operator==(const It &o) const { return p == o.p; }
-    bool operator!=(const It &o) const { return !(*this == o); }
-    operator CIt() const
-    {
-        CIt c;
-        c.p = p;
-        return c;
-    }
-};
-
-struct TempBuffer {
-    int capacity;                       /* 0x00 */
-    int live;                           /* 0x04 */
-    Obj **data;                         /* 0x08 */
-};
-
-inline void *operator new(unsigned, void *p) { return p; }
-
-/* Writes to raw memory of a temporary buffer: assigns to the elements that live, constructs the others. */
-struct BufferIt {
-    Obj **p;
-    TempBuffer *buffer;
-    int operator-(const BufferIt &o) const { return p - o.p; }
-    BufferIt operator*() const { return *this; }
-    BufferIt &operator++() { ++p; return *this; }
-    void operator=(Obj *const &value)
-    {
-        if (p - buffer->data < buffer->live) {
-            *p = value;
-        } else {
-            new (p) Obj *(value);
-            ++buffer->live;
-        }
-    }
-};
 
 extern "C" {
 It FUN_0010fe18(BufferIt first1, BufferIt last1, It first2, It last2, It out, Greater comp);
 It FUN_0010ff44(It first1, It last1, BufferIt first2, BufferIt last2, It out, Greater comp);
-It FUN_0010fa68(It first, It last, Obj *const *value, Greater comp);
-It FUN_0010faf0(It first, It last, Obj *const *value, Greater comp);
+It FUN_0010fa68(It first, It last, KeyedObj *const *value, Greater comp);
+It FUN_0010faf0(It first, It last, KeyedObj *const *value, Greater comp);
 It FUN_0010fb78(It first, It middle, It last, int len1, int len2, BufferIt buffer, BufferIt end);
 void FUN_0010eb80(It first, It middle, It last, Greater comp, int len1, int len2, BufferIt buffer, BufferIt end);
 }
 
 static inline bool Less(Greater comp, It a, It b)
 {
-    Obj *x = *a;
+    const KeyedObj *x = *a;
     return comp(x, *b);
 }
-static inline int DistanceOf(CIt first, const It &last) { return last.p - first.p; }
+static inline int DistanceOf(ItPos first, const It &last) { return last.p - first.p; }
 static inline int Distance(const It &first, const It &last) { return DistanceOf(first, last); }
 static inline void Advance(It &it, int n) { it += n; }
 static inline void IterSwap(It a, It b)
 {
-    Obj *t = *a;
+    KeyedObj *t = *a;
     *a = *b;
     *b = t;
 }
@@ -87,7 +32,7 @@ static inline void IterSwap(It a, It b)
 static inline BufferIt Copy(It first, It last, BufferIt out)
 {
     for (; first != last; ++first, ++out) {
-        *out = *first;
+        out.Slot() = *first;
     }
     return out;
 }

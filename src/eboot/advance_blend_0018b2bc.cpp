@@ -40,9 +40,7 @@ extern "C" void FUN_0018b2bc(PhaseScreen *self)
   node->y = -(1.0f - blend) * 8.0f;
   node->alpha = blend;
   FUN_00103480(self);
-  if (self->frame < BLEND_FRAMES) {
-  }
-  else {
+  if (self->frame >= BLEND_FRAMES) {
     FUN_0018aa0c(self,PHASE_IDLE);
   }
 }

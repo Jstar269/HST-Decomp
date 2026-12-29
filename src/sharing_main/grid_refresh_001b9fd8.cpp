@@ -1,12 +1,13 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001b9fd8 end=0x001ba1c4 symbol=FUN_001b9fd8 lang=c++ */
-/* Clone of src/eboot/grid_refresh_001ac970.cpp (hstclone.py tag a1225hhE): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); MATCH-PENDING matching idiom: the back pane is reached through a separate byte offset (BackPane).; exact match verified; names and types await human review. */
+/* Clone of src/eboot/grid_refresh_001ac970.cpp (hstclone.py tag a1225hhE): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the slots of the grid are one array, the back ones six after the front ones, instead of two panes and a byte offset; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s7, Claude Opus 5.6); exact match verified; names and types await human review. */
 
 #define COLOR_LOCKED 0x80808080
 #define KIND_EMPTY 6
 #define KIND_ICONS 5
 #define FIRST_ICON 7
 #define LAST_ICON 12
+#define BACK_SLOTS 6        /* the grid has six entries */
 
 struct IntVec {
     int *data;
@@ -36,13 +37,6 @@ struct Slot {
     unsigned normal;        /* 0x10 */
 };
 
-struct Pane {
-    void *unk00;
-    char pad04[0x24 - 4];
-    Slot slots[4];          /* 0x24 */
-    int unk74;
-};
-
 struct Icon {
     int unk00;
     Widget *widget;         /* 0x04 */
@@ -50,8 +44,10 @@ struct Icon {
 };
 
 struct GridMenu {
-    Pane panes[2];          /* 0x000 */
-    char pad0f0[0x86c - 0xf0];
+    void *list;             /* 0x000 */
+    char pad004[0x24 - 4];
+    Slot slots[2 * BACK_SLOTS]; /* 0x024 the entries of the grid, then what lies behind each */
+    char pad114[0x86c - 0x114];
     Icon icons[14];         /* 0x86c */
     void *cursor;           /* 0x914 */
     int imageOn;            /* 0x918 */
@@ -71,19 +67,17 @@ void FUN_001bac6c(GridMenu *self, int unused);
 void FUN_001baf04(GridMenu *self, int unused);
 }
 
-/* Back pane seen from the slot at `offset`: its slots[0] is that slot. */
-static inline Pane *BackPane(GridMenu *self, unsigned offset) { return (Pane *)((unsigned)self + (offset + (int)sizeof(Pane))); }
 /* Shows every entry of the grid as open or locked and refreshes the panes. */
 extern "C" void FUN_001b9fd8(GridMenu *self)
 {
     FUN_001118ac(self->cursor, 0, 5);
-    FUN_00108f54(self->panes[0].unk00, 0);
+    FUN_00108f54(self->list, 0);
     IntVec &locked = FUN_001aa91c()->locked;
     IntVec &kinds = FUN_001aa91c()->kinds;
     for (int i = 0; i < locked.size; i++) {
         if (kinds[i] != KIND_EMPTY) {
-            Slot *back = BackPane(self, i * (int)sizeof(Slot))->slots;
-            Slot *slot = &self->panes[0].slots[i];
+            Slot *back = &self->slots[i + BACK_SLOTS];
+            Slot *slot = &self->slots[i];
             if (locked[i] != 0) {
                 FUN_00105470(back->color, 1);
                 *slot->color = COLOR_LOCKED;

@@ -28,19 +28,14 @@ void FUN_00100584(ClipOwner *self,ClipSource *src)
 {
   int y2;
   int x2;
-  int offset;
-  ClipOwner *base;
   u8 sel;
   
   if ((src->flags & CLIP_FLAGS) != 0) {
     sel = ((src->flags & CLIP_FIRST) != 0) ^ 1;
-    offset = sel * sizeof(ClipRect);
-    offset += (int)self;
-    base = (ClipOwner *)offset;
-    x2 = base->rect[0].x2;
-    y2 = base->rect[0].y2;
-    FUN_00051478(self,(int)base->rect[0].y1 << 10 | GE_SCISSOR1 |
-                         (int)base->rect[0].x1);
+    x2 = self->rect[sel].x2;
+    y2 = self->rect[sel].y2;
+    FUN_00051478(self,(int)self->rect[sel].y1 << 10 | GE_SCISSOR1 |
+                         (int)self->rect[sel].x1);
     FUN_00051478(self,(int)y2 << 10 | GE_SCISSOR2 | (int)x2);
   }
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012f7e4 end=0x0012fd6c symbol=FUN_0012f7e4 lang=c++ */
-/* Reconstruction by an AI agent: port of camera_blend_step_00124610.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of camera_blend_step_00124610.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): name the state rows as one array; exact match verified; names and types await human review. */
 /* One step of the change from one cut camera to the next: before the end of the blend time the view between both cameras
    (after the blend kind of the state row) goes to the game camera, afterwards the new camera itself. */
 #include "hst/actor_state.h"
@@ -82,7 +82,7 @@ extern "C" void FUN_0012f7e4(ActorState *self)
         FUN_00131004(FUN_001303fc(self), 1);
         FUN_00130984(self, FUN_001303fc(self));
         FUN_002252e0(self->unk54, FUN_001303fc(self));
-        FUN_0017682c(FUN_001303fc(self), self->slotB->unk54 > 0);
+        FUN_0017682c(FUN_001303fc(self), self->slots[1]->unk54 > 0);
         FUN_001303fc(self)->Apply(DAT_003da704);
         return;
     }
@@ -140,7 +140,7 @@ extern "C" void FUN_0012f7e4(ActorState *self)
         StateRow row;
         FUN_00176e1c(&row, *FUN_001303f4(self)->slot, *FUN_001303fc(self)->slot, blend);
         FUN_0012fdcc(self, 0, &row);
-        self->slotA = 0;
+        self->slots[0] = 0;
         view = (CameraView *)self->children[0];
     } else {
         follow = true;
@@ -152,7 +152,7 @@ extern "C" void FUN_0012f7e4(ActorState *self)
     }
     FUN_00130984(self, view);
     FUN_002252e0(self->unk54, view);
-    FUN_0017682c(view, self->slotB->unk54 > 0);
+    FUN_0017682c(view, self->slots[1]->unk54 > 0);
     if (follow)
         FUN_00131270(view, *FUN_001303f4(self)->slot);
     view->Apply(DAT_003da704);

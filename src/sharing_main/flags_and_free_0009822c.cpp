@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0009822c end=0x000982b0 symbol=FUN_0009822c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the same bounds-checked inline accessor at(i) as 0x11fd10 gives the assert block. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the checked flag lookup and handle test; exact match verified; names and types await human review. */
 extern "C" void FUN_00097e3c(...);
 extern "C" const char DAT_002d0090[], DAT_002d005c[], DAT_002d0050[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_00097e3c(DAT_002d0090, DAT_002d005c, DAT_002d0050, line); for (;;) {} } } while (0)

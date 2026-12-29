@@ -1,37 +1,39 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0017c0b0 end=0x0017c15c symbol=FUN_0017c0b0 lang=c99 */
-/* Clone of src/eboot/scan_entries_0016fe64.c (hstclone.py tag km3): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: hold the call context and table base in locals before indexed access. */
-#include "hst/types.h"
+/* Clone of src/eboot/scan_entries_0016fe64.c (hstclone.py tag km3) corrected by an AI agent (Codex, gpt-6.3-astra): scan TablePage.listA with a counted do loop; exact match verified; names and types await human review. */
+#include "hst/table_page.h"
+
+typedef struct Element {
+  char pad00[0x60];
+  signed char flag;
+} Element;
 
 extern void *DAT_003e1e48;
-extern int FUN_000dca74(void *, int, int);
+extern Element *FUN_000dca74(void *, int, int);
 
 #pragma opt_strength_reduction off
 
-u32 FUN_0017c0b0(int param_1)
+u32 FUN_0017c0b0(TablePage *page)
 {
-  int iVar1;
-  u32 uVar2;
-  u32 uVar3;
-  int *piVar4;
-  
-  uVar3 = 0;
-  if (*(int *)(param_1 + 0x1e8) != 0) {
-LOOP_BODY:
+  Element *element;
+  u32 count;
+  u32 i;
+  int *id;
+
+  i = 0;
+  if (page->listA.count != 0) {
+    do {
       void *context = DAT_003e1e48;
-      int **entries = *(int ***)(param_1 + 0x1e4);
-      piVar4 = entries[uVar3];
-      iVar1 = FUN_000dca74(context,1,*piVar4);
-      if (iVar1 != 0) {
-        if (*(signed char *)(iVar1 + 0x60) >= 0) {
-          if (*(unsigned char *)(param_1 + *piVar4 + 0x63b) == 4) {
-            return 1;
-          }
+      int **entries = page->listA.items;
+      id = entries[i];
+      element = FUN_000dca74(context, 1, *id);
+      if (element != 0 && element->flag >= 0) {
+        if (page->tables[0][*id] == TABLE_CELL_FLAGGED) {
+          return 1;
         }
       }
-      uVar2 = *(u32 *)(param_1 + 0x1e8);
-      uVar3 = uVar3 + 1;
-    if (uVar3 < uVar2) goto LOOP_BODY;
+      count = page->listA.count;
+      i++;
+    } while (i < count);
   }
   return 0;
 }

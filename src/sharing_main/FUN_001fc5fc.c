@@ -1,10 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fc5fc end=0x001fc610 symbol=FUN_001fc5fc lang=c99 */
-/* Clone of src/eboot/FUN_001ee234.c (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/FUN_001ee234.c (hstclone.py tag u4r3s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the member is a pointer to the prize screen of the shared header; exact match verified; names and types await human review. */
+#include "hst/prize_screen.h"
 
-extern u32 DAT_003e19f0;
+struct Unk_001fc5fc {
+    char pad00[0xa0];
+    PrizeScreen *prize;       /* 0xa0 */
+};
 
-int FUN_001fc5fc(void)
+extern struct Unk_001fc5fc *DAT_003e19f0;
+
+char *FUN_001fc5fc(void)
 {
-  return *(int *)(DAT_003e19f0 + 0xa0) + 0x10cc;
+  return DAT_003e19f0->prize->shopPoint;
 }

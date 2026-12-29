@@ -49,6 +49,3 @@ extern "C" void FUN_00103480(Owner_00103480 *self)
 {
     for_each_00103480(self->list_.begin(), self->list_.end(), mem_fun_00103480(&Elem_00103480::f_00102c54));
 }
-// EXACT (hstmatch) only with --symbols-extra holding `__ptmf_scall = 0x0000100c;` and
-// `f_00102c54__13Elem_00103480Fv = 0x00102c54;` (the PTMF here names the non-virtual member 0x102c54; the
-// relocation in .data needs a mangled member name). Family member of 0x103068, not a pure address clone.

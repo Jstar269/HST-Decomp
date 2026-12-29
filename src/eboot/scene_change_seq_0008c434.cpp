@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008c434 end=0x0008cae8 symbol=FUN_0008c434 lang=c++ rodata=0x002be944 */
-/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); corrected by an AI agent (Claude Code, claude-opus-5-6): SceneSeq and its getter in place of a second view of the record; exact match verified; names and types await human review. */
 /* Scene change on a pending sequence id: case bodies in retail layout order (jump table follows the values);
    twin: src/sharing_main/scene_change_seq_0008db80.cpp. */
 
@@ -8,10 +8,6 @@
 
 struct Scene;
 struct SceneMgr;
-
-/* Same layout as SceneSeq: retail re-reads next for the error print instead of reusing the switch value, which
-   MWCC only does when the two accesses go through different (identical) struct types. */
-struct SeqView { char pad0[0x9c0]; int next; };
 
 extern SceneMgr *DAT_003386c8;
 extern int DAT_003386bc;
@@ -241,7 +237,7 @@ extern "C" void FUN_0008c434(SceneSeq *self)
             break;
         case 0: case 2: case 0xf: case 0x10: case 0x11: case 0x20:
         default:
-            FUN_0008cae8(DAT_002d2698, FUN_00234078(((SeqView *)self)->next));
+            FUN_0008cae8(DAT_002d2698, FUN_00234078(GetNextSequence(self)));
             HST_ASSERT(0, "0", 1232);
             break;
         }

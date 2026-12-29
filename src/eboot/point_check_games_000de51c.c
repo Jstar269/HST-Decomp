@@ -1,90 +1,73 @@
-/* HSTMATCH module=EBOOT.BIN start=0x000de51c end=0x000dea20 symbol=FUN_000de51c lang=c99 helpers=FUN_000de2c8@0x000de2c8-0x000de3f0,FUN_000de3f0@0x000de3f0-0x000de51c */
-/* Reconstruction by an AI agent from the disassembly (matching idiom: #pragma auto_inline on + inline_max_auto_size(40) so the two same-file point checks placed by helpers= are auto-inlined like retail, #pragma auto_inline off before the target so its recursive calls stay out of line); exact match verified; names and types await human review. */
-/* The two point checks in front are same-file functions that retail emits out of line AND inlines into the target (arg = -1 folded). */
+/* HSTMATCH module=EBOOT.BIN start=0x000de51c end=0x000dea20 symbol=FUN_000de51c lang=c99 */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the two point checks are inline functions of the file, so no pragma is needed, and the win test is one function; exact match verified; names and types await human review. */
+/* Would the next point win a set? The side that has game point must also need only this game for the set. The two
+   point checks are in the game out of line as well (0x000de2c8 and 0x000de3f0, with sources of their own). */
 #include "hst/rule_obj.h"
-#pragma auto_inline on
-#pragma inline_max_auto_size(40)
-typedef struct Slot { char pad[0x144]; unsigned f144; } Slot;
-typedef struct Game { char pad[0x70]; Slot *slots[2]; } Game;
+
+typedef struct Player {
+    char pad000[0x144];
+    int side;               /* 0x144 */
+} Player;
+
+typedef struct Game {
+    char pad00[0x70];
+    Player *players[4];     /* 0x70 */
+} Game;
+
+enum { ANY_SIDE = -1, NO_SIDE = -1 };
+
 extern Game *DAT_003386b0;
-extern unsigned char DAT_003417bb;
-extern unsigned char DAT_00338b48;
-extern int FUN_000def0c(RuleObj *);
+extern u8 DAT_003417bb;      /* 1: a game needs no lead of two points */
+extern u8 DAT_00338b48;
+int FUN_000def0c(RuleObj *);  /* is this game a tie-break? */
+int FUN_000de51c(RuleObj *, int);
 
-unsigned char FUN_000de2c8(RuleObj *m, int arg)
+static inline u8 WinsNextPoint(RuleObj *rule, int side)
 {
-    unsigned cur = DAT_003386b0->slots[m->base]->f144;
-    if (arg < 0 || (unsigned)arg == cur) {
-        if (FUN_000def0c(m) != 0) {
-            unsigned char r = 1;
-            int n = m->points[cur] + 1;
-            if (n < 9) {
-                int b = n > 6;
-                if (b) b = n - m->points[cur ^ 1] > 1;
-                if (!b) r = 0;
-            }
-            return r;
-        } else {
-            unsigned char r = 0;
-            int n = m->points[cur] + 1;
-            if (!(n < m->pointsPerGame)) {
-                int ok = n - m->points[cur ^ 1] > 1;
-                if (!ok) ok = DAT_003417bb == 1;
-                if (ok) r = 1;
-            }
-            return r;
-        }
-    }
+    if (FUN_000def0c(rule))
+        return rule->points[side] + 1 > 8 || (rule->points[side] + 1 >= 7 && rule->points[side] + 1 - rule->points[side ^ 1] >= 2);
+    return rule->points[side] + 1 >= rule->pointsPerGame && (rule->points[side] + 1 - rule->points[side ^ 1] >= 2 || DAT_003417bb == 1);
+}
+
+static inline u8 ServerHasGamePoint(RuleObj *rule, int side)
+{
+    int server = DAT_003386b0->players[rule->base]->side;
+    if (side < 0 || side == server)
+        return WinsNextPoint(rule, server);
     return 0;
 }
 
-unsigned char FUN_000de3f0(RuleObj *m, int arg)
+static inline u8 ReceiverHasGamePoint(RuleObj *rule, int side)
 {
-    unsigned cur = DAT_003386b0->slots[m->base]->f144 ^ 1;
-    if (arg < 0 || (unsigned)arg == cur) {
-        if (FUN_000def0c(m) != 0) {
-            unsigned char r = 1;
-            int n = m->points[cur] + 1;
-            if (n < 9) {
-                int b = n > 6;
-                if (b) b = n - m->points[cur ^ 1] > 1;
-                if (!b) r = 0;
-            }
-            return r;
-        } else {
-            unsigned char r = 0;
-            int n = m->points[cur] + 1;
-            if (!(n < m->pointsPerGame)) {
-                int ok = n - m->points[cur ^ 1] > 1;
-                if (!ok) ok = DAT_003417bb == 1;
-                if (ok) r = 1;
-            }
-            return r;
-        }
-    }
+    int receiver = DAT_003386b0->players[rule->base]->side ^ 1;
+    if (side < 0 || side == receiver)
+        return WinsNextPoint(rule, receiver);
     return 0;
 }
 
-#pragma auto_inline off
-int FUN_000de51c(RuleObj *m, int arg)
+int FUN_000de51c(RuleObj *rule, int side)
 {
-    unsigned cur;
-    if (DAT_00338b48 != 0) return 0;
-    cur = DAT_003386b0->slots[m->base]->f144;
-    if (FUN_000de2c8(m, -1) && FUN_000de3f0(m, -1)) {
-        if (arg == -1) return FUN_000de51c(m, 0) || FUN_000de51c(m, 1);
-        cur = arg;
-    } else if (!FUN_000de2c8(m, -1)) {
-        if (FUN_000de3f0(m, -1)) cur ^= 1;
-        else cur = -1;
+    int winner;
+    if (DAT_00338b48)
+        return 0;
+    winner = DAT_003386b0->players[rule->base]->side;
+    if (ServerHasGamePoint(rule, ANY_SIDE) && ReceiverHasGamePoint(rule, ANY_SIDE)) {
+        if (side == ANY_SIDE)
+            return FUN_000de51c(rule, 0) || FUN_000de51c(rule, 1);
+        winner = side;
+    } else if (!ServerHasGamePoint(rule, ANY_SIDE)) {
+        if (ReceiverHasGamePoint(rule, ANY_SIDE))
+            winner ^= 1;
+        else
+            winner = NO_SIDE;
     }
-    if ((int)cur >= 0) {
-        if (arg < 0 || (unsigned)arg == cur) {
-            int need = m->gamesPerSet;
-            int n = m->games[cur] + 1;
-            if (n >= need + 1) return 1;
-            if (n >= need && n - m->games[cur ^ 1] >= 2) return 1;
-        }
+    if (winner >= 0 && (side < 0 || side == winner)) {
+        int need = rule->gamesPerSet;
+        int games = rule->games[winner] + 1;
+        if (games >= need + 1)
+            return 1;
+        if (games >= need && games - rule->games[winner ^ 1] >= 2)
+            return 1;
     }
     return 0;
 }

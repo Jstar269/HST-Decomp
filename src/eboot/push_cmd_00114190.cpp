@@ -1,57 +1,79 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00114190 end=0x001142b0 symbol=FUN_00114190 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-typedef struct { int a, b, c, d; } Cmd;
-typedef struct { float v[4]; } V4;
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): typed structs, a list with push_back and an aggregate for the request in place of raw offsets, a goto and a zeroing loop; exact match verified; names and types await human review. MATCH-PENDING matching idiom: a switch with one case where an if would do. */
 struct Tag {};
-extern "C" {
-extern void FUN_001142b0(int, int, int, int, unsigned);
-extern void FUN_0011605c(int *, V4 *, Tag);
-}
 
-inline void Grow(int *v, V4 *x, const Tag &t) { FUN_0011605c(v, x, t); }
+/* Kinds of window. */
+enum { WINDOW_PLAIN, WINDOW_BIG, WINDOW_CONFIRM, WINDOW_CANCEL, WINDOW_PROGRESS, WINDOW_ICON, WINDOW_NEXT };
 
-extern "C" void FUN_00114190(int param_1, int param_2, int param_3, int param_4, unsigned param_5)
+/* What a window is asked to show. */
+struct Request {
+    unsigned kind;
+    const char *text;
+    const char *more;
+    unsigned flags;
+};
+
+struct Sprite {
+    char pad00[0xe];
+    unsigned short flags;       /* 0x0e bits 0 and 1: not drawn */
+};
+
+struct Pane {
+    char pad00[0x10];
+    Sprite **sprites;           /* 0x10 */
+    int count;                  /* 0x14 */
+
+    Sprite *GetSprite(int i) const { return sprites[i]; }
+};
+
+inline void *operator new(unsigned, void *p) { return p; }
+
+struct RequestList;
+extern "C" void FUN_0011605c(RequestList *, const Request *, Tag);
+
+struct RequestList {
+    Request *data;
+    unsigned size;
+    unsigned capacity;
+
+    void Grow(const Request &x, const Tag &tag) { FUN_0011605c(this, &x, tag); }
+    void push_back(const Request &x)
+    {
+        if (size < capacity) {
+            new (data + size) Request(x);
+            size++;
+        } else {
+            Grow(x, Tag());
+        }
+    }
+};
+
+/* The part of the window this function needs; the whole one is in dialog_window_open_001142b0.cpp. */
+struct Window {
+    char pad00[0x54];
+    Pane *text;                 /* 0x54 */
+    char pad58[0x68 - 0x58];
+    unsigned kind;              /* 0x68 */
+    unsigned flags;             /* 0x6c */
+    char pad70[0x8c - 0x70];
+    RequestList requests;       /* 0x8c */
+};
+
+extern "C" void FUN_001142b0(Window *, unsigned kind, const char *text, const char *more, unsigned flags);
+
+/* Shows a text in the window. While the window still shows a big text, a request that may wait is put into the list instead. */
+extern "C" void FUN_00114190(Window *self, unsigned kind, const char *text, const char *more, unsigned flags)
 {
-    Cmd tmp;
-    char *p;
-    int n;
-    V4 *dst;
-
-    switch (param_2) {
-    case 6:
-        param_5 |= 0xd;
+    switch (kind) {
+    case WINDOW_NEXT:
+        flags |= 0xd;
         break;
     }
-    if ((param_5 & 1) == 0)
-        goto fallback;
-    if ((*(unsigned short *)(*(int *)(*(int *)(*(int *)(param_1 + 0x54) + 0x10)) + 0xe) & 3) != 0) {
-        if (*(int *)(param_1 + 0x90) == 0)
-            goto fallback;
+    if ((flags & 1) && ((self->text->GetSprite(0)->flags & 3) == 0 || self->requests.size != 0) && self->kind == WINDOW_BIG
+        && (self->flags & 2) == 0) {
+        Request request = {kind, text, more, flags};
+        self->requests.push_back(request);
+    } else {
+        FUN_001142b0(self, kind, text, more, flags);
     }
-    if (*(int *)(param_1 + 0x68) != 1 || (*(unsigned int *)(param_1 + 0x6c) & 2) != 0)
-        goto fallback;
-    p = (char *)&tmp;
-    n = 16;
-    if (p != 0) {
-        do {
-            *p++ = 0;
-        } while (--n);
-    }
-    tmp.a = param_2;
-    tmp.b = param_3;
-    tmp.c = param_4;
-    tmp.d = param_5;
-    if (*(unsigned int *)(param_1 + 0x90) < *(unsigned int *)(param_1 + 0x94)) {
-        int *data = *(int **)(param_1 + 0x8c);
-        unsigned count = *(unsigned int *)(param_1 + 0x90);
-        dst = (V4 *)(data + count * 4);
-        if (dst != 0)
-            *dst = *(V4 *)&tmp;
-        *(int *)(param_1 + 0x90) = *(int *)(param_1 + 0x90) + 1;
-        return;
-    }
-    Grow((int *)(param_1 + 0x8c), (V4 *)&tmp, Tag());
-    return;
-fallback:
-    FUN_001142b0(param_1, param_2, param_3, param_4, param_5);
 }

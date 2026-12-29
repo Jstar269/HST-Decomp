@@ -1,22 +1,25 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002c00bc end=0x002c0154 symbol=FUN_002c00bc lang=c++ */
-/* Clone of src/eboot/init_channel_slots_002b066c.cpp (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: added empty Tag temporary by value and float parameter for subobject configuration; exact match verified; names and types await human review. */
+/* Clone of src/eboot/init_channel_slots_002b066c.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: added empty Tag temporary by value and float parameter for subobject configuration; readability pass; exact match verified; names and types await human review. */
+#define CHANNEL_COUNT 10
+
 struct Tag {};
 
-struct Elem {
-  char pad[4];
-  int arg;
-  char pad2[4];
+/* One per-channel entry (12 bytes); only the word at +4 is read. */
+struct Channel {
+  char pad0[4];
+  int arg;       /* 0x4 passed on to the channel setup */
+  char pad8[4];
 };
 
 struct Obj {
   char pad_0[0x3c];
-  char field_3c[0x54];
-  char field_90;
+  char base[0x54];                /* 0x3c embedded sub-object, set up first */
+  char flag90;                    /* 0x90 */
   char pad_91[7];
-  Elem items[10];
+  Channel channels[CHANNEL_COUNT]; /* 0x98 */
   char pad_110[0x27c];
-  void *sub_38c;
+  void *sub;                      /* 0x38c optional child, configured when present */
 };
 
 extern "C" void FUN_00108f54(void *, int);
@@ -26,18 +29,16 @@ extern "C" void FUN_001090f4(void *, int);
 
 extern "C" void FUN_002c00bc(Obj *self)
 {
-  FUN_00108f54(&self->field_3c, 1);
-  self->field_90 = 1;
+  FUN_00108f54(&self->base, 1);
+  self->flag90 = 1;
   int i = 0;
-  Obj *cur = self;
   do {
-    FUN_002c34e4((char *)cur + 0x98, *(int *)((char *)cur + 0x9c), Tag());
+    FUN_002c34e4(&self->channels[i], self->channels[i].arg, Tag());
     i++;
-    cur = (Obj *)((char *)cur + 0xc);
-  } while (i < 10);
+  } while (i < CHANNEL_COUNT);
 
-  if (self->sub_38c != 0) {
-    FUN_00108e6c(self->sub_38c, 100000.0f);
-    FUN_001090f4(self->sub_38c, -1);
+  if (self->sub != 0) {
+    FUN_00108e6c(self->sub, 100000.0f);
+    FUN_001090f4(self->sub, -1);
   }
 }

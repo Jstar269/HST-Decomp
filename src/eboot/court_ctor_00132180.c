@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00132180 end=0x00132390 symbol=FUN_00132180 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: both lists are cleared through local pointers (`l1 = &c->list13fc; l1->data = 0; ...`), and MWCC reuses l1's address computation for the later grow argument `&c->list13fc`, which puts retail's `addiu a0,s0,5116` into the capacity test's beqz delay slot (clearing the members directly computes it at the call and turns the test into beqzl: 46 words off); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): initialized the five sentinel values in a loop and used the shared Court layout; exact match verified; names and types await human review. */
 /* Court.cpp (file name and the g_pCourt name from the assert strings of the debug-build twin): constructor of the court
    object (two polymorphic bases: FUN_0001f06c at +0, FUN_0013fb58 at +0x40, vtables DAT_0030820c / DAT_00308228),
    registers itself as g_pCourt, reserves 16 entries in both lists. Release build of src/sharing_main/court_ctor_0013d738.c
@@ -39,11 +39,8 @@ Court *FUN_00132180(Court *c)
     c->mode = 1;
     c->unk1368 = 0;
     c->unk136c = 0;
-    c->unk1370[0] = -1;
-    c->unk1370[1] = -1;
-    c->unk1370[2] = -1;
-    c->unk1370[3] = -1;
-    c->unk1370[4] = -1;
+    for (int i = 0; i < 5; ++i)
+        c->unk1370[i] = -1;
     c->unk1384[0] = 0;
     c->unk1384[1] = 0;
     c->vec138c.data = 0;

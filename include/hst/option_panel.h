@@ -2,7 +2,9 @@
 #ifndef HST_OPTION_PANEL_H
 #define HST_OPTION_PANEL_H
 
-#define OPTION_SLOT_COUNT 4   /* selectable option slots */
+#include "hst/inp_panes.h"   /* PANE_LIST */
+
+#define OPTION_SLOT_COUNT 4u  /* selectable option slots */
 
 /* Cursor widget created by the panel's layout. */
 typedef struct CursorWidget {
@@ -46,7 +48,7 @@ typedef struct OptionPanel {
   OptionOwner *owner;         /* 0x5c */
   int tick;                   /* 0x60 frames since the panel opened */
   void *pane;                 /* 0x64 layout pane the elements are looked up in */
-  LayoutElem *slots[OPTION_SLOT_COUNT]; /* 0x68 */
+  PANE_LIST(LayoutElem *, slots, OPTION_SLOT_COUNT); /* 0x68 */
   LayoutElem *unk78;          /* 0x78 */
   LayoutElem *unk7c;          /* 0x7c */
   LayoutElem *value;          /* 0x80 */

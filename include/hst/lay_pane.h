@@ -3,6 +3,7 @@
 #define HST_LAY_PANE_H
 
 #include "hst/types.h"
+#include "hst/inp_panes.h"
 
 #define PANE_TIMER_IDLE (-1)  /* timer value while the pane is not animating */
 #define PANE_TIMER_SPLIT 100  /* timer value at which the second easing phase starts */
@@ -39,8 +40,8 @@ typedef struct PaneB {
   u8 unk54;           /* 0x54 */
   char pad55[7];
   int timer;          /* 0x5c frame counter, PANE_TIMER_IDLE when idle */
-  PaneEnt *ent[2];    /* 0x60 */
-  void *handle[3];    /* 0x68 layout handles; the first two are passed to the show/hide helper */
+  PANE_LIST(PaneEnt *, ent, 2); /* 0x60 */
+  PANE_LIST(void *, handle, 3); /* 0x68 layout handles; the first two are passed to the show/hide helper */
   u8 hold;            /* 0x74 */
 } PaneB;
 

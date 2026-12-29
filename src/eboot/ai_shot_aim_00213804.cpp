@@ -1,5 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00213804 end=0x00213b78 symbol=FUN_00213804 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `land` points at the returned temporary itself (a named copy or a const reference builds the arguments of the next call in the other order). */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the vector product is the member operator of the shared Vec4; exact match verified; names and types await human review. */
+#define VEC4_MEMBER_MULTIPLY
 #include "hst/vec4_math.h"
 
 struct Input {
@@ -17,17 +18,9 @@ struct Rule;
 extern "C" {
 extern Rule *DAT_00338b44;
 unsigned FUN_0001342c(void);            /* rand */
-void FUN_00022450(Vec4 *, const Vec4 *, const Vec4 *);
 Vec4 FUN_000ac04c(Player *, Input *, int shot, float *power, float *angle);
 int FUN_000ddd64(Rule *, const Vec4 *, int serve);
 float fabsf(float);
-}
-
-static inline Vec4 operator*(const Vec4 &v, const Vec4 &q)
-{
-    Vec4 r;
-    FUN_00022450(&r, &v, &q);
-    return r;
 }
 
 static inline float Rand01() { return 4.656613e-10f * (float)(int)(FUN_0001342c() & 0xfffff800); }
@@ -44,8 +37,7 @@ extern "C" Vec4 FUN_00213804(Player *self, Input *input, int shot, const Vec4 *t
         float bestZ = 0.0f;
         for (int i = -1; i <= 1; i++) {
             input->stick.z = (float)i;
-            const Vec4 *land = &FUN_000ac04c(self, input, shot, power, angle);
-            pos = *land * self->axis;
+            pos = FUN_000ac04c(self, input, shot, power, angle) * self->axis;
             float distance = fabsf(target->z - pos.z);
             if (nearest > distance) {
                 pos.x = 0.0f;
@@ -60,8 +52,7 @@ extern "C" Vec4 FUN_00213804(Player *self, Input *input, int shot, const Vec4 *t
         nearest = 3.4028235e+38f;
         for (int i = -1; i <= 1; i++) {
             input->stick.x = (float)i;
-            const Vec4 *land = &FUN_000ac04c(self, input, shot, power, angle);
-            pos = *land * self->axis;
+            pos = FUN_000ac04c(self, input, shot, power, angle) * self->axis;
             float distance = fabsf(target->x - pos.x);
             if (nearest > distance) {
                 pos.z = 6.5f * 0.9144f;

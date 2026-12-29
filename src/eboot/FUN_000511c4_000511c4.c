@@ -1,28 +1,30 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000511c4 end=0x00051274 symbol=FUN_000511c4 lang=c99 */
-/* Clone of src/sharing_main/FUN_00051ad8_00051ad8.c (hstclone.py tag u1r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/FUN_00051ad8_00051ad8.c (hstclone.py tag u1r2e): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): store the handle, signed dimensions and reciprocals; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
+
 #include "hst/types.h"
 
 extern int FUN_0004f52c(void *,int,int,int);
 extern int FUN_0004ff14(void *,int,int);
 extern int FUN_0004ff6c(void *,int,int);
-extern void FUN_00051358(u32);
+extern void FUN_00051358(ImageMetrics *);
 extern u32 DAT_00311170;
 
-void FUN_000511c4(int param_1,u32 param_2,u32 param_3)
+void FUN_000511c4(ImageMetrics *self,u32 param_2,u32 param_3)
 {
-  u32 uVar1;
-  
-  FUN_00051358(param_1);
+  int uVar1;
+
+  FUN_00051358(self);
   uVar1 = FUN_0004f52c(&DAT_00311170,param_2,0,param_3);
-  *(u32 *)(param_1 + 4) = uVar1;
+  self->handle = uVar1;
   {
-    int value = *(int *)(param_1 + 4);
+    int value = self->handle;
     uVar1 = FUN_0004ff14(&DAT_00311170,value,0);
   }
-  *(u32 *)(param_1 + 8) = uVar1;
-  uVar1 = FUN_0004ff6c(&DAT_00311170,*(u32 *)(param_1 + 4),0);
-  *(u32 *)(param_1 + 0xc) = uVar1;
-  *(float *)(param_1 + 0x10) = 1.0f / (float)*(int *)(param_1 + 8);
-  *(float *)(param_1 + 0x14) = 1.0f / (float)*(int *)(param_1 + 0xc);
+  self->width = uVar1;
+  uVar1 = FUN_0004ff6c(&DAT_00311170,self->handle,0);
+  self->height = uVar1;
+  self->invWidth = 1.0f / (float)self->width;
+  self->invHeight = 1.0f / (float)self->height;
 }

@@ -1,33 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001c204 end=0x0001c560 symbol=FUN_0001c204 lang=c++ helpers=FUN_0001b918@0x0001b918-0x0001b944 */
-/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6), with the same-file empty debug print placed by helpers=; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the count that another thread changes. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6), with the same-file empty debug print placed by helpers=; corrected by an AI agent (Claude Code, claude-opus-5-6): kept volatile only where another thread writes, and named the writer; the archive and its entries are the shared type; MATCH-PENDING matching idiom: the length is cut to a byte again in the last comparison; exact match verified; names and types await human review. */
+#include "hst/archive.h"
+
 /* Index of a named entry of an archive, or -1. The first call waits until the packed table of names has been read and
    unpacks it. The search first tries the entry after the one that was found last. */
 enum { FILE_MODE_STREAM_A = 2, FILE_MODE_STREAM_B = 3 };
 
-struct Entry {
-    int size;
-    int packedSize;                 /* 0 when the entry is not packed */
-};
-
-struct ArchiveData {
-    int unk00;
-    int count;
-    Entry entries[1];               /* one for each entry, then one for the table of names */
-};
-
-struct Archive {
-    ArchiveData *data;              /* 0x00 */
-    int count;                      /* 0x04 */
-    int unk08;
-    int index;                      /* 0x0c entry that was found last, -1 before the first search */
-    unsigned char *name;            /* 0x10 its name record */
-    char pad14[0x24 - 0x14];
-    unsigned char names[1];         /* 0x24 records: length, hash, characters */
-};
-
 extern "C" {
 extern int DAT_002cfae4;                /* file mode */
-extern volatile int DAT_0030ebd0;       /* bytes read so far */
+extern volatile int DAT_0030ebd0;       /* bytes read so far; volatile: the read thread FUN_0001b944 adds to it */
 extern const char DAT_002cfc04[];       /* "EXB == %d\n" */
 void FUN_002b78f0(void);
 void FUN_002b7958(int microseconds);    /* sceKernelDelayThread */
@@ -84,7 +65,7 @@ extern "C" int FUN_0001c204(Archive *self, const char *name)
         self->index = self->count - 1;
         int offset = (self->count * 2 + 2) * 4;
         WaitLoaded(offset + 8);
-        const Entry *table = &self->data->entries[self->count];
+        const ArchiveEntry *table = &self->data->entries[self->count];
         int size = table->packedSize;
         if (size == 0)
             size = table->size;

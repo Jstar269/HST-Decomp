@@ -1,49 +1,63 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c85f0 end=0x000c8708 symbol=FUN_000c85f0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the camera, the ball and the 3D system come from their shared headers, without casts; exact match verified; names and types await human review.
    Projects the live node's vector (sub+0x10) through two basis calls, then writes a scale into the target's
    field at 0xc0: the flat value when the projected w is non-positive, otherwise the base scale times
    kMax / x when x is inside the range. */
-struct Vec4 { float x, y, z, w; };
-struct Obj {
-  char pad0[0x48];
-  char *p48;
-  char pad4c[0x2f0 - 0x4c];
-  float f2f0;
-};
-struct Sub { char pad[0x10]; float v[4]; };
-struct Tgt { char pad[0xc0]; float f0c0; };
+#include "hst/ball.h"
+#include "hst/model_system.h"
+#include "hst/view_camera.h"
 
-extern "C" void FUN_00050824(void *a, char *b);
-extern "C" void FUN_00022548(Vec4 *dst, void *a, Vec4 *b);
-extern char DAT_00311170;
-extern char *DAT_003313c4;
-extern char *DAT_003386b0;
-extern char DAT_0032b190;
+struct Marker {
+  char pad00[0xc0];
+  float scale;                  /* 0xc0 */
+};
+
+struct MarkerOwner {
+  char pad000[0x48];
+  Marker *marker;               /* 0x48 */
+  char pad04c[0x2f0 - 0x4c];
+  float size;                   /* 0x2f0 */
+};
+
+struct Unk_000c85f0 {
+  char pad00[0x88];
+  Ball *ball;                   /* 0x88 */
+};
+
+extern "C" {
+extern ModelSystem DAT_00311170;
+extern ViewCamera *DAT_003313c4;
+extern Unk_000c85f0 *DAT_003386b0;
 extern float DAT_002d279c;
 extern float DAT_002d27a0;
+void FUN_00050824(ModelSystem *self, ViewCamera *camera);
+void FUN_00022548(Float4 *dst, const Float4x4 *matrix, const Float4 *v);
+}
 
-extern "C" void FUN_000c85f0(Obj *self)
+/* Scales the marker by how far the ball is from the camera: its full size behind the camera, and above the limit on
+   the screen no more than the limit. */
+extern "C" void FUN_000c85f0(MarkerOwner *self)
 {
-  Vec4 v;
-  char *s2;
-  Sub *s1;
-  float f20;
+  Float4 v;
 
-  if (self->p48 == 0)
+  if (self->marker == 0)
     return;
-  s2 = DAT_003313c4;
-  s1 = *(Sub **)(DAT_003386b0 + 0x88);
-  FUN_00050824(&DAT_00311170, s2);
-  f20 = self->f2f0 * DAT_002d279c;
-  v = *(Vec4 *)(s1->v);
-  FUN_00022548(&v, s2 + 0xd0, &v);
-  v.x = f20;
-  FUN_00022548(&v, &DAT_0032b190, &v);
+  ViewCamera *camera = DAT_003313c4;
+  Ball *ball = DAT_003386b0->ball;
+  FUN_00050824(&DAT_00311170, camera);
+  float scale = self->size * DAT_002d279c;
+  v.x = ball->pos.x;
+  v.y = ball->pos.y;
+  v.z = ball->pos.z;
+  v.w = ball->pos.w;
+  FUN_00022548(&v, &camera->matrixA, &v);
+  v.x = scale;
+  FUN_00022548(&v, &DAT_00311170.view, &v);
   if (v.w <= 0.0f) {
-    ((Tgt *)self->p48)->f0c0 = self->f2f0 * DAT_002d279c;
+    self->marker->scale = self->size * DAT_002d279c;
   } else {
     if (v.x <= DAT_002d27a0)
-      f20 = f20 * (DAT_002d27a0 / v.x);
-    ((Tgt *)self->p48)->f0c0 = f20;
+      scale = scale * (DAT_002d27a0 / v.x);
+    self->marker->scale = scale;
   }
 }

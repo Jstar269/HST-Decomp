@@ -1,67 +1,55 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00110adc end=0x00110be0 symbol=FUN_00110adc lang=c99 */
-/* Clone of src/eboot/text_set_relocate_0010ad1c.c (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Relocates a 'TO1' text-set file in place: entry table at +16, each entry holds a pointer table (rebased) whose words are rebased too. Matching idiom: integer address arithmetic `(int)ctx->entries + off` through int* temporaries, declaration order j,i,off,p,q,q2. */
-typedef struct Entry {
-    int *ptrs;
-    int count;
+/* Clone of src/eboot/text_set_relocate_0010ad1c.c (hstclone.py tag c064507): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): typed header, groups and string offsets; exact match verified; names and types await human review. */
+/* One group of strings. In the file both levels hold offsets from its start; loading adds the address of the file. */
+typedef struct TextGroup {
+    int strings;            /* 0x00 table of `count` string offsets */
+    int count;              /* 0x04 */
     int unk8;
-} Entry;
+} TextGroup;
 
-typedef struct Header {
+/* A 'TO1' text file: its header and, behind it, the groups. */
+typedef struct TextFile {
     char magic[4];
     int unk4;
-    int count;
-} Header;
+    int groupCount;         /* 0x08 */
+    int unkc;
+    TextGroup groups[];     /* 0x10 */
+} TextFile;
 
-typedef struct Context {
-    int unk0;
-    char *base;
-    Header *header;
-    Entry *entries;
-} Context;
+typedef struct TextBank {
+    unsigned char ownsBuffer;
+    char *base;             /* 0x04 the loaded file, zero until then */
+    TextFile *file;         /* 0x08 */
+    TextGroup *groups;      /* 0x0c */
+} TextBank;
 
 extern char DAT_0037ff6c[];
 extern void FUN_00012ad0(const char *);
 
-int FUN_00110adc(Context *ctx, char *data)
+/* Takes a loaded text file into the bank and turns its offsets into addresses. */
+int FUN_00110adc(TextBank *bank, char *data)
 {
-    int j;
     int i;
-    int off;
-    int *p;
-    int *q;
-    int *q2;
+    int j;
+    int *string;
 
-    if (ctx->base != 0) {
+    if (bank->base != 0) {
         return 0;
     }
-    ctx->base = data;
-    ctx->header = (Header *)data;
+    bank->base = data;
+    bank->file = (TextFile *)data;
     if (data[0] != 'T' || data[1] != 'O' || data[2] != '1') {
         FUN_00012ad0(DAT_0037ff6c);
         return 0;
     }
-    ctx->entries = (Entry *)(ctx->base + 16);
-    i = 0;
-    if (i < ctx->header->count) {
-        off = 0;
-        do {
-            q = (int *)((int)ctx->entries + off);
-            *q = *q + (int)ctx->base;
-            q2 = (int *)((int)ctx->entries + off);
-            p = (int *)*q2;
-            j = 0;
-            if (j < q2[1]) {
-                do {
-                    j++;
-                    *p = *p + (int)ctx->base;
-                    p++;
-                } while (j < *(int *)(off + (int)ctx->entries + 4));
-            }
-            i++;
-            off += 12;
-        } while (i < ctx->header->count);
+    bank->groups = ((TextFile *)bank->base)->groups;
+    for (i = 0; i < bank->file->groupCount; i++) {
+        bank->groups[i].strings += (int)bank->base;
+        string = (int *)bank->groups[i].strings;
+        for (j = 0; j < bank->groups[i].count; j++) {
+            *string = *string + (int)bank->base;
+            string++;
+        }
     }
     return 1;
 }

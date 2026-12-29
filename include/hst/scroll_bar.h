@@ -44,6 +44,8 @@ struct ScrollBar {
         CHECK_SPRITE;
         return At(sprite_index);
     }
+#else
+    FramePart *GetSprite(int sprite_index) { return At(sprite_index); }
 #endif
 };
 

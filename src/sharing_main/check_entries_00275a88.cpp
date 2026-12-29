@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00275a88 end=0x00275bc8 symbol=FUN_00275a88 lang=c++ */
-/* Clone of src/eboot/check_entries_00264c0c.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: C++ with typed structs, three-flag test with int locals loaded before the first branch (matching idiom: int locals, a uchar local re-normalises with andi), early returns instead of the nested ifs, loop bound as `two ? 2 : 4` with a bool hoisted before the loop, array of four 0x458-byte entries indexed by the loop counter; exact match verified; names and types await human review. */
+/* Clone of src/eboot/check_entries_00264c0c.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; original from Ghidra pseudocode (hstgen.py tag a1); corrected by an AI agent (Codex, gpt-6.3-astra): describe capacity checks and the two or four entry flag tests; exact match verified; names and types await human review. */
 struct G { char pad[0x190]; int f190; };
 struct Mgr;
 extern "C" {

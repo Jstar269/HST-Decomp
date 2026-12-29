@@ -1,24 +1,36 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f0c34 end=0x001f0ca8 symbol=FUN_001f0c34 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly (adapted from the exact EBOOT sibling src/eboot/init_score_pair_001e29e0.c, same instruction shape with this module's addresses): both arms read DAT_00393850 at their top, so the address is materialised first and the value loaded after the 0x3c/0x60 chain (hoisting the read changes the bnel delay-slot copy); exact match verified; names and types await human review. */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): write both fields of the score pane item; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
+
+typedef struct ScorePane {
+    char pad00[0x60];
+    PaneItem *item;
+} ScorePane;
+
+typedef struct ScoreOwner {
+    char pad00[0x3c];
+    ScorePane *pane;
+} ScoreOwner;
+
 extern int DAT_00393850;
 extern unsigned char DAT_003eaaf0;
-extern void FUN_00105470(int);
+extern void FUN_00105470(PaneItem *);
 
-void FUN_001f0c34(int param_1)
+void FUN_001f0c34(ScoreOwner *self)
 {
-    int iVar1;
-    int iVar2;
+    int score;
+    PaneItem *item;
 
-    FUN_00105470(*(int *)(*(int *)(param_1 + 0x3c) + 0x60));
+    FUN_00105470(self->pane->item);
     if (DAT_003eaaf0 == 1) {
-        iVar1 = DAT_00393850 + 1;
-        iVar2 = *(int *)(*(int *)(param_1 + 0x3c) + 0x60);
-        *(int *)(iVar2 + 0x24) = iVar1;
-        *(int *)(iVar2 + 0x28) = iVar1;
+        score = DAT_00393850 + 1;
+        item = self->pane->item;
+        item->unk24 = score;
+        item->unk28 = score;
     } else {
-        iVar1 = DAT_00393850;
-        iVar2 = *(int *)(*(int *)(param_1 + 0x3c) + 0x60);
-        *(int *)(iVar2 + 0x24) = iVar1;
-        *(int *)(iVar2 + 0x28) = iVar1;
+        score = DAT_00393850;
+        item = self->pane->item;
+        item->unk24 = score;
+        item->unk28 = score;
     }
 }

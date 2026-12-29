@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00245c70 end=0x0024627c symbol=FUN_00245c70 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `now` and `mark` are set again for the second comparison of frames, and `span` for the second part; `opt_strength_reduction off`. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the frame of the clock is read into the same variable for both comparisons; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 
 typedef unsigned char u8;
@@ -121,7 +121,7 @@ static inline void StopSounds(Walker *self)
 /* Reacts to an event of the match. */
 extern "C" int FUN_00245c70(Walker *self, int event)
 {
-    int now, mark;
+    int now;
     switch (event) {
     case 0:
         break;
@@ -174,8 +174,7 @@ extern "C" int FUN_00245c70(Walker *self, int event)
     case 14:
         StopSounds(self);
         now = DAT_003386b0->clock->frame;
-        mark = self->endFrame;
-        if (now < mark) {
+        if (now < self->endFrame) {
             if (self->wasSeen) {
                 FUN_00245b04(self);
                 self->seen = 1;
@@ -195,8 +194,7 @@ extern "C" int FUN_00245c70(Walker *self, int event)
             span = mean / self->speed;
             span *= 2;
             now = DAT_003386b0->clock->frame;
-            mark = self->startFrame;
-            int frame = mark + now;
+            int frame = self->startFrame + now;
             self->point = Max(self->startPoint + frame / span, DAT_002f862c);
             unsigned at = self->point % self->points.Size();
             if (at == 0)

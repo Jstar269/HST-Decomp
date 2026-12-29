@@ -1,12 +1,18 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00063854 end=0x00063888 symbol=FUN_00063854 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag sh2); exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; corrected by an AI agent (Claude Code, claude-opus-5-6): the float that the callers pass is a parameter again and goes on to the callee; exact match verified; names and types await human review. */
 
-extern void FUN_00063908();
-extern void FUN_00077d4c();
+extern void FUN_00063908(struct Unk_00063854 *self, int id);
+extern void FUN_00077d4c(int bank, float seconds);
 
-void FUN_00063854(int param_1)
+struct Unk_00063854 {
+    char pad0[4];
+    int bank;               /* 0x04 */
+    char pad8[4];
+    int id;                 /* 0x0c */
+};
+
+void FUN_00063854(struct Unk_00063854 *self, float seconds)
 {
-  FUN_00077d4c(*(u32 *)(param_1 + 4));
-  FUN_00063908(param_1,*(u32 *)(param_1 + 0xc));
+  FUN_00077d4c(self->bank, seconds);
+  FUN_00063908(self, self->id);
 }

@@ -1,17 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002af480 end=0x002af5b0 symbol=FUN_002af480 lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* EXACT. Three findings, the first two general:
-   * LOCAL DECLARATION ORDER SETS THE s/t REGISTERS IN REVERSE. Declaring `struct Elem *src;` before
-     `dst` (assigning src on a separate line afterwards) is what flips dst=v1 into retail's dst=t2 and
-     src=t3 - everything else was already word-identical with 58 differing words before this.
-   * A 16-byte `struct Vec4` member copied as one assignment loads 4 floats then stores 4
-     (`lwc1 x4; swc1 x4`). Retail interleaved 2+2 for this member: model it as TWO `struct Vec2`
-     members and copy each (`dst->t0 = src->t0; dst->t1 = src->t1;`), which is what makes the tail
-     match. Layout is unchanged (t0 at 0x110, t1 at 0x118).
-   * the 26 `struct Pair` block unrolls from ONE `struct Arr26` member assignment; a 308-byte struct
-     assignment or a `char[0x134]` ghost does not unroll.
-   Plus the earlier ones: param_1 must be a POINTER for the loop test's `sltu`, and both the struct
-   member store/load pairs and the `--dst; --src;` order come straight from the pseudocode. */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): use the end of the 100-element array; exact match verified; names and types await human review. */
 struct Pair { int a, b; };
 struct Arr26 { struct Pair v[26]; };
 struct Vec4 { float x, y, z, w; };
@@ -38,15 +26,14 @@ struct Elem {
   int u4;
 };
 
-void FUN_002af480(char *param_1,int param_2)
+void FUN_002af480(struct Elem *param_1,int param_2)
 {
   struct Elem *src;
-  struct Elem *dst = (struct Elem *)((char *)param_1 + 0x7850);
+  struct Elem *dst = param_1 + 100;
 
   src = dst - param_2;
-  int i;
 
-  while (param_1 < (char *)src) {
+  while (param_1 < src) {
     src--;
     dst--;
     dst->f00 = src->f00;

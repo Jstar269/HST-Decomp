@@ -1,58 +1,29 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00044e2c end=0x00044ee4 symbol=FUN_00044e2c lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* steer=pragma:opt_propagation (off, scoped to FUN_00044e2c by #pragma push/pop; found by the 7-decomp pragma sweep; no natural source matched) */
-typedef unsigned char undefined;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned char uchar;
-typedef unsigned char bool;
-typedef unsigned long long undefined8;
-typedef int code();
-#define true 1
-#define false 0
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined4;
+/* Reconstruction by an AI agent (external matching lane), corrected by an AI agent (Claude Code, claude-opus-5-6): a plain loop over the sixteen words of a table row; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the address of each word goes through a local of its own; words[i] and *words++ are 33 words off. */
+#include "hst/types.h"
 
-extern undefined DAT_002cbdc8;
-extern int FUN_00051e04();
+enum { ROW_WORDS = 16 };
 
-#pragma push
-#pragma opt_propagation off
-void FUN_00044e2c(char *param_1,int param_2)
+/* The text surface; only the members that this function uses. */
+typedef struct TextSurface {
+    char pad00000[0x19074];
+    void *unk19074;
+    char pad19078[0x190b0 - 0x19078];
+    int row;                            /* 0x190b0 */
+} TextSurface;
+
+extern u32 DAT_002cbdc8[][ROW_WORDS];
+extern u32 *FUN_00051e04(void *);       /* the words to fill */
+
+/* Copies row `row` of the table to the memory behind unk19074 and keeps the number. */
+void FUN_00044e2c(TextSurface *self, int row)
 {
-  undefined4 *puVar1;
-  int iVar4;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  undefined4 uVar5;
-  
-  puVar1 = (undefined4 *)FUN_00051e04(*(undefined4 *)(param_1 + 0x19074));
-  iVar4 = 0;
-  puVar3 = (undefined4 *)(&DAT_002cbdc8 + param_2 * 0x40);
-  do {
-    uVar5 = *puVar3;
-    iVar4 = iVar4 + 8;
-    puVar2 = puVar1 + 7;
-    *puVar1 = uVar5;
-    puVar1[1] = puVar3[1];
-    puVar1[2] = puVar3[2];
-    puVar1[3] = puVar3[3];
-    puVar1[4] = puVar3[4];
-    puVar1[5] = puVar3[5];
-    puVar1[6] = puVar3[6];
-    puVar1 = puVar1 + 8;
-    *puVar2 = puVar3[7];
-    puVar3 = puVar3 + 8;
-  } while (iVar4 < 0x10);
-  *(int *)(param_1 + 0x190b0) = param_2;
-  return;
-}
-#pragma pop
+    u32 *words = FUN_00051e04(self->unk19074);
+    int i;
 
-// NEAR MISS: 2 words differ at +0x40 and +0x4c; retail loads the first copied word into v1, this source uses a0.
-// near miss from lane u1r2-0 (unreviewed)
+    for (i = 0; i < ROW_WORDS; i++) {
+        u32 *word = words++;
+        *word = DAT_002cbdc8[row][i];
+    }
+    self->row = row;
+}

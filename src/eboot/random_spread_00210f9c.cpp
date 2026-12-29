@@ -1,14 +1,16 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00210f9c end=0x002111cc symbol=FUN_00210f9c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `goto done` to the one shared return (an early `return` drops retail's unthreaded `b; nop` after the last clamp); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the roll against the stats is an inline predicate, so the function is one if/else without a goto; exact match verified; names and types await human review. */
 // Base width 4.1148 / 5.4864 (13.5 ft / 18 ft in metres) picked by the DAT_00338b44 +0x45 flag.
 // With p != 0 a random roll against max(DAT_002efa88, sum of the two +0xa4 stats) * 0.01 returns
 // width * p directly; otherwise the width is reduced by max(bound, short stat sum) * 0.01 (stats
 // +0xaa when FUN_000a8494(s, s + 0x580) is set, +0xa8 otherwise), scaled by 2/3 and returned as
-// p * w plus a random offset in [-w/2, w/2]. The clamps are inline Max helpers taking the bound by
-// const reference (retail's double lwc1 of each bound); MaxI converts the short sum inside.
+// p * w plus a random offset in [-w/2, w/2].
 struct Cfg { char pad[0x45]; unsigned char f45; };
 struct Stat { char pad[0xa4]; float fa4; short fa8; short faa; };
-struct Plr;
+struct Plr {
+    char pad[0x580];
+    char f580[4];
+};
 
 extern "C" {
 extern Cfg *DAT_00338b44;
@@ -41,25 +43,27 @@ static inline float RandRange(float lo, float hi)
     return lo + (hi - lo) * 4.656613e-10f * (float)(int)(FUN_0001342c() & 0xfffff800);
 }
 
+/* A roll against the summed stats, but at least the base chance. */
+static inline bool RollAgainstStats(Plr *s)
+{
+    float chance = Max(DAT_002efa88, FUN_00215a58(s)->fa4 + FUN_00215a20(s)->fa4);
+    return Rand01() < chance * 0.01f;
+}
+
 extern "C" float FUN_00210f9c(Plr *s, float p)
 {
     float w = DAT_00338b44->f45 != 0 ? 4.1148f : 5.4863997f;
-    float m;
-
-    if (p != 0.0f) {
-        m = Max(DAT_002efa88, FUN_00215a58(s)->fa4 + FUN_00215a20(s)->fa4);
-        if (Rand01() < m * 0.01f) {
-            w *= p;
-            goto done;
-        }
+    if (p != 0.0f && RollAgainstStats(s)) {
+        w *= p;
+    } else {
+        float m;
+        if (FUN_000a8494(s, s->f580) != 0)
+            m = MaxI(DAT_002efa8c, FUN_00215a58(s)->faa + FUN_00215a20(s)->faa);
+        else
+            m = MaxI(DAT_002efa90, FUN_00215a58(s)->fa8 + FUN_00215a20(s)->fa8);
+        w -= m * 0.01f;
+        w *= 0.6666667f;
+        w = p * w + RandRange(-w * 0.5f, w * 0.5f);
     }
-    if (FUN_000a8494(s, (char *)s + 0x580) != 0)
-        m = MaxI(DAT_002efa8c, FUN_00215a58(s)->faa + FUN_00215a20(s)->faa);
-    else
-        m = MaxI(DAT_002efa90, FUN_00215a58(s)->fa8 + FUN_00215a20(s)->fa8);
-    w -= m * 0.01f;
-    w *= 0.6666667f;
-    w = p * w + RandRange(-w * 0.5f, w * 0.5f);
-done:
     return w;
 }

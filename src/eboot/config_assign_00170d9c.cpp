@@ -1,5 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00170d9c end=0x00170ebc symbol=FUN_00170d9c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): use CharacterMenu ability lookup and the scene configuration; exact match verified; names and types await human review. */
+#include "hst/character_menu.h"
 
 struct V3s_00097b2c { short x, y, z; };
 struct S_00097b2c {
@@ -46,20 +47,30 @@ struct S_00170d9c : public S_00097b2c {
 
 extern S_00170d9c DAT_00341a10;
 
+typedef struct SceneData {
+    char pad00[0x648];
+    S_00170d9c config;
+} SceneData;
+
+typedef struct Scene {
+    char pad00[0x40];
+    SceneData *data;
+} Scene;
+
 extern "C" {
-extern char *DAT_003386c8;
-void *FUN_0016b164(char *self);
+extern Scene *DAT_003386c8;
+int FUN_0016b164(void);
 void FUN_001c184c(int a, void *b, int c);
-void FUN_00170d9c(char *self);
+void FUN_00170d9c(CharacterMenu *self);
 }
 
-void FUN_00170d9c(char *self)
+void FUN_00170d9c(CharacterMenu *self)
 {
-  void *r = FUN_0016b164(self);
-  r = ((void *(*)(void *))*(void **)(self + 0x3e8))(r);
-  FUN_001c184c(0, r, *(int *)(self + 0x8c));
+  int id = FUN_0016b164();
+  MenuAbility *r = self->GetAbility(id);
+  FUN_001c184c(0, r, self->failedState);
   if (DAT_003386c8 == 0)
     return;
-  S_00170d9c *s = (S_00170d9c *)(*(char **)(DAT_003386c8 + 0x40) + 0x648);
+  S_00170d9c *s = &DAT_003386c8->data->config;
   *s = DAT_00341a10;
 }

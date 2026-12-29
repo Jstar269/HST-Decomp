@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0025e930 end=0x0025fa68 symbol=FUN_0025e930 lang=c++ data=0x003a4a24 helpers=FUN_0025e904@0x0025e904-0x0025e930 */
-/* Reconstruction by an AI agent: port of exhibition_pick_0024e6cc.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the table goes through an enum handle and `level--` stands alone. */
+/* Reconstruction by an AI agent: port of exhibition_pick_0024e6cc.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the table is picked with `singles ? 0 : 1`, read through the save data directly; exact match verified; names and types await human review. */
 /* Picks the opponent of an exhibition match, and the partner in doubles: a random character that is free, and one of the
    records of its level, weighted by the progress so far. Then it fills the match record. */
 
@@ -162,20 +162,11 @@ static inline int Clamp(const int &v, const int &lo, const int &hi) { return v <
 
 inline int ExhTable::Level(int singles, int index) const
 {
-    unsigned char group = (singles != 0) ^ 1;
-    int level = groups[group].rows[index].level;
-    level--;
+    int level = groups[singles ? 0 : 1].rows[index].level - 1;
     return Max(level, DAT_003a4910);
 }
 
 inline int ExhTable::Current() const { return Level(DAT_003a490c, DAT_003f3ab0); }
-
-/* Address of the table, passed on as a handle. */
-enum TableHandle { NO_TABLE = 0, LAST_TABLE = 0x7fffffff };
-
-static inline TableHandle Table() { return (TableHandle)&DAT_003ea8e8->exhibition; }
-
-static inline int CurrentLevel(TableHandle table) { const ExhTable *t = (const ExhTable *)table; return t->Current(); }
 
 static inline bool InRange(short id)
 {
@@ -226,7 +217,7 @@ extern "C" void FUN_0025e930(int a, int b, int c)
     }
 
     int total = 0;
-    int lv = CurrentLevel(Table());
+    int lv = DAT_003ea8e8->exhibition.Current();
     switch (DAT_003a4908) {
     case 0:
         DAT_003f3abc = 0;

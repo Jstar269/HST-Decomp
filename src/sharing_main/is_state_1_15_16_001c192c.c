@@ -1,16 +1,18 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c192c end=0x001c1978 symbol=FUN_001c192c lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: range test rewritten as a switch with a result local, and the negative-index fallback as a ternary; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent (Codex, gpt-6.3-astra): select the stage sound or its fallback; exact match verified; names and types await human review. */
+#include "hst/sound_mgr.h"
+
 #include "hst/types.h"
 
-u32 FUN_001c192c(int *param_1)
+u32 FUN_001c192c(SoundMgrHolder *self)
 {
-  int iVar1;
+  int stage;
   int r;
 
-  iVar1 = *(int *)(*param_1 + 0x79c);
-  iVar1 = (iVar1 < 0) ? *(int *)(*param_1 + 0x7a0) : iVar1;
+  stage = self->mgr->stage_id;
+  stage = (stage < 0) ? self->mgr->fallback_id : stage;
   r = 0;
-  switch (iVar1) {
+  switch (stage) {
   case 1:
   case 0xf:
   case 0x10:

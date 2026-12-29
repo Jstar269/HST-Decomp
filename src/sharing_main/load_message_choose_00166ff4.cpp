@@ -1,7 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166ff4 end=0x00167c40 symbol=FUN_00166ff4 lang=c++ helpers=FUN_001665c8@0x001665c8-0x001665f4 */
-/* Reconstruction by an AI agent: port of load_message_choose_0015aa1c.cpp from the other module, addresses taken from the disassembly; exact match verified; the empty variadic print function FUN_001665c8 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
+/* Reconstruction by an AI agent: port of load_message_choose_0015aa1c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; the empty variadic print function FUN_001665c8 is defined static in front (its known register use decides the registers around the call) and placed by helpers=; names and types await human review. */
 /* Chooses the hint that is shown while the game loads (the texts call it "Loadmes Calc"): collects the hints whose
    conditions fit in three lists (forced, not seen yet, seen), then takes the heaviest forced one or draws one. */
+#include "hst/player_setup.h"
 #define LookedUpdate FUN_00169698
 #define HintGet FUN_00169290
 #define HasItem FUN_0023ba3c
@@ -65,12 +66,6 @@ struct Hint {
 struct Profile {
     char pad0000[0x1380];
     int matches;            /* 0x1380 */
-};
-
-struct PlayerSetup {
-    char pad00[0x22];
-    short racket;           /* 0x22 */
-    char pad24[0x120 - 0x24];
 };
 
 struct Options {
@@ -214,7 +209,7 @@ extern "C" int FUN_00166ff4(LoadMessages *self)
         met |= NEED_LEVEL_6;
     if (level >= 7)
         met |= NEED_LEVEL_7;
-    if (((PlayerSetup *)&OPTIONS)[CurrentPlayer()].racket / 10 == 50)
+    if (((PlayerSetup *)&OPTIONS)[CurrentPlayer()].unk22 / 10 == 50)
         met |= NEED_RACKET;
     if (matches >= 10)
         met |= NEED_TEN_MATCHES;

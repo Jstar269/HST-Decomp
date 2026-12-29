@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e166c end=0x000e1b54 symbol=FUN_000e166c lang=c++ */
-/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft (lane q8, after lane p5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the fastest serve is reached through a getter of the tally and an accessor that holds the player array in a local, and it is spelled out twice (a reference to it folds the array's offset into the field's). */
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from the near draft (lane q8, after lane p5); corrected by an AI agent (Claude Code, claude-opus-5-6): every access goes through the getter of the tally and the operator[] of the players' list; exact match verified; names and types await human review. */
 /* Twin of src/eboot/stroke_tally_update_000dd524.cpp, debug build: the grade index is checked. */
 /* Books a finished point in the match tally: the user's own counters (aces, returns, winners by timing grade), the longest rally and the counters of the player who hit last. */
 #define PLAYER_COUNT 4
@@ -19,10 +19,15 @@ struct PlayerTally {
     int by_kind[3];         /* 0x50 points by kind of stroke */
 };
 
+/* The tallies of the players. */
+struct TallyList {
+    PlayerTally item[PLAYER_COUNT];
+    PlayerTally &operator[](int i) { return item[i]; }
+};
+
 struct MatchTally {
     char pad000[0x54];
-    PlayerTally player[PLAYER_COUNT];   /* 0x054 */
-    PlayerTally &At(int n) { PlayerTally *entries = player; return entries[n]; }
+    TallyList player;                   /* 0x054 */
     char pad1c4[0x18];
     unsigned longest_rally;             /* 0x1dc */
     char pad1e0[4];
@@ -94,57 +99,56 @@ extern "C" void FUN_000e166c(PointRecord *self, int winner)
     if (winner == FUN_00089f84(DAT_003e19f0)->index && self->strokes > 0) {
         if (self->strokes == 1) {
             if (self->unk8c == 1 && self->unk64)
-                DAT_003e19f0->tally->unk1e8++;
+                DAT_003e19f0->Tally()->unk1e8++;
         } else {
             if (self->unk64 || self->unkac == 0)
-                DAT_003e19f0->tally->unk1e4++;
+                DAT_003e19f0->Tally()->unk1e4++;
             if (DAT_003ea5c4 >= self->timing && self->timing >= DAT_003ea5c8) {
-                DAT_003e19f0->tally->graded++;
+                DAT_003e19f0->Tally()->graded++;
                 int count = DAT_003ea5c4 - DAT_003ea5c8 + 1;
                 HST_ASSERT(count <= GRADE_COUNT - 1, DAT_0037d81c, 1161);
                 int grade = DAT_003ea5c4 - self->timing;
                 HST_ASSERT(grade >= 0 && grade < count, DAT_0037d838, 1163);
-                DAT_003e19f0->tally->by_grade[grade]++;
+                DAT_003e19f0->Tally()->by_grade[grade]++;
             }
             if (self->unk84)
-                DAT_003e19f0->tally->unk200++;
+                DAT_003e19f0->Tally()->unk200++;
             if (!self->unk84 && self->unk61 && (self->unk94 ^ 1) == self->unk9c)
-                DAT_003e19f0->tally->unk204++;
+                DAT_003e19f0->Tally()->unk204++;
         }
     }
 
     if (self->server == winner) {
-        unsigned &longest = DAT_003e19f0->tally->longest_rally;
-        unsigned best = longest;
-        longest = Max(best, self->strokes / 2);
+        unsigned longest = DAT_003e19f0->Tally()->longest_rally;
+        DAT_003e19f0->Tally()->longest_rally = Max(longest, self->strokes / 2);
     }
     if (self->strokes == 1 && self->unk64) {
-        DAT_003e19f0->Tally()->At(winner).fastest_serve = Max(DAT_003e19f0->Tally()->At(winner).fastest_serve, self->serve_speed);
+        DAT_003e19f0->Tally()->player[winner].fastest_serve = Max(DAT_003e19f0->Tally()->player[winner].fastest_serve, self->serve_speed);
     }
     if (self->unk65)
-        DAT_003e19f0->tally->player[winner].unk30++;
+        DAT_003e19f0->Tally()->player[winner].unk30++;
     if (self->strokes >= 2 && self->unk70)
-        DAT_003e19f0->tally->player[winner].unk44++;
+        DAT_003e19f0->Tally()->player[winner].unk44++;
     if (self->unk66)
-        DAT_003e19f0->tally->player[winner].unk40++;
+        DAT_003e19f0->Tally()->player[winner].unk40++;
     if (self->unk6c != 1) {
         switch (self->kind) {
         case 0:
-            DAT_003e19f0->tally->player[winner].by_kind[0]++;
+            DAT_003e19f0->Tally()->player[winner].by_kind[0]++;
             break;
         case 1:
-            DAT_003e19f0->tally->player[winner].by_kind[1]++;
+            DAT_003e19f0->Tally()->player[winner].by_kind[1]++;
             break;
         case 2:
-            DAT_003e19f0->tally->player[winner].by_kind[2]++;
+            DAT_003e19f0->Tally()->player[winner].by_kind[2]++;
             break;
         }
     }
     if (self->strokes > 0) {
-        DAT_003e19f0->tally->player[winner].points++;
+        DAT_003e19f0->Tally()->player[winner].points++;
         if (self->strokes == 1)
-            DAT_003e19f0->tally->player[winner].unk38++;
+            DAT_003e19f0->Tally()->player[winner].unk38++;
         if (self->strokes == 2)
-            DAT_003e19f0->tally->player[winner].unk3c++;
+            DAT_003e19f0->Tally()->player[winner].unk3c++;
     }
 }

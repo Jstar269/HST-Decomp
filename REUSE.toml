@@ -301,17 +301,6 @@ SPDX-License-Identifier = "LicenseRef-Newlib-Sun-fdlibm"
 
 [[annotations]]
 path = [
-  "wip/ieee754_powf_00008544.c",
-]
-precedence = "override"
-SPDX-FileCopyrightText = [
-  "Copyright (C) 1993 by Sun Microsystems, Inc.",
-  "2026 Jstar269 and contributors",
-]
-SPDX-License-Identifier = "LicenseRef-Newlib-Sun-fdlibm AND CC0-1.0"
-
-[[annotations]]
-path = [
   "src/eboot/__ieee754_acosf_00007804.c",
   "src/eboot/__ieee754_atan2f_00007b40.c",
   "src/eboot/__ieee754_expf_00007d8c.c",

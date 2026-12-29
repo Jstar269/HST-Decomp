@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c92ac end=0x001c96c0 symbol=FUN_001c92ac lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: MinElement of hst/target_list.h takes the addresses of its temporary arguments, which gives their retail stack slots. Tried: references and values in one to seven layers at inline depths 3 to 8, which give other slots or fewer words. */
 /* Looks for the nearest target in front of the player and shows or hides its name display: the display opens when
    the target is within 1.5 (and the caller allows it) and closes when no target is left. */
 #pragma inline_depth(8)

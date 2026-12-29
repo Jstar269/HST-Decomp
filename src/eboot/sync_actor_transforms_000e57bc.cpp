@@ -63,9 +63,7 @@ extern "C" void FUN_000e57bc(XformOwner *self)
   if (0 < age) {
     age = age + 1;
     self->age = age;
-    if (age < 3) {
-    }
-    else {
+    if (age >= 3) {
       /* after a few ticks release both children */
       dead = self->childA;
       if (dead != 0) {

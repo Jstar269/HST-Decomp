@@ -42,6 +42,8 @@ struct OverlayMarksRef {
 struct MatchRules {
     char pad00[0x45];
     unsigned char doubles;              /* 0x45 */
+    bool IsDoubles() const { return doubles != 0; }
+    bool IsSingles() const { return !IsDoubles(); }
 };
 
 #endif

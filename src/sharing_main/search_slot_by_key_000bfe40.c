@@ -1,65 +1,65 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bfe40 end=0x000c012c symbol=FUN_000bfe40 lang=c99 data=0x0037bd0c */
-/* Clone of src/eboot/search_slot_by_key_000bc99c.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037bd0c-0x0037bd1d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: result variable r merged at a `done:` label (goto) so the -1 shares the loop counter's register; names and types await human review. */
-typedef struct { char c[6]; } Str6;
-typedef struct { Str6 name; unsigned char used; } Slot;
-typedef struct {
-  char pad[0x38];
-  Str6 key;
-  char pad1[0x58 - 0x3e];
-  Slot slots[16];
-  int vals[16];
-  char pad2[0x190 - 0x108];
-  int count;
-  int pad3;
-  int found;
-  char pad4[0x21c - 0x19c];
-  unsigned char flags[16];
-} Obj;
-typedef struct { int f0, f1, f2, f3, f4; } Hdr;
-typedef struct { int f0, f1, f2; unsigned char f3; } Item;
-extern Str6 DAT_003e1dfc;
-extern int FUN_0001100c(void *, void *, int);
+/* Clone of src/eboot/search_slot_by_key_000bc99c.c (hstclone.py tag c21sn6s): addresses substituted; corrected by an AI agent (Codex, GPT-6): search the session member table by name and stop at the first match; corrected by an AI agent (Claude Code, claude-opus-5-6): search the member table in an inline function; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x0037bd0c-0x0037bd1d) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+#include "hst/member_session.h"
+
+/* Wire header of the member packet (field 1 is the total size, field 4 the entry count). */
+typedef struct PacketHeader {
+  int unk0;
+  int size;
+  int unk8;
+  int unkc;
+  int entry_count;
+} PacketHeader;
+
+/* One received member entry. */
+typedef struct PacketEntry {
+  int unk0;
+  int unk4;
+  int param;
+  unsigned char flag;
+} PacketEntry;
+
+enum { HEADER_SIZE = 20, ENTRY_SIZE = 16 };
+
+extern MemberName DAT_003e1dfc;
+extern int FUN_0001100c(const void *, const void *, int);
 extern void *FUN_00011090(void *, void *, int);
 extern void FUN_000bd6f0(char *);
-extern void FUN_000becfc(Obj *, Item *, int, int, int);
+extern void FUN_000becfc(MemberSession *, PacketEntry *, int, int, int);
 
-void FUN_000bfe40(Obj *o, char *src)
+/* Index of the occupied member whose name is `key`, -1 if there is none. */
+static inline int FindMember(MemberSession *session, const MemberName *key)
+{
+  int n;
+  for (n = 0; n < MEMBER_MAX; n++) {
+    if (session->members[n].used != 0 && FUN_0001100c(&session->members[n].name, key, 6) == 0)
+      return n;
+  }
+  return -1;
+}
+
+void FUN_000bfe40(MemberSession *session, char *src)
 {
   int i;
-  Hdr h;
-  Item it;
-  for (i = 0; i < 16; i++) {
-    o->slots[i].name = DAT_003e1dfc;
-    o->slots[i].used = 0;
-    o->vals[i] = 0;
+  PacketHeader hdr;
+  PacketEntry entry;
+  /* clear the member table */
+  for (i = 0; i < MEMBER_MAX; i++) {
+    session->members[i].name = DAT_003e1dfc;
+    session->members[i].used = 0;
+    session->values[i] = 0;
   }
-  h.f0 = 0;
-  FUN_00011090(&h, src, 20);
-  src += 20;
-  if (h.f1 == h.f4 * 16 + 20) FUN_000bd6f0("recv mbr pkt ok\n");
-  o->count = h.f4;
-  for (i = 0; i < h.f4; i++) {
-    FUN_00011090(&it, src, 16);
-    src += 16;
-    FUN_000becfc(o, &it, 0, 0, it.f2);
-    o->flags[i] = it.f3;
+  hdr.unk0 = 0;
+  FUN_00011090(&hdr, src, HEADER_SIZE);
+  src += HEADER_SIZE;
+  if (hdr.size == hdr.entry_count * ENTRY_SIZE + HEADER_SIZE) FUN_000bd6f0("recv mbr pkt ok\n");
+  session->count = hdr.entry_count;
+  for (i = 0; i < hdr.entry_count; i++) {
+    FUN_00011090(&entry, src, ENTRY_SIZE);
+    src += ENTRY_SIZE;
+    FUN_000becfc(session, &entry, 0, 0, entry.param);
+    session->flags[i] = entry.flag;
   }
-  {
-    char *key = (char *)o + 0x38;
-    int n = 0;
-    unsigned char *p = (unsigned char *)o;
-    int r;
-    do {
-      if (p[0x5e] != 0 && FUN_0001100c(p + 0x58, key, 6) == 0) {
-        r = n;
-        goto done;
-      }
-      n++;
-      p += 7;
-    } while (n < 16);
-    r = -1;
-  done:
-    o->found = r;
-  }
+  MemberName *key = &session->key;
+  session->found = FindMember(session, key);
 }

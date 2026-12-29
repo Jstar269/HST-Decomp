@@ -1,6 +1,7 @@
 # Contributing
 
-Contributions are welcome: matched functions, near misses with notes, compiler lessons, tool fixes and documentation.
+Contributions are welcome: cleaner sources (typed structs, better names), compiler lessons, tool fixes and documentation.
+The game's own functions all have a matching source; [docs/ROADMAP.md](docs/ROADMAP.md) says what is left.
 This guide covers what you need, how a function is matched and checked, and what a pull request must contain.
 Contributions are licensed as [Licensing](docs/GUIDE.md#licensing) in the project guide says: CC0-1.0 (a
 public-domain dedication) for `src/`, `wip/` and `symbols/`, MIT for the tools, documentation and headers. By opening a
@@ -106,15 +107,20 @@ These hold for every file, commit, pull request, issue and comment, here and any
 
 ## Method
 
-1. **Pick a function.** `python tools/hstfamilies.py` ranks unmatched clone families (code identical apart from
-   addresses): one match unlocks the whole family, because `hstclone.py` propagates it. For single functions,
-   claim one first using the "A function to match" issue form. The maintainer’s campaign uses `hstqueue.py` to
-   prepare batches from the same pool. A batch lists the Ghidra pseudocode path and, when available, the best
-   generated candidate (`best_generated.source`). Run `hstqueue.py` only when the maintainer asks.
-   The near misses in `wip/` are good leads; their trailing comments say what differs. New here? Take a
-   function from an open [good first issue](https://github.com/Jstar269/hst-decomp/labels/good%20first%20issue)
-   instead: those are held for new contributors (`data/starter-issues.json`), so the maintainer's tools and agents
-   leave them alone while you work. Say in the issue which one you are taking.
+1. **Pick a function.** Most of the work left is to make matching sources clean while they stay EXACT:
+   `python tools/hstclean.py --list offset-cast` names the sources that still reach a field through a fixed-offset cast,
+   and `--list match-pending` those with a matching idiom that waits for a real fix. Claim one first with the "A function
+   to match or clean up" issue form. The functions that no source matches yet are library code
+   ([docs/ROADMAP.md](docs/ROADMAP.md)), and reconstructions of Sony's SDK are not accepted here (see the compiler
+   notes); `python tools/hstfamilies.py` ranks them by clone family (code identical apart from addresses), and one match
+   unlocks the whole family, because `hstclone.py` propagates it. The maintainer’s campaign uses `hstqueue.py` to
+   prepare batches from the same pool. A batch lists the Ghidra pseudocode path and, when available, the best generated
+   candidate (`best_generated.source`). Run `hstqueue.py` only when the maintainer asks.
+   The near misses in `wip/` are leads; their trailing comments say what differs, and
+   `python tools/hstattempts.py superseded` names the ones a source has overtaken. An open
+   [good first issue](https://github.com/Jstar269/hst-decomp/labels/good%20first%20issue), when there is one, holds its
+   functions for new contributors (`data/starter-issues.json`): the maintainer's tools and agents leave them alone while
+   you work. Say in the issue which one you are taking.
 2. **Read the code.** `python tools/hstdis.py 0xADDR` prints the retail disassembly of any reviewed function, so look at
    the callees and callers too: they tell you types, argument counts and what a call returns. The Ghidra pseudocode
    is advisory and often wrong in detail (see the compiler notes below).

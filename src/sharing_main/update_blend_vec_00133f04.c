@@ -1,43 +1,28 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00133f04 end=0x00133f7c symbol=FUN_00133f04 lang=c99 */
-/* Clone of src/eboot/update_blend_vec_00128c94.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag p128a/v2) corrected by an AI agent: used a four-word float output local with an explicit pad; exact match verified; names and types await human review. */
-typedef unsigned char undefined;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned char uchar;
-typedef unsigned char bool;
-typedef unsigned long long undefined8;
-typedef int code();
-#define true 1
-#define false 0
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef float undefined4;
+/* Clone of src/eboot/update_blend_vec_00128c94.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag p128a/v2) corrected by an AI agent: used a four-word float output local with an explicit pad; readability pass; exact match verified; names and types await human review. */
+#include "hst/avatar_move.h"
 
-extern float FUN_0000c6f4(float param_1,float param_2);
-struct Vec4 { float x, y, z; undefined4 pad; };
-extern void FUN_00022540(struct Vec4 *, undefined1 (*) [12]);
+extern float FUN_0000c6f4(float x, float z); /* heading from a horizontal direction */
+extern void FUN_00022540(Float4 *, Float4 *); /* normalise */
 
-void FUN_00133f04(int param_1,undefined1 (*param_2) [12],int param_3)
+/* Updates the heading from a movement direction; with reset == 0 the reference position is refreshed as well. */
+void FUN_00133f04(AvatarMove *self,Float4 *direction,int reset)
 {
-  float fVar1;
-  struct Vec4 local_10;
+  float heading;
+  Float4 unit;
   
-  *(undefined4 *)(param_1 + 0x1e8) = *(undefined4 *)(param_1 + 0x1e4);
-  FUN_00022540(&local_10,param_2);
-  local_10.pad = 0;
-  fVar1 = FUN_0000c6f4(local_10.x,local_10.z);
-  *(float *)(param_1 + 0x1e4) = fVar1;
-  if (param_3 == 0) {
-    *(undefined4 *)(param_1 + 0x1d0) = *(undefined4 *)(param_1 + 0x1b0);
-    *(undefined4 *)(param_1 + 0x1d4) = *(undefined4 *)(param_1 + 0x1b4);
-    *(undefined4 *)(param_1 + 0x1d8) = *(undefined4 *)(param_1 + 0x1b8);
-    *(undefined4 *)(param_1 + 0x1dc) = *(undefined4 *)(param_1 + 0x1bc);
-    *(undefined1 *)(param_1 + 0x1e0) = 0;
+  self->prev_angle = self->angle;
+  FUN_00022540(&unit,direction);
+  unit.w = 0;
+  heading = FUN_0000c6f4(unit.x,unit.z);
+  self->angle = heading;
+  if (reset == 0) {
+    self->ref_pos.x = self->pos.x;
+    self->ref_pos.y = self->pos.y;
+    self->ref_pos.z = self->pos.z;
+    self->ref_pos.w = self->pos.w;
+    self->active = 0;
   }
   return;
 }

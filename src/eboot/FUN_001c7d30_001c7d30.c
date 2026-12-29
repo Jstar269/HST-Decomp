@@ -15,7 +15,13 @@ typedef struct Setup {
   u8 unke2;        /* 0xe2 */
 } Setup;
 
-extern u8 * DAT_0033b574;
+/* Global object; only the member at 0x1320 is used here. */
+typedef struct EventHost {
+  char pad00[0x1320];
+  char unk1320[4]; /* 0x1320 */
+} EventHost;
+
+extern EventHost * DAT_0033b574;
 extern char DAT_002eaa14[];
 extern char DAT_0034179c[];
 extern char * FUN_00014d64();
@@ -33,9 +39,9 @@ void FUN_001c7d30(Setup *self,u32 a,u32 b,u32 c, u8 flag)
   self->unkdc = c;
   self->unke2 = flag;
   if (DAT_0033b574 != 0) {
-    result = FUN_00287418(DAT_0033b574 + 0x1320);
+    result = FUN_00287418(DAT_0033b574->unk1320);
     if (result != 0) {
-      result = FUN_00287460(DAT_0033b574 + 0x1320);
+      result = FUN_00287460(DAT_0033b574->unk1320);
       if (result != 0) {
         result = (int)(FUN_00014d64(result,DAT_002eaa14));
         self->unke0 = result != 0;

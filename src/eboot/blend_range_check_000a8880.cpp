@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a8880 end=0x000a8c18 symbol=FUN_000a8880 lang=c++ */
-/* Clone of src/sharing_main/blend_range_check_000ab274.cpp (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Same blend-factor arithmetic as src/sharing_main/blend_factor_000aacac.cpp but expanded flat (an inline copy of it gave the wrong FP callee-saved numbering). Matching idioms: locals declared in the order v, y, x ... w2, w1 (earlier-declared float = higher callee-saved register), the comparison stored in a bool before the branch, max/min const-reference helpers as in check_motion_limits_000ac53c.cpp. */
+/* Clone of src/sharing_main/blend_range_check_000ab274.cpp (hstclone.py tag c17b203): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): read both range factors through the player parameter getter; exact match verified; names and types await human review. */
+#include "hst/chara_player.h"
+
 extern "C" {
 extern const float DAT_002d46a4;
 extern const float DAT_002d46a8;
@@ -14,7 +14,7 @@ extern float DAT_0034129c;
 extern void FUN_00022434(void *dst, int, int);
 extern int FUN_000a8de0(void *, int, int, unsigned char);
 extern int FUN_000aaae4(void *, int, int, unsigned char, int, int, int);
-extern char *FUN_000b3c68(void *obj);
+extern PlayerRangeParam *FUN_000b3c68(CharaPlayer *obj);
 extern float FUN_001621c0(char *, int);
 extern float FUN_0016442c(void *, int);
 extern float FUN_00164474(void *, int);
@@ -47,14 +47,8 @@ struct Vec4 {
     float x, y, z, w;
 };
 
-struct Obj {
-    char pad00[0x150];
-    int f150;
-    char pad154[0x440 - 0x154];
-    int f440;
-};
 
-extern "C" int FUN_000a8880(Obj *param_1, int param_2, int param_3, unsigned char param_4, int param_5) {
+extern "C" int FUN_000a8880(CharaPlayer *param_1, int param_2, int param_3, unsigned char param_4, int param_5) {
     Vec4 local_10;
     Vec4 local_20;
     float v;
@@ -70,7 +64,7 @@ extern "C" int FUN_000a8880(Obj *param_1, int param_2, int param_3, unsigned cha
     FUN_00022434(&local_20, param_2, param_3);
     local_10 = local_20;
 
-    if (param_4 == (param_1->f150 == 0)) {
+    if (param_4 == (param_1->unk150 == 0)) {
         local_10.x = max(DAT_002d46a4, local_10.x);
     } else {
         local_10.x = min(DAT_002d46a8, local_10.x);
@@ -98,12 +92,12 @@ extern "C" int FUN_000a8880(Obj *param_1, int param_2, int param_3, unsigned cha
         }
         res = Min(q, DAT_002d46ac);
     }
-    w1 = FUN_00164474(FUN_000b3c68(param_1), param_1->f440) * 0.01f;
-    w2 = FUN_0016442c(FUN_000b3c68(param_1), param_1->f440) * 0.01f;
-    blend = (1.0f - (w2 + res * (w1 - w2))) * (*(float *)(FUN_000b3c68(param_1) + 0x2c) * 0.01f);
+    w1 = FUN_00164474(FUN_000b3c68(param_1), param_1->unk440) * 0.01f;
+    w2 = FUN_0016442c(FUN_000b3c68(param_1), param_1->unk440) * 0.01f;
+    blend = (1.0f - (w2 + res * (w1 - w2))) * (FUN_000b3c68(param_1)->range2c * 0.01f);
     cond1 = fabsf(x) < blend;
     if (cond1) {
-        float neg = -(*(float *)(FUN_000b3c68(param_1) + 0x24) * 0.01f);
+        float neg = -(FUN_000b3c68(param_1)->range24 * 0.01f);
         if (check_range(y, neg) && FUN_000a8de0(param_1, param_2, param_3, param_4) == 0 &&
             FUN_000aaae4(param_1, param_2, param_3, param_4, param_5, 1, 0) == 0) {
             return 1;

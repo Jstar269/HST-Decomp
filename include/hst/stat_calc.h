@@ -4,8 +4,8 @@
 
 #define STAT_REC_SIZE 0x22c /* size of one stat record in the record table */
 #define STAT_LIMIT_COUNT 5  /* stats with a limit column */
-#define RANK_ROW_SIZE 0x14  /* bytes per rank row of the bonus table */
-#define RANK_BONUS_BASE 0xf0 /* offset of the first stat's bonus within a rank row */
+#define STAT_RANK_COUNT 30  /* ranks with a row of bonuses */
+#define STAT_ID_LAST_GROUP 50 /* id / 10 of the modifiers that take the last limit row directly */
 
 /* A record of base stats, two percent scales at +0x88 and +0x94, then for each shot the percentages (some of them plain
    values) of its speed, lift, curve and power. The names carry the offset. */
@@ -145,9 +145,15 @@ typedef struct LimitRow {
     float v[STAT_LIMIT_COUNT];
 } LimitRow;
 
-/* Table header: rows of `base`, `count` of them; `index` maps an id to a row. */
+/* The rank table: what a rank needs, then the bonus per stat of each rank. */
+typedef struct RankTable {
+    char pad00[0xf0];
+    LimitRow bonus[STAT_RANK_COUNT]; /* 0xf0 */
+} RankTable;
+
+/* Table header: `count` records; `index` maps an id to a record. */
 typedef struct StatRecTable {
-    char *base;      /* 0x00 records of STAT_REC_SIZE bytes */
+    StatRec *records; /* 0x00 */
     int count;       /* 0x04 */
     int pad08;       /* 0x08 */
     short *index;    /* 0x0c */
@@ -155,12 +161,20 @@ typedef struct StatRecTable {
 } StatRecTable;
 
 typedef struct LimitTable {
-    char *base;      /* 0x00 rows of LimitRow: first = minimum, last = maximum */
+    LimitRow *rows;  /* 0x00 first = minimum, last = maximum */
     int count;       /* 0x04 */
 } LimitTable;
 
-/* The record for a modifier id, and the limit row `row` of a limit table. */
-#define STAT_REC_AT(tbl, id) ((StatRec *)((tbl)->base + (tbl)->index[id] * STAT_REC_SIZE))
-#define LIMIT_ROW_AT(tbl, row) ((LimitRow *)((tbl)->base + (row) * sizeof(LimitRow)))
+/* The record for a modifier id. */
+static inline StatRec *StatRecAt(StatRecTable *table, int id)
+{
+    return &table->records[table->index[id]];
+}
+
+/* Row `row` of a limit table. */
+static inline LimitRow *LimitRowAt(LimitTable *table, int row)
+{
+    return &table->rows[row];
+}
 
 #endif

@@ -54,4 +54,10 @@ typedef struct ModeList {
   u8 unk12d;          /* 0x12d */
 } ModeList;
 
+/* The record the cursor is on. */
+static inline ModeRec *ModeListCurrent(ModeList *list)
+{
+  return &list->recs[list->cur];
+}
+
 #endif

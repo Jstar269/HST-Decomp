@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022d250 end=0x0022d3f0 symbol=FUN_0022d250 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; MATCH-PENDING matching idiom: the address of a member is tested for null; names and types await human review. */
 extern "C" {
 extern char DAT_0030983c;
 extern int *DAT_0034b350;

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00128f60 end=0x00129214 symbol=FUN_00128f60 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the squared reach is built as `float reach = 0.001f; reach += dia;` so MWCC does not CSE it with the later `dia + 0.001f` argument; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified. MATCH-PENDING matching idiom: the squared reach is built as `float reach = 0.001f; reach += dia;` so MWCC does not CSE it with the later `dia + 0.001f` argument; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}

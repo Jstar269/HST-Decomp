@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c15c8 end=0x001c16b0 symbol=FUN_001c15c8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed struct offsets and loop without unrolling; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent (Codex, gpt-6.3-astra): index the two byte pairs directly, and by an AI agent (Claude Code, claude-opus-5-6): index the array in the loop; exact match verified; names and types await human review. */
 #include "hst/record_table.h"
 
 extern char DAT_0034a678;
@@ -35,14 +35,12 @@ void FUN_001c15c8(RecordTable *self)
     FUN_001c1344();
 
     /* walk the two byte pairs, two bytes per pass */
-    int i = 0;
-    RecordTable *cur = self;
-    do {
-        cur->pair[0][0] = 0;
-        i++;
-        cur->pair[0][1] = 0;
-        cur = (RecordTable *)((char *)cur + 2);
-    } while (i < 2);
+    int i, j;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            self->pair[i][j] = 0;
+        }
+    }
 
     self->unkbc = 1;
     self->unkbd = 0;

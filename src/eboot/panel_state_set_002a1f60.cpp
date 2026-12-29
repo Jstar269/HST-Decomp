@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a1f60 end=0x002a22b4 symbol=FUN_002a1f60 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: switch on a local copy of the new state with cases 0,1,2 in source order [tests come out 2,1,0], the case-0 virtual call is m1(1) because a1 already holds 1 from the previous compare, the lerp re-reads the rectangle field through a char* view so it is not CSE'd, the two Vec4 args are declared b then a); names and types await human review. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the rectangle's bounds are read by name, its middle by a small helper; exact match verified; names and types await human review. */
 #include "hst/letter_ui.h"
 
 struct Vec4 {
@@ -19,6 +19,10 @@ void FUN_00102c54(void *);
 void FUN_00063478(Glob *, float);
 void FUN_00063830(Glob *, Vec4 *, Vec4 *, int, int, int, float, float);
 }
+
+/* Middle of a rectangle. */
+static inline short CenterX(const LetterRect *r) { return (r->left + r->right) / 2; }
+static inline short CenterY(const LetterRect *r) { return (r->top + r->bottom) / 2; }
 
 /* Switches the panel to a new state and shows/hides its parts for it. */
 extern "C" void FUN_002a1f60(LetterUi *self, int new_state)
@@ -57,16 +61,16 @@ extern "C" void FUN_002a1f60(LetterUi *self, int new_state)
     break;
   case LETTER_STATE_2: {
     self->blend = 0;
-    self->unk34 = (self->envelope->left + self->envelope->right) / 2;
-    self->unk36 = (self->envelope->top + self->envelope->bottom) / 2;
+    self->unk34 = CenterX(self->envelope);
+    self->unk36 = CenterY(self->envelope);
     LetterRect *r = self->letter;
     float t = self->blend;
-    short mx = (r->left + r->right) / 2;
-    r->left = (short)(int)((float)mx + t * (float)(*(short *)((char *)r + 4) - mx));
-    r->right = (short)(int)((float)mx + t * (float)(*(short *)((char *)r + 8) - mx));
-    short my = (r->top + r->bottom) / 2;
-    r->top = (short)(int)((float)my + t * (float)(*(short *)((char *)r + 6) - my));
-    r->bottom = (short)(int)((float)my + t * (float)(*(short *)((char *)r + 10) - my));
+    short mx = CenterX(r);
+    r->left = (short)(mx + t * (r->left - mx));
+    r->right = (short)(mx + t * (r->right - mx));
+    short my = CenterY(r);
+    r->top = (short)(my + t * (r->top - my));
+    r->bottom = (short)(my + t * (r->bottom - my));
     self->model->m1(0);
     self->key10->m1(1);
     self->key20->m1(1);

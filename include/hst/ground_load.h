@@ -29,6 +29,7 @@ template <class T> struct Vector {
     T *data;
     unsigned size;
     unsigned capacity;
+    unsigned Size() const { return size; }
     T &operator[](unsigned i) { return data[i]; }
 };
 
@@ -152,6 +153,21 @@ struct Bounds {
     float radius;
 };
 
+/* A point of the ground, read from a file of groups of points. */
+struct GroundPoint {
+    float x, y, z, w;                           /* 0x00 */
+    int id;                                     /* 0x10 */
+    int unk14[3];
+};
+
+/* A stand of the gallery. */
+struct GroundSeat {
+    int id;                                     /* 0x00 */
+    char pad04[0xc];
+    Vec4 pos;                                   /* 0x10 middle of the stand */
+    Vec4 extent;                                /* 0x20 */
+};
+
 enum { GROUND_LAYERS = 6, PLAYER_PLACES = 16 };
 
 struct Ground {
@@ -179,7 +195,11 @@ struct Ground {
     unsigned char hasUmpire;                    /* 0x7a0 */
     Vector<EffectPlace> effects;                /* 0x7a4 */
     Vector<Vec4> lamps;                         /* 0x7b0 */
-    char pad7bc[0xd20 - 0x7bc];
+    Vector<Vector<GroundPoint *> > pointGroups; /* 0x7bc */
+    char pointPath[0x100];                      /* 0x7c8 the file they come from */
+    char pad8c8[0x8e0 - 0x8c8];
+    Vector<GroundSeat> seats;                   /* 0x8e0 */
+    char pad8ec[0xd20 - 0x8ec];
     int umpireChair;                            /* 0xd20 */
     int row;                                    /* 0xd24 */
     char dir[0x40];                             /* 0xd28 */

@@ -1,6 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000c0d20 end=0x000c0e5c symbol=FUN_000c0d20 lang=c++ */
-/* Clone of src/eboot/search_slot_by_key_000bd7a4.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the not-found result is assigned to a separate res and both paths meet at one store via goto L); names and types await human review. */
+/* Clone of src/eboot/search_slot_by_key_000bd7a4.cpp (hstclone.py tag c21sn4s): addresses substituted; corrected by an AI agent (Codex, GPT-6): reorder typed member slots and stop the key search on the first match; corrected by an AI agent (Claude Code, claude-opus-5-6): copy the kept members by index and search the table in an inline function; exact match verified; names and types await human review. */
+
+#include "hst/member_session.h"
 
 extern "C" {
 extern int DAT_0037be5c;
@@ -13,60 +14,33 @@ inline const T& Min(const T &a, const T &b) {
   return b < a ? b : a;
 }
 
-struct Str6 {
-  char c[6];
-};
+/* Index of the occupied member whose name is `key`, -1 if there is none. */
+static inline int FindMember(MemberSession *session, const MemberName *key)
+{
+  int n;
+  for (n = 0; n < MEMBER_MAX; n++) {
+    if (session->members[n].used != 0 && FUN_0001100c(&session->members[n].name, key, 6) == 0)
+      return n;
+  }
+  return -1;
+}
 
-struct Slot {
-  Str6 name;
-  unsigned char used;
-};
-
-struct Obj {
-  char pad0[56];
-  Str6 key;
-  char pad1[26];
-  Slot slots[16];
-  char pad2[208];
-  int found;
-};
-
-extern "C" void FUN_000c0d20(Obj *o, int *indices, int count)
+extern "C" void FUN_000c0d20(MemberSession *o, int *indices, int count)
 {
   int lim = Min(count, DAT_0037be5c);
-  Slot buf[16];
-  FUN_00011090(buf, o->slots, 112);
+  MemberSlot buf[MEMBER_MAX];
+  FUN_00011090(buf, o->members, sizeof(buf));
 
-  int i = 0;
-  if (lim > 0) {
-    char *cur = (char *)o;
-    do {
-      int idx = *indices;
-      if (idx >= 0) {
-        char *t2 = (char *)&buf[idx];
-        char *t1 = cur + 88;
-        cur += 7;
-        *(Str6 *)t1 = *(Str6 *)t2;
-        ((unsigned char *)t1)[6] = ((unsigned char *)t2)[6];
-      }
-      i++;
-      indices++;
-    } while (i < lim);
-  }
-
-  char *key = (char *)o + 56;
-  int n = 0;
-  int res;
-  unsigned char *p = (unsigned char *)o;
-  do {
-    if (p[94] != 0 && FUN_0001100c(p + 88, key, 6) == 0) {
-      res = n;
-      goto L;
+  int kept = 0;
+  for (int i = 0; i < lim; i++) {
+    int idx = indices[i];
+    if (idx >= 0) {
+      MemberSlot *src = &buf[idx];
+      MemberSlot *dst = &o->members[kept++];
+      dst->name = src->name;
+      dst->used = src->used;
     }
-    n++;
-    p += 7;
-  } while (n < 16);
-  res = -1;
-L:
-  o->found = res;
+  }
+  MemberName *key = &o->key;
+  o->found = FindMember(o, key);
 }

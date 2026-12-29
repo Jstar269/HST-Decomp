@@ -1,25 +1,27 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00222bb8 end=0x00222f58 symbol=FUN_00222bb8 lang=c++ data=0x002f0fb4 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: #pragma opt_strength_reduction off with the pointer walks written out by an AI agent [the panes loop walks a PrizeDisplay pointer by 4, the two 16-entry clears walk the row pointer by 0x30 and MWCC unrolls them 8x], the has_choice != 0 arm written first, the float defaults as ternaries 'alt_layout != 0 ? G : 0.0f', and sel_index declared before list); names and types await human review. Data: its string literals (2 strings, 0x002f0fb4-0x002f1000) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-#pragma opt_strength_reduction off
-
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the choice list is a vector with an index operator, the panes and rows are arrays, the old info widget is deleted with the macro that other sources use inside a test of their own too (0x00057648, 0x002a8de4); exact match verified; names and types await human review. MATCH-PENDING matching idiom: info_widget is tested for null twice, in front of SAFE_DELETE and in it. */
 #include "hst/prize_display.h"
+#include "hst/entry_panel.h"
 
 struct Widget {
   virtual ~Widget();
-};
-struct Choice {
-  virtual void m0();
-  virtual void m1(int on);
 };
 struct Item {
   char pad[0x24];
   int f24;
   int f28;
 };
-struct ItemList {
-  char pad[0x10];
-  void **items;
+/* The items of a choice list. */
+struct ItemVector {
+  Item **data;
   int count;
+  Item *&operator[](unsigned index) { return data[index]; }
+};
+struct Choice {
+  virtual void m0();
+  virtual void m1(int on);
+  char pad04[0xc];
+  ItemVector items;
 };
 extern "C" {
 extern int DAT_002eff90;
@@ -44,11 +46,18 @@ void FUN_0001cb88(void *);
 void *FUN_00050fc0(void *);
 void FUN_000511c4(void *, char *, int);
 void FUN_00051398(float, void *);
-int FUN_001fea10(int, int, int);
+const char *FUN_001fea10(int, int, int);
 void FUN_0010d4a8(void *);
 void FUN_00103480(PrizeDisplay *);
 int FUN_001b2af0(void *, int);
 }
+
+/* Deletes an object and forgets it. */
+#define SAFE_DELETE(p) \
+  if ((p) != 0) {      \
+    delete (p);        \
+    (p) = 0;           \
+  }
 
 static inline float Clamp(const float &value, const float &lo, const float &hi)
 {
@@ -68,20 +77,17 @@ extern "C" void FUN_00222bb8(PrizeDisplay *self, int value54, int alt_layout)
   FUN_00223094(self);
   FUN_000143b0(buf, DAT_002f0190);
   if (self->info_widget != 0) {
-    if (self->info_widget != 0) {
-      delete self->info_widget;
-      self->info_widget = 0;
-    }
+    SAFE_DELETE(self->info_widget)
   }
   FUN_00218ae4(&self->selected, &self->scroll, self->unk54);
   if (self->has_choice != 0) {
     self->choice->m1(1);
     int sel_index = self->selected;
-    ItemList *list = (ItemList *)self->choice;
+    Choice *list = self->choice;
     int i;
-    for (i = 0; i < list->count; i++)
+    for (i = 0; i < list->items.count; i++)
       FUN_000ffb3c(list->items[i], i != sel_index);
-    Item *item = (Item *)((ItemList *)self->choice)->items[self->selected];
+    Item *item = self->choice->items[self->selected];
     item->f24 = item->f28 + self->scroll;
   }
   FUN_000143b0(buf, "data/menu/menu_common/info_kunsyou%03d", self->selected + 1);
@@ -97,39 +103,33 @@ extern "C" void FUN_00222bb8(PrizeDisplay *self, int value54, int alt_layout)
       FUN_0001cb88(DAT_0030ebf4);
     }
   }
-  int board_id = FUN_001fea10(9, 4, self->unk54);
-  char *board_bytes = (char *)self->board;
-  *(int *)(board_bytes + 0xf8) = board_id;
-  *(int *)(board_bytes + 0x138) = 1;
-  FUN_0010d4a8(board_bytes);
-  int i = 0;
-  PrizeDisplay *pane_walker = self;
-  do {
-    if (pane_walker->panes[0] != 0) {
+  const char *text = FUN_001fea10(9, 4, self->unk54);
+  EntryText *board = static_cast<EntryText *>(self->board);
+  board->str = text;
+  board->visible = 1;
+  FUN_0010d4a8(board);
+  for (int i = 0; i < PRIZE_PANE_COUNT; i++) {
+    if (self->panes[i] != 0) {
       if (i == 0) {
         float dx = alt_layout != 0 ? DAT_0034a270 : 0.0f;
-        pane_walker->panes[0]->x = self->base_x + dx;
+        self->panes[i]->x = self->base_x + dx;
         float dy = alt_layout != 0 ? DAT_0034a274 : 0.0f;
-        pane_walker->panes[0]->y = self->base_y + dy;
+        self->panes[i]->y = self->base_y + dy;
       }
       float scale = alt_layout != 0 ? DAT_0034a280 : 1.0f;
-      pane_walker->panes[0]->scale = Clamp(scale, DAT_002f0fac, DAT_002f0fb0);
+      self->panes[i]->scale = Clamp(scale, DAT_002f0fac, DAT_002f0fb0);
     }
-    i++;
-    pane_walker = (PrizeDisplay *)((char *)pane_walker + 4);
-  } while (i < PRIZE_PANE_COUNT);
+  }
   FUN_00103480(self);
   FUN_000ffb3c(self->flash, 1);
   self->flash->color = 0xffffff;
-  PrizeRow *row = DAT_0034a268;
-  for (int n = 0; n < PRIZE_ROW_COUNT; n++) {
-    row->shown = 0;
-    row++;
+  PrizeRow *first = DAT_0034a268;
+  for (int i = 0; i < PRIZE_ROW_COUNT; i++) {
+    first[i].shown = 0;
   }
-  row = DAT_0034a26c;
-  for (int n = 0; n < PRIZE_ROW_COUNT; n++) {
-    row->shown = 0;
-    row++;
+  PrizeRow *second = DAT_0034a26c;
+  for (int i = 0; i < PRIZE_ROW_COUNT; i++) {
+    second[i].shown = 0;
   }
   self->unk64 = FUN_001b2af0(DAT_0034179c, 12);
 }

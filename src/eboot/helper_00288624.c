@@ -1,38 +1,34 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288624 end=0x0028867c symbol=FUN_00288624 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: modelled adjacent call fields as a 16-byte-aligned record (matching idiom: aligned local record); readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the request is the record of hst/request_queue.h, as in the sibling helper_wrapper_002878cc; exact match verified; names and types await human review. */
 #include "hst/types.h"
+#include "hst/request_queue.h"
 
-/* The object carries a request list header at +0x64 whose sentinel node is at +0x68. */
-#define QUEUE_LIST_OFFSET 100
-#define QUEUE_SENTINEL_OFFSET 0x68
-#define REQUEST_TAG_QUEUED 0x23
+extern void FUN_001cc6cc(int);
+extern int DAT_0034a114;
+extern u32 FUN_00289544(int *, void *, void *, void *);
 
-extern u32 DAT_0034a114;
-extern void FUN_001cc6cc();
-extern u32 FUN_00289544();
+enum { REQ_TYPE_23 = 0x23 }; /* request kind, named by its hex value */
 
-/* Frame of the queue call: list position (sentinel address), out-iterator slot and the queued record. */
-struct WorkArgs_288624 {
-  int sentinel;
-  u8 result[4];
-  int tag;
-  int count;
-  u32 id;
-} __attribute__((aligned(16)));
+/* Local frame of the queued call: the list position, the insert result and the request record. */
+struct QueueCall {
+  DListLinks *sentinel;
+  int result;
+  RequestRec rec;
+};
 
-/* count < 1: call FUN_001cc6cc on the global; otherwise queue a record. */
-void FUN_00288624(int self,u32 id,int count)
+/* With a count below 1 run the action at once on the global; otherwise queue a request carrying value and count. */
+void FUN_00288624(RequestOwner *self,u32 value,int count)
 {
-  struct WorkArgs_288624 args;
-  
+  struct QueueCall call;
+
   if (count < 1) {
     FUN_001cc6cc(DAT_0034a114);
   }
   else {
-    args.tag = REQUEST_TAG_QUEUED;
-    args.sentinel = self + QUEUE_SENTINEL_OFFSET;
-    args.count = count;
-    args.id = id;
-    FUN_00289544(args.result,self + QUEUE_LIST_OFFSET,&args.sentinel,&args.tag);
+    call.rec.type = REQ_TYPE_23;
+    call.rec.arg8 = value;
+    call.rec.count = count;
+    call.sentinel = &self->queue.sentinel;
+    FUN_00289544(&call.result,&self->queue,&call.sentinel,&call.rec);
   }
 }

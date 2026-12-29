@@ -1,16 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00146eb4 end=0x0014726c symbol=FUN_00146eb4 lang=c++ */
-/* Clone of src/eboot/collect_best_score_0013b868.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: NOTE is a macro (an inline function hoists `move a0,s1` above the null test), the three list walks fetch their element through static inline accessors taking an unsigned index while the counter is a plain int (keeps retail's per-pass `sll`, no strength reduction), Ready() is the inline scan on the embedded Anim object at +0x1d0 (plain `last`), the player branch is `A && !Ready ... else if (f3d8 != 0 && !Ready && kind in {6,1,7,8}) ... else if (flag) ...`; names and types await human review. */
-struct Obj8 {
-    char pad[8];
-    float f8;
-};
-struct Entry {
-    Obj8 **ptr;
-    char pad[0x10 - 4];
-    float f10;
-    char pad1[0x34 - 0x14];
-};
+/* Clone of src/eboot/collect_best_score_0013b868.cpp (hstclone.py tag c21sn6s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): scan both animation tracks through the shared model and guard score lookups; exact match verified; names and types await human review. */
+#include "hst/umpire.h"
+
 struct Item {
     char pad0[0x260];
     int f260;
@@ -19,16 +10,9 @@ struct Item2 {
     char pad0[0x454];
     int f454;
 };
-struct Anim {
-    char pad0[0xf4];
-    Entry ent[1];
-    char pad0b[0x158 - 0xf4 - 0x34];
-    int first;
-    int last;
-};
 struct Pl {
     char pad0[0x1d0];
-    Anim anim;
+    Obj anim;
     char pad1[0x3d0 - 0x1d0 - 0x160];
     int kind;
     char pad2[0x3d8 - 0x3d4];
@@ -36,7 +20,7 @@ struct Pl {
     char pad3[0x3dc - 0x3d9];
     int f3dc;
 };
-struct Game {
+struct ScoreGame {
     char pad0[0x188];
     Pl **players;
     unsigned nplayers;
@@ -55,46 +39,35 @@ struct Game {
 extern "C" {
 int FUN_0025136c(Item *);
 int FUN_002593ec(Item2 *, int *);
-int FUN_0014726c(Game *, int, int);
+int FUN_0014726c(ScoreGame *, int, int);
 }
 
-/* score note: the out pointer is tested BEFORE the arguments are evaluated (an inline function evaluates its arguments first) */
-#define NOTE(G, OUT, A, B)     do {         if ((OUT) != 0) {             int v_ = FUN_0014726c((G), (A), (B));             *(OUT) = v_;             if ((G)->best < v_) {                 (G)->best = v_;             }         }     } while (0)
+/* Skip the score lookup and its arguments when the caller has no output. */
+#define NOTE(G, OUT, A, B) \
+    do { \
+        if ((OUT) != 0) { \
+            int v_ = FUN_0014726c((G), (A), (B)); \
+            *(OUT) = v_; \
+            if ((G)->best < v_) { \
+                (G)->best = v_; \
+            } \
+        } \
+    } while (0)
 
-static inline float Level(Entry *e)
-{
-    return e->ptr != 0 ? (*e->ptr)->f8 : 0.0f;
-}
-
-static inline bool Ready(Anim *p)
-{
-    int i = p->first;
-    if (i <= p->last) {
-        do {
-            float t = Level(&p->ent[i]);
-            if (p->ent[i].f10 < t) {
-                return false;
-            }
-            i++;
-        } while (i <= p->last);
-    }
-    return true;
-}
-
-static inline Item *ItemAt(Game *g, unsigned i)
+static inline Item *ItemAt(ScoreGame *g, unsigned i)
 {
     return g->items[i];
 }
-static inline Item2 *Item2At(Game *g, unsigned i)
+static inline Item2 *Item2At(ScoreGame *g, unsigned i)
 {
     return g->items2[i];
 }
-static inline Pl *PlayerAt(Game *g, unsigned i)
+static inline Pl *PlayerAt(ScoreGame *g, unsigned i)
 {
     return g->players[i];
 }
 
-extern "C" int FUN_00146eb4(Game *g, int *out)
+extern "C" int FUN_00146eb4(ScoreGame *g, int *out)
 {
     int i = 0;
     if (g->nitems != 0) {
@@ -119,10 +92,10 @@ extern "C" int FUN_00146eb4(Game *g, int *out)
     if (g->nplayers != 0) {
         do {
             Pl *p = PlayerAt(g, i);
-            Anim *an = &p->anim;
-            if (p->f3dc == 2 && (unsigned)(p->kind - 4) < 2 && p->f3d8 != 0 && !Ready(an)) {
+            Obj *an = &p->anim;
+            if (p->f3dc == 2 && (unsigned)(p->kind - 4) < 2 && p->f3d8 != 0 && !an->IsDone()) {
                 NOTE(g, out, p->kind + 200, 2);
-            } else if (p->f3d8 != 0 && !Ready(an) && (p->kind == 6 || p->kind == 1 || (unsigned)(p->kind - 7) < 2)) {
+            } else if (p->f3d8 != 0 && !an->IsDone() && (p->kind == 6 || p->kind == 1 || (unsigned)(p->kind - 7) < 2)) {
                 NOTE(g, out, p->kind + 200, 1);
             } else {
                 if (g->f14b9 != 0) {

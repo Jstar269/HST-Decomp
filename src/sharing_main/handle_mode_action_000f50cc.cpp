@@ -1,6 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f50cc end=0x000f523c symbol=FUN_000f50cc lang=c++ */
-/* Reconstruction by an AI agent of the EBOOT twin (src/eboot/handle_mode_action_000efa04.cpp) ported to the Sharing module with its addresses substituted, no other change; exact match verified; names and types await human review. */
-extern char *DAT_003751d4;
+/* Reconstruction by an AI agent (tool not recorded): port of src/eboot/handle_mode_action_000efa04.cpp, addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the button state is the bit-field of the shared pad type; exact match verified; names and types await human review. */
+#include "hst/pad_state.h"
+
+extern PadState *DAT_003751d4;
 extern float DAT_0037dfa8;
 extern unsigned char DAT_003e19f8;
 extern void *DAT_003eaad8;
@@ -51,7 +53,7 @@ extern "C" void FUN_000f50cc(Self *self)
         unsigned char target_idx = (self->side != 0) ^ 1;
         TargetSub *target = self->targets[target_idx];
         target->action(*(int *)item);
-        if (((((int)DAT_003751d4[0x8b] << 0x1c) >> 0x1e) == 0) ||
+        if (DAT_003751d4->byte8b.st1 == 0 ||
             ((float)self->ticks > DAT_0037dfa8)) {
             FUN_001bfc3c(&DAT_003eaad8, 3);
             int next_mode = (DAT_003e19f8 != 0) ? 4 : 5;

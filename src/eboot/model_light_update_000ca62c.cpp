@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ca62c end=0x000ca9c8 symbol=FUN_000ca62c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the effect element is reached through an inline Get(unsigned) so the i*0x1b0 product is not strength-reduced; the duplicated effects/enabled null tests are kept as retail has them); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the effect of a player is updated by an inline member with its own checks, through the getter that effect_scene_update has too; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the null tests of effects and enabled are repeated, in the loop and in UpdatePlayerEffect() (retail has both; 4 words short with one). */
 #define ANIM_COUNT 10     /* animation slots updated each frame */
 #define PLAYER_COUNT 4    /* players with an effect element */
 
@@ -84,9 +84,12 @@ struct Self {
     char pad4[0x1d0 - 0x1c5];
     Effect *effects;
     unsigned char *enabled;
-    bool Valid() const { return effects != 0 && enabled != 0; }
-    bool IsOn(int i) const { return Valid() && enabled[i] != 0; }
-    Effect *Get(unsigned i) { return &effects[i]; }
+    Effect *PlayerEffect(unsigned player) const { return &effects[player]; }
+    void UpdatePlayerEffect(int player) const
+    {
+        if (effects != 0 && enabled != 0 && enabled[player] != 0)
+            FUN_0005f1e8(PlayerEffect(player), 0);
+    }
 };
 
 extern "C" {
@@ -160,8 +163,7 @@ extern "C" void FUN_000ca62c(Self *self)
         FUN_0005f1e8(self->extra, 0);
     for (int i = 0; i < PLAYER_COUNT; i++) {
         Player *p = DAT_003386b0->players[i];
-        if (p != 0 && p->hidden == 0 && self->effects != 0 && self->enabled != 0 && self->effects != 0 &&
-            self->enabled != 0 && self->enabled[i] != 0)
-            FUN_0005f1e8(self->Get(i), 0);
+        if (p != 0 && p->hidden == 0 && self->effects != 0 && self->enabled != 0)
+            self->UpdatePlayerEffect(i);
     }
 }

@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005ee4c end=0x0005f0b0 symbol=FUN_0005ee4c lang=c++ */
-/* Clone of src/eboot/vec_append_n_0005e05c.cpp: addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/vec_append_n_0005e05c.cpp: addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the elements are constructed through the allocator, without unused temporaries; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of agy1224s5; the source of vec_append_n_000d61fc.cpp with an element of three ints); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an instance of a container template of CodeWarrior's C++ library; nothing in the game names it. */
 /* Appends n copies of an element to a vector through a split buffer (1.6 times growth, then 1.5). */
 #pragma inline_depth(8)
 extern "C" void FUN_000043b4(void);
@@ -14,6 +14,7 @@ struct Elem { int a0, a1, a2;
     Elem(const Elem &o) : a0(o.a0), a1(o.a1), a2(o.a2) {} };
 struct Alloc {
     unsigned max_size() const { return 0xffffffffu / sizeof(Elem); }
+    void construct(Elem *p, const Elem &x) { new (p) Elem(x); }
 };
 struct Vec { Elem *data; unsigned size; unsigned capacity; };
 class Buf;
@@ -48,18 +49,16 @@ static inline unsigned Grow(Vec *v, unsigned need)
 }
 inline void FillN(Buf *buf, Elem *p, unsigned n, const Elem &x, True)
 {
-    Alloc();
     for (; n != 0; --n, ++p, ++buf->size)
-        new (p) Elem(x);
+        Alloc().construct(p, x);
 }
 inline void MoveBackward(Buf *buf, Elem *first, Elem *last, True)
 {
-    Alloc();
     Elem *dst = buf->data + buf->start;
     while (first < last) {
         --last;
         --dst;
-        new (dst) Elem(*last);
+        Alloc().construct(dst, *last);
         --buf->start;
         ++buf->size;
     }

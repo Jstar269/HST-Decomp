@@ -11,11 +11,13 @@ typedef struct PairOwnerRef {
   u32 unk60;                          /* 0x60 cleared on reset */
 } PairOwnerRef;
 
+struct PairHelper;
+
 typedef struct PairItemsObj {
   char pad00[4];
   PairOwnerRef **owner;               /* 0x04 pointer to a pointer to the owner record */
   char pad08[0x58 - 8];
-  void *helper;                       /* 0x58 object with virtual methods */
+  struct PairHelper *helper;          /* 0x58 object with virtual methods */
   char pad5c[0x6c - 0x5c];
   void *items[PAIR_ITEM_COUNT];       /* 0x6c item handles */
 } PairItemsObj;

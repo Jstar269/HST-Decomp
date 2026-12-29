@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b800 end=0x0021badc symbol=FUN_0021b800 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array; exact match verified; names and types await human review. */
 /* Per-frame update of the three widget slots: eases their colour/alpha channels toward targets (different targets once the counter reaches 100), writes the wobbled values to all three slots, refreshes the vector at +0x120 of the target object (38,0,0,128 scaled by 0.008), then advances or holds the counter and finishes the screen when it reaches the limit. Names provisional. */
 #include "hst/ease_screen.h"
 
@@ -48,7 +48,7 @@ static inline Vec4 Scale(const Vec4 &v, float s)
 extern "C" void FUN_0021b800(EaseScreen *self)
 {
   if (self->counter >= 0) {
-    EaseSlot *first = self->slots[0];
+    EaseSlot *first = self->slots.item[0];
     float old60 = first->unk60;
     float old64 = first->unk64;
     float level = first->unk78;
@@ -64,9 +64,9 @@ extern "C" void FUN_0021b800(EaseScreen *self)
       level = FUN_000ede98(level, DAT_0034a170, DAT_002f015c, 0.01f);
     }
     for (int i = 0; i < EASE_SLOT_COUNT; i++) {
-      self->slots[i]->unk60 = FUN_0000bd2c(new60);
-      self->slots[i]->unk64 = FUN_0000bd2c(new64);
-      self->slots[i]->unk78 = level;
+      self->slots.item[i]->unk60 = FUN_0000bd2c(new60);
+      self->slots.item[i]->unk64 = FUN_0000bd2c(new64);
+      self->slots.item[i]->unk78 = level;
     }
     EaseTarget *target = self->target;
     target->unk118 = 0x80000026;
@@ -78,16 +78,16 @@ extern "C" void FUN_0021b800(EaseScreen *self)
     target->v120 = Scale(offset, 0.008f);
     FUN_00103480(self);
     if (!(self->counter < DAT_002eff90 + 20) && self->unk198 != 0) {
-      FUN_000ffb3c(self->objects[0], 0);
-      FUN_000ffb3c(self->objects[1], 0);
+      FUN_000ffb3c(self->objects.item[0], 0);
+      FUN_000ffb3c(self->objects.item[1], 0);
       if (((int)DAT_002cfc8c->unk8b << 28) >> 30 == 0) {
         FUN_001b1c44(DAT_0034179c, 3);
         self->unk198 = 0;
         self->counter = COUNTER_PHASE_TWO;
       }
     } else {
-      FUN_000ffb3c(self->objects[0], 1);
-      FUN_000ffb3c(self->objects[1], 1);
+      FUN_000ffb3c(self->objects.item[0], 1);
+      FUN_000ffb3c(self->objects.item[1], 1);
       self->counter = self->counter + 1;
     }
     if (!(self->counter < DAT_002eff94)) {

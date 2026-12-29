@@ -1,85 +1,35 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006bd24 end=0x0006bed4 symbol=FUN_0006bd24 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* Copies a node of a red-black tree below the given parent, then its two subtrees (library tree, 8-byte value). */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane dsn2); corrected by an AI agent (Claude Code, claude-opus-5-6): the tree and its helpers are in one shared header: the word at 8 is the comparison; exact match verified; names and types await human review. */
+/* Probably an instance of a container template of CodeWarrior's C++ library; nothing in the game names it. */
+#include "hst/int_tree.h"
+
 #pragma inline_depth(8)
-#include "hst/vec_reserve.h"
 
-extern "C" {
-int FUN_0000f3e8(void *stream, const char *format, ...); /* fprintf */
-void FUN_00000a00(void *p);                              /* operator delete */
-extern char DAT_002bc6dc[];                              /* "Memory allocation failure" */
-}
-inline void *operator new(unsigned, void *p) { return p; }
-
-struct Value {
-    int key;
-    int data;
-    Value(const Value &o) : key(o.key), data(o.data) {}
-};
-struct Node {
-    Node *left_;
-    Node *right_;
-    unsigned parent_; /* bit 0 is the colour */
-    Value value_;
-    void set_parent(Node *p) { parent_ = (unsigned)p | (parent_ & 1); }
-    int is_black() const { return (parent_ & 1) != 0; }
-    void set_black(int black) { if (black) parent_ |= 1; else parent_ &= ~1; }
-};
-struct Alloc {
-    Node *allocate(unsigned n)
-    {
-        Node *p = (Node *)FUN_00000bcc(n * sizeof(Node));
-        if (p == 0) {
-            FUN_0000f3e8(FUN_0000fe3c()->err, DAT_002bc6dc);
-            FUN_0000d518();
-        }
-        return p;
-    }
-    void construct(Value *p, const Value &v) { new (p) Value(v); }
-    void deallocate(Node *p) { FUN_00000a00(p); }
-};
-struct Holder {
-    Alloc *a_;
-    Node *p_;
-    Holder(Alloc &a, Node *p) : a_(&a), p_(p) {}
-    ~Holder() { if (p_) a_->deallocate(p_); }
-    Node *get() const { return p_; }
-    Node *operator->() const { return p_; }
-    Node *release() { Node *t = p_; p_ = 0; return t; }
-};
-struct Tree {
-    unsigned size_;
-    Node *root_;
-    Node *x8_;
-    Node *leftmost_;
-    Alloc &alloc() { return *(Alloc *)&root_; }
-};
-
-extern "C" void FUN_0006bd24(Tree *tree, Node *parent, const Node *source, bool left)
+/* Copies a node of the tree below the given parent, then its two subtrees. */
+extern "C" void FUN_0006bd24(IntTree *tree, TreeNode *parent, const TreeNode *source, bool left)
 {
-    Alloc &a = tree->alloc();
-    Holder h(a, a.allocate(1));
-    h->left_ = h->right_ = 0;
-    h->set_parent(parent);
+    TreeAllocator &a = tree->Allocator();
+    NodeHolder h(a, a.Allocate(1));
+    h->left = h->right = 0;
+    h->SetParent(parent);
     if (left) {
-        a.construct(&h->value_, source->left_->value_);
-        Node *n = h.release();
-        tree->leftmost_ = n;
-        parent->left_ = n;
-        source = source->left_;
+        a.Construct(&h->value, source->left->value);
+        TreeNode *n = h.Release();
+        tree->leftmost = n;
+        parent->left = n;
+        source = source->left;
         parent = n;
     } else {
-        a.construct(&h->value_, source->right_->value_);
-        Node *n = h.release();
-        parent->right_ = n;
-        source = source->right_;
+        a.Construct(&h->value, source->right->value);
+        TreeNode *n = h.Release();
+        parent->right = n;
+        source = source->right;
         parent = n;
     }
-    parent->set_black(source->is_black());
-    ++tree->size_;
-    if (source->right_)
+    parent->SetBlack(source->IsBlack());
+    ++tree->size;
+    if (source->right)
         FUN_0006bd24(tree, parent, source, false);
-    if (source->left_)
+    if (source->left)
         FUN_0006bd24(tree, parent, source, true);
 }

@@ -30,8 +30,14 @@ struct Screen {
   int unk16fc;                       /* 0x16fc */
 };
 
+/* Global data block; only the history list inside it is used here. */
+struct DataBlock {
+  char pad00[0x87128];
+  char history[4]; /* 0x87128 first bytes of the list */
+};
+
 extern "C" {
-extern char *DAT_003415a8;
+extern DataBlock *DAT_003415a8;
 extern int DAT_00300e48;
 extern int DAT_00300f74;
 extern char DAT_00301038[];
@@ -68,7 +74,7 @@ void FUN_002a5f18(Screen *self)
   int p, q, r, rem;
   Model *m;
 
-  stats = DAT_003415a8 + 0x87128;
+  stats = DAT_003415a8->history;
   self->unk1558 = 0;
   self->unk884 = 9;
   FUN_0010b8cc(self->unk178, self->unk884, 2);

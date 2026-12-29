@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001173f8 end=0x001178f0 symbol=FUN_001173f8 lang=c++ helpers=FUN_00116f98@0x00116f98-0x00116fc4 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the loop over the players indexes the arrays, the shot flags are bit fields and the matrix has rows; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -14,24 +13,24 @@ struct Quat {
 };
 
 struct Matrix4 {
-    float m[4][4];
+    Vec4 row[4];
     Matrix4 &operator=(const Matrix4 &o) {
-        m[0][0] = o.m[0][0];
-        m[0][1] = o.m[0][1];
-        m[0][2] = o.m[0][2];
-        m[0][3] = o.m[0][3];
-        m[1][0] = o.m[1][0];
-        m[1][1] = o.m[1][1];
-        m[1][2] = o.m[1][2];
-        m[1][3] = o.m[1][3];
-        m[2][0] = o.m[2][0];
-        m[2][1] = o.m[2][1];
-        m[2][2] = o.m[2][2];
-        m[2][3] = o.m[2][3];
-        m[3][0] = o.m[3][0];
-        m[3][1] = o.m[3][1];
-        m[3][2] = o.m[3][2];
-        m[3][3] = o.m[3][3];
+        row[0].x = o.row[0].x;
+        row[0].y = o.row[0].y;
+        row[0].z = o.row[0].z;
+        row[0].w = o.row[0].w;
+        row[1].x = o.row[1].x;
+        row[1].y = o.row[1].y;
+        row[1].z = o.row[1].z;
+        row[1].w = o.row[1].w;
+        row[2].x = o.row[2].x;
+        row[2].y = o.row[2].y;
+        row[2].z = o.row[2].z;
+        row[2].w = o.row[2].w;
+        row[3].x = o.row[3].x;
+        row[3].y = o.row[3].y;
+        row[3].z = o.row[3].z;
+        row[3].w = o.row[3].w;
         return *this;
     }
 };
@@ -81,9 +80,16 @@ struct CommonFrame {
 } __attribute__((aligned(16)));
 
 struct ReplayShot {
-    u8 pad0[48];            // 0x00..0x2f
-    u8 f30;                 // 0x30 (48)
-    u8 f31;                 // 0x31 (49)
+    Vec4 pos;               // 0x00
+    u8 pad10[32];           // 0x10..0x2f
+    struct {
+        char b0 : 3;          // 0x30
+        char player : 3;      // whose shot it is
+        char b2 : 2;
+        char b3 : 1;          // 0x31
+        char kind : 5;
+        char b5 : 2;
+    } flags;
     u8 pad32[6];            // 0x32..0x37
     int f38;                // 0x38 (56)
     u8 pad3c[4];            // 0x3c..0x3f
@@ -176,9 +182,9 @@ extern "C" void FUN_0001d3ac(Quat *, const Matrix4 *);
 extern "C" void FUN_000ae5a0(Player *, PlayerFrame *);
 extern "C" u8 FUN_000b21cc(Player *, int *, u8 *);
 
-static inline Vec4 SubVec(const void *shot, const Vec4 *pos) {
+static inline Vec4 SubVec(const Vec4 *a, const Vec4 *b) {
     Vec4 r;
-    FUN_00022434(&r, shot, pos);
+    FUN_00022434(&r, a, b);
     return r;
 }
 
@@ -191,8 +197,6 @@ extern "C" void FUN_001173f8(ReplayObj *self) {
     int i;
     PlayerFrame *pf;
     Player *player;
-    int offset;
-    char *p_replay;
     ReplayShot *shot;
 
     if (self->f5c < 0) {
@@ -200,15 +204,15 @@ extern "C" void FUN_001173f8(ReplayObj *self) {
     }
     shot = &self->shots[self->f5c];
     if (self->f6c == 0) {
-        if (shot->f61 != 0 || (((int)(signed char)shot->f31 << 26) >> 27) == 1) {
+        if (shot->f61 != 0 || shot->flags.kind == 1) {
             shot->vec_50.x = 0.0f;
             shot->vec_50.y = 0.0f;
             shot->vec_50.z = 0.0f;
             shot->vec_50.w = 0.0f;
         } else {
-            Player *p0 = DAT_003386b0->players[((int)(signed char)shot->f30 << 26) >> 29];
+            Player *p0 = DAT_003386b0->players[shot->flags.player];
             FUN_00093a90(&pos, p0->sub);
-            shot->vec_50 = SubVec(shot, &pos);
+            shot->vec_50 = SubVec(&shot->pos, &pos);
             scale = p0->scale;
             FUN_00022450(&shot->vec_50, &shot->vec_50, &scale);
             shot->vec_50.y = 0.0f;
@@ -216,15 +220,15 @@ extern "C" void FUN_001173f8(ReplayObj *self) {
         }
     }
     if (self->f6c < 150) {
-        for (i = 0, offset = 0, p_replay = (char *)self; i < 4; offset += 4, p_replay += 36, i++) {
-            player = *(Player **)((char *)DAT_003386b0 + offset + 112);
+        for (i = 0; i < 4; i++) {
+            player = DAT_003386b0->players[i];
             if (player != 0) {
-                pf = *(PlayerFrame **)(p_replay + self->f5c * 4 + 1136) + self->f6c;
+                pf = self->player_replays[i][self->f5c] + self->f6c;
                 pf->f48 = player->f168;
                 mtx = player->mtx;
                 FUN_0001d3ac(&rot, &mtx);
                 pf->rot = rot;
-                pf->pos = *(Vec4 *)&mtx.m[3][0];
+                pf->pos = mtx.row[3];
                 pf->f20 = 0;
                 pf->flags.b0 = 0;
                 pf->flags.b1 = 0;

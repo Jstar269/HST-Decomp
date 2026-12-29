@@ -1,157 +1,74 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029ae94 end=0x0029b2ec symbol=FUN_0029ae94 lang=c++ */
-/* Reconstruction by an AI agent: port of rotate_with_scratch_002896f8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. Looks like a container or algorithm template of the C++ library; origin not proven. MATCH-PENDING matching idiom: only the second CopyOut takes an empty tag, and it copies the scratch position member by member. */
+/* Reconstruction by an AI agent (tool not recorded): port of rotate_with_scratch_002896f8.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the same text as rotate_buffered_000b9d7c.cpp for another item, with the copies of hst/item_iterator.h; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
+/* Library algorithm: swaps two neighbouring ranges of 16-byte records, through a buffer when the shorter one fits into it;
+   returns the new middle. */
 #include "hst/vec.h"
+#include "hst/item_iterator.h"
 
-/* Position in an array of records. */
-struct Iter {
-    Float4 *at;
-    Iter &operator=(const Iter &other) { at = other.at; return *this; }
-};
+#pragma inline_depth(5)
 
-/* The position as this function returns it. */
-struct Place {
-    Float4 *at;
-    Place(Float4 *record) : at(record) {}
-    Place(const Iter &position) : at(position.at) {}
-};
+typedef ItemIterator<Float4> It;
 
-/* Scratch records: how many are in use and where they start. */
-struct Pool {
+struct TempBuffer {
     int unk00;
-    int count;
-    Float4 *base;
+    int size;               /* 0x04 records constructed so far */
+    Float4 *data;           /* 0x08 */
 };
 
-/* Position in the scratch records; writing through it counts them. */
-struct Slot {
-    Float4 *at;
-    Pool *pool;
+/* What the buffer iterator stands on: reads as the record; writing is the out-of-line operator= below. */
+struct BufferSlot {
+    Float4 *p;
+    TempBuffer *buffer;
+    BufferSlot(Float4 *q, TempBuffer *b) : p(q), buffer(b) {}
+    operator Float4 &() const { return *p; }
 };
 
-struct CopyTag {};
-struct SwapTag : CopyTag {};
+struct BufferIt {
+    Float4 *p;
+    TempBuffer *buffer;
+    BufferSlot operator*() const { return BufferSlot(p, buffer); }
+    BufferIt &operator++() { ++p; return *this; }
+    BufferIt &operator--() { --p; return *this; }
+    int operator-(const BufferIt &o) const { return p - o.p; }
+    bool operator!=(const BufferIt &o) const { return p != o.p; }
+};
 
 extern "C" {
-int FUN_0029b304(const Iter *a, const Iter *b);                                     /* a != b */
-void FUN_0029b3e0(Slot *out, const Slot *slot);                                     /* copies the position */
-const Float4 &FUN_0029b3d8(const Iter *position);                                   /* the record there */
-void FUN_0029b344(Slot *slot, const Float4 &record);                                /* writes one record */
-Iter *FUN_0029b330(Iter *position);                                                 /* one record on */
-Slot *FUN_0029b31c(Slot *slot);                                                     /* one record on */
-Slot *FUN_0029b2ec(Slot *out, const Slot *slot);                                    /* copies the position */
-void FUN_0029b3f4(Float4 *first, Float4 *middle, Float4 *last, SwapTag);            /* exchanges in place */
+bool FUN_0029b304(const It &, const It &);              /* operator!= */
+Float4 *FUN_0029b3d8(const It *);                       /* operator* */
+It &FUN_0029b330(It &);                                 /* operator++ */
+BufferSlot FUN_0029b3e0(const BufferIt &);              /* operator* */
+void FUN_0029b344(const BufferSlot &, const Float4 &);  /* BufferSlot::operator= */
+BufferIt &FUN_0029b31c(BufferIt &);                     /* operator++ */
+BufferIt FUN_0029b2ec(const BufferIt &);                /* copy constructor */
+void FUN_0029b3f4(It first, It middle, It last, ForwardTag);    /* rotate without a buffer */
 }
 
-/* Copies [begin, end) to the scratch records from `scratch` on; *out is the position behind the last one. */
-static inline void CopyOut(Slot *out, const Iter &begin, Float4 *end, const Slot &scratch)
+/* The innermost layer of the library's copy into the buffer (CopyToBuffer of hst/item_iterator.h). */
+inline BufferIt CopyToBufferCopies(It first, It last, BufferIt out)
 {
-    Iter first = begin;
-    Iter last;
-    last.at = end;
-    Slot to = scratch;
-
-    while (FUN_0029b304(&first, &last)) {
-        Slot here;
-        FUN_0029b3e0(&here, &to);
-        FUN_0029b344(&here, FUN_0029b3d8(&first));
-        FUN_0029b330(&first);
-        FUN_0029b31c(&to);
-    }
-    FUN_0029b2ec(out, &to);
+    for (; FUN_0029b304(first, last); FUN_0029b330(first), FUN_0029b31c(out))
+        FUN_0029b344(FUN_0029b3e0(out), *FUN_0029b3d8(&first));
+    return FUN_0029b2ec(out);
 }
 
-static inline void CopyOut(Slot *out, const Iter &begin, Float4 *end, const Slot &scratch, CopyTag)
+inline void Rotate(const It &first, const It &middle, const It &last) { FUN_0029b3f4(first, middle, last, RandomAccessTag()); }
+
+extern "C" It FUN_0029ae94(It first, It middle, It last, int len1, int len2, BufferIt buffer, BufferIt end)
 {
-    Iter first = begin;
-    Iter last;
-    last.at = end;
-    Slot to;
-    to.pool = scratch.pool;
-    to.at = scratch.at;
-
-    while (FUN_0029b304(&first, &last)) {
-        Slot here;
-        FUN_0029b3e0(&here, &to);
-        FUN_0029b344(&here, FUN_0029b3d8(&first));
-        FUN_0029b330(&first);
-        FUN_0029b31c(&to);
+    int size = end - buffer;
+    if (len1 <= len2 && len1 <= size) {
+        BufferIt tail = CopyToBuffer(first, middle, buffer);
+        CopyItems(middle, last, first);
+        return CopyBackward(buffer, tail, last);
+    } else if (len2 <= size) {
+        BufferIt tail = CopyToBuffer(middle, last, buffer);
+        CopyItemsBackward(first, middle, last);
+        return Copy(buffer, tail, first);
+    } else {
+        Rotate(first, middle, last);
+        first += len2;
+        return first;
     }
-    FUN_0029b2ec(out, &to);
-}
-
-static inline Float4 *Copy(const Float4 *first, const Float4 *last, Float4 *to)
-{
-    for (; first < last; ++first, ++to)
-        *to = *first;
-    return to;
-}
-
-static inline Float4 *CopyBack(const Float4 *first, const Float4 *last, Float4 *to)
-{
-    while (first < last)
-        *--to = *--last;
-    return to;
-}
-
-/* Copies the scratch records [scratch, last) to `to`; returns the end of the copy. */
-static inline Float4 *CopyIn(const Slot &scratch, const Float4 *last, Float4 *to)
-{
-    Slot from = scratch;
-
-    if (scratch.at != last) {
-        do {
-            *to = *from.at;
-            ++from.at;
-            ++to;
-        } while (from.at != last);
-    }
-    return to;
-}
-
-/* Position in an array of records that is written from the end down. */
-struct Backwards {
-    Float4 *at;
-    Backwards(Float4 *end) : at(end) {}
-    Float4 &operator*() const { Float4 *record = at; return *--record; }
-    Backwards operator++(int) { return Backwards(at--); }
-
-    /* Writes the scratch records [scratch, last), the last one first; returns the start of the copy. */
-    Float4 *Take(const Slot &scratch, const Float4 *last)
-    {
-        Slot stop = scratch;
-
-        if (last != scratch.at) {
-            do {
-                *(*this)++ = *--last;
-            } while (last != stop.at);
-        }
-        return at;
-    }
-};
-
-/* Exchanges the parts [first, middle) and [middle, last), of `left` and `right` records. The shorter part goes through
-   the scratch records if it fits there, otherwise the exchange is made in place. Gives the place where the two parts
-   meet now. */
-extern "C" Place FUN_0029ae94(Iter first, Iter middle, Iter last, int left, int right, Slot scratch, Slot scratchEnd)
-{
-    int room = scratchEnd.at - scratch.at;
-
-    if (left <= right && left <= room) {
-        Slot out;
-        CopyOut(&out, first, middle.at, scratch);
-        Float4 *end = out.at;
-        Copy(middle.at, last.at, first.at);
-        return Place(Backwards(last.at).Take(scratch, end));
-    }
-    if (right <= room) {
-        Slot out;
-        CopyOut(&out, middle, last.at, scratch, CopyTag());
-        Float4 *end = out.at;
-        CopyBack(first.at, middle.at, last.at);
-        return Place(CopyIn(scratch, end, first.at));
-    }
-    SwapTag tag;
-    FUN_0029b3f4(first.at, middle.at, last.at, tag);
-    first.at += right;
-    return first;
 }

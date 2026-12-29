@@ -11,7 +11,9 @@
 typedef struct RecordBank {
     char pad00[0x12d];
     u8 unk12d;               /* 0x12d nonzero when the bank is in use */
-    char pad12e[0x3b0 - 0x12e];
+    char pad12e[2];
+    u8 unk130;               /* 0x130 */
+    char pad131[0x3b0 - 0x131];
     int unk3b0;              /* 0x3b0 */
     int unk3b4;              /* 0x3b4 */
     char pad3b8[8];

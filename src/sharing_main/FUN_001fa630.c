@@ -1,9 +1,11 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001fa630 end=0x001fa638 symbol=FUN_001fa630 lang=c99 */
-/* Clone of src/eboot/FUN_000c48dc.c (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_000c48dc.c (hstclone.py tag u4r3s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the object is passed on; exact match verified; names and types await human review. */
 
-extern void FUN_00108aec();
+struct NodeList;
 
-void FUN_001fa630(void)
+extern void FUN_00108aec(struct NodeList *self);
+
+void FUN_001fa630(struct NodeList *self)
 {
-  FUN_00108aec();
+  FUN_00108aec(self);
 }

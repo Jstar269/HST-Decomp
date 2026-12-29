@@ -1,60 +1,48 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a10d8 end=0x002a1398 symbol=FUN_002a10d8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the object's `last` index is volatile (the scan bound is re-read every pass), FUN_00057c60 takes the incoming (self, idx) registers unchanged (Ghidra shows no arguments), the Level/Ready helpers are inline with `!F(..)` giving sltu/xori/andi, and the middle arm loads the limit before the level; names and types await human review. */
-struct Obj8 {
-    char pad[8];
-    float f8;
-};
-struct Entry {
-    Obj8 **ptr;
-    char pad[0x10 - 4];
-    float f10;
-    char pad1[0x34 - 0x14];
-};
-struct Self {
-    char pad0[0xf4];
-    Entry ent[1];
-    char pad1[0x158 - 0xf4 - 0x34];
-    int first;
-    volatile int last;
-    char pad2[0x1b0 - 0x160];
-    int state;
-};
-extern "C" int FUN_00057c60(Self *, int);
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the model is the ActorModel of hst/court_actor.h, whose last track is read through its getter, no volatile; exact match verified; names and types await human review. */
+#include "hst/court_actor.h"
 
-static inline float Level(Entry *e)
+/* A model with the state of the actor that plays it. */
+struct AnimActor {
+    ActorModel model;
+    int state;              /* 0x1b0 */
+};
+extern "C" int FUN_00057c60(AnimActor *, int);
+
+static inline float Length(Track *track)
 {
-    return e->ptr != 0 ? (*e->ptr)->f8 : 0.0f;
+    return track->motion != 0 ? (*track->motion)->length : 0.0f;
 }
 
-static inline bool Ready(Self *s, int idx)
+/* Whether a track has played its motion to the end; a negative number asks for all of them. */
+static inline bool IsDone(ActorModel *model, int number)
 {
-    if (idx < 0) {
-        int i = s->first;
-        if (i <= s->last) {
-            do {
-                float t = Level(&s->ent[i]);
-                if (s->ent[i].f10 < t) {
-                    return false;
-                }
-                i++;
-            } while (i <= s->last);
+    if (number < 0) {
+        for (int i = model->firstTrack; i <= model->LastTrack(); i++) {
+            if (model->track[i].frame < Length(&model->track[i]))
+                return false;
         }
         return true;
     }
-    float t = Level(&s->ent[idx]);
-    return s->ent[idx].f10 >= t;
+    return model->track[number].frame >= Length(&model->track[number]);
 }
 
-extern "C" bool FUN_002a10d8(Self *s, int idx)
+/* Whether a track is near its end; track 0 has the shorter margin. */
+static inline bool IsNearEnd(ActorModel *model, int number)
 {
-    if (idx == 0) {
-        return Ready(s, idx) && !FUN_00057c60(s, idx);
-    } else if (s->state == 0 || s->state == 3) {
-        float f = s->ent[idx].f10;
-        float t = Level(&s->ent[idx]);
-        float d = idx == 0 ? 3.0f : 10.0f;
-        return f >= (t - d) - 1.5f;
+    float frame = model->track[number].frame;
+    float length = Length(&model->track[number]);
+    float margin = number == 0 ? 3.0f : 10.0f;
+    return frame >= (length - margin) - 1.5f;
+}
+
+extern "C" bool FUN_002a10d8(AnimActor *self, int track)
+{
+    if (track == 0) {
+        return IsDone(&self->model, track) && !FUN_00057c60(self, track);
+    } else if (self->state == 0 || self->state == 3) {
+        return IsNearEnd(&self->model, track);
     } else {
-        return Ready(s, idx) && !FUN_00057c60(s, idx);
+        return IsDone(&self->model, track) && !FUN_00057c60(self, track);
     }
 }

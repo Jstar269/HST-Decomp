@@ -5,7 +5,11 @@ extern const char DAT_0037d738[], DAT_0037d764[], DAT_0037d774[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_000df718(DAT_0037d738, DAT_0037d764, DAT_0037d774, line); for (;;) {} } } while (0)
 extern unsigned char DAT_003b08c4;
 extern unsigned char DAT_003e19f8;
-extern char *DAT_003e1e04;
+struct Unk_000df60c {
+    char pad0[0x194];
+    int unk194;
+};
+extern struct Unk_000df60c *DAT_003e1e04;
 struct Obj;
 extern struct Obj *DAT_003e1e84;
 extern unsigned char DAT_003e1e88;
@@ -23,7 +27,7 @@ struct Obj *FUN_000df60c(struct Obj *p)
     p->f45 = DAT_003eaaf0 == 0;
     p->fb4 = DAT_003eaaf1;
     p->fc0 = DAT_003eaaf2;
-    if (DAT_003e19f8 != 0 && *(int *)(DAT_003e1e04 + 0x194) > 2) p->f45 = 0;
+    if (DAT_003e19f8 != 0 && DAT_003e1e04->unk194 > 2) p->f45 = 0;
     FUN_000df7a8(p);
     HST_ASSERT(DAT_003e1e84 == 0, 84);
     DAT_003e1e84 = p;

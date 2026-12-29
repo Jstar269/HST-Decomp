@@ -3,10 +3,14 @@
 
 extern int FUN_000760bc(int, int, int, int);
 
-int FUN_000628b4(int param_1, int param_2, int param_3)
+struct Unk_000628b4 {
+    char pad0[0x4];
+    int unk4;
+};
+int FUN_000628b4(struct Unk_000628b4 *param_1, int param_2, int param_3)
 {
-  if (*(int *)(param_1 + 4) < 0) {
+  if (param_1->unk4 < 0) {
     return -1;
   }
-  return FUN_000760bc(*(int *)(param_1 + 4), param_2, param_3, 0);
+  return FUN_000760bc(param_1->unk4, param_2, param_3, 0);
 }

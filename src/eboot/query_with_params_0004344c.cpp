@@ -1,32 +1,45 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0004344c end=0x00043580 symbol=FUN_0004344c lang=c++ */
-/* Clone of src/sharing_main/query_with_params_00043530.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the default constructor already sets every field and the null-pointer branch assigns the same seven defaults again (both sets are in retail); names and types await human review. */
-struct Params {
-  float a, b;
-  unsigned short c;
-  float d, e, f, g;
-  signed char h;
-  short i, j, k, l;
-  Params() : a(0.0f), b(0.0f), c(0), d(1.0f), e(1.0f), f(0.0f), g(0.0f), h(0), i(0), j(0), k(-32), l(16) {}
-};
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): GlyphStyle of hst/glyph_style.h, whose members the game sets again when no style is given, in the constructor's order; exact match verified; names and types await human review. */
+/* Measures a text with a style, or with the plain one when there is none: its width and its height. */
+#include "hst/glyph_style.h"
 
-extern "C" float FUN_00044974(void *, void *, Params *);
-extern "C" float FUN_00044ae4(void *, void *, Params *);
+struct TextFont;
 
-extern "C" void FUN_0004344c(void *a, void *b, float *o1, float *o2, const Params *p)
+extern "C" float FUN_00044974(TextFont *, const char *text, GlyphStyle *);
+extern "C" float FUN_00044ae4(TextFont *, const char *text, GlyphStyle *);
+
+/* Fills a style with the default values. */
+static inline void SetDefaults(GlyphStyle &style)
 {
-  Params prm;
-  if (p != 0) {
-    prm = *p;
-  } else {
-    prm.a = 0.0f;
-    prm.b = 0.0f;
-    prm.d = 1.0f;
-    prm.e = 1.0f;
-    prm.f = 0.0f;
-    prm.g = 0.0f;
-    prm.h = 0;
-  }
-  *o1 = FUN_00044974(a, b, &prm);
-  *o2 = FUN_00044ae4(a, b, &prm);
+    style.x = 0.0f;
+    style.y = 0.0f;
+    style.w8 = 0;
+    style.scaleX = 1.0f;
+    style.scaleY = 1.0f;
+    style.spacing = 0.0f;
+    style.lineGap = 0.0f;
+    style.fixedPitch = 0;
+    style.unk1e = 0;
+    style.unk20 = 0;
+    style.unk22 = -32;
+    style.unk24 = 16;
+}
+
+extern "C" void FUN_0004344c(TextFont *font, const char *text, float *width, float *height, const GlyphStyle *given)
+{
+    GlyphStyle style;
+    SetDefaults(style);
+    if (given != 0) {
+        style = *given;
+    } else {
+        style.x = 0.0f;
+        style.y = 0.0f;
+        style.scaleX = 1.0f;
+        style.scaleY = 1.0f;
+        style.spacing = 0.0f;
+        style.lineGap = 0.0f;
+        style.fixedPitch = 0;
+    }
+    *width = FUN_00044974(font, text, &style);
+    *height = FUN_00044ae4(font, text, &style);
 }

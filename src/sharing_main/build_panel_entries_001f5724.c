@@ -1,13 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f5724 end=0x001f5918 symbol=FUN_001f5724 lang=c99 */
-/* Clone of src/eboot/build_panel_entries_001e750c.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/build_panel_entries_001e750c.c (hstclone.py tag c072907): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): read the selected panel mode from the getter result; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by an AI agent: entries as one `Entry e[10]` indexed `e[i + 4]`/`e[i + 7]`/`e[i + 1]` (gives retail's index+base+field-offset adds), mode dispatch as a switch in case order 0,1,2 through `Holder *h = &p->holder`, call result stored through a reloaded `Scene *o`; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by an AI agent; exact match verified; names and types await human review. */
+#include "hst/game.h"
+
 extern void FUN_00105470();
 extern void FUN_001055a4();
 extern void FUN_00108558();
 extern void FUN_00111b58();
 extern void FUN_00113a50();
-extern int FUN_001fc5c8();
+extern PanelSelection *FUN_001fc5c8();
 extern int FUN_0020d1e0();
 
 typedef struct {
@@ -50,7 +52,7 @@ void FUN_001f5724(Big *p)
 {
     Holder *h;
 
-    int mode = *(int *)((char *)FUN_001fc5c8() + 0x8178);
+    int mode = FUN_001fc5c8()->mode;
     FUN_001fc5c8();
     FUN_00111b58(p->arg22c0, mode, 0);
 

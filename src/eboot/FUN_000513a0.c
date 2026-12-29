@@ -3,11 +3,15 @@
 /* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: expressed the three stores as ascending switch cases; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-void FUN_000513a0(int param_1,int param_2)
+struct Unk_000513a0 {
+    char pad0[0x1c];
+    u32 unk1c;
+};
+void FUN_000513a0(struct Unk_000513a0 *param_1,int param_2)
 {
   switch (param_2) {
-    case 0: *(u32 *)(param_1 + 0x1c) = 0x10; break;
-    case 1: *(u32 *)(param_1 + 0x1c) = 0x11; break;
-    case 2: *(u32 *)(param_1 + 0x1c) = 0x12; break;
+    case 0: param_1->unk1c = 0x10; break;
+    case 1: param_1->unk1c = 0x11; break;
+    case 2: param_1->unk1c = 0x12; break;
   }
 }

@@ -2,8 +2,11 @@
 #ifndef HST_RECT_PAGE_H
 #define HST_RECT_PAGE_H
 
-#define RECT_PAGE_SMALL 6      /* elements in each of the two small arrays */
-#define RECT_PAGE_WIDE 12      /* elements in the wide array and its value table */
+#define RECT_PAGE_SMALL 6      /* elements of the first kind, and sprites */
+#define RECT_PAGE_WIDE 12      /* elements of the wide kind */
+#define RECT_PAGE_ELEMS 30     /* all the elements */
+#define RECT_PAGE_FIRST_SPR 6  /* where the sprites start */
+#define RECT_PAGE_FIRST_WIDE 18 /* where the wide elements start */
 #define RECT_PAGE_ENTRIES 10   /* entries in the entry list */
 
 struct PageDev {
@@ -36,12 +39,8 @@ struct RectEntry {
 
 struct RectPage {
   PageDev *dev;                          /* 0x00 */
-  RectElem *small[RECT_PAGE_SMALL];      /* 0x04 */
-  RectElem *spr[RECT_PAGE_SMALL];        /* 0x1c */
-  void *unk34[RECT_PAGE_SMALL];          /* 0x34 */
-  RectElem *wide[RECT_PAGE_WIDE];        /* 0x4c */
-  char pad7c[0xc4 - 0x7c];
-  int vals[RECT_PAGE_WIDE];              /* 0xc4 */
+  RectElem *elem[RECT_PAGE_ELEMS];       /* 0x04 the small ones, the sprites, six unknown ones and the wide ones */
+  int vals[RECT_PAGE_ELEMS];             /* 0x7c a value for each element, used for the wide ones */
   RectEntry ent[RECT_PAGE_ENTRIES];      /* 0xf4 */
   int count;                             /* 0x1bc, entries in use */
 };

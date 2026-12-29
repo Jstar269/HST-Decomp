@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c6cfc end=0x001c6f70 symbol=FUN_001c6cfc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (starting from the lane ol1 near miss in wip/); exact match verified; matching idiom: FUN_00022418 and FUN_00048f08 declared both as sret and as pointer-out functions; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (starting from the lane ol1 near miss in wip/); corrected by an AI agent (Claude Code, claude-opus-5-6): one declaration for each vector function; exact match verified; MATCH-PENDING matching idiom: operator+ copies its result once more through Vec4(...); names and types await human review. */
 struct Tag {};
 
 struct Vec4 {
@@ -9,13 +9,10 @@ struct Vec4 {
 extern "C" {
 Vec4 *FUN_00022434(Vec4 *out, const Vec4 *a, const Vec4 *b);
 Vec4 *FUN_00022498(Vec4 *out, const Vec4 *v, float s);
-Vec4 FUN_00048f08(const Vec4 &v);
+Vec4 *FUN_00048f08(Vec4 *out, const Vec4 &v);
+Vec4 FUN_00022418(const Vec4 &a, const Vec4 &b);
 }
 
-/* FUN_00022418 returns its sum by value (hidden result pointer in a0); FUN_00048f08 is used in both forms. */
-namespace sret {
-extern "C" Vec4 FUN_00022418(const Vec4 &a, const Vec4 &b);
-}
 inline Vec4 operator-(const Vec4 &a, const Vec4 &b)
 {
     Vec4 r;
@@ -24,17 +21,13 @@ inline Vec4 operator-(const Vec4 &a, const Vec4 &b)
 }
 inline Vec4 operator+(const Vec4 &a, const Vec4 &b)
 {
-    return Vec4(sret::FUN_00022418(a, b));
+    return Vec4(FUN_00022418(a, b));
 }
 inline Vec4 operator*(float s, const Vec4 &v)
 {
     Vec4 r;
     FUN_00022498(&r, &v, s);
     return r;
-}
-
-namespace raw {
-extern "C" void FUN_00048f08(Vec4 *out, const Vec4 *v);
 }
 
 struct Body {
@@ -118,10 +111,12 @@ extern "C" void FUN_001c6cfc(void *g, float len, int aim)
     if (DAT_0034a118 != 0) {
         Body *b = FUN_00093818(DAT_0034a118);
         Vec4 dir, hit, aux;
-        raw::FUN_00048f08(&dir, &b->dir);
+        FUN_00048f08(&dir, b->dir);
         if (aim != 0) {
             if (FUN_001caee4(g, 0, &hit, &aux) != 0) {
-                dir = FUN_00048f08(hit - b->pos);
+                Vec4 unit;
+                FUN_00048f08(&unit, hit - b->pos);
+                dir = unit;
             } else {
                 dir.w = -dir.w;
                 dir.z = -dir.z;

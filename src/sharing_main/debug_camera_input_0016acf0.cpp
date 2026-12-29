@@ -1,6 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0016acf0 end=0x0016b9d8 symbol=FUN_0016acf0 lang=c++ data=0x00385d0c */
-/* Twin of src/eboot/debug_camera_input_0015e764.cpp with the Sharing module's addresses; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane big3), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: operator- returns a Vec4 built from the components while the other operators return their local */
+/* Twin of src/eboot/debug_camera_input_0015e764.cpp with the Sharing module's addresses; corrected by an AI agent (Claude Code, claude-opus-5-6): Vec4 without a copy constructor of its own, all operators return their local; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane big3), corrected against the disassembly; exact match verified; names and types await human review. */
 /* Per-frame input of the debug camera: speed steps, turning around the target or on the spot, moving along the view,
    field of view, roll and the clip planes; at last the camera follows the chosen target. */
 #pragma inline_depth(8)
@@ -30,8 +30,6 @@
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}
-    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     Vec4 operator+(const Vec4 &b) const;
     Vec4 operator-(const Vec4 &b) const;
     Vec4 operator*(float s) const;
@@ -113,7 +111,7 @@ inline Vec4 Vec4::operator-(const Vec4 &b) const
 {
     Vec4 r;
     Vec4Sub(&r, this, &b);
-    return Vec4(r.x, r.y, r.z, r.w);
+    return r;
 }
 
 inline Vec4 Vec4::operator*(float s) const

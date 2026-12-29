@@ -20,9 +20,10 @@ typedef struct PoolEntry {
     int unk28;
     float unk2c;
     int key;          /* 0x30, compared by the lookup */
-    int unk34;        /* 0x34, cleared on creation */
-    u32 unk38;        /* 0x38, cleared on creation */
-    u32 unk3c;        /* 0x3c, set to 1 on creation */
+    union {
+        int unk34;    /* 0x34, first slot */
+        int slots[3]; /* 0x34, indexed by the camera lookup */
+    };
 } PoolEntry;
 
 typedef struct EntryPoolObj {

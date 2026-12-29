@@ -10,6 +10,17 @@ typedef struct XformEntry {
     char unk10[0x10];
 } XformEntry;
 
+/* Growing list of the records. */
+typedef struct XformEntries {
+    XformEntry *data;
+    int count;
+    int capacity;
+#ifdef __cplusplus
+    unsigned size() const { return count; }
+    XformEntry &operator[](unsigned index) { return data[index]; }
+#endif
+} XformEntries;
+
 typedef struct XformHost {
     const void *vtable;         /* 0x00 */
     char pad04[0x10 - 0x04];
@@ -36,9 +47,8 @@ typedef struct XformHost {
     char sub9ec[0xaf8 - 0x9ec]; /* 0x9ec, destroyed by FUN_001474d0 */
     char subaf8[0xc04 - 0xaf8]; /* 0xaf8, destroyed by FUN_001474d0 */
     char subc04[0xd10 - 0xc04]; /* 0xc04, destroyed by FUN_001474d0 */
-    XformEntry *entries;        /* 0xd10, dynamic array released by FUN_0014757c */
-    int entryCount;             /* 0xd14, read both signed and unsigned by FUN_00140acc */
-    char padd18[0xdf0 - 0xd18];
+    XformEntries entries;       /* 0xd10, released by FUN_0014757c */
+    char padd1c[0xdf0 - 0xd1c];
     char unkdf0[0x10];          /* 0xdf0 */
     float unke00[4];            /* 0xe00 */
     char unke10[0x10];          /* 0xe10 */

@@ -1,41 +1,18 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000b65a8 end=0x000b65e8 symbol=FUN_000b65a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v2) corrected by an AI agent: kept the inner pointer separate from the integer status and used shared ret0 and ret1 labels; exact match verified; names and types await human review. */
-typedef unsigned char undefined;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned char uchar;
-typedef unsigned char bool;
-typedef unsigned long long undefined8;
-typedef int code();
-#define true 1
-#define false 0
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef float undefined4;
+/* Ghidra pseudocode (hstgen.py tag v2) corrected by an AI agent (Codex, gpt-6.3-astra): read the player motion and use two range guards, and by an AI agent (Claude Code, claude-opus-5-6): write the range test as one condition; exact match verified; names and types await human review. */
+#include "hst/chara_player.h"
 
-
-int FUN_000b65a8(int param_1)
+int FUN_000b65a8(CharaPlayer *self)
 {
-  int inner;
-  int value;
-  int result;
+  MotionEffect *effect;
+  int motion;
 
-  inner = *(int *)(*(int *)(param_1 + 0x5bc) + 0x58);
-  if (inner != 0) {
-    value = *(int *)(inner + 0xf0);
+  effect = self->model->effect;
+  if (effect != 0) {
+    motion = effect->motion;
+  } else {
+    motion = MOTION_UNSET;
   }
-  else {
-    value = -1;
-  }
-  if (value < 0x37) goto ret0;
-  if (value >= 0x44) goto ret0;
-  goto ret1;
-ret1:
-  return 1;
-ret0:
+  if (motion >= 0x37 && motion < 0x44) return 1;
   return 0;
 }

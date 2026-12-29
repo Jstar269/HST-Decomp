@@ -1,12 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e750c end=0x001e7700 symbol=FUN_001e750c lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by an AI agent: entries as one `Entry e[10]` indexed `e[i + 4]`/`e[i + 7]`/`e[i + 1]` (gives retail's index+base+field-offset adds), mode dispatch as a switch in case order 0,1,2 through `Holder *h = &p->holder`, call result stored through a reloaded `Scene *o`; readability pass; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Codex, gpt-6.3-astra): read the selected panel mode from the getter result; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (near miss of lane ds1, origin hstgen tag a1) corrected by an AI agent; exact match verified; names and types await human review. */
+#include "hst/game.h"
+
 extern void FUN_000ffb3c();
 extern void FUN_000ffc70();
 extern void FUN_00102c54();
 extern void FUN_0010b980();
 extern void FUN_0010d4a8();
-extern int FUN_001ee200();
+extern PanelSelection *FUN_001ee200();
 extern int FUN_001fea10();
 
 /* One 0x14-byte widget slot of the entry table. */
@@ -52,7 +54,7 @@ void FUN_001e750c(Big *p)
 {
     Holder *h;
 
-    int cur = *(int *)((char *)FUN_001ee200() + 0x8178);
+    int cur = FUN_001ee200()->mode;
     FUN_001ee200();
     FUN_0010b980(p->arg22c0, cur, 0);
 

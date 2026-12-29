@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ff7d8 end=0x000ff98c symbol=FUN_000ff7d8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent: DAT_0033a6dc is an unsigned char (lbu), and iVar6 declared before iVar5 so the loop index gets s1 and the byte offset s0; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag s512a) corrected by an AI agent; corrected by an AI agent (Claude Code, claude-opus-5-6): rows of four halfwords and names of fixed length, both indexed; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/table_reader.h"
 
@@ -9,12 +9,12 @@
 /* Table loaded from a file: row count (including the header row), the rows of four halfwords and optionally the row names. */
 typedef struct AnimTable {
   int count;    /* 0x00 */
-  char *rows;   /* 0x04 */
-  char *names;  /* 0x08 */
+  u16 (*rows)[4];   /* 0x04 */
+  char (*names)[ANIM_NAME_SIZE];  /* 0x08 */
 } AnimTable;
 
 extern unsigned char DAT_0033a6dc;
-extern int FUN_00000a90();
+extern void *FUN_00000a90();
 extern u32 * FUN_000149a8();
 extern int * FUN_000649c0();
 extern int * FUN_00064a08();
@@ -28,12 +28,10 @@ u32 FUN_000ff7d8(AnimTable *table,u32 path,u32 arg3,u32 arg4)
 {
   u8 opened;
   u16 value;
-  int n;       /* row count; in the name loop its index */
+  int n;
   u32 result;
-  int row;     /* row index; in the name loop the byte offset */
-  int offset;  /* byte offset of the row */
   TableReader reader;
-  
+
   FUN_000649c0(&reader);
   opened = FUN_00064bf4(&reader,path,arg3,arg4);
   if (opened == '\0') {
@@ -44,38 +42,22 @@ u32 FUN_000ff7d8(AnimTable *table,u32 path,u32 arg3,u32 arg4)
   else {
     n = FUN_000650e0(&reader);
     table->count = n;
-    n = FUN_00000a90((n + -1) * ANIM_ROW_SIZE);
-    table->rows = (char *)n;
-    n = table->count + -1;
-    row = 0;
-    if (0 < n) {
-      offset = 0;
-      do {
-        value = FUN_00065104(&reader,row + 1,1);
-        *(u16 *)(table->rows + offset) = value;
-        value = FUN_00065104(&reader,row + 1,2);
-        *(u16 *)(table->rows + offset + 2) = value;
-        value = FUN_00065104(&reader,row + 1,3);
-        *(u16 *)(table->rows + offset + 4) = value;
-        value = FUN_00065104(&reader,row + 1,4);
-        row = row + 1;
-        *(u16 *)(table->rows + offset + 6) = value;
-        n = table->count + -1;
-        offset = offset + ANIM_ROW_SIZE;
-      } while (row < n);
+    table->rows = FUN_00000a90((n - 1) * sizeof(*table->rows));
+    for (int row = 0; row < table->count - 1; row++) {
+      value = FUN_00065104(&reader,row + 1,1);
+      table->rows[row][0] = value;
+      value = FUN_00065104(&reader,row + 1,2);
+      table->rows[row][1] = value;
+      value = FUN_00065104(&reader,row + 1,3);
+      table->rows[row][2] = value;
+      value = FUN_00065104(&reader,row + 1,4);
+      table->rows[row][3] = value;
     }
-    if (DAT_0033a6dc != '\0') {
-      n = FUN_00000a90(n << 7);
-      table->names = (char *)n;
-      n = 0;
-      if (0 < table->count + -1) {
-        row = 0;
-        do {
-          result = FUN_0006517c(&reader,n + 1,0);
-          FUN_000149a8(table->names + row,result);
-          n = n + 1;
-          row = row + ANIM_NAME_SIZE;
-        } while (n < table->count + -1);
+    if (DAT_0033a6dc != 0) {
+      table->names = FUN_00000a90((table->count - 1) * ANIM_NAME_SIZE);
+      for (int i = 0; i < table->count - 1; i++) {
+        result = FUN_0006517c(&reader,i + 1,0);
+        FUN_000149a8(table->names[i],result);
       }
     }
     FUN_00064a08(&reader,0xffffffff);

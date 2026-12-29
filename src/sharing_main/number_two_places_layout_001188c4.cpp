@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001188c4 end=0x001196d8 symbol=FUN_001188c4 lang=c++ data=0x0038001c helpers=FUN_000e415c@0x000e415c-0x000e4290 */
-/* Reconstruction by an AI agent: port of number_two_places_layout_0011020c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000e415c in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
+/* Reconstruction by an AI agent: port of number_two_places_layout_0011020c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the limits are references instead of volatile; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000e415c in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue). The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Shows a number with two decimal places on a number pane: picks the picture of each digit, then lays the drawn ones out in a row with the asked alignment. */
 #define HST_SPRITE_ASSERT
 #include "hst/number_pane.h"
@@ -12,9 +12,9 @@
 
 extern "C" {
 extern int DAT_002d152c[];              /* powers of ten */
-extern volatile int DAT_0038006c, DAT_00380070; /* limits of the first decimal */
-extern volatile int DAT_00380074, DAT_00380078; /* limits of the second decimal */
-extern volatile int DAT_0038007c;       /* lowest whole part */
+extern int DAT_0038006c, DAT_00380070; /* limits of the first decimal */
+extern int DAT_00380074, DAT_00380078; /* limits of the second decimal */
+extern int DAT_0038007c;       /* lowest whole part */
 extern const char DAT_00380024[], DAT_00380080[], DAT_00380060[]; /* "digit_num >= 4" */
 float fabsf(float);
 int FUN_000143b0(char *, const char *, ...);
@@ -28,16 +28,8 @@ static inline int DigitAt(const int &v, int k)
     return (v % DAT_002d152c[k]) / DAT_002d152c[k - 1];
 }
 
-static inline int Limit(int v, const volatile int &lo, const volatile int &hi)
-{
-    int r = lo;
-    if (v < lo)
-        return r;
-    r = hi;
-    if (hi < v)
-        return r;
-    return v;
-}
+/* The limits are references: the lowest value is read again where it is used. */
+static inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 
 static inline void Advance(NumberPane *self, int i, int &x)
 {
@@ -75,14 +67,12 @@ extern "C" void FUN_001188c4(NumberPane *self, float number, bool sign)
         sign = false;
     char text[64];
     FUN_000143b0(text, "%12.2f", fabsf(number));
-    int tenths = Limit(text[10] - '0', DAT_0038006c, DAT_00380070);
-    int hundredths = Limit(text[11] - '0', DAT_00380074, DAT_00380078);
+    int tenths = Clamp(text[10] - '0', DAT_0038006c, DAT_00380070);
+    int hundredths = Clamp(text[11] - '0', DAT_00380074, DAT_00380078);
     int n = FUN_0000d644(text);
     int count = self->count;
     HST_ASSERT(DAT_00380024, DAT_00380080, DAT_00380060, count >= 4, 1880);
-    int most = Highest(count - 3);
-    int whole = DAT_0038007c;
-    whole = n < DAT_0038007c ? whole : most < n ? most : n;
+    int whole = Clamp(n, DAT_0038007c, Highest(count - 3));
     bool leading = self->hide_zeros;
     int i;
     for (i = 0; i < count; i++) {

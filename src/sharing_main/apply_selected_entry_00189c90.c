@@ -1,48 +1,44 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00189c90 end=0x00189e1c symbol=FUN_00189c90 lang=c99 */
-/* Clone of src/eboot/apply_selected_entry_0017d59c.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a7) corrected by an AI agent: flag local is unsigned char (lbu) and the conditional param_2 reassignment is a ternary; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/apply_selected_entry_0017d59c.c (hstclone.py tag clean-twin-20261227): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the manager and its value tables are the types of slot_mgr.h; real prototypes, and each value is tested in place; exact match verified; names and types await human review. */
+#include "hst/slot_mgr.h"
 
-extern void FUN_000962f4();
-extern void FUN_00188a90();
-extern void FUN_00188dc8();
-extern void FUN_0020c8c4();
-extern int FUN_0020ca14();
-extern int FUN_0020cd54();
-extern void FUN_0020cf88();
+extern void FUN_000962f4(void *sub, int part);
+extern void FUN_00188a90(SlotMgr *self, int force);
+extern void FUN_00188dc8(SlotMgr *self, int force);
+extern void FUN_0020c8c4(int on);
+extern int FUN_0020ca14(ValueEntry *table, unsigned char *fromTable, int id, unsigned char key, const int *vals, int on, unsigned char last);
+extern int FUN_0020cd54(ValueEntry *table, int id, unsigned char key, const int *vals, int on);
+extern void FUN_0020cf88(ValueEntry *table);
 
-void FUN_00189c90(int param_1,int param_2,u32 param_3,int param_4,int param_5, u32 param_6)
+
+/* Puts a set of values into the first table and into the working table, and shows the result or the plain slot. */
+void FUN_00189c90(SlotMgr *self, int *vals, unsigned char key, int on, int slot, unsigned char last)
 {
-  int iVar1;
-  unsigned char local_1;
-  
-  local_1 = '\0';
-  iVar1 = FUN_0020ca14(param_1 + 0x5c,&local_1,param_5,param_3,param_2,param_4,param_6);
-  if (iVar1 != 0x7fffffff) {
-    param_2 = (local_1 != '\0') ? param_1 + iVar1 * 0x20 + 100 : param_2;
-    FUN_0020cd54(param_1 + 0x1a0,param_5,param_3,param_2,param_4);
-    FUN_0020cf88(param_1 + 0x1a0);
-    if (param_4 == 0) {
-      *(u32 *)(param_1 + 0x19c) = 0;
-      *(u32 *)(param_1 + 0x2e0) = 0;
+  int found;
+  unsigned char fromTable;
+
+  fromTable = 0;
+  found = FUN_0020ca14(self->table, &fromTable, slot, key, vals, on, last);
+  if (found != VALUE_UNSET) {
+    vals = fromTable != 0 ? self->table[found].vals.v : vals;
+    FUN_0020cd54(self->table1a0, slot, key, vals, on);
+    FUN_0020cf88(self->table1a0);
+    if (on == 0) {
+      self->unk19c = 0;
+      self->unk2e0 = 0;
       FUN_0020c8c4(0);
-      FUN_00188dc8(param_1,1);
-      FUN_00188a90(param_1,1);
+      FUN_00188dc8(self, 1);
+      FUN_00188a90(self, 1);
     }
     else {
-      *(u32 *)(param_1 + 0x19c) = 3;
-      *(u32 *)(param_1 + 0x2e0) = 3;
-      if (*(int *)(param_2 + 0x14) != 0x7fffffff) {
-        FUN_000962f4(*(int *)(*(int *)(param_1 + 8) + param_5 * 4) + 0x10,5);
-      }
-      iVar1 = *(int *)(param_2 + 0xc);
-      if (iVar1 != 0x7fffffff) {
-        FUN_000962f4(*(int *)(*(int *)(param_1 + 8) + param_5 * 4) + 0x10,3);
-      }
-      iVar1 = *(int *)(param_2 + 0x10);
-      if (iVar1 != 0x7fffffff) {
-        FUN_000962f4(*(int *)(*(int *)(param_1 + 8) + param_5 * 4) + 0x10,4);
-      }
+      self->unk19c = 3;
+      self->unk2e0 = 3;
+      if (vals[5] != VALUE_UNSET)
+        FUN_000962f4(self->entries[slot]->sub, 5);
+      if (vals[3] != VALUE_UNSET)
+        FUN_000962f4(self->entries[slot]->sub, 3);
+      if (vals[4] != VALUE_UNSET)
+        FUN_000962f4(self->entries[slot]->sub, 4);
     }
   }
 }

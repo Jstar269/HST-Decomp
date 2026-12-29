@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c1ff8 end=0x001c2118 symbol=FUN_001c1ff8 lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py candidate FUN_001c1ff8) corrected by an AI agent: swapped the declaration order of the loop counter and pointer; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Claude Code, claude-opus-5-6): the four slots filled by index, the cleared block of the last slot typed; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void *FUN_000114c0();
@@ -28,7 +27,18 @@ typedef struct NameSlot {
   u8 unk39;               /* 0x39 */
   char pad3a[2];
   int unk3c;              /* 0x3c */
-  char pad40[0x120 - 0x40];
+  char pad40[0x58 - 0x40];
+  u8 unk58;
+  u8 unk59;
+  char pad5a[2];
+  struct {
+    char pad00[0x24];
+    s16 unk24;
+    char pad26[0x68 - 0x26];
+    s16 unk68;
+    s16 unk6a;
+  } block;
+  char padc8[0x120 - 0xc8];
 } NameSlot;               /* size 0x120 */
 
 typedef struct NameTable {
@@ -47,21 +57,11 @@ typedef struct NameTable {
   NameSlot slot[SLOT_COUNT]; /* 0xe0 */
 } NameTable;
 
-/* Fields that follow the slot array's first three entries in the same object. */
-typedef struct NameTableTail {
-  char pad00[0x498];
-  u8 unk498;              /* 0x498 */
-  u8 unk499;              /* 0x499 */
-  char pad49a[2];
-  char block[0x6c];       /* 0x49c cleared block */
-} NameTableTail;
 
 void FUN_001c1ff8(NameTable *self)
 {
   int i;
-  NameTable *cur;
-  NameTableTail *tail = (NameTableTail *)self;
-  
+
   self->unk0 = 0;
   self->unk1 = 1;
   self->unk2 = 2;
@@ -70,44 +70,40 @@ void FUN_001c1ff8(NameTable *self)
   self->unka = 0;
   self->unk10 = 0;
   self->unk14 = 0;
-  i = 0;
-  cur = self; /* advanced one slot per pass; its first slot is the one filled */
-  do {
-    cur->slot[0].unk0 = 0;
-    cur->slot[0].unk3 = 0;
-    cur->slot[0].unk1 = 0;
-    cur->slot[0].unk25 = 0;
-    cur->slot[0].unk26 = 0;
-    cur->slot[0].unk27 = 0;
-    cur->slot[0].unk28 = 0;
-    cur->slot[0].unk2c = -1;
-    cur->slot[0].unk30 = -1;
-    cur->slot[0].unk34 = 0x40a00000;
-    cur->slot[0].unk38 = 10;
-    cur->slot[0].unk39 = 0;
-    cur->slot[0].unk3c = 0;
+  for (i = 0; i < SLOT_COUNT; i++) {
+    self->slot[i].unk0 = 0;
+    self->slot[i].unk3 = 0;
+    self->slot[i].unk1 = 0;
+    self->slot[i].unk25 = 0;
+    self->slot[i].unk26 = 0;
+    self->slot[i].unk27 = 0;
+    self->slot[i].unk28 = 0;
+    self->slot[i].unk2c = -1;
+    self->slot[i].unk30 = -1;
+    self->slot[i].unk34 = 0x40a00000;
+    self->slot[i].unk38 = 10;
+    self->slot[i].unk39 = 0;
+    self->slot[i].unk3c = 0;
     /* default name: UTF-8 bytes of a 4-character string, then 'P' */
-    cur->slot[0].name[0] = 0xe3;
-    cur->slot[0].name[1] = 0x81;
-    cur->slot[0].name[2] = 0xbf;
-    cur->slot[0].name[3] = 0xe3;
-    cur->slot[0].name[4] = 0x82;
-    cur->slot[0].name[5] = 0x93;
-    cur->slot[0].name[6] = 0xe3;
-    cur->slot[0].name[7] = 0x83;
-    cur->slot[0].name[8] = 0x86;
-    cur->slot[0].name[9] = 0xe3;
-    cur->slot[0].name[10] = 0x83;
-    cur->slot[0].name[11] = 0x8b;
-    i = i + 1;
-    cur->slot[0].name[12] = 0x50;
-    cur = (NameTable *)((char *)cur + sizeof(NameSlot));
-  } while (i < SLOT_COUNT);
-  tail->unk498 = 0;
-  tail->unk499 = 0;
-  FUN_000114c0(tail->block,0,0x6c);
-  *(s16 *)((char *)self + 0x504) = NO_VALUE_16;
-  *(s16 *)((char *)self + 0x506) = NO_VALUE_16;
-  *(s16 *)((char *)self + 0x4c0) = NO_VALUE_16;
+    self->slot[i].name[0] = 0xe3;
+    self->slot[i].name[1] = 0x81;
+    self->slot[i].name[2] = 0xbf;
+    self->slot[i].name[3] = 0xe3;
+    self->slot[i].name[4] = 0x82;
+    self->slot[i].name[5] = 0x93;
+    self->slot[i].name[6] = 0xe3;
+    self->slot[i].name[7] = 0x83;
+    self->slot[i].name[8] = 0x86;
+    self->slot[i].name[9] = 0xe3;
+    self->slot[i].name[10] = 0x83;
+    self->slot[i].name[11] = 0x8b;
+    self->slot[i].name[12] = 0x50;
+  }
+  self->slot[3].unk58 = 0;
+  self->slot[3].unk59 = 0;
+  FUN_000114c0(&self->slot[3].block, 0, sizeof(self->slot[3].block));
+  self->slot[3].block.unk68 = NO_VALUE_16;
+  self->slot[3].block.unk6a = NO_VALUE_16;
+  self->slot[3].block.unk24 = NO_VALUE_16;
   return;
 }

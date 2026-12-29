@@ -1,7 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000c5118 end=0x000c75f4 symbol=__ct__10C_000c5118Fv lang=c++ data=0x002d5b8c */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 /* Effect scene constructor: loads the four effect archives, reads the "guts effect" table into per-kind lists, fills
    the name-to-id map of the serve effects and looks up the effect bones of every player's model. */
+#include "hst/player_setup.h"
 #pragma inline_depth(8)
 #pragma exceptions off
 
@@ -60,8 +61,6 @@ struct Model {
 struct Chara { char pad00[88]; Model *model; };
 struct Player { char pad00[1468]; Chara *chara; };
 struct Game { char pad00[112]; Player *players[PLAYER_COUNT]; };
-struct PlayerSetup { char pad00[126]; unsigned char hand; char pad7f[161]; };
-
 struct StrIdTree;
 struct StrIdPair;
 struct InsertResult { void *node; bool inserted; };

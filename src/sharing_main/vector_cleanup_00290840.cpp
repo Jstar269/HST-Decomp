@@ -1,38 +1,41 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00290840 end=0x002908f4 symbol=FUN_00290840 lang=c++ */
-/* Clone of src/eboot/vector_cleanup_0027f3cc.cpp (hstclone.py tag u6cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the deleting virtual call and modeled count clearing through an allocator-tagged shrink; exact match verified; names and types await human review. */
+/* Clone of src/eboot/vector_cleanup_0027f3cc.cpp (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the deleting virtual call and modeled count clearing through an allocator-tagged shrink; readability pass; exact match verified; names and types await human review. */
 
 extern "C" void FUN_00000a00(void *);
 
 struct Item {
   virtual void destroy(int);
+  char pad04[0x28 - 4];
 };
 struct AllocatorTag {};
-struct VectorView {
-  int *data;
+struct ItemVector {
+  Item *data;
   int size;
   void shrink(int n,AllocatorTag tag) { size -= n; }
 };
 
-extern "C" int * FUN_00290840(int *param_1,short param_2)
+/* Deleting destructor of an item vector: destroys the items from the back, frees the data block and
+   frees the object when delete_flag > 0. */
+extern "C" ItemVector * FUN_00290840(ItemVector *self,short delete_flag)
 {
-  int iVar1;
-  Item *piVar2;
+  int remaining;
+  Item *item;
   
-  if (param_1 != (int *)0x0) {
-    iVar1 = param_1[1];
-    piVar2 = (Item *)(*param_1 + iVar1 * 0x28);
-    ((VectorView *)param_1)->shrink(iVar1,AllocatorTag());
-    for (; iVar1 != 0; iVar1 = iVar1 + -1) {
-      piVar2 = (Item *)((char *)piVar2 - 0x28);
-      piVar2->destroy(-1);
+  if (self != 0) {
+    remaining = self->size;
+    item = self->data + remaining;
+    self->shrink(remaining,AllocatorTag());
+    for (; remaining != 0; remaining = remaining + -1) {
+      item = item - 1;
+      item->destroy(-1);
     }
-    if (*param_1 != 0) {
-      FUN_00000a00((void *)*param_1);
+    if (self->data != 0) {
+      FUN_00000a00(self->data);
     }
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
+    if (0 < delete_flag) {
+      FUN_00000a00(self);
     }
   }
-  return param_1;
+  return self;
 }

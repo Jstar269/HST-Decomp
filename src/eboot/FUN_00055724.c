@@ -5,12 +5,16 @@
 extern void FUN_00054358();
 extern void FUN_000555b4();
 
-void FUN_00055724(u32 param_1,int param_2)
+struct Unk_00055724 {
+    char pad0[0x8c];
+    u32 unk8c;
+};
+void FUN_00055724(u32 param_1,struct Unk_00055724 *param_2)
 {
   u32 uVar1;
   u8 auStack_40 [64];
   
-  uVar1 = *(u32 *)(param_2 + 0x8c);
+  uVar1 = param_2->unk8c;
   FUN_000555b4(auStack_40);
   FUN_00054358(param_1,uVar1,auStack_40);
 }

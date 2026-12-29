@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e88c0 end=0x001e8bc4 symbol=FUN_001e88c0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: second side's set count read into a local through a const-reference accessor; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the sets of the second side are read into a local through an accessor that returns a const reference; about 90 other forms, with getters, sums in either order and inline functions, leave 1 word or more. */
 #include "hst/rule_obj.h"
 
 /* Score display copied from the match rule object (DAT_00338b44). */

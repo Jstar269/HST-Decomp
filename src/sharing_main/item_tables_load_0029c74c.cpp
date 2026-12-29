@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029c74c end=0x0029cde8 symbol=FUN_0029c74c lang=c++ data=0x003a7cc0 */
-/* Reconstruction by an AI agent: port of item_tables_load_0028af58.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/item_tables_load_0028af58.cpp. */
+/* Reconstruction by an AI agent: port of item_tables_load_0028af58.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): a row is constructed through the empty allocator of the vector; exact match verified; names and types await human review. */
 inline void *operator new(unsigned, void *p) { return p; }
 
 struct Tag {};
@@ -79,10 +79,15 @@ inline void Grow(RowVec<PrizeRow> *v, const PrizeRow &x) { FUN_0029de6c(v, &x, T
 inline void Grow(RowVec<WeightRow> *v, const WeightRow &x) { FUN_0029df28(v, &x, Tag()); }
 inline void Grow(RowVec<EffectRow> *v, const EffectRow &x) { FUN_0029dfe4(v, &x, Tag()); }
 
-template <class T> inline void Append(RowVec<T> &v, const T &x, Tag)
+/* The allocator of the row vectors. It has no members. */
+struct Alloc {
+    template <class T> void Construct(T *p, const T &x) { new (p) T(x); }
+};
+
+template <class T> inline void Append(RowVec<T> &v, const T &x)
 {
     if (v.size < v.cap) {
-        new (v.data + v.size) T(x);
+        Alloc().Construct(v.data + v.size, x);
         ++v.size;
     } else {
         Grow(&v, x);
@@ -143,7 +148,7 @@ extern "C" void FUN_0029c74c(ItemTables *self, const char *prizePath, const char
         } else {
             FUN_000114c0(row.se2, 0, sizeof(row.se2));
         }
-        Append(self->prizes, row, Tag());
+        Append(self->prizes, row);
     }
     FUN_00066384(&csv);
     if (FUN_00066260(&csv, weightPath, 0, 1, "\t") != 0) {
@@ -156,7 +161,7 @@ extern "C" void FUN_0029c74c(ItemTables *self, const char *prizePath, const char
                 WeightRow row;
                 row.number = number;
                 row.weight = FUN_00066700(&csv, i, "Per");
-                Append(self->weights, row, Tag());
+                Append(self->weights, row);
                 self->weightSum += row.weight;
             }
         }
@@ -175,6 +180,6 @@ extern "C" void FUN_0029c74c(ItemTables *self, const char *prizePath, const char
         if (FUN_00066958(&csv, i, "Node") != 0)
             FUN_00014b74(row.node, FUN_00066958(&csv, i, "Node"), NODE_NAME_MAX);
         row.node[NODE_NAME_MAX] = 0;
-        Append(self->effects, row, Tag());
+        Append(self->effects, row);
     }
 }

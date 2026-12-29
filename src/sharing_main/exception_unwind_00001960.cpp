@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00001960 end=0x00002110 symbol=FUN_00001960 lang=c++ rodata=0x002c8f0c */
-/* Clone of src/eboot/exception_unwind_00001960.cpp: addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/exception_unwind_00001960.cpp: addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): ReadAddress is in the shared header; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (Claude Code, claude-opus-5-6); exact match verified; names and types await human review. */
 /* Exception runtime: runs the actions of each frame (destructors, deletes) while the stack is unwound, until it reaches the action `stop`, the
    catch block or exception specification that handles the throw. */
@@ -40,12 +40,6 @@ unsigned int FUN_00002870(ThrowContext *context, ActionInfo *info);   /* unwind 
 void FUN_00002408(unsigned int address, ActionInfo *info);            /* find the actions of an address */
 void FUN_00000ec0();                                                  /* terminate */
 void FUN_000027d4(ThrowContext *context, ActionInfo *info);           /* set up the frame registers */
-}
-
-/* An address that is stored without alignment. */
-static inline unsigned ReadAddress(const unsigned char *p)
-{
-    return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
 }
 
 extern "C" void FUN_00001960(ThrowContext *context, ActionInfo *info, unsigned char *stop)

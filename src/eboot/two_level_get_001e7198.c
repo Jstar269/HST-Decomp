@@ -1,13 +1,22 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e7198 end=0x001e71c4 symbol=FUN_001e7198 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: assignment inside the `&&` chain (`(b = *(...)) != 0`) — it keeps the second level in b
-   and emits retail's `beqzl`/`beqz` pair with the lone `li v0,-1` used twice. The if/goto spelling with a
-   single `return -1` is also exact; the two-`return -1` if-chain spelling is 7 words off. */
-int FUN_001e7198(int self)
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): follow the result part and value pointers with a shared missing-value return; exact match verified; names and types await human review. */
+#include "hst/result_scene.h"
+
+typedef struct ResultValue {
+    char pad00[0x6c];
+    int unk6c;
+} ResultValue;
+
+struct ResultPart {
+    char pad00[0x16c];
+    ResultValue *value;
+};
+
+int FUN_001e7198(ResultScene *self)
 {
-    int a = *(int *)(self + 0x1d64);
-    int b;
-    if (a != 0 && (b = *(int *)(a + 0x16c)) != 0)
-        return *(int *)(b + 0x6c);
+    struct ResultPart *part = self->part1d64;
+    ResultValue *value;
+    if (part != 0 && (value = part->value) != 0)
+        return value->unk6c;
     return -1;
 }

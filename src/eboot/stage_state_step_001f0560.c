@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f0560 end=0x001f0850 symbol=FUN_001f0560 lang=c99 rodata=0x002c8f8c */
-/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: fields of the stage object are real struct members (the raw offset form makes MWCC share &state in a1/v1), `iVar2 > 5` for the count test (slti at), the busy test written busy != 0 -> false else bit test, and the post-case `cur` reload folded into the compare; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a7, via wip/attempt_001f0560.c) corrected by an AI agent: the fields of the stage object are real struct members; corrected by an AI agent (Claude Code, claude-opus-5-6): the button state is the bit-field of the shared pad type, and its test is an inline helper; exact match verified; names and types await human review. */
+#include "hst/pad_state.h"
+
 typedef struct Stage {
   char pad00[0x44];
   int init;
@@ -15,25 +17,33 @@ typedef struct Stage {
   int cur;
 } Stage;
 
-extern char *DAT_002cfc8c;
+extern PadState *DAT_002cfc8c;
 extern char DAT_0034179c;
 extern void FUN_001b1c44(void *, int);
-extern void FUN_001e09dc();
-extern void FUN_001e28e0();
-extern void FUN_001e2990();
-extern void FUN_001e5ac4();
-extern void FUN_001e5b64();
-extern void FUN_001e5da0();
-extern void FUN_001e5df0();
-extern void FUN_001e5e3c();
-extern void FUN_001f3770();
-extern void FUN_001f474c();
-extern void FUN_001f47a4();
-extern void FUN_001f4bfc();
+extern void FUN_001e09dc(unsigned int, int);
+extern void FUN_001e28e0(unsigned int);
+extern void FUN_001e2990(unsigned int);
+extern void FUN_001e5ac4(unsigned int);
+extern void FUN_001e5b64(unsigned int, int);
+extern void FUN_001e5da0(unsigned int);
+extern void FUN_001e5df0(unsigned int);
+extern void FUN_001e5e3c(unsigned int, int);
+extern void FUN_001f3770(Stage *);
+extern void FUN_001f474c(Stage *, int);
+extern void FUN_001f47a4(Stage *);
+extern void FUN_001f4bfc(Stage *);
+
+/* Whether the player pressed the button that skips the count, while the stage takes input. */
+static inline unsigned char IsSkipped(Stage *self)
+{
+  if (self->busy != 0) {
+    return 0;
+  }
+  return DAT_002cfc8c->byte8b.st1 == 0;
+}
 
 void FUN_001f0560(Stage *self)
 {
-  unsigned char ready;
   int next;
   int prev;
 
@@ -74,12 +84,7 @@ void FUN_001f0560(Stage *self)
       FUN_001e5b64(self->unit, self->state);
       FUN_001e5e3c(self->unit, self->state);
     } else {
-      if (self->busy != 0) {
-        ready = 0;
-      } else {
-        ready = ((int)*(char *)(DAT_002cfc8c + 0x8b) << 0x1c) >> 0x1e == 0;
-      }
-      if (ready) {
+      if (IsSkipped(self)) {
         FUN_001b1c44(&DAT_0034179c, 3);
         self->cur = self->target;
         self->state = 6;
@@ -100,12 +105,7 @@ void FUN_001f0560(Stage *self)
       self->count = 0;
       FUN_001e28e0(self->unit);
     } else {
-      if (self->busy != 0) {
-        ready = 0;
-      } else {
-        ready = ((int)*(char *)(DAT_002cfc8c + 0x8b) << 0x1c) >> 0x1e == 0;
-      }
-      if (ready) {
+      if (IsSkipped(self)) {
         FUN_001b1c44(&DAT_0034179c, 3);
         self->cur = self->target;
         self->state = 6;
@@ -120,12 +120,7 @@ void FUN_001f0560(Stage *self)
     FUN_001e5b64(self->unit, self->state);
     break;
   case 6:
-    if (self->busy != 0) {
-      ready = 0;
-    } else {
-      ready = ((int)*(char *)(DAT_002cfc8c + 0x8b) << 0x1c) >> 0x1e == 0;
-    }
-    if (ready) {
+    if (IsSkipped(self)) {
       FUN_001b1c44(&DAT_0034179c, 3);
       FUN_001f3770(self);
     }

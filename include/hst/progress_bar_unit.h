@@ -15,16 +15,15 @@ enum { BAR_FRAME = 0, BAR_LEFT = 3, BAR_MIDDLE = 4, BAR_RIGHT = 5, BAR_NUMBER = 
 #define END_MARGIN 16
 #define FRAME_MARGIN 8
 
-/* The limits of the filled part, and the function that hides a sprite or shows it. The limits are volatile for
-   ProgressBar::Update only, whose two sources carry the MATCH-PENDING marker. */
+/* The limits of the filled part, and the function that hides a sprite or shows it. */
 extern "C" {
 #ifdef HST_SHARING_MAIN
-extern volatile float DAT_003801b4, DAT_003801b8;
+extern float DAT_003801b4, DAT_003801b8;
 #define FILLED_LOW DAT_003801b4
 #define FILLED_HIGH DAT_003801b8
 #define Hide FUN_00105470
 #else
-extern volatile float DAT_002d9368, DAT_002d936c;
+extern float DAT_002d9368, DAT_002d936c;
 #define FILLED_LOW DAT_002d9368
 #define FILLED_HIGH DAT_002d936c
 #define Hide FUN_000ffb3c
@@ -88,14 +87,13 @@ void WakuForProgressBar::Layout(short x, short y, short w, short h, int order, i
     }
 }
 
-static inline float Limit(float v, const volatile float &lo, const volatile float &hi)
+/* v kept between lo and hi. */
+static inline float Limit(float v, const float &lo, const float &hi)
 {
-    float r = lo;
     if (v < lo)
-        return r;
-    r = hi;
+        return lo;
     if (v > hi)
-        return r;
+        return hi;
     return v;
 }
 

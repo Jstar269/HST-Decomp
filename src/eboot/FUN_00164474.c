@@ -4,11 +4,15 @@
 
 extern float DAT_003414d4[]; /* percent scale per level */
 
+struct Unk_00164474 {
+    char pad0[0x34];
+    float unk34;
+};
 /* Scale the value at +0x34 by the percent for level 1 or 2; other levels leave it unchanged. */
-float FUN_00164474(int self, int level)
+float FUN_00164474(struct Unk_00164474 *self, int level)
 {
   unsigned m = level - 1;
-  float f = *(float *)(self + 0x34);
+  float f = self->unk34;
 
   if ((int)m >= 0 && m < STAT_LEVEL_COUNT)
     f = f * (DAT_003414d4[m] * 0.01f);

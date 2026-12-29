@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021dbfc end=0x0021dc84 symbol=FUN_0021dbfc lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: store the source field before calculating the percentage from that stored value. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The value is stored first; the percentage is computed from the stored value. */
 #include "hst/lobby_gauge.h"
 
 #define PERCENT_FULL 100.0f

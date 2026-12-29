@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00233d54 end=0x00233f3c symbol=FUN_00233d54 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (structure taken from singleton_ctor_002313c8.cpp); exact match verified (matching idioms: the allocation is tested inside the condition 'DAT == 0 && (lobby = operator new(20)) != 0' so the pointer copy lands in the beqz slot, each of the first two owned objects is 'if (obj != 0) lobby->x = Init(obj); else lobby->x = obj;', and the table loop's menu pointer is declared after the counter); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (structure taken from singleton_ctor_002313c8.cpp); exact match verified (new-expressions written out: the allocation is tested inside the condition 'DAT == 0 && (lobby = operator new(20)) != 0', each of the first two owned objects is 'if (obj != 0) lobby->x = Init(obj); else lobby->x = obj;', and the table loop's menu pointer is declared after the counter); names and types await human review. */
 #include "hst/challenge_lobby.h"
 #include "hst/challenge_menu.h"
 #include "hst/vtable_obj.h"

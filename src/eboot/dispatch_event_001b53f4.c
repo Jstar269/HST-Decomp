@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b53f4 end=0x001b5578 symbol=FUN_001b53f4 lang=c99 rodata=0x2c61a8 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: case 0 leaves through a goto to the final return 0 (a plain return 0 there puts move v0,zero ahead of lw ra in the shared epilogue); rodata=0x2c61a8 is the 26-entry jump table; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): leave case zero with a break and use the common event return; exact match verified; names and types await human review. */
 extern void FUN_001b64fc(void *, int);
 extern void FUN_001b66bc(void *);
 extern void FUN_001b6868(void *);
@@ -28,7 +28,7 @@ int FUN_001b53f4(void *self, unsigned mode)
   switch (mode) {
   case 0:
     FUN_001b64fc(self, 0);
-    goto out;
+    break;
   case 4:
     FUN_001b66bc(self);
     break;
@@ -90,6 +90,5 @@ int FUN_001b53f4(void *self, unsigned mode)
     FUN_001b7218(self);
     break;
   }
-out:
   return 0;
 }

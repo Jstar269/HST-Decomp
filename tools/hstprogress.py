@@ -39,6 +39,13 @@ denominator as the byte-match figure, so clean <= byte-match; the gap is the ret
 ASSEMBLY (owner decision 2026-12-25). The five functions that tools/hstgate.py allows as assembly (ORIGINAL_ASSEMBLY) count
 as matched, never as C or C++ and never as clean: README.md and docs/PROGRESS.md give their number and bytes.
 
+THE GAME'S OWN CODE. data/code-owners.json says whose code each address range of EBOOT.BIN is, with the evidence. The
+README's first block (`readme-own`) counts the ranges of the game itself: always from the accepted ledger, whatever
+--proofs says, and only proofs whose source is unchanged in this tree; identical functions count once (by their raw
+bytes) in its percentage. It counts matched functions whose source is not published too: the console line gives them for
+every range, the block those of unknown origin.
+Without the accepted ledger (the public tree) --check-readme cannot check this block and says so, and --write refuses.
+
 GENERATED FIGURE BLOCKS. The published figures in README.md (the progress table and the line above it),
 docs/COMPLETION.md (the measured date and the T1-T4 figures), docs/GUIDE.md (the source-kind breakdown, from the
 note line of every public source and its origin class, and the compiler profiles the sources' headers select) and
@@ -269,6 +276,137 @@ def measure(modules: list[str] | None = None, root: Path = ROOT, include_exclude
             "blocked_entries": len(blocked), "source_rows": src}
 
 
+OWNERS = Path("data") / "code-owners.json"
+OWNER_KINDS = ("game", "compiler", "sony", "library", "unknown")
+HELPERS = "vector helpers"       # the range of unknown origin that the figure is also given with
+# what the README calls the ranges of unknown origin
+README_NAMES = {HELPERS: "small math functions", "3D library": "the 3D library",
+                "save data and start-up": "the save data and start-up code"}
+
+
+def owner_ranges(root: Path = ROOT) -> tuple[str, list[dict]]:
+    """(module, ranges) of data/code-owners.json, the addresses as numbers."""
+    doc = json.loads((root / OWNERS).read_text(encoding="utf-8"))
+    return doc["module"], [dict(r, start=int(r["start"], 16), end=int(r["end"], 16)) for r in doc["ranges"]]
+
+
+def range_problems(ranges: list[dict], functions: list[tuple[int, int]]) -> list[str]:
+    """Why `ranges` do not put every function into exactly one range ([] when they do)."""
+    out = [f"{r['start']:#x}: unknown owner {r['owner']!r}" for r in ranges if r["owner"] not in OWNER_KINDS]
+    out += [f"{a['end']:#x}: the next range starts at {b['start']:#x}" for a, b in zip(ranges, ranges[1:])
+            if a["end"] != b["start"]]
+    for start, end in functions:
+        inside = sum(r["start"] <= start and end <= r["end"] for r in ranges)
+        if inside != 1:
+            out.append(f"the function {start:#x}-{end:#x} lies whole in {inside} ranges, not in one")
+    return out
+
+
+def count_own(functions: list[tuple[int, int]], proofs: dict, unpublished: set[str], read) -> dict:
+    """Figures of `functions` ([start, end) pairs). `proofs`: {(module, start): row} as measure()'s sources, of one
+    module; `unpublished`: the sources among them that the public tree leaves out; `read(start, end)`: the original
+    bytes. The `once` figures count identical functions once: their bytes are equal, so a source of one is a source
+    of all."""
+    module = next(iter(proofs))[0] if proofs else ""
+    spans = A.exact_spans(proofs, module)
+    public = {k: v for k, v in proofs.items() if v["path"] not in unpublished}
+    public_spans = A.exact_spans(public, module)
+    out = dict.fromkeys(("functions", "matched_functions", "code_bytes", "matched_code_bytes", "unpublished_functions",
+                         "unpublished_code_bytes"), 0)
+    routines: dict[bytes, bool] = {}
+    for start, end in functions:
+        hit = A.covered_by_span(*spans, start, end)      # the whole function, not only its start
+        code = read(start, end)
+        routines[code] = routines.get(code, False) or hit
+        out["functions"] += 1
+        out["code_bytes"] += end - start
+        if hit:
+            out["matched_functions"] += 1
+            out["matched_code_bytes"] += end - start
+            if not A.covered_by_span(*public_spans, start, end):
+                out["unpublished_functions"] += 1
+                out["unpublished_code_bytes"] += end - start
+    return {**out, "once_functions": len(routines), "once_matched_functions": sum(routines.values()),
+            "once_code_bytes": sum(map(len, routines)),
+            "once_matched_code_bytes": sum(len(code) for code, hit in routines.items() if hit)}
+
+
+def measure_own(classes: dict[str, str], root: Path = ROOT) -> dict | None:
+    """The figures of the game's own code (`game`), of it with the vector helpers (`with_helpers`), of the whole module
+    (`program`) and of every range of unknown origin (`unknown`: {name: figures}); None without the accepted ledger."""
+    import hstproof
+    module, ranges = owner_ranges(root)
+    accepted = hstproof.accepted_proofs(module, root=root)
+    if not accepted:
+        return None
+    functions = hstproof.read_functions_file(root / "data" / f"functions-{module}.txt")
+    if problems := range_problems(ranges, functions):
+        raise SystemExit(f"{OWNERS.as_posix()}: " + "; ".join(problems[:5]))
+    proofs, changed = {}, 0
+    for p in accepted:
+        path = root / p["source"]
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == p["source_sha256"]:
+            start, end = int(p["start"], 16), int(p["end"], 16)
+            proofs[(module, start)] = {"path": p["source"], "start": start, "end": end, "module": module}
+        else:
+            changed += 1
+    unpublished = {v["path"] for v in proofs.values() if classes.get(v["path"]) in (None, *hstpublish.EXCLUDED_CLASSES)}
+    manifest = hstproof.load_target_manifest(root / "data" / hstproof.TARGET_PATH.name)
+
+    def count(wanted) -> dict:
+        chosen = [r for r in ranges if wanted(r)]
+        return count_own([f for f in functions if any(r["start"] <= f[0] < r["end"] for r in chosen)], proofs, unpublished,
+                         lambda start, end: hstproof.image_range(module, start, end, manifest, True))
+    return {"module": module, "changed_sources": changed, "game": count(lambda r: r["owner"] == "game"),
+            "with_helpers": count(lambda r: r["owner"] == "game" or r["name"] == HELPERS),
+            "program": count(lambda r: True),
+            "unknown": {r["name"]: count(lambda x, r=r: x is r) for r in ranges if r["owner"] == "unknown"}}
+
+
+def once_share(f: dict) -> str:
+    """The share of the code bytes with identical functions counted once: "100%" only when every function is matched."""
+    if f["matched_functions"] == f["functions"]:
+        return "100%"
+    return shown(100 * f["once_matched_code_bytes"] / f["once_code_bytes"], False) + "%"
+
+
+def render_own(own: dict, reviewed: int | None) -> str:
+    """The README's first block, in words for somebody who knows the game and not compilers. The owner approved the wording
+    (2026-12-29): change only what the counts change."""
+    g, helpers = own["game"], own["unknown"][HELPERS]
+    complete = g["matched_functions"] == g["functions"]
+    whose = "in the main program that is certainly the game's own has" if complete else "in the main program that are certainly the game's own have"
+    first = (("Every function" if complete else f"{g['matched_functions']:,} of the {g['functions']:,} functions")
+             + f" {whose} source code that compiles to exactly the original bytes.")
+    program = own["program"]
+    others = program["functions"] - g["functions"]
+    still_open = others - (program["matched_functions"] - g["matched_functions"])
+    whole = (f"This isn't the whole program. The other {others:,} functions are libraries by Sony and others, or code whose "
+             "author we don't know" + (f", and {still_open:,} of them aren't matched yet" if still_open else "")
+             + ". The Sharing Version isn't counted here either.")
+    listed = [f"{f['functions']:,} {README_NAMES[n]} ({f['matched_functions']:,} matched)" if n == HELPERS else
+              f"{README_NAMES.get(n, n)} ({f['matched_functions']:,} of {f['functions']:,} matched)" for n, f in own["unknown"].items()]
+    held = sum(f["unpublished_functions"] for f in own["unknown"].values())
+    matched = sum(f["matched_functions"] for f in own["unknown"].values())
+    too = " too" if complete and helpers["matched_functions"] == helpers["functions"] else ""
+    hidden = (f" {'Most' if 2 * held > matched else 'Some'} of this code isn't published here: {held:,} of the matched functions."
+              if held else "")
+    return "\n".join([
+        f"**The game's own code: {once_share(g)} matched** ({g['matched_functions']:,}"
+        + ("" if complete else f" of {g['functions']:,}") + " functions)",
+        "",
+        first + (f" So far a person has reviewed {reviewed:,} of the published sources." if reviewed else
+                 " No person has reviewed the sources yet."),
+        "",
+        whole,
+        "",
+        "Left out because we don't know for certain who wrote them: " + ", ".join(listed[:-1]) + ", and " + listed[-1]
+        + f". If the math functions are the game's own too, the figure is {once_share(own['with_helpers'])}{too}." + hidden,
+        "",
+        "The percentage is by size, with identical functions counted once. The table below covers all the code of both program "
+        "files, with the libraries by Sony and others."])
+
+
 def reviewed_count(src: dict, root: Path) -> int | None:
     """Sources with an accepted decision that still matches their text; None when no decision log exists."""
     log = root / "reviews" / "decisions.jsonl"
@@ -443,7 +581,7 @@ def compare_readme(fig: dict) -> list[str]:
 # block already shows, so a block is not stale only because a day has passed).
 
 BLOCK = re.compile(r"<!-- hstprogress:begin ([\w-]+) -->(.*?)<!-- hstprogress:end -->", re.S)
-BLOCK_FILES = {"README.md": ("readme-badge", "readme-glance", "readme-progress"),
+BLOCK_FILES = {"README.md": ("readme-badge", "readme-own", "readme-glance", "readme-progress"),
                "docs/COMPLETION.md": ("completion-date", "completion-t1", "completion-t2", "completion-t3",
                                       "completion-t4", "completion-clean"),
                "docs/GUIDE.md": ("guide-source-kinds", "guide-profiles"),
@@ -521,8 +659,9 @@ def wrap(text: str, first: str = "- ", rest: str = "  ", width: int = 118) -> st
     return "\n".join(textwrap.wrap(text, width, initial_indent=first, subsequent_indent=rest, break_on_hyphens=False))
 
 
-def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> dict[str, str]:
-    """{block name: text} for every block of BLOCK_FILES; `fixes`: the recorded figure corrections (corrections())."""
+def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=(), own: dict | None = None) -> dict[str, str | None]:
+    """{block name: text} for every block of BLOCK_FILES; `fixes`: the recorded figure corrections (corrections());
+    `own`: measure_own(), without which the block `readme-own` is None (it cannot be measured here)."""
     t = fig["total"]
     names = {"EBOOT.BIN": "`EBOOT.BIN`", "hstp_trans_main.prx": "`hstp_trans_main.prx` (Sharing Version)"}
     rows = [f"| {names.get(n, f'`{n}`')} | {r['matched_functions']:,} / {r['functions']:,} | "
@@ -621,7 +760,8 @@ def render_blocks(fig: dict, ladder: dict, kinds: dict, date: str, fixes=()) -> 
         *(f"| Tier {n}: {label} | {ladder[f't{n}_bytes']:,} B | {scope} | {ladder[f't{n}_percent']:.3f}% |"
           for n, label in ((1, "function matches"), (2, "whole-module build"), (3, "shifted build"),
                            (4, "strict (reviewed)")))])
-    return {"readme-badge": badge_row(headline(t), kinds["licences"]), "readme-glance": glance, "readme-progress": readme, "completion-date": date,
+    return {"readme-badge": badge_row(headline(t), kinds["licences"]),
+            "readme-own": render_own(own, fig.get("human_reviewed")) if own else None, "readme-glance": glance, "readme-progress": readme, "completion-date": date,
             "completion-t1": tier(1), "completion-t2": tier(2), "completion-t3": tier(3),
             "completion-t4": tier(4) + ")", "completion-clean": f"{t['percent_clean']:.3f}% ({t['clean_code_bytes']:,} of {t['code_bytes']:,} B", "guide-source-kinds": breakdown + "\n" + compilers,
             "guide-profiles": profiles, "progress-figures": figures, "progress-corrections": render_corrections(fixes)}
@@ -678,7 +818,7 @@ def write_blocks(blocks: dict[str, str], root: Path = ROOT) -> list[str]:
 
 def compare_blocks(render, root: Path = ROOT) -> list[str]:
     """Differences between the blocks of BLOCK_FILES and `render(date)` ({name: text}), each block rendered with the
-    date it shows (today's when it shows none)."""
+    date it shows (today's when it shows none). A block rendered as None cannot be measured here and is not compared."""
     out = []
     for rel, names in BLOCK_FILES.items():
         have = blocks_in((root / rel).read_text(encoding="utf-8"))
@@ -688,7 +828,7 @@ def compare_blocks(render, root: Path = ROOT) -> list[str]:
                 continue
             d = DATE.search(have[name])
             want = render(d.group(0) if d else datetime.date.today().isoformat())[name]
-            if have[name] != want:
+            if want is not None and have[name] != want:
                 out.append(f"{rel}: block {name} differs from the figures measured now")
     return out
 
@@ -724,6 +864,20 @@ def print_figures(fig: dict, sc: dict, ladder: dict, reports: dict) -> None:
     print(f"  T4 STRICT (reviewed)              {ladder['t4_bytes']:>9,} B  {ladder['t4_percent']:7.3f} %   <- headline")
 
 
+def print_own(own: dict | None) -> None:
+    if own is None:
+        print("The game's own code: NOT MEASURED (it needs the maintainers' accepted ledger)")
+        return
+    print(f"The game's own code in {own['module']} ({OWNERS.as_posix()}; accepted ledger, unpublished sources included)")
+    for name, f in (("whole program", own["program"]), ("game", own["game"]), (f"game + {HELPERS}", own["with_helpers"]), *own["unknown"].items()):
+        print(f"  {name:22} {f['matched_functions']:6,} / {f['functions']:<6,} fns  {f['matched_code_bytes']:9,} / {f['code_bytes']:<9,} B   "
+              f"identical once {f['once_matched_functions']:,} / {f['once_functions']:,} fns  {f['once_matched_code_bytes']:,} / "
+              f"{f['once_code_bytes']:,} B  {share(f['once_matched_code_bytes'], f['once_code_bytes']):.3f} %   "
+              f"not published {f['unpublished_functions']:,} fns / {f['unpublished_code_bytes']:,} B")
+    if own["changed_sources"]:
+        print(f"  NOT COUNTED: {own['changed_sources']:,} accepted proofs whose source changed or left the tree since (promote them first)")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", action="store_true")
@@ -744,6 +898,10 @@ def main() -> int:
     ladder = tier_ladder(sc["scope_bytes"], public6["total"]["matched_code_bytes"], reports, public_paths)
     print("Tier 1 counted from: " + ("the accepted ledger (proofs; tools/hstproof.py)" if args.proofs else
                                      "the sources present in src/ (presence; --proofs counts the accepted ledger)"))
+    own = measure_own(classes)
+    if args.write and own is None:
+        raise SystemExit("--write needs the accepted ledger (the README's first block counts from it); nothing was written")
+    print_own(own)
     print_figures(fig, sc, ladder, reports)
     kinds = functools.cache(lambda: source_kinds(classes))      # read every source once, and only when needed
     fixes = corrections() if args.check_readme or args.write else []
@@ -758,11 +916,13 @@ def main() -> int:
         print("objdiff report (docs/objdiff-report.json): " + ("agrees" if not report_diffs else "DIFFERS"))
         for d in report_diffs:
             print("  " + d)
-        block_diffs = compare_blocks(lambda d: render_blocks(fig, ladder, kinds(), d, fixes))
+        block_diffs = compare_blocks(lambda d: render_blocks(fig, ladder, kinds(), d, fixes, own))
         print(f"generated figure blocks ({', '.join(BLOCK_FILES)}): "
               + ("agree" if not block_diffs else "DIFFER (python tools/hstprogress.py --write rewrites them)"))
         for d in block_diffs:
             print("  " + d)
+        if own is None:
+            print("README block readme-own: NOT CHECKED (it needs the maintainers' accepted ledger)")
         badge_diffs = compare_badges(fig, kinds()["licences"])
         print("README badges (docs/*-badge.svg): " + ("agree" if not badge_diffs else "DIFFER"))
         for d in badge_diffs:
@@ -786,7 +946,7 @@ def main() -> int:
         import hstreport  # the objdiff report recomp.fyi reads, from the same figures
         report = hstreport.write(*hstreport.inputs_from(fig, sc, led, classes)).relative_to(ROOT).as_posix()
         drawn += write_badges(fig, kinds()["licences"])
-        docs = write_blocks(render_blocks(fig, ladder, kinds(), args.date, fixes))
+        docs = write_blocks(render_blocks(fig, ladder, kinds(), args.date, fixes, own))
         print(f"wrote {JSON_PATH.name}, {CSV_PATH.relative_to(ROOT).as_posix()} ({len(rows)} rows), {', '.join(drawn)}, {report}"
               + (f"; figure blocks in {', '.join(docs)}" if docs else "; figure blocks unchanged"))
     return status

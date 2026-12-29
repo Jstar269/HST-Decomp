@@ -1,58 +1,58 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x00056de8 end=0x00056ecc symbol=FUN_00056de8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2/v15) corrected by an AI agent: rebuilt as classes (owned buffer object with an inline destructor, delete of the buffer and delete[] of its element array with the implicit null checks), exact match verified; names and types await human review. */
-/* matching idiom: the buffer destructor tests p0 twice (nested if) before the free call. */
-extern "C" {
-void FUN_000104e0(void *);
-void FUN_00000a00(void *);
-}
+/* HSTMATCH module=hstp_trans_main.prx start=0x00056de8 end=0x00056ecc symbol=__dt__11OwnedBufferFv lang=c++ */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): written as a real destructor, with the release of a pointer as a macro; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the data of the buffer is tested for null twice, in front of SAFE_FREE and in it. */
 
-struct E { E(); int x; };
+extern "C" void FUN_000104e0(void *);   /* free */
 
-struct Buf {
-  void *p0;
-  int p4;
-  int p8;
-  E *p12;
-  ~Buf() {
-    if (p0) {
-      if (p0) {
-        FUN_000104e0(p0);
-        p0 = 0;
-      }
+/* Releases memory and forgets it. The first use stands inside a second test of its pointer, as the
+   owners of these objects (0x00057648, 0x00057730, 0x000574c4) write it with
+   delete. */
+#define SAFE_FREE(p) \
+    if ((p) != 0) {  \
+        FUN_000104e0(p); \
+        (p) = 0;     \
     }
-    if (p12) {
-      delete[] p12;
-      p12 = 0;
-    }
-    p0 = 0;
-    p4 = 0;
-    p8 = 0;
-    p12 = 0;
-  }
+
+struct Entry {
+    int unk0;
+    Entry();
 };
 
-struct Obj {
-  Buf *buf;
-  void *p4;
-  unsigned char owned;
+struct Buffer {
+    void *data;
+    int unk04;
+    int unk08;
+    Entry *entries;     /* 0x0c */
+
+    ~Buffer()
+    {
+        if (data != 0)
+            SAFE_FREE(data)
+        if (entries != 0) {
+            delete[] entries;
+            entries = 0;
+        }
+        data = 0;
+        unk04 = 0;
+        unk08 = 0;
+        entries = 0;
+    }
 };
 
-extern "C" Obj *FUN_00056de8(Obj *self, short flag)
+struct OwnedBuffer {
+    Buffer *buffer;
+    void *unk04;
+    bool owned;         /* 0x08 the buffer is deleted with this object */
+
+    ~OwnedBuffer();
+};
+
+OwnedBuffer::~OwnedBuffer()
 {
-  if (self) {
-    if (self->owned) {
-      if (self->buf) {
-        delete self->buf;
-        self->buf = 0;
-      }
+    if (owned) {
+        if (buffer != 0) {
+            delete buffer;
+            buffer = 0;
+        }
     }
-    if (self->p4) {
-      FUN_000104e0(self->p4);
-      self->p4 = 0;
-    }
-    if (flag > 0) {
-      FUN_00000a00(self);
-    }
-  }
-  return self;
+    SAFE_FREE(unk04)
 }

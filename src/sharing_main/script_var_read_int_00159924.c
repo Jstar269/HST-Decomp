@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159924 end=0x00159b00 symbol=FUN_00159924 lang=c99 rodata=0x002d1de0 */
-/* Reconstruction by an AI agent: port of FUN_0014dc3c.c from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of FUN_0014dc3c.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 

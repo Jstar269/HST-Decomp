@@ -1,6 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00091bc8 end=0x00091c48 symbol=FUN_00091bc8 lang=c99 */
 /* Ghidra pseudocode (hstgen.py tag a1/v0c) corrected by an AI agent: loop form and local declaration order; readability pass; exact match verified; names and types await human review. */
-#include "hst/model_set_full.h"
+#include "hst/model_set.h"
 
 extern u8 DAT_002beb30;
 extern void FUN_000006e8();
@@ -10,7 +10,7 @@ extern void FUN_00092dc8();
 extern void FUN_0006e024();
 
 /* Release the object's resources and return it to its initial state. */
-void FUN_00091bc8(ModelSetFull *self)
+void FUN_00091bc8(ModelSet *self)
 {
   int i;
   u32 *id;

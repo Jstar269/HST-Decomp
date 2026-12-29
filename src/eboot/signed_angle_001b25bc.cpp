@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b25bc end=0x001b28f0 symbol=FUN_001b25bc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `from = from ? from : &G->ref_pos` (a ternary keeps the null test's else-first layout and duplicated first load), Vec4 temporaries declared in frame order and copied field by field, distance test written `d2 >= r*r` (c.nge.s), inline Clamp(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v > hi ? hi : v); } with the global read directly in the arguments; readability pass; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): documented how the reference position supplies a missing origin for the projected angle; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

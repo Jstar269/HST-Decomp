@@ -1,31 +1,34 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001dd58 end=0x0001dfa0 symbol=FUN_0001dd58 lang=c99 */
-/* Clone of src/sharing_main/init_channels_0001d9a4.c (hstclone.py tag ag56e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/init_channels_0001d9a4.c (hstclone.py tag ag56e): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): typed the pad block and its button states; made the cleared part a member; exact match verified; names and types await human review. */
+#include "hst/pad_state.h"
 
-struct ChannelBits {
-    signed char a:2;
-    signed char b:2;
-    signed char c:2;
-    signed char d:2;
-};
+/* The whole pad block; its start is a PadState (include/hst/pad_state.h). */
+typedef struct {
+    char head[12];
+    struct {
+        char unk0c[0x84 - 12];
+        unsigned mask;           /* 0x84 */
+        PadBits bits[6];         /* 0x88 */
+        char tail[0xc0 - 0x8e];
+    } body;                      /* 0x0c */
+} PadBlock;
 
-void FUN_0001dd58(char *param_1)
+/* Clears the block behind its head, sets every button state to 2 (-2 as a signed field) and the mask to all 16 bits. */
+void FUN_0001dd58(PadBlock *self)
 {
-    char *puVar6 = param_1 + 12;
-    int iVar3 = (int)puVar6 - (int)param_1;
-    int iVar4 = 0xc0 - iVar3;
-    char *p = puVar6;
-    for (int i = 0; i < iVar4; i++) {
+    char *p = (char *)&self->body;
+    int size = sizeof(*self) - (p - (char *)self);
+    for (int i = 0; i < size; i++)
         *p++ = 0;
-    }
 
-    struct ChannelBits *cb = (struct ChannelBits *)(param_1 + 136);
-    cb[0].a = 2; cb[0].b = 2; cb[0].c = 2; cb[0].d = 2;
-    cb[1].a = 2; cb[1].b = 2; cb[1].c = 2; cb[1].d = 2;
-    cb[2].c = 2; cb[2].d = 2; cb[2].a = 2; cb[2].b = 2;
-    cb[3].a = 2; cb[3].b = 2; cb[3].c = 2; cb[3].d = 2;
-    cb[4].a = 2; cb[4].b = 2; cb[4].c = 2; cb[4].d = 2;
-    cb[5].a = 2; cb[5].b = 2; cb[5].c = 2; cb[5].d = 2;
+    PadBits *bits = self->body.bits;
+    bits[0].st0 = 2; bits[0].st1 = 2; bits[0].st2 = 2; bits[0].st3 = 2;
+    bits[1].st0 = 2; bits[1].st1 = 2; bits[1].st2 = 2; bits[1].st3 = 2;
+    bits[2].st2 = 2; bits[2].st3 = 2; bits[2].st0 = 2; bits[2].st1 = 2;
+    bits[3].st0 = 2; bits[3].st1 = 2; bits[3].st2 = 2; bits[3].st3 = 2;
+    bits[4].st0 = 2; bits[4].st1 = 2; bits[4].st2 = 2; bits[4].st3 = 2;
+    bits[5].st0 = 2; bits[5].st1 = 2; bits[5].st2 = 2; bits[5].st3 = 2;
 
-    *(int *)(param_1 + 132) = 0xffff;
+
+    self->body.mask = 0xffff;
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001557c8 end=0x00155834 symbol=FUN_001557c8 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: put the true work in the if body and return false after it. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. The work is in the if body; false is returned after it. */
 #include "hst/types.h"
 
 /* Register reference used by this command: the register number sits at 0x08. */

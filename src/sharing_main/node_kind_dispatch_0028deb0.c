@@ -1,37 +1,25 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0028deb0 end=0x0028df98 symbol=FUN_0028deb0 lang=c99 */
-/* Clone of src/eboot/node_kind_dispatch_0027cb40.c (hstclone.py tag fm3): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   Matching idiom: the doubled null test on the node pointer is retail's (Ghidra renders it the same way);
-   both kind fields are read before the inner test, and their || chain alternates first/second field. */
-typedef struct {
-  char pad_00[0x10];
-  int kindA;
-  char pad_14[0x0c];
-  int kindB;
-} Node_0028deb0;
+/* Clone of src/eboot/node_kind_dispatch_0027cb40.c with the addresses of this module; corrected by an AI agent (Claude Code, claude-opus-5-6): the node is a PoolEntry of hst/entry_pool.h; the inner null test belongs to the inline that sets the camera; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the entry is tested for null twice, in the function and in the inline Show(), as the game does. */
+#include "hst/entry_pool.h"
+#include "hst/blend_obj.h"
 
-extern int DAT_003f3b10;
-extern void FUN_0028d698(int, int, Node_0028deb0 *);
+extern EntryPoolObj *DAT_003f3b10;
+extern void FUN_0028d698(BlendObj *, int, PoolEntry *);
 
-void FUN_0028deb0(int param_1)
+/* Sets camera slot unk94 from an entry, when one of its two kinds is in the first or the second group. */
+static inline void Show(BlendObj *self, PoolEntry *entry, int otherKind, int pointKind)
 {
-  Node_0028deb0 *o;
-  int kindA;
-  int kindB;
+  if (entry == 0) return;
+  if (pointKind == 1 || otherKind == 1 || pointKind == 2 || otherKind == 2)
+    FUN_0028d698(DAT_003f3b10->sub, self->unk94, entry);
+  else if (pointKind == 5 || otherKind == 5 || pointKind == 6 || otherKind == 6 || pointKind == 7 ||
+           otherKind == 7 || pointKind == 8 || otherKind == 8 || pointKind == 9 || otherKind == 9)
+    FUN_0028d698(DAT_003f3b10->sub, self->unk94, entry);
+}
 
-  o = **(Node_0028deb0 ***)(param_1 + 0x90);
-  if (o != 0) {
-    kindA = o->kindA;
-    kindB = o->kindB;
-    if (o != 0) {
-      if (kindA == 1 || kindB == 1 || kindA == 2 || kindB == 2) {
-        FUN_0028d698(*(int *)(DAT_003f3b10 + 0x3c), *(int *)(param_1 + 0x94), o);
-      }
-      else if (kindA == 5 || kindB == 5 || kindA == 6 || kindB == 6 || kindA == 7 ||
-               kindB == 7 || kindA == 8 || kindB == 8 || kindA == 9 || kindB == 9) {
-        FUN_0028d698(*(int *)(DAT_003f3b10 + 0x3c), *(int *)(param_1 + 0x94), o);
-      }
-    }
-  }
-  return;
+void FUN_0028deb0(BlendObj *self)
+{
+  PoolEntry *entry = *self->nodeRef;
+  if (entry != 0)
+    Show(self, entry, entry->unk20, entry->point_kind);
 }

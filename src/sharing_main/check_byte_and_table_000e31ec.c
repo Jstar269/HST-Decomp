@@ -1,31 +1,35 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e31ec end=0x000e324c symbol=FUN_000e31ec lang=c99 */
-/* Clone of src/eboot/check_byte_and_table_000df000.c (hstclone.py tag lnmc): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: set found in the match branch, clear it after exhaustion, then select the byte before shared logical-not; exact match verified; names and types await human review. */
-extern char DAT_003eaaf0;
-struct Self
-{
-  char pad[0x5e];
-  unsigned char f5e;
-  unsigned char f5f;
-};
+/* Reconstruction by an AI agent (port of src/eboot/check_byte_and_table_000df000.c, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the search is an inline predicate that returns on a hit; typed structs instead of offsets; exact match verified; names and types await human review. */
+typedef struct Rally {
+    char pad00[0x5e];
+    unsigned char unk5e;
+    unsigned char unk5f;
+} Rally;
 
-unsigned char FUN_000e31ec(struct Self *self)
+typedef struct Setup {
+    char pad00[9];
+    char kind[2];       /* 0x09 one for each side */
+} Setup;
+
+extern Setup DAT_003eaaf0;
+
+static inline int HasKind9(void)
 {
-  unsigned char c = self->f5e;
-  if (c != 0) {
-    int found;
-    char *table = &DAT_003eaaf0;
-    unsigned i = 0;
-    for (; i < 2; i++) {
-      if (table[i + 9] == '\t') {
-        found = 1;
-        goto decide;
-      }
+    const Setup *setup = &DAT_003eaaf0;
+    unsigned i;
+
+    for (i = 0; i < 2; i++) {
+        if (setup->kind[i] == 9)
+            return 1;
     }
-    found = 0;
-decide:
-    unsigned char selected = found ? c : self->f5f;
-    return !selected;
-  }
-  return c;
+    return 0;
+}
+
+unsigned char FUN_000e31ec(Rally *self)
+{
+    unsigned char first = self->unk5e;
+
+    if (first != 0)
+        return !(HasKind9() ? first : self->unk5f);
+    return first;
 }

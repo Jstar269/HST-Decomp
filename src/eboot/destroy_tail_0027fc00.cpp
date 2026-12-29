@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027fc00 end=0x0027fc70 symbol=FUN_0027fc00 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: trailing empty tag inferred from frame size. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the callers of this function pass the empty tag as its third argument; exact match verified; names and types await human review. */
 
 struct TailElement0027fc00 {
     virtual void destroy(short mode);

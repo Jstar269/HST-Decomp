@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f9954 end=0x000fa390 symbol=FUN_000f9954 lang=c++ data=0x0037ef04 */
-/* Reconstruction by an AI agent: port of score_flip_update_000f4260.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference `digit` in SetGames (it only sets the order of two loads). */
+/* Reconstruction by an AI agent: port of score_flip_update_000f4260.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reads the games and points of a player through getters; exact match verified; names and types await human review. MATCH-PENDING matching idiom: SetGames and SetPoints do the same in two spellings; with one of them for both, 9 or 17 words differ. */
 /* One frame of the score board: slides the board in, turns the digits that changed over like the leaves of a flip clock and lights the lamp next to them. */
 #pragma inline_depth(8)
 extern "C" float fabsf(float);
@@ -16,11 +16,10 @@ void FUN_00108a2c(ScoreBoard *);
 Sprite *FUN_000fa390(ScoreBoard *, int);
 }
 
-/* Shows the games of a player; like SetPoints, but retail works the sum out in another order. */
+/* Shows the last digit of a player's games, as one of the ten frames from `first` on; SetPoints does the same. */
 static inline void SetGames(Sprite *sprite, int first, int games)
 {
-    const int &digit = games;
-    first += digit % 10;
+    first += games % 10;
     sprite->SetFrame(first);
 }
 
@@ -85,8 +84,8 @@ extern "C" void FUN_000f9954(ScoreBoard *self)
     for (int i = 0; i < 2; i++) {
         self->sprite[i]->SetAlpha(PERCENT(DAT_002d0e68[self->time % (unsigned)BLINK_FRAMES]));
         if (self->time == turn_frame) {
-            SetGames(self->sprite[SPRITE_DIGIT + 2 + 4 * i], DAT_0037eacc[SPRITE_DIGIT + 2 + 4 * i].frame, DAT_003e1e84->games[i]);
-            SetPoints(self->sprite[SPRITE_DIGIT + 3 + 4 * i], DAT_0037eacc[SPRITE_DIGIT + 3 + 4 * i].frame, DAT_003e1e84->points[i]);
+            SetGames(self->sprite[SPRITE_DIGIT + 2 + 4 * i], DAT_0037eacc[SPRITE_DIGIT + 2 + 4 * i].frame, DAT_003e1e84->GetGames(i));
+            SetPoints(self->sprite[SPRITE_DIGIT + 3 + 4 * i], DAT_0037eacc[SPRITE_DIGIT + 3 + 4 * i].frame, DAT_003e1e84->GetPoints(i));
             self->changed[i][0] = self->sprite[SPRITE_DIGIT + 4 * i]->frame != self->sprite[SPRITE_DIGIT + 2 + 4 * i]->frame;
             self->changed[i][1] = self->sprite[SPRITE_DIGIT + 1 + 4 * i]->frame != self->sprite[SPRITE_DIGIT + 3 + 4 * i]->frame;
         }

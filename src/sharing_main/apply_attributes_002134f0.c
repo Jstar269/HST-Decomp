@@ -1,88 +1,77 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002134f0 end=0x00213780 symbol=FUN_002134f0 lang=c99 */
-/* Clone of src/eboot/apply_attributes_00204c88.c (hstclone.py tag c072907): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/apply_attributes_00204c88.c (hstclone.py tag c072907): addresses substituted; a script of an AI agent then typed the members, so the text differs from that source; corrected by an AI agent (Claude Code, claude-opus-5-6): the shared model type and prototypes in place of casts to int; the last parameter is a flag (_Bool); exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+#include "hst/char_model.h"
+#include "hst/chrsel_unit.h"
 
-extern char DAT_003b7ebc;
-extern char DAT_00397718;
-extern char DAT_00397734;
-extern char DAT_00397738;
-extern int DAT_002d9830[];
-extern int DAT_00397614[];
-static inline int Kind(const int *t, int i) { if (i >= 0 && i < 6) return t[i]; return 0; }
+/* Attribute value meaning "leave this one alone". */
+#define ATTR_UNSET 0x7fffffff
 
-extern void FUN_00094a98(int, int);
-extern int FUN_000943b8(int, int, int, int, int);
-extern void FUN_0001c5f4(void *, ...);
-extern unsigned char FUN_000944c0(int, int, int, int, unsigned char);
+extern char DAT_003b7ebc[];
+extern const char DAT_00397718[];
+extern const char DAT_00397734[];
+extern const char DAT_00397738[];
+extern const int DAT_002d9830[]; /* kind of each attribute slot */
+extern const char *const DAT_00397614[]; /* name of each attribute slot, used in the load message */
+extern void FUN_00094a98(CharModel *model, int slot);
+extern int FUN_000943b8(CharModel *model, int slot, int id, int, int);
+extern void FUN_0001c5f4(void *, const char *format, ...);
+extern unsigned char FUN_000944c0(CharModel *model, int slot, int id, int, unsigned char);
 extern void FUN_0001c73c(void *);
-extern void FUN_00094ba4(int, int);
-extern void FUN_00095080(int, int, void *, unsigned char);
+extern void FUN_00094ba4(CharModel *model, int bodyType);
+extern void FUN_00095080(CharModel *model, int, void *, unsigned char);
 
-void FUN_002134f0(int param_1, unsigned char *param_2, unsigned char *param_3, unsigned char *param_4,
-                  int *param_5, unsigned char param_6, unsigned char param_7, unsigned char param_8,
-                  int param_9, int param_10, unsigned char param_11)
+static inline int Kind(const int *kinds, int i)
 {
-    unsigned char local_11;
-    *param_2 = 0;
-    *param_3 = 0;
-
-    int iVar9;
-    int iVar8;
-    int iVar7;
-    const int *kinds;
-    const int *names;
-
-    *param_4 = 0;
-
-    iVar9 = 0;
-    kinds = DAT_002d9830;
-    names = DAT_00397614;
-    local_11 = param_11;
-    for (; iVar9 < 6; iVar9++) {
-        iVar7 = Kind(kinds, iVar9);
-
-        iVar8 = param_5[iVar9];
-        if (iVar8 == 0x7fffffff) {
-            continue;
-        }
-
-        if (iVar8 >= 0) {
-            if (iVar7 == 5) {
-                iVar8 = iVar8 / 10;
-            }
-            if ((unsigned int)(iVar7 - 3) < 2 && iVar8 == 0) {
-                FUN_00094a98(param_1, iVar7);
-            }
-            if (FUN_000943b8(param_1, iVar7, iVar8, param_9, 0) == 0) {
-                FUN_0001c5f4(&DAT_003b7ebc, &DAT_00397718, names[iVar9], names[iVar9], iVar8, &DAT_00397734);
-                unsigned char uVar2 = FUN_000944c0(param_1, iVar7, iVar8, param_9, local_11);
-                if (iVar7 == 2) {
-                    *param_3 = uVar2;
-                } else if (iVar7 == 0) {
-                    *param_2 = uVar2;
-                } else if (iVar7 == 5) {
-                    *param_4 = uVar2;
-                }
-                FUN_0001c73c(&DAT_003b7ebc);
-            }
-        } else {
-            FUN_00094a98(param_1, iVar7);
-        }
-
-        if (iVar7 == 2 && param_10 != *(int *)(param_1 + 0x68)) {
-            FUN_0001c5f4(&DAT_003b7ebc, &DAT_00397738, param_10);
-            FUN_00094ba4(param_1, param_10);
-            FUN_0001c73c(&DAT_003b7ebc);
-        }
-    }
-
-    char local_4[2] = {0};
-    local_4[0] = param_6;
-    local_4[1] = param_7;
-    FUN_00095080(param_1, 1, local_4, param_8);
+    if (i >= 0 && i < CHRSEL_ATTR_COUNT) return kinds[i];
+    return 0;
 }
 
-// The two table bases are locals assigned in the loop preheader (`kinds = DAT_002d9830; names = DAT_00397614;`, kinds read
-// through Kind(kinds, i)) between `iVar9 = 0;` and the param_11 copy: MWCC keeps statement order in the preheader, so the
-// spilled copy's `sb v0,56(sp)` follows the two base `addiu`s as in retail. Reading the globals directly inside the loop
-// lets loop-invariant motion append the bases AFTER the copy (3 words off), whatever position the copy has.
+/* Applies the six attribute ids of a unit to its model: loads each changed attribute, reports the results of
+   kinds 0, 2 and 5 through the out bytes, then sets the model's flag bytes. */
+void FUN_002134f0(CharModel *model, unsigned char *out_kind0, unsigned char *out_kind2, unsigned char *out_kind5,
+                  int *attrs, unsigned char byte_a, unsigned char byte_b, unsigned char byte_c,
+                  int arg_a, int body_type, _Bool arg_c)
+{
+    *out_kind0 = 0;
+    *out_kind2 = 0;
+    *out_kind5 = 0;
+    for (int i = 0; i < CHRSEL_ATTR_COUNT; i++) {
+        int kind = Kind(DAT_002d9830, i);
+        int value = attrs[i];
+        if (value == ATTR_UNSET) {
+            continue;
+        }
+        if (value >= 0) {
+            if (kind == 5) {
+                value = value / 10;
+            }
+            if ((unsigned int)(kind - 3) < 2 && value == 0) {
+                FUN_00094a98(model, kind);
+            }
+            if (FUN_000943b8(model, kind, value, arg_a, 0) == 0) {
+                FUN_0001c5f4(DAT_003b7ebc, DAT_00397718, DAT_00397614[i], DAT_00397614[i], value, DAT_00397734);
+                unsigned char result = FUN_000944c0(model, kind, value, arg_a, arg_c);
+                if (kind == 2) {
+                    *out_kind2 = result;
+                } else if (kind == 0) {
+                    *out_kind0 = result;
+                } else if (kind == 5) {
+                    *out_kind5 = result;
+                }
+                FUN_0001c73c(DAT_003b7ebc);
+            }
+        } else {
+            FUN_00094a98(model, kind);
+        }
+        if (kind == 2 && body_type != model->body_type) {
+            FUN_0001c5f4(DAT_003b7ebc, DAT_00397738, body_type);
+            FUN_00094ba4(model, body_type);
+            FUN_0001c73c(DAT_003b7ebc);
+        }
+    }
+    char pair[2] = {0};
+    pair[0] = byte_a;
+    pair[1] = byte_b;
+    FUN_00095080(model, 1, pair, byte_c);
+}

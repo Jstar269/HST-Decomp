@@ -16,6 +16,10 @@ typedef struct EntryList {
   int **items;   /* 0x00 */
   u32 count;     /* 0x04 */
   u32 unk08;     /* 0x08 */
+#ifdef __cplusplus
+  u32 size() const { return count; }
+  int *operator[](u32 i) const { return items[i]; }
+#endif
 } EntryList;
 
 typedef int (*PageGetFn)(int);

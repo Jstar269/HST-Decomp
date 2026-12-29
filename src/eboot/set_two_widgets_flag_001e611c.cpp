@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e611c end=0x001e617c symbol=FUN_001e611c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the two member addresses are taken into locals before the branch; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): documented how both widget holders receive the inverse of the enable setting; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the addresses of the two holders are taken into locals in front of the test; written directly or through an inline, each branch computes its own. */
 extern "C" void FUN_000ffb3c(void *p, int v);
 struct Holder {
     void *w;

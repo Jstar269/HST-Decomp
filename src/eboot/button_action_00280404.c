@@ -1,9 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00280404 end=0x002805fc symbol=FUN_00280404 lang=c99 */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by an AI agent: the nested if/else chain is a switch (its labels are exactly the groups the chain
-   tests), the two flag expressions are a local computed with a conditional operator, and the case labels are written in
-   reverse of the natural order because MWCC emits switch compares in reverse label order (matching idiom: case order).
-   Exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (external matching lane); corrected by an AI agent (Codex, gpt-6.3-astra): describe action dispatch by button code, slot activity and owner flag; exact match verified; names and types await human review. */
 #include "hst/slot_owner.h"
 
 typedef struct Slot {

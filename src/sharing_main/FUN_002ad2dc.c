@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002ad2dc end=0x002ad3b4 symbol=FUN_002ad2dc lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: second argument of the first call is a symbol address (array), not an int constant */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the symbol-backed resource lookup and handle checks; exact match verified; names and types await human review. */
 extern const char DAT_002fffb0[], DAT_003b7ebc[], DAT_003a8e20[], DAT_003a8e34[], DAT_003a8e54[], DAT_003a8eac[];
 extern void FUN_0001c66c(const char *s, const char *v);
 extern void FUN_0001c73c(const char *s);

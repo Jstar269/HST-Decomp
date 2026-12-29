@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a5dd4 end=0x001a5e8c symbol=FUN_001a5dd4 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the result test is a one-case switch, which gives retail's beq/nop/b layout. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* MATCH-PENDING matching idiom: the result test is a one-case switch, which gives retail's beq/nop/b layout. */
 extern void FUN_001a5b08();
 extern const char DAT_0038904c[], DAT_00389078[], DAT_00389080[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_001a5b08(DAT_0038904c, DAT_00389078, DAT_00389080, line); for (;;) {} } } while (0)

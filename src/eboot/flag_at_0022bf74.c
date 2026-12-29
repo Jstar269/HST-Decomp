@@ -1,9 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022bf74 end=0x0022bf94 symbol=FUN_0022bf74 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the byte is an element of the typed game record; exact match verified; names and types await human review. */
+#include "hst/game_record.h"
 
-extern unsigned char *DAT_003415a8;
+extern GameRecord *DAT_003415a8;
 
-int FUN_0022bf74(int a0)
+/* Nonzero when byte `index` of the record's second byte table is set. */
+int FUN_0022bf74(int index)
 {
-    return *(unsigned char *)((char *)((a0 + 0x8c00) + (int)DAT_003415a8) + 0x3500) != 0;
+    return GetSlots(DAT_003415a8)->unk8c00[index] != 0;
 }

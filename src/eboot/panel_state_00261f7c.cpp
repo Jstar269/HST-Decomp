@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00261f7c end=0x002621ac symbol=FUN_00261f7c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the slots are reached through their item array; exact match verified; names and types await human review. */
 #include "hst/option_panel.h"
 
 /* Virtual view of the panel: slot 8 reports whether the panel is active. */
@@ -90,7 +90,7 @@ extern "C" void FUN_00261f7c(OptionPanel *self)
       value->unk24 = sum;
       value->unk28 = sum;
     }
-    FUN_000ffb3c(self->slots[i], i == sel);
+    FUN_000ffb3c(self->slots.item[i], i == sel);
   }
   FUN_000ffb3c(self->unk78, self->page == 0);
   FUN_000ffb3c(self->unk7c, self->page == 3);

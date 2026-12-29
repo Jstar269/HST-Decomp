@@ -1,0 +1,5 @@
+/* HSTMATCH module=EBOOT.BIN start=0x001133a8 end=0x0011343c symbol=__dt__18WakuForProgressBarFv lang=c++ vtables=0x00307c80 rodata=0x002c11a0 data=0x002d92b4 helpers=Layout__18WakuForProgressBarFssssiii@0x00112674-0x00112c94,Update__11ProgressBarFv@0x001135c0-0x00113a70,__dt__19DigitForProgressBarFv@0x00113314-0x001133a8,@16@208@__dt__18WakuForProgressBarFv@0x00116e6c-0x00116e7c,__dt__11ProgressBarFv@0x001158f8-0x00115a44,@128@208@__dt__19DigitForProgressBarFv@0x00116e7c-0x00116e8c,@272@16@__dt__11ProgressBarFv@0x00116e8c-0x00116e9c,@48@208@Update__11ProgressBarFv@0x00116e9c-0x00116eac,@48@208@__dt__11ProgressBarFv@0x00116eac-0x00116ebc,@304@128@__dt__11ProgressBarFv@0x00116ebc-0x00116ecc */
+/* Ghidra pseudocode (hstgen.py tag s256a) corrected by an AI agent; corrected by an AI agent (Claude Code, claude-opus-5-6): the destructor as C++, out of the class in the header; exact match verified; names and types await human review. */
+/* The destructor of WakuForProgressBar, the frame of a progress bar. */
+#pragma RTTI off
+#include "hst/progress_bar_unit.h"

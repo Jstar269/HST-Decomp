@@ -41,6 +41,20 @@ This decompilation was done entirely with AI. AI agents and automated tools wrot
 
 ## Progress at a glance
 
+<!-- hstprogress:begin readme-own -->
+
+**The game's own code: 100% matched** (7,229 functions)
+
+Every function in the main program that is certainly the game's own has source code that compiles to exactly the original bytes. No person has reviewed the sources yet.
+
+This isn't the whole program. The other 2,575 functions are libraries by Sony and others, or code whose author we don't know, and 40 of them aren't matched yet. The Sharing Version isn't counted here either.
+
+Left out because we don't know for certain who wrote them: 22 small math functions (14 matched), the 3D library (1,132 of 1,154 matched), and the save data and start-up code (48 of 48 matched). If the math functions are the game's own too, the figure is 99.9%. Most of this code isn't published here: 1,007 of the matched functions.
+
+The percentage is by size, with identical functions counted once. The table below covers all the code of both program files, with the libraries by Sony and others.
+
+<!-- hstprogress:end -->
+
 <!-- hstprogress:begin readme-glance -->
 
 | | Progress | What it counts |
@@ -49,7 +63,7 @@ This decompilation was done entirely with AI. AI agents and automated tools wrot
 | **Functions matched** (T1) | **81.3%** | 15,971 of the 19,634 functions of the same two files. |
 | **Built from source** (T2) | **75.6%** | The share of every byte of the six program files on the disc (code, data and relocation tables) that the whole build reproduces, byte for byte, from this source. This is the project's own measure, not comparable with other projects' figures. |
 
-Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-27 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger.
+Code and functions matched are the figures to compare with other matching decompilations: objdiff's matched code and functions, exact matches only, over every function of the game's program files, including the Sony SDK code this repository does not publish ([how they compare](docs/PROGRESS.md#comparing-with-other-decompilations)). The project's own finish line is stricter: the whole build must also work when moved to another address, and every source must be reviewed by a person. That figure is 0.0%. Measured 2026-12-29 from the maintainer's private ledger of accepted proofs by `tools/hstprogress.py`, which needs that ledger.
 
 <!-- hstprogress:end -->
 
@@ -60,11 +74,10 @@ Decompilation projects usually count a game as done when both reach 100%. Charts
 
 ## Contribute, or check the matches yourself
 
-Contributions are welcome: matched functions, near misses with notes, compiler lessons, tool fixes and documentation.
-[CONTRIBUTING.md](CONTRIBUTING.md) says what you need and what a pull request contains, and issues labelled
-[good first issue](https://github.com/Jstar269/hst-decomp/labels/good%20first%20issue) are small functions to start
-with. Every task here needs your own copy of the game. You can also re-check every published match on your own
-machine:
+Contributions are welcome: cleaner sources, better names, compiler lessons, tool fixes and documentation.
+[CONTRIBUTING.md](CONTRIBUTING.md) says what you need and what a pull request contains, and
+[the roadmap](docs/ROADMAP.md) says what is left. Work on a source needs your own copy of the game. You can also
+re-check every published match on your own machine:
 
 1. Bring your own copy of the game. The tools need its two executables in decrypted form; this repository contains
    no decryption code. You can decrypt your own disc on your own machine with a tool of your choice, for example
@@ -86,7 +99,7 @@ output of the game to web tools such as decomp.me, pastebins or public issues.
 
 <!-- hstprogress:begin readme-progress -->
 
-**15,968 exact sources** (15,971 functions) and 1,265 near misses, measured 2026-12-27 with `python tools/hstcov.py`
+**15,968 exact sources** (15,971 functions) and 109 near misses, measured 2026-12-29 with `python tools/hstcov.py`
 and counted in code bytes:
 
 | Module | Matched / functions | Matched / code bytes | Share of bytes |

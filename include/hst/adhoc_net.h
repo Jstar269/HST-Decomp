@@ -4,6 +4,7 @@
 
 enum {
   ADHOC_SLOT_COUNT = 0x10,                  /* length of the per-slot tables */
+  ADHOC_PLAYER_COUNT = 4,
   UTILITY_MODULE_NET_COMMON = 0x100,        /* module ids for the utility loader */
   UTILITY_MODULE_NET_ADHOC = 0x101,
   ADHOC_NET_SIZE = 0x288,                   /* allocation size of one service object */
@@ -26,6 +27,12 @@ typedef struct AdhocConfig {
   const void *groupName;    /* 0x1c group name used when connecting */
 } AdhocConfig;
 
+/* What the service object keeps for each of the four players. */
+typedef struct AdhocPeer {
+  char unk0[6];
+  unsigned char on;         /* 0x06 the player is there */
+} AdhocPeer;
+
 typedef struct AdhocNet {
   const void *vtable;       /* 0x00 */
   AdhocConfig config;       /* 0x04 */
@@ -39,7 +46,8 @@ typedef struct AdhocNet {
   int unk4c;
   int unk50;
   int unk54;
-  char pad58[0x168 - 0x58];
+  AdhocPeer peer[ADHOC_PLAYER_COUNT]; /* 0x58 */
+  char pad74[0x168 - 0x74];
   unsigned char unk168;     /* 0x168 */
   char pad169[3];
   int matchingId;           /* 0x16c matching handle, -1 when closed */
@@ -53,7 +61,7 @@ typedef struct AdhocNet {
   int unk18c;
   int unk190;
   int unk194;
-  int unk198;               /* 0x198 */
+  int unk198;               /* 0x198 index of the current player */
   char pad19c[0x1dc - 0x19c];
   AdhocObj *slotObj[ADHOC_SLOT_COUNT];   /* 0x1dc */
   unsigned char slotFlag[ADHOC_SLOT_COUNT]; /* 0x21c */
@@ -64,7 +72,7 @@ typedef struct AdhocNet {
   unsigned char unk278;     /* 0x278 set once start-up finished */
   char pad279[3];
   char unk27c[8];           /* 0x27c */
-  int unk284;
+  void (*unk284)(void);     /* 0x284 */
 } AdhocNet;
 
 #endif

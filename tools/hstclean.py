@@ -17,8 +17,8 @@ suffix and unary sign) and at least one not. Examples: `*(int *)(p + 0x14)`, `(S
 `p->field`, `((S *)p)->field`.
 
 STEERING MARKER (pending_marker, note_comments). A note comment contains `MATCH-PENDING matching idiom:`, or, in a
-note written before CUTOFF, `matching idiom:`; both are matched by the text `matching idiom:`. The note comments are
-every comment between the header line and the first code: the provenance note (tools/hstlint.py provenance_note), the
+note written before CUTOFF, `matching idiom:`; both, the plural `idioms:` and a capital M are matched by PENDING. The note
+comments are every comment between the header line and the first code: the provenance note (tools/hstlint.py provenance_note), the
 annotations before it and the comments after it. A clone carries its exemplar's note there, after its own `Clone of`
 note, and many notes written before CUTOFF give their `matching idiom:` as a comment of its own after the note. A
 comment further down, in the code, is not a note comment.
@@ -47,7 +47,7 @@ import hstgate
 
 CUTOFF = "2026-11-23"
 ROOT = Path(__file__).resolve().parents[1]
-PENDING = re.compile(r"matching idiom:")
+PENDING = re.compile(r"[Mm]atching idioms?:")
 CAST = re.compile(r"\(\s*(?:(?:const|volatile|unsigned|signed|struct|union|enum|class)\s+)*[A-Za-z_]\w*"
                   r"(?:\s+[A-Za-z_]\w*)*\s*(?:\*\s*(?:const\s*|volatile\s*)?)+\)\s*\(")
 INT_LIT = re.compile(r"\(*\s*[-+]?\s*(?:0[xX][0-9a-fA-F]+|\d+)[uUlL]*\s*\)*")

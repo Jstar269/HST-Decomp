@@ -1,40 +1,47 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e12dc end=0x001e1614 symbol=FUN_001e12dc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane fm10), restructured by an AI agent; exact match verified; matching idiom: the 21-slot walk keeps a char* induction variable (p += 4) next to the counter, as retail; names and types await human review. */
-struct VC { virtual ~VC(); };
+/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane fm10), restructured by an AI agent; corrected by an AI agent (Codex, gpt-6.3-astra): release named ResultScene parts and walk its grid by index; exact match verified; names and types await human review. */
+#include "hst/result_scene.h"
+
+struct ResultPart { virtual ~ResultPart(); };
 
 extern int *DAT_0034a130;
 
-#define DELB(base, off)                                    if (*(VC **)((base) + (off)) != 0) {                       delete *(VC **)((base) + (off));                       *(VC **)((base) + (off)) = 0;                      }
-#define DEL(off) DELB(self, off)
 
-extern "C" void FUN_001e12dc(char *self)
+static inline void Release(ResultPart *&part)
 {
-    DEL(0x40);
-    DEL(0x3c);
-    DEL(0xd4);
-    DEL(500);
+    if (part != 0) {
+        delete part;
+        part = 0;
+    }
+}
+
+extern "C" void FUN_001e12dc(ResultScene *self)
+{
+    Release(self->part40);
+    Release(self->part3c);
+    Release(self->partd4);
+    Release(self->part1f4);
     if (DAT_0034a130 != 0) {
         delete[] DAT_0034a130;
         DAT_0034a130 = 0;
     }
-    DEL(0x9b4);
-    DEL(0x810);
-    DEL(0x175c);
-    DEL(0x1d68);
-    DEL(0x21e4);
-    DEL(0x235c);
-    DEL(0x2464);
-    DEL(0x250c);
-    {
-        int i = 0;
-        char *p = self;
-        for (; i < 21; i++, p += 4) {
-            DELB(p, 0x1adc);
+    Release(self->part9b4);
+    Release(self->part810);
+    Release(self->part175c);
+    Release(self->part1d68);
+    Release(self->part21e4);
+    Release(self->part235c);
+    Release(self->part2464);
+    Release(self->part250c);
+    for (int i = 0; i < RESULT_GRID_COUNT; i++) {
+        if (self->grid[i] != 0) {
+            delete (ResultPart *)self->grid[i];
+            self->grid[i] = 0;
         }
     }
-    DEL(0x1958);
-    DEL(0x195c);
-    DEL(0x1d64);
-    DEL(0x1954);
-    DEL(0x25b8);
+    Release(self->part1958);
+    Release(self->part195c);
+    Release(self->part1d64);
+    Release(self->part1954);
+    Release(self->part25b8);
 }

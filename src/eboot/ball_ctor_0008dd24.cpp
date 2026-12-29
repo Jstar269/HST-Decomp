@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008dd24 end=0x0008df24 symbol=FUN_0008dd24 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the 0x110 float read through the inline accessor Field110() (orders the commutative mul.s operands); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): GetBallRadius of hst/ball.h, and a float constant in place of its bits; exact match verified; names and types await human review. MATCH-PENDING matching idiom: GetBallRadius() is used only here, for the order of the operands of one product. */
 #include "hst/ball.h"
 
 extern "C" {
@@ -27,12 +27,9 @@ extern const char DAT_002d27e4[];
 }
 struct Snd { virtual void s0(); virtual void s1(); virtual void s2(const char *, int, int, int, int, int); };
 struct Buf { unsigned char b[16] __attribute__((aligned(16))); float f; };
-static inline float Field110(const Ball *ball) { return ball->unk110; }
 
 /* Capacities reserved for the two vectors at the end of construction. */
 enum { BALL_VEC_A_RESERVE = 600, BALL_VEC_B_RESERVE = 2 };
-/* Bit pattern stored to unk440 (float 1/30). */
-enum { BALL_UNK440_INIT = 0x3d066e44 };
 
 extern "C" Ball *FUN_0008dd24(Ball *ball)
 {
@@ -75,7 +72,7 @@ extern "C" Ball *FUN_0008dd24(Ball *ball)
     FUN_0001cb88(&DAT_0030ebf4);
     FUN_000556b0(ball->sound, &buf);
     ball->unk440 = buf.f;
-    *(int *)&ball->unk440 = BALL_UNK440_INIT;
+    ball->unk440 = 0.03282f;
     FUN_0008e01c(ball);
     ball->unk444 = 1;
     ball->unk21c = 3.0f;
@@ -83,7 +80,7 @@ extern "C" Ball *FUN_0008dd24(Ball *ball)
     ball->unk224 = 0.98f;
     ball->unk228 = 0.65f;
     {
-        float scaled = Field110(ball) * ball->unk21c;
+        float scaled = GetBallRadius(ball) * ball->unk21c;
         FUN_0006e094(scaled, scaled, ball->unk224, ball->obj448, 0);
     }
     if (ball->vecA.capacity < BALL_VEC_A_RESERVE)
@@ -95,7 +92,3 @@ extern "C" Ball *FUN_0008dd24(Ball *ball)
 // Sound object: C++ class with three declared virtuals (`Snd::s2(const char *, 5 ints)`, slot 2 = vtable +16) cast over
 // ball+0x290 (a C function pointer would call through v0); the local is `struct Buf { unsigned char b[16]
 // __attribute__((aligned(16))); float f; }` (32-byte aligned slot at sp+16, f at sp+32).
-// matching idiom: the float at 0x110 is read through the inline accessor Field110(). MWCC orders the operands of a commutative
-// operator by Sethi-Ullman weight before inlining (a call, inline or not, weighs 4, a field load 1) and puts the lighter one
-// in fs: retail's `mul.s $f12,$f0(0x21c),$f1(0x110)` with the 0x110 load issued first. Both direct spellings tie (weight 1)
-// and keep source order: `f110 * f21c` gives the right loads but fs=0x110, `f21c * f110` swaps the loads.

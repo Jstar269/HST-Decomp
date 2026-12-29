@@ -1,7 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0023b43c end=0x0023b5c0 symbol=FUN_0023b43c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag parameter gives the 16 bytes of frame that retail has and this function does not use. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the iterator comes from hst/item_iterator.h, whose operator- accounts for the frame without a tag parameter; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
 #pragma inline_depth(8)
+#include "hst/item_iterator.h"
+
 struct Key { unsigned short s[6]; unsigned int w; };
 struct Entry { unsigned char type; char pad[3]; Key key; };
 extern "C" {
@@ -21,17 +23,7 @@ struct KeyLess {
         return 0;
     }
 };
-struct DispatchTag {};
-struct Iter {
-    int *p;
-    Iter(int *v) : p(v) {}
-    int &operator*() const { return *p; }
-    Iter &operator++() { ++p; return *this; }
-    Iter operator-(int n) const { return Iter(p - n); }
-};
-inline bool operator==(const Iter &a, const Iter &b) { return a.p == b.p; }
-inline bool operator!=(const Iter &a, const Iter &b) { return !(a == b); }
-inline bool operator<(const Iter &a, const Iter &b) { return a.p < b.p; }
+typedef ItemIterator<int> Iter;
 static inline Iter FindMinimum(Iter first, Iter last, KeyLess cmp)
 {
     Iter best = first;
@@ -49,7 +41,7 @@ static inline void Swap(Iter a, Iter b)
     *a = *b;
     *b = value;
 }
-extern "C" void FUN_0023b43c(Iter first, Iter last, KeyLess comp, DispatchTag)
+extern "C" void FUN_0023b43c(Iter first, Iter last, KeyLess comp)
 {
     if (first != last) {
         Iter limit = last - 1;

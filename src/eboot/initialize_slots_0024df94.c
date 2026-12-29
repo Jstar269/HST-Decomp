@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024df94 end=0x0024e064 symbol=FUN_0024df94 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters and isolated the final record cursor; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reordered nested-loop counters; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 /* Slot grid dimensions: two sides, 16 rows, 6 slots per row. */
@@ -7,22 +7,15 @@
 #define SLOT_ROWS 0x10
 #define SLOT_COLUMNS 6
 
-/* Record of seven words that is cleared at start-up. */
-typedef struct SlotRecord {
-  u32 unk00;
-  u32 unk04;
-  u32 unk08;
-  u32 unk0c;
-  u32 unk10;
-  u32 unk14;
-  u32 unk18;
-} SlotRecord;
+/* Words after the grid that are cleared with it: two records of seven. */
+#define SLOT_RECORDS 2
+#define SLOT_RECORD_WORDS 7
 
 typedef struct SlotGrid {
   char pad00[0xc0];
   u32 unkc0;              /* 0xc0 */
   u32 unkc4;              /* 0xc4 */
-  SlotRecord records[2];  /* 0xc8 */
+  u32 records[SLOT_RECORDS * SLOT_RECORD_WORDS]; /* 0xc8 */
 } SlotGrid;
 
 extern void FUN_0024e1f8();
@@ -50,19 +43,10 @@ SlotGrid * FUN_0024df94(SlotGrid *self)
   self->unkc0 = 0;
   self->unkc4 = 0;
   {
-    int off = 0;
-    SlotGrid *rec = self; /* advances one record per pass, the records sit at a fixed offset inside it */
-    do {
-      rec->records[0].unk00 = 0;
-      rec->records[0].unk04 = 0;
-      rec->records[0].unk08 = 0;
-      rec->records[0].unk0c = 0;
-      rec->records[0].unk10 = 0;
-      rec->records[0].unk14 = 0;
-      off = off + 7;
-      rec->records[0].unk18 = 0;
-      rec = (SlotGrid *)((char *)rec + sizeof(SlotRecord));
-    } while (off < 0xe);
+    int word;
+    for (word = 0; word < SLOT_RECORDS * SLOT_RECORD_WORDS; word++) {
+      self->records[word] = 0;
+    }
   }
   return self;
 }

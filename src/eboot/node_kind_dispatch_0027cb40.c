@@ -1,38 +1,25 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027cb40 end=0x0027cc28 symbol=FUN_0027cb40 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   Matching idiom: the doubled null test on the node pointer is retail's (Ghidra renders it the same way);
-   both kind fields are read before the inner test, and their || chain alternates first/second field. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the node is a PoolEntry of hst/entry_pool.h; the inner null test belongs to the inline that sets the camera; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the entry is tested for null twice, in the function and in the inline Show(), as the game does. */
+#include "hst/entry_pool.h"
 #include "hst/blend_obj.h"
 
-typedef struct BlendNode {
-  char pad_00[0x10];
-  int kindA; /* 0x10 */
-  char pad_14[0x0c];
-  int kindB; /* 0x20 */
-} BlendNode;
+extern EntryPoolObj *DAT_0034a7e0;
+extern void FUN_0027c328(BlendObj *, int, PoolEntry *);
 
-extern int DAT_0034a7e0;
-extern void FUN_0027c328(int, int, BlendNode *);
+/* Sets camera slot unk94 from an entry, when one of its two kinds is in the first or the second group. */
+static inline void Show(BlendObj *self, PoolEntry *entry, int otherKind, int pointKind)
+{
+  if (entry == 0) return;
+  if (pointKind == 1 || otherKind == 1 || pointKind == 2 || otherKind == 2)
+    FUN_0027c328(DAT_0034a7e0->sub, self->unk94, entry);
+  else if (pointKind == 5 || otherKind == 5 || pointKind == 6 || otherKind == 6 || pointKind == 7 ||
+           otherKind == 7 || pointKind == 8 || otherKind == 8 || pointKind == 9 || otherKind == 9)
+    FUN_0027c328(DAT_0034a7e0->sub, self->unk94, entry);
+}
 
 void FUN_0027cb40(BlendObj *self)
 {
-  BlendNode *node;
-  int kindA;
-  int kindB;
-
-  node = *self->nodeRef;
-  if (node != 0) {
-    kindA = node->kindA;
-    kindB = node->kindB;
-    if (node != 0) {
-      if (kindA == 1 || kindB == 1 || kindA == 2 || kindB == 2) {
-        FUN_0027c328(*(int *)(DAT_0034a7e0 + 0x3c), self->unk94, node);
-      }
-      else if (kindA == 5 || kindB == 5 || kindA == 6 || kindB == 6 || kindA == 7 ||
-               kindB == 7 || kindA == 8 || kindB == 8 || kindA == 9 || kindB == 9) {
-        FUN_0027c328(*(int *)(DAT_0034a7e0 + 0x3c), self->unk94, node);
-      }
-    }
-  }
-  return;
+  PoolEntry *entry = *self->nodeRef;
+  if (entry != 0)
+    Show(self, entry, entry->unk20, entry->point_kind);
 }

@@ -79,7 +79,9 @@ you append there), never through a numeric constant cast to a pointer: the sourc
 **Environment.** [Windows host: the Bash tool is Git Bash, but Windows Python cannot open `/c/...` paths, so give
 Python `C:/...` paths. Write any file that contains backslashes or `\n` escapes with the file-editing tool, not a
 shell heredoc. | Linux or macOS host: no special path rules.] Compile with `python tools/hstmatch.py` (WSL, mwccpsp
-build 219 or the Sony psp-gcc kits); use `--parallel 4` at most.
+build 219 or the Sony psp-gcc kits); use `--parallel 4` at most. The older build 205 (`cc=mwcc205`) is only for the
+ready-made C++ support code at 0x6e8-0x3000 of both game modules, where build 219 does not match. Never use an older
+MWCC build for any other function.
 
 **Per function.**
 - [Near-miss batch: copy the item's wip file to a working file and run hstmatch on it to confirm the words left. |
@@ -91,7 +93,8 @@ build 219 or the Sony psp-gcc kits); use `--parallel 4` at most.
   item's near miss (`wip/<short_name>_<addr8>.cpp`, same header, trailing `//` lines saying what differs and what
   you ruled out) and move on. Come back to the near misses at the end.
 - When EXACT: install it in `src/eboot/` (EBOOT.BIN) or `src/sharing_main/` (hstp_trans_main.prx) exactly as the
-  brief says (header, second-line provenance note) and re-run hstmatch on the installed file.
+  brief says (header, second-line provenance note) and re-run hstmatch on the installed file. The note says "by an AI
+  agent", in the form the brief gives; never write "Hand-written" or "by hand", which are for a person's own work.
 
 **Progress file** (so a fresh chat can resume if your context fills up): after EVERY function, append one line to
 `PROGRESS.md` in the lane root: `<addr> EXACT <file>`, `<addr> NEAR <words left> <wip file>` or
@@ -114,5 +117,8 @@ number of hstmatch compiles you ran. The main session harvests your lane from `R
 **Integrity (non-negotiable).** Never use inline assembly, `asm` blocks, naked functions, embedded bytes, `#pragma`
 tricks that are not already in `docs/MWCC-NOTES.md`, or any edit to `tools/` (hstmatch.py, hstdiff.py, the build or
 the symbols loader). No git, no network beyond your own model API, and never send retail bytes or disassembly to
-any other service. A match must come from ordinary C/C++ the original compiler would accept. The main session
-re-verifies every source with its own hstmatch and rejects anything else.
+any other service. A match must come from ordinary C/C++ the original compiler would accept. Exactly five functions
+hold assembly, because they did in the original: `memcpy` (0x11090), `strlen` (0x14a40), `__ptmf_scall` (0x100c),
+`__throw` (0x260c) and `FUN_000025a8` (0x25a8), in both game modules. They are matched already, and there is no sixth:
+if another function looks like assembly, write SKIP with that reason and move on. The main session re-verifies every
+source with its own hstmatch and rejects anything else.

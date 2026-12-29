@@ -2,19 +2,20 @@
 /* Ghidra pseudocode (hstgen.py tag a2/v0) corrected by an AI agent: typed nested float fields and used a const-reference clamp helper; readability pass; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/fade_pane.h"
+#include "hst/slot_block.h"
 
 extern "C" {
 extern u32 DAT_002eff90;
 extern float DAT_002f0b4c;
 extern float DAT_002f0b7c;
 extern float DAT_002f0b80;
-extern u8 * DAT_003415a8;
+extern SetupData * DAT_003415a8;
 extern float DAT_0034a200;
 extern float DAT_0034a204;
 extern void FUN_000ffb3c(u32 *, int);
 extern void FUN_00103480(FadePane *);
 extern void FUN_00220370(FadePane *);
-extern u32 FUN_0026f4e4(u8 *);
+extern u32 FUN_0026f4e4(SetupTable *);
 }
 
 static inline float Clamp_20220238(const float &value, const float &low, const float &high)
@@ -29,7 +30,7 @@ extern "C" void FUN_00220238(FadePane *self,u8 flag)
   u32 query;
   float alpha;
   
-  query = FUN_0026f4e4(DAT_003415a8 + 0x80);
+  query = FUN_0026f4e4(&DAT_003415a8->table);
   if ((query & 0xff) == 0) {
     self->timer = DAT_002eff90;
     self->unk74 = flag;

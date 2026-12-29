@@ -16,8 +16,7 @@ extern u32 * FUN_000fc0a0();
 ProgressDigits * FUN_00112cc0(ProgressDigits *self,short in_charge)
 {
   SpriteHost *host;
-  int offset;
-  int *word;   /* walks the object as ints; the cell values start at word 4 */
+  int i;
 
   if (in_charge != 0) {
     host = &self->base;
@@ -36,35 +35,15 @@ ProgressDigits * FUN_00112cc0(ProgressDigits *self,short in_charge)
   }
   self->vtable7c = &DAT_00307cf0;
   *(u8 **)self->host = &DAT_00307cfc;
-  offset = 0;
   self->host->unkd0 = (int)&self->base - (int)self->host;
   self->first = 0;
   self->stride = 0;
   self->count = 0;
-  word = (int *)self;
-  do {
-    word[4] = PROGRESS_DIGIT_UNSET;
-    self->unk4c[offset + 0] = 1;
-    self->unk5b[offset + 0] = 0;
-    self->unk6a[offset + 0] = 0;
-    word[5] = PROGRESS_DIGIT_UNSET;
-    self->unk4c[offset + 1] = 1;
-    self->unk5b[offset + 1] = 0;
-    self->unk6a[offset + 1] = 0;
-    word[6] = PROGRESS_DIGIT_UNSET;
-    self->unk4c[offset + 2] = 1;
-    self->unk5b[offset + 2] = 0;
-    self->unk6a[offset + 2] = 0;
-    word[7] = PROGRESS_DIGIT_UNSET;
-    self->unk4c[offset + 3] = 1;
-    self->unk5b[offset + 3] = 0;
-    self->unk6a[offset + 3] = 0;
-    word[8] = PROGRESS_DIGIT_UNSET;
-    self->unk4c[offset + 4] = 1;
-    self->unk5b[offset + 4] = 0;
-    self->unk6a[offset + 4] = 0;
-    offset = offset + 5;
-    word = word + 5;
-  } while (offset < PROGRESS_DIGITS_MAX);
+  for (i = 0; i < PROGRESS_DIGITS_MAX; i++) {
+    self->values[i] = PROGRESS_DIGIT_UNSET;
+    self->unk4c[i] = 1;
+    self->unk5b[i] = 0;
+    self->unk6a[i] = 0;
+  }
   return self;
 }

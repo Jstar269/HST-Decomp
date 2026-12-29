@@ -1,14 +1,16 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00117154 end=0x00117300 symbol=FUN_00117154 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   The case order is inverted relative to the retail chain: MWCC lays switch bodies out in reverse source
-   order, so the cases are listed ascending here to emit retail's descending compare chain. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the state is passed to FUN_00117c74, which takes it; exact match verified; names and types await human review. */
 #include "hst/wheel_state.h"
 
-extern int DAT_003386b0;
+struct Host {
+    char pad0[0x3c];
+    int unk3c;
+};
+extern struct Host *DAT_003386b0;
 
 extern void FUN_0001f20c(WheelState *, int, int);
 extern void FUN_00117300(WheelState *, int);
-extern void FUN_00117c74(void);
+extern void FUN_00117c74(WheelState *);
 
 /* Handles an event code by updating the wheel state; always returns 0. */
 int FUN_00117154(WheelState *self, int event)
@@ -21,11 +23,11 @@ int FUN_00117154(WheelState *self, int event)
     FUN_00117300(self, 1);
     break;
   case 0x14:
-    if (*(int *)(DAT_003386b0 + 0x3c) != 7)
+    if (DAT_003386b0->unk3c != 7)
       self->unk50 = self->unk58 + 1;
     break;
   case 0xe:
-    FUN_00117c74();
+    FUN_00117c74(self);
     FUN_00117300(self, 3);
     break;
   case 0xa:

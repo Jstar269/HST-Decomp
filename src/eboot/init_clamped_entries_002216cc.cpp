@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002216cc end=0x002217b8 symbol=FUN_002216cc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): reach the pane lists through their item array; exact match verified; names and types await human review. */
 #include "hst/lay_pane.h"
 
 extern "C" {
@@ -27,9 +27,9 @@ extern "C" void FUN_002216cc(PaneB *pane)
     pane->hold = 1;
     FUN_002217f0(pane);
     for (int i = 0; i < 2; i++) {
-        pane->ent[i]->unk60 = DAT_0034a250;
-        pane->ent[i]->unk64 = DAT_0034a254;
-        pane->ent[i]->unk78 = Clamp(DAT_002f0d94, DAT_002f0dc8, DAT_002f0dcc);
+        pane->ent.item[i]->unk60 = DAT_0034a250;
+        pane->ent.item[i]->unk64 = DAT_0034a254;
+        pane->ent.item[i]->unk78 = Clamp(DAT_002f0d94, DAT_002f0dc8, DAT_002f0dcc);
     }
     FUN_00103480(pane);
     FUN_001b2af0(&DAT_0034179c, 0x21);

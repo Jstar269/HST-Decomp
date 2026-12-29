@@ -4,7 +4,7 @@
 extern char DAT_002d0e90[];
 
 extern void *FUN_0003a088(void *self);
-extern void *FUN_0003caf0(void *p);
+extern unsigned int *FUN_0003caf0(void *block);
 extern void FUN_0003cb00(void *slot, void *p);
 extern void FUN_0004ea98(char *msg);
 extern int FUN_00050908(void *self);
@@ -17,17 +17,18 @@ typedef struct Owner {
 /* Creates the owner's block (reports an error and hangs when that fails), writes 0xcb000000 into the item FUN_0003caf0 returns and registers the following address. */
 int FUN_000507b0(Owner *self)
 {
-  void *p;
+  void *block;
+  unsigned int *command;
 
-  p = FUN_0003a088(self);
-  self->block = p;
-  if (!p) {
+  block = FUN_0003a088(self);
+  self->block = block;
+  if (!block) {
     FUN_0004ea98(DAT_002d0e90);
     for (;;) {
     }
   }
-  p = FUN_0003caf0(p);
-  *(int *)p = 0xcb000000;
-  FUN_0003cb00(self->block, (char *)p + 4);
+  command = FUN_0003caf0(block);
+  *command = 0xcb000000;
+  FUN_0003cb00(self->block, command + 1);
   return FUN_00050908(self);
 }

@@ -1,36 +1,37 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00047318 end=0x0004735c symbol=FUN_00047318 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag sh2); exact match verified; names and types await human review. */
-typedef unsigned char undefined;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned char uchar;
-typedef unsigned char bool;
-typedef unsigned long long undefined8;
-typedef int code();
-#define true 1
-#define false 0
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-typedef signed char undefined1;
-typedef short undefined2;
-typedef int undefined4;
+/* Mechanical translation of Ghidra pseudocode (hstgen.py tag sh2); corrected by an AI agent (Codex, gpt-6.3-astra): type all initialization fields at their stored widths; exact match verified; names and types await human review. */
+#include "hst/types.h"
 
+typedef struct {
+  int unk0;
+  int unk4;
+  short unk8;
+  char pad0a[2];
+  int unkc;
+  int unk10;
+  int unk14;
+  int unk18;
+  s8 unk1c;
+  char pad1d;
+  short unk1e;
+  short unk20;
+  short unk22;
+  short unk24;
+} Record;
 
-undefined4 * FUN_00047318(undefined4 *param_1)
+Record *FUN_00047318(Record *self)
 {
-  *param_1 = 0;
-  param_1[1] = 0;
-  *(undefined2 *)(param_1 + 2) = 0;
-  param_1[3] = 0x3f800000;
-  param_1[4] = 0x3f800000;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  *(undefined1 *)(param_1 + 7) = 0;
-  *(undefined2 *)((int)param_1 + 0x1e) = 0;
-  *(undefined2 *)(param_1 + 8) = 0;
-  *(undefined2 *)((int)param_1 + 0x22) = 0xffe0;
-  *(undefined2 *)(param_1 + 9) = 0x10;
-  return param_1;
+  self->unk0 = 0;
+  self->unk4 = 0;
+  self->unk8 = 0;
+  self->unkc = 0x3f800000;
+  self->unk10 = 0x3f800000;
+  self->unk14 = 0;
+  self->unk18 = 0;
+  self->unk1c = 0;
+  self->unk1e = 0;
+  self->unk20 = 0;
+  self->unk22 = -32;
+  self->unk24 = 16;
+  return self;
 }

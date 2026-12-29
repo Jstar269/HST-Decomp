@@ -1,29 +1,41 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00056f04 end=0x00056f88 symbol=FUN_00056f04 lang=c99 */
-/* Clone of src/sharing_main/FUN_00057b58_00057b58.c (hstclone.py tag u5cr2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed the helper argument and preserved the zero-or-call result; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/FUN_00057b58_00057b58.c (hstclone.py tag u5cr2e) corrected by an AI agent (Codex, gpt-6.3-astra): use the buffer owner and count source members; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-extern int FUN_00010184();
+typedef struct Source {
+    char pad00[0x8];
+    int unk08;
+} Source;
+
+typedef struct Buffers {
+    char pad00[0x8c];
+    Source *source;
+    char pad90[0xd0];
+    void *first;
+    void *second;
+} Buffers;
+
+extern void *FUN_00010184();
 extern u32 FUN_0002fe08(int param_1);
 extern void FUN_00056f88();
 extern void FUN_000578c0();
 extern void FUN_00057d6c();
 
-void FUN_00056f04(int param_1)
+void FUN_00056f04(Buffers *self)
 {
   int iVar1;
-  u32 uVar2;
-  
+  void *buffer;
+
   FUN_00056f88();
-  if (*(int *)(param_1 + 0x8c) != 0) {
-    iVar1 = (*(int *)(*(int *)(param_1 + 0x8c) + 8) != 0)
-               ? FUN_0002fe08(*(int *)(*(int *)(param_1 + 0x8c) + 8))
+  if (self->source != 0) {
+    iVar1 = (self->source->unk08 != 0)
+               ? FUN_0002fe08(self->source->unk08)
                : 0;
-    uVar2 = FUN_00010184(0x10,iVar1 << 6);
-    *(u32 *)(param_1 + 0x160) = uVar2;
-    uVar2 = FUN_00010184(0x10,iVar1 << 6);
-    *(u32 *)(param_1 + 0x164) = uVar2;
-    FUN_00057d6c(param_1);
+    buffer = FUN_00010184(0x10,iVar1 << 6);
+    self->first = buffer;
+    buffer = FUN_00010184(0x10,iVar1 << 6);
+    self->second = buffer;
+    FUN_00057d6c(self);
   }
-  FUN_000578c0(param_1);
+  FUN_000578c0(self);
 }

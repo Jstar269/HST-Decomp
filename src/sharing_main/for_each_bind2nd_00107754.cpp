@@ -64,7 +64,3 @@ extern "C" void FUN_00107754(Owner_00101c18 *self, bool on)
 {
     for_each_00101c18(self->list_.begin(), self->list_.end(), bind2nd_00101c18(mem_fun_00101c18(&Elem_001054c0::f_001054c0), on));
 }
-// EXACT (hstmatch) only with --symbols-extra holding `f_001054c0__13Elem_001054c0Fb = 0x000ffb3c;` (the PTMF
-// names the non-virtual member 0xffb3c; the .data relocation needs a mangled member name). Needs that entry in
-// symbols/EBOOT.BIN.txt; then move to src/eboot/for_each_bind2nd_00101c18.cpp. Family member 0x101ce8 uses
-// PTMF {0, -1, 0xffb8c} at 0x2d8b04 (a clone needs its own member symbol).

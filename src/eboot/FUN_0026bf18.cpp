@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0026bf18 end=0x0026c470 symbol=FUN_0026bf18 lang=c++ rodata=0x002ca930 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): use the two subobject fields at offset 0x5c; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -21,7 +20,9 @@ public:
 
 class Sub1 : public SubBase {
 public:
-    u8 pad[264];
+    u8 pad04[0x58];
+    int unk5c;
+    u8 pad60[0xac];
 };
 
 class Sub2 : public SubBase {
@@ -46,7 +47,7 @@ public:
 
 class MainObj {
 public:
-    int *sub0;          // 0
+    struct Sub0 { u8 pad00[0x5c]; int unk5c; } *sub0;          // 0
     Sub1 sub1;          // 4
     Sub2 sub2;          // 272
     Sub3 sub3;          // 1776
@@ -157,7 +158,7 @@ void FUN_0026bf18(MainObj *self, int new_state) {
         bool flag = true;
         switch (self->prev_state) {
         case 1:
-            if (*(int *)((char *)self + 96) == 4) {
+            if (self->sub1.unk5c == 4) {
                 switch (self->sub1.slot10()) {
                 case 0:
                     break;
@@ -171,7 +172,7 @@ void FUN_0026bf18(MainObj *self, int new_state) {
                 default:
                     break;
                 }
-            } else if (*(int *)((char *)self + 96) == 10) {
+            } else if (self->sub1.unk5c == 10) {
                 FUN_001d9c64(DAT_0034a120);
             } else {
                 switch (self->sub1.slot10()) {
@@ -194,7 +195,7 @@ void FUN_0026bf18(MainObj *self, int new_state) {
             break;
 
         case 2:
-            if (self->sub0[23] == 1) {
+            if (self->sub0->unk5c == 1) {
                 FUN_0026bf18(self, 4);
             } else {
                 FUN_001d9c64(DAT_0034a120);

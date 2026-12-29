@@ -1,56 +1,49 @@
-/* HSTMATCH module=EBOOT.BIN start=0x00196c6c end=0x00196ef4 symbol=FUN_00196c6c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; readability pass (names, shared page types); exact match verified; names and types await human review. */
+/* HSTMATCH module=EBOOT.BIN start=0x00196c6c end=0x00196ef4 symbol=FUN_00196c6c lang=c++ data=0x002e17d0 */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the elements and their values are one array each and a wide element is placed by one inline function; exact match verified; names and types await human review. Data: its table is defined in place and placed with data=. */
 #include "hst/rect_page.h"
 
-struct Quad { int v[4]; };
-extern const Quad DAT_002e17d0;
-extern "C" void FUN_000ffb3c(void *, int);
+#define TYPE_FOUR 10    /* four wide elements, one with each of the values 0 to 3 added */
+#define TYPE_NONE 9     /* no wide element */
 
-inline void SetupRect(RectElem *elem, const RectEntry *entry) {
-    elem->x = (short)entry->x;
-    elem->y = (short)(entry->y - 3);
+extern "C" void FUN_000ffb3c(RectElem *, int);
+
+static inline void SetupRect(RectElem *elem, const RectEntry *entry)
+{
+    elem->x = entry->x;
+    elem->y = entry->y - 3;
     elem->x2 = elem->x + (int)(entry->w * 20.0f);
     elem->y2 = elem->y + (int)(entry->h * 20.0f);
 }
 
-/* Address arithmetic kept as retail has it: element slot n of the wide array is at (n + 18) * 4 + 4 from the
-   page, and its value is 0x7c further on (RectPage::wide and RectPage::vals). */
-extern "C" void FUN_00196c6c(RectPage *page, int *small_count, int *wide_count, int offset, const RectEntry *entry) {
-    if (*small_count < RECT_PAGE_SMALL) {
-        int off = *small_count * 4;
-        RectElem *elem = *(RectElem **)((char *)off + (int)page + 4);
+/* Takes the next wide element into use, if there is one left. */
+static inline void PlaceWide(RectPage *page, int *count, const int &add, const RectEntry *entry)
+{
+    if (*count < RECT_PAGE_WIDE) {
+        int i = *count + RECT_PAGE_FIRST_WIDE;
+        RectElem *elem = page->elem[i];
         FUN_000ffb3c(elem, 0);
+        int value = page->vals[i] + add;
+        elem->unk24 = value;
+        elem->unk28 = value;
         SetupRect(elem, entry);
-        (*small_count)++;
+        (*count)++;
     }
+}
 
-    if (offset == 10) {
-        Quad local = DAT_002e17d0;
-        int i = 0;
-        int *delta = local.v;
-        do {
-            if (*wide_count < RECT_PAGE_WIDE) {
-                char *slot = (char *)page + (*wide_count + 18) * 4;
-                RectElem *elem = *(RectElem **)(slot + 4);
-                FUN_000ffb3c(elem, 0);
-                int val = *(int *)(slot + 0x7c) + *delta;
-                elem->unk24 = val;
-                elem->unk28 = val;
-                SetupRect(elem, entry);
-                (*wide_count)++;
-            }
-            i++;
-            delta++;
-        } while (i < 4);
-    } else if (offset != 9 && *wide_count < RECT_PAGE_WIDE) {
-        int off = (*wide_count + 18) * 4;
-        RectElem *elem = *(RectElem **)((char *)off + (int)page + 4);
+/* Places the elements of an entry: a small one and, by its type, four wide ones, one or none. */
+extern "C" void FUN_00196c6c(RectPage *page, int *smallCount, int *wideCount, int type, const RectEntry *entry)
+{
+    if (*smallCount < RECT_PAGE_SMALL) {
+        RectElem *elem = page->elem[*smallCount];
         FUN_000ffb3c(elem, 0);
-        int val = *(int *)(off + (int)page + 124);
-        val = val + offset;
-        elem->unk24 = val;
-        elem->unk28 = val;
         SetupRect(elem, entry);
-        (*wide_count)++;
+        (*smallCount)++;
+    }
+    if (type == TYPE_FOUR) {
+        int offsets[4] = {0, 1, 2, 3};
+        for (int i = 0; i < 4; i++)
+            PlaceWide(page, wideCount, offsets[i], entry);
+    } else if (type != TYPE_NONE) {
+        PlaceWide(page, wideCount, type, entry);
     }
 }

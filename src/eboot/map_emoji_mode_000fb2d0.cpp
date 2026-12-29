@@ -1,19 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fb2d0 end=0x000fb44c symbol=FUN_000fb2d0 lang=c++ data=0x002d826c */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d826c-0x002d8278) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the position vector in EmojiSource; exact match verified; names and types await human review. Data: its string literals (1 strings, 0x002d826c-0x002d8278) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Maps the mode of the object at +0x38 to a rank (0..14) and, when the owner at +0x48 is idle,
    reports the rank: the rank is raised by 15 when the length of the vector at the third argument
    times 3.6 reaches the threshold in DAT_002d8260, and the vector at +0x10 of the second argument
    is handed to FUN_000fb478 (with the rank) once the second threshold DAT_002d8264 is reached;
    the owner flag is then set to DAT_002d8268. While the owner is busy the "EmojiWait" message
-   (DAT_002d826c) is logged instead.
-   Matching idioms: the switch is a chain of branch-likely comparisons whose delay slot holds the
-   case value, so the cases have to be written in the reverse of the order MWCC emits them and the
-   default must be -1 (the "li s0,-1" sits in the delay slot of the guard branch); the mode is read
-   into a local BEFORE the guard so that the load stays in front of the branch; the two float
-   thresholds are compared with the product on the left ("f * 3.6f >= DAT_...") because retail
-   compares with c.nge.s/bc1t and not with c.le.s/bc1f; the length is the square root of the dot
-   product of the third argument with itself (FUN_000224d8 is a vdot.t helper, FUN_00022e44 a
-   sqrt.s helper). */
+   (DAT_002d826c) is logged instead. */
 /* Owner of the emoji display; only its wait counter is touched here. */
 struct EmojiOwner {
   char pad[0x48];
@@ -22,7 +14,9 @@ struct EmojiOwner {
 
 /* Source object: current mode id at +0x38 and a position vector at +0x10. */
 struct EmojiSource {
-  char pad[0x38];
+  char pad00[0x10];
+  float position[4];
+  char pad20[0x18];
   int mode;               /* 0x38 */
 };
 
@@ -67,7 +61,7 @@ extern "C" void FUN_000fb2d0(EmojiOwner *self, EmojiSource *source, float *veloc
         rank += 15;
       }
       if (speed * 3.6f >= DAT_002d8264) {
-        FUN_000fb478(self, rank, (float *)((char *)source + 16));
+        FUN_000fb478(self, rank, source->position);
         self->waitTime = DAT_002d8268;
       }
     }

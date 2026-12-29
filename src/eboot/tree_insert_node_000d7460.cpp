@@ -1,7 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000d7460 end=0x000d7608 symbol=FUN_000d7460 lang=c++ data=0x002d6838 */
-/* Reconstruction by an AI agent from the disassembly (derived from src/eboot/tree_insert_node_0019695c.cpp with a 16-byte string+int value); exact match verified; matching idiom: the node holder carries an unused leading 4-byte member (retail's holder is 12 bytes: it moves the never-written fwd_tag slot read by `lb t1,32(sp)` below it); names and types await human review. Data: its string literals (1 strings, 0x002d6838-0x002d6852) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly (derived from src/eboot/tree_insert_node_0019695c.cpp), corrected by an AI agent (Claude Code, claude-opus-5-6): the string has the shared type of hst/short_string.h, and the value is constructed by an allocator for values; exact match verified; names and types await human review. Its string literal is defined in place and placed with data= (tools/hstdatapool.py). */
+#pragma inline_depth(8)
+
 /* MSL-style tree insert-at for a node whose 16-byte value is a short-string-optimised string (3 words, flag bit 0 = heap mode: reserve via 0x3ed4, assign range via 0x3370 with a derived empty tag) plus an int; same shape as 0x19695c (length check, 28-byte node, holder, link, ++size, rebalance 0x6445c, leftmost). */
 #include "hst/vec_reserve.h"
+#include "hst/short_string.h"
 
 extern "C" {
 int FUN_0000f3e8(void *stream, const char *format, ...);
@@ -10,82 +13,78 @@ extern char DAT_002c0624[];
 }
 inline void *operator new(unsigned, void *p) throw() { return p; }
 
-struct in_tag {};
-struct fwd_tag : in_tag {};
-struct Str_000d7460 { unsigned v[3]; };
-extern "C" void FUN_00003ed4(Str_000d7460 *, unsigned);
-extern "C" void FUN_00003370(Str_000d7460 *, unsigned, unsigned, unsigned, unsigned, fwd_tag);
-
-struct Value_000d7460 {
-    Str_000d7460 s;
-    int extra;
-    Value_000d7460(const Value_000d7460 &o)
+/* The value of a node: a name and a number. */
+struct Value {
+    ShortString name;
+    int number;
+    Value(const Value &other)
     {
-        if ((o.s.v[0] & 1) == 0) {
-            s = o.s;
-        } else {
-            s.v[0] = 0;
-            s.v[1] = 0;
-            s.v[2] = 0;
-            FUN_00003ed4(&s, o.s.v[1]);
-            FUN_00003370(&s, 0, 0, o.s.v[2], o.s.v[2] + o.s.v[1], fwd_tag());
-        }
-        extra = o.extra;
+        CopyString(&name, &other.name);
+        number = other.number;
     }
 };
-struct Node_000d7460 {
-    Node_000d7460 *left_;
-    Node_000d7460 *right_;
-    unsigned parent_;
-    Value_000d7460 value_;
-    void set_parent(Node_000d7460 *p) { parent_ = (unsigned)p | (parent_ & 1); }
-};
-extern "C" void FUN_0006445c(Node_000d7460 *x, Node_000d7460 *root);
 
-struct Alloc_000d7460 {
-    Node_000d7460 *allocate(unsigned n)
+struct Node {
+    Node *left_;
+    Node *right_;
+    unsigned parent_;
+    Value value_;
+    void set_parent(Node *p) { parent_ = (unsigned)p | (parent_ & 1); }
+};
+extern "C" void FUN_0006445c(Node *x, Node *root);
+
+struct Alloc {
+    Node *allocate(unsigned n)
     {
-        Node_000d7460 *p = (Node_000d7460 *)FUN_00000bcc(n * sizeof(Node_000d7460));
+        Node *p = (Node *)FUN_00000bcc(n * sizeof(Node));
         if (p == 0) {
             FUN_0000f3e8(FUN_0000fe3c()->err, DAT_002c0624);
             FUN_0000d518();
         }
         return p;
     }
-    void deallocate(Node_000d7460 *p) { FUN_00000a00(p); }
+    void deallocate(Node *p) { FUN_00000a00(p); }
 };
 
-struct Holder_000d7460 {
-    int unused_;
-    Alloc_000d7460 *a_;
-    Node_000d7460 *p_;
-    Holder_000d7460(Alloc_000d7460 &a, Node_000d7460 *p) : a_(&a), p_(p) {}
-    ~Holder_000d7460() { if (p_) a_->deallocate(p_); }
-    Node_000d7460 *get() const { return p_; }
-    Node_000d7460 *release() { Node_000d7460 *t = p_; p_ = 0; return t; }
+/* The allocator for the values, which the library makes from the one for the nodes. */
+struct ValueAlloc {
+    void construct(Value *p, const Value &v) { new (p) Value(v); }
 };
 
-/* Tree header: element count, root, an unused word, leftmost node; the allocator overlays the root slot. */
-struct Tree_000d7460 {
+struct Holder {
+    Alloc *a_;
+    Node *p_;
+    Holder(Alloc &a, Node *p) : a_(&a), p_(p) {}
+    ~Holder() { if (p_) a_->deallocate(p_); }
+    Node *get() const { return p_; }
+    Node *release() { Node *t = p_; p_ = 0; return t; }
+};
+
+/* The root pointer; the empty allocator is its base class, so that it takes no room in the tree. */
+struct Root : Alloc {
+    Node *node;
+};
+
+/* Tree header: element count, root, an unused word, leftmost node. */
+struct Tree {
     unsigned size_;
-    Node_000d7460 *root_;
-    Node_000d7460 *unk8_;
-    Node_000d7460 *leftmost_;
-    Alloc_000d7460 &alloc() { return *(Alloc_000d7460 *)&root_; }
+    Root root_;
+    Node *unk8_;
+    Node *leftmost_;
 };
 
-extern "C" Node_000d7460 *FUN_000d7460(Tree_000d7460 *tree, Node_000d7460 *parent, bool left, bool leftmost,
-                                       const Value_000d7460 &v)
+extern "C" Node *FUN_000d7460(Tree *tree, Node *parent, bool left, bool leftmost,
+                                       const Value &v)
 {
     /* insert a node holding a copy of v under parent (left or right link); update leftmost, rebalance */
     if (tree->size_ == 0xffffffff) {
         FUN_0000f3e8(FUN_0000fe3c()->err, "tree::insert length error");
         FUN_0000d518();
     }
-    Alloc_000d7460 &alloc = tree->alloc();
-    Holder_000d7460 holder(alloc, alloc.allocate(1));
-    new (&holder.get()->value_) Value_000d7460(v);
-    Node_000d7460 *node = holder.release();
+    Alloc &alloc = tree->root_;
+    Holder holder(alloc, alloc.allocate(1));
+    ValueAlloc().construct(&holder.get()->value_, v);
+    Node *node = holder.release();
     node->left_ = node->right_ = 0;
     node->set_parent(parent);
     if (left)
@@ -93,7 +92,7 @@ extern "C" Node_000d7460 *FUN_000d7460(Tree_000d7460 *tree, Node_000d7460 *paren
     else
         parent->right_ = node;
     ++tree->size_;
-    FUN_0006445c(node, tree->root_);
+    FUN_0006445c(node, tree->root_.node);
     if (leftmost)
         tree->leftmost_ = node;
     return node;

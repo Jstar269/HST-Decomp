@@ -1,57 +1,77 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000a8de8 end=0x000a902c symbol=FUN_000a8de8 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: typed structs in C++, context getter called inside the first comparison, division duplicated into both arms, `Min(const float &, const float &)` returning by value (double global load) for the upper clamp, locals declared offset, abs_offset, ratio, raw_ratio, lo, hi for the FPR numbering, final test through a bool-returning inline `Lt` compared `== false` (matching idiom: keeps the materialised bool and its unfilled-slot return); exact match verified; names and types await human review. */
-struct Ctx { char pad[0x2c]; float unk2c; /* 0x2c */ };
-struct Obj { char pad[0x440]; int unk440; /* 0x440 */ };
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the blended reach is the inline helper of blend_band_check_000ab044.cpp, which holds this test inlined; exact match verified; names and types await human review. */
+#pragma inline_depth(8)
+#define Vec4Add FUN_00022418
+#define Vec4Sub FUN_00022434
+#define Vec4Mul FUN_00022450
+#include "hst/player_ai.h"
+
+struct CharaRecord {
+    char pad0[0x2c];
+    float reachSide;  /* 0x2c, centimetres */
+};
+
 extern "C" {
 extern float DAT_002d46ac;
+extern char DAT_00341120[];
 extern int DAT_00341284;
 extern int DAT_00341288;
 extern float DAT_00341294;
 extern float DAT_0034129c;
-extern char DAT_00341120[];
-extern Ctx *FUN_000b3c68(Obj *);
-extern float FUN_001621c0(void *, int);
-extern float FUN_0016442c(Ctx *, int);
-extern float FUN_00164474(Ctx *, int);
+extern CharaRecord *FUN_000b3c68(PlayerAI *);
+extern float FUN_001621c0(char *, int);
+extern float FUN_0016442c(CharaRecord *, int);
+extern float FUN_00164474(CharaRecord *, int);
 extern float fabsf(float);
 }
-static inline bool Lt(float x, float y) { return x < y; }
-static inline float Min(const float &a, const float &b) { return !(a > b) ? a : b; }
 
-/* Returns 1 when |vec[0]| is under the limit from the context but not under a smaller limit that depends on
-   the ratio (how far vec[2] lies past a threshold, scaled by one of two divisors, capped by a global). */
-extern "C" int FUN_000a8de8(Obj *obj, float *vec)
+static inline float Min(const float &a, const float &b)
 {
-  float offset;
-  float abs_offset;
-  float ratio;
-  float raw_ratio;
-  float lo;
-  float hi;
-  int sign;
-  if (fabsf(vec[0]) < FUN_000b3c68(obj)->unk2c * 0.01f) {
-    offset = vec[2] - DAT_0034129c * 0.01f;
-    ratio = 0.0f;
-    abs_offset = fabsf(offset);
-    if (abs_offset > FUN_001621c0(DAT_00341120, 0) * 0.01f) {
-      if (offset < 0.0f) {
-        sign = -1;
-      } else {
-        sign = 1;
-      }
-      offset = offset - (float)sign * (FUN_001621c0(DAT_00341120, 0) * 0.01f);
-      if (offset > 0.0f) {
-        raw_ratio = offset / (DAT_00341294 * 0.01f * (float)DAT_00341284);
-      } else {
-        raw_ratio = offset / (DAT_00341294 * 0.01f * (float)DAT_00341288);
-      }
-      ratio = Min(raw_ratio, DAT_002d46ac);
+  return !(a > b) ? a : b;
+}
+
+/* True when the ball is within the blended reach: the reach shrinks with the time it is met too early or too late. */
+static inline bool Inside(PlayerAI *obj, float *off)
+{
+  float v;
+  float res;
+  float av;
+  float w2;
+  float w1;
+  float blend;
+
+  v = off[2] - DAT_0034129c * 0.01f;
+  res = 0.0f;
+  av = fabsf(v);
+  if (av > FUN_001621c0(DAT_00341120, 0) * 0.01f) {
+    int sign;
+    float w;
+    float q;
+    if (v < 0.0f) {
+      sign = -1;
+    } else {
+      sign = 1;
     }
-    hi = FUN_00164474(FUN_000b3c68(obj), obj->unk440) * 0.01f;
-    lo = FUN_0016442c(FUN_000b3c68(obj), obj->unk440) * 0.01f;
-    if (Lt(fabsf(vec[0]), (1.0f - (lo + ratio * (hi - lo))) * (FUN_000b3c68(obj)->unk2c * 0.01f)) == false) {
-      return 1;
+    w = v - (float)sign * (FUN_001621c0(DAT_00341120, 0) * 0.01f);
+    if (w > 0.0f) {
+      q = w / (DAT_00341294 * 0.01f * (float)DAT_00341284);
+    } else {
+      q = w / (DAT_00341294 * 0.01f * (float)DAT_00341288);
     }
+    res = Min(q, DAT_002d46ac);
   }
-  return 0;
+  w1 = FUN_00164474(FUN_000b3c68(obj), obj->swingLevel) * 0.01f;
+  w2 = FUN_0016442c(FUN_000b3c68(obj), obj->swingLevel) * 0.01f;
+  blend = (1.0f - (w2 + res * (w1 - w2))) * (FUN_000b3c68(obj)->reachSide * 0.01f);
+  if (fabsf(off[0]) < blend)
+    return true;
+  return false;
+}
+
+/* True when the offset is within the full reach, but not within the blended one. */
+extern "C" bool FUN_000a8de8(PlayerAI *obj, float *off)
+{
+  if (fabsf(off[0]) < FUN_000b3c68(obj)->reachSide * 0.01f && !Inside(obj, off))
+    return true;
+  return false;
 }

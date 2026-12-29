@@ -1,8 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dacc0 end=0x000dad14 symbol=FUN_000dacc0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
-/* Copy constructor of a vector of 6-byte elements: clear {data, size, capacity}, then append the source range through
-   0xd9ccc. The tag argument is read from a never-written stack slot (`lb a3,28(sp)`): matching idiom: a tag type
-   DERIVING from an empty class (fwd_tag : in_tag), as in 0x146e1c/0x11ec54. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): documented how the forward iterator tag selects range insertion for six-byte elements; exact match verified; names and types await human review. */
 struct in_tag {};
 struct fwd_tag : in_tag {};
 struct Elem_000dacc0 { short a, b, c; };

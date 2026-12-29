@@ -40,11 +40,9 @@ void FUN_00269ecc(Rec200 *, const Rec200 *);
 static inline void ClearIds(SeqInfo *info)
 {
     unsigned i = 0;
-    while (true) {
+    do {
         info->ids[i] = -1;
-        if (++i >= 4)
-            break;
-    }
+    } while (++i < 4);
     info->ids[4] = -1;
 }
 

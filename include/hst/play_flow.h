@@ -37,4 +37,67 @@ typedef struct PlayFlowObj {
   void *ctx;          /* 0xa4 */
 } PlayFlowObj;
 
+typedef struct SoundStep {
+  char pad00[0x3c];
+  int unk3c;
+  int unk40;
+  int unk44;
+  char pad48[0x4];
+  int unk4c;
+  int unk50;
+  int unk54;
+  int unk58;
+  int *handles;
+  u8 *flags;
+  int unk64;
+  int unk68;
+  int unk6c;
+  u8 unk70;
+  char pad71[0x7];
+  u8 unk78;
+  u8 unk79;
+  u8 unk7a;
+  char pad7b[0x1];
+  int unk7c;
+  int unk80;
+  int unk84;
+  int unk88;
+  int unk8c;
+  char pad90[0x60];
+  int unkf0;
+  int unkf4;
+  int unkf8;
+} SoundStep;
+
+typedef struct PlayTarget {
+  char pad00[0x4];
+  u8 unk04;
+} PlayTarget;
+
+typedef struct PlayStateEntry {
+  char pad00[0xb8];
+  u8 unkb8;
+  char padb9[0x157];
+  struct PlaySwitch *widget;
+  int unk214;
+  char pad218[0x4];
+  PlayTarget *target;
+  char pad220[0x34];
+  unsigned unk254;
+  char pad258[0x8];
+  int unk260;
+  char pad264[0x80];
+  int *indices;
+  char pad2e8[0x12c];
+  int state;
+} PlayStateEntry;
+
+typedef struct NoticeState {
+  char pad00[0x5d0];
+  int state;
+  int response;
+  char pad5d8[0x480];
+  char buffer[0x180];
+} NoticeState;
+
 #endif

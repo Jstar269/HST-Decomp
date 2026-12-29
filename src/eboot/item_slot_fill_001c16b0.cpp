@@ -1,7 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c16b0 end=0x001c184c symbol=FUN_001c16b0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly, types from preview_slot_fill_001c184c.cpp; exact match verified; MATCH-PENDING matching idiom: the parameter is copied to a const local; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, types from preview_slot_fill_001c184c.cpp; exact match verified; corrected by an AI agent (Claude Code, claude-opus-5-6): the second parameter has the enum type of the characters, as in the wait page, and the state comes from a member function; MATCH-PENDING matching idiom: the parameter is copied into the local `id`, which only gives it a register of its own; names and types await human review. */
 
-#define ITEM_COUNT 15
+#include "hst/mt_chara.h"
 
 /* One colour choice of an item. */
 struct ItemCell {
@@ -26,7 +26,14 @@ struct ItemInfo {
 
 struct ItemStates {
     char pad0000[0x1025];
-    unsigned char state[ITEM_COUNT]; /* 0x1025 */
+    unsigned char state[eMT_CHARA_NUM]; /* 0x1025 */
+
+    int Get(int id) const
+    {
+        if (id >= 0 && id < eMT_CHARA_NUM)
+            return state[id];
+        return 1;
+    }
 };
 
 struct SettingsTail {
@@ -56,23 +63,18 @@ void FUN_001c1c50(int idx, const char *name, int id, unsigned short a, unsigned 
                   unsigned char c15, void *src);
 }
 
-/* Puts an item, with the name from the settings, into one slot. */
-extern "C" void FUN_001c16b0(int slot, int id, ItemRow *row, void *owner, int side, unsigned char flag)
+/* Puts a character, with the name from the settings, into one slot of the match. */
+extern "C" void FUN_001c16b0(int slot, MtChara chara, ItemRow *row, void *owner, int side, unsigned char flag)
 {
-    const int item = id;
+    int id = chara;
     SettingsTail *tail = &DAT_003415a8->tail;
     int unk02 = row->unk02;
     ItemCell *cell = &row->cells[row->cell];
-    ItemInfo *info = FUN_00193474(item);
+    ItemInfo *info = FUN_00193474(id);
     Settings *settings = DAT_003415a8;
-    ItemStates *states = &settings->states;
-    int state;
-    if (item >= 0 && item < ITEM_COUNT)
-        state = states->state[item];
-    else
-        state = 1;
-    FUN_001c1c50(slot, settings->name, item, cell->parts[0], cell->parts[1], cell->parts[2], cell->parts[3], unk02,
+    int state = DAT_003415a8->states.Get(id);
+    FUN_001c1c50(slot, settings->name, id, cell->parts[0], cell->parts[1], cell->parts[2], cell->parts[3], unk02,
                  cell->unk09 != 0, cell->unk0a != 0, cell->unk08 != 0, side, settings->unk10d4,
-                 FUN_0016bb98(item, info->rows), item, info->rows, state, tail->unk130, 0,
+                 FUN_0016bb98(id, info->rows), id, info->rows, state, tail->unk130, 0,
                  FUN_0024dd40(DAT_0034a77c, row->level), 0, owner, flag, 0, info);
 }

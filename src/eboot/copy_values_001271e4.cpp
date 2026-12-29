@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001271e4 end=0x00127240 symbol=FUN_001271e4 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the returned vector member; exact match verified; names and types await human review. */
 class Unit {
 public:
     virtual void v0();
@@ -43,12 +43,17 @@ public:
     float values[4];
 };
 
-extern "C" char *FUN_00093818(Unit *);
+struct UnitData {
+    char pad00[0x20];
+    float values[4];
+};
+
+extern "C" UnitData *FUN_00093818(Unit *);
 
 extern "C" void FUN_001271e4(Unit *self)
 {
     if (self->Check() != 0) return;
-    float *src = (float *)(FUN_00093818(self) + 0x20);
+    float *src = FUN_00093818(self)->values;
 
     self->values[0] = src[0];
     self->values[1] = src[1];

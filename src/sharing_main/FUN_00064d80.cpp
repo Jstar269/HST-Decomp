@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00064d80 end=0x00065058 symbol=FUN_00064d80 lang=c++ */
-/* Reconstruction by an AI agent: clone of the source of FUN_00063ebc.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: clone of the source of FUN_00063ebc.cpp in the other module, addresses substituted by a script (try/ow1104b/twinclone.py); corrected by an AI agent (Codex, gpt-6.3-astra): read the draw handle and its float member; exact match verified; names and types await human review. */
 
 extern "C" void FUN_00051d40(int, int);
 extern "C" void FUN_00051e30(int, int, int, int, int, int, int);
@@ -19,7 +18,12 @@ static inline unsigned int Clamp(const unsigned int &v, const unsigned int &lo, 
     return v < lo ? lo : (hi < v ? hi : v);
 }
 
-struct Obj { int h; float f4, f8, f12, f16, f20, f24, f28; };
+struct DrawHandle {
+    char pad00[0x18];
+    float unk18;
+};
+
+struct Obj { DrawHandle *h; float f4, f8, f12, f16, f20, f24, f28; };
 
 extern "C" void FUN_00064d80(Obj *o, float a, float b)
 {
@@ -28,14 +32,14 @@ extern "C" void FUN_00064d80(Obj *o, float a, float b)
   int s3;
   if (f20 > 0.0f) {
     if (o->f4 < 0.0f) {
-      s3 = *(int *)o;
+      s3 = (int)o->h;
       FUN_00051d40(s3, 0);
       FUN_00051e30(s3, 0, 0, 480, 272, 0, 0);
       FUN_00052178(s3);
       FUN_00051e18(s3, 0xdf000032);
     } else {
       s3 = FUN_00050e10((int)DAT_003ba4b0);
-      FUN_00051d38(s3, *(float *)(*(int *)o + 0x18));
+      FUN_00051d38(s3, o->h->unk18);
       FUN_00051d40(s3, 0);
       FUN_00051e30(s3, 0, 0, 480, 272, 0, 0);
     }

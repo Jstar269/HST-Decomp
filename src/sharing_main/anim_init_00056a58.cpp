@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00056a58 end=0x00056c80 symbol=FUN_00056a58 lang=c++ */
-/* Reconstruction by an AI agent: port of anim_init_00055eac.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared error path. */
+/* Reconstruction by an AI agent: port of anim_init_00055eac.cpp from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): plain if/else in place of a goto; exact match verified; names and types await human review. */
 extern "C" {
 extern char DAT_00376b40[];
 extern char DAT_00376b4c[];
@@ -54,9 +54,7 @@ extern "C" int FUN_00056a58(Clip *self, void *src, int play)
         FUN_00049020();
         if (i != 0) {
             FUN_0004f864(DAT_003ba4b0, i, DAT_00376b40, 0x40, DAT_00376b4c);
-            goto fail;
-        }
-        {
+        } else {
             self->count = FUN_000301d4(self->handle);
             f = FUN_00030ffc(self->handle);
             self->span = f * 30.0f;
@@ -77,10 +75,9 @@ extern "C" int FUN_00056a58(Clip *self, void *src, int play)
                     FUN_00031158(buf, &self->frames[i * self->count], idx);
                 }
             }
+            return 1;
         }
-        return 1;
     }
-    fail:
     FUN_00056cb4(self);
     return 0;
 }

@@ -1,12 +1,13 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000eed4c end=0x000eed74 symbol=FUN_000eed4c lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag s64b); exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Ghidra pseudocode (hstgen.py tag s64b) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; corrected by an AI agent (Claude Code, claude-opus-5-6): the pane is passed on to the draw function, and the flag comes from the shared header; exact match verified; names and types await human review. */
+#include "hst/pane_shown.h"
 
-extern void FUN_001031e8();
+extern void FUN_001031e8(PaneFlag54 *pane);
 
-void FUN_000eed4c(int param_1)
+/* Draws the pane unless it is hidden. */
+void FUN_000eed4c(PaneFlag54 *pane)
 {
-  if (*(u8 *)(param_1 + 0x54) == '\0') {
-    FUN_001031e8();
+  if (!pane->hidden) {
+    FUN_001031e8(pane);
   }
 }

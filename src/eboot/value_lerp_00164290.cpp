@@ -1,21 +1,15 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00164290 end=0x0016442c symbol=FUN_00164290 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-// Member of the 0x163xxx/0x164xxx clamp family (cf. action_speed_001644bc.c): the value at +0x58
-// plus the record-table term and FUN_000d8334(target, 4), clamped to the first/last row of
-// the curve table, then clamped to DAT_002e0380/384 and lerped between DAT_00341298 and DAT_00341294
-// by v / 9. A target whose id / 10 == 50 takes the last row directly. One `&&` guard gives retail's
-// shared else block (beqz + bnel into it); the inline Clamp takes the bounds by const reference,
-// which is what reloads each global bound (retail's double lwc1), and `!(v > hi)` gives c.ngt.s.
-#include "hst/stat_curve.h"
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): records, modifier and limit rows are typed (hst/stat_calc.h); exact match verified; names and types await human review. */
+#include "hst/stat_calc.h"
 
 extern "C" {
-extern StatTable *DAT_0034150c; // records, indexed by id
-extern StatTable *DAT_00341510; // curve rows
+extern StatRecTable *DAT_0034150c;
+extern LimitTable *DAT_00341510;
 extern float DAT_002e0380;
 extern float DAT_002e0384;
 extern float DAT_00341298;
 extern float DAT_00341294;
-float FUN_000d8334(int, int);
+float FUN_000d8334(StatMod *, int);
 }
 
 static inline float Clamp(float v, const float &lo, const float &hi)
@@ -23,25 +17,25 @@ static inline float Clamp(float v, const float &lo, const float &hi)
     return v < lo ? lo : (!(v > hi) ? v : hi);
 }
 
-extern "C" float FUN_00164290(int self, int target)
+/* Stat 4 of a record plus the modifier's terms, clamped to the limit table's range (a modifier of the last group takes
+   the last row directly), then clamped to the global bounds and mapped by v / 9 onto the range of two globals. */
+extern "C" float FUN_00164290(StatRec *rec, StatMod *mod)
 {
     float v;
 
-    if (target != 0 && *(short *)(target + 10) / STAT_ID_GROUP_DIVISOR == STAT_GROUP_LAST) {
-        v = *(float *)(DAT_00341510->base + (DAT_00341510->count - 1) * STAT_CURVE_ROW_SIZE + 0x10);
+    if (mod != 0 && mod->id / 10 == STAT_ID_LAST_GROUP) {
+        v = LimitRowAt(DAT_00341510, DAT_00341510->count - 1)->v[4];
     } else {
-        float x = *(float *)(self + 0x58);
+        float x = rec->stat4;
         float lo;
         float hi;
-        if (target != 0) {
-            if (*(short *)(target + 10) >= 0)
-                x += *(float *)(DAT_0034150c->base +
-                                DAT_0034150c->index[*(short *)(target + 10)] * STAT_RECORD_SIZE +
-                                0x58);
-            x += FUN_000d8334(target, 4);
+        if (mod != 0) {
+            if (mod->id >= 0)
+                x += StatRecAt(DAT_0034150c, mod->id)->stat4;
+            x += FUN_000d8334(mod, 4);
         }
-        lo = ((StatCurveRow *)DAT_00341510->base)->col10;
-        hi = *(float *)(DAT_00341510->base + (DAT_00341510->count - 1) * STAT_CURVE_ROW_SIZE + 0x10);
+        lo = LimitRowAt(DAT_00341510, 0)->v[4];
+        hi = LimitRowAt(DAT_00341510, DAT_00341510->count - 1)->v[4];
         v = Clamp(x, lo, hi);
     }
     v = Clamp(v, DAT_002e0380, DAT_002e0384);

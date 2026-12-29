@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ee510 end=0x000ee6d4 symbol=FUN_000ee510 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: DAT_002d6cbc is declared volatile, because retail loads each scale again after a store that cannot change it; FUN_000ee44c, which writes the table, is also exact with it. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the scale table is declared with its six entries (it ends at the next global), so it needs no volatile; exact match verified; names and types await human review. */
 enum { ROWS = 3, LAST_ROW = 2 };
 
 struct Rect {
@@ -33,7 +33,7 @@ struct Origin {
 
 extern "C" {
 extern const Frame DAT_002c0880[][ROWS];
-extern volatile Scale DAT_002d6cbc[];
+extern Scale DAT_002d6cbc[6];
 extern int DAT_002d6cec;            /* first layout */
 extern unsigned DAT_002d6cf0;       /* last layout */
 extern Origin DAT_00338b58[];

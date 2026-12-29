@@ -397,13 +397,14 @@ static inline int CountItems(CharacterMenu *self)
     return n;
 }
 
-static inline MenuPos FindPos(MenuList *list, int id)
+/* Position of a character in the list on show. Matching idiom: `list` is self->shown; the size of a row is read through
+   the one and the row through the other, so that the list is loaded twice. */
+static inline MenuPos FindPos(CharacterMenu *self, MenuList *list, int id)
 {
     unsigned idx = POS_NONE, grp = POS_NONE;
-    MenuList &all = *list; /* matching idiom: the rows are read again through it */
     for (int g = 0; g < list->groups.Size(); g++) {
-        for (int i = 0; i < list->groups[g].Size(); i++) {
-            if (all.groups[g][i]->id == id) {
+        for (int i = 0; i < self->shown->groups[g].Size(); i++) {
+            if (list->groups[g][i]->id == id) {
                 idx = i;
                 grp = g;
                 goto done;

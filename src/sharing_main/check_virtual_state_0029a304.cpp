@@ -1,6 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029a304 end=0x0029a384 symbol=FUN_0029a304 lang=c++ */
-/* Clone of src/eboot/check_virtual_state_00288b68.cpp (hstclone.py tag u5cr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Clone of src/eboot/check_virtual_state_00288b68.cpp (hstclone.py tag u5cr1s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): read the unsigned selection sentinel directly; exact match verified; names and types await human review. */
+#include "hst/phase_screen.h"
+
 struct Obj {
   virtual int slot0();
   virtual int slot1();
@@ -15,7 +16,7 @@ struct Obj {
   virtual int slot10();
   virtual int slot11();
   char pad[0x5c];
-  int *member;
+  ModeSelection *member;
 };
 
 extern "C" void FUN_0029a410(Obj *);
@@ -32,7 +33,7 @@ extern "C" bool FUN_0029a304(Obj *self)
   if (accepted) {
     if (self->member == 0)
       FUN_0029a410(self);
-    return *(unsigned char *)((char *)self->member + 0x7d) != 0xff;
+    return self->member->unk7d != 0xff;
   }
   return false;
 }

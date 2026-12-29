@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00134e1c end=0x001357dc symbol=FUN_00134e1c lang=c++ data=0x002db7e0 helpers=FUN_0013b394@0x0013b394-0x0013b868 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x0013b394 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Puts one or two walkers of kind 15 beside the court: the places are shuffled, a second walker gets a
    place on the other side of the net. Every walker gets a shadow. Then two area objects and the props of the court are created. */
 #include "hst/court_walkers.h"

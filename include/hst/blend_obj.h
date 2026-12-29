@@ -4,7 +4,6 @@
 
 #define BLEND_MODE_NONE (-1) /* override slot unset */
 
-struct BlendNode;
 struct PoolEntry;
 struct PrizeCamera;
 
@@ -22,7 +21,7 @@ typedef struct BlendObj {
   int overrideA;           /* 0x78 BLEND_MODE_NONE when unset */
   int overrideB;           /* 0x7c */
   char pad80[0x10];
-  struct BlendNode **nodeRef; /* 0x90 */
+  struct PoolEntry **nodeRef; /* 0x90 */
   int unk94;               /* 0x94 */
 } BlendObj;
 

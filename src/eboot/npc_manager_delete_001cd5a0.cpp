@@ -1,16 +1,17 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd5a0 end=0x001cd6e8 symbol=DeleteNpc__10NpcManagerFP3Npc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane p4, Claude Sonnet 5.6), started from an earlier draft; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the erase tag comes first by reference, the clearing is split into two inline helpers */
-
-/* the vector helpers are expanded into the caller */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the erase calls and the search are written as in hst/target_list.h, whose vector is the same one; exact match verified; names and types await human review. MATCH-PENDING matching idiom: clear() writes the search loop of Find() out again and is split into two functions, and the first iterator of erase() is taken apart by its caller (Find() in clear(), or two iterators for erase(), do not match). */
+/* Takes a lobby character out of its manager. Names provisional. */
 #pragma inline_depth(8)
 
 struct Npc {
     virtual ~Npc();
 };
 
-/* Iterator of a vector of NPC pointers. It has no constructor, so copies go through the FPU. */
+/* Iterator of a vector of NPC pointers. */
 struct NpcIter {
     Npc **at;
+    NpcIter() {}
+    NpcIter(Npc **p) : at(p) {}
     NpcIter &operator++() { ++at; return *this; }
 };
 inline bool operator==(const NpcIter &a, const NpcIter &b) { return a.at == b.at; }
@@ -28,7 +29,7 @@ extern void *DAT_0034a2e0;           /* the lobby's current mode object */
 void FUN_00225b6c(void *mode, int);
 }
 
-inline NpcIter Find(NpcIter first, NpcIter last, Npc *const &value)
+inline NpcIter Find(NpcIter first, const NpcIter &last, Npc *const &value)
 {
     while (first != last && !(*first == value))
         ++first;
@@ -36,35 +37,34 @@ inline NpcIter Find(NpcIter first, NpcIter last, Npc *const &value)
 }
 
 /* std::remove: returns the new end of the kept entries. */
-inline Npc **Remove(NpcIter first, NpcIter last, Npc *const &value)
+inline NpcIter Remove(NpcIter first, NpcIter last, Npc *const &value)
 {
     first = Find(first, last, value);
     NpcIter next = first;
-    return (first == last ? first : FUN_001cd970(++next, last, first, value)).at;
+    return first == last ? first : FUN_001cd970(++next, last, first, value);
 }
 
 struct NpcVector {
     Npc **data;          /* 0x00 */
     int size;            /* 0x04 */
     int capacity;        /* 0x08 */
-    NpcIter begin() { NpcIter it; it.at = data; return it; }
-    NpcIter end() { NpcIter it; it.at = data + size; return it; }
-    void erase(const EraseTag &tag, Npc **first, NpcIter last) { FUN_001cd8dc(this, first, last.at, tag); }
+    NpcIter begin() { return NpcIter(data); }
+    NpcIter end() { return NpcIter(data + size); }
+    void erase(Npc **first, NpcIter last) { erase(first, last.at); }
+    void erase(Npc **first, Npc **last) { FUN_001cd8dc(this, first, last, EraseTag()); }
+    /* A found entry is set to null; the end of the search is left alone. */
+    void clear(NpcIter it)
+    {
+        if (it != end())
+            *it = 0;
+    }
+    void clear(NpcIter first, NpcIter last, Npc *const &value)
+    {
+        while (first != last && !(*first == value))
+            ++first;
+        clear(first);
+    }
 };
-
-/* Sets the entry to null unless the search ran to the end. */
-inline void ClearFound(NpcVector &vector, NpcIter found)
-{
-    if (found != vector.end())
-        *found = 0;
-}
-
-inline void ClearFirst(NpcVector &vector, NpcIter first, NpcIter last, Npc *const &value)
-{
-    while (first != last && !(*first == value))
-        ++first;
-    ClearFound(vector, first);
-}
 
 struct NpcManager {
     char unk00[0x40];
@@ -77,8 +77,8 @@ struct NpcManager {
 void NpcManager::DeleteNpc(Npc *npc)
 {
     if (npc != 0) {
-        npcs.erase(EraseTag(), Remove(npcs.begin(), npcs.end(), npc), npcs.end());
-        ClearFirst(entries, entries.begin(), entries.end(), npc);
+        npcs.erase(Remove(npcs.begin(), npcs.end(), npc).at, npcs.end());
+        entries.clear(entries.begin(), entries.end(), npc);
         if (npc != 0) {
             delete npc;
             npc = 0;

@@ -1,21 +1,24 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001eaa00 end=0x001eaad0 symbol=FUN_001eaa00 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a1/v0) corrected by an AI agent: typed Holder/Panel/Sprite structs, unsigned loop over the 8 sprite pointers, `changed` bool materialised before the store (matching idiom: bool computed before the store, it gives retail's xor/sltu/beqz with the store in the slot); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1/v0); corrected by an AI agent (Claude Code, claude-opus-5-6): typed marks, the match rules asked for singles; exact match verified; names and types await human review. */
 #include "hst/overlay_parts.h"
 
 extern MatchRules *DAT_00338b44;
 extern "C" void FUN_00102c54(OverlayMark *);
 extern "C" void FUN_00103480(OverlayMarks *);
 
+/* The third mark sits higher when there is one player on each side. */
+const float SINGLES_LIFT = 14.0f;
+
 extern "C" void FUN_001eaa00(OverlayMarksRef *h, int v) {
     bool changed = h->p->y != v;
     h->p->y = v;
     if (changed) {
         OverlayMarks *p = h->p;
-        for (unsigned i = 0; i < 8; i++) {
+        for (unsigned i = 0; i < OVERLAY_MARKS; i++) {
             p->mark[i]->x = (float)p->x;
             p->mark[i]->y = (float)p->y;
-            if (i == 2 && (DAT_00338b44->doubles != 0) ^ 1)
-                p->mark[i]->y = p->mark[i]->y - 14.0f;
+            if (i == 2 && DAT_00338b44->IsSingles())
+                p->mark[i]->y = p->mark[i]->y - SINGLES_LIFT;
             FUN_00102c54(p->mark[i]);
         }
         FUN_00103480(p);

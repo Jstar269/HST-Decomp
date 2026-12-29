@@ -1,5 +1,6 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0013f724 end=0x0013f85c symbol=FUN_0013f724 lang=c99 rodata=0x002d1a00 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag sh2); exact match verified; names and types await human review. */
+/* Clone of src/eboot/FUN_001340d8.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a2) corrected by an AI agent: readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern void FUN_0013f85c();
@@ -19,9 +20,16 @@ extern void FUN_00142954();
 extern void FUN_00142a88();
 extern void FUN_00142bbc();
 
-void FUN_0013f724(int param_1)
+/* Owner object: the current state id at +0x1364 selects the per-state handler. */
+typedef struct StateOwner {
+  char pad00[0x1364];
+  u32 state;          /* 0x1364 */
+} StateOwner;
+
+/* Runs the handler for the owner's current state; states 0, 10, 11, 12 and 19 have none. Handler 16 takes no argument. */
+void FUN_0013f724(StateOwner *owner)
 {
-  switch(*(u32 *)(param_1 + 0x1364)) {
+  switch(owner->state) {
   case 0:
   case 10:
   case 0xb:
@@ -29,56 +37,52 @@ void FUN_0013f724(int param_1)
   case 0x13:
     break;
   case 1:
-    FUN_0013f85c(param_1);
+    FUN_0013f85c(owner);
     break;
   case 2:
-    FUN_0013fa60(param_1);
+    FUN_0013fa60(owner);
     break;
   case 3:
-    FUN_0013fb94(param_1);
+    FUN_0013fb94(owner);
     break;
   case 4:
-    FUN_00140468(param_1);
+    FUN_00140468(owner);
     break;
   case 5:
-    FUN_00140e28(param_1);
+    FUN_00140e28(owner);
     break;
   case 6:
-    FUN_001416cc(param_1);
+    FUN_001416cc(owner);
     break;
   case 7:
-    FUN_00142074(param_1);
+    FUN_00142074(owner);
     break;
   case 8:
-    FUN_001421a8(param_1);
+    FUN_001421a8(owner);
     break;
   case 9:
-    FUN_001422dc(param_1);
+    FUN_001422dc(owner);
     break;
   case 0xd:
-    FUN_001424e0(param_1);
+    FUN_001424e0(owner);
     break;
   case 0xe:
-    FUN_00142614(param_1);
+    FUN_00142614(owner);
     break;
   case 0xf:
-    FUN_00142748(param_1);
+    FUN_00142748(owner);
     break;
   case 0x10:
     FUN_0014294c();
     break;
   case 0x11:
-    FUN_00142954(param_1);
+    FUN_00142954(owner);
     break;
   case 0x12:
-    FUN_00142a88(param_1);
+    FUN_00142a88(owner);
     break;
   case 0x14:
-    FUN_00142bbc(param_1);
+    FUN_00142bbc(owner);
     break;
-  default:
-    goto switchD_0013f750_default;
   }
-switchD_0013f750_default:
-  return;
 }

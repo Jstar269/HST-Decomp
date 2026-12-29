@@ -1,112 +1,113 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c02e0 end=0x001c062c symbol=FUN_001c02e0 lang=c99 rodata=0x002c62e8 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Matching idioms: kinds 0..6 are inline byte getters (`static inline` with `unsigned char r = 0; ... if (p != 0) r = *p; return r;`, called as `return Gk(self, idx)`), which is what leaves their branch delay slots unfilled in retail (`lbu v0,0(v1); b END; nop`); kinds 7.. are written directly in the switch (`r = *p; break;`, delay slot filled). The jump table sits at rodata 0x2c62e8. */
-static inline unsigned char G0(char *self, int idx)
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use typed flag arrays and per-kind byte getters; exact match verified; names and types await human review. */
+#include "hst/record_table.h"
+
+static inline unsigned char GetSubMark(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 15) {
-        p = (unsigned char *)(self + idx * 0x38 + 4);
+        p = &self->subs[idx].a;
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G1(char *self, int idx)
+static inline unsigned char GetMark1(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 640) {
-        p = (unsigned char *)(self + idx + 0x84c);
+        p = &self->marks1[idx];
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G2(char *self, int idx)
+static inline unsigned char GetMark2(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 640) {
-        p = (unsigned char *)(self + idx + 0xacc);
+        p = &self->marks2[idx];
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G3(char *self, int idx)
+static inline unsigned char GetMark3(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 640) {
-        p = (unsigned char *)(self + idx + 0xd4c);
+        p = &self->marks3[idx];
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G4(char *self, int idx)
+static inline unsigned char GetPairMark(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 640) {
-        p = (unsigned char *)(self + idx * 2 + 0x34c);
+        p = &self->pairs[idx].a;
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G5(char *self, int idx)
+static inline unsigned char GetFlagA(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 21) {
-        p = (unsigned char *)(self + idx + 0xfcc);
+        p = &self->flag_a[idx];
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-static inline unsigned char G6(char *self, int idx)
+static inline unsigned char GetFlagB(FlagLookup *self, int idx)
 {
     unsigned char *p;
     unsigned char r = 0;
     if (idx >= 0 && idx < 8) {
-        p = (unsigned char *)(self + idx + 0xfe1);
+        p = &self->flag_b[idx];
     } else {
         p = 0;
     }
     if (p != 0) r = *p;
     return r;
 }
-unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
+unsigned char FUN_001c02e0(FlagLookup *self, unsigned kind, int idx)
 {
     unsigned char r = 0;
     unsigned char *p;
     switch (kind) {
     case 0:
-        return G0(self, idx);
+        return GetSubMark(self, idx);
     case 1:
-        return G1(self, idx);
+        return GetMark1(self, idx);
     case 2:
-        return G2(self, idx);
+        return GetMark2(self, idx);
     case 3:
-        return G3(self, idx);
+        return GetMark3(self, idx);
     case 4:
-        return G4(self, idx);
+        return GetPairMark(self, idx);
     case 5:
-        return G5(self, idx);
+        return GetFlagA(self, idx);
     case 6:
-        return G6(self, idx);
+        return GetFlagB(self, idx);
     case 7:
         if (idx >= 0 && idx < 10) {
-            p = (unsigned char *)(self + idx + 0xfe9);
+            p = &self->unkfe9[idx];
         } else {
             p = 0;
         }
@@ -116,7 +117,7 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         break;
     case 8:
         if (idx >= 0 && idx < 10) {
-            p = (unsigned char *)(self + idx + 0xff3);
+            p = &self->unkff3[idx];
         } else {
             p = 0;
         }
@@ -126,7 +127,7 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         break;
     case 9:
         if (idx >= 0 && idx < 15) {
-            p = (unsigned char *)(self + idx + 0xffd);
+            p = &self->unkffd[idx];
         } else {
             p = 0;
         }
@@ -136,7 +137,7 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         break;
     case 10:
         if (idx >= 0 && idx < 10) {
-            p = (unsigned char *)(self + idx + 0x100c);
+            p = &self->unk100c[idx];
         } else {
             p = 0;
         }
@@ -146,7 +147,7 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         break;
     case 11:
         if (idx >= 0 && idx < 10) {
-            p = (unsigned char *)(self + idx + 0x1016);
+            p = &self->unk1016[idx];
         } else {
             p = 0;
         }
@@ -155,11 +156,11 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         }
         break;
     case 12:
-        r = *(unsigned char *)(self + 0x1024);
+        r = self->unk1024;
         break;
     case 13:
         if (idx >= 0 && idx < 12) {
-            p = (unsigned char *)(self + idx * 5 + 0x3444);
+            p = &self->cells[idx].kind;
         } else {
             p = 0;
         }
@@ -169,7 +170,7 @@ unsigned char FUN_001c02e0(char *self, unsigned kind, int idx)
         break;
     case 15:
         if (idx >= 0 && idx < 40) {
-            p = (unsigned char *)(self + idx * 0x14 + 0x1058);
+            p = &self->kind15[idx].value;
         } else {
             p = 0;
         }

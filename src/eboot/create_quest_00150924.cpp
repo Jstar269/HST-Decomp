@@ -1,9 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00150924 end=0x00150a58 symbol=FUN_00150924 lang=c++ data=0x002dc40c */
-/* Reconstruction by an AI agent (port of src/sharing_main/create_quest_0015c95c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002dc40c-0x002dc423) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/sharing_main/create_quest_0015c95c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); corrected by an AI agent (Codex, gpt-6.3-astra): store the quest flag through its manager; and by an AI agent (Claude Code, claude-opus-5-6): the object goes through SAFE_DELETE like those of the other sources; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002dc40c-0x002dc423) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+
+#include "hst/game.h"
 
 extern "C" {
 extern const unsigned char DAT_003402f0;
-extern void *DAT_0034a114;
+extern QuestManager *DAT_0034a114;
 
 void *FUN_0014c384(int id, int type);
 void FUN_000143b0(void *a0, const char *fmt, void *a2, void *a3);
@@ -33,6 +35,12 @@ public:
     virtual int method(float param_3, int *param_2);
 };
 
+#define SAFE_DELETE(p) \
+    if ((p) != 0) {    \
+        delete (p);    \
+        (p) = 0;       \
+    }
+
 extern "C" C_00150924 *FUN_00150924(Param1 *param_1, int *param_2, float param_3)
 {
     int id = *param_2;
@@ -45,14 +53,12 @@ extern "C" C_00150924 *FUN_00150924(Param1 *param_1, int *param_2, float param_3
     }
 
     int *res2 = (int *)FUN_0014c384(id, 11);
-    *(bool *)((char *)DAT_0034a114 + 0xfc) = (*res2 != 0);
+    DAT_0034a114->unkfc = (*res2 != 0);
     FUN_001cb700(DAT_0034a114, param_1->f12);
 
     C_00150924 *obj = new C_00150924(param_1);
     if (obj->method(param_3, param_2) != 0) {
-        if (obj != 0) {
-            delete obj;
-        }
+        SAFE_DELETE(obj);
         return 0;
     }
     return obj;

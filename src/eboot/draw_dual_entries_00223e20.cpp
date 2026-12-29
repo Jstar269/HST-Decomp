@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00223e20 end=0x00224468 symbol=FUN_00223e20 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane is called hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/dual_entry_pane.h"
 #include "hst/text_bank_lookup.h"
 struct CVec {
@@ -94,7 +94,7 @@ extern "C" void FUN_00223e20(Display *self)
 {
     DualEntryPane &p = self->pane;
     Parts &w = self->parts;
-    if (p.base.shown)
+    if (p.base.hidden)
         return;
     for (int i = 0; i < DUAL_ENTRY_COUNT; ++i) {
         if (!p.key[i])

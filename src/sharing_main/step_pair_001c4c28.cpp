@@ -1,15 +1,19 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c4c28 end=0x001c4dc0 symbol=FUN_001c4c28 lang=c++ */
-/* Clone of src/eboot/step_pair_001b6f68.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/step_pair_001b6f68.cpp (hstclone.py tag c071107): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): pass both embedded words by address; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (restructured from the near miss: float arguments 0.0f/0.03f, typed globals); exact match verified; names and types await human review. */
-struct A { char pad[0xa4]; int fa4; char pada8[8]; unsigned char fb0; };
-struct B { char pad[0x40]; int f40; };
+#include "hst/rule_obj.h"
+
+#include "hst/chara_player.h"
+
+#include "hst/play_flow.h"
+
 extern "C" {
-extern A *DAT_003e1e84;
-extern B *DAT_003e19f0;
+extern RuleObj *DAT_003e1e84;
+extern CharaScene *DAT_003e19f0;
 extern char DAT_003eaad8;
 extern void FUN_000632dc(int);
-extern int FUN_000e30f8(A *);
-extern int FUN_000e3144(A *);
+extern int FUN_000e30f8(RuleObj *);
+extern int FUN_000e3144(RuleObj *);
 extern void FUN_001c0018(void *, int *);
 extern void FUN_001c00d4(float, void *, int *);
 extern void FUN_001c0ce8(void *, int);
@@ -20,49 +24,37 @@ extern int FUN_001c2444(void *);
 extern void FUN_001c6408(void *);
 extern void FUN_001c71e4(void *, void *, void *, void *);
 }
-struct Self {
-  char pad00[0x3c];
-  int f3c;
-  int f40;
-  int f44;
-  char pad48[0xc];
-  int f54;
-  char pad58[0x20];
-  unsigned char f78;
-  char pad79[7];
-  int f80;
-};
 
-extern "C" void FUN_001c4c28(Self *self)
+extern "C" void FUN_001c4c28(SoundStep *self)
 {
-  if (DAT_003e1e84->fb0 != 0 && DAT_003e19f0->f40 != 7) {
-    if (DAT_003e1e84->fa4 != 0 && DAT_003e1e84->fa4 != 1) {
+  if (DAT_003e1e84->unkb0 != 0 && DAT_003e19f0->unk40 != 7) {
+    if (DAT_003e1e84->unka4 != 0 && DAT_003e1e84->unka4 != 1) {
       FUN_001c0ce8(&DAT_003eaad8, 0x99);
-      if (self->f54 >= 0) {
-        FUN_001c0018(&DAT_003eaad8, &self->f54);
-        self->f54 = -1;
+      if (self->unk54 >= 0) {
+        FUN_001c0018(&DAT_003eaad8, &self->unk54);
+        self->unk54 = -1;
       }
-      self->f80 = 3;
+      self->unk80 = 3;
     }
     if (FUN_000e30f8(DAT_003e1e84) != 0) {
       FUN_001c2280(&DAT_003eaad8, 0.0f, 0.03f);
-      if (self->f78 == 0) {
+      if (self->unk78 == 0) {
         FUN_001c2404(&DAT_003eaad8, 0.0f, 0.03f);
       }
     }
   }
-  if (FUN_001c2444(&DAT_003eaad8) == 0x25 && DAT_003e19f0->f40 != 7) {
+  if (FUN_001c2444(&DAT_003eaad8) == 0x25 && DAT_003e19f0->unk40 != 7) {
     FUN_001c230c(&DAT_003eaad8);
   }
   if (FUN_000e3144(DAT_003e1e84) != 0) {
     FUN_000632dc(3);
   }
   FUN_001c6408(self);
-  FUN_001c00d4(0.5f, &DAT_003eaad8, (int *)((char *)self + 100));
+  FUN_001c00d4(0.5f, &DAT_003eaad8, &self->unk64);
   int out;
   int b;
   int *a;
-  a = &self->f40;
-  b = self->f44;
-  FUN_001c71e4(&out, (char *)self + 0x3c, &b, &a);
+  a = &self->unk40;
+  b = self->unk44;
+  FUN_001c71e4(&out, &self->unk3c, &b, &a);
 }

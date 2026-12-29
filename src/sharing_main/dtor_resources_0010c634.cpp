@@ -1,54 +1,69 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x0010c634 end=0x0010c73c symbol=FUN_0010c634 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent: base destructor inlining and double null checks; exact match verified; names and types await human review. */
-#include "hst/types.h"
-
+/* HSTMATCH module=hstp_trans_main.prx start=0x0010c634 end=0x0010c73c symbol=__dt__15Sprite_003b0e04Fv lang=c++ */
+/* Ghidra pseudocode (hstgen.py tag sh2, variant v0c) corrected by an AI agent; corrected by an AI agent (Claude Code, claude-opus-5-6): the destructor as C++, each base class with its own; exact match verified; names and types await human review. */
+/* The sprite of a sprite set, one class for each table of virtual functions that its constructor and this destructor
+   store (sprite_create_pairs_00106b90.cpp has the constructor). The names are the addresses of the tables. */
 extern "C" {
-extern u8 DAT_003b0e04;
-extern u8 DAT_003b0e24;
-extern u8 DAT_003b0e78;
-extern void FUN_000009e4(...);
-extern void FUN_00000a00(...);
-extern void FUN_000104e0(...);
-extern u32 * FUN_000519d4(...);
+extern const char DAT_003b0e04[], DAT_003b0e24[], DAT_003b0e78[];
+void FUN_000104e0(void *);          /* free */
 }
 
-extern "C" u32 * FUN_0010c634(u32 *param_1, short param_2)
-{
-  int *s2;
+struct SpriteSet;
 
-  if (param_1 != (u32 *)0x0) {
-    *param_1 = (unsigned int)(&DAT_003b0e04);
-    if (*(unsigned char *)((char *)param_1 + 88) != 0) {
-      s2 = (int *)param_1[21];
-      if (s2 != 0) {
-        if (s2 != 0) {
-          if (s2[2] != 0) {
-            FUN_000009e4(s2[2]);
-            s2[2] = 0;
-          }
-          if (s2[1] != 0) {
-            FUN_000009e4(s2[1]);
-            s2[1] = 0;
-          }
-          FUN_00000a00(s2);
+struct B_000518d4 {
+    const void *vtable;
+    char pad04[0x48 - 4];
+    ~B_000518d4();
+};
+
+struct Sprite_003b0e24 : B_000518d4 {
+    SpriteSet *owner;               /* 0x48 */
+    int index;                      /* 0x4c */
+    ~Sprite_003b0e24() { vtable = DAT_003b0e24; }
+};
+
+struct Sprite_003b0e78 : Sprite_003b0e24 {
+    void *buffer;                   /* 0x50 */
+    ~Sprite_003b0e78()
+    {
+        vtable = DAT_003b0e78;
+        if (buffer != 0) {
+            FUN_000104e0(buffer);
+            buffer = 0;
         }
-        param_1[21] = 0;
-      }
     }
-    if (param_1 != (u32 *)0x0) {
-      *param_1 = (unsigned int)(&DAT_003b0e78);
-      if (param_1[20] != 0) {
-        FUN_000104e0(param_1[20]);
-        param_1[20] = 0;
-      }
-      if (param_1 != (u32 *)0x0) {
-        *param_1 = (unsigned int)(&DAT_003b0e24);
-        FUN_000519d4(param_1, 0);
-      }
+};
+
+/* Two arrays that belong to a sprite. */
+struct SpriteArrays {
+    int count;
+    char *first;                    /* 0x04 */
+    char *second;                   /* 0x08 */
+    ~SpriteArrays()
+    {
+        if (second != 0) {
+            delete[] second;
+            second = 0;
+        }
+        if (first != 0) {
+            delete[] first;
+            first = 0;
+        }
     }
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
+};
+
+struct Sprite_003b0e04 : Sprite_003b0e78 {
+    SpriteArrays *arrays;           /* 0x54 */
+    bool ownsArrays;                /* 0x58 */
+    ~Sprite_003b0e04();
+};
+
+Sprite_003b0e04::~Sprite_003b0e04()
+{
+    vtable = DAT_003b0e04;
+    if (ownsArrays) {
+        if (arrays != 0) {
+            delete arrays;
+            arrays = 0;
+        }
     }
-  }
-  return param_1;
 }

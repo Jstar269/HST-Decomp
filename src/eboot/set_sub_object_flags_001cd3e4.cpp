@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001cd3e4 end=0x001cd440 symbol=FUN_001cd3e4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: state != 4 held in an early bool local); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe setting the two child flags and skipping notification in state four; exact match verified; names and types await human review. */
 struct Inner {
     char pad[0x6d];
     unsigned char f6d;

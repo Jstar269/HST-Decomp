@@ -12,11 +12,24 @@ enum { CHARACTER_RANDOM = 0x7fff, CHARACTER_EMPTY = 0x7ffe, POS_NONE = 0x7ffffff
 
 struct MenuItem {
     int id;                         /* 0x00 */
-    char pad04[4];
+    int unk04;
     unsigned char locked;           /* 0x08 */
-    char pad09[2];
+    unsigned char unk09;
+    unsigned char unk0a;
     unsigned char selected;         /* 0x0b */
     unsigned char hidden;           /* 0x0c */
+    int unk10;                      /* 0x10 */
+    MenuItem()
+    {
+        unk04 = 0;
+        id = 0;
+        unk10 = 0;
+        locked = 0;
+        unk09 = 0;
+        unk0a = 0;
+        selected = 0;
+        hidden = 0;
+    }
     bool IsFree() const
     {
         if (locked || selected || hidden)
@@ -121,7 +134,8 @@ struct CharacterMenu {
     unsigned char entered;          /* 0x03d */
     unsigned char unk03e;           /* 0x03e */
     unsigned char fixedPair;        /* 0x03f */
-    char pad040[0x42 - 0x40];
+    unsigned char unk040;
+    char pad041;
     unsigned char hasPartner;       /* 0x042 another player chooses too */
     unsigned char quickItems;       /* 0x043 */
     unsigned char keepOutfit;       /* 0x044 */
@@ -130,7 +144,12 @@ struct CharacterMenu {
     char pad047;
     int saveResult;                 /* 0x048 */
     unsigned char asksQuit;         /* 0x04c */
-    char pad04d[0x5c - 0x4d];
+    char pad04d;
+    unsigned char unk04e;           /* 0x04e */
+    unsigned char unk04f;           /* 0x04f */
+    char pad050[4];
+    int unk054;                     /* 0x054 index of a player whose character goes when unk04e is set */
+    int unk058;                     /* 0x058 the same for unk04f */
     unsigned char hands[2];         /* 0x05c of the player and the partner */
     unsigned char showNotice;       /* 0x05e */
     char pad05f;
@@ -143,7 +162,8 @@ struct CharacterMenu {
     int nextState;                  /* 0x074 */
     int result;                     /* 0x078 */
     int wait;                       /* 0x07c */
-    char pad080[0x8c - 0x80];
+    int unk080;
+    char pad084[0x8c - 0x84];
     int failedState;                /* 0x08c */
     char pad090[4];
     unsigned char canLeave;         /* 0x094 */
@@ -159,11 +179,21 @@ struct CharacterMenu {
     int kind;                       /* 0x198 */
     int frame;                      /* 0x19c */
     int delay;                      /* 0x1a0 */
-    char pad1a4[0x1d4 - 0x1a4];
+    MenuIntVec unk1a4;              /* 0x1a4 */
+    MenuIntVec unk1b0;
+    MenuIntVec unk1bc;
+    MenuIntVec unk1c8;
     MenuSlotVec *slots;             /* 0x1d4 */
-    char pad1d8[0x274 - 0x1d8];
+    MenuIntVec unk1d8;
+    MenuItemVec items1;             /* 0x1e4 one for each number in unk1d8 */
+    MenuIntVec unk1f0;
+    MenuItemVec items2;             /* 0x1fc one for each number in unk1f0 */
+    MenuIntVec unk208;
+    char unk214[0x30];              /* 0x214 */
+    char unk244[0x30];              /* 0x244 */
     char table[0x2a4 - 0x274];      /* 0x274 times of the menu */
-    char cardData[0x3e8 - 0x2a4];   /* 0x2a4 */
+    char cardData[0x78];            /* 0x2a4 */
+    char unk31c[0xcc];              /* 0x31c */
     MenuAbility *(*GetAbility)(int id); /* 0x3e8 */
     void *(*GetOutfit)(int id, int costume); /* 0x3ec */
     char message[0x4f0 - 0x3f0];    /* 0x3f0 */

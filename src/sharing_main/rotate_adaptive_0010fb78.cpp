@@ -1,52 +1,9 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0010fb78 end=0x0010fe18 symbol=FUN_0010fb78 lang=c++ */
-/* Reconstruction by an AI agent: port of rotate_adaptive_00109db8.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* Library algorithm: swaps two neighbouring ranges of item pointers, through a buffer when the shorter one fits into it; returns the new middle. */
+/* Reconstruction by an AI agent (tool not recorded): port of rotate_adaptive_00109db8.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the types of the sort are in one shared header; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
+#include "hst/keyed_sort.h"
+
 #pragma inline_depth(8)
-
-struct Elem {
-    char pad[0x20];
-    float key;                /* 0x20 */
-};
-
-struct Buf {
-    int cap;
-    int size;                 /* 0x04 pointers constructed so far */
-    Elem **data;              /* 0x08 */
-};
-
-/* Writes to the temporary buffer: assigns to the pointers that live, constructs the others. */
-struct Out {
-    Elem **pos;
-    Buf *buf;
-    Out &operator=(Elem *const &x)
-    {
-        if (pos - buf->data < buf->size) {
-            *pos = x;
-        } else {
-            if (pos != 0)
-                *pos = x;
-            ++buf->size;
-        }
-        return *this;
-    }
-    Out operator*() { return *this; }
-    Out &operator++() { ++pos; return *this; }
-};
-inline bool operator!=(const Out &a, const Out &b) { return a.pos != b.pos; }
-
-struct It {
-    Elem **p;
-    It() {}
-    It(Elem **q) : p(q) {}
-    Elem **base() const { return p; }
-    Elem *const &operator*() const { return *p; }
-    Elem *&operator*() { return *p; }
-    It &operator--() { --p; return *this; }
-    It &operator++() { ++p; return *this; }
-};
-inline bool operator==(const It &a, const It &b) { return a.p == b.p; }
-inline bool operator!=(const It &a, const It &b) { return !(a == b); }
 
 struct Tag {};
 
@@ -55,54 +12,54 @@ void *FUN_000111c0(void *, const void *, unsigned int);      /* memmove */
 void FUN_00110120(It first, It middle, It last, Tag);        /* rotate */
 }
 
-inline Out Copy2(It first, It last, Out result)
+inline BufferIt Copy2(It first, It last, BufferIt result)
 {
     for (; first != last; ++first, ++result)
-        *result = *first;
+        result.Slot() = *first;
     return result;
 }
-inline Out Copy(const It &first, const It &last, const Out &result) { return Copy2(first, last, result); }
+inline BufferIt Copy(const It &first, const It &last, const BufferIt &result) { return Copy2(first, last, result); }
 
-inline Elem **Move(Elem **first, Elem **last, Elem **result)
+inline KeyedObj **Move(KeyedObj **first, KeyedObj **last, KeyedObj **result)
 {
     int n = last - first;
-    FUN_000111c0(result, first, n * sizeof(Elem *));
+    FUN_000111c0(result, first, n * sizeof(KeyedObj *));
     return result + n;
 }
 
-inline Elem **MoveBack(Elem **first, Elem **last, Elem **result)
+inline KeyedObj **MoveBack(KeyedObj **first, KeyedObj **last, KeyedObj **result)
 {
     int n = last - first;
-    FUN_000111c0(result - n, first, n * sizeof(Elem *));
+    FUN_000111c0(result - n, first, n * sizeof(KeyedObj *));
     return result - n;
 }
 
-inline It RestoreBack(Out first, Out last, It result)
+inline It RestoreBack(BufferIt first, BufferIt last, It result)
 {
     while (last != first) {
-        --last.pos;
+        --last;
         --result;
-        *result = *last.pos;
+        *result = *last;
     }
     return result;
 }
 
-inline void Restore(Out first, const Out &last, It &result)
+inline void Restore(BufferIt first, const BufferIt &last, It &result)
 {
     for (; first != last; ++first, ++result)
-        *result = *first.pos;
+        *result = *first;
 }
 
-extern "C" It FUN_0010fb78(It first, It middle, It last, int len1, int len2, Out buffer, Out bufferEnd)
+extern "C" It FUN_0010fb78(It first, It middle, It last, int len1, int len2, BufferIt buffer, BufferIt bufferEnd)
 {
-    int room = bufferEnd.pos - buffer.pos;
+    int room = bufferEnd - buffer;
     if (len1 <= len2 && len1 <= room) {
-        Out end = Copy(first, middle, buffer);
+        BufferIt end = Copy(first, middle, buffer);
         Move(middle.base(), last.base(), first.base());
         return RestoreBack(buffer, end, last);
     }
     if (len2 <= room) {
-        Out end = Copy(middle, last, buffer);
+        BufferIt end = Copy(middle, last, buffer);
         MoveBack(first.base(), middle.base(), last.base());
         Restore(buffer, end, first);
         return first;

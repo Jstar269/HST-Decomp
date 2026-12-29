@@ -1,34 +1,29 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00044e54 end=0x00044eac symbol=FUN_00044e54 lang=c99 */
-/* Clone of src/sharing_main/FUN_00044f4c.c (hstclone.py tag u1ae): addresses substituted; exact match verified; names and types await human review. */
-typedef unsigned char undefined;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned int uint;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef unsigned char uchar;
-typedef unsigned char bool;
-typedef unsigned long long undefined8;
-typedef int code();
-#define true 1
-#define false 0
-#define ABS(x) ((x) < 0 ? -(x) : (x))
-typedef signed char undefined1;
-typedef short undefined2;
-typedef int undefined4;
+/* Clone of src/sharing_main/FUN_00044f4c.c (hstclone.py tag u1ae): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): typed the option argument and the size word in front of a block; the unused first parameter is part of the callback type; exact match verified; names and types await human review. */
+/* Size word that the heap keeps in front of a block. */
+typedef struct {
+  int size;
+} BlockHeader;
 
-extern undefined4 DAT_0030ff7c;
-extern undefined4 DAT_0030ff80;
-extern int FUN_000df694();
+/* Option argument of the heap's allocation call. */
+typedef struct {
+  unsigned size;
+  unsigned align;
+} HeapOption;
 
-void FUN_00044e54(undefined4 param_1,int param_2)
+extern int DAT_0030ff7c; /* the heap */
+extern int DAT_0030ff80; /* bytes in use */
+extern BlockHeader *FUN_000df694(int heap, unsigned size, HeapOption *option);
+
+/* Allocation callback: takes a block of whole words from the heap and counts its size. */
+void * FUN_00044e54(void *user, int size)
 {
-  int iVar1;
-  uint local_8 [2];
-  
-  local_8[0] = 8;
-  local_8[1] = 4;
-  iVar1 = FUN_000df694(DAT_0030ff7c,param_2 + 3U & 0xfffffffc,local_8);
-  DAT_0030ff80 = DAT_0030ff80 + *(int *)(iVar1 + -4);
-  return;
+  HeapOption option;
+  BlockHeader *block;
+
+  option.size = sizeof(option);
+  option.align = 4;
+  block = FUN_000df694(DAT_0030ff7c, (size + 3U) & ~3U, &option);
+  DAT_0030ff80 += block[-1].size;
+  return block;
 }

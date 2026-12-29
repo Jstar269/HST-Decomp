@@ -1,37 +1,11 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00100110 end=0x001002d0 symbol=FUN_00100110 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed structs, rolled 16-iteration record init (opt_unroll_loops off, pointer walked by 0x40; same recipe as init_state_records_000fffc0.cpp), the f4e8 == 1 flag hoisted before the loop, float product kept in one local, unsigned char gate ok = (b != 0) ^ 1, index as nested ternary (flag != 0 ? (p == 0 ? 0 : p->f198) : 0); matching idiom: the two arms of the final compare repeat the same `if (ok)` store block, the object pointer is loaded before the ok test; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent; corrected by an AI agent (Claude Code, claude-opus-5-6): a plain loop over the records; the marker of the partner is shown by the inline function of the event handler; exact match verified; names and types await human review. MATCH-PENDING matching idiom: both ways of the last comparison do the same. */
 #pragma opt_unroll_loops off
 #include "hst/types.h"
+#include "hst/hud_scene.h"
+#include "hst/match_cfg.h"
+
 typedef struct { float x, y, z, w; } Vec4;
-
-typedef struct {
-  u8 f0;
-  int f4, f8, fc, f10, f14;
-  char pad18[8];
-  int f20, f24, f28;
-  float f2c;
-  int f30;
-  char pad34[0xc];
-} Rec;
-
-typedef struct {
-  char pad0[0xa0];
-  Rec recs[16];
-} Obj88;
-
-typedef struct {
-  u8 b0;
-  u8 b1;
-} Flags;
-
-typedef struct {
-  char pad0[0x6c];
-  int f6c;
-  char pad70[0x10];
-  Flags *f80;
-  char pad84[4];
-  Obj88 *f88;
-} Self;
 
 typedef struct {
   char pad0[0x20];
@@ -59,11 +33,6 @@ typedef struct {
 } Cur;
 
 typedef struct {
-  char pad0[0x45];
-  u8 b45;
-} Sys;
-
-typedef struct {
   char pad0[0x44];
   float f44;
 } Out;
@@ -71,41 +40,51 @@ typedef struct {
 extern Mgr *DAT_003e19f0;
 extern u8 DAT_003e19f8;
 extern Cur *DAT_003e1e04;
-extern Sys *DAT_003e1e84;
+extern MatchCfg *DAT_003e1e84;
 extern Out *DAT_003e95c4;
+
+/* Shows the marker in doubles, as the event function of the HUD manager (0x000febfc) does. */
+static inline void FreeMarker(HudMarker *marker, u8 doubles)
+{
+  if (doubles) {
+    marker->hidden = 0;
+    marker->onScreen = 1;
+  }
+}
+
+/* Index of the local player; 0 without its object. */
+static inline int LocalPlayer(void)
+{
+  return DAT_003e19f8 != 0 ? (DAT_003e1e04 == 0 ? 0 : DAT_003e1e04->f198) : 0;
+}
+
 extern float FUN_00022500(Vec4 *, Vec4 *);
 extern float FUN_00022e6c(float);
-extern void FUN_000f6c38(int, int, int);
+extern void FUN_000f6c38(struct HudWidget *, int, int);
 
-void FUN_00100110(Self *self, int param_2, int param_3)
+/* Clears the panel's records, shows the speed of the ball and shows the partner's marker in doubles. */
+void FUN_00100110(HudScene *self, int team, int player)
 {
-  int mode1;
+  int isLocal = DAT_003e19f0->players[player]->f4e8 == 1;
+  HudPanel *panel = self->unk88;
   unsigned i;
-  char *p;
   Vec4 v;
   float scaled;
-  u8 ok;
-  int idx;
+  u8 doubles;
 
-  mode1 = DAT_003e19f0->players[param_3]->f4e8 == 1;
-  i = 0;
-  p = (char *)self->f88;
-  do {
-    Rec *r = (Rec *)(p + 0xa0);
-    r->f0 = 0;
-    r->f4 = 0x10;
-    r->f8 = 0;
-    r->fc = -1;
-    r->f10 = 0;
-    r->f14 = 0;
-    r->f20 = 0;
-    r->f24 = 0;
-    r->f28 = 0;
-    r->f2c = 1.0f;
-    r->f30 = 0;
-    i++;
-    p += 0x40;
-  } while (i < 16);
+  for (i = 0; i < HUD_REC_COUNT; i++) {
+    panel->recs[i].unk0 = 0;
+    panel->recs[i].unk4 = 0x10;
+    panel->recs[i].unk8 = 0;
+    panel->recs[i].unkc = -1;
+    panel->recs[i].unk10 = 0;
+    panel->recs[i].unk14 = 0;
+    panel->recs[i].unk20 = 0;
+    panel->recs[i].unk24 = 0;
+    panel->recs[i].unk28 = 0;
+    panel->recs[i].unk2c = 1.0f;
+    panel->recs[i].unk30 = 0;
+  }
   v.x = DAT_003e19f0->f88->f20.x;
   v.y = DAT_003e19f0->f88->f20.y;
   v.z = DAT_003e19f0->f88->f20.z;
@@ -114,24 +93,16 @@ void FUN_00100110(Self *self, int param_2, int param_3)
   if (DAT_003e19f0->f3c != 7) {
     DAT_003e95c4->f44 = scaled;
   }
-  if (mode1) {
-    FUN_000f6c38(self->f6c, (int)scaled, param_2);
+  if (isLocal) {
+    FUN_000f6c38(self->unk6c, (int)scaled, team);
   }
-  ok = (DAT_003e1e84->b45 != 0) ^ 1;
-  if (ok) {
-    idx = DAT_003e19f8 != 0 ? (DAT_003e1e04 == 0 ? 0 : DAT_003e1e04->f198) : 0;
-    if (param_2 != DAT_003e19f0->players[idx]->f144) {
-      Flags *f = self->f80;
-      if (ok) {
-        f->b0 = 0;
-        f->b1 = 1;
-      }
+  doubles = !DAT_003e1e84->flag45;
+  if (doubles) {
+    /* The game asks for the team of the local player here, but shows the marker either way. */
+    if (team != DAT_003e19f0->players[LocalPlayer()]->f144) {
+      FreeMarker(self->marker, doubles);
     } else {
-      Flags *f = self->f80;
-      if (ok) {
-        f->b0 = 0;
-        f->b1 = 1;
-      }
+      FreeMarker(self->marker, doubles);
     }
   }
 }

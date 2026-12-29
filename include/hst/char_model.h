@@ -18,7 +18,14 @@ typedef struct ModelCtrl {
 /* Per-channel entry of a model item (stride 0x34). */
 typedef struct ItemChan {
   int state;                 /* 0x00 */
-  char pad04[0x34 - 4];
+  char pad04[4];
+  unsigned char unk08;
+  char pad09[3];
+  float unk0c;
+  float unk10;
+  char pad14[8];
+  float rate;                /* 0x1c */
+  char pad20[0x34 - 0x20];
 } ItemChan;
 
 typedef struct ModelItem {
@@ -34,7 +41,9 @@ typedef struct ModelItem {
   float unkd0;               /* 0xd0 */
   char padd4[0xf0 - 0xd4];
   ItemChan chan[2];          /* 0xf0 channels, at least two */
-  char pad158[0x170 - 0x158];
+  int firstTrack;            /* 0x158 */
+  int lastTrack;             /* 0x15c */
+  char pad160[0x170 - 0x160];
   unsigned char unk170;      /* 0x170 */
   char pad171[0x1b4 - 0x171];
   unsigned id;               /* 0x1b4 key into the entry table */
@@ -58,7 +67,9 @@ typedef struct CharModel {
 
 /* Entry-table record: signed 4-bit fields. */
 typedef struct ItemEntry {
-    char pad0[0x62];
+    char pad0[0x60];
+    signed char unk60;
+    char pad61;
     signed char ownFace : 4;
     signed char hi62 : 4;
     char pad63;

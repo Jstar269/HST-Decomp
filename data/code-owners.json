@@ -1,0 +1,140 @@
+{
+ "schema": "hst-decomp.code-owners.v1",
+ "meaning": "whose code each address range [start, end) of the main program is; every function of data/functions-EBOOT.BIN.txt lies in exactly one range",
+ "owners": {
+  "game": "the game's own code, with the C++ library templates that its source files bring in",
+  "compiler": "a library that comes with a compiler",
+  "sony": "Sony",
+  "library": "another library",
+  "unknown": "not known; never counted as the game's own"
+ },
+ "module": "EBOOT.BIN",
+ "ranges": [
+  {
+   "start": "0x00000000",
+   "end": "0x000006e8",
+   "owner": "compiler",
+   "name": "C library start-up code",
+   "evidence": "Ten tiny functions that do nothing (one returns 1), then newlib's file, memory and exit calls: the exit function's message begins with \"libc:\", and neighbouring functions are also in LittleBigPlanet, another studio's game."
+  },
+  {
+   "start": "0x000006e8",
+   "end": "0x00003004",
+   "owner": "compiler",
+   "name": "CodeWarrior C++ runtime",
+   "evidence": "The support code of the CodeWarrior compiler (exceptions, constructors and destructors of arrays), linked as one ready-made block at the same address in both program files."
+  },
+  {
+   "start": "0x00003004",
+   "end": "0x0000449c",
+   "owner": "compiler",
+   "name": "CodeWarrior std::string",
+   "evidence": "The strings of the C++ standard library with their exceptions (length_error, out_of_range), directly behind the compiler's runtime; likely, not proven. Every function here is matched, so the choice hides nothing."
+  },
+  {
+   "start": "0x0000449c",
+   "end": "0x0001b584",
+   "owner": "sony",
+   "name": "Sony's graphics library and C library",
+   "evidence": "Built with GCC; the graphics functions are partly in LittleBigPlanet too, and the C library is newlib by its own messages."
+  },
+  {
+   "start": "0x0001b584",
+   "end": "0x0001f860",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names the source files Binder.cpp and task.cpp here."
+  },
+  {
+   "start": "0x0001f860",
+   "end": "0x00022418",
+   "owner": "compiler",
+   "name": "libgcc",
+   "evidence": "GCC's arithmetic helpers; newlib's number printing calls the 64-bit division here."
+  },
+  {
+   "start": "0x00022418",
+   "end": "0x00022e4c",
+   "owner": "unknown",
+   "name": "vector helpers",
+   "evidence": "Built with GCC, but only the game's own code calls them: they may be a helper file of the game or Sony's vector library, and no name or second game proves either."
+  },
+  {
+   "start": "0x00022e4c",
+   "end": "0x00042698",
+   "owner": "unknown",
+   "name": "3D library",
+   "evidence": "A separate package built with GCC that never calls game code; the game's i3d.cpp prints its version and an error when it does not start. Nothing says who made it, and it could be the studio's own."
+  },
+  {
+   "start": "0x00042698",
+   "end": "0x000613ec",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names 12 source files here, among them model.cpp, motion.cpp and scene.cpp."
+  },
+  {
+   "start": "0x000613ec",
+   "end": "0x00061e74",
+   "owner": "sony",
+   "name": "Sony's sound output library",
+   "evidence": "22 of its 24 larger functions are also in LittleBigPlanet, compared with addresses and constants masked."
+  },
+  {
+   "start": "0x00061e74",
+   "end": "0x0006f010",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names Sound.cpp, csv_reader.cpp, effect_particle.cpp and texture_shadow.cpp here."
+  },
+  {
+   "start": "0x0006f010",
+   "end": "0x00088128",
+   "owner": "library",
+   "name": "SGX sound library",
+   "evidence": "Its messages name its ten source files (sgxsnd.c, sgxseq.c and others); the first two functions name none, but they serve only this library."
+  },
+  {
+   "start": "0x00088128",
+   "end": "0x000df44c",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names 12 source files here, among them Game.cpp, Player.cpp and Ball.cpp."
+  },
+  {
+   "start": "0x000df44c",
+   "end": "0x000dfdf8",
+   "owner": "sony",
+   "name": "Sony's heap library",
+   "evidence": "Eight heap functions built with GCC between CodeWarrior code. When a call into them fails, the game's messages name it with Sony's prefix: sceHeapDeleteHeap, sceHeapFreeHeapMemory. Every function here is matched, so the choice hides nothing."
+  },
+  {
+   "start": "0x000dfdf8",
+   "end": "0x0029692c",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names 36 source files here, among them Replay.cpp, lobby.cpp and Court.cpp."
+  },
+  {
+   "start": "0x0029692c",
+   "end": "0x0029a468",
+   "owner": "unknown",
+   "name": "save data and start-up",
+   "evidence": "Built with GCC; the start-up code at its end is also in LittleBigPlanet, so it is Sony's, and the save data code before it is probably Sony's too."
+  },
+  {
+   "start": "0x0029a468",
+   "end": "0x002b76e8",
+   "owner": "game",
+   "name": "game code",
+   "evidence": "Built with CodeWarrior; the program names 6 source files here, among them menu_lady.cpp, VSList.cpp and ShotTarget.cpp."
+  },
+  {
+   "start": "0x002b76e8",
+   "end": "0x002b7f00",
+   "owner": "sony",
+   "name": "system call stubs",
+   "evidence": "The 257 two-instruction entries through which the program calls the PSP's system software."
+  }
+ ]
+}

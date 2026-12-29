@@ -2,6 +2,8 @@
 #ifndef HST_EASE_SCREEN_H
 #define HST_EASE_SCREEN_H
 
+#include "hst/inp_panes.h"
+
 enum {
   EASE_SLOT_COUNT = 3,     /* widget slots owned by the screen */
   EASE_OBJECT_COUNT = 7,   /* child objects created after the slots */
@@ -26,10 +28,10 @@ typedef struct EaseScreen {
   int unk5c;                         /* 0x5c */
   int unk60;                         /* 0x60 */
   int counter;                       /* 0x64 */
-  EaseSlot *slots[EASE_SLOT_COUNT];  /* 0x68 */
-  int objects[EASE_OBJECT_COUNT];    /* 0x74 */
+  PANE_LIST(EaseSlot *, slots, EASE_SLOT_COUNT); /* 0x68 */
+  PANE_LIST(int, objects, EASE_OBJECT_COUNT); /* 0x74 */
   struct EaseTarget *target;         /* 0x90 */
-  int unk94;                         /* 0x94 */
+  void *unk94;                       /* 0x94 drawing pane of an item */
   char buf[0x100];                   /* 0x98 */
   unsigned char unk198;              /* 0x198 */
 } EaseScreen;

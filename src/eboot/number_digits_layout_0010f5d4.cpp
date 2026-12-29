@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f5d4 end=0x0010f9d8 symbol=FUN_0010f5d4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the number is clamped by an ordinary Clamp, no volatile; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 struct Digit {
     int pad0;
@@ -28,7 +28,7 @@ struct Number {
     int value;
 };
 extern int DAT_002c114c[];
-extern volatile int DAT_002d9238;
+extern int DAT_002d9238;     /* lowest number shown */
 extern "C" float fabsf(float);
 extern "C" void FUN_000ffb3c(Digit *, bool);
 extern "C" void FUN_000ffca4(Digit *);
@@ -37,6 +37,11 @@ static inline int DigitAt(const int &v, int k)
 {
     return (v % DAT_002c114c[k]) / DAT_002c114c[k - 1];
 }
+static inline int Clamp(const int &value, const int &low, const int &high)
+{
+    return value < low ? low : (high < value ? high : value);
+}
+
 extern "C" void FUN_0010f5d4(Number *o, int n)
 {
     int first = -1;
@@ -50,8 +55,7 @@ extern "C" void FUN_0010f5d4(Number *o, int n)
         hi = 0x7fffffff;
     else
         hi = DAT_002c114c[count] - 1;
-    int v = DAT_002d9238;
-    v = (a < DAT_002d9238) ? v : ((hi < a) ? hi : a);
+    int v = Clamp(a, DAT_002d9238, hi);
     int i;
     if (neg) {
         for (i = 0; i < count; i++) {

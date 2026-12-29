@@ -1,6 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001fa35c end=0x001faa10 symbol=FUN_001fa35c lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Reconstruction by an AI agent from the disassembly; the inlined helpers follow the out-of-line copies in front of it (0x1f9f70, 0x1fa018, 0x1fa0e4, 0x1fa23c, 0x1fa2b4); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; the inlined helpers follow the out-of-line copies in front of it (0x1f9f70, 0x1fa018, 0x1fa0e4, 0x1fa23c, 0x1fa2b4); corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 
+#include "hst/player_setup.h"
 #define ITEM_COUNT 40
 #define ITEM_NONE (-1)
 #define ENTRY_COUNT 10
@@ -106,12 +107,6 @@ struct Shared {
 struct RankRecord {
     char pad00[10];
     short rank; /* 0x0a */
-};
-
-struct PlayerSetup {
-    char pad00[0x18];
-    short chara; /* 0x18 */
-    char pad1a[PLAYER_STRIDE - 0x1a];
 };
 
 struct Param {

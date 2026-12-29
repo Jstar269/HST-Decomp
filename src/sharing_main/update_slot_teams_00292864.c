@@ -1,47 +1,22 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00292864 end=0x002929dc symbol=FUN_00292864 lang=c99 */
-/* Clone of src/eboot/update_slot_teams_0028144c.c (hstclone.py tag s10172123g8r1s): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/update_slot_teams_0028144c.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 
-extern void *DAT_003ea8e8;
+#include "hst/slot_block.h"
+
+extern SetupData *DAT_003ea8e8;
 extern unsigned char DAT_003eaaf6;
 extern int DAT_003f3aac;
 extern int FUN_0025df78(int, float);
 
-struct TableEntry {
-    int pad0;
-    float f4;
-    char pad[0x38 - 8];
-};
-
-struct Sub {
-    int count;
-    struct TableEntry entries[15];
-};
-
-struct Slot {
-    char pad0[0x18];
-    short id;
-    char pad1[0x7f - 0x1a];
-    char team;
-    char pad2[0x120 - 0x80];
-};
-
-struct Obj {
-    char pad0[0x5c];
-    int m5c;
-    char pad1[0x80 - 0x60];
-    int m80;
-    char pad2[0x510 - 0x84];
-    struct Slot slots[3];
-};
-
+/* Looks up the setup-table float for a slot id (0.0f when the flag byte is set) and converts it through FUN_0025df78. */
 static inline int GetSlotVal(short id) {
-    char *base = (char *)DAT_003ea8e8;
-    struct Sub *sub = (struct Sub *)(base + 0x80);
-    struct TableEntry *e;
+    SetupData *setup = DAT_003ea8e8;
+    SetupTable *table = &setup->table;
+    SetupEntry *e;
     if (id >= 0) {
-        if (id < 15) {
-            e = &sub->entries[id];
+        if (id < SETUP_ENTRY_COUNT) {
+            e = &table->entries[id];
         } else {
             e = 0;
         }
@@ -55,31 +30,31 @@ static inline int GetSlotVal(short id) {
     return FUN_0025df78(DAT_003f3aac, f);
 }
 
-void FUN_00292864(struct Obj *self) {
-    int s0 = GetSlotVal(self->slots[0].id);
-    int a1 = 0;
-    if (self->m5c == 1) {
-        if (self->m80 == 3) {
-        } else if (self->m80 != 0) {
-            a1 = GetSlotVal(self->slots[1].id);
+/* Assigns the team byte of each of the three slots according to the mode. */
+void FUN_00292864(SlotBlockOwner *self) {
+    int team0 = GetSlotVal(self->block.slots[0].id);
+    int team1 = 0;
+    if (self->unk5c == 1) {
+        if (self->mode != 3 && self->mode != 0) {
+            team1 = GetSlotVal(self->block.slots[1].id);
         }
     }
-    switch (self->m80) {
+    switch (self->mode) {
     case 3:
-        self->slots[0].team = s0;
-        self->slots[1].team = 9;
-        self->slots[2].team = 9;
+        self->block.slots[0].team = team0;
+        self->block.slots[1].team = 9;
+        self->block.slots[2].team = 9;
         break;
     case 2:
-        self->slots[0].team = s0;
-        self->slots[1].team = a1;
-        self->slots[2].team = a1;
+        self->block.slots[0].team = team0;
+        self->block.slots[1].team = team1;
+        self->block.slots[2].team = team1;
         break;
     case 1:
     case 0:
-        self->slots[0].team = s0;
-        self->slots[1].team = a1;
-        self->slots[2].team = a1;
+        self->block.slots[0].team = team0;
+        self->block.slots[1].team = team1;
+        self->block.slots[2].team = team1;
         break;
     }
 }

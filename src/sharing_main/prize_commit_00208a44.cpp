@@ -1,6 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00208a44 end=0x00209128 symbol=FUN_00208a44 lang=c++ helpers=FUN_001fbc18@0x001fbc18-0x001fbc44 */
-/* Reconstruction by an AI agent: port of prize_commit_001fa35c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of prize_commit_001fa35c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 
+#include "hst/player_setup.h"
 #define ITEM_COUNT 40
 #define ITEM_NONE (-1)
 #define ENTRY_COUNT 10
@@ -106,12 +107,6 @@ struct Shared {
 struct RankRecord {
     char pad00[10];
     short rank; /* 0x0a */
-};
-
-struct PlayerSetup {
-    char pad00[0x18];
-    short chara; /* 0x18 */
-    char pad1a[PLAYER_STRIDE - 0x1a];
 };
 
 struct Param {

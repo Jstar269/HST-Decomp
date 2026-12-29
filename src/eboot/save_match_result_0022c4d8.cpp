@@ -1,31 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c4d8 end=0x0022c834 symbol=FUN_0022c4d8 lang=c++ */
-/* Clone of src/sharing_main/save_match_result_0023bf58.cpp (hstclone.py tag r25a): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/save_match_result_0023bf58.cpp (hstclone.py tag r25a): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the save data comes from its shared header; exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (lane agy1224s15, Claude Opus 5.6, from the draft wip/input_counters_update_0022c4d8.cpp); exact match verified; names and types await human review. */
+#include "hst/save_file.h"
+
 /* Record the result of a lobby match in the save data: best rank and score, winning or losing streak, how often each
    character was met, and the connection flags. */
 struct Profile {
     short parts[6];           /* 0x00 */
 };
 
-enum { kPlaying = 1, kUnk2 = 2 };
-
-struct SaveFile {
-    char pad00000[0xd4d0];
-    int streak;               /* 0xd4d0 */
-    int unkd4d4;
-    int unkd4d8;              /* 0xd4d8 */
-    int unkd4dc;              /* 0xd4dc */
-    int unkd4e0;              /* 0xd4e0 */
-    short disconnects;        /* 0xd4e4 */
-    short unseen[15];         /* 0xd4e6 */
-    unsigned short flags;     /* 0xd504 */
-    char padd506[0xe044 - 0xd506];
-    int bestRank;             /* 0xe044 */
-    int bestScore;            /* 0xe048 */
-    char unke04c;
-    bool played;              /* 0xe04d */
-    bool unke04e;             /* 0xe04e */
-};
 
 struct Lobby {
     char pad000[0x138];
@@ -82,11 +65,11 @@ extern "C" void FUN_0022c4d8(int rank, int score)
         DAT_003415a8->unseen[i] = Clamp(DAT_003415a8->unseen[i] + 1, DAT_002f2bd0, 200);
     }
     DAT_003415a8->unseen[DAT_003417d0.parts[0]] = 0;
-    if (DAT_003415a8->flags & kPlaying) {
+    if (DAT_003415a8->flags & SAVE_FLAG_PLAYING) {
         short &disconnects = DAT_003415a8->disconnects;
         disconnects = disconnects + 1;
     }
-    DAT_003415a8->flags &= ~kPlaying;
-    DAT_003415a8->flags &= ~kUnk2;
+    DAT_003415a8->flags &= ~SAVE_FLAG_PLAYING;
+    DAT_003415a8->flags &= ~SAVE_FLAG_UNK2;
     DAT_003415a8->unkd4e0 = 0;
 }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f9d8 end=0x0011020c symbol=FUN_0010f9d8 lang=c++ data=0x002d9248 helpers=FUN_000dff70@0x000dff70-0x000e00a4 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000dff70 in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue); the retail file probably had such a function of its own. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the limits are references instead of volatile; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the real function FUN_000dff70 in front, placed by helpers=, for the compiler state that a function with double arithmetic leaves behind (it swaps two instructions of the prologue). The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Shows a number with one decimal place on a number pane, or a row of dashes for a negative one: picks the picture of each digit, then lays the drawn ones out in a row with the asked alignment. */
 #include "hst/number_pane.h"
 #include "hst/decay_value.h"
@@ -9,8 +9,8 @@
 
 extern "C" {
 extern int DAT_002c114c[];              /* powers of ten */
-extern volatile int DAT_002d923c, DAT_002d9240; /* limits of the first decimal */
-extern volatile int DAT_002d9244;       /* lowest whole part */
+extern int DAT_002d923c, DAT_002d9240; /* limits of the first decimal */
+extern int DAT_002d9244;       /* lowest whole part */
 float fabsf(float);
 int FUN_000143b0(char *, const char *, ...);
 int FUN_0000d62c(const char *);
@@ -23,16 +23,8 @@ static inline int DigitAt(const int &v, int k)
     return (v % DAT_002c114c[k]) / DAT_002c114c[k - 1];
 }
 
-static inline int Limit(int v, const volatile int &lo, const volatile int &hi)
-{
-    int r = lo;
-    if (v < lo)
-        return r;
-    r = hi;
-    if (hi < v)
-        return r;
-    return v;
-}
+/* The limits are references: the lowest value is read again where it is used. */
+static inline int Clamp(const int &v, const int &lo, const int &hi) { return v < lo ? lo : hi < v ? hi : v; }
 
 static inline void Advance(NumberPane *self, int i, int &x)
 {
@@ -68,12 +60,10 @@ extern "C" void FUN_0010f9d8(NumberPane *self, float number, bool sign)
     bool negative = number < 0.0f;
     char text[64];
     FUN_000143b0(text, "%12.2f", fabsf(number));
-    int tenths = Limit(text[10] - '0', DAT_002d923c, DAT_002d9240);
+    int tenths = Clamp(text[10] - '0', DAT_002d923c, DAT_002d9240);
     int n = FUN_0000d62c(text);
     int count = self->count;
-    int most = Highest(count - 2);
-    int whole = DAT_002d9244;
-    whole = n < DAT_002d9244 ? whole : most < n ? most : n;
+    int whole = Clamp(n, DAT_002d9244, Highest(count - 2));
     if (negative) {
         if (!sign) {
             for (int i = 0; i < count; i++) {

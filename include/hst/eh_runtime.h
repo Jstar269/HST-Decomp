@@ -77,4 +77,33 @@ typedef struct Specification {    /* 16 bytes */
     unsigned char *types;         /* 0xc addresses of the types' names, not aligned */
 } Specification;
 
+#ifdef __cplusplus
+extern "C" int FUN_00000c7c(const char *thrown, const char *caught, int *offset);  /* may the type be caught as the other */
+
+/* An address that is stored without alignment. */
+static inline unsigned ReadAddress(const unsigned char *p)
+{
+    return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
+}
+
+static inline bool IsOtherType(const char *type, const char *const *caught, int *offset)
+{
+    return !(FUN_00000c7c(type, *caught, offset) != 0);
+}
+
+/* Whether the specification allows the thrown type. */
+static inline bool IsAllowed(const Specification *spec, const char *type)
+{
+    unsigned char *p = spec->types;
+    for (unsigned i = 0; i < spec->count; i++) {
+        const char *allowed = (const char *)ReadAddress(p);
+        int offset;
+        if (!IsOtherType(type, &allowed, &offset))
+            return true;
+        p += 4;
+    }
+    return false;
+}
+#endif
+
 #endif

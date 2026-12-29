@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 struct PosLayer {
   virtual void slot0();
-  virtual void set_hidden(int hidden); /* slot 1 */
+  virtual void set_hidden(bool hidden); /* slot 1 */
   char pad04[0x5c];
   float x;                             /* 0x60 */
   float y;                             /* 0x64 */

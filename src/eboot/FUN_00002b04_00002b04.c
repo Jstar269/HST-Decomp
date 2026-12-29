@@ -4,15 +4,19 @@
 extern void FUN_00000a00();
 extern void FUN_00004408();
 
-int FUN_00002b04(int param_1,short param_2)
+struct Unk_00002b04 {
+    char pad0[0x4];
+    int unk4;
+};
+int FUN_00002b04(struct Unk_00002b04 *param_1,short param_2)
 {
   if (param_1 != 0) {
-    if (*(int *)(param_1 + 4) != 0) {
-      FUN_00004408(*(int *)(param_1 + 4));
+    if (param_1->unk4 != 0) {
+      FUN_00004408(param_1->unk4);
     }
     if (0 < param_2) {
-      FUN_00000a00(param_1);
+      FUN_00000a00((int)param_1);
     }
   }
-  return param_1;
+  return (int)param_1;
 }

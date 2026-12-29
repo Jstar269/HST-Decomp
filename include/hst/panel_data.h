@@ -6,10 +6,13 @@
 #include "hst/text_bank_lookup.h"
 
 typedef struct PanelData {
-  char pad00[0x20];
+  char pad00[4];
+  int state;                /* 0x04 */
+  char pad08[0x20 - 8];
   u32 unk20;                /* 0x20 passed to the layout helper with the chosen text */
   TextBank *bank;           /* 0x24 text bank the panel reads its strings from */
-  char pad28[0x34 - 0x28];
+  u32 unk28;                /* 0x28 */
+  char pad2c[0x34 - 0x2c];
   char map34[0x5c - 0x34];  /* 0x34 map member, searched with (group, index) keys */
   void *unk5c;              /* 0x5c */
   char pad60;
@@ -23,7 +26,11 @@ typedef struct PanelData {
   u32 unk70;                /* 0x70 */
   int unk74;                /* 0x74 reset to -1 */
   int unk78;                /* 0x78 reset to -1 */
-  char pad7c[0x90 - 0x7c];
+  char pad7c[4];
+  float unk80;              /* 0x80 position, four floats */
+  float unk84;              /* 0x84 */
+  float unk88;              /* 0x88 */
+  float unk8c;              /* 0x8c */
   u8 unk90;                 /* 0x90 */
   char pad91[3];
   int unk94;                /* 0x94 */

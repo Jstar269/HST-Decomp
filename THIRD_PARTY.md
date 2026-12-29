@@ -14,23 +14,24 @@ permissive licences, stated in the comment at the top of each file and in the he
 <https://sourceware.org/newlib/>. The licence terms and the full list of the sources are in
 [`third_party/newlib/`](third_party/newlib/README.md); the licence texts are in `LICENSES/` (`LicenseRef-Newlib-*`).
 
-The SDK part of the game was built from newlib, so 80 sources in `src/` are newlib code: 63 direct sources and 17
-address-substituted clones of them (`Clone of src/...`). Of the direct sources, 61 are functions found by
-compiled-code signature (`tools/hstlib.py`) and turned into sources by `tools/hstnewlib.py`; the other two are
-adapted by an AI agent (`src/eboot/kernel_rem_pio2f_0000a550.c` and `src/sharing_main/kernel_rem_pio2f_0000a568.c`, newlib
-`libm/math/kf_rem_pio2.c`, derived from Sun's fdlibm). `tools/hstorigin.py` classifies exactly these files as `newlib`
-(plus `wip/ieee754_powf_00008544.c`, a near miss that reconstructs `libm/math/ef_pow.c`).
+The SDK part of the game was built from newlib, so 298 sources in `src/` are newlib code (2026-12-28): 211 are an
+upstream file run through the preprocessor, 28 were adapted by an AI agent from the upstream file, and 59 are
+address-substituted clones of these (`Clone of src/...`). [`third_party/newlib/README.md`](third_party/newlib/README.md)
+lists every one with its upstream file and terms; that table and the licence map are generated from the sources
+(`tools/hstreuse.py newlib --write`), and `tools/hstorigin.py` classifies exactly these files as `newlib`.
 
-Each direct and cloned source is the upstream library file run through the preprocessor with **comments kept**
+Each preprocessed source is the upstream library file run through the preprocessor with **comments kept**
 (`-E -C -P -nostdinc`), so the file's own copyright and licence comments and those of the newlib headers it includes
 are preserved in the source. The note on line 2 (line 3 for a clone) names the release, the upstream file and the
 function.
 
-| Release | Direct sources (`hstnewlib.py`) |
-|---|---|
-| newlib 1.13.0 | 7 |
-| newlib 1.14.0 | 51, plus 17 clones of them |
-| newlib 1.15.0 | 3 |
+| Release | Preprocessed sources | Clones of them |
+|---|---|---|
+| newlib 1.12.0 | 121 | 9 |
+| newlib 1.13.0 | 16 | 4 |
+| newlib 1.14.0 | 70 | 27 |
+| newlib 1.15.0 | 4 | 1 |
+| not recorded (the 28 adapted sources) | | 18 |
 
 (The release is the closest one whose compiled code matches the retail function, not a claim about the release Sony
 used. The tarballs and their SHA-256 are listed in `third_party/newlib/README.md`.)
@@ -50,7 +51,9 @@ Licence families that appear in the retained comments, and the identifier of eac
 - Red Hat Incorporated, the default copyright of newlib for files without a notice of their own
   (`LicenseRef-Newlib-Red-Hat`).
 
-What was checked, against the upstream files the 61 `hstnewlib.py` direct sources come from:
+What was checked by hand, in October and November 2026, against the upstream files of the first 80 newlib sources (61
+direct sources of `hstnewlib.py`, their 17 clones and the two `kernel_rem_pio2f` sources). For the sources added since,
+`tools/hstreuse.py check` compares the notices each file holds with its entry in the licence map:
 
 - **The copyright and licence comments are kept.** Comparing every comment of the upstream file that mentions a
   copyright or licence with the installed source, all are present, with one exception family: in the eight sources
@@ -64,8 +67,7 @@ What was checked, against the upstream files the 61 `hstnewlib.py` direct source
 - The Sun Microsystems fdlibm notices are **kept in the files that carry them**: in `atan2f` and `sqrtf` (both
   modules) and in the two `kernel_rem_pio2f` sources. The note line of those two uses the library note format
   ("Library source: newlib libm kf_rem_pio2.c ...") and says "adapted by an AI agent": an agent adapted them, they were not run
-  through the preprocessor, and the Sun notice is kept in their comment. `wip/ieee754_powf_00008544.c` carries the
-  Sun notice in summary form.
+  through the preprocessor, and the Sun notice is kept in their comment.
 - **Adapted sources added since (2026-10-27 onwards).** The counts above describe the preprocessed sources.
   Since then 22 more newlib functions were adapted by an AI agent in `EBOOT.BIN` (C library: `fflush`, `__sfp`, `_fwalk`,
   `_setlocale_r`, `printf`, `srand`, `sprintf`, `sscanf`, `_sscanf_r`, `strtof`, `vsprintf`; math library: `cos`,
@@ -142,12 +144,12 @@ Components identified:
 
 | Component | Evidence | Reconstructed here |
 |---|---|---|
-| newlib (libc and libm, closest releases 1.12.0 to 1.15.0) | compiled-code signatures (`tools/hstlib.py`) in both modules; and one source string, "bug in vfprintf: bad base", the error text of newlib's (BSD) `vfprintf.c`, at `EBOOT.BIN` file offsets 0x2bacfc and 0x2baecc (addresses 0x002baca8 and 0x002bae78) and `hstp_trans_main.prx` file offsets 0x2caa88 and 0x2cac58 (addresses 0x002caa28 and 0x002cabf8) | 80 sources in `src/`; most of the library is not matched yet |
+| newlib (libc and libm, closest releases 1.12.0 to 1.15.0) | compiled-code signatures (`tools/hstlib.py`) in both modules; and one source string, "bug in vfprintf: bad base", the error text of newlib's (BSD) `vfprintf.c`, at `EBOOT.BIN` file offsets 0x2bacfc and 0x2baecc (addresses 0x002baca8 and 0x002bae78) and `hstp_trans_main.prx` file offsets 0x2caa88 and 0x2cac58 (addresses 0x002caa28 and 0x002cabf8) | 298 sources in `src/` (class `newlib`) |
 | Sony SDK libc glue | strings "libc:%s: should be called from main thread" and similar (Sony's reentrancy wrappers around newlib), `EBOOT.BIN` file offset 0x2b90cc (address 0x002b9078) and `hstp_trans_main.prx` file offset 0x2c8e58 (address 0x002c8df8) | no (closed, Sony) |
 | Sony system libraries (closed source) | import library names in both modules: sceAtrac3plus, sceAudio, sceCtrl, sceDisplay, sceGe_user, sceHeap, sceImpose, sceLibFont, sceMpeg, sceNet, sceNetAdhoc, sceNetAdhocMatching, sceNetAdhocctl, sceOpenPSID, scePower, scePsmfPlayer, scePspNpDrm_user, sceRtc, sceSasCore, sceSuspendForUser, sceUmdUser, sceUtility, sceWlanDrv (and sceFont_Library in the Sharing module) | the PRX modules `libfont.prx`, `scePsmfP_library.prx`, `scePsmf_library.prx` (class `sony-prx`) | none published: kept out of the public tree |
 | Sony's SGX sound library (middleware) linked into the game modules | its assertions name ten `sgx*.c` files, and its strings name SAS, AT3, AT3+ and PCM settings and "SGX system initialize/terminate"; one block of 592 psp-gcc functions in each module (`SGX_BLOCKS` in `tools/hstorigin.py`), the `sony-middleware-sgx` sources | none published: kept out of the public tree and counted like the Sony SDK (owner decision 2026-11-01) |
 | Sony SDK code compiled into the game modules (psp-gcc) | the `gcc-unattributed` sources: GCC-built code that is not newlib, treated as Sony SDK until it is attributed | none published: kept out of the public tree |
-| Metrowerks C++ runtime and library templates (mwccpsp) | runtime helpers compiled into the game: three functions in each module are likely runtime code (array destruction, static-initialiser and callback iteration at 0x000006e8, 0x00000f98 and 0x00000788), and container template code (deque, tree and vector operations) is instantiated throughout the game's own sources | the six helper sources `src/{eboot,sharing_main}/{destroy_new_array_000006e8,call_init_funcs_00000f98,iterate_callback_desc_00000788}*.c`, currently classed `game` (the classifier matches runtime functions by name only); template code inside game sources is not separated |
+| Metrowerks C++ runtime and library templates (mwccpsp) | runtime functions compiled into the game, one block at 0x6e8 to 0x3000 of each module (exception handling, `operator new`, array construction and destruction, static initialisers), and container template code (deque, tree and vector operations) is instantiated throughout the game's own sources | the 154 sources of that block, class `mw-runtime`; template code inside game sources is not separated |
 
 No open-source component other than newlib was found. Newlib's 4-clause BSD files carry the University of
 California advertising clause, which the University rescinded in 1999; their notices are kept as found.

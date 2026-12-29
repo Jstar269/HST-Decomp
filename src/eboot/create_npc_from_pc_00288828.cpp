@@ -1,72 +1,93 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288828 end=0x002889cc symbol=FUN_00288828 lang=c++ helpers=FUN_00286acc@0x00286acc-0x00286af8 */
-/* Reconstruction by an AI agent from the disassembly (lane fm8 near miss wip/create_npc_from_pc_00288828.cpp, finished by lane pn4); exact match verified; the empty variadic log stub FUN_00286acc is a same-file static helper placed by helpers= (it fixes the v1/a0 colouring of the table test); names and types await human review. */
-struct Game { char pad[0x4c]; int *npc; };
-extern "C" Game *DAT_0034a114;
-extern "C" char DAT_002feac8[];
-extern "C" char DAT_002feaa0[];
-extern "C" char DAT_002fea64[];
-extern "C" char DAT_002fe9c8[];
-extern "C" char DAT_002fea94[];
-extern "C" int FUN_00000bcc(unsigned);
-extern "C" int FUN_001268d8(int);
-extern "C" void FUN_001c6908(int, int, void *);
-extern "C" void FUN_000143b0(void *, char *, int, int);
-extern "C" void FUN_0014c028(int, int);
-extern "C" int FUN_00155f34(int, void *);
-extern "C" int FUN_00014a40(void *);
-extern "C" int FUN_00000a90(unsigned);
-extern "C" void FUN_000149a8(int, void *);
-extern "C" int FUN_0014c274(int, char *);
-extern "C" void FUN_000943d0(int, int);
-extern "C" void FUN_002869cc(int, char *, int);
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the character is a class with the script unit as a base, so the calls and the conversion need no offsets; the empty log stub FUN_00286acc is a same-file static helper placed by helpers=; exact match verified; names and types await human review. */
+/* Makes the character of place `slot` unless there is one already, gives it the script of its place and starts it. */
+#include "hst/game.h"
+
+struct Npc;
+struct ScriptUnit;
+struct ScriptObject;
 
 extern "C" {
+extern QuestManager *DAT_0034a114;
+extern char DAT_002feac8[];
+extern char DAT_002feaa0[];
+extern char DAT_002fea64[];
+extern char DAT_002fe9c8[];
+extern char DAT_002fea94[];
+void *FUN_00000bcc(unsigned size);
+char *FUN_00000a90(unsigned size);
+Npc *FUN_001268d8(void *memory);
+void FUN_001c6908(QuestManager *, int slot, ScriptUnit *);
+void FUN_000143b0(char *out, const char *format, ...);
+void FUN_0014c028(ScriptObject *, int flag);
+ScriptObject *FUN_00155f34(int pack, const char *name);
+int FUN_00014a40(const char *);
+char *FUN_000149a8(char *to, const char *from);
+int FUN_0014c274(ScriptObject *, const char *name);
+void FUN_000943d0(Npc *, int);
+void FUN_002869cc(ScriptUnit *, const char *name, int);
 static void FUN_00286acc(...) { }
 }
 
-struct Sub {
+/* What runs the script of a character. */
+struct ScriptUnit {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual void start(int, int, int, int);
+    virtual void Start(int, int, int, int);
+    ScriptObject *script;       /* 0x04 */
+    char pad08[8];
+    char *name;                 /* 0x10 */
+    char pad14[0x30 - 0x14];
+
+    void Release()
+    {
+        if (script != 0) {
+            FUN_0014c028(script, 1);
+            script = 0;
+        }
+    }
+    void Run(const char *label) { FUN_002869cc(this, label, 0); }
 };
 
-extern "C" void FUN_00288828(int param_1, int param_2, int param_3)
+struct NpcActor {
+    char pad00[0xe0];
+};
+
+/* A character of the lobby made from one of the playable characters. */
+struct Npc : NpcActor, ScriptUnit {
+    int slot;                   /* 0x110 */
+    int unk114;
+    int unk118;
+    int unk11c;
+    char pad120[0x41c - 0x120];
+};
+
+extern "C" void FUN_00288828(int slot, int chara, int unk)
 {
     char buf[256];
-    int p;
-    int q;
 
-    if (DAT_0034a114->npc[param_1] != 0) {
-        FUN_00286acc(DAT_002feaa0, param_1, param_2);
+    if (DAT_0034a114->npc[slot] != 0) {
+        FUN_00286acc(DAT_002feaa0, slot, chara);
         return;
     }
-    {
-        FUN_00286acc(DAT_002feac8, param_1, param_2);
-        p = FUN_00000bcc(0x420);
-        if (p != 0)
-            p = FUN_001268d8(p);
-        *(int *)(p + 0x110) = param_1;
-        *(int *)(p + 0x114) = param_3;
-        *(int *)(p + 0x118) = param_2;
-        ((Sub *)(p + 0xe0))->start(2, param_2, 0, 0);
-        q = p;
-        if (p != 0)
-            q = p + 0xe0;
-        FUN_001c6908((int)DAT_0034a114, param_1, (void *)q);
-        FUN_000143b0(buf, DAT_002fea64, *(int *)(DAT_0034a114->pad + 0xcc) + 1, param_1);
-        if (*(int *)(p + 0xe4) != 0) {
-            FUN_0014c028(*(int *)(p + 0xe4), 1);
-            *(int *)(p + 0xe4) = 0;
-        }
-        *(int *)(p + 0xe4) = FUN_00155f34(*(int *)(DAT_0034a114->pad + 0x3c), buf);
-        q = FUN_00014a40(buf);
-        *(int *)(p + 0xf0) = FUN_00000a90(q + 1);
-        FUN_000149a8(*(int *)(p + 0xf0), buf);
-        if (*(int *)(p + 0xe4) != 0)
-            *(int *)(p + 0x11c) = FUN_0014c274(*(int *)(p + 0xe4), DAT_002fe9c8);
-        FUN_000943d0(p, 5);
-        FUN_002869cc(p + 0xe0, DAT_002fea94, 0);
-    }
+    FUN_00286acc(DAT_002feac8, slot, chara);
+    Npc *npc = (Npc *)FUN_00000bcc(sizeof(Npc));
+    if (npc != 0)
+        npc = FUN_001268d8(npc);
+    npc->slot = slot;
+    npc->unk114 = unk;
+    npc->unk118 = chara;
+    npc->Start(2, chara, 0, 0);
+    FUN_001c6908(DAT_0034a114, slot, npc);
+    FUN_000143b0(buf, DAT_002fea64, DAT_0034a114->unkcc + 1, slot);
+    npc->Release();
+    npc->script = FUN_00155f34(DAT_0034a114->unk3c, buf);
+    npc->name = FUN_00000a90(FUN_00014a40(buf) + 1);
+    FUN_000149a8(npc->name, buf);
+    if (npc->script != 0)
+        npc->unk11c = FUN_0014c274(npc->script, DAT_002fe9c8);
+    FUN_000943d0(npc, 5);
+    npc->Run(DAT_002fea94);
 }

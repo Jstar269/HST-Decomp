@@ -1,30 +1,36 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0024747c end=0x0024759c symbol=FUN_0024747c lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-struct V4 { float x, y, z, w; };
-extern void FUN_0024759c(char *self, int on);
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): copy transform rows and assign position components; corrected by an AI agent (Claude Code, claude-opus-5-6): copy the matrix in an inline function; exact match verified; names and types await human review. */
+#include "hst/actor_state.h"
+extern void FUN_0024759c(TransformState *self, int on);
 extern void FUN_00055044(void *dst, void *src);
 
-void FUN_0024747c(char *self)
+/* Copies the four rows of a matrix. */
+static inline void CopyMatrix(Float4 *dst, const Float4 *src)
+{
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+  dst[3] = src[3];
+}
+
+void FUN_0024747c(TransformState *self)
 {
   FUN_0024759c(self, 1);
-  *(char *)(self + 0x464) = 1;
-  *(float *)(self + 0x40) = *(float *)(self + 0x50);
-  *(float *)(self + 0x44) = *(float *)(self + 0x54);
-  *(float *)(self + 0x48) = *(float *)(self + 0x58);
-  *(float *)(self + 0x4c) = *(float *)(self + 0x5c);
-  *(int *)(self + 0x460) = 0;
-  *(struct V4 *)(self + 0xa0) = *(struct V4 *)(self + 0x60);
-  *(struct V4 *)(self + 0xb0) = *(struct V4 *)(self + 0x70);
-  *(struct V4 *)(self + 0xc0) = *(struct V4 *)(self + 0x80);
-  *(struct V4 *)(self + 0xd0) = *(struct V4 *)(self + 0x90);
-  *(float *)(self + 0xd0) = *(float *)(self + 0x40);
-  *(float *)(self + 0xd4) = *(float *)(self + 0x44);
-  *(float *)(self + 0xd8) = *(float *)(self + 0x48);
-  *(float *)(self + 0xdc) = *(float *)(self + 0x4c);
-  FUN_00055044(self + 0xe0, self + 0xa0);
-  FUN_00055044(*(void **)(self + 0x444), self + 0xa0);
-  *(char *)(self + 0x465) = 1;
-  *(int *)(self + 0x4e0) = 0;
-  *(char *)(self + 0x4e8) = 0;
-  *(char *)(self + 0x4bc) = 0;
+  self->unk464 = 1;
+  self->position.x = self->initial.x;
+  self->position.y = self->initial.y;
+  self->position.z = self->initial.z;
+  self->position.w = self->initial.w;
+  self->unk460 = 0;
+  CopyMatrix(self->matrix, self->source);
+  self->matrix[3].x = self->position.x;
+  self->matrix[3].y = self->position.y;
+  self->matrix[3].z = self->position.z;
+  self->matrix[3].w = self->position.w;
+  FUN_00055044(self->copy, self->matrix);
+  FUN_00055044(self->unk444, self->matrix);
+  self->unk465 = 1;
+  self->unk4e0 = 0;
+  self->unk4e8 = 0;
+  self->unk4bc = 0;
 }

@@ -1,47 +1,61 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00057648 end=0x00057730 symbol=FUN_00057648 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Found with hstnearperm.py (tag c2): the seed differed only in the tail; the one change that makes it exact is the (int) on the array index of the load, which makes MWCC compute idx*4 again after the call as retail does. Exact match verified; names and types await human review. */
-struct Node {
-  char pad[0xf0];
-  unsigned a;
-  char pad2[0x1c];
-  unsigned b;
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the items are a vector and the release is the macro that other sources use; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the item is tested for null twice, in front of SAFE_DELETE and in it. */
+
+enum { TRACK_COUNT = 2, NO_ITEM = -1 };
+
+/* An item with its buffer; the destructor is 0x000561d4. */
+struct OwnedBuffer {
+    void *buffer;
+    void *unk04;
+    bool owned;
+    ~OwnedBuffer();
 };
 
-struct Obj {
-  char pad[0xe0];
-  void **items;
-  unsigned count;
+struct ItemVector {
+    OwnedBuffer **data;
+    unsigned count;
+    unsigned capacity;
+    unsigned size() const { return count; }
+    OwnedBuffer *&operator[](unsigned i) { return data[i]; }
 };
 
-extern "C" void FUN_00057b58(float f, void *obj, int idx, int flag);
-extern "C" void FUN_00057bc0(float f1, void *obj, int idx, int flag, float f2, float f3);
-extern "C" void FUN_000561d4(void *p, int flag);
+/* What a track plays: the number of an item, and of a second one. */
+struct Track {
+    int item;               /* 0x00 */
+    char pad04[0x20 - 4];
+    int item2;              /* 0x20 */
+    char pad24[0x34 - 0x24];
+};
 
-extern "C" void FUN_00057648(Obj *self, unsigned idx)
+struct Anim {
+    char pad00[0xe0];
+    ItemVector items;       /* 0xe0 */
+    char padec[4];
+    Track tracks[TRACK_COUNT];  /* 0xf0 */
+};
+
+extern "C" {
+void FUN_00057b58(float, Anim *, int track, int item);
+void FUN_00057bc0(float, Anim *, int track, int item, float, float);
+}
+
+/* Deletes an object and forgets it. */
+#define SAFE_DELETE(p) if ((p) != 0) { delete (p); (p) = 0; }
+
+/* Takes an item away from the tracks that use it and deletes it. */
+extern "C" void FUN_00057648(Anim *self, int index)
 {
-  if ((int)idx < 0) {
-    return;
-  }
-  if (idx >= self->count) {
-    return;
-  } else {
-    unsigned i = 0;
-    Node *n = (Node *)self;
-    do {
-      if (n->a == idx) {
-        FUN_00057b58(0.0f, self, i, -1);
-      }
-      if (n->b == idx) {
-        FUN_00057bc0(0.0f, self, i, -1, 0.0f, 0.0f);
-      }
-      i++;
-      n = (Node *)((char *)n + 0x34);
-    } while (i < 2);
-    void *item = self->items[(int)idx];
-    if (item != 0 && item != 0) {
-      FUN_000561d4(item, 1);
-      self->items[idx] = 0;
+    if (index < 0)
+        return;
+    if (index >= self->items.size())
+        return;
+    for (unsigned i = 0; i < TRACK_COUNT; i++) {
+        if (self->tracks[i].item == index)
+            FUN_00057b58(0.0f, self, i, NO_ITEM);
+        if (self->tracks[i].item2 == index)
+            FUN_00057bc0(0.0f, self, i, NO_ITEM, 0.0f, 0.0f);
     }
-  }
+    if (self->items[index] != 0) {
+        SAFE_DELETE(self->items[index]);
+    }
 }

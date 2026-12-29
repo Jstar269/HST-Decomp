@@ -1,73 +1,52 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x00281698 end=0x00281804 symbol=FUN_00281698 lang=c++ */
-/* Reconstruction by an AI agent: port of mode_replace_b_002705fc.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. */
-extern const char DAT_003a6fb8[];
-extern const char DAT_003a6fe4[];
-extern const char DAT_003a6ff0[];
-extern "C" void FUN_00280834(const char *, ...);
-
-#include "hst/types.h"
+/* HSTMATCH module=hstp_trans_main.prx start=0x00281698 end=0x00281804 symbol=FUN_00281698 lang=c++ data=0x003a7054 */
+/* Reconstruction by an AI agent (the EBOOT half ported to this module), corrected by an AI agent (Claude Code, claude-opus-5-6): records reached by index, one model class, the file's part name as a string in place; exact match verified; names and types await human review. */
+#include "hst/bounce_mark.h"
 #include "hst/replace_screen.h"
 
 extern "C" {
-extern u8 DAT_003a6fb4;
-extern u8 DAT_003a7054;
-extern char DAT_003a6f98[];
-extern char DAT_003b7ebc[];
-extern int FUN_00000bcc(unsigned);
-extern void FUN_0001c5f4(void *, const char *, ...);
-extern void FUN_0001c73c(void *);
-extern int FUN_00096fb0(int);
-extern unsigned char FUN_00097110(u32, int, u32, int, int);
-extern int FUN_0028a488(ReplaceScreen *, int);
-extern u32 FUN_0028a85c(ReplaceScreen *, int);
+extern const char DAT_003a6f98[]; /* "game/400_pc/%s/%s%03d%s.xb" */
+extern const char DAT_003a6fb4[]; /* "" */
+extern const char DAT_003a6fb8[]; /* assertion "%s" failed: file "%s", line %d */
+extern const char DAT_003a6fe4[]; /* loadflag */
+extern const char DAT_003a6ff0[]; /* Shop.cpp */
+extern char DAT_003b7ebc[]; /* the loader (hst/loader_obj.h) */
+void FUN_00280834(const char *, ...);
+void FUN_0001c5f4(void *, const char *, ...);
+void FUN_0001c73c(void *);
+void *FUN_00000bcc(unsigned);
+B_00056b98 *FUN_00096fb0(void *);
+unsigned char FUN_00097110(B_00056b98 *, int, int, int, int);
+int FUN_0028a488(ReplaceScreen *, int);
+int FUN_0028a85c(ReplaceScreen *, int);
 }
-/* Two views of the model for its virtual destructor (separate classes keep the two deletes apart). */
-struct ModelA { virtual ~ModelA(); };
-struct ModelB { virtual ~ModelB(); };
 
-static inline ReplaceRec *RecAt(ReplaceVec *v, int i) { return &v->data[i]; }
+/* The debug build stops here when the model was not loaded. */
+#define ASSERT_LOADED(flag, line) \
+    do { if (!(flag)) { FUN_00280834(DAT_003a6fb8, DAT_003a6fe4, DAT_003a6ff0, line); for (;;) {} } } while (0)
 
-/* Replace the screen's model with the one from record table recs3: load it, and drop it again if loading fails. */
+/* Replaces the screen's model with the selected one of record table 3. */
 extern "C" void FUN_00281698(ReplaceScreen *self)
 {
-  unsigned char loaded;
-  int rec_off;
-  int model;
-  u32 model_arg;
-  int *old;
+    int index = FUN_0028a488(self, 3);
+    index += FUN_0028a85c(self, 3) * 4;
+    if (self->unk180 < 0)
+        return;
 
-  rec_off = FUN_0028a488(self,3);
-  model = FUN_0028a85c(self,3);
-  rec_off = rec_off + model * 4;
-  if (self->unk180 < 0) {
-    return;
-  }
-  {
-    {
-      void *dup;
-
-      dup = &DAT_003a7054;
-      FUN_0001c5f4(&DAT_003b7ebc,DAT_003a6f98,dup,dup,
-                   RecAt(&self->recs3, rec_off)->id,&DAT_003a6fb4);
+    const char *part = "etc";
+    FUN_0001c5f4(DAT_003b7ebc, DAT_003a6f98, part, part, self->recs3[index].id, DAT_003a6fb4);
+    if (self->model != 0) {
+        delete self->model;
+        self->model = 0;
     }
-    old = (int *)self->model;
-    if (old != (int *)0x0) {
-      delete ((ModelA *)(old));
-      self->model = 0;
+    B_00056b98 *model = (B_00056b98 *)FUN_00000bcc(REPLACE_MODEL_SIZE);
+    if (model != 0)
+        model = FUN_00096fb0(model);
+    self->model = model;
+    unsigned char loaded = FUN_00097110(model, 3, self->recs3[index].id, 0, 0);
+    ASSERT_LOADED(loaded, 2114);
+    if (!loaded && self->model != 0) {
+        delete self->model;
+        self->model = 0;
     }
-    model = FUN_00000bcc(REPLACE_MODEL_SIZE);
-    if (model != 0) {
-      model = FUN_00096fb0(model);
-    }
-    self->model = (void *)model;
-    model_arg = model;
-    loaded = FUN_00097110(model_arg,3,RecAt(&self->recs3, rec_off)->id,0,0);
-    if (!loaded) { FUN_00280834(DAT_003a6fb8, DAT_003a6fe4, DAT_003a6ff0, 2114); for (;;) {} }
-    if (!loaded && self->model) {
-      delete (ModelB *)self->model;
-      self->model = 0;
-    }
-
-    FUN_0001c73c(&DAT_003b7ebc);
-  }
+    FUN_0001c73c(DAT_003b7ebc);
 }

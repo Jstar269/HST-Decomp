@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00223c04 end=0x00223db0 symbol=FUN_00223c04 lang=c++ rodata=0x002c99e4 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the switch is on 'kind - 1' with a 'case -1:' sharing the default body, which gives retail's addiu -1 / addiu +1 table index); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): map one-based kinds to pane IDs and use the shared sentinel for no selection; exact match verified; names and types await human review. */
 #include "hst/dual_entry_pane.h"
 
 extern "C" {
@@ -42,9 +42,9 @@ extern "C" void FUN_00223c04(DualEntryPane *self, int key, int kind)
   case 0:
     id = 5;
     break;
-  case -1:
+  case DUAL_ENTRY_NONE:
   default:
-    id = -1;
+    id = DUAL_ENTRY_NONE;
     break;
   }
   FUN_00223de0(self);

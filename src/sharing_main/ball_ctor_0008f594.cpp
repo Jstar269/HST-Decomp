@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f594 end=0x0008f7c8 symbol=FUN_0008f594 lang=c++ */
-/* Reconstruction by an AI agent: port of ball_ctor_0008dd24.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/ball_ctor_0008dd24.cpp. */
+/* Reconstruction by an AI agent: port of ball_ctor_0008dd24.cpp from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): GetBallRadius of hst/ball.h, and a float constant in place of its bits; exact match verified; names and types await human review. MATCH-PENDING matching idiom: GetBallRadius() is used only here, for the order of the operands of one product. */
 #include "hst/ball.h"
 
 extern "C" {
@@ -32,12 +32,9 @@ extern const char DAT_00378934[];
 }
 struct Snd { virtual void s0(); virtual void s1(); virtual void s2(const char *, int, int, int, int, int); };
 struct Buf { unsigned char b[16] __attribute__((aligned(16))); float f; };
-static inline float Field110(const Ball *ball) { return ball->unk110; }
 
 /* Capacities reserved for the two vectors at the end of construction. */
 enum { BALL_VEC_A_RESERVE = 600, BALL_VEC_B_RESERVE = 2 };
-/* Bit pattern stored to unk440 (float 1/30). */
-enum { BALL_UNK440_INIT = 0x3d066e44 };
 
 extern "C" Ball *FUN_0008f594(Ball *ball)
 {
@@ -84,7 +81,7 @@ extern "C" Ball *FUN_0008f594(Ball *ball)
     FUN_0001c73c(&DAT_003b7ebc);
     FUN_0005625c(ball->sound, &buf);
     ball->unk440 = buf.f;
-    *(int *)&ball->unk440 = BALL_UNK440_INIT;
+    ball->unk440 = 0.03282f;
     FUN_0008f8c0(ball);
     ball->unk444 = 1;
     ball->unk21c = 3.0f;
@@ -92,7 +89,7 @@ extern "C" Ball *FUN_0008f594(Ball *ball)
     ball->unk224 = 0.98f;
     ball->unk228 = 0.65f;
     {
-        float scaled = Field110(ball) * ball->unk21c;
+        float scaled = GetBallRadius(ball) * ball->unk21c;
         FUN_0006f75c(scaled, scaled, ball->unk224, ball->obj448, 0);
     }
     if (ball->vecA.capacity < BALL_VEC_A_RESERVE)

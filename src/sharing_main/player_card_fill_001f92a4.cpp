@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001f92a4 end=0x001f977c symbol=FUN_001f92a4 lang=c++ */
-/* Reconstruction by an AI agent: port of player_card_fill_001eb000.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/player_card_fill_001eb000.cpp. */
+/* Reconstruction by an AI agent: port of player_card_fill_001eb000.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the marks are cleared directly instead of through a method; the pragma is a setting of the original project; exact match verified; names and types await human review. */
 #include "hst/char_param.h"
 #include "hst/rival_chara.h"
 
@@ -59,7 +59,6 @@ struct PlayerCards {
     int stat3[CARD_PLAYERS];            /* 0x380 */
     int stat4[CARD_PLAYERS];            /* 0x390 */
     int marks[CARD_PLAYERS][CARD_MARKS]; /* 0x3a0 */
-    int &Mark(int p, unsigned n) { return marks[p][n]; }
 };
 
 extern "C" {
@@ -145,7 +144,7 @@ extern "C" void FUN_001f92a4(PlayerCards *self, int i, bool doubles)
     self->stat3[i] = FUN_00171154(param, &state);
     self->stat4[i] = FUN_001710b4(param, &state);
     for (unsigned j = 0; j < CARD_MARKS; ++j)
-        self->Mark(i, j) = 0;
+        self->marks[i][j] = 0;
     FUN_002273b8(self->marks[i], self->id[i], self->special[i], chara.s68);
     CardOrder order = DAT_00396024;
     int card = i + (doubles ? 2 : 0);

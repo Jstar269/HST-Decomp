@@ -2,6 +2,7 @@
 #ifndef HST_STAGE_OBJ_H
 #define HST_STAGE_OBJ_H
 
+#include "hst/model.h"
 #include "hst/types.h"
 #include "hst/vec.h"
 
@@ -12,7 +13,11 @@ enum {
   STAGE_MODE_FORWARD = 4    /* forward the call to the global object */
 };
 
-#define STAGE_ENTRY_TABLE_BASE 0x4e8  /* word index of the entry pointer table inside the global table */
+/* The entry table inside the global object. */
+typedef struct StageEntryHost {
+  char pad0000[0x13a0];
+  MotionModel **entry[1];  /* 0x13a0 extent unknown */
+} StageEntryHost;
 
 typedef struct StageObj {
   void *vtbl;             /* 0x00 */
@@ -32,7 +37,7 @@ typedef struct StageObj {
   char padED[3];
   int mode;               /* 0xf0 */
   int unkf4;              /* 0xf4 */
-  void **entry;           /* 0xf8 points at the entry pointer inside the global table */
+  MotionModel **entry;     /* 0xf8 taken from StageEntryHost.entry */
   char padfc[4];
   char data100[0x50];     /* 0x100 */
   char data150[0xf0];     /* 0x150 */

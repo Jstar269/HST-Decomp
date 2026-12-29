@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00132454 end=0x001324b0 symbol=FUN_00132454 lang=c++ */
-/* Clone of src/eboot/copy_values_001271e4.cpp (hstclone.py tag s10200333g2r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Clone of src/eboot/copy_values_001271e4.cpp (hstclone.py tag s10200333g2r1s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): use the returned vector member; exact match verified; names and types await human review. */
 class Unit {
 public:
     virtual void v0();
@@ -44,12 +43,17 @@ public:
     float values[4];
 };
 
-extern "C" char *FUN_0009573c(Unit *);
+struct UnitData {
+    char pad00[0x20];
+    float values[4];
+};
+
+extern "C" UnitData *FUN_0009573c(Unit *);
 
 extern "C" void FUN_00132454(Unit *self)
 {
     if (self->Check() != 0) return;
-    float *src = (float *)(FUN_0009573c(self) + 0x20);
+    float *src = FUN_0009573c(self)->values;
 
     self->values[0] = src[0];
     self->values[1] = src[1];

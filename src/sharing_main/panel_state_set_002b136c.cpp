@@ -1,46 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002b136c end=0x002b16c0 symbol=FUN_002b136c lang=c++ */
-/* Clone of src/eboot/panel_state_set_002a1f60.cpp (hstclone.py tag c21sn4s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idioms: switch on a local copy of the new state with cases 0,1,2 in source order [tests come out 2,1,0], the case-0 virtual call is m1(1) because a1 already holds 1 from the previous compare, the lerp re-reads the rectangle field through a char* view so it is not CSE'd, the two Vec4 args are declared b then a); names and types await human review. */
-struct Rect {
-  short s0, s2;
-  short x4, y6, x8, y10;
-};
+/* Clone of src/eboot/panel_state_set_002a1f60.cpp with the addresses of this module; corrected by an AI agent (Claude Code, claude-opus-5-6): the rectangle's bounds are read by name, its middle by a small helper; exact match verified; names and types await human review. */
+#include "hst/letter_ui.h"
+
 struct Vec4 {
   float x, y, z, w;
 } __attribute__((aligned(16)));
-struct Child {
-  virtual void m0();
-  virtual void m1(int v);
-};
-struct Bar {
-  char pad0[0x20];
-  float f20;
-  char pad1[0x60 - 0x24];
-  float f60;
-};
 struct Glob {
   char pad0[0xc];
-  int f0c;
+  int unk0c;
   char pad1[0x52 - 0x10];
-  unsigned char b52;
-};
-struct Obj {
-  int state;
-  int prev;
-  int f8;
-  Child *c0c;
-  Child *c10;
-  Child *c14;
-  Child *c18;
-  void *w1c;
-  void *w20;
-  void *w24;
-  Rect *r28;
-  Rect *r2c;
-  int pad30;
-  short s34;
-  short s36;
-  float f38;
+  unsigned char unk52;
 };
 
 extern "C" {
@@ -51,60 +20,65 @@ void FUN_0006433c(Glob *, float);
 void FUN_000646f4(Glob *, Vec4 *, Vec4 *, int, int, int, float, float);
 }
 
-extern "C" void FUN_002b136c(Obj *self, int ns)
+/* Middle of a rectangle. */
+static inline short CenterX(const LetterRect *r) { return (r->left + r->right) / 2; }
+static inline short CenterY(const LetterRect *r) { return (r->top + r->bottom) / 2; }
+
+/* Switches the panel to a new state and shows/hides its parts for it. */
+extern "C" void FUN_002b136c(LetterUi *self, int new_state)
 {
   self->prev = self->state;
-  self->state = ns;
-  self->f8 = 0;
+  self->state = new_state;
+  self->unk08 = 0;
   int st = self->state;
   switch (st) {
-  case 0:
-    self->c0c->m1(1);
+  case LETTER_STATE_0:
+    self->model->m1(1);
     {
       Glob *g = DAT_003daec4;
-      g->f0c = 0;
-      g->b52 = 0;
+      g->unk0c = 0;
+      g->unk52 = 0;
     }
     break;
-  case 1:
+  case LETTER_STATE_1:
     if (self->prev != 1) {
       if (self->prev == 0) {
-        ((Bar *)self->c0c)->f60 = 120.0f;
-        FUN_00108558(self->c0c);
+        self->model->x = 120.0f;
+        FUN_00108558(self->model);
       }
-      self->c0c->m1(0);
-      self->c10->m1(0);
-      self->c14->m1(1);
-      self->c18->m1(1);
-      FUN_00105470(self->w1c, 0);
-      FUN_00105470(self->w20, 1);
-      FUN_00105470(self->w24, 1);
-      FUN_00105470(self->r28, 1);
+      self->model->m1(0);
+      self->key10->m1(0);
+      self->key20->m1(1);
+      self->key30->m1(1);
+      FUN_00105470(self->assign10, 0);
+      FUN_00105470(self->assign20, 1);
+      FUN_00105470(self->assign30, 1);
+      FUN_00105470(self->letter, 1);
       Glob *g = DAT_003daec4;
-      g->f0c = 0;
-      g->b52 = 0;
+      g->unk0c = 0;
+      g->unk52 = 0;
     }
     break;
-  case 2: {
-    self->f38 = 0;
-    self->s34 = (self->r2c->x4 + self->r2c->x8) / 2;
-    self->s36 = (self->r2c->y6 + self->r2c->y10) / 2;
-    Rect *r = self->r28;
-    float t = self->f38;
-    short mx = (r->x4 + r->x8) / 2;
-    r->x4 = (short)(int)((float)mx + t * (float)(*(short *)((char *)r + 4) - mx));
-    r->x8 = (short)(int)((float)mx + t * (float)(*(short *)((char *)r + 8) - mx));
-    short my = (r->y6 + r->y10) / 2;
-    r->y6 = (short)(int)((float)my + t * (float)(*(short *)((char *)r + 6) - my));
-    r->y10 = (short)(int)((float)my + t * (float)(*(short *)((char *)r + 10) - my));
-    self->c0c->m1(0);
-    self->c10->m1(1);
-    self->c14->m1(1);
-    self->c18->m1(1);
-    FUN_00105470(self->w1c, 1);
-    FUN_00105470(self->w20, 1);
-    FUN_00105470(self->w24, 1);
-    FUN_0006433c(DAT_003daec4, 1.0f + ((Bar *)self->c0c)->f20);
+  case LETTER_STATE_2: {
+    self->blend = 0;
+    self->unk34 = CenterX(self->envelope);
+    self->unk36 = CenterY(self->envelope);
+    LetterRect *r = self->letter;
+    float t = self->blend;
+    short mx = CenterX(r);
+    r->left = (short)(mx + t * (r->left - mx));
+    r->right = (short)(mx + t * (r->right - mx));
+    short my = CenterY(r);
+    r->top = (short)(my + t * (r->top - my));
+    r->bottom = (short)(my + t * (r->bottom - my));
+    self->model->m1(0);
+    self->key10->m1(1);
+    self->key20->m1(1);
+    self->key30->m1(1);
+    FUN_00105470(self->assign10, 1);
+    FUN_00105470(self->assign20, 1);
+    FUN_00105470(self->assign30, 1);
+    FUN_0006433c(DAT_003daec4, 1.0f + self->model->unk20);
     Vec4 b;
     Vec4 a;
     a.w = 0.75f;

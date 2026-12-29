@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002815c4 end=0x002817e0 symbol=FUN_002815c4 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c) corrected by an AI agent: matching idiom: signed-char constants for high-bit byte fields; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag gen-a1/v0c), corrected by an AI agent (Codex, gpt-6.3-astra): shared the typed initialization of both slot records and their UTF-8 defaults; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/slot_block.h"
 
@@ -32,65 +32,45 @@ extern u32 * FUN_000149a8();
 extern NameSource * FUN_0018c9f4();
 extern int FUN_002b78f8();
 
-/* Resets the records of slots 1 and 2 to defaults and gives both the chosen name. */
+static inline void InitSlotRecord(SlotRec *rec)
+{
+  rec->unk00 = 0;
+  rec->unk03 = 0;
+  rec->unk01 = 0;
+  rec->unk25 = 0;
+  rec->unk26 = 0;
+  rec->unk27 = 0;
+  rec->unk28 = 0;
+  rec->unk2c = SLOT_ID_NONE;
+  rec->unk30 = SLOT_ID_NONE;
+  rec->unk34 = SLOT_REC_DEFAULT_SCALE;
+  rec->unk38 = 10;
+  rec->unk39 = 0;
+  rec->unk3c = 0;
+  /* Default UTF-8 name, followed by the letter P. */
+  rec->name[0] = (signed char)0xe3;
+  rec->name[1] = (signed char)0x81;
+  rec->name[2] = (signed char)0xbf;
+  rec->name[3] = (signed char)0xe3;
+  rec->name[4] = (signed char)0x82;
+  rec->name[5] = (signed char)0x93;
+  rec->name[6] = (signed char)0xe3;
+  rec->name[7] = (signed char)0x83;
+  rec->name[8] = (signed char)0x86;
+  rec->name[9] = (signed char)0xe3;
+  rec->name[10] = (signed char)0x83;
+  rec->name[11] = (signed char)0x8b;
+  rec->name[12] = 0x50;
+}
+
 void FUN_002815c4(SlotBlockOwner *self)
 {
   NameSource *src;
   u32 seed;
   u8 *text;
-  
-  self->block.slots[1].rec.unk00 = 0;
-  self->block.slots[1].rec.unk03 = 0;
-  self->block.slots[1].rec.unk01 = 0;
-  self->block.slots[1].rec.unk25 = 0;
-  self->block.slots[1].rec.unk26 = 0;
-  self->block.slots[1].rec.unk27 = 0;
-  self->block.slots[1].rec.unk28 = 0;
-  self->block.slots[1].rec.unk2c = SLOT_ID_NONE;
-  self->block.slots[1].rec.unk30 = SLOT_ID_NONE;
-  self->block.slots[1].rec.unk34 = SLOT_REC_DEFAULT_SCALE;
-  self->block.slots[1].rec.unk38 = 10;
-  self->block.slots[1].rec.unk39 = 0;
-  self->block.slots[1].rec.unk3c = 0;
-  self->block.slots[1].rec.name[0] = (signed char)0xe3;
-  self->block.slots[1].rec.name[1] = (signed char)0x81;
-  self->block.slots[1].rec.name[2] = (signed char)0xbf;
-  self->block.slots[1].rec.name[3] = (signed char)0xe3;
-  self->block.slots[1].rec.name[4] = (signed char)0x82;
-  self->block.slots[1].rec.name[5] = (signed char)0x93;
-  self->block.slots[1].rec.name[6] = (signed char)0xe3;
-  self->block.slots[1].rec.name[7] = (signed char)0x83;
-  self->block.slots[1].rec.name[8] = (signed char)0x86;
-  self->block.slots[1].rec.name[9] = (signed char)0xe3;
-  self->block.slots[1].rec.name[10] = (signed char)0x83;
-  self->block.slots[1].rec.name[11] = (signed char)0x8b;
-  self->block.slots[1].rec.name[12] = 0x50;
-  self->block.slots[2].rec.unk00 = 0;
-  self->block.slots[2].rec.unk03 = 0;
-  self->block.slots[2].rec.unk01 = 0;
-  self->block.slots[2].rec.unk25 = 0;
-  self->block.slots[2].rec.unk26 = 0;
-  self->block.slots[2].rec.unk27 = 0;
-  self->block.slots[2].rec.unk28 = 0;
-  self->block.slots[2].rec.unk2c = SLOT_ID_NONE;
-  self->block.slots[2].rec.unk30 = SLOT_ID_NONE;
-  self->block.slots[2].rec.unk34 = SLOT_REC_DEFAULT_SCALE;
-  self->block.slots[2].rec.unk38 = 10;
-  self->block.slots[2].rec.unk39 = 0;
-  self->block.slots[2].rec.unk3c = 0;
-  self->block.slots[2].rec.name[0] = (signed char)0xe3;
-  self->block.slots[2].rec.name[1] = (signed char)0x81;
-  self->block.slots[2].rec.name[2] = (signed char)0xbf;
-  self->block.slots[2].rec.name[3] = (signed char)0xe3;
-  self->block.slots[2].rec.name[4] = (signed char)0x82;
-  self->block.slots[2].rec.name[5] = (signed char)0x93;
-  self->block.slots[2].rec.name[6] = (signed char)0xe3;
-  self->block.slots[2].rec.name[7] = (signed char)0x83;
-  self->block.slots[2].rec.name[8] = (signed char)0x86;
-  self->block.slots[2].rec.name[9] = (signed char)0xe3;
-  self->block.slots[2].rec.name[10] = (signed char)0x83;
-  self->block.slots[2].rec.name[11] = (signed char)0x8b;
-  self->block.slots[2].rec.name[12] = 0x50;
+
+  InitSlotRecord(&self->block.slots[1].rec);
+  InitSlotRecord(&self->block.slots[2].rec);
   self->block.slots[1].rec.unk25 = 1;
   self->block.slots[2].rec.unk25 = 1;
   self->block.slots[1].rec.unk00 = 1;

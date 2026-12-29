@@ -1,8 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000f79b8 end=0x000f7e30 symbol=FUN_000f79b8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly, starting from an earlier Ghidra-shaped near-miss draft (lane fm11), retyped; exact match verified; names and types await human review. MATCH-PENDING matching idiom: `(HudMainPane *)operator new(sizeof(HudMainPane))` then `if (main) main = ctor(main, 0)`: the pane class is polymorphic with an out-of-line constructor, and `new HudMainPane(0)` gives a saved-register form instead. */
+/* Reconstruction by an AI agent from the disassembly, starting from an earlier Ghidra-shaped near-miss draft (lane fm11), retyped; corrected by an AI agent (Claude Code, claude-opus-5-6): the main pane is made with its constructor, and the flag of the pane is called hidden, which is what it means; exact match verified; names and types await human review. */
 #include "hst/hud_manager.h"
 
 #pragma opt_unroll_loops off
+#pragma exceptions off
 
 extern "C" {
 extern const HudPoint DAT_002c0c74[];
@@ -25,7 +26,6 @@ HudPane6c *FUN_000f13e8(HudPane6c *);
 HudPane70 *FUN_000f1828(HudPane70 *);
 HudBank *FUN_000f2024(HudBank *);
 HudPane78 *FUN_000f2410(HudPane78 *);
-HudMainPane *FUN_000f31e0(HudMainPane *, int);
 HudPane88 *FUN_000f5ba8(HudPane88 *);
 HudPane8c *FUN_000f7558(HudPane8c *);
 HudPane90 *FUN_000f7680(HudPane90 *);
@@ -49,38 +49,37 @@ extern "C" void FUN_000f79b8(HudManager *self)
         if (p) p = FUN_000f7680(p);
         self->pane90 = p;
     }
-    HudMainPane *main = (HudMainPane *)operator new(sizeof(HudMainPane));
-    if (main) main = FUN_000f31e0(main, 0);
+    HudMainPane *main = new HudMainPane(0);
     self->main = main;
     main->Start();
     HudPane58 *p58 = new HudPane58;
     if (p58) p58 = FUN_000ee6d4(p58);
     self->pane58 = p58;
     FUN_00103628(p58, 1);
-    p58->shown = 1;
+    p58->hidden = 1;
     if (self->unk156 != 0) {
         HudPane60 *p = new HudPane60;
         if (p) p = FUN_000eed74(p);
         self->pane60 = p;
         FUN_00103628(p, 1);
-        p->shown = 1;
+        p->hidden = 1;
     } else {
         HudPane5c *p = new HudPane5c;
         if (p) p = FUN_000eea78(p);
         self->pane5c = p;
         FUN_00103628(p, 1);
-        p->shown = 1;
+        p->hidden = 1;
     }
     HudPane64 *p64 = new HudPane64;
     if (p64) p64 = FUN_000eef78(p64);
     self->pane64 = p64;
     FUN_00103628(p64, 1);
-    p64->shown = 1;
+    p64->hidden = 1;
     HudPane68 *p68 = new HudPane68;
     if (p68) p68 = FUN_000efe28(p68);
     self->pane68 = p68;
     FUN_00103628(p68, 1);
-    p68->shown = 1;
+    p68->hidden = 1;
     p68->unk94 = 0;
     HudPane6c *p6c = new HudPane6c;
     if (p6c) p6c = FUN_000f13e8(p6c);

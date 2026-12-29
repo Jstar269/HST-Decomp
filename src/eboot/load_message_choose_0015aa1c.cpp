@@ -1,7 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015aa1c end=0x0015b66c symbol=FUN_0015aa1c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
 /* Chooses the hint that is shown while the game loads (the texts call it "Loadmes Calc"): collects the hints whose
    conditions fit in three lists (forced, not seen yet, seen), then takes the heaviest forced one or draws one. */
+#include "hst/player_setup.h"
 #define LookedUpdate FUN_0015d0f0
 #define HintGet FUN_0015cce8
 #define HasItem FUN_0022bfcc
@@ -65,12 +66,6 @@ struct Hint {
 struct Profile {
     char pad0000[0x1380];
     int matches;            /* 0x1380 */
-};
-
-struct PlayerSetup {
-    char pad00[0x22];
-    short racket;           /* 0x22 */
-    char pad24[0x120 - 0x24];
 };
 
 struct Options {
@@ -214,7 +209,7 @@ extern "C" int FUN_0015aa1c(LoadMessages *self)
         met |= NEED_LEVEL_6;
     if (level >= 7)
         met |= NEED_LEVEL_7;
-    if (((PlayerSetup *)&OPTIONS)[CurrentPlayer()].racket / 10 == 50)
+    if (((PlayerSetup *)&OPTIONS)[CurrentPlayer()].unk22 / 10 == 50)
         met |= NEED_RACKET;
     if (matches >= 10)
         met |= NEED_TEN_MATCHES;

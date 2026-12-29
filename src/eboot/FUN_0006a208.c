@@ -1,23 +1,28 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0006a208 end=0x0006a254 symbol=FUN_0006a208 lang=c99 */
-/* Clone of src/sharing_main/FUN_0006b76c.c (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/sharing_main/FUN_0006b76c.c (hstclone.py tag c20r) corrected by an AI agent (Codex, gpt-6.3-astra): looked up an object in the resource tree and checked its end sentinel; exact match verified; names and types await human review. */
+#include "hst/tree_map.h"
 
-extern u32 DAT_00331c28;
-extern void FUN_0006b200();
+typedef struct {
+  TreeMap assets;
+  char buffer[0xc];
+  TreeMap objects;
+} ResourceManager;
 
-u32 FUN_0006a208(u32 param_1)
+extern ResourceManager *DAT_00331c28;
+extern void FUN_0006b200(TreeNode **, TreeMap *, const int *);
+
+u32 FUN_0006a208(int id)
 {
-  u32 uVar1;
-  int local_4;
-  u32 local_8;
-  
-  local_8 = param_1;
-  FUN_0006b200(&local_4,DAT_00331c28 + 0x1c,&local_8);
-  if (local_4 == DAT_00331c28 + 0x20) {
-    uVar1 = 0;
+  u32 value;
+  TreeNode *node;
+  int key;
+
+  key = id;
+  FUN_0006b200(&node, &DAT_00331c28->objects, &key);
+  if (node == (TreeNode *)&DAT_00331c28->objects.root) {
+    value = 0;
+  } else {
+    value = node->value;
   }
-  else {
-    uVar1 = *(u32 *)(local_4 + 0x10);
-  }
-  return uVar1;
+  return value;
 }

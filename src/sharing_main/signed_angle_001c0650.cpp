@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001c0650 end=0x001c0984 symbol=FUN_001c0650 lang=c++ */
-/* Clone of src/eboot/signed_angle_001b25bc.cpp (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: `p4 = p4 ? p4 : &G->v1d0` (a ternary keeps the null test's else-first layout and duplicated first load), Vec4 temporaries declared in frame order and copied field by field, distance test written `d2 >= r*r` (c.nge.s), inline Clamp(const float &v, const float &lo, const float &hi) { return v < lo ? lo : (v > hi ? hi : v); } with the global read directly in the arguments; names and types await human review. */
+/* Clone of src/eboot/signed_angle_001b25bc.cpp (hstclone.py tag c21sn6s), corrected by an AI agent (Codex, gpt-6.3-astra): documented how the reference position supplies a missing origin for the projected angle; exact match verified; names and types await human review. */
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));

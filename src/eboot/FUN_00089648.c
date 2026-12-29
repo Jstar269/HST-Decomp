@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00089648 end=0x00089724 symbol=FUN_00089648 lang=c99 rodata=0x2be858 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. matching idiom: enumerate the full dense case range (0..24) so MWCC emits the 25-entry jump table, and place .rodata (rodata=0x2be858) so the table address matches; write the case-4 test as nested positive conditions. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the event cases using the session count and typed event flags; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/member_session.h"
 

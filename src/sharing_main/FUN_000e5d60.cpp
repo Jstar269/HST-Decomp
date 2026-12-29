@@ -1,44 +1,52 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000e5d60 end=0x000e5e64 symbol=FUN_000e5d60 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* The byte clear [this+0x5c, this+0xc0) is an inline loop whose count 0xc0 - (p - this) MWCC leaves unfolded (rolled/8x-unrolled with the 0x7fffffff guard); matching idiom: the pointer is bumped in the body, the counter declared after it; the abs is a ternary (an if gives bgezl). */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_000e1798.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the members from 0x5c to the end are cleared by a small inline Clear(p, size) whose size is end minus start; the absolute value by an inline Abs(); exact match verified; names and types await human review. */
 struct Ref {
-  char pad0[0x18];
-  short s18;
-  char pad1[0x30 - 0x1a];
-  int f30;
-};
-struct Obj {
-  virtual void s0();
-  virtual void s1();
-  virtual void s2();
-  virtual void s3();
-  virtual void s4();
-  virtual void s5(int);
-  char pad0[0x3c - 4];
-  Ref *ref;
-  char pad1[0x5c - 0x40];
-  char tail[0x60 - 0x5c];
-  char f60;
-  char f61;
-  char pad2[0x74 - 0x62];
-  float f74;
-  char pad3[0x90 - 0x78];
-  int f90;
-  char pad4[0xc0 - 0x94];
+    char pad00[0x18];
+    short unk18;
+    char pad1a[0x30 - 0x1a];
+    int unk30;
 };
 
-extern "C" void FUN_000e5d60(Obj *self)
+struct Scene {
+    virtual void unkVirtual0();
+    virtual void unkVirtual1();
+    virtual void unkVirtual2();
+    virtual void unkVirtual3();
+    virtual void unkVirtual4();
+    virtual void unkVirtual5(int);
+    char pad04[0x3c - 4];
+    Ref *ref;           /* 0x3c */
+    char pad40[0x5c - 0x40];
+    int unk5c;          /* 0x5c first of the members that are cleared together */
+    bool unk60;
+    bool unk61;
+    char pad62[0x74 - 0x62];
+    float unk74;
+    char pad78[0x90 - 0x78];
+    int unk90;
+    char pad94[0xc0 - 0x94];
+};
+
+static inline void Clear(void *start, int size)
 {
-  char *p = (char *)self + 0x5c;
-  int n = 0xc0 - (p - (char *)self);
-  int i = 0;
-  for (; i < n; i++)
-    *p++ = 0;
-  self->f60 = 1;
-  self->s5(self->ref->f30);
-  self->f61 = 1;
-  int v = self->ref->s18;
-  v = v < 0 ? -v : v;
-  self->f90 = v;
-  self->f74 = 1.0f;
+    char *p = (char *)start;
+
+    for (int i = 0; i < size; i++)
+        *p++ = 0;
+}
+
+static inline int Abs(int value)
+{
+    return value < 0 ? -value : value;
+}
+
+/* Clears everything from unk5c to the end of the object and starts from the values of `ref`. */
+extern "C" void FUN_000e5d60(Scene *self)
+{
+    Clear(&self->unk5c, (int)sizeof(Scene) - ((char *)&self->unk5c - (char *)self));
+    self->unk60 = true;
+    self->unkVirtual5(self->ref->unk30);
+    self->unk61 = true;
+    self->unk90 = Abs(self->ref->unk18);
+    self->unk74 = 1.0f;
 }

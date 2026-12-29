@@ -1,7 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00263fa0 end=0x0026417c symbol=__ct__10C_00263fa0Fv lang=c++ */
-/* Clone of src/eboot/ctor_light_setup_00253afc.cpp (hstclone.py tag s10170158a1r2s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: constructor of a class with 16-byte Vec4 members whose ctor/copy ctor/operator=/4-float ctor are out-of-line (symbols __ct__4Vec4Fv, __ct__4Vec4Fffff, __ct__4Vec4FRC4Vec4, __as__4Vec4FRC4Vec4 = 0x57344, 0x6de18, 0x4c644, 0x54330); the 4-element zero loop is a do/while over f60[i] (a for loop is unrolled). */
+/* Clone of src/eboot/ctor_light_setup_00253afc.cpp (hstclone.py tag s10170158a1r2s), corrected by an AI agent (Codex, gpt-6.3-astra): documented how the constructor sets the view center, light directions and colors; exact match verified; names and types await human review. */
 struct Vec4 {
   float x, y, z, w;
   Vec4();

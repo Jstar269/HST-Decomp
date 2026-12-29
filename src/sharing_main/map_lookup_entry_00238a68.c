@@ -1,52 +1,21 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00238a68 end=0x00238b68 symbol=FUN_00238a68 lang=c99 */
-/* Clone of src/eboot/map_lookup_entry_002294f4.c (hstclone.py tag u6fr1s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: structured if/else ladder sharing common return variable, ternary map end check; exact match verified; names and types await human review. */
-extern void *DAT_002d10cc;
-extern void *DAT_002d10d0;
-extern void *DAT_002d10d4;
+/* Clone of src/eboot/map_lookup_entry_002294f4.c (hstclone.py tag u6fr1s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the map node and the text bank have their types, and the bank lookup is the shared TextGet; exact match verified; names and types await human review. */
+#include "hst/tree_map.h"
+#define HST_TEXT_BANK_SHARING
+#include "hst/text_bank_lookup.h"
 
 extern void FUN_00238ddc(void *out, void *map, void *key);
 
-struct Sub8 {
-  char pad[8];
-  int size;
-};
-
-struct Entry {
-  void **array;
-  int count;
-  int pad;
-};
-
-struct Context {
-  char pad[4];
-  int f4;
-  struct Sub8 *f8;
-  struct Entry *entries;
-};
-
-void *FUN_00238a68(void *map, struct Context *ctx, int key_val, int index)
+/* Finds the group id for key_val in the name tree, then returns string index of that group in the bank. */
+const char *FUN_00238a68(TreeMap *map, TextBank *bank, int key_val, int index)
 {
   int key = key_val;
-  void *it[2];
-  
-  FUN_00238ddc(it, map, &key);
-  int id = (it[0] != (char *)map + 4) ? *(int *)((char *)it[0] + 0x10) : -1;
+  TreeNode *it[2];
 
-  if (ctx != 0) {
-    if (id >= 0) {
-      void *res;
-      if (ctx->f4 == 0) {
-        res = &DAT_002d10d4;
-      } else if (id < 0 || id >= ctx->f8->size) {
-        res = &DAT_002d10d0;
-      } else if (index < 0 || index >= ctx->entries[id].count) {
-        res = &DAT_002d10cc;
-      } else {
-        res = ctx->entries[id].array[index];
-      }
-      return res;
-    }
+  FUN_00238ddc(it, map, &key);
+  int id = (it[0] != (TreeNode *)&map->root) ? it[0]->value : -1;
+  if (bank != 0 && id >= 0) {
+    return TextGet(bank, id, index);
   }
   return 0;
 }

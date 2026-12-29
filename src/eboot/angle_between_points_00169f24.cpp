@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00169f24 end=0x0016a000 symbol=FUN_00169f24 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: dy is first loaded from p1->y and then overwritten by p2->y - dy, which fixes the load order and the f2/f3 numbering); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified (MATCH-PENDING matching idiom: dy is first loaded from p1->y and then overwritten by p2->y - dy, which fixes the load order and the f2/f3 numbering; 80 other forms, among them differences of vectors, inline functions for the difference and for the angle, and compound assignments, load p2->y first); names and types await human review. */
 struct Vec4 { float x, y, z, w; Vec4() {} Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
 extern "C" void FUN_00022434(Vec4 *, const Vec4 *, const Vec4 *);
 extern "C" float FUN_000224d8(Vec4 *, Vec4 *);

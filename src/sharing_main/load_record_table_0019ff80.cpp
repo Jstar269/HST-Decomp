@@ -1,49 +1,67 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0019ff80 end=0x001a00e8 symbol=FUN_0019ff80 lang=c++ */
-/* Clone of src/eboot/load_record_table_00193770.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (wip near miss loader_0019ff80 as hint); exact match verified; matching notes: ok is set only on the success path (a size mismatch returns 0 and still frees the buffer), and the array-new helper FUN_000008d8 takes the element ctor ADDRESS as a `void *` second parameter (`&DAT_0008ede8`); names and types await human review. */
-extern int DAT_003eaa70;
-extern int DAT_00388afc;
-extern unsigned char DAT_00388c00;
-extern char DAT_0008ede8;
-extern "C" int FUN_0004cd8c(int, void *, int, int);
-extern "C" void FUN_00011090(void *, void *, int);
-extern "C" void *FUN_00000bcc(unsigned int);
-extern "C" int FUN_00000a90(int);
-extern "C" int FUN_000008d8(int, void *, int, int, int);
-extern "C" void FUN_000104e0(int);
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the file and the table are records with their members in place of offsets, and the file is released through an inline function; exact match verified; names and types await human review. */
+/* Loads the table of records from its file unless it is there already. Returns 1 when it was loaded now, 0 otherwise,
+   also when the size of the file does not fit its count. */
+struct Record {
+    int words[39];
+};
 
-extern "C" int FUN_0019ff80(void) {
+struct RecordFile {
+    int count;
+    Record records[1];
+};
+
+struct RecordTable {
+    int count;
+    Record *records;
+
+    RecordTable() : count(0), records(0) {}
+};
+
+extern "C" {
+extern RecordTable *DAT_003eaa70;
+extern const char *DAT_00388afc;
+extern unsigned char DAT_00388c00;
+extern char DAT_0008ede8;               /* the constructor of a record */
+RecordFile *FUN_0004cd8c(const char *path, int *size, int align, int mode);
+void FUN_00011090(void *to, const void *from, int bytes);
+void *FUN_00000a90(unsigned size);
+Record *FUN_000008d8(void *memory, void *constructor, void *destructor, unsigned size, unsigned count);
+void FUN_000104e0(void *file);
+}
+
+void *operator new(unsigned size) throw();
+
+static inline void FileFree(void *file)
+{
+    if (file != 0)
+        FUN_000104e0(file);
+}
+
+extern "C" int FUN_0019ff80(void)
+{
     int size;
     int count;
-    int ok = 0;
+    int loaded = 0;
+
     if (DAT_003eaa70 == 0) {
-        int h = FUN_0004cd8c(DAT_00388afc, &size, 16, 1);
-        if (h != 0) {
-            FUN_00011090(&count, (void *)h, 4);
-            if (size == count * 156 + 4) {
-                int *p = (int *)FUN_00000bcc(8);
-                if (p != 0) {
-                    p[0] = 0;
-                    p[1] = 0;
-                }
-                DAT_003eaa70 = (int)p;
-                if (p != 0) {
-                    int n = count;
-                    int mem = FUN_00000a90(n * 156 + 16);
-                    mem = FUN_000008d8(mem, &DAT_0008ede8, 0, 156, n);
-                    ((int *)DAT_003eaa70)[1] = mem;
-                    ((int *)DAT_003eaa70)[0] = count;
-                    FUN_00011090((void *)((int *)DAT_003eaa70)[1], (void *)(h + 4), count * 156);
-                    if (DAT_00388c00 != 0) {
+        RecordFile *file = FUN_0004cd8c(DAT_00388afc, &size, 16, 1);
+        if (file != 0) {
+            FUN_00011090(&count, file, sizeof(file->count));
+            if (size == count * (int)sizeof(Record) + 4) {
+                DAT_003eaa70 = new RecordTable;
+                if (DAT_003eaa70 != 0) {
+                    DAT_003eaa70->records = FUN_000008d8(FUN_00000a90(count * sizeof(Record) + 16), &DAT_0008ede8, 0,
+                                                         sizeof(Record), count);
+                    DAT_003eaa70->count = count;
+                    FUN_00011090(DAT_003eaa70->records, file->records, count * sizeof(Record));
+                    if (DAT_00388c00 != 0)
                         DAT_00388c00 = 0;
-                    }
-                    ok = 1;
+                    loaded = 1;
                 }
             }
-            if (h != 0) {
-                FUN_000104e0(h);
-            }
+            FileFree(file);
         }
     }
-    return ok;
+    return loaded;
 }

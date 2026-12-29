@@ -1,13 +1,15 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005f1e8 end=0x0005f230 symbol=FUN_0005f1e8 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the object is the MotionModel of hst/model.h and the casts are gone; exact match verified; names and types await human review. */
+#include "hst/model.h"
 
-extern void FUN_0005d98c(int, float);
-extern void FUN_00055798(int, int);
+extern void FUN_0005d98c(Motion *motion, float frame);
+extern void FUN_00055798(Model *self, void *data);
 
-void FUN_0005f1e8(int param_1, int param_2)
+/* Brings the motion to its frame and draws the model. */
+void FUN_0005f1e8(MotionModel *self, void *data)
 {
-  if (*(int *)(param_1 + 0xa4) != 0) {
-    FUN_0005d98c(*(int *)(param_1 + 0xa4), *(float *)(param_1 + 0xc8));
+  if (self->motion != 0) {
+    FUN_0005d98c(self->motion, self->frame);
   }
-  FUN_00055798(param_1, param_2);
+  FUN_00055798(&self->model, data);
 }

@@ -1,19 +1,20 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b9b0c end=0x001b9d10 symbol=FUN_001b9b0c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Matching idioms: the camera is a class with a virtual destructor on a 4-byte non-polymorphic base (vptr at +4, deleting dtor via lw t9,8(t9)); DAT_0030ebf4 is passed as an array to const char * parameters, which keeps retail's lui/addiu at both call sites; the success branch is `cam != 0 && F() != 0`. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use Court and the camera model holder, and by an AI agent (Claude Code, claude-opus-5-6): declare the allocator with its unsigned size; exact match verified; names and types await human review. */
+#include "hst/court.h"
+#include "hst/model_holder.h"
 extern "C" {
 void FUN_00000020(char *);
 void FUN_00000028(void);
 int FUN_0001342c(void);
 int FUN_000143b0(char *, const char *, ...);
 void FUN_0001ca58(const char *, char *);
-void *FUN_00000bcc(int);
+void *FUN_00000bcc(unsigned size);
 void *FUN_000492e4(void *, int);
 void FUN_000493fc(void *, int, char *);
 void FUN_0001cb88(const char *);
 int FUN_000494d0(float, void *, int, int);
 void FUN_00059084(void *, int);
-extern int DAT_003402a0;
+extern Court *DAT_003402a0;
 extern unsigned char DAT_003386b8;
 extern char DAT_0030ebf4[];
 extern char DAT_002e9bc0;
@@ -25,7 +26,7 @@ extern char *DAT_002e9b70[];
 }
 
 struct CamBase {
-    int x;
+    ModelHolder *model;
 };
 struct Cam : CamBase {
     virtual ~Cam();
@@ -51,11 +52,11 @@ extern "C" void FUN_001b9b0c(PrevCam *p, int eval)
     int idx;
     int n;
     int cnt;
-    void *obj;
+    ModelHolder *obj;
     void *mem;
 
     FUN_00000020(&DAT_002e9bc0);
-    idx = *(int *)(DAT_003402a0 + 0x1364);
+    idx = DAT_003402a0->mode;
     if (eval != 0)
         n = 1;
     else
@@ -90,9 +91,9 @@ extern "C" void FUN_001b9b0c(PrevCam *p, int eval)
     FUN_0001cb88(DAT_0030ebf4);
     if (p->cam != 0 && FUN_000494d0(65533.0f, p->cam, 0, 1) != 0) {
         p->f40 = 0;
-        obj = *(void **)p->cam;
+        obj = p->cam->model;
         FUN_00059084(obj, -1);
-        *(float *)((char *)obj + 0xd0) = *(float *)((char *)obj + 0xc4);
+        obj->unkd0 = obj->unkc4;
     } else {
         p->f40 = 1;
     }

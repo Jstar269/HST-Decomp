@@ -66,4 +66,70 @@ typedef struct ChrSelScreen {
   char arrC[CHRSEL_ELEM_SIZE * CHRSEL_ELEM_COUNT];/* 0x29a0 */
 } ChrSelScreen;
 
+typedef struct ChrSelSettings {
+  char pad00[0x6c];
+  float unk6c;
+} ChrSelSettings;
+
+typedef struct MenuData {
+  char pad00[0xae];
+  unsigned char unkae;
+  char padaf[0x4c9];
+  void *buffer;
+} MenuData;
+
+typedef struct MenuDataOwner {
+  char pad00[0x3c];
+  MenuData *data;
+} MenuDataOwner;
+
+#ifndef __cplusplus
+struct ChrSelPanel {
+  char pad00[0x12d];
+  unsigned char unk12d;
+};
+#endif
+
+typedef struct MenuValues {
+  short a, b, c, d;
+} MenuValues;
+
+typedef struct MenuSelection {
+  MenuValues values;
+  unsigned char unk08;
+  unsigned char unk09;
+  unsigned char unk0a;
+} MenuSelection;
+
+typedef struct MenuIndexData {
+  char pad00[4];
+  float unk04;
+} MenuIndexData;
+
+typedef struct SelectionMenu {
+  char pad00[0x178];
+  unsigned unk178;
+  char pad17c[0x3e8 - 0x17c];
+  MenuIndexData *(*getIndexData)(unsigned);
+  MenuSelection *(*getSelection)(unsigned, unsigned);
+  char pad3f0[0x550 - 0x3f0];
+  unsigned (*unk550)(unsigned);
+  char pad554[4];
+  unsigned (*unk558)(void);
+  char pad55c[0x584 - 0x55c];
+  int unk584;
+  char pad588[0x59c - 0x588];
+  unsigned char unk59c;
+  char pad59d[1];
+  MenuSelection current;
+  MenuSelection previous;
+  char pad5b6[6];
+  int count;
+  int *indices;
+  char pad5c4[0x63b - 0x5c4];
+  unsigned char marks1[640];
+  unsigned char marks2[640];
+  unsigned char marks3[640];
+} SelectionMenu;
+
 #endif

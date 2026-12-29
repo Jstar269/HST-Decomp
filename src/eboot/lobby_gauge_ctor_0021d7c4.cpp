@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021d7c4 end=0x0021da3c symbol=__ct__10C_0021d7c4Fv lang=c++ data=0x002f0814 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002f0814-0x002f086c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): type the pane members; corrected by an AI agent (Claude Code, claude-opus-5-6): use PaneList members and index both tables in plain loops; exact match verified; names and types await human review. Data: its string literals (2 strings, 0x002f0814-0x002f086c) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+
+#include "hst/inp_panes.h"
 #include "hst/parts_pane.h"
 
 /* Sub-layout page with a virtual Show(int) in slot 1. */
@@ -29,14 +31,14 @@ struct B_00102e38 {
 /* Lobby gauge: two layouts (gaugelay.lay and its highlight variant), their pages and items, and the owned
    parts pane. The layout is mirrored by LobbyGauge in hst/lobby_gauge.h. */
 struct C_0021d7c4 : B_00102e38 {
-    Obj *pages[3];
-    Item *items[19];
-    Obj *pages2[3];
-    Item *items2[9];
-    int saved4[9];          /* copies of item halfword 4 of items2 */
-    int saved8[9];          /* halfword 8 */
-    int saved6[9];          /* halfword 6 */
-    int savedA[9];          /* halfword 0xa */
+    PANE_LIST(Obj *, pages, 3);
+    PANE_LIST(Item *, items, 19);
+    PANE_LIST(Obj *, pages2, 3);
+    PANE_LIST(Item *, items2, 9);
+    PANE_LIST(int, saved4, 9);          /* copies of item halfword 4 of items2 */
+    PANE_LIST(int, saved8, 9);          /* halfword 8 */
+    PANE_LIST(int, saved6, 9);          /* halfword 6 */
+    PANE_LIST(int, savedA, 9);          /* halfword 0xa */
     PartsPane *gauge;
     int unk170;
     B_00102e38 pane;
@@ -80,63 +82,34 @@ C_0021d7c4::C_0021d7c4() : gauge(0), unk170(0), handle(-1)
     FUN_00103540(DAT_002eff88 + 10.0f, this);
     FUN_00104118(&pane, "data/menu/lobby/lobbyinpane/gaugelay_HL.lay", 0);
     FUN_00103540(DAT_002eff88 + 10.0f, &pane);
-    int base = (int)this;
-    {
-        int i = 0;
-        char **n = PTR_002f0644;
-        int off = 0;
-        do {
-            Obj *o = FUN_001039d8(this, *n, 0);
-            *(Obj **)(base + off + 0x54) = o;
-            i++;
-            n++;
-            off += 4;
-        } while (i < 3);
+    for (int i = 0; i < 3; i++) {
+        Obj *o = FUN_001039d8(this, PTR_002f0644[i], 0);
+        this->pages[i] = o;
     }
-    {
-        int i = 0;
-        Lookup *l = DAT_002f0694;
-        int off = 0;
-        do {
-            Item *it = FUN_001026b8(this->pages[l->layer], l->name);
-            *(Item **)(base + off + 0x60) = it;
-            if (it != 0)
-                l->value = it->unk24;
-            i++;
-            l++;
-            off += 4;
-        } while (i < 19);
-    }
-    {
-        int i = 0;
-        char **n = PTR_002f0778;
-        int off = 0;
-        do {
-            Obj *o = FUN_001039d8(&pane, *n, 0);
-            *(Obj **)(base + off + 0xac) = o;
-            (*(Obj **)(base + off + 0xac))->Show(1);
-            i++;
-            n++;
-            off += 4;
-        } while (i < 3);
-    }
-    {
-        int i = 0;
-        Lookup *l = DAT_002f07a8;
-        int off = 0;
-        do {
-            Item *it = FUN_001026b8(this->pages2[l->layer], l->name);
-            *(Item **)(base + off + 0xb8) = it;
+    for (int i = 0; i < 19; i++) {
+        Lookup *l = &DAT_002f0694[i];
+        int layer = l->layer;
+        Item *it = FUN_001026b8(this->pages[layer], l->name);
+        this->items[i] = it;
+        if (it != 0)
             l->value = it->unk24;
-            *(int *)(base + off + 0xdc) = (*(Item **)(base + off + 0xb8))->s4;
-            *(int *)(base + off + 0x100) = (*(Item **)(base + off + 0xb8))->s8;
-            *(int *)(base + off + 0x124) = (*(Item **)(base + off + 0xb8))->s6;
-            *(int *)(base + off + 0x148) = (*(Item **)(base + off + 0xb8))->sA;
-            (*(Item **)(base + off + 0xb8))->color = 0x80ffffff;
-            i++;
-            l++;
-            off += 4;
-        } while (i < 9);
+    }
+    for (int i = 0; i < 3; i++) {
+        Obj *o = FUN_001039d8(&pane, PTR_002f0778[i], 0);
+        this->pages2[i] = o;
+        this->pages2[i]->Show(1);
+    }
+    for (int i = 0; i < 9; i++) {
+        Lookup *l = &DAT_002f07a8[i];
+        int layer = l->layer;
+        Item *it = FUN_001026b8(this->pages2[layer], l->name);
+        this->items2[i] = it;
+        l->value = it->unk24;
+        this->saved4[i] = this->items2[i]->s4;
+        this->saved8[i] = this->items2[i]->s8;
+        this->saved6[i] = this->items2[i]->s6;
+        this->savedA[i] = this->items2[i]->sA;
+        this->items2[i]->color = 0x80ffffff;
     }
     unk1d4 = 95.0f;
     unk1e5 = 0;

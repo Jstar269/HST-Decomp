@@ -1,27 +1,29 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00051ad8 end=0x00051b88 symbol=FUN_00051ad8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent: restored the receiver argument; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag sh2/v0) corrected by an AI agent (Codex, gpt-6.3-astra): store the handle, signed dimensions and reciprocals; exact match verified; names and types await human review. */
+#include "hst/inp_panes.h"
+
 #include "hst/types.h"
 
 extern int FUN_0004fdb4(void *,int,int,int);
 extern int FUN_000507f0(void *,int,int);
 extern int FUN_00050848(void *,int,int);
-extern void FUN_00051c6c(u32);
+extern void FUN_00051c6c(ImageMetrics *);
 extern u32 DAT_003ba4b0;
 
-void FUN_00051ad8(int param_1,u32 param_2,u32 param_3)
+void FUN_00051ad8(ImageMetrics *self,u32 param_2,u32 param_3)
 {
-  u32 uVar1;
-  
-  FUN_00051c6c(param_1);
+  int uVar1;
+
+  FUN_00051c6c(self);
   uVar1 = FUN_0004fdb4(&DAT_003ba4b0,param_2,0,param_3);
-  *(u32 *)(param_1 + 4) = uVar1;
+  self->handle = uVar1;
   {
-    int value = *(int *)(param_1 + 4);
+    int value = self->handle;
     uVar1 = FUN_000507f0(&DAT_003ba4b0,value,0);
   }
-  *(u32 *)(param_1 + 8) = uVar1;
-  uVar1 = FUN_00050848(&DAT_003ba4b0,*(u32 *)(param_1 + 4),0);
-  *(u32 *)(param_1 + 0xc) = uVar1;
-  *(float *)(param_1 + 0x10) = 1.0f / (float)*(int *)(param_1 + 8);
-  *(float *)(param_1 + 0x14) = 1.0f / (float)*(int *)(param_1 + 0xc);
+  self->width = uVar1;
+  uVar1 = FUN_00050848(&DAT_003ba4b0,self->handle,0);
+  self->height = uVar1;
+  self->invWidth = 1.0f / (float)self->width;
+  self->invHeight = 1.0f / (float)self->height;
 }

@@ -1,11 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d8608 end=0x000d887c symbol=FUN_000d8608 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; matching idiom: the entry array is indexed `[(unsigned)i]` so MWCC recomputes i*32 each pass instead of adding an induction register; exact match verified; names and types await human review. */
-/* Effect.cpp (same file as FUN_000d841c, assert "p.locus"): for each of the four players with a record,
-   records seven bone translation rows (FUN_00055d60 bone matrices) into the player's locus ring
-   (FUN_000ef83c), deleting the locus when FUN_000b6770 says the player no longer qualifies or when the
-   player state is 6, and creating it through FUN_000d841c otherwise. The record step is one static
-   inline expanded twice (two sets of seven Mat4 locals, as retail); the release is the usual
-   `if (p) { delete p; p = 0; }` (virtual deleting dtor, slot 0). */
+/* Reconstruction by an AI agent (port of src/eboot/effect_update_locus_000d4918.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): early continues, the entry through a getter with an unsigned index, the locus deleted with the shared SafeDelete(), which has its own test; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the last null test of the locus is written twice, before SafeDelete() and in it (retail has both; 2 words short with one). */
+#include "hst/safe_delete.h"
+
 struct Vec4 {
     float x, y, z, w;
 } __attribute__((aligned(16)));
@@ -44,7 +40,8 @@ struct Ent {
 
 struct Effect {
     char pad0[0x48];
-    Ent *ents;
+    Ent *ents;              /* one for each player */
+    Ent *GetEnt(unsigned player) const { return &ents[player]; }
 };
 
 extern Game *DAT_003e19f0;
@@ -69,42 +66,27 @@ static inline void Record(Ent *e, Model *m)
     FUN_000ef83c(e->locus, &m0.r3, &m1.r3, &m2.r3, &m3.r3, &m4.r3, &m5.r3, &m6.r3);
 }
 
+/* One step: each player with a record gets a locus while FUN_000b6770 says so; state 6 ends it. */
 extern "C" void FUN_000d8608(Effect *self)
 {
-    int i;
-    Player *pl;
-    Rec *rec;
-    Ent *e;
-
-    for (i = 0; i < 4; i++) {
-        pl = DAT_003e19f0->players[i];
-        if (pl != 0) {
-            rec = pl->rec;
-            if (rec != 0) {
-                e = &self->ents[(unsigned)i];
-                if (e->locus != 0) {
-                    Record(e, rec->model);
-                    if (FUN_000b6770(pl) == 0) {
-                        if (e->locus) {
-                            delete e->locus;
-                            e->locus = 0;
-                        }
-                    }
-                } else {
-                    if (FUN_000b6770(pl) != 0) {
-                        FUN_000d841c(self, i);
-                        if (e->locus != 0) {
-                            Record(e, rec->model);
-                        }
-                    }
-                }
-                if (pl->state == 6 && e->locus != 0) {
-                    if (e->locus) {
-                        delete e->locus;
-                        e->locus = 0;
-                    }
-                }
-            }
+    for (int i = 0; i < 4; i++) {
+        Player *pl = DAT_003e19f0->players[i];
+        if (pl == 0)
+            continue;
+        Rec *rec = pl->rec;
+        if (rec == 0)
+            continue;
+        Ent *e = self->GetEnt(i);
+        if (e->locus != 0) {
+            Record(e, rec->model);
+            if (FUN_000b6770(pl) == 0)
+                SafeDelete(e->locus);
+        } else if (FUN_000b6770(pl) != 0) {
+            FUN_000d841c(self, i);
+            if (e->locus != 0)
+                Record(e, rec->model);
         }
+        if (pl->state == 6 && e->locus != 0)
+            SafeDelete(e->locus);
     }
 }

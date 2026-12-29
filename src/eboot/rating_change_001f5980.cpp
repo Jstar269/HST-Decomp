@@ -1,5 +1,7 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001f5980 end=0x001f6108 symbol=FUN_001f5980 lang=c++ helpers=FUN_001ef3f8@0x001ef3f8-0x001ef424 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the setup of a player comes from hst/player_setup.h; exact match verified; names and types await human review. */
+#include "hst/player_setup.h"
+
 typedef unsigned char u8;
 
 struct Tag {};
@@ -28,12 +30,6 @@ struct RatingChange {
     IntVec reasons; /* 0x28 message of each bonus */
     int unk34;      /* 0x34 */
     u8 unk38;       /* 0x38 */
-};
-
-struct PlayerSetup {
-    char pad00[0x18];
-    short chara;    /* 0x18 */
-    char pad1a[0x120 - 0x1a];
 };
 
 struct CharaParam {

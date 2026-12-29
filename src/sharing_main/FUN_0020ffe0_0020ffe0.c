@@ -1,18 +1,23 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0020ffe0 end=0x00210050 symbol=FUN_0020ffe0 lang=c99 */
-/* Clone of src/eboot/FUN_00201810_00201810.c (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the helper parameters and passed the first field by address; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/FUN_00201810_00201810.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: typed the helper parameters and passed the first field by address; readability pass; exact match verified; names and types await human review. */
+#include "hst/menu_rec.h"
 
-extern void FUN_0022687c(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6);
-extern void FUN_002268dc();
+extern void FUN_0022687c(void *rec, int x0, int y0, int x1, int y1, int steps);
+extern void FUN_002268dc(void *rec, u32 colorNoAlpha, u32 color, int steps);
 
-struct Ref_718 { char pad[0x718]; int field; };
+/* The menu object's record array starts at 0x718. */
+typedef struct MenuRecs {
+  char pad00[0x718];
+  Rec8c recs[MENU_REC_COUNT];
+} MenuRecs;
 
-void FUN_0020ffe0(int param_1)
+/* Starts the entrance moves of records 0 and 2 and the color fade of record 8. */
+void FUN_0020ffe0(MenuRecs *obj)
 {
-  FUN_0022687c(&((struct Ref_718 *)param_1)->field,*(short *)(param_1 + 0x720) + -0xf0,(int)*(short *)(param_1 + 0x722),
-               (int)*(short *)(param_1 + 0x720),(int)*(short *)(param_1 + 0x722),6);
-  FUN_0022687c((void *)((char *)param_1 + 0x830),(int)*(short *)(param_1 + 0x838),*(short *)(param_1 + 0x83a) + 0x88,
-               (int)*(short *)(param_1 + 0x838),(int)*(short *)(param_1 + 0x83a),6);
-  FUN_002268dc(param_1 + 0xb78,*(u32 *)(param_1 + 0xb98) & 0xffffff,*(u32 *)(param_1 + 0xb98),6);
+  FUN_0022687c(&obj->recs[0], obj->recs[0].x - 0xf0, obj->recs[0].y,
+               obj->recs[0].x, obj->recs[0].y, 6);
+  FUN_0022687c(&obj->recs[2], obj->recs[2].x, obj->recs[2].y + 0x88,
+               obj->recs[2].x, obj->recs[2].y, 6);
+  FUN_002268dc(&obj->recs[8], obj->recs[8].color & 0xffffff, obj->recs[8].color, 6);
 }

@@ -1,6 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00288208 end=0x00288350 symbol=FUN_00288208 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the first motion track target for both dialogue objects; exact match verified; names and types await human review. */
 /* Virtual slot 11 gates on mode 4; the count<1 arm calls slots 8 and 9 and releases two sound/handle objects, the other arm queues a 0x34 record through 0x289544 (insert into the circular list whose sentinel node sits at +0x68). The Key tail word is copied by the callee but never written here. */
+
+#include "hst/actor_state.h"
 
 enum { MODE_ACTIVE = 4, RECORD_TAG_QUEUED = 0x34 };
 
@@ -39,8 +41,8 @@ struct Obj {
     char pad04[0x60];
     int size;       /* 0x64 list header: count, then the sentinel */
     Node sentinel;  /* 0x68 */
-    char *obj_a;    /* 0x70 */
-    char *obj_b;    /* 0x74 */
+    TrackController *obj_a;    /* 0x70 */
+    TrackController *obj_b;    /* 0x74 */
 };
 
 extern "C" void FUN_00288208(Obj *self, void *target, int index, unsigned flag, int count)
@@ -50,12 +52,12 @@ extern "C" void FUN_00288208(Obj *self, void *target, int index, unsigned flag, 
     if (count < 1) {
         self->m8(target, index == 0);
         self->m9(index - 1);
-        char *a = self->obj_a;
+        TrackController *a = self->obj_a;
         if (flag != 0) {
-            char *b = self->obj_b;
+            TrackController *b = self->obj_b;
             float z;
-            if (*(char **)(a + 0xf4) != 0)
-                z = *(float *)(**(char ***)(a + 0xf4) + 8);
+            if (a->tracks[0].ref != 0)
+                z = a->tracks[0].ref->target->f8;
             else
                 z = 0.0f;
             FUN_00058f38(a, z, -1);

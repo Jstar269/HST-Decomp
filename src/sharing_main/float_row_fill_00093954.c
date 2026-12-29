@@ -1,47 +1,40 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00093954 end=0x00093a28 symbol=FUN_00093954 lang=c99 */
-/* Clone of src/eboot/float_row_fill_00091cbc.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag s256b) corrected by an AI agent: the 7-float table as float pointer, the three float arguments of FUN_0006f75c (EABI float regs), the >= 0 test, and the local order (pointer before offset) for the saved registers; exact match verified; names and types await human review. */
-#include "hst/types.h"
-typedef int code();
-extern float DAT_00378ad4;
-extern int * FUN_000008d8(int *param_1,code *param_2,code *param_3,int param_4,u32 param_5);
-extern int FUN_00000a90();
-extern void FUN_0006f75c(u32 *param_1,int param_2,float param_3,float param_4,float param_5);
-extern void FUN_0006f680();
-extern void FUN_0006f6ec();
+/* Clone of src/eboot/float_row_fill_00091cbc.c (hstclone.py tag clean-twin-20261227): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the entries have the type of model_set.h, the table address and the mode are two variables; exact match verified; names and types await human review. */
+#include "hst/model_set.h"
 
-void FUN_00093954(int param_1)
+#define ARRAY_HEADER_SIZE 16 /* room that the array constructor keeps in front of the elements */
+
+extern float DAT_00378ad4[]; /* float scale table */
+extern void *FUN_000008d8(void *block,void *ctor,void *dtor,int elemSize,int count);
+extern void *FUN_00000a90(unsigned int size);
+extern void FUN_0006f75c(BlobShadow *entry,int mode,float width,float depth,float alpha);
+extern BlobShadow *FUN_0006f680(BlobShadow *entry);
+extern BlobShadow *FUN_0006f6ec(BlobShadow *entry,short flag);
+
+/* Build the entry table on first use, then (re)initialise every entry from the float table. */
+void FUN_00093954(ModelSet *self)
 {
-  int uVar1;
-  u32 uVar4;
-  float *pfVar3;
-  int iVar2;
-  float fVar5;
-  float fVar6;
+  int mode;
+  u32 index;
+  float alpha;
+  float size;
 
-  if (*(int *)(param_1 + 0x24) == 0) {
-    uVar1 = FUN_00000a90(0x48);
-    uVar1 = (int)(FUN_000008d8((int *)(uVar1),(code *)(FUN_0006f680),(code *)(FUN_0006f6ec),8,7));
-    *(int *)(param_1 + 0x24) = uVar1;
+  if (self->entries == 0) {
+    void *block = FUN_00000a90(MSET_ENTRY_COUNT * sizeof(BlobShadow) + ARRAY_HEADER_SIZE);
+    self->entries = FUN_000008d8(block,FUN_0006f680,FUN_0006f6ec,sizeof(BlobShadow),MSET_ENTRY_COUNT);
   }
-  if (*(int *)(param_1 + 0x28) >= 0) {
-    uVar4 = 0;
-    pfVar3 = (float *)&DAT_00378ad4;
-    iVar2 = 0;
-    do {
-      fVar6 = *pfVar3;
-      if (*(int *)(param_1 + 0x28) == 0) {
-        uVar1 = 2;
-        fVar5 = 0.5f;
+  if (self->level >= 0) {
+    for (index = 0; index < MSET_ENTRY_COUNT; index++) {
+      size = DAT_00378ad4[index];
+      if (self->level == 0) {
+        mode = 2;
+        alpha = 0.5f;
       }
       else {
-        uVar1 = 1;
-        fVar5 = 1.0f;
+        mode = 1;
+        alpha = 1.0f;
       }
-      FUN_0006f75c((u32 *)(*(int *)(param_1 + 0x24) + iVar2),uVar1,fVar6,fVar6,fVar5);
-      uVar4 = uVar4 + 1;
-      pfVar3 = pfVar3 + 1;
-      iVar2 = iVar2 + 8;
-    } while (uVar4 < 7);
+      FUN_0006f75c(&self->entries[index],mode,size,size,alpha);
+    }
   }
 }

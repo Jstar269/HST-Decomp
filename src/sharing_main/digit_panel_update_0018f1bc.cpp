@@ -1,193 +1,180 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018f1bc end=0x0018f598 symbol=FUN_0018f1bc lang=c++ */
-/* Clone of src/eboot/digit_panel_update_00182ac8.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (starting from a near-miss draft of lane ol3), restructured by an AI agent; exact match verified; matching idiom: the first reset loop keeps byte-offset induction variables (`(char *)self + (off20 + 0xd98)`) so the group bases are not folded into displacements; names and types await human review. */
-struct Widget {
-    virtual void m0();
-    virtual void SetVisible(int);
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the numbered icons, the skill labels and the gauges are the arrays that ability_panel_update_001826b8.cpp fills, in place of byte offsets, and the gauges hold floats; exact match verified; names and types await human review. */
+/* Updates the panel of a character on the select screen for the item the cursor is on: the marks of a free place, the
+   abilities, or empty gauges when the item cannot be chosen, and the two digits of the number of the page. */
+enum {
+    ABILITY_COUNT = 5, SKILL_COUNT = 4,
+    ITEM_TENS = 172, ITEM_ONES = 173, ITEM_PLAIN = 174, ITEM_OUTFIT = 179, ITEM_SKILL = 206,
+    ID_NONE = 0x7fff, ID_RANDOM = 0x7ffe
 };
 
-struct Num {
-    char pad[0x24];
-    int value;
-    int base;
-    void Set(int v)
+struct Icon {
+    char pad00[0x24];
+    int frame;              /* 0x24 */
+    int shownFrame;         /* 0x28 */
+    void SetFrame(int n)
     {
-        value = v;
-        base = v;
+        frame = n;
+        shownFrame = n;
     }
 };
 
-struct Entry {
-    char pad[8];
-    unsigned char f8;
-    unsigned char f9;
-    unsigned char fa;
-    unsigned char fb;
-    unsigned char fc;
+extern "C" void FUN_00105470(Icon *icon, int hidden);
+
+struct IconItem {
+    Icon *icon;             /* 0x00 */
+    int baseFrame;          /* 0x04 */
+    char pad08[0x14 - 8];
+};
+
+struct Widget {
+    virtual void slot0();
+    virtual void Hide(int hidden);
+};
+
+struct Label {
+    Icon *icon;
+    Widget *text;
+    int color;
+};
+
+struct Gauge {
+    float value;
+    int shown;
+};
+
+struct SelectView {
+    char pad0000[0x34];
+    Widget *mark0;          /* 0x0034 */
+    Widget *mark1;          /* 0x0038 */
+    char pad003c[0x44 - 0x3c];
+    IconItem items[215];    /* 0x0044 */
+    char pad1110[0x1150 - 0x1110];
+    Label skills[SKILL_COUNT]; /* 0x1150 */
+    char pad1180[0x118c - 0x1180];
+    Gauge gauges[4][ABILITY_COUNT]; /* 0x118c plain, gain, full, current */
+};
+
+struct ListItem {
+    char pad00[8];
+    unsigned char locked;   /* 0x08 */
+    unsigned char noNumber; /* 0x09 */
+    unsigned char unk0a;
+    unsigned char selected; /* 0x0b */
+    unsigned char hidden;   /* 0x0c */
     bool IsFree() const
     {
-        bool r;
-        if (f8 != 0 || fb != 0 || fc != 0)
-            r = false;
-        else
-            r = true;
-        return r;
+        if (locked != 0 || selected != 0 || hidden != 0)
+            return false;
+        return true;
     }
 };
 
-struct Row {
-    Entry **items;
-    int a, b;
+struct ListRow {
+    ListItem **items;
+    int size;
+    int capacity;
 };
 
 struct List {
-    int f0;
-    int sel;
-    int cur;
-    char padc[0x18 - 0xc];
-    Row *rows;
+    int unk00;
+    int column;             /* 0x04 */
+    int row;                /* 0x08 */
+    char pad0c[0x18 - 0xc];
+    ListRow *rows;          /* 0x18 */
 };
 
 struct Game {
-    char pad0[0x8c];
-    int f8c;
-    char pad90[1000 - 0x90];
-    void (*Select)(int);
-    unsigned short *(*GetRect)(int, int);
+    char pad000[0x8c];
+    int form;               /* 0x08c */
+    char pad090[0x3e8 - 0x90];
+    void (*GetAbility)(int id); /* 0x3e8 */
+    unsigned short *(*GetOutfit)(int id, int costume); /* 0x3ec */
     char pad3f0[0x538 - 0x3f0];
-    List *list;
+    List *list;             /* 0x538 */
     char pad53c[0x548 - 0x53c];
-    int (*GetA)(int);
+    int (*GetExtra)(int id); /* 0x548 */
     char pad54c[4];
-    int (*GetB)(int);
-};
-
-struct Item {
-    int a, b;
-    Num *n;
-    int base;
-    int c;
-};
-
-struct Group {
-    Item it[5];
-    void Reset(int i)
-    {
-        Item &x = it[i + 3];
-        x.n->base = x.n->value = x.base + 6;
-    }
-};
-
-struct Cell {
-    int v, u;
-};
-
-struct WRow {
-    Widget *w;
-    int a, b;
-};
-
-struct Self {
-    char pad0[0x34];
-    Widget *w34;
-    Widget *w38;
-    char pad3c[0xd98 - 0x3c];
-    Group grp[8];
-    char pad10b8[0x1154 - 0x10b8];
-    WRow rows[4];
-    char pad1184[0x118c - 0x1184];
-    Cell cells[4][5];
+    int (*GetCostume)(int id); /* 0x550 */
 };
 
 extern "C" {
 Game *FUN_00177e98();
-void FUN_00105470(Num *, int);
-void FUN_0018edac(Self *, int, unsigned short, unsigned short, unsigned short, unsigned short, int);
+void FUN_0018edac(SelectView *, int id, unsigned short costume, unsigned short face, unsigned short racket,
+                  unsigned short extra, int withParts);
 }
 
-#define LOOKUP(fn) \
-    Game *g = FUN_00177e98(); \
-    int r; \
-    if (id != 0x7fff && id != 0x7ffe) \
-        r = g->fn(id); \
-    else \
-        r = 0; \
-    return r;
-
-static inline int GetA(int id)
+static inline int GetExtra(int id)
 {
-    LOOKUP(GetA)
+    Game *game = FUN_00177e98();
+    if (id != ID_NONE && id != ID_RANDOM)
+        return game->GetExtra(id);
+    return 0;
 }
 
-static inline int GetB(int id)
+static inline int GetCostume(int id)
 {
-    LOOKUP(GetB)
+    Game *game = FUN_00177e98();
+    if (id != ID_NONE && id != ID_RANDOM)
+        return game->GetCostume(id);
+    return 0;
 }
 
-extern "C" void FUN_0018f1bc(Self *self, int id)
+extern "C" void FUN_0018f1bc(SelectView *self, int id)
 {
-    List *l = FUN_00177e98()->list;
-    Entry *e = l->rows[l->cur].items[l->sel];
-    if (id == 0x7ffe || id == 0x7fff) {
-        self->w34->SetVisible(1);
-        self->w38->SetVisible(1);
-    } else if (!e->IsFree()) {
-        self->w34->SetVisible(0);
-        self->w38->SetVisible(0);
-        int i = 0;
-        int off20 = 0;
-        char *cp = (char *)self;
-        for (; i < 5; i++, off20 += 20, cp += 8) {
-            ((Cell *)(cp + 4492))->v = 0;
-            ((Cell *)(cp + 4532))->v = 0;
-            ((Cell *)(cp + 4572))->v = 0;
-            ((Cell *)(cp + 4612))->v = 0;
-            Item *x = (Item *)((char *)self + (off20 + 0xd98));
-            Item *y = (Item *)((char *)self + (off20 + 0xdfc));
-            int v = x[3].base + 6;
-            Num *n = x[3].n;
-            n->value = v;
-            n->base = v;
-            int w = y[3].base + 6;
-            Num *m = y[3].n;
-            m->value = w;
-            m->base = w;
+    List *list = FUN_00177e98()->list;
+    ListItem *item = list->rows[list->row].items[list->column];
+    if (id == ID_RANDOM || id == ID_NONE) {
+        self->mark0->Hide(1);
+        self->mark1->Hide(1);
+    } else if (!item->IsFree()) {
+        self->mark0->Hide(0);
+        self->mark1->Hide(0);
+        for (int i = 0; i < ABILITY_COUNT; i++) {
+            IconItem *plain = &self->items[i + ITEM_PLAIN];
+            IconItem *outfit = &self->items[i + ITEM_OUTFIT];
+            self->gauges[0][i].value = 0.0f;
+            self->gauges[1][i].value = 0.0f;
+            self->gauges[2][i].value = 0.0f;
+            self->gauges[3][i].value = 0.0f;
+            plain->icon->SetFrame(plain->baseFrame + 6);
+            outfit->icon->SetFrame(outfit->baseFrame + 6);
         }
-        for (int i = 0; i < 4; i++) {
-            self->rows[i].w->SetVisible(1);
-            FUN_00105470(self->grp[7].it[i].n, 1);
+        for (int i = 0; i < SKILL_COUNT; i++) {
+            self->skills[i].text->Hide(1);
+            FUN_00105470(self->items[i + ITEM_SKILL].icon, 1);
         }
     } else {
-        FUN_00177e98()->Select(id);
-        int a = GetA(id);
-        int b = GetB(id);
-        unsigned short *r = FUN_00177e98()->GetRect(id, b);
-        self->w34->SetVisible(0);
-        self->w38->SetVisible(0);
-        FUN_0018edac(self, id, r[0], r[1], r[2], r[3], a);
+        FUN_00177e98()->GetAbility(id);
+        int extra = GetExtra(id);
+        int costume = GetCostume(id);
+        unsigned short *outfit = FUN_00177e98()->GetOutfit(id, costume);
+        self->mark0->Hide(0);
+        self->mark1->Hide(0);
+        FUN_0018edac(self, id, outfit[0], outfit[1], outfit[2], outfit[3], extra);
     }
-    Num **d0 = &self->grp[0].it[1].n;
-    Num **d1 = &self->grp[0].it[2].n;
-    int n = FUN_00177e98()->f8c + 1;
-    int hi = n / 10;
-    int lo = n % 10;
-    if (e->f9) {
-        FUN_00105470(*d0, 1);
-        FUN_00105470(*d1, 1);
-    } else if (!e->IsFree()) {
-        FUN_00105470(*d0, 0);
-        (*d0)->value = (*d0)->base + 10;
-        FUN_00105470(*d1, 0);
-        (*d1)->value = (*d1)->base + 11;
-    } else if (hi != 0) {
-        FUN_00105470(*d0, 0);
-        (*d0)->value = (*d0)->base + hi;
-        FUN_00105470(*d1, 0);
-        (*d1)->value = (*d1)->base + lo;
+
+    IconItem *tens = &self->items[ITEM_TENS];
+    IconItem *ones = &self->items[ITEM_ONES];
+    int number = FUN_00177e98()->form + 1;
+    int high = number / 10;
+    int low = number % 10;
+    if (item->noNumber) {
+        FUN_00105470(tens->icon, 1);
+        FUN_00105470(ones->icon, 1);
+    } else if (!item->IsFree()) {
+        FUN_00105470(tens->icon, 0);
+        tens->icon->frame = tens->icon->shownFrame + 10;
+        FUN_00105470(ones->icon, 0);
+        ones->icon->frame = ones->icon->shownFrame + 11;
+    } else if (high != 0) {
+        FUN_00105470(tens->icon, 0);
+        tens->icon->frame = tens->icon->shownFrame + high;
+        FUN_00105470(ones->icon, 0);
+        ones->icon->frame = ones->icon->shownFrame + low;
     } else {
-        FUN_00105470(*d0, 0);
-        (*d0)->value = (*d0)->base + lo;
-        FUN_00105470(*d1, 1);
+        FUN_00105470(tens->icon, 0);
+        tens->icon->frame = tens->icon->shownFrame + low;
+        FUN_00105470(ones->icon, 1);
     }
 }
-

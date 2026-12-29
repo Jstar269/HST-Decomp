@@ -1,101 +1,87 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002a8de4 end=0x002a8fbc symbol=FUN_002a8de4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (restructured from the near miss wip/draft_002a8de4.cpp); exact match verified; matching idioms: null tests of the inlined member destructors written twice, the vector size read for shrink() through a cast; names and types await human review. */
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): items, part lists and int lists are classes with destructors; the arrays are indexed; objects are deleted with the macro that other sources use; exact match verified; names and types await human review. MATCH-PENDING matching idiom: f3124 is tested for null twice, in front of SAFE_DELETE and in it. */
 extern "C" {
 extern char DAT_00309f18;
-extern void FUN_00000788(...);
-extern void FUN_00000a00(...);
-extern int FUN_00049094(...);
-extern void FUN_00055e48(...);
-extern void FUN_0005ba00(...);
-extern void FUN_000b42f8(...);
-extern void FUN_00102ea4(...);
-extern void FUN_00053618(...);
+void FUN_00000788(void *, void *, int, int);
+void FUN_00000a00(void *);
+int FUN_00049094(int);
+void FUN_000b42f8(void *, int);
+void FUN_00102ea4(void *, int);
+void FUN_00053618();
 }
 struct VC_0 { virtual ~VC_0(); };
 struct Alloc {};
-struct Vec {
-  int **data;
+struct Motion { ~Motion(); };   /* the destructor is another function */
+struct ScreenPart { ~ScreenPart(); };   /* the destructor is another function */
+struct PartVecBase {
+  Motion **data;
   unsigned size;
-  void shrink(int n, Alloc) { size -= n; }
+  ~PartVecBase() { FUN_000b42f8(this, 0); }
 };
+struct PartVec : public PartVecBase {
+  void shrink(int n, Alloc) { size -= n; }
+  void clear() { shrink(size, Alloc()); }
+  ~PartVec() {}
+};
+
+/* Deletes an object and forgets it. The last screen part is tested once more before it, as in 0x00057648, 0x00057730 and
+   0x000561d4. */
+#define SAFE_DELETE(p) \
+    if ((p) != 0) {    \
+        delete (p);    \
+        (p) = 0;       \
+    }
+
 struct Item {
   VC_0 *f0;
-  Vec v;
+  PartVec parts;
+  ~Item()
+  {
+    FUN_00049094(1);
+    SAFE_DELETE(f0)
+    for (unsigned i = 0; i < parts.size; i++) {
+      SAFE_DELETE(parts.data[i])
+    }
+    parts.clear();
+  }
 };
-struct Vec3 { int **data; unsigned size; int cap; void shrink(int n, Alloc) { size -= n; } };
+
+struct IntVec {
+  int *data;
+  unsigned size;
+  unsigned cap;
+  void shrink(int n, Alloc) { size -= n; }
+  void clear() { shrink(size, Alloc()); }
+};
 
 struct Obj {
   void *vtbl;
   char pad04[0x30ec - 4];
-  Vec3 recs[2];
+  IntVec recs[2];
   Item *items[4];
   int pad3114[4];
-  int *f3124;
-  int *f3128[4];
+  ScreenPart *f3124;
+  ScreenPart *f3128[4];
 };
 
+/* Deleting destructor: deletes the four items and the five screen parts, empties the two lists, then the base. */
 extern "C" Obj *FUN_002a8de4(Obj *self, short flag)
 {
-  int i;
-  unsigned u;
-  Obj *pp;
-  int off;
-  Item *it;
   if (self != 0) {
     self->vtbl = &DAT_00309f18;
-    i = 0;
-    pp = self;
-    do {
-      it = pp->items[0];
-      if (it != 0) {
-        if (it != 0) {
-          FUN_00049094(1);
-          if (it->f0 != 0) {
-            delete it->f0;
-            it->f0 = 0;
-          }
-          u = 0;
-          if (it->v.size != 0) {
-            off = 0;
-            do {
-              int *e = *(int **)((char *)it->v.data + off);
-              if (e != 0) {
-                FUN_00055e48(e, 1);
-                *(int **)((char *)it->v.data + off) = 0;
-              }
-              u++;
-              off += 4;
-            } while (u < it->v.size);
-          }
-          {
-            int n = ((Vec *)&it->v)->size;
-            it->v.shrink(n, Alloc());
-          }
-          if (&it->v != 0 && &it->v != 0) {
-            FUN_000b42f8(&it->v, 0);
-          }
-          FUN_00000a00(it);
-        }
-        pp->items[0] = 0;
-      }
-      if (pp->f3128[0] != 0) {
-        FUN_0005ba00(pp->f3128[0], 1);
-        pp->f3128[0] = 0;
-      }
-      i++;
-      pp = (Obj *)((char *)pp + 4);
-    } while (i < 4);
-    if (self->f3124 != 0 && self->f3124 != 0) {
-      FUN_0005ba00(self->f3124, 1);
-      self->f3124 = 0;
+    for (int i = 0; i < 4; i++) {
+      SAFE_DELETE(self->items[i])
+      SAFE_DELETE(self->f3128[i])
     }
-    for (int j = 0; j < 2; j++) {
-      int n = self->recs[j].size;
-      self->recs[j].shrink(n, Alloc());
+    if (self->f3124 != 0) {
+      SAFE_DELETE(self->f3124)
     }
-    FUN_00000788((char *)self + 0x30ec, FUN_00053618, 12, 2);
+    for (int j = 0; j < 2; j++)
+      self->recs[j].clear();
+    FUN_00000788(self->recs, (void *)FUN_00053618, 12, 2);
     FUN_00102ea4(self, 0);
-    if (flag > 0) FUN_00000a00(self);
+    if (flag > 0)
+      FUN_00000a00(self);
   }
   return self;
 }

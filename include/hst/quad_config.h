@@ -8,4 +8,13 @@ typedef struct QuadConfig {
   int unk50; /* 0x50 index compared with the slot loop counter */
 } QuadConfig;
 
+#include "hst/entry_panel.h"
+
+typedef struct QuadScreen {
+    char pad00[0x30];
+    EntryItem items[78];     /* 0x30 */
+    EntryLabel labels[16];   /* 0x648 */
+    void *widget;            /* 0x708 */
+} QuadScreen;
+
 #endif

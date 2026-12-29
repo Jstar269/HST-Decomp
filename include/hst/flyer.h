@@ -49,7 +49,7 @@ struct FlyerModel {
     Track track[1];         /* 0x0f4 */
     char pad128[0x158 - 0x128];
     int firstTrack;         /* 0x158 */
-    volatile int lastTrack; /* 0x15c */
+    int lastTrack;          /* 0x15c */
     Mat4 *pose;             /* 0x160 */
     char pad164[0x1b0 - 0x164];
     bool IsDone() const;

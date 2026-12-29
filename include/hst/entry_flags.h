@@ -8,4 +8,9 @@ enum EntryFlagMask {
   ENTRY_FLAG_C = 4
 };
 
+typedef struct EntryFlagTable {
+  char pad00[0xc100];
+  unsigned char flags[256];
+} EntryFlagTable;
+
 #endif

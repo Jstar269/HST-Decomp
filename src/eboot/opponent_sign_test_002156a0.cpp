@@ -1,8 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002156a0 end=0x00215734 symbol=FUN_002156a0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (twin of src/sharing_main/opponent_sign_test_0022452c.cpp with the addresses substituted; matching idiom: the result `int r = 0;` is declared before the float local, which gives retail's a0/v1 address temporaries); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (twin of src/sharing_main/opponent_sign_test_0022452c.cpp with the addresses substituted); corrected by an AI agent (Codex, gpt-6.3-astra): describe the opponent zero and sign tests; exact match verified; names and types await human review. */
 /* Reads the float at +0x494 of the other player (players[side ^ 1] of the game object) and returns
    1 when it is zero, 2 when its sign agrees with the sign of the int at +0x58 of DAT_00338b44,
-   otherwise 0 (C++: the two comparison results are bools, masked with andi 0xff). */
+   otherwise 0. */
 struct Player { char pad[0x494]; float f494; };
 struct Game { char pad[0x70]; Player *players[2]; };
 struct Cfg { char pad[0x58]; int n; };

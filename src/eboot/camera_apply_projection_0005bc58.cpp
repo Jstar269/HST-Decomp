@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005bc58 end=0x0005c318 symbol=FUN_0005bc58 rodata=0x002bc530 bss=0x003313c8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): wrote the clean-up of the matrix rows as one helper that copies row 3 from its source, and read the rows of the identity matrix with one getter each; exact match verified; names and types await human review. */
 /* Camera apply: saves last frame's matrices, builds the GE viewport and scissor (clamped to the 480x272 screen limits
    at 0x2d0f78), the off-centre frustum (horizontal extent near * tan(fov/2), vertical extent scaled by height/width),
    the camera matrix (0x4d374) and the view basis, applies an optional mirror (a local static: the identity matrix
@@ -12,7 +12,10 @@ struct Vec4 {
 
 struct Mat4 {
     Vec4 r0, r1, r2, r3;
-    Vec4 Row(int i) const { return (&r0)[i]; }
+    Vec4 GetAxisX() const { return r0; }
+    Vec4 GetAxisY() const { return r1; }
+    Vec4 GetAxisZ() const { return r2; }
+    Vec4 GetPos() const { return r3; }
 };
 
 static inline Vec4 operator-(const Vec4 &v)
@@ -112,6 +115,19 @@ static inline float ClampMax(float v, const int &lim)
     return (v > lim) ? (float)lim : v;
 }
 
+/* Makes the rows of a matrix perpendicular and of length one: row 2 keeps its direction, row 1 is only the rough
+   up direction, row 3 is copied. */
+static inline void Orthonormalize(Mat4 *out, const Mat4 *in)
+{
+    FUN_00022518(&out->r2, &in->r2);
+    out->r2.w = 0.0f;
+    FUN_000224f8(&out->r0, &in->r1, &out->r2);
+    FUN_00022518(&out->r0, &out->r0);
+    out->r0.w = 0.0f;
+    FUN_000224f8(&out->r1, &out->r2, &out->r0);
+    out->r3 = in->r3;
+}
+
 extern "C" void FUN_0005bc58(Camera *cam)
 {
     float aspect = cam->viewH / cam->viewW;
@@ -144,16 +160,10 @@ extern "C" void FUN_0005bc58(Camera *cam)
     cam->view.r1 = cam->up;
     cam->view.r2 = cam->at;
     cam->view.r3 = cam->eye;
-    FUN_00022518(&cam->view.r2, &cam->view.r2);
-    cam->view.r2.w = 0.0f;
-    FUN_000224f8(&cam->view.r0, &cam->view.r1, &cam->view.r2);
-    FUN_00022518(&cam->view.r0, &cam->view.r0);
-    cam->view.r0.w = 0.0f;
-    FUN_000224f8(&cam->view.r1, &cam->view.r2, &cam->view.r0);
-    cam->view.r3 = cam->view.r3;
+    Orthonormalize(&cam->view, &cam->view);
     if (cam->mirror) {
-        static const LibMat4 s_mirror(-DAT_002bc410.Row(0), DAT_002bc410.Row(1), DAT_002bc410.Row(2),
-                                      DAT_002bc410.Row(3));
+        static const LibMat4 s_mirror(-DAT_002bc410.GetAxisX(), DAT_002bc410.GetAxisY(),
+                                      DAT_002bc410.GetAxisZ(), DAT_002bc410.GetPos());
         FUN_00022570(&cam->world, &s_mirror, &cam->world);
         cam->view = FUN_00052e18(&cam->world);
     }

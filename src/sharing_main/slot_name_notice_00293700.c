@@ -1,9 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00293700 end=0x00293a38 symbol=FUN_00293700 lang=c99 */
-/* Reconstruction by an AI agent: port of slot_name_notice_00282214.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); exact match verified; names and types await human review. Matching idiom: the id-reset loop walks an int pointer from the owner base (MATCH-PENDING matching idiom: table offset added at each store). */
-#define DAT_002c0e20 DAT_002d10d4
-#define DAT_002c0e1c DAT_002d10d0
-#define DAT_002c0e18 DAT_002d10cc
+/* Reconstruction by an AI agent: port of slot_name_notice_00282214.c from the other module, addresses and asserts taken from the disassembly (lane agy1224h3, Claude Sonnet 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): the ids are cleared by index in a plain loop; exact match verified; names and types await human review. */
 #include "hst/types.h"
+#define HST_TEXT_BANK_SHARING
 #include "hst/text_bank_lookup.h"
 
 typedef struct SlotState {
@@ -44,11 +42,6 @@ typedef struct Owner {
   char text[0x400];         /* 0x34d4 */
   u8 busy;                  /* 0x38d4 */
 } Owner;
-
-typedef struct SlotView {
-  char pad000[0x940];
-  SlotState s;
-} SlotView;
 
 extern char *DAT_003e1e04;
 extern char *DAT_003ea8e8;
@@ -128,14 +121,8 @@ void FUN_00293700(Owner *self, int idx)
       self->busy = 1;
   }
   FUN_000c0c80(DAT_003e1e04, idx);
-  {
-    u32 k = 0;
-    int *q = (int *)((char *)self + idx * (int)sizeof(SlotState));
-    do {
-      k++;
-      *(q + 0x940 / sizeof(int)) = -1;
-      q++;
-    } while (k < 4);
+  for (int k = 0; k < sizeof(self->slot[idx].ids) / sizeof(self->slot[idx].ids[0]); k++) {
+    self->slot[idx].ids[k] = -1;
   }
   self->slot[idx].unk10 = -1;
   self->slot[idx].unk14 = 0;

@@ -1,50 +1,24 @@
-/* HSTMATCH module=hstp_trans_main.prx start=0x00241b18 end=0x00241c08 symbol=FUN_00241b18 lang=c++ */
-/* Clone of src/eboot/release_child_arrays_00231a18.cpp (hstclone.py tag u4r4s): addresses substituted; exact match verified; names and types await human review. */
+/* HSTMATCH module=hstp_trans_main.prx start=0x00241b18 end=0x00241c08 symbol=__dt__13ChallengeMenuFv lang=c++ */
+/* Clone of src/eboot/release_child_arrays_00231a18.cpp (hstclone.py tag u4r4s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the typed members of challenge_menu.h, and plain loops over the widgets; written as the real destructor of the class; exact match verified; names and types await human review. */
 /* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: ordered the typed cursor and count locals to match both virtual cleanup walks; exact match verified; names and types await human review. */
-#include "hst/types.h"
+#include "hst/challenge_menu.h"
 
-extern "C" {
-extern u8 DAT_003b2b44;
-extern void FUN_00000a00(...);
-extern u32 * FUN_001087a8(...);
-}
-struct VC_0 { virtual ~VC_0(); };
-struct VC_1 { virtual ~VC_1(); };
+struct CharWidget { virtual ~CharWidget(); };
+struct ExtraWidget { virtual ~ExtraWidget(); };
 
-extern "C" u32 * FUN_00241b18(u32 *param_1,short param_2)
+/* Deletes the character widgets and the extra widgets; the base class removes the rest. */
+ChallengeMenu::~ChallengeMenu()
 {
-  int *piVar1;
-  int iVar3;
-  u32 *puVar2;
-  
-  if (param_1 != (u32 *)0x0) {
-    *param_1 = (unsigned int)(&DAT_003b2b44);
-    iVar3 = 0;
-    puVar2 = param_1;
-    do {
-      piVar1 = (int *)puVar2[0x5b];
-      if (piVar1 != (int *)0x0) {
-        delete ((VC_0 *)(piVar1));
-        puVar2[0x5b] = 0;
-      }
-      iVar3 = iVar3 + 1;
-      puVar2 = puVar2 + 1;
-    } while (iVar3 < 0xf);
-    iVar3 = 0;
-    puVar2 = param_1;
-    do {
-      piVar1 = (int *)puVar2[0x6a];
-      if (piVar1 != (int *)0x0) {
-        delete ((VC_1 *)(piVar1));
-        puVar2[0x6a] = 0;
-      }
-      iVar3 = iVar3 + 1;
-      puVar2 = puVar2 + 1;
-    } while (iVar3 < 10);
-    FUN_001087a8(param_1,0);
-    if (0 < param_2) {
-      FUN_00000a00(param_1);
+    for (int i = 0; i < CHALLENGE_CHARS; i++) {
+        if (chars[i] != 0) {
+            delete (CharWidget *)chars[i];
+            chars[i] = 0;
+        }
     }
-  }
-  return param_1;
+    for (int i = 0; i < CHALLENGE_EXTRAS; i++) {
+        if (extras[i] != 0) {
+            delete (ExtraWidget *)extras[i];
+            extras[i] = 0;
+        }
+    }
 }

@@ -13,6 +13,14 @@ typedef struct StateList {
   int tail;     /* 0x08 */
 } StateList;
 
+/* List with a flag and a state (constructor FUN_001b8bfc, destructor FUN_001b8c54). */
+typedef struct ListObj {
+  StateList list;    /* 0x00 */
+  u8 unk0c;          /* 0x0c */
+  char pad0d[3];
+  u32 state;         /* 0x10 */
+} ListObj;
+
 typedef struct StateObj {
   char pad00[0x3c];
   StateList list3c;  /* 0x3c */
@@ -23,7 +31,11 @@ typedef struct StateObj {
   int handle58;      /* 0x58 */
   char pad5c[8];
   int handle64;      /* 0x64 */
-  char pad68[0x10];
+  int handle68;      /* 0x68 */
+  char pad6c[4];
+  u8 unk70;          /* 0x70 */
+  char pad71[3];
+  int unk74;         /* 0x74 */
   u8 unk78;          /* 0x78 */
   char pad79;
   u8 unk7a;          /* 0x7a */

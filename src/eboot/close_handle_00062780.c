@@ -3,10 +3,14 @@
 
 extern void FUN_0007265c(int);
 
-void FUN_00062780(int param_1)
+struct Unk_00062780 {
+    char pad0[0x4];
+    int unk4;
+};
+void FUN_00062780(struct Unk_00062780 *param_1)
 {
-  if (*(int *)(param_1 + 4) >= 0) {
-    FUN_0007265c(*(int *)(param_1 + 4));
-    *(int *)(param_1 + 4) = -1;
+  if (param_1->unk4 >= 0) {
+    FUN_0007265c(param_1->unk4);
+    param_1->unk4 = -1;
   }
 }

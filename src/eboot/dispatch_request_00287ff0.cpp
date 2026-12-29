@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287ff0 end=0x00288208 symbol=FUN_00287ff0 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): use the source flag and embedded request list; exact match verified; names and types await human review. */
 typedef unsigned char u8;
 typedef unsigned int uint;
 
@@ -42,7 +42,7 @@ struct Obj {
     u8 f58;
     char pad59[0x64 - 0x59];
     int count;
-    int sentinel;
+    Node sentinel;
 };
 
 extern "C" {
@@ -52,7 +52,7 @@ void FUN_000e88e4(void *vec, int flag);
 void FUN_001caee4(void *g, int p2, Vec4 *out, void *buf);
 void FUN_001cb334(void *g, int p2, Vec4 *out, void *buf);
 void FUN_00289544(void *out, void *vec, void *list, void *key);
-void FUN_00287ff0(Obj *self, int index, int delay, int mode, void *source, uint flag);
+void FUN_00287ff0(Obj *self, int index, int delay, int mode, Obj *source, uint flag);
 }
 
 enum { REQ_TYPE_42 = 0x42 }; /* request kind, named by its hex value */
@@ -77,7 +77,7 @@ struct VectorVec4 {
 };
 
 /* With delay below 1 gather two positions into a temporary vector and pass them to the object; otherwise queue a request. */
-void FUN_00287ff0(Obj *self, int index, int delay, int mode, void *source, uint flag)
+void FUN_00287ff0(Obj *self, int index, int delay, int mode, Obj *source, uint flag)
 {
     Vec4 v[2];
     VectorVec4 vec;
@@ -85,7 +85,7 @@ void FUN_00287ff0(Obj *self, int index, int delay, int mode, void *source, uint 
     if (delay < 1) {
         int useAlt = 0;
         if (mode == 0) {
-            useAlt = *(u8 *)((char *)source + 0x58);
+            useAlt = source->f58;
         } else if (mode == 2) {
             useAlt = 1;
         }
@@ -118,7 +118,7 @@ void FUN_00287ff0(Obj *self, int index, int delay, int mode, void *source, uint 
         k.value = index;
         k.mode = (self->f58 != 0) ? 2 : 1;
         k.flag = flag & 0xff;
-        Node *sent = (Node *)((char *)self + 0x68);
-        FUN_00289544(&out, (int *)((char *)self + 0x64), &sent, (int *)&k);
+        Node *sent = &self->sentinel;
+        FUN_00289544(&out, &self->count, &sent, &k);
     }
 }

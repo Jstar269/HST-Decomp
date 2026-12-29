@@ -17,4 +17,64 @@ typedef struct Game {
     char unk12c4[4];    /* 0x12c4, lookup table passed by address */
 } Game;
 
+/* pointlight.dat starts with a count and packed position / colour triples. */
+typedef struct PointLightRecord {
+    float x, y, z;
+    float r, g, b;
+} PointLightRecord;
+
+typedef struct PointLightFile {
+    int count;
+    PointLightRecord lights[];
+} PointLightFile;
+
+typedef struct PanelSelection {
+    char pad00[0x8178];
+    int mode;
+} PanelSelection;
+
+typedef struct TaskEntry {
+  int kind;
+  int amount;
+  float param;
+} TaskEntry;
+
+/* Block queue of TaskEntry records (block map plus start/size of the elements). */
+typedef struct TaskEntryQueue {
+  u32 map_cap;
+  int map_size;
+  u32 map_start;
+  TaskEntry **map;
+  u32 start;
+  int size;
+} TaskEntryQueue;
+
+typedef struct TaskQueueOwner {
+  char pad00[0x2e0];
+  TaskEntryQueue queue;
+} TaskQueueOwner;
+
+typedef struct QuestManager {
+    char pad00[0x3c];
+    int unk3c;
+    char pad40[12];
+    void **npc;
+    char pad50[0xcc - 0x50];
+    int unkcc;
+    char padd0[0xfc - 0xd0];
+    bool unkfc;
+    u8 unkfd;
+} QuestManager;
+
+typedef struct QuestArguments {
+  char pad00[0xc];
+  u32 unk0c;
+  u32 unk10;
+} QuestArguments;
+
+typedef struct QuestAction {
+  char pad00[0x4];
+  QuestArguments *args;
+} QuestAction;
+
 #endif

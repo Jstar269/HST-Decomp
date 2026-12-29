@@ -3,7 +3,11 @@
 
 extern void FUN_0005ffd8();
 
-void FUN_002773c8(int param_1)
+struct Unk_002773c8 {
+    char pad0[0x70];
+    int *unk70;
+};
+void FUN_002773c8(struct Unk_002773c8 *param_1)
 {
-  FUN_0005ffd8(*(int **)(param_1 + 0x70),0);
+  FUN_0005ffd8(param_1->unk70,0);
 }

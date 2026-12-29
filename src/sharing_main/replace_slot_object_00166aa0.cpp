@@ -1,10 +1,9 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00166aa0 end=0x00166c04 symbol=FUN_00166aa0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Matching idiom: `int off = slot * 4; (Snd **)(off + (int)self + 0x34)` (offset-first addu; `&self->snd[slot]` gives `addu v0,s1,v0`, one word off). The flag is an `int` (a uchar local adds `andi 0xff`); `*pp` is re-read after the new/ctor (lw a0,0(s2)); the virtual deleting dtor is slot 0 of Snd (`delete *pp`). */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): index the sound pointer array, and by an AI agent (Claude Code, claude-opus-5-6): name the array before the element is taken; exact match verified; names and types await human review. */
 struct Snd { virtual ~Snd(); };
 struct Chan { char b[0x100]; };
 struct Vv { int x, y, z; float w; };
-struct Self { char pad0[0x34]; Snd *snd[3]; Vv v[3]; Chan ch[3]; char str[1]; };
+struct Self { char pad0[0x34]; Snd *snd[3]; Vv v[3]; Chan ch[3]; char str[0x100]; };
 extern "C" {
 extern unsigned char DAT_003eab04;
 extern int DAT_003f398c;
@@ -28,8 +27,8 @@ extern "C" void FUN_00166aa0(Self *self, int slot)
   FUN_000143b0(self->str, DAT_0038560c, flag);
   FUN_0001c684(DAT_003b7ebc, 1, self->str);
   FUN_000143b0(self->str, DAT_00385630, flag);
-  int off = slot * 4;
-  Snd **pp = (Snd **)(off + (int)self + 0x34);
+  Snd **snd = self->snd;
+  Snd **pp = &snd[slot];
   if (*pp == 0 || FUN_00014934(&self->ch[slot], self->str) != 0) {
     if (*pp != 0) {
       delete *pp;

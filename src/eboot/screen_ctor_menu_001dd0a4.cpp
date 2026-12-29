@@ -1,64 +1,47 @@
-/* HSTMATCH module=EBOOT.BIN start=0x001dd0a4 end=0x001dd1c0 symbol=FUN_001dd0a4 lang=c++ */
-/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/menu_result_ctor_001dd0a4.cpp, restructured; MATCH-PENDING matching idiom: the loops count in longs, and the handle is read back through a const accessor (a direct read keeps the slot address in a register); exact match verified; names and types await human review. */
+/* HSTMATCH module=EBOOT.BIN start=0x001dd0a4 end=0x001dd1c0 symbol=__ct__11ResultScoreFv lang=c++ */
+/* Reconstruction by an AI agent (lane p1, Claude Sonnet 5.6) from the earlier draft wip/menu_result_ctor_001dd0a4.cpp, restructured; corrected by an AI agent (Claude Code, claude-opus-5-6): written as a real constructor with plain arrays; exact match verified; names and types await human review. */
+#include "hst/layout_pane.h"
 
-#include "hst/screen_part.h"
+enum { NODE_COUNT = 3, SPRITE_COUNT = 11 };
 
-/* The screen object built here. */
-struct MenuScreen {
-    void *vtable;            /* 0x00 */
-    char pad04[0x50];
-    int layer[3];            /* 0x54 layers loaded from the layout */
-    LayoutPart *part[11];    /* 0x60 */
-    int unk8c;               /* 0x8c */
-    LayoutPart *const &PartAt(long index) const { return part[index]; }
-    LayoutPart *Part(int index) const { return part[index]; }
-    void SetPart(int index, LayoutPart *value) { part[index] = value; }
+/* The score table of the result screen. The Sharing build names its two arrays m_pNode and m_pSprite. */
+struct ResultScore : B_00102e38 {
+    ResultScore();
+    virtual ~ResultScore();
+
+    Pane *node[NODE_COUNT];         /* 0x54 */
+    Element *sprite[SPRITE_COUNT];  /* 0x60 */
+    int unk8c;                      /* 0x8c */
 };
 
-static inline LayoutPart *PartOf(const MenuScreen *screen, int index) { return screen->part[index]; }
-
 extern "C" {
-extern char DAT_00309460[];
-extern char DAT_002eba1c[];
+extern char DAT_002eba1c[];         /* "data/menu/result/result_main/result_score.lay" */
 extern float DAT_002eb90c;
-extern const char *DAT_002eb930[3];
-extern PartDesc DAT_002eb998[11];
+extern const char *DAT_002eb930[NODE_COUNT];
+extern ElementDef DAT_002eb998[SPRITE_COUNT];
 extern int DAT_00338c20;
-void FUN_00102e38(MenuScreen *);
-void FUN_00104118(MenuScreen *, const char *, int);
-void FUN_00103540(MenuScreen *, float);
-int FUN_001039d8(MenuScreen *, const char *, int);
-LayoutPart *FUN_001026b8(int, int);
-void FUN_000ffc3c(LayoutPart *, int);
+void FUN_00104118(ResultScore *, const char *, int);
+void FUN_00103540(ResultScore *, float);
+Pane *FUN_001039d8(ResultScore *, const char *, int);
+Element *FUN_001026b8(Pane *, const char *);
+void FUN_000ffc3c(Element *, int);
 int FUN_000fb874(int);
 }
 
-/* The handle of one of the screen's parts. */
-static inline int HandleOfPart(const MenuScreen *screen, long index) { return screen->part[index]->handle; }
-
-/* Constructor: loads the layout and its three layers, looks up the eleven parts and tints each one,
-   records their handles in the part table and reads the value kept at 0x8c. */
-extern "C" MenuScreen *FUN_001dd0a4(MenuScreen *self)
+/* Loads the layout, finds its nodes and sprites and keeps the frame of every sprite in the table of definitions. */
+ResultScore::ResultScore()
 {
-    long i;
-    long k;
-    const char **name;
-    PartDesc *desc;
-
-    FUN_00102e38(self);
-    self->vtable = DAT_00309460;
-    FUN_00104118(self, DAT_002eba1c, 0);
-    FUN_00103540(self, DAT_002eb90c);
-    for (i = 0, name = DAT_002eb930; i < 3; name++, i++) {
-        self->layer[i] = FUN_001039d8(self, *name, 0);
+    FUN_00104118(this, DAT_002eba1c, 0);
+    FUN_00103540(this, DAT_002eb90c);
+    for (int i = 0; i < NODE_COUNT; i++) {
+        node[i] = FUN_001039d8(this, DAT_002eb930[i], 0);
     }
-    for (k = 0, desc = DAT_002eb998; k < 11; k++, desc++) {
-        LayoutPart *part = FUN_001026b8(self->layer[desc->layer], desc->id);
-
-        self->part[k] = part;
-        FUN_000ffc3c(part, -256);
-        desc->handle = HandleOfPart(self, k);
+    for (int i = 0; i < SPRITE_COUNT; i++) {
+        ElementDef *def = &DAT_002eb998[i];
+        Element *found = FUN_001026b8(node[def->layer], def->name);
+        sprite[i] = found;
+        FUN_000ffc3c(found, -256);
+        def->frame = sprite[i]->frame;
     }
-    self->unk8c = FUN_000fb874(DAT_00338c20);
-    return self;
+    unk8c = FUN_000fb874(DAT_00338c20);
 }

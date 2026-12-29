@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002162dc end=0x00216aa0 symbol=FUN_002162dc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (camera and vector helpers as in pose_lerp_0016adf8.cpp); matching idiom: the depth of the small vector helpers gives the order of the stack slots; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (camera and vector helpers as in pose_lerp_0016adf8.cpp); corrected by an AI agent (Claude Code, claude-opus-5-6): one operator each for sum, product and difference in place of helpers of different depth; exact match verified; names and types await human review. */
 #pragma inline_depth(8)
 
 struct Vec4 {
@@ -42,14 +42,7 @@ float FUN_00169f08(const Vec4 *, const Vec4 *);
 float FUN_00169f24(const Vec4 *, const Vec4 *);
 }
 
-inline Vec4 Add(const Vec4 &a, const Vec4 &b)
-{
-    Vec4 r;
-    FUN_00022418(&r, &a, &b);
-    return r;
-}
-
-inline Vec4 Scale(const Vec4 &a, float s)
+inline Vec4 operator*(const Vec4 &a, float s)
 {
     Vec4 r;
     FUN_00022498(&r, &a, s);
@@ -58,7 +51,9 @@ inline Vec4 Scale(const Vec4 &a, float s)
 
 inline Vec4 operator+(const Vec4 &a, const Vec4 &b)
 {
-    return Add(a, b);
+    Vec4 r;
+    FUN_00022418(&r, &a, &b);
+    return r;
 }
 
 inline Vec4 operator-(const Vec4 &a, const Vec4 &b)
@@ -73,17 +68,12 @@ inline Vec4 operator-(const Vec4 &v)
     return Vec4(-v.x, -v.y, -v.z, -v.w);
 }
 
-inline Vec4 UnitOf(const Vec4 &v)
+inline Vec4 Normalize(const Vec4 &v)
 {
     Vec4 r;
     FUN_00022518(&r, &v);
     r.w = 0.0f;
     return r;
-}
-
-inline Vec4 Normalize(const Vec4 &v)
-{
-    return UnitOf(v);
 }
 
 inline float Length(const Vec4 &v)
@@ -101,9 +91,8 @@ struct Camera {
     Vec4 target;           /* 0x60 */
     Vec4 GetPos() const { return m.r3; }
     Vec4 GetDir() const { return m.r2; }
-    Vec4 Along(float n) const { return Scale(GetDir(), n); }
-    Vec4 GetWay() const { return Along(distance); }
-    Vec4 GetLook() const { return Add(m.r3, Scale(m.r2, distance)); }
+    Vec4 GetWay() const { return GetDir() * distance; }
+    Vec4 GetLook() const { return m.r3 + m.r2 * distance; }
     void Move(const Vec4 &v) { m.r3 = GetPos() + v; }
 };
 
@@ -128,7 +117,7 @@ extern "C" void FUN_002162dc(Shake *self, Camera *camera)
         return;
     if (self->time >= self->end) {
         camera->Move(self->shift);
-        camera->target = Add(camera->GetPos(), Normalize(camera->GetWay()));
+        camera->target = camera->GetPos() + Normalize(camera->GetWay());
         FUN_000609f8(camera);
         self->shift.x = 0.0f;
         self->shift.y = 0.0f;
@@ -143,7 +132,7 @@ extern "C" void FUN_002162dc(Shake *self, Camera *camera)
         Vec4 up;
         Vec4 side;
         camera->Move(self->shift);
-        camera->target = Add(camera->GetPos(), Normalize(camera->GetWay()));
+        camera->target = camera->GetPos() + Normalize(camera->GetWay());
         FUN_000609f8(camera);
         FUN_00168388(&fade);
         FUN_001683f0(&fade, &self->time, &self->end, &DAT_002efb18);

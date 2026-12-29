@@ -119,4 +119,18 @@ typedef struct ResultScreen {
   char unk2828[4]; /* 0x2828 */
 } ResultScreen;
 
+typedef struct MatchNameDisplay {
+  char pad00[0x419];
+  u8 lastSetOnly;
+} MatchNameDisplay;
+
+typedef struct ResultMode {
+  char pad00[0x40];
+  int mode;
+  char pad44[0x4e0];
+  int unk524;
+  char pad528[0x40];
+  u8 unk568;
+} ResultMode;
+
 #endif

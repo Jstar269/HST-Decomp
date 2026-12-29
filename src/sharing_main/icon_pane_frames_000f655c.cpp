@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000f655c end=0x000f6758 symbol=FUN_000f655c lang=c++ */
-/* Reconstruction by an AI agent: port of icon_pane_frames_000f0e94.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/icon_pane_frames_000f0e94.cpp. */
+/* Reconstruction by an AI agent: port of icon_pane_frames_000f0e94.cpp from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): set_hidden takes a bool; exact match verified; names and types await human review. */
 #include "hst/hud_icon_pane.h"
 #include "hst/match_cfg.h"
 
@@ -62,6 +62,6 @@ extern "C" void FUN_000f655c(HudIconPane *self, int frame0, int frame1)
         FUN_00105470(self->itemC, 1);
         self->unka0 = 0;
     }
-    self->layerA->set_hidden((self->unka0 != 0) ^ 1);
-    self->layerB->set_hidden(1);
+    self->layerA->set_hidden(!self->unka0);
+    self->layerB->set_hidden(true);
 }

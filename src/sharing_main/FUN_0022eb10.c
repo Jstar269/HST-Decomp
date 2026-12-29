@@ -1,12 +1,13 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0022eb10 end=0x0022eb38 symbol=FUN_0022eb10 lang=c99 */
-/* Clone of src/eboot/FUN_000eea50.c (hstclone.py tag u4r3s): addresses substituted; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/eboot/FUN_000eea50.c (hstclone.py tag u4r3s): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the pane is passed on to the draw function, and the flag comes from the shared header; exact match verified; names and types await human review. */
+#include "hst/pane_shown.h"
 
-extern void FUN_00108aec();
+extern void FUN_00108aec(PaneFlag54 *pane);
 
-void FUN_0022eb10(int param_1)
+/* Draws the pane unless it is hidden. */
+void FUN_0022eb10(PaneFlag54 *pane)
 {
-  if (*(u8 *)(param_1 + 0x54) == '\0') {
-    FUN_00108aec();
+  if (!pane->hidden) {
+    FUN_00108aec(pane);
   }
 }

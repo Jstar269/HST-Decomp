@@ -2,6 +2,8 @@
 #ifndef HST_INSTALL_JOB_H
 #define HST_INSTALL_JOB_H
 
+#include "hst/buffer_obj.h"
+
 enum {
   INSTALL_JOB_SIZE = 0xeb48,        /* allocation size of the object */
   INSTALL_NAME_SIZE = 0x180,        /* bytes in each text buffer */
@@ -12,7 +14,7 @@ enum {
 
 typedef struct InstallJob {
   int state;                          /* 0x00 */
-  int unk04;                          /* 0x04, work buffer */
+  void *unk04;                        /* 0x04, work buffer */
   int unk08;                          /* 0x08 */
   int unk0c;                          /* 0x0c */
   int unk10;                          /* 0x10 */
@@ -30,7 +32,7 @@ typedef struct InstallJob {
   unsigned char async;                /* 0x330 */
   unsigned char unk331;               /* 0x331 */
   char pad332[2];
-  int unk334;                         /* 0x334 */
+  struct BufferObj *unk334;           /* 0x334 buffer of the reader */
   char pad338[0x7738 - 0x338];
   int unk7738;                        /* 0x7738 */
   char pad773c[0xeb3c - 0x773c];

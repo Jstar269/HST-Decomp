@@ -1,8 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00212198 end=0x00213804 symbol=FUN_00212198 lang=c++ rodata=0x002c9804 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: goto to the shared exit `done`. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the place across the court is worked out in a helper with an early return instead of a goto; exact match verified; names and types await human review. */
 /* PlayerAI: where a computer player in doubles aims or stands. A habit is drawn from the fifteen odds of the AI
    parameters (habits 7 and up do nothing yet); each habit then picks its place from the ball, the opponent in front and
    the chance rolls of FUN_00210f9c. */
+#pragma inline_depth(8)
+
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}
@@ -93,28 +95,38 @@ static inline float RandRange(float lo, float hi)
     return lo + (hi - lo) * 4.656613e-10f * (float)(int)(FUN_0001342c() & 0xfffff800);
 }
 
-/* The place across the court on side `sign` (FUN_00210f9c). */
-static inline float RandomSpread(PlayerAI *self, float sign)
+/* Turns `x`, the half width of the court, into a place on side `sign`: the line itself or a random place short of it. */
+static inline void SpreadAcross(PlayerAI *self, float sign, float &x)
 {
-    float w = DAT_00338b44->doubles != 0 ? SINGLES_HALF_WIDTH : DOUBLES_HALF_WIDTH;
     float m;
 
     if (sign != 0.0f) {
         m = Max(DAT_002efa88, FUN_00215a58(self)->straight + FUN_00215a20(self)->straight);
         if (Rand01() < m * 0.01f) {
-            w *= sign;
-            goto done;
+            x *= sign;
+            return;
         }
     }
     if (FUN_000a8494(self, &self->pos) != 0)
         m = MaxI(DAT_002efa8c, FUN_00215a58(self)->spreadBehind + FUN_00215a20(self)->spreadBehind);
     else
         m = MaxI(DAT_002efa90, FUN_00215a58(self)->spread + FUN_00215a20(self)->spread);
-    w -= m * 0.01f;
-    w *= 0.6666667f;
-    w = sign * w + RandRange(-w * 0.5f, w * 0.5f);
-done:
-    return w;
+    x -= m * 0.01f;
+    x *= 0.6666667f;
+    x = sign * x + RandRange(-x * 0.5f, x * 0.5f);
+}
+
+/* The place across the court on side `sign` (FUN_00210f9c). */
+static inline float RandomSpread(PlayerAI *self, float sign)
+{
+    float x;
+
+    if (DAT_00338b44->doubles)
+        x = SINGLES_HALF_WIDTH;
+    else
+        x = DOUBLES_HALF_WIDTH;
+    SpreadAcross(self, sign, x);
+    return x;
 }
 
 /* Distance from the net: `t` from -1 (near) to 1 (far). */

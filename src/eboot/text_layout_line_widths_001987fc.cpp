@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001987fc end=0x00198aa8 symbol=FUN_001987fc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the last read of `tag` goes through a cast of its own address; a plain `tag` compiles differently. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the width of a character is added by one inline function for both cases, which takes the code by reference; exact match verified; names and types await human review. */
 #include "hst/text_draw.h"
 #include "hst/glyph_style.h"
 
@@ -9,6 +9,13 @@ extern "C" int FUN_000447b8(TextFont *, unsigned short *, const char *);
 extern "C" int FUN_00198cb8(TextDraw *, unsigned short *);
 extern "C" void FUN_001982d8(TextDraw *, int *, int *, unsigned short, const char *, GlyphStyle *);
 extern "C" float FUN_00044858(TextFont *, unsigned short, GlyphStyle *);
+
+/* Adds the width of a character and the spacing to the width of the line, in whole pixels. */
+static inline void AddCharWidth(TextDraw *ctx, int &width, const unsigned short &code, GlyphStyle &style)
+{
+    width = (int)((float)width + FUN_00044858(ctx->font, code, &style));
+    width = (int)((float)width + style.spacing);
+}
 
 /* Measures the widest line of str (lines end at newline tokens). When out_widths is given, each line's width is stored
    in it, including the last line. A one-byte token that is an escape (codes 7, 8, 11, 12) is measured by its own
@@ -66,18 +73,12 @@ extern "C" int FUN_001987fc(TextDraw *ctx, const char *str, const GlyphStyle *st
                         FUN_001982d8(ctx, &current_line_width, &adv, tag, str, &style);
                         break;
                     } else {
-                        float w = FUN_00044858(ctx->font, tag, &style);
-                        float t = (float)(int)((float)current_line_width + w);
-                        current_line_width = (int)(t + style.spacing);
+                        AddCharWidth(ctx, current_line_width, tag, style);
                         break;
                     }
                 case 2:
                 case 3:
-                    {
-                        float w = FUN_00044858(ctx->font, *(unsigned short *)&tag, &style);
-                        float t = (float)(int)((float)current_line_width + w);
-                        current_line_width = (int)(t + style.spacing);
-                    }
+                    AddCharWidth(ctx, current_line_width, tag, style);
                     break;
                 default:
                     break;

@@ -1,18 +1,18 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000ec664 end=0x000ec6c8 symbol=FUN_000ec664 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent: walking base declared after the loop index, delete through a virtual-destructor class, member offset form kept as int arithmetic; exact match verified; names and types await human review. */
-struct VC_0 { virtual ~VC_0(); };
+/* Ghidra pseudocode (hstgen.py tag a5) corrected by an AI agent (Codex, gpt-6.3-astra): deleted each owned footprint sprite and cleared its slot, and by an AI agent (Claude Code, claude-opus-5-6): index the array in the loop; exact match verified; names and types await human review. */
+#include "hst/footprint_mgr.h"
 
-extern "C" void FUN_000ec664(int param_1)
+struct FootSprite { virtual ~FootSprite(); };
+
+extern "C" void FUN_000ec664(FootprintMgr *self)
 {
   int i = 0;
-  int q = param_1;
   do {
-    VC_0 *p = *(VC_0 **)(q + 0x40);
-    if (p != 0) {
-      delete p;
-      *(VC_0 **)(q + 0x40) = 0;
+    FootSprite *sprite = self->sprites[i];
+    if (sprite != 0) {
+      delete sprite;
+      self->sprites[i] = 0;
     }
-    i++;
-    q += 4;
+    ++i;
   } while (i < 6);
 }

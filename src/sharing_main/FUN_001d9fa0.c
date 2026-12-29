@@ -3,7 +3,11 @@
 #include "hst/types.h"
 #include "hst/panel_data.h"
 
-extern u32 DAT_003ea8ec;
+struct Unk_001d9fa0 {
+    char pad0[0x58];
+    u32 *unk58;
+};
+extern struct Unk_001d9fa0 *DAT_003ea8ec;
 extern void FUN_00111aa4();
 extern void FUN_0011e940();
 extern void FUN_001d06dc();
@@ -20,8 +24,8 @@ void FUN_001d9fa0(PanelOwner *owner,u32 key)
   panel->unkb0 = 0;
   entry = FUN_00238a68(panel->map34,panel->bank,key,0);
   if (entry != 0) {
-    FUN_0011e940(DAT_003ea8ec,1,entry,0,0);
-    FUN_00111aa4(**(u32 **)(DAT_003ea8ec + 0x58),0,0);
+    FUN_0011e940((int)DAT_003ea8ec,1,entry,0,0);
+    FUN_00111aa4(*DAT_003ea8ec->unk58,0,0);
     FUN_001dbf68(panel,4,1);
     FUN_001d06dc(panel);
   }

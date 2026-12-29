@@ -1,8 +1,8 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0011cc90 end=0x0011cde0 symbol=FUN_0011cc90 lang=c99 */
-/* Clone of src/eboot/obj_init_00112cc0.c (hstclone.py tag c20s): addresses substituted; exact match verified; names and types await human review. This side needs `opt_strength_reduction off` while its twin at 0x00112cc0 matches without it: without the pragma the compiler walks a second pointer through the flag bytes; why only here is not known. */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: member offsets written off a piVar1 = param_1 + 0x20 base, the address expressions rewritten, #pragma opt_strength_reduction off (retail recomputes param_1 + iVar2 per store); exact match verified; names and types await human review. */
-#pragma opt_strength_reduction off
+/* Clone of src/eboot/obj_init_00112cc0.c (hstclone.py tag clean-twin-20261227): addresses substituted; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: member offsets written off a base pointer at the embedded object, the address expressions rewritten; readability pass (names, structs, constants); exact match verified; names and types await human review. */
 #include "hst/types.h"
+#include "hst/progress_digits.h"
 extern u8 DAT_002cc260;
 extern u8 DAT_0037ffe4;
 extern u8 DAT_003b0a68;
@@ -13,57 +13,38 @@ extern u32 * FUN_001016c0();
 extern u32 * FUN_00101748();
 extern u32 * FUN_001017dc();
 
-int * FUN_0011cc90(int *param_1,short param_2)
+/* Constructor: when in_charge is set build the embedded base object, then clear the cell values and flags. */
+ProgressDigits * FUN_0011cc90(ProgressDigits *self,short in_charge)
 {
-  int *piVar1;
-  int iVar2;
+  SpriteHost *host;
+  int i;
 
-  if (param_2 != 0) {
-    piVar1 = param_1 + 0x20;
-    *param_1 = (int)piVar1;
-    FUN_001017dc(piVar1);
-    FUN_00056cac(piVar1 + 0xc);
-    *piVar1 = (int)&DAT_003b0a68;
-    piVar1[0x1c] = 0;
-    piVar1[0x1d] = -1;
-    piVar1[0x1e] = 0x3f800000;
-    piVar1[0x1f] = 0x3f800000;
-    FUN_00056cac(piVar1 + 0x20);
-    piVar1[0x30] = (int)&DAT_0037ffe4;
-    FUN_00101748(piVar1,&DAT_002cc260);
-    FUN_001016c0(piVar1 + 0x20,&DAT_002cc260);
+  if (in_charge != 0) {
+    host = &self->base;
+    self->host = host;
+    FUN_001017dc(host);
+    FUN_00056cac(host->sub30);
+    host->vtable = &DAT_003b0a68;
+    host->unk70 = 0;
+    host->unk74 = -1;
+    host->unk78 = 0x3f800000;
+    host->unk7c = 0x3f800000;
+    FUN_00056cac(host->sub80);
+    host->vtablec0 = &DAT_0037ffe4;
+    FUN_00101748(host,&DAT_002cc260);
+    FUN_001016c0(host->sub80,&DAT_002cc260);
   }
-  param_1[0x1f] = (int)&DAT_003b0fbc;
-  *(u8 **)*param_1 = &DAT_003b0fc8;
-  iVar2 = 0;
-  *(int *)(*param_1 + 0xd0) = (int)(param_1 + 0x20) - *param_1;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  piVar1 = param_1;
-  do {
-    piVar1[4] = -999;
-    *(u8 *)((int)param_1 + iVar2 + 0x4c) = 1;
-    *(u8 *)((int)param_1 + iVar2 + 0x5b) = 0;
-    *(u8 *)((int)param_1 + iVar2 + 0x6a) = 0;
-    piVar1[5] = -999;
-    *(u8 *)((int)param_1 + iVar2 + 0x4d) = 1;
-    *(u8 *)((int)param_1 + iVar2 + 0x5c) = 0;
-    *(u8 *)((int)param_1 + iVar2 + 0x6b) = 0;
-    piVar1[6] = -999;
-    *(u8 *)((int)param_1 + iVar2 + 0x4e) = 1;
-    *(u8 *)((int)param_1 + iVar2 + 0x5d) = 0;
-    *(u8 *)((int)param_1 + iVar2 + 0x6c) = 0;
-    piVar1[7] = -999;
-    *(u8 *)((int)param_1 + iVar2 + 0x4f) = 1;
-    *(u8 *)((int)param_1 + iVar2 + 0x5e) = 0;
-    *(u8 *)((int)param_1 + iVar2 + 0x6d) = 0;
-    piVar1[8] = -999;
-    *(u8 *)((int)param_1 + iVar2 + 0x50) = 1;
-    *(u8 *)((int)param_1 + iVar2 + 0x5f) = 0;
-    *(u8 *)((int)param_1 + iVar2 + 0x6e) = 0;
-    iVar2 = iVar2 + 5;
-    piVar1 = piVar1 + 5;
-  } while (iVar2 < 0xf);
-  return param_1;
+  self->vtable7c = &DAT_003b0fbc;
+  *(u8 **)self->host = &DAT_003b0fc8;
+  self->host->unkd0 = (int)&self->base - (int)self->host;
+  self->first = 0;
+  self->stride = 0;
+  self->count = 0;
+  for (i = 0; i < PROGRESS_DIGITS_MAX; i++) {
+    self->values[i] = PROGRESS_DIGIT_UNSET;
+    self->unk4c[i] = 1;
+    self->unk5b[i] = 0;
+    self->unk6a[i] = 0;
+  }
+  return self;
 }

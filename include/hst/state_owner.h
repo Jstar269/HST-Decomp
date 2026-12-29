@@ -22,7 +22,10 @@ enum {
 
 /* Global block reached through the setup pointer; only the request flags are used here. */
 typedef struct RequestFlags {
-  char pad00[0x86d10];
+  char pad00[0xe054];
+  int intVars[256];       /* 0xe054 */
+  float floatVars[256];   /* 0xe454 */
+  char pade854[0x86d10 - 0xe854];
   u32 flags;              /* 0x86d10 MODE_REQUESTED_* bits */
 } RequestFlags;
 

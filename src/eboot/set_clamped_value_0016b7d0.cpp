@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016b7d0 end=0x0016b85c symbol=FUN_0016b7d0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: Clamp(const int&,..) returning by value (doubled limit loads) and the table pointer taken into a local before the clamp (hoists its lui/addiu); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe clamping a 16-bit table value to the configured limits; exact match verified; names and types await human review. */
 struct Item {
   unsigned short a;
   unsigned short v;

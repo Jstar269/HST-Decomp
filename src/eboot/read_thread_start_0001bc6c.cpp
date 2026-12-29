@@ -1,10 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0001bc6c end=0x0001be84 symbol=FUN_0001bc6c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane fm11 and agy1224s5); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the thread id and the stop flag, which the read thread shares, are volatile */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): kept volatile only where another thread writes, and named the writer; exact match verified; names and types await human review. */
 /* Starts the disc read thread one step above the caller's priority; stops for good with a message when the system
    refuses. */
 extern "C" {
-extern volatile char DAT_0030ebd8; /* stop request of the read thread */
-extern volatile int DAT_0030ebd4; /* id of the read thread */
+extern volatile char DAT_0030ebd8; /* stop request; volatile: the read thread FUN_0001b944 polls it, another thread sets it (FUN_0001c104) */
+extern volatile int DAT_0030ebd4; /* id of the read thread; volatile: that thread (FUN_0001bc3c) clears it when it ends */
 extern const char DAT_002cfb28[]; /* "ReadThread %s %d" */
 extern const char DAT_002cfb3c[]; /* "Binder.cpp" */
 extern const char DAT_002cfb48[]; /* "unknown thid\n" */

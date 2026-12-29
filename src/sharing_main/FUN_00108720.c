@@ -2,7 +2,11 @@
 /* Clone of src/eboot/FUN_00102e1c.c (hstclone.py tag x2): addresses substituted; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-u32 FUN_00108720(int param_1)
+struct Unk_00108720 {
+    char pad0[0x20];
+    u32 unk20;
+};
+u32 FUN_00108720(struct Unk_00108720 *param_1)
 {
-  return *(u32 *)(param_1 + 0x20);
+  return param_1->unk20;
 }

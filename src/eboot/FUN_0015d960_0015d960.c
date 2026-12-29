@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015d960 end=0x0015dbbc symbol=FUN_0015d960 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the picture's fade is reset by an inline function; MATCH-PENDING matching idiom: a switch with one case at the end of the timer; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern u32 DAT_002dcc1c;
@@ -45,9 +45,14 @@ typedef struct Object {
   int timer;    /* 0x40 frames left before the fade-out state ends */
   char pad1[4];
   unsigned char flag;  /* 0x48 selects which of the two objects is used */
-  char pad2[9];
-  unsigned char unk52;
 } Object;
+
+/* Ends the fade of the picture. */
+static inline void ResetFade(ObjA *a)
+{
+  a->level = 0.0f;
+  a->unk52 = 0;
+}
 
 void FUN_0015d960(Object *self)
 {
@@ -80,20 +85,18 @@ void FUN_0015d960(Object *self)
   }
   value = self->timer;
   if (value > 0) {
-    self->timer = value + -1;
-    if (value + -1 <= 0) {
+    self->timer = value - 1;
+    if (value - 1 <= 0) {
       switch (self->state) {
       case 4:
         DAT_003403f8->phase = 8;
         FUN_00234158(&DAT_0034a678,DAT_002dcc1c);
-        value = (int)(DAT_00331b84);
-        *(u32 *)&DAT_00331b84->level = 0;
-        *(u8 *)(value + 0x52) = 0;
+        ResetFade(DAT_00331b84);
         break;
       }
     }
   }
-  else if ((DAT_003403f8->phase == 3) && (value = FUN_00190724(DAT_003415d4), value != 0)) {
+  else if ((DAT_003403f8->phase == 3) && FUN_00190724(DAT_003415d4) != 0) {
     self->timer = 5;
   }
   if (DAT_003403f8->phase == 5) {

@@ -1,11 +1,12 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001428d4 end=0x00142f90 symbol=FUN_001428d4 lang=c++ data=0x002dbb68 */
+/* Reconstruction by an AI agent from the disassembly (tool not recorded); corrected by an AI agent (Codex, gpt-6.3-astra): read the point-light file as counted six-float records; and by an AI agent (Claude Code, claude-opus-5-6): each light set is read back by one inline function; exact match verified; names and types await human review. */
 /* Stage_LoadLightingAndFog: courtlight/playerlight/balllight/fogsetting.csv; see docs/DATA-TABLES.md Data: its string literals (1 strings, 0x002dbb68-0x002dbb7a) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Reconstruction by an AI agent from the disassembly (tool not recorded); exact match verified; names and types await human review. */
 /* Ground (ClassGround.cpp, per the Sharing twin's assert strings) light setup: set default ambient and two
    directional lights on the light manager, read them back into three light sets, override them from the
    row-indexed CSV files (each open asserted in the debug build), then load <base><dir>/pointlight.dat and
-   push its records into the point-light vector. The interleaved element copy needs Vec4's memberwise copy
-   constructor. Names provisional. */
+   push its records into the point-light vector. Names provisional. */
+
+#include "hst/game.h"
 
 inline void *operator new(unsigned, void *p) { return p; }
 
@@ -87,6 +88,14 @@ extern LightMgr *DAT_003313c4;
 extern const char DAT_002dbb34[];   /* "," */
 extern const char DAT_002c1910[];   /* "%s%s" */
 
+/* Reads the ambient light and the two directional lights of the manager into a set. */
+static inline void ReadLights(LightSet &set)
+{
+    FUN_0005cbf4(DAT_003313c4, &set.ambient);
+    FUN_0005cc18(DAT_003313c4, 0, &set.dir0, &set.color0);
+    FUN_0005cc18(DAT_003313c4, 1, &set.dir1, &set.color1);
+}
+
 /* Set up default lights, then fill the three light sets and the extra values from the row of each CSV file, then add the point lights from the data file. */
 extern "C" void FUN_001428d4(Ground *self, int row, const char *file0, const char *file2, const char *file1, const char *file3)
 {
@@ -118,15 +127,9 @@ extern "C" void FUN_001428d4(Ground *self, int row, const char *file0, const cha
     col1.w = 0.0f;
     FUN_0005c854(DAT_003313c4, 1, &dir, &col1);
     /* Read the manager state back into the three light sets. */
-    FUN_0005cbf4(DAT_003313c4, &self->sets[0].ambient);
-    FUN_0005cc18(DAT_003313c4, 0, &self->sets[0].dir0, &self->sets[0].color0);
-    FUN_0005cc18(DAT_003313c4, 1, &self->sets[0].dir1, &self->sets[0].color1);
-    FUN_0005cbf4(DAT_003313c4, &self->sets[1].ambient);
-    FUN_0005cc18(DAT_003313c4, 0, &self->sets[1].dir0, &self->sets[1].color0);
-    FUN_0005cc18(DAT_003313c4, 1, &self->sets[1].dir1, &self->sets[1].color1);
-    FUN_0005cbf4(DAT_003313c4, &self->sets[2].ambient);
-    FUN_0005cc18(DAT_003313c4, 0, &self->sets[2].dir0, &self->sets[2].color0);
-    FUN_0005cc18(DAT_003313c4, 1, &self->sets[2].dir1, &self->sets[2].color1);
+    ReadLights(self->sets[0]);
+    ReadLights(self->sets[1]);
+    ReadLights(self->sets[2]);
     self->extra[0] = 0.0f;
     self->extra[1] = 0.0f;
     self->extra[2] = 0.0f;
@@ -199,20 +202,20 @@ extern "C" void FUN_001428d4(Ground *self, int row, const char *file0, const cha
     size = 0;
     FUN_000143b0(buf, DAT_002c1910, self->base, self->dir);
     FUN_000143b0(path, "%s/pointlight.dat", buf);
-    int *data = (int *)FUN_0004cad0(path, &size, 16, 1);
+    PointLightFile *data = (PointLightFile *)FUN_0004cad0(path, &size, 16, 1);
     if (data) {
-        int n = data[0];
-        float *src = (float *)(data + 1);
+        int n = data->count;
+        PointLightRecord *src = data->lights;
         for (int i = 0; i < n; i++) {
-            pl.pos.x = src[0];
-            pl.pos.y = src[1];
-            pl.pos.z = src[2];
+            pl.pos.x = src->x;
+            pl.pos.y = src->y;
+            pl.pos.z = src->z;
             pl.pos.w = 1.0f;
-            pl.color.x = src[3];
-            pl.color.y = src[4];
-            pl.color.z = src[5];
+            pl.color.x = src->r;
+            pl.color.y = src->g;
+            pl.color.z = src->b;
             pl.color.w = 1.0f;
-            src += 6;
+            ++src;
             self->points.push_back(pl);
         }
         FUN_000104e0(data);

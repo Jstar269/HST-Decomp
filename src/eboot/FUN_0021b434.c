@@ -1,15 +1,17 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0021b434 end=0x0021b478 symbol=FUN_0021b434 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the pane flag and mode context; corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane is called hidden, which is what it means; exact match verified; names and types await human review. */
 
-extern int FUN_0022cd60(void);
-extern void FUN_001031e8(int self);
+#include "hst/inp_panes.h"
 
-/* Runs the base action only while the screen is not finished and the mode context field is 0. */
-void FUN_0021b434(int self)
+extern PaneContext *FUN_0022cd60(void);
+extern void FUN_001031e8(PaneBase *self);
+
+/* Runs the base action only while the pane is not hidden and the mode context field is 0. */
+void FUN_0021b434(PaneBase *self)
 {
-  if (*(unsigned char *)(self + 0x54) != 0)
+  if (self->hidden != 0)
     return;
-  if (*(int *)(FUN_0022cd60() + 0x138) != 0)
+  if (FUN_0022cd60()->unk138 != 0)
     return;
   FUN_001031e8(self);
 }

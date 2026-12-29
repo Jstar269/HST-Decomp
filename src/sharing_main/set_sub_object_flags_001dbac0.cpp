@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001dbac0 end=0x001dbb1c symbol=FUN_001dbac0 lang=c++ */
-/* Clone of src/eboot/set_sub_object_flags_001cd3e4.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: state != 4 held in an early bool local); names and types await human review. */
+/* Clone of src/eboot/set_sub_object_flags_001cd3e4.cpp (hstclone.py tag s10170049g1r1s): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): describe setting the two child flags and skipping notification in state four; exact match verified; names and types await human review. */
 struct Inner {
     char pad[0x6d];
     unsigned char f6d;

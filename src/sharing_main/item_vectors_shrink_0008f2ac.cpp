@@ -1,6 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0008f2ac end=0x0008f3b8 symbol=FUN_0008f2ac lang=c++ */
-/* Reconstruction by an AI agent: port of item_vectors_shrink_0008da9c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the unused by-value tag of the inline resize gives the 16 bytes of frame that retail has and this function does not use. */
-struct ItemPairTag {};
+/* Clone of src/eboot/item_vectors_shrink_0008da9c.cpp: addresses substituted; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+struct ItemPairTag {}; /* the empty tag that the functions of this container pass on */
 struct ItemPairVec4 {
   float x, y, z, w;
   ItemPairVec4() {}

@@ -1,173 +1,170 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0016f45c end=0x0016f970 symbol=FUN_0016f45c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-extern char DAT_002e0534;
-extern char DAT_002e0540;
-extern char DAT_002e055c;
-extern char DAT_002e0584;
-extern char DAT_002e05b0;
-extern char DAT_002e05dc;
-extern int DAT_0030ebf4;
-extern int DAT_0034179c;
-extern void *DAT_0034b340[];
-extern int DAT_0034a678;
-extern int DAT_003386c8;
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): CharacterMenu members in place of offsets, and push_back of the item lists as an inline function in place of four unused parameters; exact match verified; names and types await human review. */
+/* First step of the character menu: reads the menu's parameter files, builds the lists of characters and of outfit items
+   and shows the character that is chosen now. */
+#include "hst/character_menu.h"
 
 struct Tag {};
+struct FileCache;
+struct SoundPlayer;
 
-struct BaseObj {
-    virtual ~BaseObj();
+/* A player's character; the owner of the table deletes it through its virtual destructor. */
+struct PlayerCharacter {
+    virtual ~PlayerCharacter();
 };
 
-struct Elem {
-    int f0;
-    int f4;
-    char f8;
-    char f9;
-    char fa;
-    char fb;
-    char fc;
-    int f10;
+struct Scene {
+    char pad00[0x40];
+    int unk40;                      /* 0x40 */
+};
 
-    Elem() {
-        f4 = 0;
-        f0 = 0;
-        f10 = 0;
-        f8 = 0;
-        f9 = 0;
-        fa = 0;
-        fb = 0;
-        fc = 0;
-    }
+/* The partner's record, with the number of the character. */
+struct PartnerRecord {
+    char pad00[0x40];
+    short id;                       /* 0x40 */
 };
 
 extern "C" {
-void FUN_00000020(void *);
+extern char DAT_002e0534[];
+extern char DAT_002e0540[];
+extern char DAT_002e055c[];
+extern char DAT_002e0584[];
+extern char DAT_002e05b0[];
+extern char DAT_002e05dc[];
+extern FileCache DAT_0030ebf4;
+extern SoundPlayer DAT_0034179c;
+extern PlayerCharacter *DAT_0034b340[];
+extern int DAT_0034a678;
+extern Scene *DAT_003386c8;
+
+void FUN_00000020(const char *);
 void FUN_00000028(void);
-void FUN_0001ca58(void *, void *);
-void FUN_0001cb88(void *);
+void FUN_0001ca58(FileCache *, const char *);
+void FUN_0001cb88(FileCache *);
 void FUN_002042c8(void);
-void FUN_0017ae48(void *, void *, void *, int);
-void FUN_0017b260(void *, void *, void *, int);
-void FUN_000651b8(void *, void *, int, int, void *);
-void FUN_001b2d90(void *);
-int FUN_0016ca34(void *, int, int, int, int, int, void *, void *, int);
+void FUN_0017ae48(void *out, void *csv, const char *path, int size);
+void FUN_0017b260(void *out, void *csv, const char *path, int size);
+void FUN_000651b8(void *csv, const char *path, int, int, const char *separator);
+void FUN_001b2d90(SoundPlayer *);
+int FUN_0016ca34(MenuItemVec *, int id, int, int, int, int, MenuList *, int *, int);
 int FUN_0016b164(void);
-void FUN_0016c040(int, void *, int, int, int, int, int, int);
-void FUN_001798f4(void *, unsigned int);
-void FUN_001797fc(void *, const Elem *const *, Tag);
-void FUN_0016c574(void *, void *, int, int);
-void FUN_0016cf60(void *, void *);
-void FUN_0016f970(void *, int);
-int FUN_001feec4(void);
-void FUN_001705ac(void *, void *, int);
-void FUN_0017fff4(int);
-void FUN_0017bde0(int);
+void FUN_0016c040(int group, MenuIntVec *, int, int, int, int, int, int);
+void FUN_001798f4(MenuItemVec *, unsigned int);
+void FUN_001797fc(MenuItemVec *, MenuItem *const *, Tag);
+void FUN_0016c574(MenuIntVec *, MenuIntVec *, int, int);
+void FUN_0016cf60(MenuGroupVec *, MenuItemVec *);
+void FUN_0016f970(CharacterMenu *, int id);
+PartnerRecord *FUN_001feec4(void);
+void FUN_001705ac(CharacterMenu *, MenuList *, int id);
+void FUN_0017fff4(MenuView *);
+void FUN_0017bde0(MenuPreview *);
 void FUN_00281128(int);
 }
 
 void *operator new(unsigned int) throw();
 
-extern "C" int FUN_0016f45c(unsigned char *self, Tag, Tag, Tag, Tag)
+/* The vector functions of the library, for the item lists. */
+static inline void Reserve(MenuItemVec &v, unsigned n)
 {
-    Elem *local_4;
-    Elem *local_8;
+    if (v.cap < n)
+        FUN_001798f4(&v, n);
+}
 
-    FUN_00000020(&DAT_002e0534);
-    FUN_0001ca58(&DAT_0030ebf4, &DAT_002e0540);
+static inline void Append(MenuItemVec &v, MenuItem *const &item, Tag)
+{
+    if (v.size < v.cap) {
+        ++v.size;
+        v.data[v.size - 1] = item;
+    } else {
+        FUN_001797fc(&v, &item, Tag());
+    }
+}
+
+static inline void PushBack(MenuItemVec &v, MenuItem *const &item)
+{
+    Append(v, item, Tag());
+}
+
+#define SAFE_DELETE(p) \
+    if ((p) != 0) {    \
+        delete (p);    \
+        (p) = 0;       \
+    }
+
+extern "C" int FUN_0016f45c(CharacterMenu *self)
+{
+    FUN_00000020(DAT_002e0534);
+    FUN_0001ca58(&DAT_0030ebf4, DAT_002e0540);
     FUN_002042c8();
-    FUN_0017ae48(self + 0x2a4, self + 0x214, &DAT_002e055c, 0x78);
-    FUN_0017b260(self + 0x31c, self + 0x244, &DAT_002e0584, 0xcc);
-    FUN_000651b8(self + 0x274, &DAT_002e05b0, 1, 0, &DAT_002e05dc);
+    FUN_0017ae48(self->cardData, self->unk214, DAT_002e055c, sizeof(self->cardData));
+    FUN_0017b260(self->unk31c, self->unk244, DAT_002e0584, sizeof(self->unk31c));
+    FUN_000651b8(self->table, DAT_002e05b0, 1, 0, DAT_002e05dc);
     FUN_001b2d90(&DAT_0034179c);
     FUN_0001cb88(&DAT_0030ebf4);
 
-    int uVar1 = ((int (*)(void))(*(int *)(self + 0x540)))();
-    FUN_0016ca34(self + 0x4fc, uVar1, self[0x44], self[0x46], 0, 0, self + 0x4f0, self + 0x80, 0);
+    int id = self->GetCharacter();
+    FUN_0016ca34(&self->list.items, id, self->keepOutfit, self->keepAbility, 0, 0, &self->list, &self->unk080, 0);
+    id = FUN_0016b164();
+    FUN_0016ca34(&self->teamList.items, id, self->keepOutfit, self->keepAbility, self->unk040, 1, &self->teamList,
+                 &self->unk080, 1);
 
-    uVar1 = FUN_0016b164();
-    FUN_0016ca34(self + 0x520, uVar1, self[0x44], self[0x46], self[0x40], 1, self + 0x514, self + 0x80, 1);
+    FUN_0016c040(5, &self->unk1a4, 0, self->keepOutfit, self->keepAbility, 0, 0, 0);
+    FUN_0016c040(1, &self->unk1d8, 1, self->keepOutfit, self->keepAbility, 0, 0, 0);
+    FUN_0016c040(2, &self->unk1f0, 1, self->keepOutfit, self->keepAbility, 0, 0, 0);
+    FUN_0016c040(3, &self->unk208, 0, self->keepOutfit, self->keepAbility, 0, 0, 0);
 
-    FUN_0016c040(5, self + 0x1a4, 0, self[0x44], self[0x46], 0, 0, 0);
-    FUN_0016c040(1, self + 0x1d8, 1, self[0x44], self[0x46], 0, 0, 0);
-    FUN_0016c040(2, self + 0x1f0, 1, self[0x44], self[0x46], 0, 0, 0);
-    FUN_0016c040(3, self + 0x208, 0, self[0x44], self[0x46], 0, 0, 0);
-
-    if (*(unsigned int *)(self + 0x1ec) < *(unsigned int *)(self + 0x1dc)) {
-        FUN_001798f4(self + 0x1e4, *(unsigned int *)(self + 0x1dc));
+    Reserve(self->items1, self->unk1d8.size);
+    for (int i = 0; (unsigned)i < self->unk1d8.size; i++) {
+        MenuItem *item = new MenuItem();
+        PushBack(self->items1, item);
     }
-    for (int i = 0; (unsigned int)i < *(unsigned int *)(self + 0x1dc); i++) {
-        local_4 = new Elem();
-        if (*(unsigned int *)(self + 0x1e8) < *(unsigned int *)(self + 0x1ec)) {
-            int idx = *(unsigned int *)(self + 0x1e8) + 1;
-            *(int *)(self + 0x1e8) = idx;
-            *(Elem **)(*(int *)(self + 0x1e4) + idx * 4 - 4) = local_4;
-        } else {
-            FUN_001797fc(self + 0x1e4, &local_4, Tag());
-        }
+    Reserve(self->items2, self->unk1f0.size);
+    for (int i = 0; (unsigned)i < self->unk1f0.size; i++) {
+        MenuItem *item = new MenuItem();
+        PushBack(self->items2, item);
     }
 
-    if (*(unsigned int *)(self + 0x204) < *(unsigned int *)(self + 500)) {
-        FUN_001798f4(self + 0x1fc, *(unsigned int *)(self + 500));
-    }
-    for (int i = 0; (unsigned int)i < *(unsigned int *)(self + 500); i++) {
-        local_8 = new Elem();
-        if (*(unsigned int *)(self + 0x200) < *(unsigned int *)(self + 0x204)) {
-            int idx = *(unsigned int *)(self + 0x200) + 1;
-            *(int *)(self + 0x200) = idx;
-            *(Elem **)(*(int *)(self + 0x1fc) + idx * 4 - 4) = local_8;
-        } else {
-            FUN_001797fc(self + 0x1fc, &local_8, Tag());
-        }
-    }
+    FUN_0016c574(&self->unk1b0, &self->unk1a4, 2, self->keepAbility);
+    FUN_0016c574(&self->unk1bc, &self->unk1a4, 1, self->keepAbility);
+    FUN_0016c574(&self->unk1c8, &self->unk1a4, 0, self->keepAbility);
+    FUN_0016cf60(&self->list.groups, &self->list.items);
+    FUN_0016cf60(&self->teamList.groups, &self->teamList.items);
 
-    FUN_0016c574(self + 0x1b0, self + 0x1a4, 2, self[0x46]);
-    FUN_0016c574(self + 0x1bc, self + 0x1a4, 1, self[0x46]);
-    FUN_0016c574(self + 0x1c8, self + 0x1a4, 0, self[0x46]);
-    FUN_0016cf60(self + 0x508, self + 0x4fc);
-    FUN_0016cf60(self + 0x52c, self + 0x520);
-
-    if (self[0x3f] != 0) {
-        int v2 = ((int (*)(void))(*(int *)(self + 0x540)))();
-        int v3 = FUN_001feec4();
-        FUN_0016f970(self, *(short *)(v3 + 0x40));
-        if (v2 != ((int (*)(void))(*(int *)(self + 0x540)))()) {
-            if (self[0x4f] != 0) {
-                self[0x4f] = 0;
-                if (DAT_0034b340[*(int *)(self + 0x58)] != 0) {
-                    delete (BaseObj *)DAT_0034b340[*(int *)(self + 0x58)];
-                    DAT_0034b340[*(int *)(self + 0x58)] = 0;
-                }
+    if (self->fixedPair != 0) {
+        int before = self->GetCharacter();
+        PartnerRecord *partner = FUN_001feec4();
+        FUN_0016f970(self, partner->id);
+        if (before != self->GetCharacter()) {
+            if (self->unk04f != 0) {
+                self->unk04f = 0;
+                SAFE_DELETE(DAT_0034b340[self->unk058]);
             }
         }
     } else {
-        int v2 = ((int (*)(void))(*(int *)(self + 0x540)))();
+        int before = self->GetCharacter();
         FUN_0016f970(self, -1);
-        if (v2 != ((int (*)(void))(*(int *)(self + 0x540)))()) {
-            if (self[0x4e] != 0) {
-                self[0x4e] = 0;
-                if (DAT_0034b340[*(int *)(self + 0x54)] != 0) {
-                    delete (BaseObj *)DAT_0034b340[*(int *)(self + 0x54)];
-                    DAT_0034b340[*(int *)(self + 0x54)] = 0;
-                }
+        if (before != self->GetCharacter()) {
+            if (self->unk04e != 0) {
+                self->unk04e = 0;
+                SAFE_DELETE(DAT_0034b340[self->unk054]);
             }
         }
     }
 
-    uVar1 = ((int (*)(void))(*(int *)(self + 0x540)))();
-    FUN_001705ac(self, self + 0x4f0, uVar1);
-    FUN_0017fff4(*(int *)(self + 0x174));
-    FUN_0017bde0(*(int *)(self + 0x178));
+    id = self->GetCharacter();
+    FUN_001705ac(self, &self->list, id);
+    FUN_0017fff4(self->view);
+    FUN_0017bde0(self->preview);
 
     switch (DAT_0034a678) {
     case 38:
     case 45:
-        if (DAT_003386c8 != 0) {
-            FUN_00281128(*(int *)(DAT_003386c8 + 0x40));
-        }
+        if (DAT_003386c8 != 0)
+            FUN_00281128(DAT_003386c8->unk40);
         break;
     }
 
-    *(int *)(self + 0x6c) = 1;
+    self->phase = 1;
     FUN_00000028();
     return 1;
 }

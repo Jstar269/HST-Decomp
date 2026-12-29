@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b4edc end=0x001b50a4 symbol=__ct__12SoundManagerFv lang=c++ */
-/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the list is set up through a local pointer and the address of a record slot is taken before new */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane sn2), corrected against the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): a record is set up by its own Init(), and the entry list has a constructor of its own; exact match verified; names and types await human review. */
 
 /* the list's inline operations are expanded into the constructor */
 #pragma inline_depth(8)
@@ -35,28 +35,29 @@ struct LinkList {
     void Clear() { Erase(Begin(), End()); }
 };
 
+/* The list with a flag; it empties itself on construction. */
 struct EntryList : public LinkList {
     char unk0c;              /* 0x0c */
+
+    EntryList()
+    {
+        Init();
+        unk0c = 0;
+        Clear();
+    }
+    ~EntryList();
 };
 
-/* Second base of the sound manager: the list of its entries, emptied on construction. */
+/* Second base of the sound manager: the list of its entries. */
 struct SoundEntries {
     EntryList entries;       /* 0x00 */
-
-    SoundEntries()
-    {
-        EntryList *list = &entries;
-
-        list->Init();
-        list->unk0c = 0;
-        list->Clear();
-    }
 };
 
 struct SoundRecord {
     short unk00;
     short unk02;
     short unk04;
+    void Init() { unk00 = 0; unk02 = 2; unk04 = 0; }
 };
 
 struct SoundDevice;
@@ -123,13 +124,8 @@ SoundManager::SoundManager() : unk74(0)
     unk94 = 0;
     ResetRequests();
     for (i = 0; i < 18; i++) {
-        SoundRecord **place = &records[i];
-        SoundRecord *record = new SoundRecord;
-
-        *place = record;
-        record->unk00 = 0;
-        record->unk02 = 2;
-        record->unk04 = 0;
+        records[i] = new SoundRecord;
+        records[i]->Init();
     }
     unke8 = 0xd0;
     unkec = 0xd0;

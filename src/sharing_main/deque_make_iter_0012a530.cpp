@@ -1,7 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0012a530 end=0x0012a614 symbol=FUN_0012a530 lang=c++ */
 /* Twin of src/eboot/deque_make_iter_0011f35c.cpp with the Sharing module's addresses (lane p1, Claude Sonnet 5.6); exact match verified; names and types await human review. */
 /* Reconstruction by an AI agent from the disassembly (lane p1, Claude Sonnet 5.6; after the MSL-style deque in src/eboot/deque_make_iter_00191840.cpp); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
+/* Probably an instance of a container template of CodeWarrior's C++ library; nothing in the game names it. */
 #pragma inline_depth(8)
 #include "hst/entry_deque.h"
 

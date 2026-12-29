@@ -1,8 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00278bd4 end=0x00278dc0 symbol=FUN_00278bd4 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review.
-   matching idiom: the "source = self->source" copy is written in both arms of the mode==3 test (it must stay a shared
-   local), the count guard is spelled "<= 3" (a "< 4" test reuses the load register and loses retail's slti $at),
-   the skipped-store path uses goto tail, and the mode chain is a descending ==-chain, not a switch. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, GPT-6): select the model by mode and share the source lookup and final widget draw; corrected by an AI agent (Claude Code, claude-opus-5-6): plain nested tests for the states that draw the model; exact match verified; names and types await human review. */
 #include "hst/shop_scene.h"
 
 extern int *DAT_003386c8;
@@ -25,7 +22,6 @@ extern "C" void FUN_00278bd4(ShopScene *self)
 {
   ShopWidget *p;
   int mode;
-  void *model;
   ShopSource *source;
   int r;
 
@@ -39,39 +35,32 @@ extern "C" void FUN_00278bd4(ShopScene *self)
   p = (ShopWidget *)FUN_0008d994(DAT_003386c8);
   p->v3();
   mode = self->state;
-  if (mode == 4 || mode == 2 || mode == 1 || mode == 3 || mode == 7)
-    model = self->unkf0;
-  else
-    goto tail;
-  if (model != 0) {
-    if (mode == 4 && self->unk94 == 0)
-      return;
-    if (mode == 2 && self->unkac == 0)
-      return;
-    if (mode == 1 && self->unkb8 == 0)
-      return;
-    if (mode == 3) {
-      if (self->unkc4 == 0)
+  if (mode == 4 || mode == 2 || mode == 1 || mode == 3 || mode == 7) {
+    if (self->unkf0 != 0) {
+      if (mode == 4 && self->unk94 == 0)
+        return;
+      if (mode == 2 && self->unkac == 0)
+        return;
+      if (mode == 1 && self->unkb8 == 0)
+        return;
+      if (mode == 3 && self->unkc4 == 0)
         return;
       source = self->source;
-    } else {
-      source = self->source;
-    }
-    if (source->count <= 3)
-      return;
-    if (self->unk8c5 == 0) {
-      self->widget_fc->v3();
-      return;
-    }
-    r = FUN_00049094(0);
-    if (r != 0) {
-      FUN_0005f1e8(self->unkf0, &self->camera);
-      if (self->unkf8 != 0)
-        FUN_0005f1e8(self->model, &self->camera);
-    } else {
-      FUN_0005f1e8(FUN_0008d970(DAT_003386c8, 0), &self->camera);
+      if (source->count <= 3)
+        return;
+      if (self->unk8c5 == 0) {
+        self->widget_fc->v3();
+        return;
+      }
+      r = FUN_00049094(0);
+      if (r != 0) {
+        FUN_0005f1e8(self->unkf0, &self->camera);
+        if (self->unkf8 != 0)
+          FUN_0005f1e8(self->model, &self->camera);
+      } else {
+        FUN_0005f1e8(FUN_0008d970(DAT_003386c8, 0), &self->camera);
+      }
     }
   }
-tail:
   self->widget_fc->v3();
 }

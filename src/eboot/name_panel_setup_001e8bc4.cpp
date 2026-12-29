@@ -1,119 +1,11 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e8bc4 end=0x001e995c symbol=FUN_001e8bc4 lang=c++ */
-/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from an earlier draft (lane big); exact match verified; names and types await human review. MATCH-PENDING matching idiom: the reference bound to the returned level. */
-
-enum { SCORE_SIDES = 2, NAME_COUNT = 4, NAME_SETS = 6 };
-
-struct ScoreCursor {
-    virtual void s0();
-    virtual void Show(int off);         /* slot 1 */
-};
-
-/* Sprite whose first and current tile are written together. */
-struct ScoreSprite {
-    unsigned color;                     /* 0x00 */
-    char pad04[0x24 - 4];
-    int tile;                           /* 0x24 */
-    int firstTile;                      /* 0x28 */
-    void SetTile(int t) { tile = t; firstTile = t; }
-};
-
-struct ScoreVec4 { float x, y, z, w; } __attribute__((aligned(16)));
-
-struct ScoreText {
-    char pad00[0xf8];
-    const char *text;                   /* 0xf8 */
-    char padfc[0x118 - 0xfc];
-    unsigned shadow;                    /* 0x118 */
-    int pad11c;
-    ScoreVec4 shadowColor;              /* 0x120 */
-    char pad130[8];
-    int align;                          /* 0x138 */
-};
-
-/* Row of the sprite table (12 bytes). */
-struct ScoreSpriteDef {
-    int group;
-    const char *name;
-    int tile;                           /* 0x08 the sprite's first tile */
-    int Tile(int n) const { return tile + n; }
-};
-
-struct NamePanel {
-    char pad000[0x5c];
-    ScoreCursor *part[8];               /* 0x05c */
-    ScoreSprite *sprite[187];           /* 0x07c */
-    ScoreText *text[12];                /* 0x368 */
-    int count;                          /* 0x398 sets shown */
-    int sets[SCORE_SIDES];              /* 0x39c */
-    int resultGame[SCORE_SIDES][NAME_SETS]; /* 0x3a4 */
-    int mode[SCORE_SIDES];              /* 0x3d4 */
-    int state[SCORE_SIDES];             /* 0x3dc */
-    int wasTie;                         /* 0x3e4 */
-    int tally[SCORE_SIDES][NAME_SETS];  /* 0x3e8 */
-    unsigned char showRank;             /* 0x418 */
-    unsigned char lastSetOnly;          /* 0x419 */
-    char pad41a[2];
-    int rank[SCORE_SIDES];              /* 0x41c */
-    unsigned char blink;                /* 0x424 */
-    char pad425[3];
-    int time;                           /* 0x428 */
-    int unk42c;
-    int unk430;
-    int unk434;
-    int unk438;
-};
-
-struct NameSlot {
-    short ids[6];                       /* 0x00 */
-    char pad0c[2];
-    unsigned char unk0e;                /* 0x0e */
-    char pad0f[0x20 - 0x0f];
-    unsigned short unk20;               /* 0x20 */
-    char pad22[0x64 - 0x22];
-    unsigned char dani;                 /* 0x64 */
-    char pad65[0xc8 - 0x65];
-    unsigned char unkc8;                /* 0xc8 */
-    char padc9[3];
-    char name[0xec - 0xcc];             /* 0xcc */
-    unsigned char unkec;                /* 0xec */
-    char paded[0x100 - 0xed];
-    unsigned char rank;                 /* 0x100 */
-    char pad101[0x108 - 0x101];
-};
-
-struct NameSetup {
-    char pad00[0x18];
-    NameSlot slot;                      /* 0x18 */
-};
-
-struct NamePlayer {
-    char pad000[0x144];
-    int control;                        /* 0x144 */
-    char pad148[0x154 - 0x148];
-    void *param;                        /* 0x154 */
-};
-
-struct NameGame {
-    char pad00[0x3c];
-    int state;                          /* 0x3c */
-    char pad40[0x70 - 0x40];
-    NamePlayer *player[NAME_COUNT];     /* 0x70 */
-};
-
-struct NameRules {
-    char pad00[0x45];
-    unsigned char hidden;               /* 0x45 */
-    char pad46[0x50 - 0x46];
-    int server;                         /* 0x50 */
-    bool Shown() const { return !hidden; }
-};
+/* Reconstruction by an AI agent (lane p6, Claude Sonnet 5.6) from the disassembly, starting from an earlier draft (lane big); corrected by an AI agent (Claude Code, claude-opus-5-6): the level is a plain local and SetTile adds the picture number in one expression; the types come from hst/name_panel.h and the number of digits from ScoreDigits; exact match verified; names and types await human review. */
+#include "hst/name_panel.h"
 
 struct NameView {
     char pad000[0x198];
     int side;                           /* 0x198 */
 };
-
-struct ColorPair { unsigned c[2]; };
 
 extern "C" {
 extern ScoreSpriteDef DAT_002ec980[];
@@ -162,8 +54,7 @@ static inline void SetShadow(ScoreText *text, unsigned c)
 
 static inline void SetTile(NamePanel *self, int i, int n)
 {
-    n += DAT_002ec980[i].tile;
-    self->sprite[i]->SetTile(n);
+    self->sprite[i]->SetTile(DAT_002ec980[i].tile + n);
 }
 
 static inline int Cell(int first, int cols, int row) { return first + cols * row; }
@@ -277,7 +168,7 @@ extern "C" void FUN_001e8bc4(NamePanel *self)
         }
     }
     for (int side = 0; side < 2; side++) {
-        for (int j = 0; j < (count == 1 ? 3 : 1); j++) {
+        for (int j = 0; j < ScoreDigits(count); j++) {
             int i = sets + side * (count > 3 ? 1 : 3) + j;
             self->sprite[i]->SetTile(DAT_002ec980[i].Tile(won[side]));
             if (j != 2)
@@ -295,8 +186,8 @@ extern "C" void FUN_001e8bc4(NamePanel *self)
             int col = self->lastSetOnly ? self->count - 1 : k;
             if (k < count) {
                 int cell = games + k;
-                for (int j = 0; j < (count == 1 ? 3 : 1); j++) {
-                    int i = cell + cols * (side * (count == 1 ? 3 : 1)) + j;
+                for (int j = 0; j < ScoreDigits(count); j++) {
+                    int i = cell + cols * (side * ScoreDigits(count)) + j;
                     ScoreSprite *&s = self->sprite[i];
                     FUN_000ffb3c(s, 0);
                     s->SetTile(DAT_002ec980[i].tile + result[side][col]);
@@ -346,7 +237,7 @@ extern "C" void FUN_001e8bc4(NamePanel *self)
             int place = slot->rank;
             int dani = slot->dani;
             const char *name = slot->name;
-            const int &level = FUN_000ee3e8(player->param);
+            int level = FUN_000ee3e8(player->param);
             if (DAT_0034a678 == 49) {
                 if (dani != 15 && DAT_003386b0->state != 9 && DAT_003386b0->player[i]->control == 1)
                     dani = 17;

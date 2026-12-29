@@ -1,8 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00053f30 end=0x00054010 symbol=FUN_00053f30 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Walks the two nested lists of a scene object (the list head is the member at +8 plus 0x10) and sets or
-   clears bit 0x10 of the flag u8 at +0x33 of every leaf item, depending on the mode argument.
-   Names provisional. */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): name the scene pointer and embedded list; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 extern int FUN_0002e840(void *);
@@ -10,7 +7,16 @@ extern void *FUN_0002e650(void *, int);
 extern int FUN_0002e40c(void *);
 extern void *FUN_0002e3d0(void *, int);
 
-#define SCENE_LIST_OFFSET 0x10 /* the list head sits this far into the member at +8 */
+typedef struct Scene {
+    char pad00[0x10];
+    char list[];
+} Scene;
+
+typedef struct SceneOwner {
+    char pad00[0x8];
+    Scene *scene;
+} SceneOwner;
+
 #define ITEM_FLAG_MARK 0x10    /* bit set or cleared on every leaf item */
 
 typedef struct {
@@ -18,7 +24,7 @@ typedef struct {
   u8 flags; /* 0x33 */
 } Item;
 
-void FUN_00053f30(void *self, int mode)
+void FUN_00053f30(SceneOwner *self, int mode)
 {
   void *list;
   int group_count;
@@ -28,7 +34,7 @@ void FUN_00053f30(void *self, int mode)
   int j;
   void *slot;
   Item *it;
-  list = (char *)*(void **)((char *)self + 8) + SCENE_LIST_OFFSET;
+  list = self->scene->list;
   group_count = FUN_0002e840(list);
   i = 0;
   while (i < group_count) {

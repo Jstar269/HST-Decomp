@@ -1,57 +1,38 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000d8c34 end=0x000d8d50 symbol=FUN_000d8c34 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-struct Sub { char b[1]; };
-struct Slot {
-    char pad0[0x50];
-    Sub sub;
-    char pad1[0x7f];
-    float fd0;
-    char pad2[0x80];
-    float f154;
-    char pad3[0x58];
-};
-struct Ref {
-    char pad0[0x41c];
-    int f41c;
-    char pad1[0x19c];
-    int f5bc;
-};
-struct Root { char pad[0x70]; Ref *refs[4]; };
+/* Reconstruction by an AI agent (port of src/eboot/effect_gauge_update_000d4f44.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the object is the EffectSet of hst/effect_set.h and the loop indexes its slots; exact match verified; names and types await human review. */
+#include "hst/effect_set.h"
+#include "hst/player_record.h"
 
-extern Root *DAT_003e19f0;
+extern "C" {
+extern PlayerList *DAT_003e19f0;
 extern float DAT_003ea654;
-extern "C" void FUN_00059c1c(float, Sub *, int);
-extern "C" void FUN_0005ff00(float, Sub *);
-extern "C" void FUN_00059b34(float, Sub *, int);
-extern "C" void FUN_00055be8(Sub *, void *);
-extern "C" void FUN_00059e58(Sub *);
-extern "C" void FUN_0005fec8(Sub *);
-extern "C" void *FUN_0009575c(int);
+void FUN_00055be8(EffectModel *, void *);
+void FUN_00059b34(EffectModel *, int, float);
+void FUN_00059c1c(EffectModel *, float, int);
+void FUN_00059e58(EffectModel *);
+void FUN_0005fec8(EffectModel *);
+void FUN_0005ff00(EffectModel *, float);
+void *FUN_0009575c(void *);
+}
 
-extern "C" void FUN_000d8c34(Slot *e)
+/* One step: shows how full the gauge of each player is by the effect of the player. */
+extern "C" void FUN_000d8c34(EffectSet *self)
 {
-    int i = 0;
-    int off = 0;
-    Slot *p = e;
-    Ref *pl;
-    do {
-        pl = *(Ref **)((char *)DAT_003e19f0 + off + 0x70);
-        if (pl != 0) {
-            float r = (float)pl->f41c / DAT_003ea654;
-            if (r == 0.0f) {
-                FUN_00059c1c(0.0f, &p->sub, -1);
-                FUN_0005ff00(0.0f, &p->sub);
-                FUN_00059b34(0.0f, &p->sub, -1);
-            } else if (r == 1.0f) {
-                FUN_00059b34(33.0f, &p->sub, -1);
+    for (int i = 0; i < EFFECT_SLOTS; i++) {
+        SlotPlayer *player = DAT_003e19f0->players[i];
+        if (player) {
+            float ratio = (float)player->unk41c / DAT_003ea654; /* gauge fraction */
+            if (ratio == 0.0f) {
+                FUN_00059c1c(&self->slots[i].effect, 0.0f, -1);
+                FUN_0005ff00(&self->slots[i].effect, 0.0f);
+                FUN_00059b34(&self->slots[i].effect, -1, 0.0f);
+            } else if (ratio == 1.0f) {
+                FUN_00059b34(&self->slots[i].effect, -1, 33.0f);
             }
-            FUN_00055be8(&p->sub, FUN_0009575c(pl->f5bc));
-            FUN_00059e58(&p->sub);
-            FUN_0005fec8(&p->sub);
-            p->fd0 = p->f154;
+            FUN_00055be8(&self->slots[i].effect, FUN_0009575c(player->model));
+            FUN_00059e58(&self->slots[i].effect);
+            FUN_0005fec8(&self->slots[i].effect);
+            self->slots[i].unk80 = self->slots[i].unk104;
         }
-        i++;
-        off += 4;
-        p++;
-    } while (i < 4);
+    }
 }

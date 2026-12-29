@@ -26,8 +26,8 @@ typedef struct PartsPane {
   int timer;                    /* 0x64 animation frame, PARTS_TIMER_OFF when idle */
   int selected;                 /* 0x68 index of the visible layer */
   int sound;                    /* 0x6c sound handle */
-  PartsLayer *layer[PARTS_LAYER_COUNT]; /* 0x70 */
-  PaneItem *item[PARTS_ITEM_COUNT];     /* 0x7c three items per layer */
+  PANE_LIST(PartsLayer *, layer, PARTS_LAYER_COUNT); /* 0x70 */
+  PANE_LIST(PaneItem *, item, PARTS_ITEM_COUNT); /* 0x7c three items per layer */
   unsigned char active;         /* 0xa0 */
   char pada1[3];
 } PartsPane;                    /* size 0xa4 */

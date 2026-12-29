@@ -1,17 +1,9 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0011a57c end=0x0011a7d8 symbol=FUN_0011a57c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; earlier declaration order int other_side, side_now assigns other_side=$17 and side_now=$16; int index_bytes=cur_player*4, players_base=(int)DAT_003386b0 gives addu v1, a0, v1; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): use the four player slots and action fields; exact match verified; names and types await human review. */
 
 #include "hst/action_pair_obj.h"
 
-struct Player {
-    char pad[0x144];
-    int side;
-};
-
-struct Game {
-    char pad[0x70];
-    Player *players[1];
-};
+#include "hst/player_slot.h"
 
 struct GlobB {
     char pad[0x50];
@@ -22,7 +14,7 @@ struct GlobB {
 enum { PRIO_LOW = 100, PRIO_MID = 110, PRIO_HIGH = 200, PRIO_HIGHER = 210, PRIO_TOP = 300, PRIO_TOP_ALT = 310 };
 
 extern "C" {
-extern Game *DAT_003386b0;
+extern PlayerTable *DAT_003386b0;
 extern GlobB *DAT_00338b44;
 
 extern int FUN_000de2c8(GlobB *, int);
@@ -61,10 +53,10 @@ void FUN_0011a57c(ActionPairObj *self) {
             self->claimed_side = side_now;
             self->priority = PRIO_MID;
             self->action[0] = 5;
-            int index_bytes = DAT_00338b44->cur_player * 4;
-            int players_base = (int)DAT_003386b0;
-            Player *cur = *(Player **)(index_bytes + players_base + 0x70);
-            self->action[1] = (self->side == cur->side) ? 21 : 24;
+            int index = DAT_00338b44->cur_player;
+            PlayerTable *game = DAT_003386b0;
+            PlayerObj *cur = game->players[index];
+            self->action[1] = (self->side == cur->unk144) ? 21 : 24;
             return;
         }
     }

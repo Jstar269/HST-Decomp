@@ -1,14 +1,23 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001f224 end=0x0001f488 symbol=FUN_0001f224 lang=c++ */
-/* Reconstruction by an AI agent: port of dispatch_slot_walk_0001f3ec.cpp from the other module, addresses and asserts taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/dispatch_slot_walk_0001f3ec.cpp. */
-struct Tag {};
-
+/* Reconstruction by an AI agent: port of dispatch_slot_walk_0001f3ec.cpp from the other module, addresses and asserts taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): wrote the walk with list iterators and the notifies as plain virtual calls in place of helpers with an empty argument; made the head of the list a member; exact match verified; names and types await human review. */
 struct Obj;
 
 struct Link {
   Link *prev;
   Link *next;
+};
+struct Node : Link {
   Obj *obj;
 };
+
+struct LinkIt {
+  Link *node;
+  LinkIt() {}
+  LinkIt(Link *n) : node(n) {}
+  Node *operator->() const { return static_cast<Node *>(node); }
+};
+inline bool operator!=(const LinkIt &a, const LinkIt &b) { return a.node != b.node; }
+inline bool operator==(const LinkIt &a, const LinkIt &b) { return a.node == b.node; }
 
 struct Slot {
   unsigned char active;
@@ -24,9 +33,8 @@ struct Obj {
   virtual void notify2();
   int f4;
   int count;
-  Link *prev;
-  Link *first;
-  Link *cursor;
+  Link links;
+  LinkIt cursor;
   unsigned char pad18[8];
   unsigned char gate[4];
   Slot slot[3];
@@ -38,22 +46,18 @@ void FUN_0001ecfc(const char *, ...);
 void FUN_0001f224(Obj *self, int idx, int off);
 }
 
-static inline void Notify0(Obj *s, Tag t) { s->notify0(); }
-static inline void Notify1(Obj *s, Tag t) { s->notify1(); }
-static inline void Notify2(Obj *s, Tag t) { s->notify2(); }
-
 extern "C" void FUN_0001f224(Obj *self, int idx, int off)
 {
-  Link **cp;
-  Link *head;
-  Link *cur;
-  Link *c;
+  LinkIt *cp;
+  LinkIt head;
+  LinkIt cur;
+  LinkIt c;
 
   if (!(self->f4 == 0x01234567)) {
     FUN_0001ecfc(DAT_0037521c, DAT_00375268, DAT_0037525c, 379);
     for (;;) {}
   }
-  if (!(self->cursor == (Link *)&self->prev)) {
+  if (!(self->cursor == LinkIt(&self->links))) {
     FUN_0001ecfc(DAT_0037521c, DAT_00375344, DAT_0037525c, 380);
     for (;;) {}
   }
@@ -65,13 +69,13 @@ extern "C" void FUN_0001f224(Obj *self, int idx, int off)
     if (self->slot[idx].off == off) {
       switch (idx) {
       case 0:
-        Notify0(self, Tag());
+        self->notify0();
         break;
       case 1:
-        Notify1(self, Tag());
+        self->notify1();
         break;
       case 2:
-        Notify2(self, Tag());
+        self->notify2();
         break;
       default:
         FUN_0001ecfc(DAT_0037521c, DAT_0037536c, DAT_0037525c, 406);
@@ -85,9 +89,9 @@ extern "C" void FUN_0001f224(Obj *self, int idx, int off)
   }
   if (self->count == 0)
     return;
-  cur = self->first;
+  cur = LinkIt(self->links.next);
   cp = &self->cursor;
-  head = (Link *)&self->prev;
+  head = LinkIt(&self->links);
   self->cursor = cur;
   while (cur != head) {
     FUN_0001f224(cur->obj, idx, off);
@@ -98,11 +102,11 @@ extern "C" void FUN_0001f224(Obj *self, int idx, int off)
     if (self->count == 0)
       break;
     c = *cp;
-    if (c == (Link *)&self->prev)
+    if (c == LinkIt(&self->links))
       break;
     if (c == cur)
-      *cp = c->next;
+      *cp = LinkIt(c.node->next);
     cur = *cp;
   }
-  *cp = (Link *)&self->prev;
+  *cp = LinkIt(&self->links);
 }

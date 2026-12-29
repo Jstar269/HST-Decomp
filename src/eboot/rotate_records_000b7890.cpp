@@ -1,41 +1,26 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000b7890 end=0x000b793c symbol=FUN_000b7890 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (std::rotate, forward-iterator form, 80-byte records; matching idiom: first read through `*(It *)&first.p` so it is homed in memory, trailing empty Tag parameter); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the iterator and the swap layers of the library in place of a position split into two classes; exact match verified; names and types await human review. */
+/* The library's rotate for forward iterators, on the 80-byte draw records: swaps the first record with the next one from behind the
+   middle until both ranges have changed places. */
+#include "hst/draw_sort.h"
 
-struct Rec {
-    char data[80];
-} __attribute__((aligned(16)));
+#pragma inline_depth(5)
 
-struct Tag {};
-struct It {
-    Rec *p;
-    It(Rec *q = 0) : p(q) {}
-};
-
-extern "C" {
-Rec *FUN_000b42ac(It *);
-void FUN_000b41b8(Rec *, Rec *);
-}
-
-static inline void Swap(It a, It b)
+extern "C" void RotateRecords(It first, It middle, It last, ForwardTag)
 {
-    Rec *x = FUN_000b42ac(&a);
-    Rec *y = FUN_000b42ac(&b);
-    FUN_000b41b8(x, y);
-}
-
-extern "C" void FUN_000b7890(It first, It middle, It last, Tag)
-{
-    It i = middle;
+    It next = middle;
     while (true) {
-        Swap(*(It *)&first.p, i);
-        ++first.p;
-        if (first.p == middle.p) {
-            ++i.p;
-            if (i.p == last.p) return;
-            middle = i;
+        IterSwap(first, next);
+        ++first;
+        if (first == middle) {
+            ++next;
+            if (next == last)
+                return;
+            middle = next;
         } else {
-            ++i.p;
-            if (i.p == last.p) i = middle;
+            ++next;
+            if (next == last)
+                next = middle;
         }
     }
 }

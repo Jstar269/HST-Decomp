@@ -8,13 +8,13 @@ typedef struct RawVec {
   unsigned capacity; /* 0x08 elements allocated */
 } RawVec;
 
-#ifdef __cplusplus
 /* newlib reent block: stderr stream at +0xc. */
-struct Reent {
+typedef struct Reent {
   int pad[3];
   void *err;
-};
+} Reent;
 
+#ifdef __cplusplus
 extern "C" {
 Reent *FUN_0000fe3c(void);
 int FUN_00165ef4(void *stream, const char *format, ...); /* fprintf */

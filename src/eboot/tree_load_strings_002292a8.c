@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002292a8 end=0x002293d4 symbol=FUN_002292a8 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: reconstructed FUN_002293d4(param_1) delay-slot save, Pair local layout at 36(sp), and branch structure; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1); corrected by an AI agent (Codex, gpt-6.3-astra): terminate the file buffer at its last byte; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/tree_map.h"
 
@@ -29,14 +29,14 @@ int FUN_002292a8(TreeMap *map, int file)
     struct Pair entry;
 
     FUN_002293d4(map);
-    int *data = (int *)FUN_0004cad0(file, &file_size, 16, 1);
+    u8 *data = FUN_0004cad0(file, &file_size, 16, 1);
     if (data == 0 || file_size <= 0) {
         return 0;
     }
-    *(u8 *)(file_size + (int)data + -1) = 0;
+    data[file_size - 1] = 0;
 
-    int count = *data;
-    int *offsets = data + 1;
+    int *offsets = (int *)data;
+    int count = *offsets++;
     int i = 0;
 
     if (count > 0) {

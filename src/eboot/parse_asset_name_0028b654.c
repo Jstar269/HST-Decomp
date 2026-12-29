@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0028b654 end=0x0028b93c symbol=FUN_0028b654 lang=c99 data=0x002fedd8 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the digit scan is a for loop with an EMPTY body, `for (p = us + 1; (*p < '0' || *p > '9') && *p != 0; p++) {}`; names and types await human review. Data: its string literals (15 strings, 0x002fedd8-0x002fee72) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): typed the item table receiver and retained the scan to the first digit; exact match verified; names and types await human review. Data: its string literals (15 strings, 0x002fedd8-0x002fee72) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* Asset kind ids, taken from the name prefixes compared below. */
 enum {
     ASSET_KIND_NONE = -1,
@@ -31,7 +31,9 @@ extern int FUN_0000d62c(const char *);
 extern int FUN_00014934(const char *, const char *);
 
 /* Splits an asset name "<Prefix>_<number>" into its kind id and number; both are -1 when the name is missing or unknown. */
-void FUN_0028b654(int unused, const char *name, int *kind, int *num)
+struct ItemTables;
+
+void FUN_0028b654(struct ItemTables *self, const char *name, int *kind, int *num)
 {
     if (name == 0 || FUN_00014a40(name) == 0) {
         *kind = ASSET_KIND_NONE;

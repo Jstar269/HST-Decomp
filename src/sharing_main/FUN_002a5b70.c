@@ -4,7 +4,11 @@
 
 extern void FUN_00111aa4();
 
-void FUN_002a5b70(int param_1)
+struct Unk_002a5b70 {
+    char pad0[0x58];
+    u32 *unk58;
+};
+void FUN_002a5b70(struct Unk_002a5b70 *param_1)
 {
-  FUN_00111aa4(**(u32 **)(param_1 + 0x58),0,0);
+  FUN_00111aa4(*param_1->unk58,0,0);
 }

@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0010f394 end=0x0010f5d4 symbol=FUN_0010f394 lang=c++ */
-/* Reconstruction by an AI agent (external matching lane); exact match verified; names and types await human review. */
-/* Ghidra pseudocode corrected by an AI agent (lane fm7/sn7 near miss wip/formation_init_0010f394.cpp, finished by lane pn4: the record's last field is a pointer, `f20 = &DAT_002d9210`, which colours the loop-invariant address before the loop temporaries like retail); exact match verified; matching idioms: the order of the nine `in->` loads and `y += (short)(q / 2)` (see the near-miss history); names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): type the nested formation fields; exact match verified; names and types await human review. */
 extern "C" int DAT_002d9210;
 
 extern "C" void FUN_00101630(void *, void *, int);
@@ -44,11 +43,18 @@ struct In {
   int f1c;
 };
 
+struct FormationData {
+  char pad00[4];
+  short unk4;
+  char pad06[0x24 - 6];
+  int index;
+};
+
 struct Obj {
   char pad0[4];
   VObj **list;
   char pad1[8];
-  int **f10;
+  FormationData **f10;
   char pad2[0x60 - 0x14];
   float f60;
   float f64;
@@ -133,9 +139,9 @@ extern "C" void FUN_0010f394(Obj *self, In *in, int count)
     } while (i < count);
   }
   FUN_00101630(self, recs, count);
-  self->f12c = *(short *)(*self->f10 + 1);
+  self->f12c = (*self->f10)->unk4;
   FUN_000ffca4(*self->f10);
-  i = (*self->f10)[9];
+  i = (*self->f10)->index;
   self->ffc = i;
   self->f11c = i + 10;
   self->f120 = self->ffc + 11;

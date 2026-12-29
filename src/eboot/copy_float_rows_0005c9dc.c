@@ -1,21 +1,44 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005c9dc end=0x0005ca5c symbol=FUN_0005c9dc lang=c99 */
-/* Clone of src/sharing_main/copy_float_rows_0005d768.c (hstclone.py tag u4r2e): addresses substituted; exact match verified; names and types await human review. */
-/* Ghidra pseudocode (hstgen.py tag sh2) corrected by an AI agent: typed the copied records as floats and kept both bounds checks independent; exact match verified; names and types await human review. */
+/* Clone of src/sharing_main/copy_float_rows_0005d768.c (hstclone.py tag u4r2e) corrected by an AI agent (Codex, gpt-6.3-astra): copied both four-component vectors into a checked row; corrected by an AI agent (Claude Code, claude-opus-5-6): set each vector of the row in an inline function that checks the index; exact match verified; names and types await human review. */
+#include "hst/vec.h"
 
-void FUN_0005c9dc(int param_1, int param_2, float *param_3, float *param_4)
+typedef struct {
+  Float4 first;
+  Float4 second;
+} FloatRow;
+
+typedef struct {
+  char pad00[0x18];
+  int count;
+  FloatRow *rows;
+} FloatBuffer;
+
+/* Sets the first vector of row `index`, if the buffer has that row. */
+static inline void SetFirst(FloatBuffer *self, int index, const Float4 *v)
 {
-  if (param_2 < *(int *)(param_1 + 0x18)) {
-    int offset = param_2 * 8;
-    float *base = (float *)*(int *)(param_1 + 0x1c);
-    float *dest = base + offset;
-    dest[0] = param_3[0]; dest[1] = param_3[1];
-    dest[2] = param_3[2]; dest[3] = param_3[3];
+  if (index < self->count) {
+    FloatRow *row = &self->rows[index];
+    row->first.x = v->x;
+    row->first.y = v->y;
+    row->first.z = v->z;
+    row->first.w = v->w;
   }
-  if (param_2 < *(int *)(param_1 + 0x18)) {
-    int offset = param_2 * 8;
-    float *base = (float *)*(int *)(param_1 + 0x1c);
-    float *dest = base + offset;
-    dest[4] = param_4[0]; dest[5] = param_4[1];
-    dest[6] = param_4[2]; dest[7] = param_4[3];
+}
+
+/* Sets the second vector of row `index`, if the buffer has that row. */
+static inline void SetSecond(FloatBuffer *self, int index, const Float4 *v)
+{
+  if (index < self->count) {
+    FloatRow *row = &self->rows[index];
+    row->second.x = v->x;
+    row->second.y = v->y;
+    row->second.z = v->z;
+    row->second.w = v->w;
   }
+}
+
+void FUN_0005c9dc(FloatBuffer *self, int index, const Float4 *a, const Float4 *b)
+{
+  SetFirst(self, index, a);
+  SetSecond(self, index, b);
 }

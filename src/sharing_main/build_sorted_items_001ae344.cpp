@@ -1,12 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001ae344 end=0x001ae634 symbol=FUN_001ae344 lang=c++ */
-/* Clone of src/eboot/build_sorted_items_001a0d78.cpp (hstclone.py tag c064507): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (structure taken from the sibling build_sorted_items_001a1068.cpp: collects one 12-byte item per qualifying slot into the pointer vector passed in, rebuilds it in order of (score, index) pairs sorted by FUN_0001cbf0 and swaps it in; matching idioms as in the sibling: opt_strength_reduction off, the item copied into a second pointer, an unused empty Tag on push_back, shrink(n, Alloc()) before the buffer destructor call, bool ok declared inside the non-null branch); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the byte table of the source record is indexed and an entry is filled through a member function; exact match verified; names and types await human review. */
+/* Collects one 12-byte item for each slot that qualifies into the list, then rebuilds the list in the order of the scores,
+   which FUN_0001cbf0 sorts as pairs of score and index, and swaps it in (sibling: build_sorted_items_001a1068.cpp). */
 #pragma opt_strength_reduction off
 struct Tag {};
 struct Alloc {};
 struct Src {
   char pad[8];
   short f8;
+  char pad0a[8];
+  signed char flags[0x28 - 0x12];
 };
 struct Entry {
   int id;
@@ -17,6 +20,7 @@ struct Entry {
     id = 0;
     f8 = 0;
   }
+  void Set(int a, int b) { id = a; score = b; f8 = 0; }
 };
 struct PtrVec;
 extern "C" void FUN_001b3974(PtrVec *, const Entry *const *, Tag);
@@ -25,16 +29,7 @@ struct PtrVec {
   unsigned size;
   unsigned cap;
   const Entry *&at(unsigned i) { return data[i]; }
-  unsigned Size2() const { return size; }
-  const Entry *&back() { return at(size - 1); }
-  void push_back_b(const Entry *const &x, Tag) {
-    if (size < cap) {
-      size++;
-      back() = x;
-    } else {
-      FUN_001b3974(this, &x, Tag());
-    }
-  }
+  unsigned Size() const { return size; }
   void shrink(int n, Alloc) { size -= n; }
   void push_back(const Entry *const &x, Tag) {
     if (size < cap) {
@@ -63,7 +58,7 @@ extern void FUN_001ae344(PtrVec *vec, int a1, int tab, int sel, int flag);
 void FUN_001ae344(PtrVec *vec, int a1, int tab, int sel, int flag)
 {
   Pair buf[1024];
-  Entry *e2;
+  Entry *item;
   PtrVec tmp;
   const Entry *elem;
   unsigned n;
@@ -84,20 +79,16 @@ void FUN_001ae344(PtrVec *vec, int a1, int tab, int sel, int flag)
         unsigned char *p = FUN_00177684(i);
         if (*p - 4U < 2) {
           ok = true;
-        } else if (a1 != 0 && *(signed char *)(tab + (int)s + 0x12) == 2) {
+        } else if (a1 != 0 && s->flags[tab] == 2) {
           ok = true;
         } else if (sel != 0 && sel == i) {
           ok = true;
         }
       }
       if (ok) {
-        Entry *m2 = new Entry;
-        e2 = m2;
-        int sc = s->f8;
-        m2->id = i;
-        m2->score = sc;
-        m2->f8 = 0;
-        vec->push_back(e2, Tag());
+        item = new Entry;
+        item->Set(i, s->f8);
+        vec->push_back(item, Tag());
       }
     }
   }
@@ -109,7 +100,7 @@ void FUN_001ae344(PtrVec *vec, int a1, int tab, int sel, int flag)
       q->idx = j;
       j++;
       q++;
-    } while (j < vec->Size2());
+    } while (j < vec->Size());
   }
   FUN_0001cbf0(buf, 0, vec->size - 1);
   tmp.data = 0;
@@ -121,11 +112,11 @@ void FUN_001ae344(PtrVec *vec, int a1, int tab, int sel, int flag)
   if (vec->size != 0) {
     Pair *q = buf;
     do {
-      elem = vec->data[q->idx];
+      elem = vec->at(q->idx);
       tmp.push_back(elem, Tag());
       k++;
       q++;
-    } while (k < vec->size);
+    } while (k < vec->Size());
   }
   {
     unsigned t;

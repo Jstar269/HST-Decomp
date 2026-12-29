@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001e2a54 end=0x001e2c84 symbol=FUN_001e2a54 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block before the widths. */
+/* Reconstruction by an AI agent from the disassembly (lane lib, Claude Opus 5.6; started from the near-miss wip draft); exact match verified; names and types await human review. MATCH-PENDING matching idiom: a check whose value is thrown away (as a release assert leaves it) splits the block before the widths; about 30 forms without it, with the digits, the widths or the centring as inline functions, leave 22 words or more, and the debug build shows no assert there. */
 /* Shows a number of up to three digits without leading zeroes and centres the row: the caption, the digits and the
    unit after them. */
 #define DIGIT_COUNT 3

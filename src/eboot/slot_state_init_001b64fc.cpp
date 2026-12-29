@@ -1,7 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b64fc end=0x001b66bc symbol=FUN_001b64fc lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. Matching idiom: the inline Clamp takes the value by const reference too (a by-value argument is loaded before the first lo load), and the switch cases are written 0x2a, 0x44, 0x35 (tests are emitted in reverse source order). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): index the signed save byte via SaveRecord; exact match verified; names and types await human review. */
 
 #include "hst/state_obj.h"
+#include "hst/save_record.h"
 
 extern "C" {
 extern int DAT_0034a678;
@@ -11,7 +12,7 @@ extern char DAT_00341c50;
 extern char DAT_00341c51;
 extern unsigned char DAT_003386b8;
 extern int DAT_003417c4;
-extern int DAT_00341ccc;
+extern SaveRecord *DAT_00341ccc;
 extern char DAT_0034179c;
 void FUN_001b38dc(void *p, int v);
 void FUN_001b3bac(void *p, int a, int b);
@@ -66,7 +67,7 @@ extern "C" void FUN_001b64fc(StateObj *self)
     } else {
         if (self->unk93 != 0 || self->unk94 != 0) {
             cnt = 1;
-        } else if (*(char *)(idx + DAT_00341ccc + 0x104a) < 5) {
+        } else if ((char)DAT_00341ccc->unk104a[idx] < 5) {
             cnt = 1;
         }
     }

@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001bdec0 end=0x001bdfd8 symbol=FUN_001bdec0 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly (debug version of src/eboot/slot_release_001b498c.c; draft of lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (debug version of src/eboot/slot_release_001b498c.cpp; draft of lane agy1224p1, Gemini 4 Neon, medium); exact match verified; names and types await human review. */
 #include "hst/slot_table.h"
 
 #define SHARE_LIMIT 2

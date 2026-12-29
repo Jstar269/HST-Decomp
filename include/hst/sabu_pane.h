@@ -12,8 +12,8 @@
 typedef struct SabuPane {
   void *vtbl;                          /* 0x00 */
   char pad04[0x50];
-  PosLayer *layer[SABU_LAYER_COUNT];   /* 0x54 */
-  PaneItem *item[SABU_ITEM_COUNT];     /* 0x60 */
+  PANE_LIST(PosLayer *, layer, SABU_LAYER_COUNT); /* 0x54 */
+  PANE_LIST(PaneItem *, item, SABU_ITEM_COUNT); /* 0x60 */
   u8 unk84;                            /* 0x84 while nonzero the layer positions are not updated */
   char pad85[3];
   int counter;                         /* 0x88 updates run */

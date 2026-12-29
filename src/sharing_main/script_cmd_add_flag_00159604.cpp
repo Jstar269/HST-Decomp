@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00159604 end=0x00159924 symbol=FUN_00159604 lang=c++ rodata=0x002d1db8 helpers=FUN_00157280@0x00157280-0x001572ac */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s2, Sonnet 5.6); corrected by an AI agent (Claude Code, claude-opus-5-6): the local variables are read through the accessors of script_node.h; exact match verified; names and types await human review. */
 #include "hst/types.h"
 #include "hst/script_node.h"
 
@@ -22,10 +22,7 @@ extern "C" float * FUN_00239f3c(int);
 extern "C" int * FUN_00239f98(int);
 extern "C" float * FUN_00239ff8(int);
 
-/* Reads the variable named by the command as an int (floats are truncated). */
-static inline int *LocalInt(ScriptVars *vars, int i) { return &vars->ints[i]; }
-static inline float *LocalFloat(ScriptVars *vars, int i) { return &vars->floats[i]; }
-
+/* Adds the value of the command to the variable it names. */
 extern "C" int FUN_00159604(VarCmd *cmd, ScriptRunCtx *ctx)
 {
   if (DAT_003e9630) {
@@ -72,7 +69,7 @@ extern "C" int FUN_00159604(VarCmd *cmd, ScriptRunCtx *ctx)
       for (;;) {
       }
     }
-    *LocalInt(vars, cmd->index) += cmd->value.i;
+    LocalInt(vars, cmd->index) += cmd->value.i;
     break;
   case VAR_KIND_LOCAL_FLOAT:
     if (!(0 <= cmd->index && (unsigned int)cmd->index < SCRIPT_VAR_COUNT)) {
@@ -80,7 +77,7 @@ extern "C" int FUN_00159604(VarCmd *cmd, ScriptRunCtx *ctx)
       for (;;) {
       }
     }
-    *LocalFloat(vars, cmd->index) += cmd->value.f;
+    LocalFloat(vars, cmd->index) += cmd->value.f;
     break;
   case VAR_KIND_GLOBAL_INT:
     if (!(0 <= cmd->index && cmd->index < 32)) {

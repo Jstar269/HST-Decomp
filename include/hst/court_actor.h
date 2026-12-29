@@ -56,14 +56,15 @@ struct ActorModel {
     Track track[1];         /* 0x0f4 */
     char pad128[0x158 - 0x128];
     int firstTrack;         /* 0x158 */
-    volatile int lastTrack; /* 0x15c */
+    int lastTrack;          /* 0x15c */
     char pad160[0x1b0 - 0x160];
+    int LastTrack() const { return lastTrack; }
     bool IsDone() const;
 };
 
 inline bool ActorModel::IsDone() const
 {
-    for (int i = firstTrack; i <= lastTrack; i++)
+    for (int i = firstTrack; i <= LastTrack(); i++)
         if (track[i].frame < (track[i].motion != 0 ? (*track[i].motion)->length : 0.0f))
             return false;
     return true;

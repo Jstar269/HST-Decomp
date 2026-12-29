@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001b0130 end=0x001b043c symbol=FUN_001b0130 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): index the voice array; corrected by an AI agent (Claude Code, claude-opus-5-6): index the voice array as a member; exact match verified; names and types await human review. */
 struct VoiceKey {
     char *key;
     int base;
@@ -64,7 +64,8 @@ static inline void Copy(char *dst, const char *b, const char *e)
 
 extern "C" void FUN_001b0130(Face *self, int idx, char *name, int var)
 {
-    int *slot = &((int *)((char *)self + 0x768))[idx];
+    int *voices = self->voice;
+    int *slot = &voices[idx];
     unsigned char wide;
     int id;
     unsigned int i;

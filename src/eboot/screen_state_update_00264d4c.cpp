@@ -49,7 +49,7 @@ struct Owner {
   char pade9[0x120 - 0xe9];
   Flag28 *unk120;
 };
-struct Slot { char pad0[0x16]; unsigned char unk16; char pad17; unsigned char unk18; char pad19[0x120 - 0x19]; };
+struct Slot { char pad0[0x22]; unsigned char unk22; char pad23; unsigned char unk24; char pad25[0x120 - 0x25]; };
 struct Ent { unsigned char ready; char pad[0x458 - 1]; };
 struct Mgr {
   char pad0[0x18];
@@ -60,9 +60,11 @@ struct Mgr {
   int dy;
   char pad7c[0x4d1 - 0x7c];
   unsigned char announced;
-  char pad4d2[0x600 - 0x4d2];
-  Slot slots[3];
-
+  char pad4d2[0x5f4 - 0x4d2];
+  Slot slots[3];            /* 0x5f4 */
+  Ent entries[4];           /* 0x954, one per console of the room */
+  char pad1ab4[0x2c02 - 0x1ab4];
+  unsigned char unk2c02;    /* 0x2c02 */
 };
 struct Game { char pad0[0x3e]; char id3e[0x178 - 0x3e]; unsigned char host; char pad179[0x198 - 0x179]; int unk198; };
 struct Speaker { virtual void v0(); virtual void v1(); virtual void Flush(); };
@@ -197,12 +199,12 @@ static inline void Announce(Self *self)
 extern "C" void FUN_00264d4c(Self *self)
 {
   if (self->IsActive() == 0) return;
-  self->mgr->slots[0].unk16 = 1;
-  self->mgr->slots[1].unk16 = 1;
-  self->mgr->slots[2].unk16 = 1;
-  self->mgr->slots[0].unk18 = 1;
-  self->mgr->slots[1].unk18 = 1;
-  self->mgr->slots[2].unk18 = 1;
+  self->mgr->slots[0].unk22 = 1;
+  self->mgr->slots[1].unk22 = 1;
+  self->mgr->slots[2].unk22 = 1;
+  self->mgr->slots[0].unk24 = 1;
+  self->mgr->slots[1].unk24 = 1;
+  self->mgr->slots[2].unk24 = 1;
   FUN_00103128(self);
   self->scroll_pos = (self->scroll_pos + 1) % 32;
   self->scroll->lo = self->scroll->hi + self->scroll_pos;
@@ -313,12 +315,12 @@ extern "C" void FUN_00264d4c(Self *self)
     FUN_00102c54(self->panel);
     if (self->timer >= 90) FUN_00263f8c(self, 9);
   } else if (self->state == 9) {
-    if (DAT_00331b84->v == 0.0f) ((unsigned char *)self->mgr)[0x2c02] = 1;
+    if (DAT_00331b84->v == 0.0f) self->mgr->unk2c02 = 1;
     if (self->timer >= 20) FUN_00285e40(self->mgr);
   } else if (self->state == 1 || self->state == 2 || self->state == 3 || self->state == 5) {
     self->panel->SetActive(1);
     Mgr *mm = self->mgr;
-    if (((Ent *)((char *)mm + 0x954))[FUN_000bbba4(DAT_00338ac4, DAT_00338ac4->id3e)].ready) {
+    if (mm->entries[FUN_000bbba4(DAT_00338ac4, DAT_00338ac4->id3e)].ready) {
       FUN_00263f8c(self, 7);
     }
   } else {

@@ -75,16 +75,32 @@ the brief and this file disagree, the stricter rule applies.
   `asm=vfpu`, a line starting `Original inline VFPU asm:` gives the reason, and every instruction in the asm is a
   VFPU instruction (no other instruction, label or VFPU branch; the allowed operand forms and `.set` mode switches
   are in CONTRIBUTING.md "Ground rules"). Write everything else in C; one non-VFPU instruction makes it `asm-emit`
-  again. The whole rule, including hand-written assembly where the original itself was assembly, is
-  docs/COMPLETION.md "From source, with the original toolchain".
+  again. The only other assembly is in the five functions of the next rule. The whole rule is docs/COMPLETION.md
+  "From source, with the original toolchain".
+- **Five assembly functions, and no sixth.** Outside the VFPU rule, exactly five functions may hold assembly, because
+  they did in the original: `memcpy` (0x11090), `strlen` (0x14a40), `__ptmf_scall` (0x100c), `__throw` (0x260c) and
+  `FUN_000025a8` (0x25a8, the jump into a catch block). They have the same addresses in `EBOOT.BIN` and
+  `hstp_trans_main.prx`, and all are matched. Never write another function as assembly and never add one to
+  `ORIGINAL_ASSEMBLY` in `tools/hstgate.py`: only the maintainer decides that. If a function looks like assembly in
+  the original, leave it unmatched and report it.
 - **Compiler profiles.** MWCC build 219 and the Sony gcc131/gcc171 kits are the defaults; `cc=gcc402x-*` (GCC 4.0.2 +
   pspdev patch + Allegrex tuning) is secondary, only for functions the defaults cannot reproduce; `cc=gcc404x-*` is
   only for the Sony SDK objects docs/GUIDE.md "Source conventions" names.
+- **Older MWCC builds: C++ support code only.** The support code of CodeWarrior's C++ runtime (0x6e8-0x3000 in
+  `EBOOT.BIN` and `hstp_trans_main.prx`) came to the game as a ready-made library, built with an older MWCC. Only a
+  function of that code that build 219 does not reproduce may use `cc=mwcc205` (build 205). The game's own code never
+  uses an older build, however close it gets, and `tools/hstgate.py` refuses it there. Another build or a wider range
+  is the maintainer's decision.
 - **No steering tricks presented as code.** A construct there only to steer the compiler (a duplicated condition,
   a dummy local or parameter, `volatile`, a self-assignment, a gratuitous cast, a `goto`) is allowed only as the
   only exact form found, marked `MATCH-PENDING matching idiom: <what>` in the note line; it counts in the byte-match
   figure, not the clean one, and is queued for a real fix. Without the marker it is not accepted; a note written
-  before 2026-11-23 that says only `matching idiom:` means the same. Note lines must be true.
+  before 2026-11-23 that says only `matching idiom:` means the same.
+- **True notes: "by an AI agent".** Note lines must be true. When an agent wrote or corrected a source, its note says
+  "by an AI agent", never "Hand-written" or "by hand": those words are for a person's own work. The brackets name the
+  tool and model, or say "tool not recorded" when nothing shows which it was; never guess one. The forms are in
+  CONTRIBUTING.md, "Line 2: the note". The notes that the tools write, and the notices of upstream authors, stay as
+  they are.
 - **Relocatable.** Name every address through a symbol (`FUN_`/`DAT_` address names, or a line appended to
   `symbols/<module>.txt`), never through a numeric constant cast to a pointer. Decode `lui`/low-half pairs with the
   sign-extended low half before naming a symbol.

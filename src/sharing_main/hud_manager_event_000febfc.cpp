@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000febfc end=0x000fffc0 symbol=FUN_000febfc lang=c++ rodata=0x002d0f68 */
-/* Reconstruction by an AI agent: port of hud_manager_event_000f9508.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent: port of hud_manager_event_000f9508.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the flag of the pane at 0x54 is called hidden, which is what it means; exact match verified; names and types await human review. */
 /* Match display: handles one event of the match (service, point, game, replay, result): makes and frees the panes, starts
    and hides them and resets their values. Always returns 0. */
 #pragma inline_depth(8)
@@ -52,20 +52,20 @@ struct Pane {
     char pad04[0x54 - 4];
 };
 
-/* Pane with a flag that is set while it is shown for good. */
-struct ShownPane : Pane {
-    virtual ~ShownPane();
-    bool shown;                 /* 0x54 */
+/* Pane with a flag that is set while it is hidden. */
+struct HidablePane : Pane {
+    virtual ~HidablePane();
+    bool hidden;                /* 0x54 */
     char pad55[3];
 };
 
-struct SlotPane : ShownPane {
+struct SlotPane : HidablePane {
     SlotPane();
     virtual ~SlotPane();
     char pad58[0x94 - 0x58];
 };
 
-struct SmallPane : ShownPane {
+struct SmallPane : HidablePane {
     SmallPane();
     virtual ~SmallPane();
     int unk58;
@@ -76,7 +76,7 @@ struct SmallPane : ShownPane {
     char pad70[0x74 - 0x70];
 };
 
-struct CoinPane : ShownPane {
+struct CoinPane : HidablePane {
     CoinPane();
     virtual ~CoinPane();
     char pad58[0xc0 - 0x58];
@@ -86,7 +86,7 @@ struct CoinPane : ShownPane {
     char padc6[0xc8 - 0xc6];
 };
 
-struct CallPane : ShownPane {
+struct CallPane : HidablePane {
     char pad58[0x90 - 0x58];
     int game;                   /* 0x90 */
     bool IsNew(int round) const { return round != game; }
@@ -195,7 +195,7 @@ struct MenuData;
 
 struct HudManager : Pane {
     MainPane *main;             /* 0x54 */
-    ShownPane *replay;          /* 0x58 */
+    HidablePane *replay;        /* 0x58 */
     SlotPane *slots;            /* 0x5c */
     SmallPane *count;           /* 0x60 */
     CoinPane *coin;             /* 0x64 */
@@ -343,10 +343,10 @@ void FUN_001fa8a4(Menu *, int, int);
 
 static inline int LocalPlayer() { return DAT_003e19f8 && DAT_003e1e04 ? DAT_003e1e04->local_player : 0; }
 
-static inline void Hide(ShownPane *pane)
+static inline void Hide(HidablePane *pane)
 {
     FUN_00108f54(pane, true);
-    pane->shown = true;
+    pane->hidden = true;
 }
 template <class T> static inline void Free(T *&pane)
 {

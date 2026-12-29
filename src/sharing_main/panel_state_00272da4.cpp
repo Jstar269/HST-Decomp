@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00272da4 end=0x00272fd4 symbol=FUN_00272da4 lang=c++ */
-/* Reconstruction by an AI agent (port of src/eboot/panel_state_00261f7c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/panel_state_00261f7c.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); corrected by an AI agent (Claude Code, claude-opus-5-6): the slots are reached through their item array; exact match verified; names and types await human review. */
 #include "hst/option_panel.h"
 
 /* Virtual view of the panel: slot 8 reports whether the panel is active. */
@@ -90,7 +90,7 @@ extern "C" void FUN_00272da4(OptionPanel *self)
       value->unk24 = sum;
       value->unk28 = sum;
     }
-    FUN_00105470(self->slots[i], i == sel);
+    FUN_00105470(self->slots.item[i], i == sel);
   }
   FUN_00105470(self->unk78, self->page == 0);
   FUN_00105470(self->unk7c, self->page == 3);

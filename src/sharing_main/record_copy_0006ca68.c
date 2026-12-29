@@ -1,33 +1,63 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0006ca68 end=0x0006cb54 symbol=FUN_0006ca68 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag v0) corrected by an AI agent: typed floating record members as float while preserving adjacent integer fields; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag v0); corrected by an AI agent (Codex, gpt-6.3-astra): type the record payload and preserve each scalar copy; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-extern u32 * FUN_0004c898();
-extern u32 * FUN_0005931c();
+typedef struct {
+  char unk00[0x40];
+  char unk40[0x10];
+  char unk50[0x10];
+  float unk60;
+  float unk64;
+  float unk68;
+  u32 unk6c;
+  u32 unk70;
+  float unk74;
+  float unk78;
+  float unk7c;
+  float unk80;
+  float unk84;
+  float unk88;
+  float unk8c;
+  float unk90;
+  u8 unk94;
+  u8 unk95;
+  u8 unk96;
+  u8 unk97;
+  u8 unk98;
+} RecordData;
 
-u32 * FUN_0006ca68(u32 *param_1,u32 *param_2)
+typedef struct {
+  u32 key;
+  char pad04[12];
+  RecordData data;
+} Record;
+
+extern u32 *FUN_0004c898();
+extern u32 *FUN_0005931c();
+
+Record *FUN_0006ca68(Record *dst, Record *src)
 {
-  *param_1 = *param_2;
-  FUN_0005931c(param_1 + 4,param_2 + 4);
-  FUN_0004c898(param_1 + 0x14,param_2 + 0x14);
-  FUN_0004c898(param_1 + 0x18,param_2 + 0x18);
-  ((float *)param_1)[0x1c] = ((float *)param_2)[0x1c];
-  ((float *)param_1)[0x1d] = ((float *)param_2)[0x1d];
-  ((float *)param_1)[0x1e] = ((float *)param_2)[0x1e];
-  param_1[0x1f] = param_2[0x1f];
-  param_1[0x20] = param_2[0x20];
-  ((float *)param_1)[0x21] = ((float *)param_2)[0x21];
-  ((float *)param_1)[0x22] = ((float *)param_2)[0x22];
-  ((float *)param_1)[0x23] = ((float *)param_2)[0x23];
-  ((float *)param_1)[0x24] = ((float *)param_2)[0x24];
-  ((float *)param_1)[0x25] = ((float *)param_2)[0x25];
-  ((float *)param_1)[0x26] = ((float *)param_2)[0x26];
-  ((float *)param_1)[0x27] = ((float *)param_2)[0x27];
-  ((float *)param_1)[0x28] = ((float *)param_2)[0x28];
-  *(u8 *)(param_1 + 0x29) = *(u8 *)(param_2 + 0x29);
-  *(u8 *)((int)param_1 + 0xa5) = *(u8 *)((int)param_2 + 0xa5);
-  *(u8 *)((int)param_1 + 0xa6) = *(u8 *)((int)param_2 + 0xa6);
-  *(u8 *)((int)param_1 + 0xa7) = *(u8 *)((int)param_2 + 0xa7);
-  *(u8 *)(param_1 + 0x2a) = *(u8 *)(param_2 + 0x2a);
-  return param_1;
+  dst->key = src->key;
+  FUN_0005931c(dst->data.unk00, src->data.unk00);
+  FUN_0004c898(dst->data.unk40, src->data.unk40);
+  FUN_0004c898(dst->data.unk50, src->data.unk50);
+  dst->data.unk60 = src->data.unk60;
+  dst->data.unk64 = src->data.unk64;
+  dst->data.unk68 = src->data.unk68;
+  dst->data.unk6c = src->data.unk6c;
+  dst->data.unk70 = src->data.unk70;
+  dst->data.unk74 = src->data.unk74;
+  dst->data.unk78 = src->data.unk78;
+  dst->data.unk7c = src->data.unk7c;
+  dst->data.unk80 = src->data.unk80;
+  dst->data.unk84 = src->data.unk84;
+  dst->data.unk88 = src->data.unk88;
+  dst->data.unk8c = src->data.unk8c;
+  dst->data.unk90 = src->data.unk90;
+  dst->data.unk94 = src->data.unk94;
+  dst->data.unk95 = src->data.unk95;
+  dst->data.unk96 = src->data.unk96;
+  dst->data.unk97 = src->data.unk97;
+  dst->data.unk98 = src->data.unk98;
+  return dst;
 }

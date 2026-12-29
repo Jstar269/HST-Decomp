@@ -1,8 +1,12 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0003cad8 end=0x0003cae0 symbol=FUN_0003cad8 lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag u1gs); exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag u1gs) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-u32 FUN_0003cad8(int param_1)
+struct Unk_0003cad8 {
+    char pad0[0x82c];
+    u32 unk82c;
+};
+u32 FUN_0003cad8(struct Unk_0003cad8 *param_1)
 {
-  return *(u32 *)(param_1 + 0x82c);
+  return param_1->unk82c;
 }

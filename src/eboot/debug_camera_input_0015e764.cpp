@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0015e764 end=0x0015f44c symbol=FUN_0015e764 lang=c++ data=0x002de750 */
-/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane big3), corrected against the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: operator- returns a Vec4 built from the components while the other operators return their local */
+/* Reconstruction by an AI agent (lane p4, Claude Sonnet 5.6) from an earlier draft (lane big3), corrected against the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): Vec4 without a copy constructor of its own, all operators return their local; exact match verified; names and types await human review. */
 /* Per-frame input of the debug camera: speed steps, turning around the target or on the spot, moving along the view,
    field of view, roll and the clip planes; at last the camera follows the chosen target. */
 #pragma inline_depth(8)
@@ -29,8 +29,6 @@
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}
-    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    Vec4(const Vec4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     Vec4 operator+(const Vec4 &b) const;
     Vec4 operator-(const Vec4 &b) const;
     Vec4 operator*(float s) const;
@@ -112,7 +110,7 @@ inline Vec4 Vec4::operator-(const Vec4 &b) const
 {
     Vec4 r;
     Vec4Sub(&r, this, &b);
-    return Vec4(r.x, r.y, r.z, r.w);
+    return r;
 }
 
 inline Vec4 Vec4::operator*(float s) const

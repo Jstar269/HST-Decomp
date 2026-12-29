@@ -25,9 +25,3 @@ public:
     virtual ~C_00115800();
 };
 C_00115800::~C_00115800() {}
-// EXACT with two vtable symbols that are not in symbols/EBOOT.BIN.txt yet (verified with
-// `hstmatch.py --symbols-extra` holding exactly these lines):
-//   __vt__10C_00115800 = 0x00307bf8;
-//   __vt__10X_00307a90 = 0x00307a90;
-// Family: 0x11587c (C vtable 0x307c3c, X vtable 0x307a08), 0x115afc (C vtable 0x307df4, X vtable 0x307a08).
-// Move to src/eboot/ once the symbols are added.

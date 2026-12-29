@@ -18,6 +18,10 @@ typedef struct TimedSub {
 typedef struct TimedEffect {
   int unk0;                   /* 0x0 */
   float unk4;                 /* 0x4 */
+  char pad08[0x20 - 8];
+#ifdef __cplusplus
+  ~TimedEffect();
+#endif
 } TimedEffect;
 
 typedef struct TimedObj {
@@ -51,6 +55,9 @@ typedef struct TimedObj {
   char pad124[0x128 - 0x124];
   int unk128, unk12c, unk130;
   unsigned char unk134;       /* 0x134 */
+#ifdef __cplusplus
+  bool IsExpired() const { return limit < 0 || limit <= elapsed; }
+#endif
 } TimedObj;
 
 #endif

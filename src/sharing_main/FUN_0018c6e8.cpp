@@ -1,7 +1,9 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0018c6e8 end=0x0018c9a8 symbol=FUN_0018c6e8 lang=c++ data=0x00387e74 */
-/* Reconstruction by an AI agent (port of src/eboot/FUN_0017fff4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00387e74-0x00387eda) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
+/* Reconstruction by an AI agent (port of src/eboot/FUN_0017fff4.cpp, its twin: addresses substituted by try/twins-20261026/port.py; no other change); corrected by an AI agent (Codex, gpt-6.3-astra): type the settings returned during character selection; exact match verified; names and types await human review. Data: its string literals (3 strings, 0x00387e74-0x00387eda) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 /* ChrSelect_LoadLayoutAndUnitList: data/menu/chrselect/chrsel_unitlist.txt; see docs/DATA-TABLES.md */
 /* Reconstruction by an AI agent from the disassembly and the Ghidra pseudocode (character-select screen init, sibling of 0x1802b4); the two globals tested first are the arguments of FUN_0008f170 / FUN_001dbee0 (Ghidra dropped them), the layout is a struct so accesses are displacements off s0; exact match verified; names and types await human review. */
+#include "hst/chrsel_screen.h"
+
 struct Rect {
     char pad0[4];
     short a, b, c, d;
@@ -106,7 +108,7 @@ void FUN_0022618c(void *, void *, char *);
 void FUN_000587ac(float, void *, int, int);
 void FUN_00059ac0(void *, int, int);
 void FUN_00059d68(void *, int);
-char *FUN_00177ea4(void);
+ChrSelSettings *FUN_00177ea4(void);
 void FUN_00055c0c(float, void *);
 void FUN_00055be8(void *, float *);
 void FUN_002267ac(void *, void *);
@@ -145,7 +147,7 @@ extern "C" void FUN_0018c6e8(Screen *self)
         FUN_000587ac(0.0f, self->f8, 0, 0);
         FUN_00059ac0(self->f8, 1, -1);
         FUN_00059d68(self->f8, -1);
-        FUN_00055c0c(*(float *)(FUN_00177ea4() + 0x6c), self->f8);
+        FUN_00055c0c(FUN_00177ea4()->unk6c, self->f8);
         v[0] = 0.0f;
         v[1] = 0.0f;
         v[2] = 0.0f;

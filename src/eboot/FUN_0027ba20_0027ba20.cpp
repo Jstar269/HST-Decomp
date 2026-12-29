@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0027ba20 end=0x0027bad0 symbol=FUN_0027ba20 lang=c++ */
-/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by an AI agent: declared the loop index before the cursor to match saved-register allocation; readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a5/v17c) corrected by an AI agent (Codex, gpt-6.3-astra): walk the owned pointer array, and by an AI agent (Claude Code, claude-opus-5-6): index the array in the loop; exact match verified; names and types await human review. */
 #include "hst/types.h"
 
 #define OWNED_COUNT 3
@@ -21,20 +21,17 @@ extern "C" Holder * FUN_0027ba20(Holder *self,short flag)
 {
   Owned *child;
   int i;
-  Holder *cursor; /* walks the holder base 4 bytes per child */
-  
+
   if (self != (Holder *)0x0) {
     self->vptr = &DAT_00309c44;
     i = 0;
-    cursor = self;
     do {
-      child = cursor->owned[0];
+      child = self->owned[i];
       if (child != 0) {
         delete child;
-        cursor->owned[0] = 0;
+        self->owned[i] = 0;
       }
       i = i + 1;
-      cursor = (Holder *)((char *)cursor + 4);
     } while (i < OWNED_COUNT);
     FUN_0001f0f0(self,0);
     if (0 < flag) {

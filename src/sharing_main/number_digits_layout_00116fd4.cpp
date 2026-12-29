@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00116fd4 end=0x001177b4 symbol=FUN_00116fd4 lang=c++ */
-/* Reconstruction by an AI agent: port of number_digits_layout_0010f5d4.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the lowest number, so that it is read again. */
+/* Reconstruction by an AI agent: port of number_digits_layout_0010f5d4.cpp from the other module, corrected by an AI agent (Claude Code, claude-opus-5-6): the number is clamped by an ordinary Clamp, no volatile; exact match verified; names and types await human review. */
 #pragma opt_strength_reduction off
 extern "C" {
 void FUN_00110f4c(const char *, ...);
@@ -43,7 +43,7 @@ struct Number {
     }
 };
 extern int DAT_002d152c[];
-extern volatile int DAT_0038000c;
+extern int DAT_0038000c;     /* lowest number shown */
 extern "C" float fabsf(float);
 extern "C" void FUN_00105470(Digit *, bool);
 extern "C" void FUN_001055d8(Digit *);
@@ -52,6 +52,11 @@ static inline int DigitAt(const int &v, int k)
 {
     return (v % DAT_002d152c[k]) / DAT_002d152c[k - 1];
 }
+static inline int Clamp(const int &value, const int &low, const int &high)
+{
+    return value < low ? low : (high < value ? high : value);
+}
+
 extern "C" void FUN_00116fd4(Number *o, int n)
 {
     int first = -1;
@@ -65,8 +70,7 @@ extern "C" void FUN_00116fd4(Number *o, int n)
         hi = 0x7fffffff;
     else
         hi = DAT_002d152c[count] - 1;
-    int v = DAT_0038000c;
-    v = (a < DAT_0038000c) ? v : ((hi < a) ? hi : a);
+    int v = Clamp(a, DAT_0038000c, hi);
     int i;
     if (neg) {
         for (i = 0; i < count; i++) {

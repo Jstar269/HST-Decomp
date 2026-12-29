@@ -1,8 +1,14 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002b759c end=0x002b764c symbol=FUN_002b759c lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: one-char-member flag struct Flag set from (int)tag with tag = false in both branches, giving andi+seb with the seb in the call slot; names and types await human review. */
-struct Alloc {};
-struct Flag { unsigned char v; };
-struct Elem { virtual void destroy(int flag); int value; };
+/* Reconstruction by an AI agent, corrected by an AI agent (Claude Code, claude-opus-5-6): the block is allocated through the member allocate(n, Tag), an empty tag instead of a flag set in both branches; exact match verified; names and types await human review. */
+/* Vector of 8-byte polymorphic elements: destroy every element backwards through its virtual destructor, free the block,
+   then allocate room for n elements again (FUN_002b764c: length check, operator new(n * 8), out-of-memory abort). The
+   second parameter is unused. Names provisional. */
+struct Alloc {};   /* the allocator, an empty class */
+struct Tag {};     /* chooses the overload, no value */
+struct Elem { virtual ~Elem(); int value; };
+struct Vec;
+extern "C" void FUN_00000a00(void *p);
+extern "C" void FUN_002b764c(Vec *self, int n, Tag tag);
 struct Vec {
   Elem *data;
   int size;
@@ -12,9 +18,8 @@ struct Vec {
     size -= n;
     return p;
   }
+  void allocate(int n, Tag tag) { FUN_002b764c(this, n, tag); }
 };
-extern "C" void FUN_00000a00(void *p);
-extern "C" void FUN_002b764c(Vec *self, int n, Flag tag);
 
 extern "C" void FUN_002b759c(Vec *self, int unused, int n)
 {
@@ -22,18 +27,12 @@ extern "C" void FUN_002b759c(Vec *self, int unused, int n)
   Elem *p = self->cut(count, Alloc());
   for (; count != 0; --count) {
     --p;
-    p->destroy(-1);
+    p->~Elem();
   }
-  bool tag;
   if (self->data != 0) {
     FUN_00000a00(self->data);
     self->data = 0;
     self->capacity = 0;
-    tag = false;
-  } else {
-    tag = false;
   }
-  Flag f;
-  f.v = (int)tag;
-  FUN_002b764c(self, n, f);
+  self->allocate(n, Tag());
 }

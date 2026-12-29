@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001a6030 end=0x001a6248 symbol=FUN_001a6030 lang=c++ */
-/* Reconstruction by an AI agent: port of panel_fade_draw_0019953c.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the FADE_HIDDEN test below the size choice has no effect and leaves no code; it only keeps the constant alive, as retail's registers show. */
-/* Origin unknown: the original must use the hidden state a second time in a way that leaves no code, such as a check that was compiled out. */
+/* Reconstruction by an AI agent: port of panel_fade_draw_0019953c.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the size switch names the centered kind next to the default; exact match verified; names and types await human review. */
 
 /* Color as four bytes, passed by value in one register. */
 struct Color {
@@ -35,16 +34,15 @@ extern "C" void FUN_001a6030(Panel *self)
 {
     Color color;
     int w, h;
-    Fade state = self->fade;
-    int fade = state;
-    const Fade &hidden = FADE_HIDDEN;
+    int fade = self->fade;
     color.r = ALPHA_FULL;
     color.g = ALPHA_FULL;
     color.b = ALPHA_FULL;
     color.a = ALPHA_FULL;
-    if (fade == hidden || self->kind == KIND_NONE || fade < 0)
+    if (fade == FADE_HIDDEN || self->kind == KIND_NONE || fade < 0)
         return;
     switch (self->kind) {
+    case KIND_CENTERED:
     default:
         w = 512;
         h = 64;
@@ -58,8 +56,6 @@ extern "C" void FUN_001a6030(Panel *self)
         h = 256;
         break;
     }
-    if (fade == hidden)
-        fade = state;
     int x = (SCREEN_W - w) >> 1;
     int y = (SCREEN_H - h) >> 1;
     if (fade == FADE_IN)

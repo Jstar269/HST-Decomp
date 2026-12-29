@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001cd870 end=0x001cd8fc symbol=FUN_001cd870 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the range-checked lookup is a `static inline` helper (a plain `static` function is emitted out of line by MWCC in C). */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Codex, gpt-6.3-astra): documented how the lookup limits the slot to forty entries before checking its subindex; exact match verified; names and types await human review. */
 extern void FUN_001c9440();
 extern const char DAT_00391910[], DAT_00391c24[], DAT_00391964[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_001c9440(DAT_00391910, DAT_00391c24, DAT_00391964, line); for (;;) {} } } while (0)

@@ -1,7 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000dc820 end=0x000dc90c symbol=FUN_000dc820 lang=c++ */
-/* Clone of src/sharing_main/state_latch_000e0924.cpp (hstclone.py tag s10170158a1r3e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: the table scan is a static inline helper returning 0/1 (a preset flag local keeps the flag in a separate register). */
+/* Clone of src/sharing_main/state_latch_000e0924.cpp (hstclone.py tag s10170158a1r3e), corrected by an AI agent (Codex, gpt-6.3-astra): documented how the two-entry scan controls the player selection update; exact match verified; names and types await human review. */
 
 struct Pl {
     char pad[0x144];

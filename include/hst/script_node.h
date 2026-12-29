@@ -36,6 +36,25 @@ typedef struct FloatNode {
     float value;     /* 0x08 */
 } FloatNode;
 
+/* Number of value slots in a ValuesNode. */
+#define VALUES_NODE_MAX 8
+
+#ifdef __cplusplus
+/* The value slots, read and written by number. */
+struct NodeValues {
+    u32 item[VALUES_NODE_MAX];
+    u32 &operator[](long index) { return item[index]; }
+};
+
+/* Node with a 16-bit selector, a count and up to eight 32-bit values read from the stream. */
+struct ValuesNode {
+    ScriptNode base;   /* 0x00 */
+    u32 selector;      /* 0x08 */
+    u32 count;         /* 0x0c, values actually present */
+    NodeValues values; /* 0x10, unused slots are zero */
+};
+#endif
+
 /* Set-variable command read from a stream: class (type), variable index and the value to store. */
 typedef struct VarCmd {
     ScriptNode base;     /* 0x00 */
@@ -50,6 +69,12 @@ typedef struct ScriptVars {
     int ints[SCRIPT_VAR_COUNT];     /* 0x0c */
     float floats[SCRIPT_VAR_COUNT]; /* 0x10c */
 } ScriptVars;
+
+#ifdef __cplusplus
+/* One local variable of a block. */
+inline int &LocalInt(ScriptVars *vars, int index) { return vars->ints[index]; }
+inline float &LocalFloat(ScriptVars *vars, int index) { return vars->floats[index]; }
+#endif
 
 /* Run context: local variables and the nesting depth used to indent the debug log. */
 typedef struct ScriptRunCtx {

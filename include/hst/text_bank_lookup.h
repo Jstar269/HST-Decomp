@@ -41,7 +41,8 @@ typedef struct TextGroup {
 } TextGroup;                    /* size 0x0c */
 
 typedef struct TextBank {
-  int pad0;
+  unsigned char ownsBuffer;     /* 0x00 */
+  char pad01[3];
   int loaded;                   /* 0x04 zero until the bank is loaded */
   TextHeader *header;           /* 0x08 */
   TextGroup *groups;            /* 0x0c */

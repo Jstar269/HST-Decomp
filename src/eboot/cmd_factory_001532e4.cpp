@@ -42,6 +42,3 @@ extern "C" C_0014c8cc *FUN_001532e4(ScriptCmd *cmd, float t, ScriptCtx *ctx)
     }
     return c;
 }
-// EXACT (hstmatch) only with --symbols-extra holding `__vt__10C_001533b4 = 0x00308ac0;` (the derived class's
-// vtable, stored by the inline constructor of `new C_001533b4`). Needs that entry in symbols/EBOOT.BIN.txt;
-// then move to src/eboot/cmd_factory_001532e4.cpp. The family member 0x1554d0 needs its own derived vtable symbol.

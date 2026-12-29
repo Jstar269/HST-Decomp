@@ -160,7 +160,22 @@ struct Save {
     Key key;             /* 0x18 */
     char pad20[0x80 - 0x20];
     SaveBody body;       /* 0x80 */
-    char pad1418[0x87128 - 0x1418];
+    char pad1418[0x86a9c - 0x1418];
+    struct Options {
+        char unk00;
+        char pad01[3];
+        int unk04;
+        char pad08[4];
+        int unk0c;
+        char pad10[0x130 - 0x10];
+        char unk130;
+        char pad131[3];
+        int unk134;
+        int unk138;
+        char pad13c[4];
+        int unk140;
+    } options;           /* 0x86a9c */
+    char pad86be0[0x87128 - 0x86be0];
     History history;     /* 0x87128 */
 };
 

@@ -1,10 +1,9 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0005c8e0 end=0x0005cfa0 symbol=FUN_0005c8e0 rodata=0x002cc380 bss=0x003da708 lang=c++ */
-/* Clone of src/eboot/camera_apply_projection_0005bc58.cpp (hstclone.py tag c1222a): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: view.r3 copied onto itself (retail copies the row in place). */
+/* Clone of src/eboot/camera_apply_projection_0005bc58.cpp (hstclone.py tag c1222a): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): wrote the clean-up of the matrix rows as one helper that copies row 3 from its source, and read the rows of the identity matrix with one getter each; exact match verified; names and types await human review. */
 /* Camera apply: saves last frame's matrices, builds the GE viewport and scissor (clamped to the 480x272 screen limits
-   at 0x376d2c), the off-centre frustum (horizontal extent near * tan(fov/2), vertical extent scaled by height/width),
+   at 0x2d0f78), the off-centre frustum (horizontal extent near * tan(fov/2), vertical extent scaled by height/width),
    the camera matrix (0x4d374) and the view basis, applies an optional mirror (a local static: the identity matrix
-   with its first row negated; object in .data at 0x2cc380, guard byte at 0x3da708), then builds the clip planes
+   with its first row negated; object in .data at 0x2bc530, guard byte at 0x3313c8), then builds the clip planes
    (0x5c374). Camera layout overlaps include/hst/view_params.h (ViewParams); the two belong in one header at the
    next toolchain migration. */
 struct Vec4 {
@@ -13,7 +12,10 @@ struct Vec4 {
 
 struct Mat4 {
     Vec4 r0, r1, r2, r3;
-    Vec4 Row(int i) const { return (&r0)[i]; }
+    Vec4 GetAxisX() const { return r0; }
+    Vec4 GetAxisY() const { return r1; }
+    Vec4 GetAxisZ() const { return r2; }
+    Vec4 GetPos() const { return r3; }
 };
 
 static inline Vec4 operator-(const Vec4 &v)
@@ -113,6 +115,19 @@ static inline float ClampMax(float v, const int &lim)
     return (v > lim) ? (float)lim : v;
 }
 
+/* Makes the rows of a matrix perpendicular and of length one: row 2 keeps its direction, row 1 is only the rough
+   up direction, row 3 is copied. */
+static inline void Orthonormalize(Mat4 *out, const Mat4 *in)
+{
+    FUN_00022540(&out->r2, &in->r2);
+    out->r2.w = 0.0f;
+    FUN_00022520(&out->r0, &in->r1, &out->r2);
+    FUN_00022540(&out->r0, &out->r0);
+    out->r0.w = 0.0f;
+    FUN_00022520(&out->r1, &out->r2, &out->r0);
+    out->r3 = in->r3;
+}
+
 extern "C" void FUN_0005c8e0(Camera *cam)
 {
     float aspect = cam->viewH / cam->viewW;
@@ -145,16 +160,10 @@ extern "C" void FUN_0005c8e0(Camera *cam)
     cam->view.r1 = cam->up;
     cam->view.r2 = cam->at;
     cam->view.r3 = cam->eye;
-    FUN_00022540(&cam->view.r2, &cam->view.r2);
-    cam->view.r2.w = 0.0f;
-    FUN_00022520(&cam->view.r0, &cam->view.r1, &cam->view.r2);
-    FUN_00022540(&cam->view.r0, &cam->view.r0);
-    cam->view.r0.w = 0.0f;
-    FUN_00022520(&cam->view.r1, &cam->view.r2, &cam->view.r0);
-    cam->view.r3 = cam->view.r3;
+    Orthonormalize(&cam->view, &cam->view);
     if (cam->mirror) {
-        static const LibMat4 s_mirror(-DAT_002cc260.Row(0), DAT_002cc260.Row(1), DAT_002cc260.Row(2),
-                                      DAT_002cc260.Row(3));
+        static const LibMat4 s_mirror(-DAT_002cc260.GetAxisX(), DAT_002cc260.GetAxisY(),
+                                      DAT_002cc260.GetAxisZ(), DAT_002cc260.GetPos());
         FUN_00022598(&cam->world, &s_mirror, &cam->world);
         cam->view = FUN_000538d8(&cam->world);
     }

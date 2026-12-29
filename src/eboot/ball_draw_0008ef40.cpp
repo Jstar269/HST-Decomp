@@ -1,6 +1,8 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008ef40 end=0x0008f948 symbol=FUN_0008ef40 lang=c++ */
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 /* Draws the ball: keeps it at least a few pixels wide on the screen, lays its shadow on the ground below it (or on what a ray down from it hits) and adds the glow that says whether the ball is in or out. */
+#include "hst/blob_shadow.h"
+
 #pragma inline_depth(8)
 
 #define SCREEN_WIDTH 480
@@ -40,10 +42,6 @@ struct Model {
     char pad70[0x140];
 };
 
-struct Shadow {
-    int quad;
-    void *inner;
-};
 
 struct Material {
     char pad00[0x21];
@@ -73,7 +71,7 @@ struct Ball {
     Model model;                /* 0x290 */
     float model_size;           /* 0x440 width of the model at 100 per cent */
     int shadow_kind;            /* 0x444 */
-    Shadow shadow;              /* 0x448 */
+    BlobShadow shadow;              /* 0x448 */
     Material material;          /* 0x450 */
     Glow glow[GLOW_COUNT];      /* 0x4a0 */
 
@@ -158,11 +156,11 @@ Vec4 *FUN_000224f8(Vec4 *, const Vec4 *, const Vec4 *);
 Vec4 *FUN_00022498(Vec4 *, const Vec4 *, float);
 Vec4 *FUN_00022418(Vec4 *, const Vec4 *, const Vec4 *);
 Vec4 *FUN_00022434(Vec4 *, const Vec4 *, const Vec4 *);
-void FUN_0006e110(Shadow *, float, float);
-void FUN_0006e28c(Shadow *, float);
+void FUN_0006e110(BlobShadow *, float, float);
+void FUN_0006e28c(BlobShadow *, float);
 void FUN_0005cc18(View *, int, Vec4 *, Vec4 *);
-void FUN_0006e7dc(Shadow *, const Mat4 *);
-void FUN_0006e870(Shadow *, View *);
+void FUN_0006e7dc(BlobShadow *, const Mat4 *);
+void FUN_0006e870(BlobShadow *, View *);
 void FUN_00051490(Material *, int, int, int, int, int, int);
 float FUN_000ad6a0(Player *, float *, float *, float *, float *, int, int, const Vec4 *);
 Player *FUN_000904dc(Ball *);

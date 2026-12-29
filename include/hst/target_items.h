@@ -17,11 +17,42 @@ typedef struct Target {
 
 /* Polymorphic object whose float position mirrors the item's integer one. */
 typedef struct TargetView {
+#ifdef __cplusplus
+  virtual void v0();
+  virtual void v1(int);
+#else
   void *vtable;               /* 0x00 */
+#endif
   char pad04[0x5c];
   float fx;                   /* 0x60 */
   float fy;                   /* 0x64 */
 } TargetView;
+
+typedef struct TargetRow {
+  float x, y, z, w;
+#ifdef __cplusplus
+  TargetRow() {}
+#endif
+} TargetRow;
+
+typedef struct TargetMatrix {
+  TargetRow r0, r1, r2, r3;
+} TargetMatrix;
+
+#ifdef __cplusplus
+/* The object of an item: its own part, then the matrix as a second base (row-major, translation in the last row). */
+struct TargetObjectPart {
+  char unk00[0x30];
+};
+struct TargetObject : public TargetObjectPart, public TargetMatrix {
+};
+
+/* Copies a matrix. The compiler tests an object for null when it is passed as its matrix base. */
+static inline void SetMatrix(TargetMatrix *matrix, const TargetMatrix &value)
+{
+  *matrix = value;
+}
+#endif
 
 typedef struct TargetItem {
   Target *target;             /* 0x00 */
@@ -33,8 +64,11 @@ typedef struct TargetItem {
   int unk14;                  /* 0x14 */
   int unk18;                  /* 0x18 */
   char pad1c[4];
-  char inner[0x30];           /* 0x20 embedded object; the 4x4 float matrix follows it */
-  float matrix[16];           /* 0x50 row-major, translation in the last row */
+#ifdef __cplusplus
+  TargetObject object;        /* 0x20 */
+#else
+  char object[0x70];          /* 0x20 */
+#endif
   char pad90[TARGET_ITEM_SIZE - 0x90];
 } TargetItem;
 

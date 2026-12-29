@@ -1,7 +1,6 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001afbd0 end=0x001afcd4 symbol=FUN_001afbd0 lang=c99 */
-/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the two small clear loops written with block-scoped counter and pointer, with opt_unroll_loops and opt_strength_reduction off (rolled loops); readability pass; exact match verified; names and types await human review. */
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: while (iVar3 >= 0) loop test, declaration order (pointer after the index), the small clear loops written over the arrays, opt_unroll_loops off (rolled loops); readability pass; exact match verified; names and types await human review. */
 #pragma opt_unroll_loops off
-#pragma opt_strength_reduction off
 #include "hst/types.h"
 #include "hst/slot_table.h"
 
@@ -13,7 +12,6 @@ void FUN_001afbd0(SlotTable *self)
   u32 k;
   int index;
   void **slotp;
-  int *w;
   
   index = SLOT_COUNT - 1;
   slotp = &self->slot[SLOT_COUNT - 1];
@@ -37,32 +35,22 @@ void FUN_001afbd0(SlotTable *self)
   self->unk7c0 = SLOT_COUNT;
   self->unk7c4 = -1;
   self->unk7c8 = SLOT_COUNT;
-  k = 0;
-  w = (int *)self;
-  do {
-    w[0x768 / 4] = 0; /* unk768[k] */
+  for (k = 0; k < 4; k++) {
+    self->unk768[k] = 0;
     self->unk798[k] = 0;
-    k = k + 1;
-    w = w + 1;
-  } while (k < 4);
+  }
   {
-    u32 j = 0;
-    int *q = (int *)self;
-    do {
-      j = j + 1;
-      q[0x778 / 4] = 0; /* unk778[j] */
-      q = q + 1;
-    } while (j < 4);
+    u32 j;
+    for (j = 0; j < 4; j++) {
+      self->unk778[j] = 0;
+    }
   }
   self->unk788 = 0;
   {
-    u32 j = 0;
-    int *q = (int *)self;
-    do {
-      j = j + 1;
-      q[0x78c / 4] = 0; /* unk78c[j] */
-      q = q + 1;
-    } while (j < 2);
+    u32 j;
+    for (j = 0; j < 2; j++) {
+      self->unk78c[j] = 0;
+    }
   }
   self->unk794 = 0;
 }

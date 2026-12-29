@@ -2,6 +2,13 @@
 /* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
 #include "hst/slot_panel.h"
 
+/* The panel as this function sees it: the entry tables at its end. */
+typedef struct PanelTables {
+    char pad0000[PANEL_ROWS_OFFSET];
+    PanelEntry rows[PANEL_ROWS][PANEL_ROW_ENTRIES]; /* 0x136c */
+    PanelEntry list[PANEL_ROW_ENTRIES];             /* 0x776c */
+} PanelTables;
+
 extern int *DAT_00338b08; /* table of entry lists, indexed by kind */
 extern char DAT_002eed78[];
 extern char DAT_002eed8c[];
@@ -22,7 +29,7 @@ static void FUN_001ef3f8(...) { } /* empty debug-print stub */
 
 /* Rebuilds the panel's entry tables: clears every row entry and the extra list, lets FUN_001fac7c fill
    them from the four entry kinds (1, 2, 3 and 5, handed on as mode 1..4), then logs the non-empty entries. */
-void FUN_001fb008(void *panel)
+void FUN_001fb008(PanelTables *panel)
 {
     char names[SCRATCH_SIZE] = {0};
     char values[SCRATCH_SIZE] = {0};
@@ -33,23 +40,17 @@ void FUN_001fb008(void *panel)
     {
         int row_index;
         int item_index;
-        char *row;
-        char *item;
-        for (row_index = 0, row = (char *)panel; row_index < PANEL_ROWS;
-             row_index++, row += PANEL_ROW_SIZE) {
-            for (item_index = 0, item = row; item_index < PANEL_ROW_ENTRIES;
-                 item_index++, item += PANEL_ENTRY_SIZE) {
-                FUN_000114c0(item + PANEL_ROWS_OFFSET, 0, PANEL_ENTRY_SIZE);
+        for (row_index = 0; row_index < PANEL_ROWS; row_index++) {
+            for (item_index = 0; item_index < PANEL_ROW_ENTRIES; item_index++) {
+                FUN_000114c0(&panel->rows[row_index][item_index], 0, PANEL_ENTRY_SIZE);
             }
         }
     }
 
     {
         int item_index;
-        char *item;
-        for (item_index = 0, item = (char *)panel; item_index < PANEL_ROW_ENTRIES;
-             item_index++, item += PANEL_ENTRY_SIZE) {
-            FUN_000114c0(item + PANEL_LIST_OFFSET, 0, PANEL_ENTRY_SIZE);
+        for (item_index = 0; item_index < PANEL_ROW_ENTRIES; item_index++) {
+            FUN_000114c0(&panel->list[item_index], 0, PANEL_ENTRY_SIZE);
         }
     }
 
@@ -96,31 +97,23 @@ void FUN_001fb008(void *panel)
     {
         int row_index;
         int item_index;
-        char *row;
-        char *item;
-        row_index = 0;
-        row = (char *)panel;
-        while (row_index < PANEL_ROWS) {
-            for (item_index = 0, item = row; item_index < PANEL_ROW_ENTRIES;
-                 item_index++, item += PANEL_ENTRY_SIZE) {
-                PanelEntry *record = (PanelEntry *)(item + PANEL_ROWS_OFFSET);
+        for (row_index = 0; row_index < PANEL_ROWS; row_index++) {
+            for (item_index = 0; item_index < PANEL_ROW_ENTRIES; item_index++) {
+                PanelEntry *record = &panel->rows[row_index][item_index];
                 if (record->active == 0)
                     continue;
                 FUN_001ef3f8(DAT_002eed78, row_index, item_index, record);
                 FUN_001ef3f8(DAT_002eed8c, record->unk04, record->unk08);
                 FUN_001ef3f8(DAT_002eeda0, record->unk0c, record->unk10);
             }
-            row_index++;
-            row += PANEL_ROW_SIZE;
         }
     }
 
     {
         int item_index;
-        for (item_index = 0; item_index < PANEL_ROW_ENTRIES;
-             item_index++, panel = (char *)panel + PANEL_ENTRY_SIZE) {
-            if (*(unsigned char *)((char *)panel + PANEL_LIST_OFFSET) != 0) {
-                PanelEntry *record = (PanelEntry *)((char *)panel + PANEL_LIST_OFFSET);
+        for (item_index = 0; item_index < PANEL_ROW_ENTRIES; item_index++) {
+            PanelEntry *record = &panel->list[item_index];
+            if (record->active != 0) {
                 FUN_001ef3f8(DAT_002eedb0, item_index);
                 FUN_001ef3f8(DAT_002eed8c, record->unk04, record->unk08);
                 FUN_001ef3f8(DAT_002eeda0, record->unk0c, record->unk10);

@@ -30,17 +30,17 @@ typedef struct PaneQuad {
 /* Ace pane (layout inpane_ace.lay): two layers, four quad items, and each item's initial top edge. */
 typedef struct AcePane {
   PaneBase base;                         /* 0x00 */
-  PaneLayer *layer[ACE_LAYER_COUNT];     /* 0x58 */
-  PaneQuad *item[ACE_ITEM_COUNT];        /* 0x60 */
-  float item_y[ACE_ITEM_COUNT];          /* 0x70 top edge each item was loaded at */
+  PANE_LIST(PaneLayer *, layer, ACE_LAYER_COUNT); /* 0x58 */
+  PANE_LIST(PaneQuad *, item, ACE_ITEM_COUNT); /* 0x60 */
+  PANE_LIST(float, item_y, ACE_ITEM_COUNT); /* 0x70 top edge each item was loaded at */
   int unk80;                             /* 0x80 1.0f bit pattern after construction */
 } AcePane;
 
 /* Point pane: three layers (minipoint, point, regulation) and eleven quad items. */
 typedef struct PointPane {
   PaneBase base;                         /* 0x00 */
-  FadeNode *layer[POINT_LAYER_COUNT];    /* 0x58 */
-  PaneQuad *item[POINT_ITEM_COUNT];      /* 0x64 */
+  PANE_LIST(FadeNode *, layer, POINT_LAYER_COUNT); /* 0x58 */
+  PANE_LIST(PaneQuad *, item, POINT_ITEM_COUNT); /* 0x64 */
   float scale;                           /* 0x90 1.0f after construction, then copied from the layers' alpha */
   u8 unk94;                              /* 0x94 */
   char pad95[3];

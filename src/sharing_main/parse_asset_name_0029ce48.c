@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0029ce48 end=0x0029d130 symbol=FUN_0029ce48 lang=c99 data=0x003a7d4c */
-/* Clone of src/eboot/parse_asset_name_0028b654.c (hstclone.py tag c21sn6s): addresses substituted; exact match verified; names and types await human review. Data: its string literals (15 strings, 0x003a7d4c-0x003a7de6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; matching idiom: the digit scan is a for loop with an EMPTY body, `for (p = us + 1; (*p < '0' || *p > '9') && *p != 0; p++) {}`; names and types await human review. */
+/* Clone of src/eboot/parse_asset_name_0028b654.c (hstclone.py tag c21sn6s), corrected by an AI agent (Codex, gpt-6.3-astra): typed the item table receiver and retained the scan to the first digit; exact match verified; names and types await human review. Data: its string literals (15 strings, 0x003a7d4c-0x003a7de6) are defined in place and placed with data= (tools/hstdatapool.py); before, the source named them through address externs. */
 extern char DAT_003a7cd4[];
 extern int FUN_00014a40(const char *);
 extern char *FUN_000149a8(char *, const char *);
@@ -8,7 +7,9 @@ extern char *FUN_00014cfc(const char *, int);
 extern int FUN_0000d644(const char *);
 extern int FUN_00014934(const char *, const char *);
 
-void FUN_0029ce48(int unused, const char *name, int *kind, int *num)
+struct ItemTables;
+
+void FUN_0029ce48(struct ItemTables *self, const char *name, int *kind, int *num)
 {
     if (name == 0 || FUN_00014a40(name) == 0) {
         *kind = -1;

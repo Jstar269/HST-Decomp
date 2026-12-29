@@ -1,7 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00184afc end=0x00184dd8 symbol=FUN_00184afc lang=c++ */
-/* Clone of src/sharing_main/pack_two_colors_00191248.cpp (hstclone.py tag c17b203): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* matching idiom: the or chain is right-nested (a | (b | (c | 0x80000000))); a left-nested chain gives 56-68 differing words. Labels 0..3 are written in ascending order (MWCC tests them in reverse). */
+/* Clone of src/sharing_main/pack_two_colors_00191248.cpp (hstclone.py tag c17b203): addresses substituted; corrected by an AI agent (Codex, gpt-6.3-astra): describe the four palette selections and RGB packing with the high bit set; exact match verified; names and types await human review. */
 #include "hst/types.h"
 extern "C" {
 extern int *FUN_0016bc8c();

@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x000fbaf4 end=0x000fbbf8 symbol=FUN_000fbaf4 lang=c99 */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the six slots and their names are indexed; exact match verified; names and types await human review. */
 typedef struct {
   char pad[0x3c];
   void *f3c;
@@ -23,20 +22,14 @@ extern char *const DAT_002c0d5c[];
 void FUN_000fbaf4(Obj *self)
 {
   if (DAT_003386b8 != 0) {
-    int i = 0;
-    Obj *p = self;
-    char *const *src = DAT_002c0d5c;
-    do {
+    for (int i = 0; i < 6; i++) {
       void *obj = FUN_00000bcc(72);
       if (obj != 0)
         obj = FUN_00050fc0(obj);
-      p->slots[0] = obj;
-      FUN_000511c4(obj, *src, 0);
-      FUN_00051398(p->slots[0], 100000.0f);
-      i++;
-      p = (Obj *)((char *)p + 4);
-      src++;
-    } while (i < 6);
+      self->slots[i] = obj;
+      FUN_000511c4(obj, DAT_002c0d5c[i], 0);
+      FUN_00051398(self->slots[i], 100000.0f);
+    }
     void *q = FUN_00000bcc(84);
     if (q != 0)
       q = FUN_00102e38(q);

@@ -1,21 +1,18 @@
-/* 4x4 matrix as an array of rows whose copies go component by component, for the sources whose code shows such copies
-   (include/hst/vec4_math.h has the matrix with four row members). C++ only. */
+/* Vector and 4x4 matrix with constructors from components and from rows, for the sources that build a matrix in one
+   expression (include/hst/vec4_math.h has the plain ones). C++ only. */
 #ifndef HST_MAT4_ROWS_H
 #define HST_MAT4_ROWS_H
 
 struct Vec4 {
     float x, y, z, w;
 
-    Vec4() {}
-    Vec4(const Vec4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Vec4 &operator=(const Vec4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    Vec4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
 } __attribute__((aligned(16)));
 
 struct Mat4 {
-    Vec4 r[4];
+    Vec4 r0, r1, r2, r3;
 
-    Mat4() {}
-    Mat4(const Mat4 &m) { r[0] = m.r[0]; r[1] = m.r[1]; r[2] = m.r[2]; r[3] = m.r[3]; }
+    Mat4(const Vec4 &a, const Vec4 &b, const Vec4 &c, const Vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
 };
 
 #endif

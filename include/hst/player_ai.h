@@ -53,6 +53,23 @@ struct ServeParam {
     float late;             /* 0x2c percent chance to hit on the way down */
 };
 
+/* Odds of doubles, of the run at the serve and of the choice of a shot. */
+struct PairParam {
+    signed char serveDash;  /* 0x00 percent chance to run forward at the serve */
+    char pad01[0x20 - 1];
+    float place;            /* 0x20 weight of the shots that the table names for the places of the players */
+    float own;              /* 0x24 weight of a shot of the player's own choice */
+    float outWait;          /* 0x28 wait after a hit outside the court */
+    float inWait;           /* 0x2c */
+    char pad30[4];
+    float slice;            /* 0x34 */
+    float help;             /* 0x38 */
+    signed char shot[3];    /* 0x3c weights of the player's own choice: kind, depth and side */
+    signed char depth[3];   /* 0x3f */
+    signed char side[3];    /* 0x42 */
+    char pad45[0x48 - 0x45];
+};
+
 /* Odds of the computer player; the base row and the row of the player are added. */
 struct AIParam {
     char pad000[0x50];
@@ -60,11 +77,16 @@ struct AIParam {
     int foreFrames;         /* 0x054 thirtieths of a second needed to change to the forehand */
     char pad058[0x60 - 0x58];
     short place[9];         /* 0x060 weights of the ways to choose the place of the hit */
-    char pad072[0x88 - 0x72];
+    char pad072[0x84 - 0x72];
+    float outBall;          /* 0x084 percent chance to see that the ball goes out */
     int giveUp;             /* 0x088 one when the player stops at once on a lost ball */
     char pad08c[0x94 - 0x8c];
     int unk94;              /* 0x094 */
-    char pad098[0xbc - 0x98];
+    char pad098[0xa4 - 0x98];
+    float overLine;         /* 0x0a4 percent chance to aim at the side line itself */
+    short marginFar;        /* 0x0a8 centimetres kept from the side line */
+    short marginNear;       /* 0x0aa the same from inside the court */
+    char pad0ac[0xbc - 0xac];
     signed char lobAgain;   /* 0x0bc percent chances of the kinds of return in singles */
     signed char slice;      /* 0x0bd */
     signed char wide;       /* 0x0be */
@@ -88,22 +110,7 @@ struct AIParam {
     float receiveStep1;     /* 0x1dc */
     float receiveZ2;        /* 0x1e0 second serve */
     float receiveStep2;     /* 0x1e4 */
-    signed char serveDash;  /* 0x1e8 */
-    char pad1e9[0x210 - 0x1e9];
-    float pairOutWait;      /* 0x210 the same for doubles */
-    float pairInWait;       /* 0x214 */
-    char pad218[4];
-    float pairSlice;        /* 0x21c */
-    float pairHelp;         /* 0x220 */
-};
-
-/* Odds of the pair in doubles. */
-struct PairParam {
-    char pad00[0x28];
-    float outWait;          /* 0x28 */
-    float inWait;           /* 0x2c */
-    char pad30[4];
-    float slice;            /* 0x34 */
+    PairParam pair;         /* 0x1e8 */
 };
 
 struct Motion {
@@ -214,7 +221,9 @@ struct Rules {
     char pad54[4];
     int serveSide;          /* 0x58 1 or -1 */
     unsigned char unk5c;
-    char pad5d[0x8c - 0x5d];
+    char pad5d[0x61 - 0x5d];
+    unsigned char unk61;
+    char pad62[0x8c - 0x62];
     int serveNo;            /* 0x8c first or second serve */
     int rally;              /* 0x90 */
     char pad94[0x9c - 0x94];
@@ -225,14 +234,15 @@ struct Rules {
     bool IsDoubles() const { return !IsSingles(); }
 };
 
-/* One point of the path of the ball. A copy made with the constructor leaves out the time. */
+/* What the ball does at a point of its path (the states of Body in body_step_000c2aa0.cpp). */
+enum PathState { PATH_FLYING, PATH_BOUNCED, PATH_SLIDING, PATH_RESTING };
+
+/* One point of the path of the ball. */
 struct PathPoint {
     int frame;
-    unsigned char inPlay;   /* 0x04 */
-    int unk08;
+    unsigned char inPlay;   /* 0x04 inside the court */
+    PathState state;        /* 0x08 */
     Vec4 pos;               /* 0x10 */
-    PathPoint() {}
-    PathPoint(const PathPoint &p) : unk08(p.unk08), pos(p.pos) {}
 };
 
 struct Path {
@@ -257,12 +267,14 @@ struct Ball {
     char pad000[0x10];
     Vec4 pos;               /* 0x010 */
     Vec4 speed;             /* 0x020 */
-    char pad030[0x1d4 - 0x30];
+    char pad030[0x110 - 0x30];
+    float unk110;           /* 0x110 */
+    char pad114[0x1d4 - 0x114];
     int unk1d4;
     char pad1d8[0x22c - 0x1d8];
     int state;              /* 0x22c */
     int side;               /* 0x230 side that hit it last */
-    char pad234[4];
+    int hitter;             /* 0x234 index of the player that hit it last, or below zero */
     int unk238;
     int unk23c;
     char pad240[0x268 - 0x240];
@@ -284,15 +296,31 @@ struct Game {
     Ball *ball;             /* 0x88 */
 };
 
-/* Pad that the computer player fills in. */
+/* Pad that the computer player fills in: the same record that the game reads the buttons of a human into (Pad in
+   pad_use_idle_0001ebd4.cpp, StepInput in step_input.h). A button that has just been pressed holds zero. */
 struct AiPad {
-    PadState pad;           /* 0x00 */
-    char pad98[0xa0 - 0x98];
-    Vec4 stick;             /* 0xa0 */
-    char padb0[0xc0 - 0xb0];
+    bool enabled;           /* 0x00 */
+    int delay;              /* 0x04 */
+    unsigned char unk08;
+    int unk0c;
+    int unk40[16] __attribute__((aligned(64)));     /* 0x40 */
+    unsigned held;          /* 0x80 */
+    unsigned ignored;       /* 0x84 */
+    PadBits byte88;         /* 0x88 */
+    PadBits byte89;         /* 0x89 */
+    PadBits byte8a;         /* 0x8a */
+    PadBits byte8b;         /* 0x8b */
+    PadBits byte8c;         /* 0x8c */
+    PadBits byte8d;         /* 0x8d */
+    float stickX;           /* 0x90 */
+    float stickY;           /* 0x94 */
+    float stick2X;          /* 0x98 */
+    float stick2Y;          /* 0x9c */
+    Vec4 stick;             /* 0xa0 direction of the stick on the court */
+    Vec4 stick2;            /* 0xb0 */
     AiPad();
     ~AiPad();
-} __attribute__((aligned(64)));
+};
 
 #endif /* __cplusplus */
 

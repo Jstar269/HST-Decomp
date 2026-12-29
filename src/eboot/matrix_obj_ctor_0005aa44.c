@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005aa44 end=0x0005abf4 symbol=FUN_0005aa44 lang=c99 */
-/* Clone of src/sharing_main/matrix_obj_ctor_0005b814.c (hstclone.py tag s10170049g1r1e): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the pool capacity is read through the inline getter Cap() inside Reserve(), so the second load is not CSE'd); names and types await human review. */
+/* Clone of src/sharing_main/matrix_obj_ctor_0005b814.c (hstclone.py tag s10170049g1r1e), corrected by an AI agent (Codex, gpt-6.3-astra): documented how the constructor reserves the shared pool on first use and initializes its matrix; exact match verified; names and types await human review. */
 typedef struct Vec4 { float x, y, z, w; } Vec4;
 typedef struct Mat4 { Vec4 r0, r1, r2, r3; } Mat4;
 

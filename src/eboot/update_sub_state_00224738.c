@@ -10,26 +10,20 @@ extern void *FUN_001fea10(int, int, int);
    opposite pattern (1, 0, 1, 0) for the others; then refresh the optional helper object. */
 void FUN_00224738(PageMenu *menu, int selected)
 {
-    int target = selected;
-    int i = 0;
+    int i;
 
-    if (menu->count > 0) {
-        PageMenu *e = menu; /* advances 16 bytes (four child nodes) per entry */
-        do {
-            if (i == target) {
-                FUN_000ffb3c(e->node[1], 0);
-                FUN_000ffb3c(e->node[2], 1);
-                FUN_000ffb3c(e->node[3], 0);
-                FUN_000ffb3c(e->node[4], 1);
-            } else {
-                FUN_000ffb3c(e->node[1], 1);
-                FUN_000ffb3c(e->node[2], 0);
-                FUN_000ffb3c(e->node[3], 1);
-                FUN_000ffb3c(e->node[4], 0);
-            }
-            i++;
-            e = (PageMenu *)((char *)e + 4 * sizeof(UiNode *));
-        } while (i < menu->count);
+    for (i = 0; i < menu->count; i++) {
+        if (i == selected) {
+            FUN_000ffb3c(menu->node[i * 4 + 1], 0);
+            FUN_000ffb3c(menu->node[i * 4 + 2], 1);
+            FUN_000ffb3c(menu->node[i * 4 + 3], 0);
+            FUN_000ffb3c(menu->node[i * 4 + 4], 1);
+        } else {
+            FUN_000ffb3c(menu->node[i * 4 + 1], 1);
+            FUN_000ffb3c(menu->node[i * 4 + 2], 0);
+            FUN_000ffb3c(menu->node[i * 4 + 3], 1);
+            FUN_000ffb3c(menu->node[i * 4 + 4], 0);
+        }
     }
 
     if (menu->hook != 0) {

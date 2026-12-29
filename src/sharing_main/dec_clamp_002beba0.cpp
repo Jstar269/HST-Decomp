@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x002beba0 end=0x002bec54 symbol=FUN_002beba0 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */ /* matching idiom: the clamp is an inline taking the bounds by const reference (`v < lo ? lo : (hi < v ? hi : v)`), which reloads each bound for the result as retail does (cf. 0x170c70). */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Codex, gpt-6.3-astra): describe the index assertion and clamped decrement after removing an entry; exact match verified; names and types await human review. */
 extern "C" void FUN_002be7c0(...);
 extern "C" const char DAT_003abef4[], DAT_003abf58[], DAT_003abf44[];
 #define HST_ASSERT(cond, line) do { if (!(cond)) { FUN_002be7c0(DAT_003abef4, DAT_003abf58, DAT_003abf44, line); for (;;) {} } } while (0)

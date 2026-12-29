@@ -1,20 +1,25 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0008d90c end=0x0008d958 symbol=FUN_0008d90c lang=c99 */
-/* Clone of src/sharing_main/FUN_0008f0a4.c (hstclone.py tag c20r): addresses substituted; exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Clone of src/sharing_main/FUN_0008f0a4.c (hstclone.py tag c20r): addresses substituted; a script of an AI agent then typed the members, so the text differs from that source; corrected by an AI agent (Claude Code, claude-opus-5-6): the scene sequence comes from its shared header; plain comparison in place of a kept old value; exact match verified; names and types await human review. */
+#include "hst/scene_seq.h"
 
-extern u8 DAT_002d26b0;
-extern u32 DAT_003386c4;
-extern void FUN_00110a78();
+struct Unk_0008d90c {
+    char pad00[0x3c];
+    SceneSeq *seq;            /* 0x3c */
+};
 
-void FUN_0008d90c(char *param_1,int param_2)
+extern const char DAT_002d26b0[];
+extern void *DAT_003386c4;
+extern void FUN_00110a78(void *line, const char *text, int force);
+
+/* Requests a scene sequence unless it is the current one. */
+void FUN_0008d90c(struct Unk_0008d90c *self, int next)
 {
-  char *iVar1;
-  
-  iVar1 = (char *)(*(int *)(param_1 + 0x3c));
-  if (*(int *)(iVar1 + 0x9c0) != param_2) {
-    *(int *)(iVar1 + 0x9c4) = *(int *)(iVar1 + 0x9c0);
-    *(int *)(iVar1 + 0x9c0) = param_2;
-    *(u8 *)(iVar1 + 0x9c8) = 1;
-    FUN_00110a78(DAT_003386c4,&DAT_002d26b0,0);
+  SceneSeq *seq = self->seq;
+  if (seq->next == next) {
+    return;
   }
+  seq->prev = seq->next;
+  seq->next = next;
+  seq->change = 1;
+  FUN_00110a78(DAT_003386c4, DAT_002d26b0, 0);
 }

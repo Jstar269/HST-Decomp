@@ -1,43 +1,28 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0005ec14 end=0x0005ed18 symbol=FUN_0005ec14 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Creates an item of 20 bytes (operator new + the out-of-line constructor FUN_0005d638) when the third
-   argument is not zero, hands the item to FUN_0005ed18 and then sets the bit (index >> 5, index & 0x1f)
-   of the bit set (`bits`) of the object.
-   Matching idioms: the new pointer is tested with a likely branch whose delay slot already loads the
-   word at +8 of the (still null) item, the result variable is assigned the item pointer before the
-   +8 test (so the test's other arm is empty and the branch to the shared tail is branch-likely).
-   Names provisional. */
+/* Reconstruction by an AI agent from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the objects are the MotionModel and the Motion of hst/model.h, and one local holds the motion; exact match verified; names and types await human review. */
 #include "hst/types.h"
-#include "hst/indexed_bits.h"
+#include "hst/model.h"
 
-extern "C" void *FUN_00000bcc(unsigned);
-extern "C" void *FUN_0005d638(void *, int, int, u32, u32, u32, u32, u32);
-extern "C" void FUN_0005d818(void *, int);
-extern "C" void FUN_0005ed18(void *, u32, void *);
+extern "C" {
+void *FUN_00000bcc(unsigned size);
+Motion *FUN_0005d638(void *memory, const char *path, ModelResource *resource, const char *folder, int p5, const char *p6, const char *p7, const char *p8);
+Motion *FUN_0005d818(Motion *self, short delete_flag);
+void FUN_0005ed18(MotionModel *self, u32 index, Motion *motion);
+}
 
-typedef struct {
-  char pad0[8];
-  int unk8;
-  char padC[8];
-} Item;
-
-typedef IndexedBits Self;
-
-/* Creates an item for a non-zero kind (dropping it again when its field at +8 is zero), stores it at idx and sets the idx bit. */
-extern "C" void FUN_0005ec14(Self *self, u32 idx, int kind, u32 p4, u32 p5, u32 p6, u32 p7, u32 p8)
+/* Makes the motion of a file (dropping it again when it has no tracks), stores it at the index and sets the bit of the index. No path stores none. */
+extern "C" void FUN_0005ec14(MotionModel *self, u32 index, const char *path, const char *folder, int p5, const char *p6, const char *p7, const char *p8)
 {
-  void *r = 0;
-  if (kind != 0) {
-    Item *p = (Item *)FUN_00000bcc(20);
-    if (p != 0) {
-      p = (Item *)FUN_0005d638(p, kind, self->unk8c, p4, p5, p6, p7, p8);
-    }
-    r = p;
-    if (p->unk8 == 0) {
-      FUN_0005d818(p, 1);
-      r = 0;
+  Motion *motion = 0;
+  if (path != 0) {
+    motion = (Motion *)FUN_00000bcc(sizeof(Motion));
+    if (motion != 0)
+      motion = FUN_0005d638(motion, path, self->model.resource, folder, p5, p6, p7, p8);
+    if (motion->count == 0) {
+      FUN_0005d818(motion, 1);
+      motion = 0;
     }
   }
-  FUN_0005ed18(self, idx, r);
-  self->bits[idx >> 5] |= 1u << (idx & 0x1f);
+  FUN_0005ed18(self, index, motion);
+  self->bits[index >> 5] |= 1u << (index & 0x1f);
 }

@@ -19,16 +19,20 @@ typedef struct TallyOwner {
 extern TallyOwner *DAT_003386b0;
 extern int FUN_0008882c();
 
+struct Unk_000dcca0 {
+    char pad0[0x148];
+    int unk148;
+};
 /* Add delta to the mode word at +0x8c (before the tally update when positive, after it when negative). */
 void FUN_000dcca0(RuleObj *self,int key,int delta)
 {
-  int other;
+  struct Unk_000dcca0 *other;
 
   if (0 < delta) {
     self->unk8c = self->unk8c + delta;
   }
-  other = FUN_0008882c(DAT_003386b0);
-  if (key == *(int *)(other + 0x148)) {
+  other = (struct Unk_000dcca0 *)(FUN_0008882c(DAT_003386b0));
+  if (key == other->unk148) {
     if (self->unk8c == 1) {
       DAT_003386b0->tally->unk1ec = DAT_003386b0->tally->unk1ec + delta;
     }

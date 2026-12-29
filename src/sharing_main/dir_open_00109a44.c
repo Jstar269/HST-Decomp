@@ -1,40 +1,50 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00109a44 end=0x00109b08 symbol=FUN_00109a44 lang=c99 */
-/* Clone of src/eboot/dir_open_00104118.c (hstclone.py tag c43): addresses substituted; exact match verified; names and types await human review. */
+/* Clone of src/eboot/dir_open_00104118.c (hstclone.py tag c43): addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): the count and the position of the last separator are locals of their own; exact match verified; names and types await human review. */
 /* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: constructed object kept as a pointer and passed on (null stays null, no zero-extend through u32); exact match verified; names and types await human review. */
 #include "hst/types.h"
 
-extern u8 DAT_0037f7fc;
-extern char DAT_0037fa34[];
-extern void * FUN_00000bcc();
-extern u32 * FUN_000149a8();
-extern int FUN_00014cfc();
-extern int * FUN_00065884();
-extern u32 FUN_00065ab8();
-extern u32 FUN_00065fa4();
-extern void FUN_0010532c();
-extern void FUN_00109b20();
+#define FILE_OBJ_SIZE 0x10 /* allocation size of the opened-file object */
+#define PATH_SIZE 256      /* directory path buffer */
 
-void FUN_00109a44(int param_1,u32 param_2,u32 param_3)
+struct CsvFile;
+
+typedef struct DirLoader {
+  char pad00[0x1c];
+  struct CsvFile *file;    /* 0x1c opened file object */
+  char *dir_path;          /* 0x20 directory part of the path (points at the caller's buffer) */
+} DirLoader;
+
+extern const char DAT_0037f7fc[];
+extern const char DAT_0037fa34[];
+extern void *FUN_00000bcc(int size);
+extern char *FUN_000149a8(char *to, const char *from);
+extern char *FUN_00014cfc(const char *text, int c);
+extern struct CsvFile *FUN_00065884(struct CsvFile *self);
+extern int FUN_00065ab8(struct CsvFile *self, const char *name, int skip, const char *separators);
+extern int FUN_00065fa4(struct CsvFile *self);
+extern void FUN_0010532c(const char *format, ...);
+extern void FUN_00109b20(DirLoader *self, const char *name, u32 arg);
+
+/* Opens name through a new file object; when it has rows, records its directory part and goes on loading, else reports the failure. */
+void FUN_00109a44(DirLoader *self, const char *name, u32 arg)
 {
-  int iVar1;
-  int *mem;
-  u8 auStack_100 [256];
-  
-  mem = (int *)FUN_00000bcc(0x10);
-  if (mem != 0) {
-    mem = FUN_00065884(mem);
+  char path[PATH_SIZE];
+  struct CsvFile *file;
+  int rows;
+
+  file = (struct CsvFile *)FUN_00000bcc(FILE_OBJ_SIZE);
+  if (file != 0) {
+    file = FUN_00065884(file);
   }
-  *(int **)(param_1 + 0x1c) = mem;
-  FUN_00065ab8(mem,param_2,1,&DAT_0037f7fc);
-  iVar1 = FUN_00065fa4(*(u32 *)(param_1 + 0x1c));
-  if (iVar1 < 1) {
-    FUN_0010532c(DAT_0037fa34,param_2);
-  }
-  else {
-    FUN_000149a8(auStack_100,param_2);
-    iVar1 = FUN_00014cfc(auStack_100,0x2f);
-    *(u8 *)(iVar1 + 1) = 0;
-    *(u8 **)(param_1 + 0x20) = auStack_100;
-    FUN_00109b20(param_1,param_2,param_3);
+  self->file = file;
+  FUN_00065ab8(file, name, 1, DAT_0037f7fc);
+  rows = FUN_00065fa4(self->file);
+  if (rows < 1) {
+    FUN_0010532c(DAT_0037fa34, name);
+  } else {
+    FUN_000149a8(path, name);
+    FUN_00014cfc(path, '/')[1] = 0;
+    self->dir_path = path;
+    FUN_00109b20(self, name, arg);
   }
 }

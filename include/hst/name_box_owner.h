@@ -20,6 +20,24 @@ typedef struct NameBoxOwner {
   char nameB[NAME_BOX_NAME_LIMIT];  /* 0x114 */
   char pad124[0x15c - 0x124];
   PanelData *panel;            /* 0x15c */
+  char pad160[0x10];
+  struct NameBoxInfo *info;    /* 0x170 */
 } NameBoxOwner;
+
+typedef struct NameBoxLayout {
+  char pad00[0x6d];
+  u8 unk6d;
+} NameBoxLayout;
+
+typedef struct NameService {
+  char pad00[0x1320];
+  char sub[1];
+} NameService;
+
+typedef struct NameBoxInfo {
+  char pad00[0x3c];
+  u32 unk3c;
+} NameBoxInfo;
+
 
 #endif

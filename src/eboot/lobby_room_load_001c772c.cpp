@@ -1,5 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x001c772c end=0x001c7cb4 symbol=FUN_001c772c lang=c++ data=0x002ea74c */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the silent area is a local of the enum type, set before the music lookup; comparing with the constant directly loads it later. */
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): the flag test gets its argument, which had been missing; exact match verified; names and types await human review. */
 /* Loads one lobby room: with a new area its texts, sounds and items first, then the room's motions, scene and script,
    and puts the player's avatar and the room's music in place. */
 enum Area { AREA_GARDEN = 7 };
@@ -118,7 +118,7 @@ void FUN_001c67e8(Room *self, Script *script);
 int FUN_001c7cb4(Room *self, int area, int room, int indexed);
 void FUN_001c7e8c(Room *self, bool newArea);
 void FUN_00225990(void *display, int area, int room, int);
-int FUN_0022c988(void);
+int FUN_0022c988(int number);            /* bit 1 of a flag byte in the game record */
 void FUN_002292a8(TextSet *texts, const char *path);
 void FUN_002293d4(TextSet *texts);
 void FUN_002296a0(TextSet *texts, const char *path);
@@ -209,9 +209,9 @@ extern "C" void FUN_001c772c(Room *self, int area, int room, int, bool newArea)
     FUN_001c67e8(self, DAT_0034a118);
     FUN_0028b93c(self->doors, areaNumber, roomNumber);
     FUN_00225990(DAT_0034a2e0, areaNumber, roomNumber, 0);
-    Area silent = AREA_GARDEN;         /* its last room has no music while FUN_0022c988 says so */
     int music = DAT_002ea7cc[area][room];
-    if (area == silent && room == ROOM_GARDEN_LAST && FUN_0022c988())
+    /* The last room of this area has no music while the flag of the same number is set. */
+    if (area == AREA_GARDEN && room == ROOM_GARDEN_LAST && FUN_0022c988(AREA_GARDEN))
         music = BGM_NONE;
     FUN_001b8f94(self->sound, music);
 }

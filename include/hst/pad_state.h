@@ -11,7 +11,9 @@ typedef struct PadBits {
 } PadBits;
 
 typedef struct PadState {
-    char pad00[0x88];
+    char enabled;   /* 0x00 */
+    char pad01[0x84 - 1];
+    unsigned mask;  /* 0x84 */
     PadBits byte88; /* 0x88 */
     PadBits byte89; /* 0x89 */
     PadBits byte8a; /* 0x8a */

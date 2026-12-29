@@ -1,6 +1,20 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00287c60 end=0x00287de4 symbol=FUN_00287c60 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified; names and types await human review. */
-/* Effect-spawn helper: with n < 1 it builds the 0x70-byte effect object (base ctor 0xce8e8, vptr 0x307564 restored to 0x30753c, matrix copy 0x58694) at the position of the mode 2/3/4 owner and submits it through 0x67790; otherwise it queues a 24-byte record through 0x289544 (circular list with the sentinel at +0x68, as in 0x288208). Same Fx layout as 0x28a3f4. The float is declared last (any position after the first int gives the retail prologue; first gives mov.s before the int moves). */
+/* Reconstruction corrected by an AI agent (Codex, gpt-6.3-astra): type the effect anchor returned by each source; exact match verified; names and types await human review. */
+typedef struct Anchor {
+    char pad00[0x60];
+    float x;
+    float y;
+    float z;
+    float w;
+} Anchor;
+
+typedef struct AnchorSource {
+    char pad00[0x58];
+    Anchor *unk58;
+    char pad5c[0x14];
+    Anchor *unk70;
+} AnchorSource;
+
 struct Vec4 { float x, y, z, w; } __attribute__((aligned(16)));
 struct Mat4 { Vec4 r0, r1, r2, r3; };
 
@@ -63,8 +77,8 @@ Fx *FUN_000ce8e8(Fx *);
 void FUN_00058694(Mat4 *, Mat4 *);
 void FUN_00067790(void *, Fx *);
 void FUN_00289544(void *out, void *vec, void *list, void *key);
-int *FUN_00288a84(void *);
-int *FUN_00288af0(void *);
+AnchorSource *FUN_00288a84(void *);
+AnchorSource *FUN_00288af0(void *);
 }
 
 /* With delay below 1 spawn the effect at the owner object's position; otherwise queue a request. */
@@ -80,22 +94,22 @@ extern "C" void FUN_00287c60(Obj *self, int a1, int a2, int delay, float dt)
         fx.unk5c = 0;
         fx.unk60 = 0;
         fx.unk58 = 3000.0f;
-        char *anchor = 0;
+        Anchor *anchor = 0;
         switch (self->m11()) {
         case 2:
         case 3:
-            anchor = *(char **)((char *)FUN_00288a84(self) + 0x58);
+            anchor = FUN_00288a84(self)->unk58;
             break;
         case 4:
-            anchor = *(char **)((char *)FUN_00288af0(self) + 0x70);
+            anchor = FUN_00288af0(self)->unk70;
             break;
         }
         if (anchor != 0) {
             fx.unk50 = a1;
-            fx.m.r3.x = *(float *)(anchor + 0x60);
-            fx.m.r3.y = *(float *)(anchor + 0x64);
-            fx.m.r3.z = *(float *)(anchor + 0x68);
-            fx.m.r3.w = *(float *)(anchor + 0x6c);
+            fx.m.r3.x = anchor->x;
+            fx.m.r3.y = anchor->y;
+            fx.m.r3.z = anchor->z;
+            fx.m.r3.w = anchor->w;
             fx.unk54 = dt;
             fx.unk58 = 3500.0f;
             FUN_00067790(DAT_0034a114->effects, &fx);

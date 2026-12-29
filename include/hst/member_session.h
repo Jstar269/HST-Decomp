@@ -45,4 +45,10 @@ typedef struct MemberSession {
   MemberPos pos;        /* 0x27c */
 } MemberSession;
 
+/* Table entry of member `index`. */
+static inline const MemberSlot *GetMember(const MemberSession *session, int index)
+{
+  return &session->members[index];
+}
+
 #endif

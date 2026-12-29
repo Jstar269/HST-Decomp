@@ -1,11 +1,15 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x000bb16c end=0x000bb30c symbol=FUN_000bb16c lang=c++ */
-/* Clone of src/eboot/ctor_defaults_000b7e7c.cpp (hstclone.py tag c071107): addresses substituted; exact match verified; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (restructured from the near miss); exact match verified; matching idiom: the raw value is stored to the field first and the clamped value (nested ternary) stored again, as retail does; names and types await human review. */
+/* Reconstruction by an AI agent (port of src/eboot/ctor_defaults_000b7e7c.cpp, addresses substituted), corrected by an AI agent (Claude Code, claude-opus-5-6): the level read from the save is stored, then limited by an inline ClampLevel(); exact match verified; names and types await human review. */
+struct SaveData {
+  char pad0000[0x1052];
+  signed char unk1052;
+};
+
 extern "C" {
 extern int DAT_0037b1f0;
 extern int DAT_0037b1f4;
 extern char DAT_003b0584;
-extern char *DAT_003eb004;
+extern SaveData *DAT_003eb004;
 extern char DAT_0037b1f8[];
 extern char DAT_003b7ebc;
 extern void *FUN_00000bcc(unsigned);
@@ -49,6 +53,11 @@ struct Obj {
   int ff4, ff8;
 };
 
+static inline int ClampLevel(int value)
+{
+  return value < DAT_0037b1f0 ? DAT_0037b1f0 : (DAT_0037b1f4 < value ? DAT_0037b1f4 : value);
+}
+
 extern "C" Obj *FUN_000bb16c(Obj *self)
 {
   FUN_0001ec44(self);
@@ -65,11 +74,8 @@ extern "C" Obj *FUN_000bb16c(Obj *self)
   self->ff0 = 30.0f;
   self->ff4 = 0;
   self->ff8 = 0;
-  int v = *(char *)(DAT_003eb004 + 0x1052);
-  self->f64 = v;
-  int w = v < DAT_0037b1f0 ? DAT_0037b1f0 : (DAT_0037b1f4 < v ? DAT_0037b1f4 : v);
-  self->f64 = w;
-  self->f68 = w;
+  self->f64 = DAT_003eb004->unk1052;
+  self->f68 = self->f64 = ClampLevel(self->f64);
   self->f6c = self->f64;
   self->f7c = 0;
   self->f80 = 16.0f;

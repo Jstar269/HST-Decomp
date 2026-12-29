@@ -1,6 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0001c134 end=0x0001c340 symbol=FUN_0001c134 lang=c++ */
-/* Clone of src/eboot/entry_unpack_0001c604.cpp: addresses substituted; exact match verified; MATCH-PENDING matching idiom: volatile on the fields that another thread changes.; names and types await human review. */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s5, Claude Opus 5.6; started from the near-miss wip of lane ol2); exact match verified; names and types await human review. MATCH-PENDING matching idiom: volatile on the fields that another thread changes. */
+/* Clone of src/eboot/entry_unpack_0001c604.cpp: addresses substituted; corrected by an AI agent (Claude Code, claude-opus-5-6): kept volatile only where another thread writes, and named the writer; exact match verified; names and types await human review. */
 /* Waits until the streamed entry has arrived in the buffer, then copies or unpacks its data to the given address. */
 enum { BUFFER_A = 2, BUFFER_B = 3, BUFFER_FIXED = 4 };
 enum { PACK_BOTH = 0, PACK_HUFFMAN = 1, PACK_LZ = 2, PACK_NONE = 3 };
@@ -22,7 +21,7 @@ typedef int Unpacker();
 extern "C" {
 extern int DAT_00374f74;
 extern const char DAT_003750f8[];
-extern volatile int DAT_003b7e9c;
+extern volatile int DAT_003b7e9c; /* bytes read so far; volatile: the read thread FUN_0001b5a8 adds to it */
 void FUN_000009e4(void *mem);
 void FUN_00011090(void *to, const void *from, unsigned size);
 void FUN_0001b6b4(const char *format, int value);

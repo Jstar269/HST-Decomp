@@ -1,49 +1,23 @@
 /* HSTMATCH module=EBOOT.BIN start=0x00107750 end=0x0010798c symbol=FUN_00107750 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm4); exact match verified; names and types await human review. */
-/* Looks like a container or algorithm template; its origin is not proven. */
-/* The recursive half of std::stable_sort with a buffer (called by stable_sort_by_key_00106edc.cpp): objects by the
-   float at +0x20, larger keys first. Halves that fit the buffer are sorted into it and merged back, longer ranges
-   recurse and are merged in place. */
-struct Obj {
-    char pad[0x20];
-    float key;
-};
-struct Greater {
-    bool operator()(Obj *a, Obj *b) const { return a->key > b->key; }
-};
-struct It {
-    Obj **p;
-    It() {}
-    It(Obj **q) : p(q) {}
-    Obj *&operator*() const { return *p; }
-    It &operator--() { --p; return *this; }
-    It operator+(int n) const { It r = *this; r.p += n; return r; }
-};
-inline int operator-(const It &a, const It &b) { return a.p - b.p; }
-struct TempBuf;
-struct BufIt {
-    Obj **p;
-    TempBuf *owner;
-    BufIt() {}
-    BufIt(Obj **q, TempBuf *b) : p(q), owner(b) {}
-    BufIt operator+(int n) const { BufIt r = *this; r.p += n; return r; }
-};
-inline int operator-(const BufIt &a, const BufIt &b) { return a.p - b.p; }
+/* Reconstruction by an AI agent from the disassembly (lane agy1224s6, Claude Opus 5.6; started from the near-miss wip of lane fm4); corrected by an AI agent (Claude Code, claude-opus-5-6): the types of the sort are in one shared header; exact match verified; names and types await human review. */
+/* Probably an algorithm template of CodeWarrior's C++ library; nothing in the game names it. */
+#include "hst/keyed_sort.h"
+
 extern "C" {
 void FUN_001076c8(It first, It last, Greater comp);
-void FUN_00107750(It first, It last, BufIt buffer, BufIt buffer_end, Greater comp);
-It FUN_00108ca8(BufIt first1, BufIt last1, BufIt first2, BufIt last2, It out, Greater comp);
-void FUN_00108dc0(It first, It middle, It last, Greater comp, int count1, int count2, BufIt buffer, BufIt buffer_end);
-void FUN_001091d4(It first, It last, BufIt buffer, Greater comp);
+void FUN_00107750(It first, It last, BufferIt buffer, BufferIt buffer_end, Greater comp);
+It FUN_00108ca8(BufferIt first1, BufferIt last1, BufferIt first2, BufferIt last2, It out, Greater comp);
+void FUN_00108dc0(It first, It middle, It last, Greater comp, int count1, int count2, BufferIt buffer, BufferIt buffer_end);
+void FUN_001091d4(It first, It last, BufferIt buffer, Greater comp);
 }
-extern "C" void FUN_00107750(It first, It last, BufIt buffer, BufIt buffer_end, Greater comp)
+extern "C" void FUN_00107750(It first, It last, BufferIt buffer, BufferIt buffer_end, Greater comp)
 {
     int n = last - first;
     if (n <= 1)
         return;
     if (n == 2) {
-        Obj *b = *--last;
-        Obj *a = *first;
+        KeyedObj *b = *--last;
+        KeyedObj *a = *first;
         if (comp(b, a)) {
             *first = b;
             *last = a;

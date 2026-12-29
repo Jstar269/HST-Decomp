@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x00142f8c end=0x0014441c symbol=FUN_00142f8c lang=c++ data=0x00382c44 helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Reconstruction by an AI agent: port of court_event_00137940.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file; the start frames are read through locals that both loops share. */
+/* Reconstruction by an AI agent: port of court_event_00137940.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file; the start frames are read through locals that both loops share. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Messages of the match to the court: puts the gimmicks, their sounds and the light back for the next rally, the next
    game or a new match, and gives the walkers beside the court new places. */
 #define HST_SHARING_MAIN

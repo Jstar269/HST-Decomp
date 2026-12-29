@@ -1,10 +1,10 @@
 /* HSTMATCH module=EBOOT.BIN start=0x0022c02c end=0x0022c044 symbol=FUN_0022c02c lang=c99 */
-/* Mechanical translation of Ghidra pseudocode (hstgen.py tag a1); exact match verified; names and types await human review. */
-#include "hst/types.h"
+/* Ghidra pseudocode (hstgen.py tag a1) corrected by an AI agent: a script replaced the fixed-offset casts with typed members; corrected by an AI agent (Claude Code, claude-opus-5-6): the member comes from the shared save-file header; exact match verified; names and types await human review. */
+#include "hst/save_file.h"
 
-extern u8 * DAT_003415a8;
+extern SaveFile *DAT_003415a8;
 
-void FUN_0022c02c(u16 param_1)
+void FUN_0022c02c(int count)
 {
-  *(u16 *)(DAT_003415a8 + 0xd4e4) = param_1;
+  DAT_003415a8->disconnects = count;
 }

@@ -1,6 +1,5 @@
 /* HSTMATCH module=EBOOT.BIN start=0x002313c8 end=0x002314f8 symbol=FUN_002313c8 lang=c++ */
-/* Reconstruction by an AI agent from the disassembly; exact match verified (matching idiom: the setter that notifies when the stored value is 0 is a single-case switch on the member it just stored; an if folds the constant or flips the layout); names and types await human review. */
-
+/* Reconstruction by an AI agent from the disassembly, corrected by an AI agent (Claude Code, claude-opus-5-6): names and constants; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the setter tests the value it has just stored with a one-case switch; an if folds the constant. */
 #define TARGET_SIZE 0x418 /* size of the object the holder creates */
 #define LOCK_MODE 1
 

@@ -20,8 +20,8 @@ struct MapIterator {
     void **base;             /* 0x04 start of the map's storage */
     void **first;            /* 0x08 the map's first used slot */
     void **limit;            /* 0x0c end of the map's storage */
-    MapIterator(BlockMap *map, unsigned int index)
-        : ptr(map->blocks + index), base(map->blocks), first(base + index), limit(base + map->capacity) {}
+    MapIterator(void **position, BlockMap *map)
+        : ptr(position), base(map->blocks), first(base + map->head), limit(base + map->capacity) {}
     MapIterator(const MapIterator &other)
         : ptr(other.ptr), base(other.base), first(other.first), limit(other.limit) {}
 
@@ -48,7 +48,7 @@ struct MapIterator {
 };
 
 /* Position of the map's first used slot. */
-inline MapIterator Begin(BlockMap *map) { return MapIterator(map, map->head); }
+inline MapIterator Begin(BlockMap *map) { return MapIterator(map->blocks + map->head, map); }
 
 /* Position of one element: the block's place in the map and the element's place in the block. */
 struct DequeIterator {

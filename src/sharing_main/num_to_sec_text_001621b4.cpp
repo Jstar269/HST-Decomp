@@ -1,5 +1,5 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x001621b4 end=0x001623ac symbol=FUN_001621b4 lang=c++ rodata=0x002d1eec helpers=FUN_001469e0@0x001469e0-0x00146eb4 */
-/* Reconstruction by an AI agent: port of num_to_sec_text_00155cac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. */
+/* Reconstruction by an AI agent: port of num_to_sec_text_00155cac.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the dimming step 0x001469e0 in front, placed by helpers=, leaves the registers a0 to a3 reserved as in the retail file. The same code comes without it when another file with double arithmetic was compiled earlier in the same compiler run (docs/MWCC-NOTES.md, 2026-12-29). */
 /* Script command "NumToSecText": reads a number of frames from a script variable, adds the command's own count and puts it
    as seconds ("%5.2f") into one of the name strings of the text object. */
 #include "hst/ground_dim.h"

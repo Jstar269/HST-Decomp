@@ -11,12 +11,25 @@ typedef struct SelCursor {
   int top;                /* 0x8 index of the first visible entry */
 } SelCursor;
 
+/* List of numbers. */
+typedef struct SlotNumbers {
+  int *data;              /* 0x0 */
+  unsigned count;         /* 0x4 */
+  unsigned capacity;      /* 0x8 */
+#ifdef __cplusplus
+  unsigned size() const { return count; }
+  int &operator[](unsigned i) { return data[i]; }
+#endif
+} SlotNumbers;
+
 typedef struct SlotSelect {
   char pad00[0x4f];
   u8 autoPick;            /* 0x4f nonzero: pick by lookup instead of at random */
   char pad50[4];
   int unk54;              /* 0x54 base offset used when reading per-entry bytes */
-  char pad58[0x2c0 - 0x58];
+  char pad58[0x2a4 - 0x58];
+  u8 online;              /* 0x2a4 */
+  char pad2a5[0x2c0 - 0x2a5];
   SelCursor cursor;       /* 0x2c0 current cursor of the slot list */
   SelCursor cursorSaved;  /* 0x2cc copy made when the screen is entered */
   char pad2d8[0xc];
@@ -28,11 +41,14 @@ typedef struct SlotSelect {
   int modeSaved;          /* 0x2f8 copy of mode */
   SelCursor listCursor;   /* 0x2fc cursor of the second list; index selects an entry of idTable */
   SelCursor listCursorSaved; /* 0x308 copy of listCursor */
-  char pad314[0x378 - 0x314];
+  char pad314[0x360 - 0x314];
+  SlotNumbers ids;        /* 0x360 */
+  SlotNumbers flags;      /* 0x36c one for each of the ids */
   int **slots;            /* 0x378 array of pointers to slot records; first word is the slot id */
   int slotCount;          /* 0x37c number of entries in slots */
   char pad380[4];
   int **idTable;          /* 0x384 array of pointers to id records; first word is the id, -1 when unset */
+  int unk388;             /* 0x388 */
 } SlotSelect;
 
 /* Slot ids accepted by the selection; 0 asks for an automatic pick. */

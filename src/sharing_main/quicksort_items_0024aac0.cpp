@@ -1,5 +1,7 @@
 /* HSTMATCH module=hstp_trans_main.prx start=0x0024aac0 end=0x0024b1b8 symbol=FUN_0024aac0 lang=c++ */
-/* Reconstruction by an AI agent: port of quicksort_items_0023a928.cpp from the other module, addresses taken from the disassembly; exact match verified; names and types await human review. MATCH-PENDING matching idiom: the same as in src/eboot/quicksort_items_0023a928.cpp. */
+/* Reconstruction by an AI agent: port of quicksort_items_0023a928.cpp from the other module, addresses taken from the disassembly; corrected by an AI agent (Claude Code, claude-opus-5-6): the iterator comes from hst/item_iterator.h and `first` comes in as one; exact match verified; names and types await human review. */
+#include "hst/item_iterator.h"
+
 struct Key {
     unsigned short s[6];
     unsigned int w;
@@ -32,21 +34,7 @@ struct KeyLess {
     }
 };
 
-/* One-pointer iterator passed by value. */
-struct Iter {
-    int *p;
-    Iter(int *q) : p(q) {}
-    int &operator*() const { return *p; }
-    Iter &operator++() { ++p; return *this; }
-    Iter &operator--() { --p; return *this; }
-    Iter operator+(int n) const { return Iter(p + n); }
-    Iter operator-(int n) const { return Iter(p - n); }
-    int operator-(const Iter &o) const { return p - o.p; }
-    bool operator==(const Iter &o) const { return p == o.p; }
-    bool operator!=(const Iter &o) const { return !(*this == o); }
-    bool operator>=(const Iter &o) const { return !(*this < o); }
-    bool operator<(const Iter &o) const { return p < o.p; }
-};
+typedef ItemIterator<int> Iter;
 
 static inline void IterSwap(Iter a, Iter b)
 {
@@ -71,9 +59,8 @@ inline void Bump()
 }
 
 /* Sorts indices of items by the key of the item (randomised-pivot quicksort of the C++ library). */
-extern "C" void FUN_0024aac0(int *firstp, Iter last, KeyLess comp)
+extern "C" void FUN_0024aac0(Iter first, Iter last, KeyLess comp)
 {
-  Iter first(firstp);
   for (;;) {
     int n = last - first;
     if (n <= 1)
@@ -88,7 +75,8 @@ extern "C" void FUN_0024aac0(int *firstp, Iter last, KeyLess comp)
     int q2 = (n * 3) / 4;
     Iter m2 = first + (q2 + DAT_0039dd74 % 5);
     Bump();
-    Iter j = last - 1;
+    Iter j = last;
+    --j;
     Iter lm = j;
     FUN_0024b380(m1, m2, j, comp);
     Iter i = first;
@@ -115,7 +103,8 @@ extern "C" void FUN_0024aac0(int *firstp, Iter last, KeyLess comp)
     if (i == first) {
       IterSwap(i, lm);
       ++i;
-      Iter j2 = last - 1;
+      Iter j2 = last;
+      --j2;
       if (!LT(first, j2)) {
         while (i != last && !LT(first, i))
           ++i;
@@ -138,10 +127,10 @@ extern "C" void FUN_0024aac0(int *firstp, Iter last, KeyLess comp)
       first = i;
     } else {
       if (i - first < last - i) {
-        FUN_0024aac0(first.p, i, comp);
+        FUN_0024aac0(first, i, comp);
         first = i;
       } else {
-        FUN_0024aac0(i.p, last, comp);
+        FUN_0024aac0(i, last, comp);
         last = i;
       }
     }

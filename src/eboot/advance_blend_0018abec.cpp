@@ -46,9 +46,7 @@ extern "C" void FUN_0018abec(PhaseScreen *self)
   pane->inverse = (1.0f - w) * 8.0f;
   pane->weight = w;
   FUN_00103480(self);
-  if (self->frame < BLEND_FRAMES) {
-  }
-  else {
+  if (self->frame >= BLEND_FRAMES) {
     FUN_0018aa0c(self,1);
   }
 }

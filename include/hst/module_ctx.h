@@ -31,6 +31,10 @@ typedef struct ModuleTable {
     ModuleEntry *entries;      /* 0x00 */
     int size;                  /* 0x04 */
     int capacity;              /* 0x08 */
+#ifdef __cplusplus
+    unsigned count() const { return size; }
+    ModuleEntry &operator[](unsigned i) { return entries[i]; }
+#endif
 } ModuleTable;
 
 /* 36-byte context that walks the rules of one module. */
